@@ -1,0 +1,431 @@
+package com.cybersicilian.exile_core.alchemy;
+
+import com.cybersicilian.exile.rules.Skill;
+import com.cybersicilian.exile.rules.alchemy.AlchemyBrew;
+import com.cybersicilian.exile.rules.alchemy.AlchemyCauldron;
+import com.cybersicilian.exile.rules.alchemy.AlchemyFog;
+import com.cybersicilian.exile.rules.alchemy.AlchemyMap;
+import com.cybersicilian.exile.rules.alchemy.AlchemyRecipeCard;
+import com.cybersicilian.exile.rules.alchemy.AlchemySkill;
+import com.cybersicilian.exile.rules.alchemy.AlchemyStep;
+import com.cybersicilian.exile.rules.alchemy.AlchemyXp;
+import com.cybersicilian.exile.rules.alchemy.BrewKind;
+import com.cybersicilian.exile.rules.alchemy.Vec2;
+import com.cybersicilian.exile_core.data.ExileXp;
+import java.util.ArrayList;
+import java.util.LinkedHashSet;
+import java.util.List;
+import java.util.Map;
+import java.util.Optional;
+import java.util.Set;
+import net.minecraft.core.BlockPos;
+import net.minecraft.core.HolderLookup;
+import net.minecraft.nbt.CompoundTag;
+import net.minecraft.nbt.IntArrayTag;
+import net.minecraft.nbt.ListTag;
+import net.minecraft.nbt.StringTag;
+import net.minecraft.nbt.Tag;
+import net.minecraft.network.chat.Component;
+import net.minecraft.network.protocol.Packet;
+import net.minecraft.network.protocol.game.ClientGamePacketListener;
+import net.minecraft.network.protocol.game.ClientboundBlockEntityDataPacket;
+import net.minecraft.server.level.ServerPlayer;
+import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.level.block.Block;
+import net.minecraft.world.level.block.entity.BlockEntity;
+import net.minecraft.world.level.block.state.BlockState;
+
+/**
+ * The Alchemist's Cauldron's state (Alchemy tab, the cauldron map): which base fills it, the steps taken (the brew
+ * is rebuilt from them by the rules' replay, so saving them is saving the brew), who steers (their level and perks
+ * are fixed for the brew), and bottling. The client gets only a view of the map, already fogged for the steersman.
+ */
+public class AlchemistCauldronBlockEntity extends BlockEntity {
+    private String mapId;
+    private List<AlchemyStep> savedSteps = new ArrayList<>();
+    private AlchemySkill.Brewer brewer = AlchemySkill.Brewer.of(1);
+    private boolean brewerLocked;
+    private boolean fromCard;
+    private int vialsLeft = -1;
+    private boolean xpPaid;
+    private long seed;
+    private int viewerLevel = 1;
+    private final Set<String> viewerElements = new LinkedHashSet<>();
+    private long lastDropTick;
+    private AlchemyCauldron cauldron;
+    /** Client only: what the renderer draws. */
+    private CauldronView view = CauldronView.EMPTY;
+
+    public AlchemistCauldronBlockEntity(BlockPos pos, BlockState state) {
+        super(AlchemyRegistry.CAULDRON_BE.get(), pos, state);
+    }
+
+    public CauldronView view() { return view; }
+
+    public boolean hasLiquid() { return mapId != null; }
+
+    public boolean bottling() { return vialsLeft >= 0; }
+
+    public String mapId() { return mapId; }
+
+    /** The rules' cauldron, rebuilt from the saved steps on first use. Null without liquid or without its map. */
+    public AlchemyCauldron cauldron() {
+        if (mapId == null) return null;
+        if (cauldron == null) {
+            AlchemyTables.MapEntry entry = AlchemyTables.map(mapId);
+            if (entry == null) return null;
+            cauldron = AlchemyCauldron.replay(entry.map(), AlchemyEffects.CFG, brewer, savedSteps, AlchemyTables::ingredient);
+        }
+        return cauldron;
+    }
+
+    // --- actions (server) ------------------------------------------------------------------------------------
+
+    public boolean fill(AlchemyTables.MapEntry entry, ServerPlayer player) {
+        if (hasLiquid()) return false;
+        reset();
+        mapId = entry.map().id();
+        seed = level == null ? 0 : level.getRandom().nextLong();
+        see(player);
+        changed();
+        return true;
+    }
+
+    public void reset() {
+        mapId = null;
+        savedSteps = new ArrayList<>();
+        cauldron = null;
+        brewerLocked = false;
+        fromCard = false;
+        vialsLeft = -1;
+        xpPaid = false;
+        changed();
+    }
+
+    /** Fixes the steersman's level and perks for this brew at its first step, so replays stay exact. */
+    private AlchemyCauldron steer(ServerPlayer player) {
+        if (!brewerLocked) {
+            brewer = AlchemyPlayers.brewer(player);
+            brewerLocked = true;
+            cauldron = null;
+        }
+        see(player);
+        return cauldron();
+    }
+
+    /** The fog view follows whoever last worked the cauldron. */
+    private void see(ServerPlayer player) {
+        viewerLevel = ExileXp.of(player).level(Skill.ALCHEMY);
+        viewerElements.clear();
+        viewerElements.addAll(AlchemyEffects.data(player).elements());
+    }
+
+    private Component blocked() {
+        if (!hasLiquid()) return Component.translatable("exile_core.alchemy.no_base");
+        if (bottling()) return Component.translatable("exile_core.alchemy.bottling");
+        if (cauldron() != null && cauldron().isSludge()) return Component.translatable("exile_core.alchemy.sludged");
+        return null;
+    }
+
+    public Component addIngredient(ServerPlayer player, AlchemyTables.Ingredient ing, float grind) {
+        Component b = blocked();
+        if (b != null) return b;
+        AlchemyCauldron c = steer(player);
+        if (c == null) return Component.translatable("exile_core.alchemy.no_base");
+        c.add(ing.rules(), grind);
+        if (ing.rules().element() != null) {
+            AlchemyEffects.data(player).elements().add(ing.rules().element());
+            viewerElements.add(ing.rules().element());
+        }
+        changed();
+        return null;
+    }
+
+    public Component stir(ServerPlayer player) {
+        Component b = blocked();
+        if (b != null) return b;
+        AlchemyCauldron c = steer(player);
+        AlchemyCauldron.StirOutcome out = c.stir();
+        changed();
+        return switch (out) {
+            case NO_PATH -> Component.translatable("exile_core.alchemy.no_path");
+            case AT_EDGE -> Component.translatable("exile_core.alchemy.at_edge");
+            case SLUDGE -> Component.translatable("exile_core.alchemy.curdled");
+            case MOVED -> null;
+        };
+    }
+
+    public Component ladle(ServerPlayer player) {
+        Component b = blocked();
+        if (b != null) return b;
+        AlchemyCauldron.StirOutcome out = steer(player).ladle();
+        changed();
+        return out == AlchemyCauldron.StirOutcome.SLUDGE ? Component.translatable("exile_core.alchemy.curdled") : null;
+    }
+
+    public Component salt(ServerPlayer player, AlchemyTables.Salt salt) {
+        Component b = blocked();
+        if (b != null) return b;
+        AlchemyCauldron.StirOutcome out = steer(player).salt(salt.id(), salt.degrees());
+        changed();
+        return out == AlchemyCauldron.StirOutcome.SLUDGE ? Component.translatable("exile_core.alchemy.curdled") : null;
+    }
+
+    public Component heat(ServerPlayer player) {
+        Component b = blocked();
+        if (b != null) return b;
+        if (level == null || !AlchemistCauldronBlock.heated(level, worldPosition)) return Component.translatable("exile_core.alchemy.no_fire");
+        AlchemyCauldron.HeatResult r = steer(player).heat();
+        changed();
+        return switch (r.outcome()) {
+            case NOTHING -> Component.translatable("exile_core.alchemy.heat_nothing");
+            case HEATING -> Component.translatable("exile_core.alchemy.heating",
+                    Component.translatable("exile_core.alchemy.effect." + r.nodeId()), r.progress(), AlchemyEffects.CFG.heatPumps());
+            case BREWED -> Component.translatable("exile_core.alchemy.brewed", Component.translatable("exile_core.alchemy.effect." + r.nodeId()));
+            case FULL -> Component.translatable("exile_core.alchemy.full");
+            case SLUDGE -> Component.translatable("exile_core.alchemy.sludged");
+        };
+    }
+
+    /** What container this brew bottles into, or null when nothing is brewed. */
+    public BrewKind brewKind() {
+        AlchemyCauldron c = cauldron();
+        if (c == null) return null;
+        return c.result().map(AlchemyBrew::kind).orElse(null);
+    }
+
+    /**
+     * Fills one vial (or flask body). The first vial pays the brew's Alchemy XP and writes its nodes into the
+     * Ledger; the last empties the cauldron.
+     */
+    public ItemStack bottle(ServerPlayer player) {
+        AlchemyCauldron c = cauldron();
+        if (c == null) return ItemStack.EMPTY;
+        Optional<AlchemyBrew> result = c.result();
+        if (result.isEmpty()) return ItemStack.EMPTY;
+        AlchemyBrew brew = result.get();
+        if (!bottling()) vialsLeft = AlchemyPlayers.vialsPerBrew(player);
+        if (!xpPaid) {
+            AlchemyXp.Source src = fromCard ? AlchemyXp.Source.RECIPE_CARD : AlchemyXp.Source.HAND;
+            Set<String> ledger = AlchemyEffects.data(player).ledger();
+            double xp = AlchemyXp.brew(brew, c.map(), ledger, src, AlchemyEffects.CFG);
+            ExileXp.award(player, Skill.ALCHEMY, xp);
+            if (!brew.sludge()) for (AlchemyBrew.Effect e : brew.effects()) ledger.add(e.id());
+            xpPaid = true;
+        }
+        List<AlchemyComponents.BrewEffect> effects = new ArrayList<>();
+        for (AlchemyBrew.Effect e : brew.effects()) effects.add(new AlchemyComponents.BrewEffect(e.id(), e.grade(), (float) e.accuracy()));
+        int charges = 0;
+        if (brew.kind() == BrewKind.FLASK) {
+            AlchemyTables.EffectSpec spec = AlchemyTables.effect(brew.effects().get(0).id());
+            charges = AlchemyPlayers.flaskCharges(player, spec == null ? 3 : spec.charges());
+        }
+        AlchemyComponents.Brew data = new AlchemyComponents.Brew(brew.kind().id(), c.map().id(), effects, brew.sludge(),
+                brew.masterwork(), List.of(), charges, charges, seed + vialsLeft);
+        ItemStack out = new ItemStack(switch (brew.kind()) {
+            case FLASK -> AlchemyRegistry.FLASK.get();
+            case DRAUGHT -> AlchemyRegistry.DRAUGHT.get();
+            case COATING -> AlchemyRegistry.COATING_VIAL.get();
+        });
+        out.set(AlchemyRegistry.BREW.get(), data);
+        vialsLeft--;
+        if (vialsLeft <= 0) reset();
+        else changed();
+        return out;
+    }
+
+    /** Writes a recipe card of the current brew, or empty when there is none to write (nothing brewed, or sludge). */
+    public ItemStack writeCard() {
+        AlchemyCauldron c = cauldron();
+        if (c == null) return ItemStack.EMPTY;
+        Optional<AlchemyRecipeCard> card = AlchemyRecipeCard.of(c);
+        if (card.isEmpty()) return ItemStack.EMPTY;
+        ItemStack out = new ItemStack(AlchemyRegistry.RECIPE_CARD.get());
+        out.set(AlchemyRegistry.CARD.get(), new AlchemyComponents.Card(card.get().mapId(),
+                AlchemyStep.encodeAll(card.get().steps()), card.get().kind().id(), card.get().effectIds()));
+        return out;
+    }
+
+    /** Repeats a recipe card by hand: takes its ingredients and salts from the inventory and replays its steps. */
+    public Component repeatCard(ServerPlayer player, AlchemyComponents.Card card) {
+        if (!hasLiquid()) return Component.translatable("exile_core.alchemy.no_base");
+        if (!card.map().equals(mapId)) return Component.translatable("exile_core.alchemy.card_wrong_base",
+                Component.translatable("exile_core.alchemy.map." + card.map()));
+        AlchemyCauldron c = cauldron();
+        if (c == null || !c.isEmpty() || bottling()) return Component.translatable("exile_core.alchemy.card_needs_fresh");
+        if (level == null || !AlchemistCauldronBlock.heated(level, worldPosition)) return Component.translatable("exile_core.alchemy.no_fire");
+        AlchemyRecipeCard rc;
+        try {
+            rc = new AlchemyRecipeCard(card.map(), AlchemyStep.decodeAll(card.steps()),
+                    BrewKind.byId(card.kind()).orElse(BrewKind.DRAUGHT), card.effects());
+        } catch (IllegalArgumentException e) {
+            return Component.translatable("exile_core.alchemy.card_unreadable");
+        }
+        List<Map.Entry<List<String>, Integer>> needs = new ArrayList<>();
+        for (Map.Entry<String, Integer> e : rc.ingredients().entrySet()) {
+            AlchemyTables.Ingredient ing = AlchemyTables.ingredientEntry(e.getKey());
+            if (ing == null) return Component.translatable("exile_core.alchemy.card_unknown", e.getKey());
+            needs.add(Map.entry(ing.items(), e.getValue()));
+        }
+        for (Map.Entry<String, Integer> e : rc.salts().entrySet()) {
+            AlchemyTables.Salt salt = AlchemyPlayers.saltById(e.getKey());
+            if (salt == null) return Component.translatable("exile_core.alchemy.card_unknown", e.getKey());
+            needs.add(Map.entry(salt.items(), e.getValue()));
+        }
+        if (!player.getAbilities().instabuild) {
+            for (Map.Entry<List<String>, Integer> n : needs) {
+                if (AlchemyPlayers.count(player, n.getKey()) < n.getValue()) {
+                    return Component.translatable("exile_core.alchemy.card_missing", n.getValue());
+                }
+            }
+            for (Map.Entry<List<String>, Integer> n : needs) AlchemyPlayers.take(player, n.getKey(), n.getValue());
+        }
+        brewer = AlchemyPlayers.brewer(player);
+        brewerLocked = true;
+        see(player);
+        AlchemyTables.MapEntry entry = AlchemyTables.map(mapId);
+        cauldron = rc.repeat(entry.map(), AlchemyEffects.CFG, brewer, AlchemyTables::ingredient);
+        fromCard = true;
+        changed();
+        return cauldron.result().isPresent() ? null : Component.translatable("exile_core.alchemy.card_failed");
+    }
+
+    /** A dropped item counts once every half second, so a dropped stack goes in one at a time. */
+    boolean takeDrop(long now) {
+        if (now - lastDropTick < 10) return false;
+        lastDropTick = now;
+        return true;
+    }
+
+    private void changed() {
+        setChanged();
+        if (level != null && !level.isClientSide()) {
+            level.sendBlockUpdated(worldPosition, getBlockState(), getBlockState(), Block.UPDATE_CLIENTS);
+        }
+    }
+
+    // --- saving ----------------------------------------------------------------------------------------------
+
+    @Override
+    protected void saveAdditional(CompoundTag tag, HolderLookup.Provider registries) {
+        super.saveAdditional(tag, registries);
+        if (mapId == null) return;
+        tag.putString("map", mapId);
+        ListTag steps = new ListTag();
+        for (String s : AlchemyStep.encodeAll(cauldron != null ? cauldron.steps() : savedSteps)) steps.add(StringTag.valueOf(s));
+        tag.put("steps", steps);
+        CompoundTag b = new CompoundTag();
+        b.putInt("level", brewer.level());
+        b.putBoolean("steady", brewer.steadyPaddle());
+        b.putBoolean("wide", brewer.wideNodes());
+        b.putBoolean("lore", brewer.compoundLore());
+        b.putBoolean("locked", brewerLocked);
+        tag.put("brewer", b);
+        tag.putBoolean("card", fromCard);
+        tag.putInt("vials", vialsLeft);
+        tag.putBoolean("paid", xpPaid);
+        tag.putLong("seed", seed);
+        tag.putInt("viewLevel", viewerLevel);
+        ListTag els = new ListTag();
+        for (String e : viewerElements) els.add(StringTag.valueOf(e));
+        tag.put("viewElements", els);
+    }
+
+    @Override
+    protected void loadAdditional(CompoundTag tag, HolderLookup.Provider registries) {
+        super.loadAdditional(tag, registries);
+        if (tag.contains("view")) {
+            view = CauldronView.read(tag.getCompound("view"));
+            return;
+        }
+        mapId = tag.contains("map") ? tag.getString("map") : null;
+        savedSteps = new ArrayList<>();
+        ListTag steps = tag.getList("steps", Tag.TAG_STRING);
+        List<String> enc = new ArrayList<>();
+        for (int i = 0; i < steps.size(); i++) enc.add(steps.getString(i));
+        try {
+            savedSteps = AlchemyStep.decodeAll(enc);
+        } catch (IllegalArgumentException e) {
+            savedSteps = new ArrayList<>();
+        }
+        CompoundTag b = tag.getCompound("brewer");
+        brewer = new AlchemySkill.Brewer(Math.max(1, b.getInt("level")), b.getBoolean("steady"), b.getBoolean("wide"), b.getBoolean("lore"));
+        brewerLocked = b.getBoolean("locked");
+        fromCard = tag.getBoolean("card");
+        vialsLeft = tag.contains("vials") ? tag.getInt("vials") : -1;
+        xpPaid = tag.getBoolean("paid");
+        seed = tag.getLong("seed");
+        viewerLevel = tag.contains("viewLevel") ? tag.getInt("viewLevel") : 1;
+        viewerElements.clear();
+        ListTag els = tag.getList("viewElements", Tag.TAG_STRING);
+        for (int i = 0; i < els.size(); i++) viewerElements.add(els.getString(i));
+        cauldron = null;
+    }
+
+    @Override
+    public CompoundTag getUpdateTag(HolderLookup.Provider registries) {
+        CompoundTag tag = new CompoundTag();
+        tag.put("view", buildView());
+        return tag;
+    }
+
+    @Override
+    public Packet<ClientGamePacketListener> getUpdatePacket() { return ClientboundBlockEntityDataPacket.create(this); }
+
+    /** The map as the steersman sees it: fogged nodes and patches are left out. */
+    private CompoundTag buildView() {
+        CompoundTag v = new CompoundTag();
+        AlchemyCauldron c = cauldron();
+        if (c == null) return v;
+        AlchemyMap map = c.map();
+        v.putString("base", map.base());
+        v.putFloat("inner", (float) map.innerRadius());
+        v.putFloat("outer", (float) map.outerRadius());
+        v.putFloat("clear", (float) AlchemyFog.clearRadius(map, viewerLevel));
+        v.putFloat("mx", (float) c.marker().x());
+        v.putFloat("my", (float) c.marker().y());
+        v.putBoolean("sludge", c.isSludge());
+        v.putBoolean("bottling", bottling());
+        v.putInt("heat", c.heatProgress());
+        v.putInt("pumps", AlchemyEffects.CFG.heatPumps());
+        if (AlchemySkill.previewsPath(viewerLevel)) v.put("path", points(c.pendingPath()));
+        List<Integer> nodes = new ArrayList<>();
+        for (AlchemyMap.Node n : map.nodes()) {
+            if (!AlchemyFog.visible(map, n.pos(), viewerLevel, viewerElements)) continue;
+            nodes.add(c100(n.pos().x()));
+            nodes.add(c100(n.pos().y()));
+            nodes.add(c100(n.catchRadius() * c.brewer().catchMultiplier()));
+            nodes.add(n.kind().ordinal());
+            nodes.add(c.brewed(n.id()) ? 1 : n.id().equals(c.heatingNode()) ? 2 : 0);
+        }
+        v.put("nodes", new IntArrayTag(nodes));
+        List<Integer> curdles = new ArrayList<>();
+        for (AlchemyMap.Curdle k : map.curdles()) {
+            if (!AlchemyFog.visible(map, k.centre(), viewerLevel, viewerElements)) continue;
+            curdles.add(c100(k.centre().x()));
+            curdles.add(c100(k.centre().y()));
+            curdles.add(c100(k.radius()));
+        }
+        v.put("curdles", new IntArrayTag(curdles));
+        List<Integer> far = new ArrayList<>();
+        for (AlchemyMap.FarRegion r : map.farRegions()) {
+            if (!viewerElements.contains(r.element())) continue;
+            far.add((int) Math.round(r.fromBearing()));
+            far.add((int) Math.round(r.toBearing()));
+        }
+        v.put("far", new IntArrayTag(far));
+        v.putInt("effects", c.landings().size());
+        return v;
+    }
+
+    private static IntArrayTag points(List<Vec2> pts) {
+        List<Integer> out = new ArrayList<>();
+        for (Vec2 p : pts) {
+            out.add(c100(p.x()));
+            out.add(c100(p.y()));
+        }
+        return new IntArrayTag(out);
+    }
+
+    private static int c100(double v) { return (int) Math.round(v * 100); }
+}

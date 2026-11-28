@@ -1,6 +1,7 @@
 package com.cybersicilian.exile_core;
 
 import com.cybersicilian.exile_core.body.BodyInit;
+import com.cybersicilian.exile_core.alchemy.Alchemy;
 import com.cybersicilian.exile_core.client.ExileClient;
 import com.cybersicilian.exile_core.command.ExileCommand;
 import com.cybersicilian.exile_core.compat.ExileCompat;
@@ -37,6 +38,7 @@ public final class ExileCore {
 
     public ExileCore(IEventBus modBus, ModContainer container) {
         ExileAttachments.TYPES.register(modBus);
+        Alchemy.init(modBus);
         if (FMLEnvironment.dist == Dist.CLIENT) ExileClient.init(modBus);
         JevSetup.init(modBus, container);
         BodyInit.init(modBus);

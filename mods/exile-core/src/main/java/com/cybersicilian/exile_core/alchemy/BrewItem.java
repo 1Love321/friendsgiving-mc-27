@@ -1,0 +1,242 @@
+package com.cybersicilian.exile_core.alchemy;
+
+import com.cybersicilian.exile.rules.alchemy.AlchemyFinish;
+import com.cybersicilian.exile.rules.alchemy.AlchemyPotency;
+import com.cybersicilian.exile.rules.alchemy.AlchemySkill;
+import com.cybersicilian.exile.rules.alchemy.BrewKind;
+import com.cybersicilian.exile.rules.Skill;
+import com.cybersicilian.exile_core.data.ExileXp;
+import java.util.ArrayList;
+import java.util.List;
+import java.util.Optional;
+import net.minecraft.ChatFormatting;
+import net.minecraft.core.particles.ParticleTypes;
+import net.minecraft.network.chat.Component;
+import net.minecraft.server.level.ServerLevel;
+import net.minecraft.server.level.ServerPlayer;
+import net.minecraft.sounds.SoundEvents;
+import net.minecraft.sounds.SoundSource;
+import net.minecraft.tags.ItemTags;
+import net.minecraft.util.Mth;
+import net.minecraft.world.InteractionHand;
+import net.minecraft.world.InteractionResultHolder;
+import net.minecraft.world.effect.MobEffectInstance;
+import net.minecraft.world.entity.AreaEffectCloud;
+import net.minecraft.world.entity.LivingEntity;
+import net.minecraft.world.entity.player.Player;
+import net.minecraft.world.item.Item;
+import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.item.Items;
+import net.minecraft.world.item.TooltipFlag;
+import net.minecraft.world.item.UseAnim;
+import net.minecraft.world.item.alchemy.PotionContents;
+import net.minecraft.world.level.Level;
+import net.minecraft.world.phys.AABB;
+import net.minecraft.world.phys.HitResult;
+import net.minecraft.world.phys.Vec3;
+
+/**
+ * A bottled brew (Alchemy tab, "Three brews, one job each"). Flasks are drunk for a charge and refill from kills;
+ * draughts are drunk once (tolerance-limited) or thrown when finished as splash or lingering; coatings are rubbed
+ * on the weapon held in the other hand, one coating per weapon.
+ */
+public class BrewItem extends Item {
+    private static final int FLASK_DRINK_TICKS = 24;
+    private static final int DRAUGHT_DRINK_TICKS = 32;
+
+    private final BrewKind kind;
+
+    public BrewItem(BrewKind kind, Properties props) {
+        super(props);
+        this.kind = kind;
+    }
+
+    public BrewKind kind() { return kind; }
+
+    public static AlchemyComponents.Brew brew(ItemStack stack) { return stack.get(AlchemyRegistry.BREW.get()); }
+
+    @Override
+    public InteractionResultHolder<ItemStack> use(Level level, Player player, InteractionHand hand) {
+        ItemStack stack = player.getItemInHand(hand);
+        AlchemyComponents.Brew brew = brew(stack);
+        if (brew == null) return InteractionResultHolder.pass(stack);
+        AlchemyFinish.Stats stats = AlchemyFinish.stats(brew.finishList(), false);
+        switch (kind) {
+            case FLASK -> {
+                if (brew.charges() <= 0) {
+                    player.displayClientMessage(Component.translatable("exile_core.alchemy.flask_empty"), true);
+                    return InteractionResultHolder.fail(stack);
+                }
+            }
+            case DRAUGHT -> {
+                if (stats.thrown()) {
+                    if (player instanceof ServerPlayer sp) throwBrew(sp, brew, stats);
+                    consume(player, stack);
+                    return InteractionResultHolder.sidedSuccess(stack, level.isClientSide());
+                }
+                if (player instanceof ServerPlayer sp) {
+                    int lvl = ExileXp.of(sp).level(Skill.ALCHEMY);
+                    int used = AlchemyEffects.data(sp).toleranceUsed(level.getGameTime());
+                    if (!AlchemySkill.canDrink(used, lvl, !stats.countsTolerance())) {
+                        sp.displayClientMessage(Component.translatable("exile_core.alchemy.tolerance",
+                                AlchemySkill.tolerance(lvl)), true);
+                        return InteractionResultHolder.fail(stack);
+                    }
+                }
+            }
+            case COATING -> {
+                InteractionHand other = hand == InteractionHand.MAIN_HAND ? InteractionHand.OFF_HAND : InteractionHand.MAIN_HAND;
+                ItemStack weapon = player.getItemInHand(other);
+                if (!coatable(weapon)) {
+                    player.displayClientMessage(Component.translatable("exile_core.alchemy.coating_needs_weapon"), true);
+                    return InteractionResultHolder.fail(stack);
+                }
+                if (!level.isClientSide()) {
+                    AlchemyComponents.BrewEffect e = brew.effects().get(0);
+                    AlchemyTables.EffectSpec spec = AlchemyTables.effect(e.id());
+                    int hits = AlchemyPotency.hits(spec == null ? 20 : spec.hits(), e.grade(), stats.hitsMult(), AlchemyEffects.CFG);
+                    weapon.set(AlchemyRegistry.COATING.get(), new AlchemyComponents.Coating(e.id(), e.grade(), hits, hits));
+                    level.playSound(null, player.blockPosition(), SoundEvents.HONEY_BLOCK_SLIDE, SoundSource.PLAYERS, 0.8f, 1.2f);
+                }
+                consume(player, stack);
+                return InteractionResultHolder.sidedSuccess(stack, level.isClientSide());
+            }
+        }
+        player.startUsingItem(hand);
+        return InteractionResultHolder.consume(stack);
+    }
+
+    static boolean coatable(ItemStack weapon) {
+        return !weapon.isEmpty() && (weapon.isDamageableItem() || weapon.is(ItemTags.ARROWS))
+                && !(weapon.getItem() instanceof BrewItem);
+    }
+
+    @Override
+    public ItemStack finishUsingItem(ItemStack stack, Level level, LivingEntity entity) {
+        AlchemyComponents.Brew brew = brew(stack);
+        if (brew == null) return stack;
+        if (!level.isClientSide()) AlchemyEffects.apply(entity, brew, false);
+        level.playSound(null, entity.blockPosition(), SoundEvents.GENERIC_DRINK, SoundSource.PLAYERS, 0.6f, 1.0f);
+        if (kind == BrewKind.FLASK) {
+            stack.set(AlchemyRegistry.BREW.get(), brew.withCharges(brew.charges() - 1));
+            return stack;
+        }
+        if (entity instanceof Player p && p.getAbilities().instabuild) return stack;
+        stack.shrink(1);
+        if (stack.isEmpty()) return new ItemStack(Items.GLASS_BOTTLE);
+        if (entity instanceof Player p && !p.getInventory().add(new ItemStack(Items.GLASS_BOTTLE))) p.drop(new ItemStack(Items.GLASS_BOTTLE), false);
+        return stack;
+    }
+
+    private static void consume(Player player, ItemStack stack) {
+        if (player.getAbilities().instabuild) return;
+        stack.shrink(1);
+        ItemStack bottle = new ItemStack(Items.GLASS_BOTTLE);
+        if (!player.getInventory().add(bottle)) player.drop(bottle, false);
+    }
+
+    /** Splash hits everyone in a small area; lingering leaves a cloud (Alchemy tab, finishing). */
+    static void throwBrew(ServerPlayer player, AlchemyComponents.Brew brew, AlchemyFinish.Stats stats) {
+        ServerLevel level = player.serverLevel();
+        HitResult hit = player.pick(AlchemyEffects.THROW_RANGE, 0, false);
+        Vec3 at = hit.getLocation();
+        double r = AlchemyEffects.SPLASH_RADIUS * stats.radiusMult();
+        level.sendParticles(ParticleTypes.SPLASH, at.x, at.y + 0.2, at.z, 30, r / 2, 0.2, r / 2, 0.1);
+        level.playSound(null, at.x, at.y, at.z, SoundEvents.SPLASH_POTION_BREAK, SoundSource.PLAYERS, 1f, 1f);
+        if (stats.lingering()) {
+            List<MobEffectInstance> effects = new ArrayList<>();
+            for (AlchemyComponents.BrewEffect e : brew.effects()) {
+                AlchemyTables.EffectSpec spec = AlchemyTables.effect(e.id());
+                if (spec == null || spec.mobEffect() == null) continue;
+                int ticks = AlchemyPotency.durationTicks(Math.max(1, spec.seconds()), stats.durationMult(), brew.masterwork(), AlchemyEffects.CFG);
+                AlchemyEffects.mobEffect(spec.mobEffect()).ifPresent(h -> effects.add(
+                        new MobEffectInstance(h, ticks, AlchemyPotency.amplifier(e.grade(), stats.strengthMult()) + spec.amplifierBonus())));
+            }
+            if (!effects.isEmpty()) {
+                AreaEffectCloud cloud = new AreaEffectCloud(level, at.x, at.y, at.z);
+                cloud.setOwner(player);
+                cloud.setRadius((float) r);
+                cloud.setDuration((int) (stats.cloudSeconds() * 20));
+                cloud.setPotionContents(new PotionContents(Optional.empty(), Optional.empty(), effects));
+                level.addFreshEntity(cloud);
+                return;
+            }
+        }
+        for (LivingEntity e : level.getEntitiesOfClass(LivingEntity.class, new AABB(at, at).inflate(r))) {
+            AlchemyEffects.apply(e, brew, true);
+        }
+    }
+
+    @Override
+    public int getUseDuration(ItemStack stack, LivingEntity entity) {
+        AlchemyComponents.Brew brew = brew(stack);
+        double mult = brew == null ? 1 : AlchemyFinish.stats(brew.finishList(), false).drinkTimeMult();
+        return (int) Math.round((kind == BrewKind.FLASK ? FLASK_DRINK_TICKS : DRAUGHT_DRINK_TICKS) * mult);
+    }
+
+    @Override
+    public UseAnim getUseAnimation(ItemStack stack) { return UseAnim.DRINK; }
+
+    @Override
+    public Component getName(ItemStack stack) {
+        AlchemyComponents.Brew brew = brew(stack);
+        if (brew == null || brew.effects().isEmpty()) return super.getName(stack);
+        Component name = Component.translatable("exile_core.alchemy.effect." + brew.effects().get(0).id());
+        if (brew.effects().size() > 1) name = Component.translatable("exile_core.alchemy.name_more", name, brew.effects().size() - 1);
+        if (brew.masterwork()) name = Component.translatable("exile_core.alchemy.masterwork", name);
+        return name;
+    }
+
+    @Override
+    public void appendHoverText(ItemStack stack, TooltipContext ctx, List<Component> lines, TooltipFlag flag) {
+        AlchemyComponents.Brew brew = brew(stack);
+        if (brew == null) return;
+        for (AlchemyComponents.BrewEffect e : brew.effects()) {
+            lines.add(Component.translatable("exile_core.alchemy.effect_line",
+                    Component.translatable("exile_core.alchemy.effect." + e.id()), roman(e.grade())).withStyle(ChatFormatting.BLUE));
+            lines.add(Component.translatable("exile_core.alchemy.effect." + e.id() + ".desc").withStyle(ChatFormatting.GRAY));
+        }
+        if (kind == BrewKind.FLASK) {
+            lines.add(Component.translatable("exile_core.alchemy.charges", brew.charges(), brew.maxCharges()).withStyle(ChatFormatting.GOLD));
+        }
+        for (String f : brew.finishes()) {
+            lines.add(Component.translatable("exile_core.alchemy.finish." + f).withStyle(ChatFormatting.DARK_AQUA));
+        }
+    }
+
+    @Override
+    public boolean isBarVisible(ItemStack stack) { return kind == BrewKind.FLASK && brew(stack) != null; }
+
+    @Override
+    public int getBarWidth(ItemStack stack) {
+        AlchemyComponents.Brew brew = brew(stack);
+        if (brew == null || brew.maxCharges() <= 0) return 0;
+        return Mth.clamp(Math.round(13f * brew.charges() / brew.maxCharges()), 0, 13);
+    }
+
+    @Override
+    public int getBarColor(ItemStack stack) { return 0xD04040; }
+
+    static String roman(int g) {
+        return switch (g) {
+            case 1 -> "I";
+            case 2 -> "II";
+            case 3 -> "III";
+            case 4 -> "IV";
+            case 5 -> "V";
+            default -> Integer.toString(g);
+        };
+    }
+
+    /** Tint for the liquid layer: by kind, darkened for sludge. */
+    public static int tint(ItemStack stack) {
+        AlchemyComponents.Brew brew = brew(stack);
+        if (brew == null) return 0xFFFFFFFF;
+        if (brew.sludge()) return 0xFF4A5A2A;
+        return switch (brew.brewKind()) {
+            case FLASK -> 0xFFD04040;
+            case DRAUGHT -> 0xFF40A0E0;
+            case COATING -> 0xFFE0A030;
+        };
+    }
+}
