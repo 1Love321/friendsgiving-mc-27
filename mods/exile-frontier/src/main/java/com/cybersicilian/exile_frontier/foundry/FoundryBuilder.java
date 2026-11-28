@@ -429,7 +429,7 @@ public final class FoundryBuilder {
         // Ingot stacks and scrap.
         for (int[] p : new int[][]{{-9, -5}, {9, 5}, {-9, 5}, {9, -5}}) {
             set(p[0], f + 1, p[1], Blocks.WAXED_EXPOSED_COPPER);
-            set(p[0], f + 2, p[1], Blocks.HEAVY_CORE);
+            set(p[0], f + 2, p[1], Blocks.WAXED_EXPOSED_CUT_COPPER_SLAB);
         }
     }
 
