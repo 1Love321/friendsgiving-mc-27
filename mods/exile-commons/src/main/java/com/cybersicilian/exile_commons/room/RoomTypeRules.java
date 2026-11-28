@@ -1,5 +1,7 @@
 package com.cybersicilian.exile_commons.room;
 
+import com.cybersicilian.exile.rules.RoomSummary;
+
 import java.util.ArrayList;
 import java.util.Comparator;
 import java.util.EnumMap;

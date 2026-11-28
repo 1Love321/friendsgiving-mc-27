@@ -2,9 +2,9 @@ package com.cybersicilian.exile_commons;
 
 import static org.junit.jupiter.api.Assertions.*;
 
-import com.cybersicilian.exile_commons.room.JudgeService;
+import com.cybersicilian.exile.rules.JudgeService;
 import com.cybersicilian.exile_commons.room.RoomJudge;
-import com.cybersicilian.exile_commons.room.RoomSummary;
+import com.cybersicilian.exile.rules.RoomSummary;
 import com.cybersicilian.exile_commons.room.RoomType;
 import com.cybersicilian.exile_commons.room.RoomTypeRules;
 import java.util.Map;
