@@ -1,7 +1,6 @@
 {
+  "replace": false,
   "values": {
-    "exile_core:rot": {
-      "chance": 1.0
-    }
+    "minecraft:chorus_flower": { "chance": 0.65 }
   }
 }

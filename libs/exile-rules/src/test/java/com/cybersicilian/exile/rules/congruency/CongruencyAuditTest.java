@@ -44,4 +44,21 @@ class CongruencyAuditTest {
         assertTrue(CongruencyAudit.audit("tiny", Map.of("a", Set.of("x"), "b", Set.of()), List.of()).isEmpty());
         assertTrue(CongruencyAudit.audit("f", f, Set.of("x"), List.of(), 0.6).isEmpty());
     }
+
+    @Test
+    void exceptionsMatchByGlob() {
+        assertTrue(CongruencyAudit.glob("*", "anything"));
+        assertTrue(CongruencyAudit.glob("minecraft:*crimson*", "minecraft:stripped_crimson_hyphae"));
+        assertFalse(CongruencyAudit.glob("minecraft:*crimson*", "minecraft:oak_log"));
+        assertTrue(CongruencyAudit.glob("block_tag:minecraft:incorrect_for_*", "block_tag:minecraft:incorrect_for_gold_tool"));
+        assertTrue(CongruencyAudit.glob("a*b*c", "aXbYc"));
+        assertFalse(CongruencyAudit.glob("a*b*c", "aXcYb"));
+        assertFalse(CongruencyAudit.glob("ab*ba", "aba"));
+        Map<String, Set<String>> logs = Map.of("a", WOOD, "b", WOOD, "c", WOOD, "d", WOOD,
+                "minecraft:warped_hyphae", Set.of("skill_xp:logging", "recipe_in:create:cutting", "recipe_in:minecraft:crafting_shapeless"));
+        var fuel = new CongruencyAudit.Exception("*", "minecraft:*warped*", "fuel", "Nether wood does not burn");
+        var tag = new CongruencyAudit.Exception("logs", "minecraft:*warped*", "tag:*_that_burn", "Nether wood does not burn");
+        assertEquals(1, CongruencyAudit.audit("logs", logs, List.of(fuel)).size());
+        assertTrue(CongruencyAudit.audit("logs", logs, List.of(fuel, tag)).isEmpty());
+    }
 }

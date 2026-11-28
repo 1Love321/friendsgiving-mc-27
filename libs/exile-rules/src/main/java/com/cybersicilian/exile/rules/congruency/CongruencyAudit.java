@@ -26,15 +26,41 @@ public final class CongruencyAudit {
     /** One missing trait. {@code share} is how many siblings have it (0..1). */
     public record Gap(String family, String member, String trait, double share) {}
 
-    /** A documented exception: {@code member} may lack {@code trait} ("*" for any trait) in {@code family} ("*" any). */
+    /**
+     * A documented exception: {@code member} may lack {@code trait} in {@code family}. Each of the three is a glob,
+     * where {@code *} matches any run of characters ("*" alone matches anything, "minecraft:*crimson*" every
+     * crimson block, "block_tag:minecraft:incorrect_for_*" every tool-tier tag).
+     */
     public record Exception(String family, String member, String trait, String reason) {
         public Exception {
             if (reason == null || reason.isBlank()) throw new IllegalArgumentException("an exception needs its reason");
         }
 
         boolean covers(String f, String m, String t) {
-            return (family.equals("*") || family.equals(f)) && member.equals(m) && (trait.equals("*") || trait.equals(t));
+            return glob(family, f) && glob(member, m) && glob(trait, t);
         }
+    }
+
+    /** {@code *} matches any run of characters; everything else is literal. */
+    static boolean glob(String pattern, String s) {
+        if (pattern.equals("*")) return true;
+        if (pattern.indexOf('*') < 0) return pattern.equals(s);
+        String[] parts = pattern.split("\\*", -1);
+        int at = 0;
+        for (int i = 0; i < parts.length; i++) {
+            String part = parts[i];
+            if (i == 0) {
+                if (!s.startsWith(part)) return false;
+                at = part.length();
+            } else if (i == parts.length - 1) {
+                return s.length() - part.length() >= at && s.endsWith(part);
+            } else {
+                int k = s.indexOf(part, at);
+                if (k < 0) return false;
+                at = k + part.length();
+            }
+        }
+        return true;
     }
 
     /**

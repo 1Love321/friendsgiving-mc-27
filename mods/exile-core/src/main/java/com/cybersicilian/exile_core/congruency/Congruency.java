@@ -29,6 +29,7 @@ import net.minecraft.world.item.crafting.RecipeHolder;
 import net.minecraft.world.item.crafting.RecipeType;
 import net.minecraft.world.level.block.ComposterBlock;
 import net.neoforged.fml.loading.FMLPaths;
+import net.neoforged.neoforge.registries.datamaps.builtin.NeoForgeDataMaps;
 
 /**
  * The congruency audit over the live game (Ian, 28 Nov 2026: every piece works with every system its siblings work
@@ -67,7 +68,9 @@ public final class Congruency {
         holder.tags().forEach(k -> t.add("item_tag:" + k.location()));
         ItemStack stack = new ItemStack(item);
         if (stack.getBurnTime(RecipeType.SMELTING) > 0) t.add("fuel");
-        if (ComposterBlock.COMPOSTABLES.containsKey(item)) t.add("compost");
+        // The NeoForge data map is the composter's authority; the vanilla map is only its seed.
+        if (item.builtInRegistryHolder().getData(NeoForgeDataMaps.COMPOSTABLES) != null
+                || ComposterBlock.COMPOSTABLES.containsKey(item)) t.add("compost");
         if (stack.getFoodProperties(null) != null) t.add("edible");
         if (FoodTable.INSTANCE.forStack(stack, null) != null) t.add("food_table");
         if (item instanceof BlockItem bi) {
