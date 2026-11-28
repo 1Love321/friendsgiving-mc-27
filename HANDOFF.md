@@ -22,7 +22,7 @@ Friendsgiving 2027 is a Minecraft Java Forge mod and compatibility project inten
 `src/` contains the initial mod, `build.gradle` pins Forge; the private repository is https://github.com/cybersicilian/friendsgiving-mc-27. The local project is `~/Documents/Projects/friendsgiving-mc-27`.
 
 ## Current state — 2026-11-28
-A minimal starter was adapted from the Forge MDK for Minecraft 26.3 and Forge 66.1.9. The starter built successfully with a temporary Temurin Java 25 runtime using `./gradlew build`; no tests were present. A development-client launch began downloading game assets but was not yet verified. Modlab registration and an installed Minecraft launcher were not verified.
+A minimal starter was adapted from the Forge MDK for Minecraft 26.3 and Forge 66.1.9. The starter built successfully with a temporary Temurin Java 25 runtime using `./gradlew build`; no tests were present. The development client downloaded assets and identified the Friendsgiving mod, but crashed before opening a window: SDL reported `No available video device`. See `run/crash-reports/crash-2026-11-28_12.42.02-client.txt` locally; retry in an interactive graphical session. Modlab registration and an installed Minecraft launcher were not verified.
 
 ## Triage
 - Agents, medium: [#1](https://github.com/cybersicilian/friendsgiving-mc-27/issues/1) — establish Java 25, locate or install Minecraft, register Modlab, build and run the client.
@@ -34,7 +34,7 @@ Install Java 25; use `./gradlew build` and `./gradlew runClient`. No publishing 
 - [#1](https://github.com/cybersicilian/friendsgiving-mc-27/issues/1): complete and verify setup.
 
 ## Known issues and gotchas
-A temporary Java 25 runtime at `/private/tmp/friendsgiving-jdk25/Contents/Home` was used for the build; this is not a durable installation. A Minecraft launcher installation has not been found. Composite CLI access was hanging; Modlab does not list a Minecraft-specific template. Do not claim the project has been registered or launched without checking.
+A temporary Java 25 runtime at `/private/tmp/friendsgiving-jdk25/Contents/Home` was used for the build; this is not a durable installation. A Minecraft launcher installation has not been found. The development client created the Minecraft assets cache but failed before rendering because SDL reported no available video device. Composite CLI access was hanging; Modlab does not list a Minecraft-specific template. Do not claim the project has been registered or launched without checking.
 
 ## Decisions
 Target the latest stable Minecraft Java and matching latest Forge requested by Ian; use a neutral initial mod ID until features are chosen. Retain the MDK license file; the project mod metadata currently says All Rights Reserved.
