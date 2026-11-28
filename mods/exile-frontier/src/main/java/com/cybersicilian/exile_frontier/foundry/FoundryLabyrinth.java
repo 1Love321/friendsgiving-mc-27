@@ -169,7 +169,13 @@ final class FoundryLabyrinth {
             }
         }
         BlockPos[] descentPoints = null;
-        for (Room r : rooms.values()) {
+        List<Room> order = new ArrayList<>(rooms.values());
+        order.remove(descent); // dressed last, so no neighbour's cobweb or barrel lands in the chamber
+        order.add(descent);
+        for (Room r : order) {
+            if (r == descent) {
+                clearClutter(r);
+            }
             pillars(r);
             switch (r.kind) {
                 case PLAIN -> plain(r);
@@ -724,6 +730,20 @@ final class FoundryLabyrinth {
         for (int[] g : gaps) {
             level.setBlock(new BlockPos(g[0], g[1], g[2]), FrontierRegistries.CAST_LOCK.get().defaultBlockState(),
                     Block.UPDATE_CLIENTS);
+        }
+    }
+
+    /** Takes out anything an overlapping neighbour's dressing left inside a room. */
+    private void clearClutter(Room r) {
+        for (int x = r.cx - r.hx; x <= r.cx + r.hx; x++) {
+            for (int z = r.cz - r.hz; z <= r.cz + r.hz; z++) {
+                for (int y = r.f + 1; y <= r.f + r.h; y++) {
+                    BlockPos p = new BlockPos(x, y, z);
+                    if (!level.getBlockState(p).isAir() && !level.getBlockState(p).is(Blocks.LADDER)) {
+                        b.set(x, y, z, Blocks.AIR);
+                    }
+                }
+            }
         }
     }
 

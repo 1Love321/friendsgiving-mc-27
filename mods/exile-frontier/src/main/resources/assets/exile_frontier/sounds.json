@@ -34,7 +34,7 @@
         "pitch": 0.5
       },
       {
-        "name": "minecraft:block/beacon/power_select",
+        "name": "minecraft:block/beacon/activate",
         "pitch": 0.8,
         "volume": 0.6
       }

@@ -104,6 +104,13 @@ public class CryopodBlockEntity extends BlockEntity {
         if (t == 0) {
             level.playSound(null, pos, FrontierRegistries.CRYOPOD_HISS.get(), SoundSource.BLOCKS, 1.0F, 1.0F);
         }
+        if (t == 3 && pod.sleeper != null) {
+            // A fresh login can land with the client's own view angle; face the sleeper out of the door again.
+            ServerPlayer sleeper = server.getServer().getPlayerList().getPlayer(pod.sleeper);
+            if (sleeper != null && sleeper.blockPosition().equals(pos)) {
+                sleeper.teleportTo(server, pos.getX() + 0.5, pos.getY() + 0.07, pos.getZ() + 0.5, out.toYRot(), 8.0F);
+            }
+        }
         if (t < UNSEAL && t % 4 == 0) {
             // Frost creeping on the glass.
             server.sendParticles(ParticleTypes.SNOWFLAKE, fx, pos.getY() + 1.0, fz, 3, 0.25, 0.6, 0.25, 0.0);

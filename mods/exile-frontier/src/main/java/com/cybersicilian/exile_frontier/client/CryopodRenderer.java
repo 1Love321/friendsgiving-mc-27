@@ -90,7 +90,7 @@ public class CryopodRenderer implements BlockEntityRenderer<CryopodBlockEntity> 
         // The panel is the front face of the top cap, 30-32 px up, at z = 0 (north).
         pose.translate(0.5, 31.0 / 16.0, -0.005);
         pose.mulPose(Axis.YP.rotationDegrees(180.0F));
-        float scale = 1.0F / 160.0F;
+        float scale = 1.0F / 100.0F;
         pose.scale(scale, -scale, scale);
         float x = -font.width(line) / 2.0F;
         font.drawInBatch(line, x, -font.lineHeight / 2.0F, PANEL_COLOUR, false, pose.last().pose(), buffers,
