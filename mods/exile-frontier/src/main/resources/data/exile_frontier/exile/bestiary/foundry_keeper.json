@@ -1,0 +1,40 @@
+{
+  "entity": "exile_frontier:foundry_keeper",
+  "act": 4,
+  "kind": "boss",
+  "habitat": [
+    "exile_frontier:sunken_foundry"
+  ],
+  "lore": "exile_frontier.bestiary.foundry_keeper.lore",
+  "tiers": [
+    {
+      "kills": 1,
+      "reveals": [
+        "name",
+        "lore",
+        "habitat"
+      ]
+    },
+    {
+      "kills": 5,
+      "exploration": 20,
+      "reveals": [
+        "drops",
+        "health"
+      ]
+    },
+    {
+      "kills": 15,
+      "exploration": 40,
+      "reveals": [
+        "weaknesses",
+        "behaviour"
+      ]
+    }
+  ],
+  "weaknesses": [
+    "blunt",
+    "cold"
+  ],
+  "behaviour": "exile_frontier.bestiary.foundry_keeper.behaviour"
+}

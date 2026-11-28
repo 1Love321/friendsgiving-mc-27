@@ -1,0 +1,170 @@
+package com.cybersicilian.exile_core.skills;
+
+import com.cybersicilian.exile.rules.Background;
+import com.cybersicilian.exile.rules.Feats;
+import com.cybersicilian.exile.rules.Perks;
+import com.cybersicilian.exile.rules.Skill;
+import com.cybersicilian.exile_core.ExileCore;
+import com.google.gson.Gson;
+import com.google.gson.JsonElement;
+import com.google.gson.JsonObject;
+import java.util.ArrayList;
+import java.util.EnumMap;
+import java.util.LinkedHashMap;
+import java.util.List;
+import java.util.Map;
+import java.util.Optional;
+import net.minecraft.resources.ResourceLocation;
+import net.minecraft.server.packs.resources.ResourceManager;
+import net.minecraft.server.packs.resources.SimpleJsonResourceReloadListener;
+import net.minecraft.util.profiling.ProfilerFiller;
+
+/**
+ * The skills table (Skills and perks tab), from {@code data/<ns>/exile/skills/<skill>.json}: each skill's flat bonuses
+ * at 99, fixed unlocks and perk constellation (a free root plus three branches of five nodes at 15, 30, 50, 70, 90;
+ * a branch's first node needs the root, each later one the node before it). Node ids are {@code <skill>.<node>}.
+ * Backgrounds come from {@code data/<ns>/exile/backgrounds/*.json} and feats from {@code data/<ns>/exile/feats/*.json}.
+ * {@code tools/skills/gen_skills.py} writes the skills, backgrounds and feats files from the design tab.
+ */
+public final class SkillTable {
+    public record Unlock(int level, String text) {}
+
+    public record Def(Skill skill, String trainedBy, String stations, Map<String, Double> bonuses,
+                      Map<String, String> bonusText, List<Unlock> unlocks, Perks.Constellation constellation) {}
+
+    public static final Skills SKILLS = new Skills();
+    public static final Backgrounds BACKGROUNDS = new Backgrounds();
+    public static final FeatList FEATS = new FeatList();
+
+    private static final Map<Skill, Def> DEFS = new EnumMap<>(Skill.class);
+    private static final Map<String, Background> BG = new LinkedHashMap<>();
+    private static final Map<String, Feats.Feat> FEAT_MAP = new LinkedHashMap<>();
+
+    private SkillTable() {}
+
+    public static Optional<Def> def(Skill s) { return Optional.ofNullable(DEFS.get(s)); }
+
+    public static Optional<Perks.Constellation> constellation(Skill s) { return def(s).map(Def::constellation); }
+
+    public static Optional<Perks.Node> node(String id) {
+        int dot = id.indexOf('.');
+        if (dot < 0) return Optional.empty();
+        return Skill.byId(id.substring(0, dot)).flatMap(SkillTable::constellation).flatMap(c -> c.node(id));
+    }
+
+    /** The level-99 figure for a stat such as "mining.dig_speed", or 0 when unknown. */
+    public static double at99(String stat) {
+        int dot = stat.indexOf('.');
+        if (dot < 0) return 0;
+        return Skill.byId(stat.substring(0, dot)).flatMap(SkillTable::def)
+                .map(d -> d.bonuses().getOrDefault(stat, 0.0)).orElse(0.0);
+    }
+
+    public static Map<String, Background> backgrounds() { return BG; }
+
+    /** The feats list by id, in table order. */
+    public static Map<String, Feats.Feat> feats() { return FEAT_MAP; }
+
+    public static final class Skills extends SimpleJsonResourceReloadListener {
+        private Skills() { super(new Gson(), "exile/skills"); }
+
+        @Override
+        protected void apply(Map<ResourceLocation, JsonElement> files, ResourceManager rm, ProfilerFiller profiler) {
+            DEFS.clear();
+            files.forEach((file, json) -> {
+                try {
+                    Def d = parse(json.getAsJsonObject());
+                    DEFS.put(d.skill(), d);
+                } catch (RuntimeException ex) {
+                    ExileCore.LOGGER.error("Bad skill file {}: {}", file, ex.getMessage());
+                }
+            });
+            for (Skill s : Skill.values()) if (!DEFS.containsKey(s)) ExileCore.LOGGER.error("Skill {} has no skills table entry", s.id());
+            ExileCore.LOGGER.info("Exile Core: {} skills, {} perk nodes", DEFS.size(),
+                    DEFS.values().stream().mapToInt(d -> d.constellation().nodes().size()).sum());
+        }
+
+        static Def parse(JsonObject o) {
+            Skill skill = Skill.byId(o.get("skill").getAsString()).orElseThrow(() -> new IllegalArgumentException("unknown skill"));
+            Map<String, Double> bonuses = new LinkedHashMap<>();
+            Map<String, String> bonusText = new LinkedHashMap<>();
+            for (JsonElement e : o.getAsJsonArray("bonuses")) {
+                JsonObject b = e.getAsJsonObject();
+                bonuses.put(b.get("stat").getAsString(), b.get("at99").getAsDouble());
+                bonusText.put(b.get("stat").getAsString(), b.get("text").getAsString());
+            }
+            List<Unlock> unlocks = new ArrayList<>();
+            for (JsonElement e : o.getAsJsonArray("unlocks")) {
+                JsonObject u = e.getAsJsonObject();
+                unlocks.add(new Unlock(u.get("level").getAsInt(), u.get("text").getAsString()));
+            }
+            List<Perks.Node> nodes = new ArrayList<>();
+            JsonObject root = o.getAsJsonObject("root");
+            Perks.Node rootNode = Perks.Constellation.root(skill, root.get("name").getAsString(), root.get("text").getAsString());
+            nodes.add(rootNode);
+            for (JsonElement be : o.getAsJsonArray("branches")) {
+                JsonObject b = be.getAsJsonObject();
+                String branch = b.get("id").getAsString();
+                String previous = rootNode.id();
+                for (JsonElement ne : b.getAsJsonArray("nodes")) {
+                    JsonObject n = ne.getAsJsonObject();
+                    String id = skill.id() + "." + n.get("id").getAsString();
+                    int level = n.get("level").getAsInt();
+                    String requires = n.has("requires") ? skill.id() + "." + n.get("requires").getAsString() : previous;
+                    nodes.add(new Perks.Node(id, skill, n.get("name").getAsString(), n.get("text").getAsString(), branch,
+                            requires, level, level >= 90));
+                    previous = id;
+                }
+            }
+            return new Def(skill, str(o, "trained_by"), str(o, "stations"), bonuses, bonusText, unlocks,
+                    new Perks.Constellation(skill, nodes));
+        }
+
+        private static String str(JsonObject o, String k) { return o.has(k) ? o.get(k).getAsString() : ""; }
+    }
+
+    public static final class Backgrounds extends SimpleJsonResourceReloadListener {
+        private Backgrounds() { super(new Gson(), "exile/backgrounds"); }
+
+        @Override
+        protected void apply(Map<ResourceLocation, JsonElement> files, ResourceManager rm, ProfilerFiller profiler) {
+            BG.clear();
+            files.forEach((file, json) -> {
+                try {
+                    for (JsonElement e : json.getAsJsonObject().getAsJsonArray("backgrounds")) {
+                        JsonObject b = e.getAsJsonObject();
+                        List<Skill> head = new ArrayList<>();
+                        for (JsonElement s : b.getAsJsonArray("head_start")) head.add(Skill.byId(s.getAsString()).orElseThrow());
+                        BG.put(b.get("id").getAsString(), new Background(b.get("id").getAsString(), b.get("name").getAsString(),
+                                head, b.get("trait").getAsString(), b.get("trait_text").getAsString(),
+                                b.get("flaw").getAsString(), b.get("flaw_text").getAsString()));
+                    }
+                } catch (RuntimeException ex) {
+                    ExileCore.LOGGER.error("Bad backgrounds file {}: {}", file, ex.getMessage());
+                }
+            });
+        }
+    }
+
+    /** {@code data/<ns>/exile/feats/*.json}: {@code {"feats": [{"id", "name", "text"}]}}. */
+    public static final class FeatList extends SimpleJsonResourceReloadListener {
+        private FeatList() { super(new Gson(), "exile/feats"); }
+
+        @Override
+        protected void apply(Map<ResourceLocation, JsonElement> files, ResourceManager rm, ProfilerFiller profiler) {
+            FEAT_MAP.clear();
+            files.forEach((file, json) -> {
+                try {
+                    for (JsonElement e : json.getAsJsonObject().getAsJsonArray("feats")) {
+                        JsonObject f = e.getAsJsonObject();
+                        String id = f.get("id").getAsString();
+                        FEAT_MAP.put(id, new Feats.Feat(id, f.get("name").getAsString(), f.get("text").getAsString()));
+                    }
+                } catch (RuntimeException ex) {
+                    ExileCore.LOGGER.error("Bad feats file {}: {}", file, ex.getMessage());
+                }
+            });
+            ExileCore.LOGGER.info("Exile Core: {} feats", FEAT_MAP.size());
+        }
+    }
+}

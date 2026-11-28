@@ -1,0 +1,9 @@
+{
+  "skill": "mining",
+  "entries": {
+    "#c:ores/thorium": {
+      "xp": 50,
+      "calories": 6
+    }
+  }
+}

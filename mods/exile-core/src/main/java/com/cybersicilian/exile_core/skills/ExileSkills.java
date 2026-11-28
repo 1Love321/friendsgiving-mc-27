@@ -1,0 +1,37 @@
+package com.cybersicilian.exile_core.skills;
+
+import com.cybersicilian.exile.rules.Progress;
+import com.cybersicilian.exile.rules.Skill;
+import com.cybersicilian.exile_core.data.ExileXp;
+import net.minecraft.server.level.ServerPlayer;
+
+/**
+ * The skills API every system and mod reads: levels, flat bonuses, perks, feats. Writing XP goes only through
+ * {@link ExileXp#award}; this class never awards.
+ */
+public final class ExileSkills {
+    private ExileSkills() {}
+
+    public static Progress progress(ServerPlayer p) { return ExileXp.of(p).progress(); }
+
+    public static int level(ServerPlayer p, Skill s) { return progress(p).level(s); }
+
+    /**
+     * A flat bonus, e.g. {@code bonus(p, "mining.dig_speed")} is 0.5 at Mining 99 (+50%). The level alone sets it.
+     * Stats are listed in each skill's table file.
+     */
+    public static double bonus(ServerPlayer p, String stat) {
+        int dot = stat.indexOf('.');
+        Skill s = dot < 0 ? null : Skill.byId(stat.substring(0, dot)).orElse(null);
+        if (s == null) return 0;
+        return SkillTable.at99(stat) * progress(p).flatBonusScale(s);
+    }
+
+    /** Whether the player has taken a perk node, e.g. "mining.tap_test". */
+    public static boolean has(ServerPlayer p, String nodeId) { return progress(p).has(nodeId); }
+
+    /** Whether the player has taken a feat, e.g. "night_eyes". */
+    public static boolean hasFeat(ServerPlayer p, String featId) { return progress(p).hasFeat(featId); }
+
+    public static int ringCap(ServerPlayer p, Skill s) { return progress(p).ringCap(s); }
+}

@@ -1,0 +1,17 @@
+{
+  "skill": "farming",
+  "entries": {
+    "#farmersdelight:wild_crops": {
+      "xp": 2,
+      "calories": 1
+    },
+    "farmersdelight:brown_mushroom_colony": {
+      "xp": 4,
+      "calories": 1
+    },
+    "farmersdelight:red_mushroom_colony": {
+      "xp": 4,
+      "calories": 1
+    }
+  }
+}

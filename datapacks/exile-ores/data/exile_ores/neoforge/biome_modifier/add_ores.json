@@ -1,0 +1,14 @@
+{
+  "type": "neoforge:add_features",
+  "biomes": "#minecraft:is_overworld",
+  "features": [
+    "exile_ores:coal",
+    "exile_ores:copper",
+    "exile_ores:iron",
+    "exile_ores:redstone",
+    "exile_ores:gold",
+    "exile_ores:lapis",
+    "exile_ores:diamond"
+  ],
+  "step": "underground_ores"
+}

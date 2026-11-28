@@ -1,0 +1,116 @@
+{
+  "supplementaries:item_shelf": {
+    "category": "shelf",
+    "value": 2,
+    "room": "any",
+    "act": 0
+  },
+  "supplementaries:book_pile": {
+    "category": "decor",
+    "value": 1,
+    "room": "study",
+    "act": 0
+  },
+  "supplementaries:book_pile_horizontal": {
+    "category": "decor",
+    "value": 1,
+    "room": "study",
+    "act": 0
+  },
+  "supplementaries:jar": {
+    "category": "decor",
+    "value": 1,
+    "room": "any",
+    "act": 0
+  },
+  "supplementaries:pedestal": {
+    "category": "decor",
+    "value": 1,
+    "room": "any",
+    "act": 0
+  },
+  "supplementaries:flower_box": {
+    "category": "decor",
+    "value": 1,
+    "room": "any",
+    "act": 0
+  },
+  "supplementaries:planter": {
+    "category": "decor",
+    "value": 1,
+    "room": "any",
+    "act": 0
+  },
+  "supplementaries:goblet": {
+    "category": "decor",
+    "value": 1,
+    "room": "any",
+    "act": 0
+  },
+  "supplementaries:clock_block": {
+    "category": "decor",
+    "value": 3,
+    "room": "any",
+    "act": 1
+  },
+  "supplementaries:hourglass": {
+    "category": "decor",
+    "value": 3,
+    "room": "any",
+    "act": 1
+  },
+  "supplementaries:statue": {
+    "category": "decor",
+    "value": 3,
+    "room": "any",
+    "act": 1
+  },
+  "supplementaries:notice_board": {
+    "category": "desk",
+    "value": 3,
+    "room": "study",
+    "act": 1
+  },
+  "supplementaries:blackboard": {
+    "category": "desk",
+    "value": 3,
+    "room": "study",
+    "act": 1
+  },
+  "supplementaries:doormat": {
+    "category": "rug",
+    "value": 1,
+    "room": "any",
+    "act": 0
+  },
+  "supplementaries:sconce": {
+    "category": "lamp",
+    "value": 2,
+    "room": "any",
+    "act": 0
+  },
+  "supplementaries:sconce_soul": {
+    "category": "lamp",
+    "value": 2,
+    "room": "any",
+    "act": 0
+  },
+  "supplementaries:candelabra": {
+    "category": "lamp",
+    "value": 2,
+    "room": "any",
+    "act": 0
+  },
+  "supplementaries:candelabra_silver": {
+    "category": "lamp",
+    "value": 2,
+    "room": "any",
+    "act": 0
+  },
+  "supplementaries:candle_holder": {
+    "category": "lamp",
+    "value": 2,
+    "room": "any",
+    "act": 0
+  }
+}
