@@ -11,6 +11,7 @@
     "#c:ores/lapis": { "xp": 20, "calories": 5 },
     "#c:ores/diamond": { "xp": 60, "calories": 6 },
     "#c:ores/emerald": { "xp": 60, "calories": 6 },
+    "#c:ores/quartz": { "xp": 20, "calories": 5 },
     "minecraft:ancient_debris": { "xp": 120, "calories": 8 },
     "#minecraft:logs": { "skill": "logging", "xp": 4, "calories": 3 },
     "#minecraft:crops": { "skill": "farming", "xp": 3, "calories": 1 }
