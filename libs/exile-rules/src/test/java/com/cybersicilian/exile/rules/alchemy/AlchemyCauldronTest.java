@@ -1,0 +1,348 @@
+package com.cybersicilian.exile.rules.alchemy;
+
+import static org.junit.jupiter.api.Assertions.*;
+
+import java.util.List;
+import java.util.Map;
+import java.util.Set;
+import org.junit.jupiter.api.Test;
+
+class AlchemyCauldronTest {
+    static final AlchemyConfig CFG = AlchemyConfig.DEFAULTS;
+
+    /** Ten-unit water map: a draught node due north at 5, a flask node due east at 5, a curdle to the south-west. */
+    static final AlchemyMap WATER = new AlchemyMap("water", "water", 10, 10,
+            List.of(new AlchemyMap.Node("north_draught", BrewKind.DRAUGHT, new Vec2(0, 5), 1.0, null, 10),
+                    new AlchemyMap.Node("east_flask", BrewKind.FLASK, new Vec2(5, 0), 1.0, null, 8),
+                    new AlchemyMap.Node("north_far", BrewKind.DRAUGHT, new Vec2(0, 8), 1.0, null, 12),
+                    new AlchemyMap.Node("tensile", BrewKind.DRAUGHT, new Vec2(-5, 5), 1.0, "tensium", 30)),
+            List.of(new AlchemyMap.Curdle(new Vec2(-4, -4), 1.5)),
+            List.of());
+
+    static final AlchemyIngredient NORTH5 = new AlchemyIngredient("north5", List.of(AlchemyProperty.RESTORATIVE.leg(5)), null);
+    static final AlchemyIngredient EAST5 = new AlchemyIngredient("east5", List.of(AlchemyProperty.STIMULANT.leg(5)), null);
+    static final AlchemyIngredient NORTH3 = new AlchemyIngredient("north3", List.of(AlchemyProperty.RESTORATIVE.leg(3)), null);
+    static final AlchemyIngredient SOUTHWEST = new AlchemyIngredient("southwest",
+            List.of(AlchemyProperty.TOXIC.leg(4), AlchemyProperty.VOLATILE.leg(4)), null);
+    static final AlchemyIngredient TENSIUM = new AlchemyIngredient("tensium_reagent",
+            List.of(AlchemyProperty.VOLATILE.leg(5), AlchemyProperty.RESTORATIVE.leg(5)), "tensium");
+    static final Map<String, AlchemyIngredient> ALL = Map.of("north5", NORTH5, "east5", EAST5, "north3", NORTH3,
+            "southwest", SOUTHWEST, "tensium_reagent", TENSIUM);
+
+    static AlchemyCauldron fresh(int level) { return new AlchemyCauldron(WATER, CFG, AlchemySkill.Brewer.of(level)); }
+
+    static void stirAll(AlchemyCauldron c) {
+        for (int i = 0; i < 100 && c.stir() == AlchemyCauldron.StirOutcome.MOVED; i++) { }
+    }
+
+    static void heatFull(AlchemyCauldron c) {
+        for (int i = 0; i < CFG.heatPumps(); i++) c.heat();
+    }
+
+    @Test
+    void markerStartsAtCentreAndFollowsTheIngredientPath() {
+        AlchemyCauldron c = fresh(1);
+        assertEquals(Vec2.ZERO, c.marker());
+        c.add(NORTH5, 1);
+        assertEquals(1, c.pendingPath().size());
+        assertEquals(AlchemyCauldron.StirOutcome.MOVED, c.stir());
+        assertTrue(c.marker().near(new Vec2(0, 1), 1e-9));
+        stirAll(c);
+        assertTrue(c.marker().near(new Vec2(0, 5), 1e-9));
+        assertTrue(c.pendingPath().isEmpty());
+        assertEquals(AlchemyCauldron.StirOutcome.NO_PATH, c.stir());
+    }
+
+    @Test
+    void pathsQueueOneAfterAnother() {
+        AlchemyCauldron c = fresh(1);
+        c.add(NORTH5, 1);
+        c.add(EAST5, 1);
+        assertEquals(new Vec2(5, 5), c.pendingPath().get(1));
+        c.stir(7);
+        assertTrue(c.marker().near(new Vec2(2, 5), 1e-9), "stir crosses from one path into the next");
+    }
+
+    @Test
+    void grindingLengthensThePath() {
+        AlchemyCauldron unground = fresh(1);
+        unground.add(NORTH5, 0);
+        stirAll(unground);
+        assertEquals(5 * CFG.ungroundScale(), unground.marker().y(), 1e-9);
+        assertEquals(1.0, AlchemyIngredient.scaleFor(1, CFG), 1e-9);
+        assertEquals(1.0, AlchemyIngredient.grindOnce(0.9, CFG), 1e-9);
+        assertEquals(0.25, AlchemyIngredient.grindOnce(0, CFG), 1e-9);
+    }
+
+    @Test
+    void heatingOnANodeBrewsItsEffect() {
+        AlchemyCauldron c = fresh(1);
+        c.add(NORTH5, 1);
+        stirAll(c);
+        assertEquals(AlchemyCauldron.HeatOutcome.HEATING, c.heat().outcome());
+        assertEquals(AlchemyCauldron.HeatOutcome.HEATING, c.heat().outcome());
+        AlchemyCauldron.HeatResult r = c.heat();
+        assertEquals(AlchemyCauldron.HeatOutcome.BREWED, r.outcome());
+        assertEquals("north_draught", r.nodeId());
+        AlchemyBrew brew = c.result().orElseThrow();
+        assertEquals(BrewKind.DRAUGHT, brew.kind());
+        assertEquals(3, brew.effects().get(0).grade(), "dead centre is grade III");
+        assertEquals(1.0, brew.effects().get(0).accuracy(), 1e-9);
+        assertFalse(brew.masterwork(), "masterwork needs Alchemy 99");
+        assertEquals(AlchemyCauldron.HeatOutcome.NOTHING, c.heat().outcome(), "a node brews once");
+    }
+
+    @Test
+    void heatingOffANodeDoesNothingAndLosesHeat() {
+        AlchemyCauldron c = fresh(1);
+        c.add(NORTH3, 1);
+        stirAll(c);
+        assertEquals(AlchemyCauldron.HeatOutcome.NOTHING, c.heat().outcome());
+        assertTrue(c.result().isEmpty(), "nothing brewed is still plain base");
+    }
+
+    @Test
+    void strengthFallsWithDistance() {
+        AlchemyCauldron c = fresh(1);
+        c.add(NORTH5, 1);
+        c.add(EAST5, (0.5 - CFG.ungroundScale()) / (1 - CFG.ungroundScale())); // 2.5 east
+        stirAll(c);
+        // Too far: 2.5 from the node with radius 1
+        assertEquals(AlchemyCauldron.HeatOutcome.NOTHING, c.heat().outcome());
+
+        AlchemyCauldron near = fresh(1);
+        near.add(new AlchemyIngredient("n", List.of(new Vec2(0.7, 5)), null), 1);
+        stirAll(near);
+        heatFull(near);
+        AlchemyBrew.Effect e = near.result().orElseThrow().effects().get(0);
+        assertEquals(0.3, e.accuracy(), 1e-9);
+        assertEquals(1, e.grade(), "landing at the edge is grade I");
+    }
+
+    @Test
+    void wideCatchAtThirtyReachesFartherButGradesByTheBaseRadius() {
+        AlchemyIngredient off = new AlchemyIngredient("off", List.of(new Vec2(1.2, 5)), null);
+        AlchemyCauldron low = fresh(29);
+        low.add(off, 1);
+        stirAll(low);
+        heatFull(low);
+        assertTrue(low.result().isEmpty(), "1.2 away misses a radius-1 node");
+
+        AlchemyCauldron high = fresh(30);
+        high.add(off, 1);
+        stirAll(high);
+        heatFull(high);
+        AlchemyBrew.Effect e = high.result().orElseThrow().effects().get(0);
+        assertEquals(0.0, e.accuracy(), 1e-9);
+        assertEquals(1, e.grade());
+    }
+
+    @Test
+    void levelSixtyAddsAGradeAndNinetyNineMakesMasterworks() {
+        AlchemyCauldron c = new AlchemyCauldron(WATER, CFG, AlchemySkill.Brewer.of(99));
+        c.add(NORTH5, 1);
+        stirAll(c);
+        heatFull(c);
+        AlchemyBrew b = c.result().orElseThrow();
+        assertEquals(4, b.effects().get(0).grade());
+        assertTrue(b.masterwork());
+    }
+
+    @Test
+    void upToThreeEffectsInTurnAndOnlyOneKind() {
+        AlchemyCauldron c = fresh(70);
+        c.add(NORTH5, 1);
+        stirAll(c);
+        heatFull(c);
+        c.add(NORTH3, 1);
+        stirAll(c);
+        heatFull(c);
+        assertEquals(2, c.landings().size());
+        // Walk to the flask node: a draught brew can't take a flask effect.
+        for (int i = 0; i < 20; i++) c.ladle();
+        assertEquals(Vec2.ZERO, c.marker());
+        c.add(EAST5, 1);
+        stirAll(c);
+        assertEquals(AlchemyCauldron.HeatOutcome.NOTHING, c.heat().outcome());
+        assertEquals(BrewKind.DRAUGHT, c.result().orElseThrow().kind());
+    }
+
+    @Test
+    void effectCapIsThreeOrFourWithCompoundLore() {
+        AlchemyMap dense = new AlchemyMap("d", "water", 10, 10,
+                List.of(node("a", 0, 1), node("b", 0, 2), node("c", 0, 3), node("d", 0, 4)), List.of(), List.of());
+        AlchemyIngredient up1 = new AlchemyIngredient("up1", List.of(new Vec2(0, 1)), null);
+        for (boolean lore : new boolean[] {false, true}) {
+            AlchemyCauldron c = new AlchemyCauldron(dense, CFG, new AlchemySkill.Brewer(1, false, false, lore));
+            for (int i = 0; i < 4; i++) {
+                c.add(up1, 1);
+                stirAll(c);
+                heatFull(c);
+            }
+            assertEquals(lore ? 4 : 3, c.landings().size());
+        }
+    }
+
+    static AlchemyMap.Node node(String id, double x, double y) {
+        return new AlchemyMap.Node(id, BrewKind.DRAUGHT, new Vec2(x, y), 0.4, null, 5);
+    }
+
+    @Test
+    void crossingACurdlePatchSpoilsToSludge() {
+        AlchemyCauldron c = fresh(1);
+        c.add(SOUTHWEST, 1);
+        stirAll(c);
+        assertTrue(c.isSludge());
+        assertTrue(WATER.inCurdle(c.marker()) || c.marker().distance(new Vec2(-4, -4)) <= 1.5 + 1e-9);
+        assertEquals(AlchemyCauldron.StirOutcome.SLUDGE, c.stir());
+        assertFalse(c.add(NORTH5, 1));
+        AlchemyBrew b = c.result().orElseThrow();
+        assertTrue(b.sludge());
+        assertEquals(AlchemyBrew.SLUDGE_ID, b.effects().get(0).id());
+    }
+
+    @Test
+    void sludgeEffectIsSeededAndNeverACoating() {
+        AlchemyMap.Node a = AlchemyBrew.sludgeEffect(WATER, 42);
+        assertEquals(a, AlchemyBrew.sludgeEffect(WATER, 42));
+        for (long s = 0; s < 50; s++) assertNotEquals(BrewKind.COATING, AlchemyBrew.sludgeEffect(WATER, s).kind());
+    }
+
+    @Test
+    void ladlePullsMarkerAndPathTowardTheCentre() {
+        AlchemyCauldron c = fresh(1);
+        c.add(NORTH5, 1);
+        c.add(EAST5, 1);
+        c.stir(5);
+        c.ladle();
+        assertTrue(c.marker().near(new Vec2(0, 4), 1e-9));
+        assertTrue(c.pendingPath().get(0).near(new Vec2(5, 4), 1e-9), "the queued path moves with the marker");
+        AlchemyCauldron centre = fresh(1);
+        assertEquals(AlchemyCauldron.StirOutcome.NO_PATH, centre.ladle());
+    }
+
+    @Test
+    void saltTurnsMarkerAndPathClockwise() {
+        AlchemyCauldron c = fresh(1);
+        c.add(NORTH5, 1);
+        c.add(NORTH3, 1);
+        c.stir(5);
+        assertTrue(c.previewSalt(90).near(new Vec2(5, 0), 1e-9));
+        c.salt("sea_salt", 90);
+        assertTrue(c.marker().near(new Vec2(5, 0), 1e-9), "north turned 90 clockwise is east");
+        assertTrue(c.pendingPath().get(0).near(new Vec2(8, 0), 1e-9));
+        heatFull(c);
+        assertEquals(BrewKind.FLASK, c.result().orElseThrow().kind());
+    }
+
+    @Test
+    void saltThroughACurdleSpoils() {
+        AlchemyCauldron c = fresh(1);
+        c.add(SOUTHWEST, 0); // ends short of the patch
+        stirAll(c);
+        assertFalse(c.isSludge());
+        // Marker at (-1.4,-1.4) unground; walk it out so the arc sweeps the patch at radius ~5.66
+        AlchemyCauldron far = fresh(1);
+        far.add(new AlchemyIngredient("e", List.of(new Vec2(5.66, 0)), null), 1);
+        stirAll(far);
+        far.salt("rock_salt", 180);
+        assertTrue(far.isSludge(), "a half turn from east sweeps through the south-west patch");
+    }
+
+    @Test
+    void markerStopsAtTheMapEdge() {
+        AlchemyCauldron c = fresh(1);
+        c.add(new AlchemyIngredient("long", List.of(new Vec2(0, 15)), null), 1);
+        AlchemyCauldron.StirOutcome last = null;
+        for (int i = 0; i < 30; i++) last = c.stir();
+        assertEquals(AlchemyCauldron.StirOutcome.AT_EDGE, last);
+        assertEquals(10, c.marker().length(), 1e-9);
+        c.ladle();
+        assertEquals(9, c.marker().y(), 1e-9);
+    }
+
+    @Test
+    void farNodesNeedTheirElementsReagent() {
+        AlchemyIngredient toTensile = new AlchemyIngredient("plain",
+                List.of(AlchemyProperty.VOLATILE.leg(5), AlchemyProperty.RESTORATIVE.leg(5)), null);
+        AlchemyCauldron without = fresh(70);
+        without.add(toTensile, 1);
+        stirAll(without);
+        heatFull(without);
+        assertTrue(without.result().isEmpty());
+
+        AlchemyCauldron with = fresh(70);
+        with.add(TENSIUM, 1);
+        stirAll(with);
+        heatFull(with);
+        assertEquals("tensile", with.result().orElseThrow().effects().get(0).id());
+        assertEquals(Set.of("tensium"), with.elements());
+    }
+
+    @Test
+    void replayingTheStepsRebuildsTheSameBrew() {
+        AlchemyCauldron c = fresh(45);
+        c.add(NORTH5, 0.75);
+        c.add(EAST5, 0.5);
+        c.stir();
+        c.stir();
+        c.salt("sea_salt", 15);
+        stirAll(c);
+        c.ladle();
+        c.heat();
+        c.add(NORTH5, 1);
+        stirAll(c);
+        heatFull(c);
+        AlchemyCauldron r = AlchemyCauldron.replay(WATER, CFG, c.brewer(),
+                AlchemyStep.decodeAll(AlchemyStep.encodeAll(c.steps())), ALL::get);
+        assertEquals(c.marker(), r.marker());
+        assertEquals(c.landings(), r.landings());
+        assertEquals(c.result(), r.result());
+        assertEquals(c.steps(), r.steps());
+    }
+
+    @Test
+    void stepsRoundTripThroughText() {
+        List<AlchemyStep> steps = List.of(new AlchemyStep.Add("exile_core:sunwort", 0.75), new AlchemyStep.Stir(0.5),
+                new AlchemyStep.Ladle(), new AlchemyStep.Salt("sea_salt", -15), new AlchemyStep.Heat());
+        assertEquals(steps, AlchemyStep.decodeAll(AlchemyStep.encodeAll(steps)));
+        assertEquals("add:exile_core:sunwort:0.75", steps.get(0).encode());
+        assertThrows(IllegalArgumentException.class, () -> AlchemyStep.decode("pour"));
+    }
+
+    @Test
+    void recipeCardRepeatsTheBrew() {
+        AlchemyCauldron c = fresh(1);
+        c.add(NORTH5, 1);
+        c.add(NORTH5, 0);
+        stirAll(c);
+        c.ladle();
+        c.ladle();
+        heatFull(c);
+        AlchemyRecipeCard card = AlchemyRecipeCard.of(c).orElseThrow();
+        assertEquals(List.of("north_draught"), card.effectIds());
+        assertEquals(Map.of("north5", 2), card.ingredients());
+        AlchemyCauldron again = card.repeat(WATER, CFG, AlchemySkill.Brewer.of(1), ALL::get);
+        assertEquals(c.result(), again.result());
+
+        AlchemyMap other = new AlchemyMap("tincture", "tincture", 16, 16, List.of(), List.of(), List.of());
+        assertThrows(IllegalArgumentException.class, () -> card.repeat(other, CFG, AlchemySkill.Brewer.of(1), ALL::get));
+    }
+
+    @Test
+    void sludgeMakesNoRecipeCard() {
+        AlchemyCauldron c = fresh(1);
+        c.add(SOUTHWEST, 1);
+        stirAll(c);
+        assertTrue(AlchemyRecipeCard.of(c).isEmpty());
+        assertTrue(AlchemyRecipeCard.of(fresh(1)).isEmpty());
+    }
+
+    @Test
+    void steadyPaddleStirsInFinerSteps() {
+        AlchemyCauldron c = new AlchemyCauldron(WATER, CFG, new AlchemySkill.Brewer(1, true, false, false));
+        c.add(NORTH5, 1);
+        c.stir();
+        assertEquals(CFG.fineStirStep(), c.marker().y(), 1e-9);
+    }
+}

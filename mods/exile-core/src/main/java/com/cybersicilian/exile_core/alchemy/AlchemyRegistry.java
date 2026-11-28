@@ -1,0 +1,104 @@
+package com.cybersicilian.exile_core.alchemy;
+
+import com.cybersicilian.exile.rules.alchemy.BrewKind;
+import com.cybersicilian.exile_core.ExileCore;
+import com.mojang.serialization.Codec;
+import java.util.function.Supplier;
+import net.minecraft.core.component.DataComponentType;
+import net.minecraft.core.registries.Registries;
+import net.minecraft.network.codec.ByteBufCodecs;
+import net.minecraft.world.item.BlockItem;
+import net.minecraft.world.item.Item;
+import net.minecraft.world.level.block.SoundType;
+import net.minecraft.world.level.block.entity.BlockEntityType;
+import net.minecraft.world.level.block.state.BlockBehaviour;
+import net.minecraft.world.level.material.MapColor;
+import net.neoforged.bus.api.IEventBus;
+import net.neoforged.neoforge.attachment.AttachmentType;
+import net.neoforged.neoforge.registries.DeferredBlock;
+import net.neoforged.neoforge.registries.DeferredHolder;
+import net.neoforged.neoforge.registries.DeferredItem;
+import net.neoforged.neoforge.registries.DeferredRegister;
+import net.neoforged.neoforge.registries.NeoForgeRegistries;
+
+/** Blocks, items, block entities, data components and the attachment of the alchemy system (Alchemy tab). */
+public final class AlchemyRegistry {
+    private AlchemyRegistry() {}
+
+    public static final DeferredRegister.Blocks BLOCKS = DeferredRegister.createBlocks(ExileCore.MODID);
+    public static final DeferredRegister.Items ITEMS = DeferredRegister.createItems(ExileCore.MODID);
+    public static final DeferredRegister<BlockEntityType<?>> BLOCK_ENTITIES =
+            DeferredRegister.create(Registries.BLOCK_ENTITY_TYPE, ExileCore.MODID);
+    public static final DeferredRegister.DataComponents COMPONENTS =
+            DeferredRegister.createDataComponents(Registries.DATA_COMPONENT_TYPE, ExileCore.MODID);
+    public static final DeferredRegister<AttachmentType<?>> ATTACHMENTS =
+            DeferredRegister.create(NeoForgeRegistries.ATTACHMENT_TYPES, ExileCore.MODID);
+
+    // --- data components ---
+    public static final DeferredHolder<DataComponentType<?>, DataComponentType<AlchemyComponents.Brew>> BREW =
+            COMPONENTS.registerComponentType("alchemy_brew",
+                    b -> b.persistent(AlchemyComponents.Brew.CODEC).networkSynchronized(AlchemyComponents.Brew.STREAM));
+    public static final DeferredHolder<DataComponentType<?>, DataComponentType<AlchemyComponents.Coating>> COATING =
+            COMPONENTS.registerComponentType("alchemy_coating",
+                    b -> b.persistent(AlchemyComponents.Coating.CODEC).networkSynchronized(AlchemyComponents.Coating.STREAM));
+    public static final DeferredHolder<DataComponentType<?>, DataComponentType<AlchemyComponents.Card>> CARD =
+            COMPONENTS.registerComponentType("alchemy_card",
+                    b -> b.persistent(AlchemyComponents.Card.CODEC).networkSynchronized(AlchemyComponents.Card.STREAM));
+    /** How finely an ingredient is ground, 0 to 1. */
+    public static final DeferredHolder<DataComponentType<?>, DataComponentType<Float>> GRIND =
+            COMPONENTS.registerComponentType("alchemy_grind",
+                    b -> b.persistent(Codec.floatRange(0f, 1f)).networkSynchronized(ByteBufCodecs.FLOAT));
+
+    // --- blocks ---
+    public static final DeferredBlock<AlchemistCauldronBlock> CAULDRON = BLOCKS.registerBlock("alchemist_cauldron",
+            AlchemistCauldronBlock::new, BlockBehaviour.Properties.of().mapColor(MapColor.STONE)
+                    .requiresCorrectToolForDrops().strength(2.0f).sound(SoundType.METAL).noOcclusion());
+    public static final DeferredBlock<AlchemyBenchBlock> BENCH = BLOCKS.registerBlock("alchemy_bench",
+            AlchemyBenchBlock::new, BlockBehaviour.Properties.of().mapColor(MapColor.WOOD)
+                    .strength(2.5f).sound(SoundType.WOOD));
+
+    public static final Supplier<BlockEntityType<AlchemistCauldronBlockEntity>> CAULDRON_BE =
+            BLOCK_ENTITIES.register("alchemist_cauldron",
+                    () -> BlockEntityType.Builder.of(AlchemistCauldronBlockEntity::new, CAULDRON.get()).build(null));
+
+    // --- items ---
+    public static final DeferredItem<BlockItem> CAULDRON_ITEM = ITEMS.registerSimpleBlockItem(CAULDRON);
+    public static final DeferredItem<BlockItem> BENCH_ITEM = ITEMS.registerSimpleBlockItem(BENCH);
+
+    public static final DeferredItem<BrewItem> FLASK = ITEMS.register("flask",
+            () -> new BrewItem(BrewKind.FLASK, new Item.Properties().stacksTo(1)));
+    public static final DeferredItem<BrewItem> DRAUGHT = ITEMS.register("draught",
+            () -> new BrewItem(BrewKind.DRAUGHT, new Item.Properties().stacksTo(16)));
+    public static final DeferredItem<BrewItem> COATING_VIAL = ITEMS.register("coating",
+            () -> new BrewItem(BrewKind.COATING, new Item.Properties().stacksTo(16)));
+    public static final DeferredItem<RecipeCardItem> RECIPE_CARD = ITEMS.register("recipe_card",
+            () -> new RecipeCardItem(new Item.Properties().stacksTo(1)));
+
+    /** The rig (Alchemy tab): paddle stirs, ladle pulls toward the centre, bellows heat, mortar grinds. */
+    public static final DeferredItem<Item> PADDLE = ITEMS.registerSimpleItem("paddle", new Item.Properties().stacksTo(1));
+    public static final DeferredItem<Item> LADLE = ITEMS.registerSimpleItem("ladle", new Item.Properties().stacksTo(1));
+    public static final DeferredItem<Item> BELLOWS = ITEMS.registerSimpleItem("bellows", new Item.Properties().stacksTo(1));
+    public static final DeferredItem<MortarItem> MORTAR = ITEMS.register("mortar_and_pestle",
+            () -> new MortarItem(new Item.Properties().stacksTo(1)));
+    /** An empty flask body, cast in glass (placeholder until the smeltery casts it). */
+    public static final DeferredItem<Item> FLASK_BODY = ITEMS.registerSimpleItem("flask_body", new Item.Properties().stacksTo(16));
+
+    /** Salts (Materials tab chemistry); placeholders until the chemistry thread adds the real ones. */
+    public static final DeferredItem<Item> SEA_SALT = ITEMS.registerSimpleItem("sea_salt");
+    public static final DeferredItem<Item> ROCK_SALT = ITEMS.registerSimpleItem("rock_salt");
+    public static final DeferredItem<Item> SALTPETER = ITEMS.registerSimpleItem("saltpeter");
+    public static final DeferredItem<Item> ALUM = ITEMS.registerSimpleItem("alum");
+
+    // --- attachment ---
+    /** The player's alchemy: Ledger, used elements, active brews. Kept through death; active brews end at death. */
+    public static final Supplier<AttachmentType<AlchemyData>> DATA = ATTACHMENTS.register("alchemy",
+            () -> AttachmentType.serializable(AlchemyData::new).copyOnDeath().build());
+
+    static void register(IEventBus modBus) {
+        BLOCKS.register(modBus);
+        ITEMS.register(modBus);
+        BLOCK_ENTITIES.register(modBus);
+        COMPONENTS.register(modBus);
+        ATTACHMENTS.register(modBus);
+    }
+}

@@ -1,6 +1,7 @@
 {
   "replace": false,
   "values": [
-    "exile_core:cooks_table"
+    "exile_core:cooks_table",
+    "exile_core:alchemy_bench"
   ]
 }
