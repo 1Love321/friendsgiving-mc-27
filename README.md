@@ -3,7 +3,7 @@
 A Minecraft modpack for a friend group's Friendsgiving 2027 server, on **NeoForge 1.21.1** (NeoForge 21.1.267, Java 21).
 Its heart is our own ARPG progression mod, Exile Core, tied into a physical, Create-first tech ladder that ends at an
 original cosmic final boss. The living design lives in the
-[pack plan](https://claude.ai/artifact/7JJigxn1maUtEEhHH4Jtmo).
+[design document](https://claude.ai/artifact/Ujt8iJHEGp1DKJyh1uttep): a Design tab (acts, numbers, rules, style) and a What's in the pack tab (mods and glue).
 
 This repository is private and for the group's personal use only. Forks of third-party mods made for the pack are never
 published.
@@ -33,3 +33,7 @@ cd mods/exile-core && ../../gradlew runClient   # a dev client with that mod
 
 Install into a launcher instance with Modlab (Composite): add the instance as a folder, then Install each mod, which
 links its built jar into the instance's `mods/`.
+
+## Privacy
+
+Town room judging may send a few in-game views of a room (game render only, never stored) to the server's judge.

@@ -1,0 +1,63 @@
+package com.cybersicilian.exile_commons;
+
+import static org.junit.jupiter.api.Assertions.*;
+
+import com.cybersicilian.exile_commons.economy.Market;
+import com.cybersicilian.exile_commons.economy.Tier;
+import com.cybersicilian.exile_commons.town.Transport;
+import com.cybersicilian.exile_commons.town.Transport.Kind;
+import java.util.Set;
+import java.util.UUID;
+import org.junit.jupiter.api.Test;
+
+class TransportTest {
+    private static Transport.Ends ends(Tier tier, int act, boolean river, String... features) {
+        return new Transport.Ends(tier, Set.of(features), tier, Set.of(features), act, river);
+    }
+
+    @Test
+    void techAndTerrainPickTheKind() {
+        Transport.Link link = new Transport.Link(UUID.randomUUID(), UUID.randomUUID(), 600);
+        assertEquals(Kind.TRAIL, Transport.best(link, ends(Tier.HAMLET, 0, false)));
+        assertEquals(Kind.ROAD, Transport.best(link, ends(Tier.VILLAGE, 0, false)));
+        assertEquals(Kind.ROAD, Transport.best(link, ends(Tier.VILLAGE, 0, true)), "no docks, no boats");
+        assertEquals(Kind.RIVER, Transport.best(link, ends(Tier.VILLAGE, 0, true, "dock")));
+        assertEquals(Kind.RIVER, Transport.best(link, ends(Tier.TOWN, 2, true, "dock")), "rails wait for act 3");
+        assertEquals(Kind.RAIL, Transport.best(link, ends(Tier.TOWN, 3, false)));
+        assertEquals(Kind.RAIL, Transport.best(link, ends(Tier.CITY, 5, false)), "trains need stations");
+        assertEquals(Kind.TRAIN, Transport.best(link, ends(Tier.CITY, 5, false, "train_station")));
+        // The weaker town limits the link.
+        Transport.Ends mixed = new Transport.Ends(Tier.CITY, Set.of(), Tier.HAMLET, Set.of(), 8, false);
+        assertEquals(Kind.TRAIL, Transport.best(link, mixed));
+    }
+
+    @Test
+    void buildersLayARoadWithStoneAndItOpens() {
+        Transport.Link link = new Transport.Link(UUID.randomUUID(), UUID.randomUUID(), 100);
+        assertFalse(new Transport.Link(link.a, link.b, 500).inRange(), "too far for a trail");
+        Transport.plan(link, ends(Tier.VILLAGE, 0, false));
+        assertEquals(Kind.ROAD, link.building);
+        assertEquals(0, link.nextBlock());
+        Market m = new Market(0);
+        m.setStock("stone", 20); // enough for 40 blocks
+        assertEquals(40, Transport.build(link, 2, 1.0, m), 1e-9);
+        assertEquals(40, link.nextBlock());
+        assertEquals(0, Transport.build(link, 2, 1.0, m), "out of stone, work stops");
+        m.setStock("stone", 100);
+        Transport.build(link, 2, 1.0, m);
+        Transport.build(link, 2, 1.0, m);
+        assertEquals(Kind.ROAD, link.built);
+        assertNull(link.building);
+        assertEquals(-1, link.nextBlock());
+    }
+
+    @Test
+    void riversOpenAtOnceAndBetterLinksCarryMore() {
+        Transport.Link link = new Transport.Link(UUID.randomUUID(), UUID.randomUUID(), 900);
+        assertEquals(0, Transport.deliver(link, 10), "a trail doesn't reach 900 blocks");
+        Transport.plan(link, ends(Tier.VILLAGE, 0, true, "dock"));
+        assertEquals(Kind.RIVER, link.built);
+        assertNull(link.building);
+        assertEquals(48 * 0.95, Transport.deliver(link, 1_000), 1e-9);
+    }
+}

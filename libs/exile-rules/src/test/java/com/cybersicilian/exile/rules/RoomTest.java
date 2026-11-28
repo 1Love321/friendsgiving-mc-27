@@ -1,0 +1,100 @@
+package com.cybersicilian.exile.rules;
+
+import static org.junit.jupiter.api.Assertions.*;
+
+import java.util.HashMap;
+import java.util.List;
+import java.util.Map;
+import org.junit.jupiter.api.Test;
+
+class RoomTest {
+    /** A box room: walls on the shell of [0..w+1] x [0..h+1] x [0..d+1], open inside. */
+    static final class Box implements BlockGrid {
+        final int w, h, d;
+        final Map<Pos, Kind> overrides = new HashMap<>();
+        final Map<Pos, FurnitureSpec> furniture = new HashMap<>();
+        boolean openRoof;
+
+        Box(int w, int h, int d) { this.w = w; this.h = h; this.d = d; }
+
+        @Override
+        public Kind kind(int x, int y, int z) {
+            Kind o = overrides.get(new Pos(x, y, z));
+            if (o != null) return o;
+            boolean inside = x >= 1 && x <= w && y >= 1 && y <= h && z >= 1 && z <= d;
+            if (inside) return Kind.OPEN;
+            boolean shell = x >= 0 && x <= w + 1 && y >= 0 && y <= h + 1 && z >= 0 && z <= d + 1;
+            if (shell && !(openRoof && y == h + 1)) return Kind.WALL;
+            return Kind.OPEN; // outdoors
+        }
+
+        @Override
+        public FurnitureSpec furniture(int x, int y, int z) { return furniture.get(new Pos(x, y, z)); }
+    }
+
+    static final FurnitureSpec BED = new FurnitureSpec("bed", "bed", 6, "bedroom", 0);
+    static final FurnitureSpec CHAIR = new FurnitureSpec("chair", "seat", 3, "hall", 0);
+    static final FurnitureSpec TABLE = new FurnitureSpec("table", "table", 4, "hall", 0);
+    static final FurnitureSpec LAMP = new FurnitureSpec("lamp", "lamp", 2, "any", 1);
+
+    @Test
+    void enclosedRoomWithDoorBedAndLightIsValid() {
+        Box box = new Box(6, 3, 6);
+        box.overrides.put(new Pos(0, 1, 3), BlockGrid.Kind.DOOR);
+        box.overrides.put(new Pos(7, 2, 3), BlockGrid.Kind.WINDOW);
+        box.furniture.put(new Pos(2, 1, 2), BED);
+        RoomScan.Room room = RoomScan.scan(box, new Pos(1, 1, 3), RoomScan.DEFAULT_MAX_VOLUME);
+        assertTrue(room.enclosed());
+        assertEquals(6 * 3 * 6, room.volume());
+        assertEquals(36, room.floorArea());
+        assertEquals(1, room.doors().size());
+        assertTrue(HomeScore.valid(room));
+        assertTrue(HomeScore.roomScore(room, 0) > 0);
+    }
+
+    @Test
+    void roomOpenToTheSkyIsNotEnclosed() {
+        Box box = new Box(4, 3, 4);
+        box.openRoof = true;
+        box.overrides.put(new Pos(0, 1, 2), BlockGrid.Kind.DOOR);
+        RoomScan.Room room = RoomScan.scan(box, new Pos(1, 1, 2), 500);
+        assertFalse(room.enclosed());
+        assertFalse(HomeScore.valid(room));
+    }
+
+    @Test
+    void repeatedFurnitureHasDiminishingReturns() {
+        Box chairs = room(List.of(CHAIR, CHAIR, CHAIR, CHAIR, BED));
+        Box mixed = room(List.of(CHAIR, TABLE, LAMP, BED, CHAIR));
+        double sChairs = HomeScore.roomScore(RoomScan.scan(chairs, new Pos(1, 1, 3), 4096), 0);
+        double sMixed = HomeScore.roomScore(RoomScan.scan(mixed, new Pos(1, 1, 3), 4096), 0);
+        assertTrue(sMixed > sChairs, "variety should win: " + sMixed + " vs " + sChairs);
+    }
+
+    @Test
+    void garbageLowersTheScore() {
+        Box box = room(List.of(BED, TABLE, LAMP));
+        RoomScan.Room r = RoomScan.scan(box, new Pos(1, 1, 3), 4096);
+        assertTrue(HomeScore.roomScore(r, 3) < HomeScore.roomScore(r, 0));
+    }
+
+    @Test
+    void homeMultiplierRunsFromOneTowardThree() {
+        RulesConfig cfg = RulesConfig.DEFAULTS;
+        assertEquals(1.0, HomeScore.homeMultiplier(0, cfg));
+        assertEquals(2.0, HomeScore.homeMultiplier(cfg.homeHalfScore(), cfg), 1e-9);
+        assertTrue(HomeScore.homeMultiplier(1e9, cfg) < cfg.homeMax());
+        assertEquals(30.0, HomeScore.homeScore(List.of(10.0, 20.0, 5.0, 1.0)), 1e-9 + 7.5);
+        assertEquals(6.0, XpMultiplier.of(2.0, 3.0, cfg));
+        assertEquals(0.5, XpMultiplier.of(0.5, 1.0, cfg));
+    }
+
+    private static Box room(List<FurnitureSpec> pieces) {
+        Box box = new Box(6, 3, 6);
+        box.overrides.put(new Pos(0, 1, 3), BlockGrid.Kind.DOOR);
+        box.overrides.put(new Pos(3, 3, 3), BlockGrid.Kind.LIGHT);
+        int x = 2;
+        for (FurnitureSpec f : pieces) box.furniture.put(new Pos(x++, 1, 5), f);
+        return box;
+    }
+}

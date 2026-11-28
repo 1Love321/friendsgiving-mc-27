@@ -1,6 +1,8 @@
 package com.cybersicilian.exile_frontier.resident;
 
-import com.cybersicilian.exile_frontier.room.RoomSource;
+import com.cybersicilian.exile.rules.HomeScore;
+import com.cybersicilian.exile.rules.Pos;
+import com.cybersicilian.exile.rules.RoomScan;
 import java.util.ArrayList;
 import java.util.List;
 import net.minecraft.ChatFormatting;
@@ -31,12 +33,14 @@ public class HousingLedgerItem extends Item {
         }
         Player player = context.getPlayer();
         BlockPos inside = context.getClickedPos().relative(context.getClickedFace());
-        RoomSource.RoomCheck room = RoomSource.Active.get().check(level, inside);
+        RoomScan.Room room = ArrivalScheduler.scan(level, inside);
+        List<String> problems = HomeScore.bedroomProblems(room);
         TownData town = TownData.get(level.getServer());
 
         List<Long> anchorsInRoom = new ArrayList<>();
         for (Long anchor : town.rooms.keySet()) {
-            if (room.contains(BlockPos.of(anchor))) {
+            BlockPos a = BlockPos.of(anchor);
+            if (room.interior().contains(new Pos(a.getX(), a.getY(), a.getZ()))) {
                 anchorsInRoom.add(anchor);
             }
         }
@@ -48,9 +52,9 @@ public class HousingLedgerItem extends Item {
             return InteractionResult.SUCCESS;
         }
 
-        if (!room.valid()) {
+        if (!problems.isEmpty()) {
             MutableComponent message = Component.translatable("exile_frontier.ledger.unfit").withStyle(ChatFormatting.GOLD);
-            for (String problem : room.problems()) {
+            for (String problem : problems) {
                 message.append(Component.literal("\n - ").append(
                         Component.translatable("exile_frontier.room.problem." + problem)));
             }

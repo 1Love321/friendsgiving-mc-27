@@ -24,7 +24,7 @@
       "options": {
         "type": "minecraft:spore_blossom_air"
       },
-      "probability": 0.004
+      "probability": 0.008
     }
   },
   "features": [
@@ -80,6 +80,9 @@
     ],
     [
       "minecraft:glow_lichen",
+        "minecraft:patch_large_fern",
+      "exile_frontier:moss_floor",
+      "exile_frontier:azalea_grove",
       "minecraft:trees_sparse_jungle",
       "minecraft:flower_warm",
       "minecraft:patch_grass_jungle",
@@ -88,7 +91,10 @@
       "minecraft:patch_sugar_cane",
       "minecraft:patch_pumpkin",
       "minecraft:vines",
-      "minecraft:patch_melon_sparse"
+      "minecraft:patch_melon_sparse",
+      "exile_frontier:verdigris_boulder",
+      "exile_frontier:mossy_boulder",
+      "exile_frontier:flowering_azalea_patch"
     ],
     [
       "minecraft:freeze_top_layer"

@@ -1,0 +1,43 @@
+{
+  "block.cryopod.hiss": {
+    "subtitle": "subtitles.exile_frontier.block.cryopod.hiss",
+    "sounds": [
+      {
+        "name": "minecraft:random/fizz",
+        "pitch": 0.6,
+        "volume": 0.8
+      },
+      {
+        "name": "minecraft:block/beacon/deactivate",
+        "pitch": 0.7
+      }
+    ]
+  },
+  "block.cryopod.vent": {
+    "subtitle": "subtitles.exile_frontier.block.cryopod.vent",
+    "sounds": [
+      {
+        "name": "minecraft:random/fizz",
+        "pitch": 0.45
+      },
+      {
+        "name": "minecraft:random/fizz",
+        "pitch": 0.55
+      }
+    ]
+  },
+  "block.cryopod.unseal": {
+    "subtitle": "subtitles.exile_frontier.block.cryopod.unseal",
+    "sounds": [
+      {
+        "name": "minecraft:random/door_open",
+        "pitch": 0.5
+      },
+      {
+        "name": "minecraft:block/beacon/activate",
+        "pitch": 0.8,
+        "volume": 0.6
+      }
+    ]
+  }
+}

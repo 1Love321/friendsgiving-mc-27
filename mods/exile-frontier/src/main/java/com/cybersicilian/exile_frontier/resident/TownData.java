@@ -33,6 +33,17 @@ public final class TownData extends SavedData {
     long lastDay = -1;
     long lastArrivalDay = -1;
 
+    // The Sunken Foundry (built once, at the world's center) and the Descent.
+    private boolean foundryBuilt;
+    private long keeperPos;
+    private long descentPos;
+    private long netherLanding;
+    /** Keeper's Seal blocks still standing, broken when the Keeper falls. */
+    private final java.util.List<Long> seals = new java.util.ArrayList<>();
+    /** The Foundry's vertical extent, for its spawns. */
+    private int foundryTop;
+    private int foundryBottom;
+
     public static TownData get(MinecraftServer server) {
         return server.overworld().getDataStorage().computeIfAbsent(
                 new SavedData.Factory<>(TownData::new, TownData::load, null), NAME);
@@ -55,6 +66,58 @@ public final class TownData extends SavedData {
     public boolean isAway(String resident, long gameTime) {
         Long until = returnsAt.get(resident);
         return until != null && gameTime < until;
+    }
+
+    public boolean foundryBuilt() {
+        return foundryBuilt;
+    }
+
+    public void recordFoundry(BlockPos keeper, BlockPos descent) {
+        foundryBuilt = true;
+        keeperPos = keeper.asLong();
+        descentPos = descent.asLong();
+        setDirty();
+    }
+
+    public void recordSeals(java.util.List<BlockPos> positions, int top, int bottom) {
+        positions.forEach(p -> seals.add(p.asLong()));
+        foundryTop = top;
+        foundryBottom = bottom;
+        setDirty();
+    }
+
+    /** Returns and forgets the seal positions. */
+    public java.util.List<BlockPos> takeSeals() {
+        java.util.List<BlockPos> out = seals.stream().map(BlockPos::of).toList();
+        seals.clear();
+        setDirty();
+        return out;
+    }
+
+    public int foundryTop() {
+        return foundryTop;
+    }
+
+    public int foundryBottom() {
+        return foundryBottom;
+    }
+
+    public BlockPos keeperPos() {
+        return BlockPos.of(keeperPos);
+    }
+
+    public BlockPos descentPos() {
+        return BlockPos.of(descentPos);
+    }
+
+    /** Where the Descent lets you out in the Nether, or null before the landing is built. */
+    public BlockPos netherLanding() {
+        return netherLanding == 0L ? null : BlockPos.of(netherLanding);
+    }
+
+    public void recordNetherLanding(BlockPos landing) {
+        netherLanding = landing.asLong();
+        setDirty();
     }
 
     void addRoom(BlockPos anchor) {
@@ -98,6 +161,13 @@ public final class TownData extends SavedData {
         tag.put("Flags", flagTag);
         tag.putLong("LastDay", lastDay);
         tag.putLong("LastArrivalDay", lastArrivalDay);
+        tag.putBoolean("FoundryBuilt", foundryBuilt);
+        tag.putLong("KeeperPos", keeperPos);
+        tag.putLong("DescentPos", descentPos);
+        tag.putLong("NetherLanding", netherLanding);
+        tag.putLongArray("Seals", seals.stream().mapToLong(Long::longValue).toArray());
+        tag.putInt("FoundryTop", foundryTop);
+        tag.putInt("FoundryBottom", foundryBottom);
         return tag;
     }
 
@@ -121,6 +191,15 @@ public final class TownData extends SavedData {
         }
         data.lastDay = tag.getLong("LastDay");
         data.lastArrivalDay = tag.getLong("LastArrivalDay");
+        data.foundryBuilt = tag.getBoolean("FoundryBuilt");
+        data.keeperPos = tag.getLong("KeeperPos");
+        data.descentPos = tag.getLong("DescentPos");
+        data.netherLanding = tag.getLong("NetherLanding");
+        for (long seal : tag.getLongArray("Seals")) {
+            data.seals.add(seal);
+        }
+        data.foundryTop = tag.getInt("FoundryTop");
+        data.foundryBottom = tag.getInt("FoundryBottom");
         return data;
     }
 }

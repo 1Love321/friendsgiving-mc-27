@@ -1,7 +1,12 @@
 package com.cybersicilian.exile_frontier;
 
+import com.cybersicilian.exile_frontier.boss.FoundryKeeperEntity;
 import com.cybersicilian.exile_frontier.boss.TollingBellEntity;
 import com.cybersicilian.exile_frontier.boss.TollingRingEntity;
+import com.cybersicilian.exile_frontier.foundry.CryoWake;
+import com.cybersicilian.exile_frontier.foundry.FoundrySpawns;
+import com.cybersicilian.exile_frontier.foundry.FoundryStone;
+import com.cybersicilian.exile_frontier.foundry.FoundryWorld;
 import com.cybersicilian.exile_frontier.registry.FrontierRegistries;
 import com.cybersicilian.exile_frontier.resident.ArrivalScheduler;
 import com.cybersicilian.exile_frontier.resident.ResidentDefinitions;
@@ -36,6 +41,10 @@ public final class ExileFrontier {
         NeoForge.EVENT_BUS.addListener(this::reloadListeners);
         NeoForge.EVENT_BUS.register(ArrivalScheduler.class);
         NeoForge.EVENT_BUS.register(NetherPortalLockout.class);
+        NeoForge.EVENT_BUS.register(FoundryWorld.class);
+        NeoForge.EVENT_BUS.register(FoundrySpawns.class);
+        NeoForge.EVENT_BUS.register(FoundryStone.class);
+        NeoForge.EVENT_BUS.register(CryoWake.class);
     }
 
     public static ResourceLocation id(String path) {
@@ -46,6 +55,7 @@ public final class ExileFrontier {
         event.put(FrontierRegistries.RESIDENT.get(), ResidentEntity.createAttributes().build());
         event.put(FrontierRegistries.TOLLING_RING.get(), TollingRingEntity.createAttributes().build());
         event.put(FrontierRegistries.TOLLING_BELL.get(), TollingBellEntity.createAttributes().build());
+        event.put(FrontierRegistries.FOUNDRY_KEEPER.get(), FoundryKeeperEntity.createAttributes().build());
     }
 
     private void commonSetup(FMLCommonSetupEvent event) {

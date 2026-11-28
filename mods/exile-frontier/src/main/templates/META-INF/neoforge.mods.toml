@@ -27,11 +27,10 @@ Frontier biomes, and the Sunken Foundry at the world's center.
     ordering="NONE"
     side="BOTH"
 
-# Exile Core provides the shared room scanner, stats and skills. Optional until Core ships the scanner;
-# Frontier uses its stand-in meanwhile. Becomes required then.
+# Exile Core provides the one room rule and scanner, stats and skills.
 [[dependencies.${mod_id}]]
     modId="exile_core"
-    type="optional"
+    type="required"
     versionRange="*"
     ordering="AFTER"
     side="BOTH"

@@ -18,6 +18,11 @@ base {
 
 java.toolchain.languageVersion = JavaLanguageVersion.of(21)
 
+// The pack's pure rules (libs/exile-rules) compile into this jar, so the mod runs the tested code.
+sourceSets.main.java {
+    srcDir('../../libs/exile-rules/src/main/java')
+}
+
 sourceSets.main.resources {
     srcDir('src/generated/resources')
     exclude('src/generated/**/.cache')

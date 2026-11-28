@@ -1,0 +1,9 @@
+# exile-rules
+
+The Friendsgiving 2027 pack's game rules as plain Java, with no Minecraft classes: the skill XP curve, calories and the
+stomach, the meals x home multiplier, room scoring and the room flood fill, level scaling, rarity gates and coins.
+The numbers come from the design document's "Content design spec" (Design tab) and are the defaults of `RulesConfig`.
+
+Exile Core compiles these sources into its jar, so the mod and these tests run the same code.
+
+Test (needs only Maven Central): `cd libs/exile-rules && ../../gradlew test`

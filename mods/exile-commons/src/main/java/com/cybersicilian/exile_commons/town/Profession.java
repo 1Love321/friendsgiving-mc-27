@@ -1,0 +1,50 @@
+package com.cybersicilian.exile_commons.town;
+
+import com.cybersicilian.exile_commons.room.RoomType;
+import java.util.Map;
+
+/**
+ * A job. Townspeople take the one that pays best among those with a workplace in town.
+ *
+ * @param id        e.g. "farmer"
+ * @param workRoom  the room type that counts as its workplace
+ * @param product   commodity it makes
+ * @param output    units a level-1 worker makes per day at mood 50 (factor 1)
+ * @param inputs    commodity units used per unit made
+ * @param skill     the Exile Core skill it levels
+ */
+public record Profession(String id, RoomType workRoom, String product, double output, Map<String, Double> inputs,
+                         String skill) {
+    public static final int MAX_LEVEL = 99;
+
+    /** Output multiplier for a skill level: +2% a level, so level 99 makes about three times level 1. */
+    public static double levelFactor(int level) {
+        return 1.0 + 0.02 * (Math.max(1, Math.min(MAX_LEVEL, level)) - 1);
+    }
+
+    /** Exile Core's skill curve, shared with players' skills. */
+    public static long xpForLevel(int level) {
+        return com.cybersicilian.exile.rules.XpCurve.xpForLevel(level);
+    }
+
+    public static int levelForXp(long xp) {
+        return com.cybersicilian.exile.rules.XpCurve.levelForXp(xp);
+    }
+
+    public static Map<String, Profession> defaults() {
+        return Map.of(
+                "farmer", new Profession("farmer", RoomType.FARMHOUSE, "grain", 3.0, Map.of(), "farming"),
+                "herder", new Profession("herder", RoomType.FARMHOUSE, "meat", 1.5, Map.of("grain", 0.5), "farming"),
+                "fisher", new Profession("fisher", RoomType.FARMHOUSE, "fish", 1.5, Map.of(), "farming"),
+                "cook", new Profession("cook", RoomType.KITCHEN, "meals", 3.0,
+                        Map.of("grain", 0.5, "meat", 0.25), "cooking"),
+                "miner", new Profession("miner", RoomType.WORKSHOP, "ore", 2.0, Map.of("tools", 0.01), "mining"),
+                "smith", new Profession("smith", RoomType.WORKSHOP, "ingots", 1.0,
+                        Map.of("ore", 1.0, "fuel", 0.5), "smithing"),
+                "mechanic", new Profession("mechanic", RoomType.WORKSHOP, "create_parts", 0.5,
+                        Map.of("ingots", 1.0), "engineering"),
+                "builder", new Profession("builder", RoomType.WORKSHOP, "furniture", 0.5,
+                        Map.of("timber", 4.0), "construction"),
+                "scribe", new Profession("scribe", RoomType.STUDY, "paper", 2.0, Map.of("timber", 0.5), "arcana"));
+    }
+}

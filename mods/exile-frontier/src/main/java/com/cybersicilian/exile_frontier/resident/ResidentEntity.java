@@ -54,6 +54,8 @@ public class ResidentEntity extends AbstractVillager {
 
     @Nullable
     private BlockPos home;
+    /** Held in the Sunken Foundry (the Archivist, the Mechanist): doesn't move, can't be hurt, doesn't trade. */
+    private boolean bound;
 
     public ResidentEntity(EntityType<? extends ResidentEntity> type, Level level) {
         super(type, level);
@@ -96,6 +98,20 @@ public class ResidentEntity extends AbstractVillager {
         setHome(homePos);
     }
 
+    /** Places this specialist in the Foundry as a captive, before they can be freed and move to town. */
+    public void bind(ResourceLocation id, ResidentDefinition def) {
+        entityData.set(RESIDENT_ID, id.toString());
+        setCustomName(Component.literal(def.name()));
+        setCustomNameVisible(true);
+        bound = true;
+        setNoAi(true);
+        setInvulnerable(true);
+    }
+
+    public boolean isBound() {
+        return bound;
+    }
+
     public void setHome(BlockPos homePos) {
         home = homePos;
         restrictTo(homePos, HOME_RADIUS);
@@ -115,6 +131,12 @@ public class ResidentEntity extends AbstractVillager {
     public InteractionResult mobInteract(Player player, InteractionHand hand) {
         if (!isAlive() || isTrading() || isBaby()) {
             return super.mobInteract(player, hand);
+        }
+        if (bound) {
+            if (!level().isClientSide) {
+                com.cybersicilian.exile_frontier.foundry.BoundCaptives.interact(this, player);
+            }
+            return InteractionResult.sidedSuccess(level().isClientSide);
         }
         if (!level().isClientSide) {
             ResidentDefinition def = definition();
@@ -200,7 +222,7 @@ public class ResidentEntity extends AbstractVillager {
     @Override
     public void die(DamageSource source) {
         super.die(source);
-        if (level() instanceof ServerLevel server) {
+        if (!bound && level() instanceof ServerLevel server) {
             residentId().ifPresent(id -> TownData.get(server.getServer()).died(id.toString(), server.getGameTime()));
         }
     }
@@ -214,6 +236,7 @@ public class ResidentEntity extends AbstractVillager {
     public void addAdditionalSaveData(CompoundTag tag) {
         super.addAdditionalSaveData(tag);
         tag.putString("Resident", entityData.get(RESIDENT_ID));
+        tag.putBoolean("Bound", bound);
         if (home != null) {
             tag.putLong("Home", home.asLong());
         }
@@ -223,6 +246,7 @@ public class ResidentEntity extends AbstractVillager {
     public void readAdditionalSaveData(CompoundTag tag) {
         super.readAdditionalSaveData(tag);
         entityData.set(RESIDENT_ID, tag.getString("Resident"));
+        bound = tag.getBoolean("Bound");
         if (tag.contains("Home")) {
             setHome(BlockPos.of(tag.getLong("Home")));
         }
