@@ -8,8 +8,9 @@ installed by `tools/boot-test.sh` (packwiz-installer v0.5.14).
 
 **Result:** the server reached **Done in 40.9 s of server start, about 2 min 05 s from launch**, with every mod loaded
 **except Immersive Portals** (run 7, `BOOT_SKIP=immersive_portals`). With Immersive Portals in, the server does not boot
-(run 4, conflict 1 below). Run 9 (Immersive Portals in; Sable, Create Aeronautics and Create Cosmonautics set aside) is
-still running and is not recorded here yet.
+(run 4, conflict 1 below). Run 9 put Immersive Portals back and set aside Sable, Create Aeronautics and Create
+Cosmonautics. It also reached **Done** (27.0 s of server start, about 1 min 26 s from launch) with no Immersive
+Portals warnings, so **Immersive Portals and Create boot together**.
 
 ## Runs
 
@@ -23,7 +24,7 @@ still running and is not recorded here yet.
 | 6 | boot on port 25599 | crash creating the world: Distant Horizons -> Chunky on the server |
 | 7 | Distant Horizons client-only | **Done** |
 | 8 | Immersive Portals in; Sable and Aeronautics set aside | mod loading failed: Cosmonautics bundles `dimensional_sable` and `rocketnautics`, which need them |
-| 9 | as 8, Cosmonautics also set aside | in progress |
+| 9 | as 8, Cosmonautics also set aside | **Done**: Immersive Portals boots alongside Create |
 
 ## Fixes made
 
@@ -56,8 +57,8 @@ still running and is not recorded here yet.
 1. **Immersive Portals vs Sable (Create Aeronautics' physics library): the server will not boot with both.** Both
    `@Redirect` the same `Entity` collision call. Sable (priority 1100) applies first, and Immersive Portals'
    `imm_ptl.mixins.json:common.collision.MixinEntity` then fails its injection check, which is a critical mixin error.
-   This is not the Create conflict the roster expected: the blocker is Sable, not Create. Whether Immersive Portals
-   boots with Create itself is run 9's question. It needs a compat mixin (or a patched Immersive Portals) that
+   This is not the Create conflict the roster expected: run 9 shows Immersive Portals boots with Create, so the blocker
+   is Sable. Any Create-side portal problems (contraptions or trains through portals) can only show up in game. It needs a compat mixin (or a patched Immersive Portals) that
    cooperates with Sable's sub-level collision, for example by wrapping the call instead of redirecting it. Log tail:
 
    ```
