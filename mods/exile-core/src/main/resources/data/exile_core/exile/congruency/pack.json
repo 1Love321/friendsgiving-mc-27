@@ -238,6 +238,12 @@
       "member": "minecraft:spore_blossom",
       "trait": "recipe_in:minecraft:crafting",
       "reason": "Spore blossoms are a cave light source, not a dye flower"
+    },
+    {
+      "family": "foods",
+      "member": "minecraft:ominous_bottle",
+      "trait": "food_table",
+      "reason": "The ominous bottle is drunk to start a raid omen, not eaten for calories"
     }
   ]
 }
