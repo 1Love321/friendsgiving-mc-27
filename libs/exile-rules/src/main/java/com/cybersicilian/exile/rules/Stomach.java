@@ -8,23 +8,45 @@ import java.util.Map;
 
 /**
  * The recent meals, weighted by calories, and the meals half of the XP multiplier: density x balance x variety
- * (design bible: Calories and cuisine; MCEco's calorie-weighted balance).
+ * (design bible: Calories and cuisine; MCEco's calorie-weighted balance). A serving's nutrients are multiplied by its
+ * tier's density (food tab: The four tiers) and by its quality, and a food already in the window counts for less
+ * each time it is eaten again. Only dishes (campfire, cooked, complex) count towards the variety bonus.
  */
 public final class Stomach {
-    public record Entry(String foodId, double calories, Nutrients nutrients) {}
+    public record Entry(String foodId, double calories, Nutrients nutrients, FoodTier tier) {
+        public Entry {
+            if (tier == null) tier = FoodTier.RAW;
+        }
+
+        public Entry(String foodId, double calories, Nutrients nutrients) { this(foodId, calories, nutrients, FoodTier.RAW); }
+    }
 
     private final RulesConfig cfg;
+    private final FoodConfig food;
     private final Deque<Entry> entries = new ArrayDeque<>();
 
-    public Stomach(RulesConfig cfg) {
+    public Stomach(RulesConfig cfg) { this(cfg, FoodConfig.DEFAULTS); }
+
+    public Stomach(RulesConfig cfg, FoodConfig food) {
         this.cfg = cfg;
+        this.food = food;
     }
 
     public Iterable<Entry> entries() { return entries; }
 
-    /** Records an eaten food at {@code quality} (freshness times dish quality, 0..1+) and trims old meals. */
+    /** How much a new serving of {@code foodId} counts for, given the servings of it already in the window. */
+    public double repeatFactor(String foodId) {
+        long earlier = entries.stream().filter(e -> e.foodId().equals(foodId)).count();
+        return Math.max(food.repeatFloor(), 1.0 - food.repeatStep() * earlier);
+    }
+
+    /**
+     * Records an eaten food at {@code quality} (freshness times dish quality, 0..1+) and trims old meals. The
+     * recorded nutrients are the food's times its tier density, its quality and the repeat factor.
+     */
     public void eat(Food food, double quality) {
-        entries.addLast(new Entry(food.id(), food.calories(), food.nutrients().times(Math.max(0, quality))));
+        double k = Math.max(0, quality) * food.tier().density() * repeatFactor(food.id());
+        entries.addLast(new Entry(food.id(), food.calories(), food.nutrients().times(k), food.tier()));
         double total = entries.stream().mapToDouble(Entry::calories).sum();
         Iterator<Entry> it = entries.iterator();
         while (total > cfg.stomachWindowCalories() && entries.size() > 1 && it.hasNext()) {
@@ -67,10 +89,10 @@ public final class Stomach {
         return 1.0 + (cfg.maxBalance() - 1.0) * norm;
     }
 
-    /** Variety factor: each distinct dish with enough calories in the window adds a bonus, up to a cap. */
+    /** Variety factor: each distinct dish with enough calories in the window adds a bonus, up to a cap. Raw food never counts. */
     public double variety() {
         Map<String, Double> byFood = new HashMap<>();
-        for (Entry e : entries) byFood.merge(e.foodId(), e.calories(), Double::sum);
+        for (Entry e : entries) if (e.tier().isDish()) byFood.merge(e.foodId(), e.calories(), Double::sum);
         long distinct = byFood.values().stream().filter(c -> c >= cfg.varietyMinCalories()).count();
         long counted = Math.max(0, Math.min(distinct, cfg.varietyMaxDishes()) - 1);
         return 1.0 + cfg.varietyPerDish() * counted;

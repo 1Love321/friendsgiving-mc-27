@@ -7,10 +7,10 @@ import org.junit.jupiter.api.Test;
 class StomachTest {
     private final RulesConfig cfg = RulesConfig.DEFAULTS;
     private final Food raw = new Food("raw_beef", 300, new Nutrients(0, 6, 4, 0), 3);
-    private final Food stew = new Food("beef_stew", 900, new Nutrients(12, 18, 12, 15), 4);
-    private final Food salad = new Food("salad", 400, new Nutrients(6, 2, 2, 18), 2);
-    private final Food bread = new Food("bread", 600, new Nutrients(24, 5, 2, 2), 6);
-    private final Food pie = new Food("berry_pie", 700, new Nutrients(18, 3, 9, 12), 4);
+    private final Food stew = new Food("beef_stew", 900, new Nutrients(12, 18, 12, 15), Spoilage.FoodGroup.COOKED.shelf(), FoodTier.COMPLEX);
+    private final Food salad = new Food("salad", 400, new Nutrients(6, 2, 2, 18), Spoilage.FoodGroup.FRUIT.shelf(), FoodTier.COOKED);
+    private final Food bread = new Food("bread", 600, new Nutrients(24, 5, 2, 2), Spoilage.FoodGroup.BREAD.shelf(), FoodTier.COOKED);
+    private final Food pie = new Food("berry_pie", 700, new Nutrients(18, 3, 9, 12), Spoilage.FoodGroup.COOKED.shelf(), FoodTier.COMPLEX);
 
     @Test
     void emptyStomachGivesTheMinimum() {
