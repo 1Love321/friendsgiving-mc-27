@@ -1,5 +1,6 @@
 package com.cybersicilian.exile_core;
 
+import com.cybersicilian.exile_core.body.BodyInit;
 import com.cybersicilian.exile_core.client.ExileClient;
 import com.cybersicilian.exile_core.command.ExileCommand;
 import com.cybersicilian.exile_core.data.ExileAttachments;
@@ -37,6 +38,10 @@ public final class ExileCore {
         ExileAttachments.TYPES.register(modBus);
         if (FMLEnvironment.dist == Dist.CLIENT) ExileClient.init(modBus);
         JevSetup.init(modBus, container);
+        BodyInit.init(modBus);
+        // Vitality picks (character level) give +1 health to every limb.
+        com.cybersicilian.exile_core.body.ExileBody.setVitalitySource(p -> p instanceof net.minecraft.server.level.ServerPlayer sp
+                ? com.cybersicilian.exile_core.data.ExileXp.of(sp).progress().attribute(com.cybersicilian.exile.rules.Attribute.VITALITY) : 0);
 
         IEventBus game = NeoForge.EVENT_BUS;
         game.register(new VanillaXpRemoval());
