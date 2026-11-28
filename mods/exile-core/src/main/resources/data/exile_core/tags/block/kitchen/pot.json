@@ -1,0 +1,11 @@
+{
+  "replace": false,
+  "values": [
+    {
+      "id": "farmersdelight:cooking_pot",
+      "required": false
+    },
+    "minecraft:cauldron",
+    "minecraft:water_cauldron"
+  ]
+}
