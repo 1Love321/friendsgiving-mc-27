@@ -125,10 +125,12 @@ public class AlchemistCauldronBlock extends BaseEntityBlock {
                 ItemStack out = be.bottle(sp);
                 if (!out.isEmpty()) {
                     if (!player.getAbilities().instabuild) stack.shrink(1);
+                    msg = Component.translatable("exile_core.alchemy.bottled", out.getHoverName());
                     give(player, out);
                     level.playSound(null, pos, SoundEvents.BOTTLE_FILL, SoundSource.BLOCKS, 1f, 1f);
+                } else {
+                    msg = null;
                 }
-                msg = null;
             }
         } else {
             AlchemyTables.Salt salt = AlchemyTables.saltFor(stack);
@@ -136,6 +138,7 @@ public class AlchemistCauldronBlock extends BaseEntityBlock {
             if (salt == null && ing == null) return ItemInteractionResult.PASS_TO_DEFAULT_BLOCK_INTERACTION;
             msg = salt != null ? be.salt(sp, salt) : be.addIngredient(sp, ing, MortarItem.grind(stack));
             if (msg == null) {
+                msg = added(stack);
                 if (!player.getAbilities().instabuild) stack.shrink(1);
                 level.playSound(null, pos, SoundEvents.GENERIC_SPLASH, SoundSource.BLOCKS, 0.4f, 1.4f);
             }
@@ -177,6 +180,7 @@ public class AlchemistCauldronBlock extends BaseEntityBlock {
         if (!be.takeDrop(level.getGameTime())) return;
         Component msg = salt != null ? be.salt(player, salt) : be.addIngredient(player, ing, MortarItem.grind(stack));
         if (msg == null) {
+            player.displayClientMessage(added(stack), true);
             stack.shrink(1);
             item.setItem(stack);
             level.playSound(null, pos, SoundEvents.GENERIC_SPLASH, SoundSource.BLOCKS, 0.4f, 1.4f);
@@ -192,6 +196,14 @@ public class AlchemistCauldronBlock extends BaseEntityBlock {
         double x = pos.getX() + 0.2 + random.nextDouble() * 0.6;
         double z = pos.getZ() + 0.2 + random.nextDouble() * 0.6;
         level.addParticle(be.view().sludge() ? ParticleTypes.SMOKE : ParticleTypes.BUBBLE_POP, x, pos.getY() + 0.9, z, 0, 0.02, 0);
+    }
+
+    /** What the action bar says when an ingredient or salt goes in: its name, and how fine it was ground. */
+    private static Component added(ItemStack stack) {
+        float grind = MortarItem.grind(stack);
+        return grind > 0
+                ? Component.translatable("exile_core.alchemy.added_ground", stack.getHoverName(), Math.round(grind * 100))
+                : Component.translatable("exile_core.alchemy.added", stack.getHoverName());
     }
 
     private static void give(Player player, ItemStack stack) {
