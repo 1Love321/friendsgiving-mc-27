@@ -179,6 +179,7 @@ Dependencies pulled in automatically are listed under the mod that needs them. P
 | Quark | `quark` | 4.1-489 | CC-BY-NC-SA-3.0 | Most modules off; keep building blocks and small world touches |
 | Rechiseled | `rechiseled` | 1.2.6-neoforge-mc1.21 | LicenseRef-All-Rights-Reserved | ARR; private fork allowed if needed |
 | Rechiseled: Create | `rechiseled-create` | 1.1.1-neoforge-mc1.21 | LicenseRef-All-Rights-Reserved |  |
+| Every Compat (Wood Good) | `every-compat` | 1.21-2.11.62 | ? | Every wood gets every wood block in every mod (#88); needs Moonlight |
 | Handcrafted | `handcrafted` | 4.0.3 | LicenseRef-Terrarium-Licence |  |
 | Macaw's Furniture | `macaws-furniture` | 3.4.1 | LicenseRef-All-Rights-Reserved | ARR; private fork allowed if needed |
 | FramedBlocks | `framedblocks` | 10.6.3 | LGPL-3.0-only |  |
