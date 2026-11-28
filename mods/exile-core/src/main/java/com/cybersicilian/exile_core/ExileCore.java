@@ -9,6 +9,9 @@ import com.cybersicilian.exile_core.data.SkillXpTable;
 import com.cybersicilian.exile_core.event.CombatEvents;
 import com.cybersicilian.exile_core.event.VanillaXpRemoval;
 import com.cybersicilian.exile_core.event.WorkEvents;
+import com.cybersicilian.exile_core.skills.SkillCommands;
+import com.cybersicilian.exile_core.skills.SkillEffects;
+import com.cybersicilian.exile_core.skills.SkillTable;
 import com.mojang.logging.LogUtils;
 import net.neoforged.bus.api.IEventBus;
 import net.neoforged.fml.ModContainer;
@@ -37,12 +40,18 @@ public final class ExileCore {
         game.register(new VanillaXpRemoval());
         game.register(new WorkEvents());
         game.register(new CombatEvents());
+        game.register(new SkillEffects());
         game.addListener((AddReloadListenerEvent e) -> {
             e.addListener(SkillXpTable.INSTANCE);
             e.addListener(FoodTable.INSTANCE);
             e.addListener(FurnitureTable.INSTANCE);
+            e.addListener(SkillTable.SKILLS);
+            e.addListener(SkillTable.BACKGROUNDS);
         });
-        game.addListener((RegisterCommandsEvent e) -> ExileCommand.register(e.getDispatcher()));
+        game.addListener((RegisterCommandsEvent e) -> {
+            ExileCommand.register(e.getDispatcher());
+            SkillCommands.register(e.getDispatcher());
+        });
         LOGGER.info("Exile Core loading");
     }
 }

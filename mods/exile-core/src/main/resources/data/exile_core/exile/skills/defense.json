@@ -1,0 +1,138 @@
+{
+  "skill": "defense",
+  "area": "fight",
+  "trained_by": "Taking hits in armour and blocking",
+  "stations": "None",
+  "root": {
+    "name": "Defense mastery",
+    "text": "Each rank adds 10% to Defense's flat bonus"
+  },
+  "bonuses": [
+    {
+      "stat": "defense.armor_efficiency",
+      "at99": 0.3,
+      "text": "armour efficiency"
+    },
+    {
+      "stat": "defense.block",
+      "at99": 0.3,
+      "text": "block strength"
+    }
+  ],
+  "unlocks": [
+    {
+      "level": 1,
+      "text": "Block strength, armour efficiency and knockback resistance rise with level"
+    }
+  ],
+  "branches": [
+    {
+      "id": "shieldwall",
+      "name": "Shieldwall",
+      "nodes": [
+        {
+          "id": "shield_up",
+          "name": "Shield Up",
+          "text": "raise a shield faster",
+          "level": 15
+        },
+        {
+          "id": "bash",
+          "name": "Bash",
+          "text": "a shield shove",
+          "level": 30
+        },
+        {
+          "id": "cover",
+          "name": "Cover",
+          "text": "block for an ally beside you",
+          "level": 50
+        },
+        {
+          "id": "bulwark_stance",
+          "name": "Bulwark Stance",
+          "text": "a stance blocks arrows from every side",
+          "level": 70
+        },
+        {
+          "id": "aegis",
+          "name": "Aegis",
+          "text": "one block a minute negates any hit",
+          "level": 90
+        }
+      ]
+    },
+    {
+      "id": "plate",
+      "name": "Plate",
+      "nodes": [
+        {
+          "id": "heavy_frame",
+          "name": "Heavy Frame",
+          "text": "heavy armour slows you less",
+          "level": 15
+        },
+        {
+          "id": "padding",
+          "name": "Padding",
+          "text": "limbs take less from blunt hits",
+          "level": 30
+        },
+        {
+          "id": "thick_skin",
+          "name": "Thick Skin",
+          "text": "armour efficiency +10%",
+          "level": 50
+        },
+        {
+          "id": "unbroken",
+          "name": "Unbroken",
+          "text": "armour wears slower",
+          "level": 70
+        },
+        {
+          "id": "iron_will",
+          "name": "Iron Will",
+          "text": "armour can't be broken below half",
+          "level": 90
+        }
+      ]
+    },
+    {
+      "id": "survivor",
+      "name": "Survivor",
+      "nodes": [
+        {
+          "id": "tough",
+          "name": "Tough",
+          "text": "more limb health",
+          "level": 15
+        },
+        {
+          "id": "stabilise",
+          "name": "Stabilise",
+          "text": "bleeding stops faster",
+          "level": 30
+        },
+        {
+          "id": "second_breath",
+          "name": "Second Breath",
+          "text": "you can't be killed outright from above half health",
+          "level": 50
+        },
+        {
+          "id": "fieldcraft",
+          "name": "Fieldcraft",
+          "text": "bandages and splints work faster",
+          "level": 70
+        },
+        {
+          "id": "last_stand",
+          "name": "Last Stand",
+          "text": "at near-zero torso health, a few seconds of immunity, once a fight",
+          "level": 90
+        }
+      ]
+    }
+  ]
+}
