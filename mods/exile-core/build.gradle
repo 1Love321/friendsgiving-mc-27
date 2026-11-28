@@ -95,10 +95,12 @@ sourceSets.main.resources.srcDir generateModMetadata
 neoForge.ideSyncTask generateModMetadata
 
 // Modlab installs dist/<mod_id>.jar (a stable name) into the instance's mods folder.
+// Captured at configuration time: the configuration cache can't reach project properties when the task runs.
+var distName = "${mod_id}.jar"
 var copyToDist = tasks.register('copyToDist', Copy) {
     from tasks.named('jar')
     into 'dist'
-    rename { "${mod_id}.jar" }
+    rename { distName }
 }
 tasks.named('build') { finalizedBy copyToDist }
 
