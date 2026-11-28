@@ -1,0 +1,169 @@
+package com.cybersicilian.exile_core.body;
+
+import static com.cybersicilian.exile_core.body.ExileBody.CFG;
+
+import com.cybersicilian.exile.rules.body.BodyHealth;
+import com.cybersicilian.exile.rules.body.BodyPart;
+import com.cybersicilian.exile.rules.body.BodyPenalties;
+import com.cybersicilian.exile.rules.body.Sickness;
+import com.cybersicilian.exile.rules.body.Treatments;
+import com.cybersicilian.exile_core.ExileCore;
+import com.cybersicilian.exile_core.data.ExileXp;
+import java.util.Map;
+import java.util.Set;
+import net.minecraft.core.Holder;
+import net.minecraft.network.chat.Component;
+import net.minecraft.resources.ResourceLocation;
+import net.minecraft.server.level.ServerLevel;
+import net.minecraft.server.level.ServerPlayer;
+import net.minecraft.world.InteractionHand;
+import net.minecraft.world.effect.MobEffectInstance;
+import net.minecraft.world.effect.MobEffects;
+import net.minecraft.world.entity.ai.attributes.Attribute;
+import net.minecraft.world.entity.ai.attributes.AttributeInstance;
+import net.minecraft.world.entity.ai.attributes.AttributeModifier;
+import net.minecraft.world.entity.ai.attributes.Attributes;
+import net.minecraft.world.item.ItemStack;
+import net.neoforged.bus.api.SubscribeEvent;
+import net.neoforged.neoforge.event.entity.living.LivingDamageEvent;
+import net.neoforged.neoforge.event.entity.player.PlayerEvent;
+import net.neoforged.neoforge.event.level.SleepFinishedTimeEvent;
+import net.neoforged.neoforge.event.tick.PlayerTickEvent;
+import net.neoforged.neoforge.network.PacketDistributor;
+
+/**
+ * The body's once-a-second update (Design tab: The body; Sickness): Vitality sets part maxima, hits spoil bandages,
+ * untreated wounds turn infected, rest heals, sicknesses wear off, penalties are applied as attribute modifiers, and
+ * the HUD gets what changed. A bed in a good home heals the torso and cures lung sickness.
+ */
+public final class BodyEvents {
+    static final ResourceLocation LEGS = id("legs");
+    static final ResourceLocation SWING = id("swing");
+    static final ResourceLocation WORK = id("work");
+
+    private static ResourceLocation id(String path) {
+        return ResourceLocation.fromNamespaceAndPath(ExileCore.MODID, "body/" + path);
+    }
+
+    @SubscribeEvent
+    public void onTick(PlayerTickEvent.Post event) {
+        if (!(event.getEntity() instanceof ServerPlayer player)) return;
+        if (player.tickCount % 20 != 0 || !player.isAlive()) return;
+        update(player);
+    }
+
+    @SubscribeEvent
+    public void onHurt(LivingDamageEvent.Post event) {
+        if (event.getEntity() instanceof ServerPlayer player && event.getNewDamage() > 0) {
+            ExileBody.data(player).lastHurtTick = player.level().getGameTime();
+        }
+    }
+
+    @SubscribeEvent
+    public void onLogin(PlayerEvent.PlayerLoggedInEvent event) {
+        if (event.getEntity() instanceof ServerPlayer player) ExileBody.data(player).last = null;
+    }
+
+    @SubscribeEvent
+    public void onRespawn(PlayerEvent.PlayerRespawnEvent event) {
+        if (event.getEntity() instanceof ServerPlayer player) ExileBody.data(player).last = null;
+    }
+
+    @SubscribeEvent
+    public void onSleepFinished(SleepFinishedTimeEvent event) {
+        if (!(event.getLevel() instanceof ServerLevel level)) return;
+        for (ServerPlayer player : level.players()) {
+            if (!player.isSleeping()) continue;
+            double home = ExileXp.of(player).homeScore();
+            BodyHealth body = ExileBody.health(player);
+            if (body != null) {
+                double healed = Treatments.bed(body, home, CFG);
+                if (healed > 0) ExileBody.backend.heal(player, BodyPart.TORSO, (float) healed);
+            }
+            if (Treatments.goodHome(home, CFG)) ExileBody.cure(player, Sickness.Cure.GOOD_HOME_BED);
+        }
+    }
+
+    static void update(ServerPlayer player) {
+        BodyData d = ExileBody.data(player);
+        long now = player.level().getGameTime();
+        BodyHealth body = ExileBody.backend.read(player);
+        if (body != null) {
+            int picks = ExileBody.vitality(player);
+            for (BodyPart p : BodyPart.values()) {
+                int want = BodyHealth.maxHealth(p, picks, CFG);
+                if (body.max(p) != want) {
+                    ExileBody.backend.setMax(player, p, want);
+                    body.setMax(p, want);
+                }
+            }
+            if (d.previous != null) {
+                for (BodyPart p : BodyPart.values()) {
+                    if (body.health(p) < d.previous.health(p) - 1e-3) {
+                        d.wounds.hit(p);
+                        d.lastHurtTick = now;
+                    }
+                }
+            }
+            if (d.wounds.tick(body, 1, CFG)) ExileBody.sicken(player, Sickness.INFECTION);
+            double since = (now - d.lastHurtTick) / 20.0;
+            Map<BodyPart, Double> healed = Treatments.rest(body, d.wounds, 1, since, d.penalties.healing(), CFG);
+            healed.forEach((p, h) -> ExileBody.backend.heal(player, p, h.floatValue()));
+            d.previous = body.copy();
+        }
+        for (Sickness s : d.sicknesses.tick(1)) {
+            player.displayClientMessage(Component.translatable("exile_core.body.recovered", ExileBody.name(s)), true);
+        }
+        Set<Sickness> sick = d.sicknesses.active();
+        BodyHealth view = body != null ? body : BodyHealth.full(0, CFG);
+        d.penalties = BodyPenalties.of(view, sick, CFG);
+        apply(player, d.penalties);
+        sync(player, d, body);
+    }
+
+    static void apply(ServerPlayer player, BodyPenalties p) {
+        modify(player, Attributes.MOVEMENT_SPEED, LEGS, p.moveSpeed() - 1);
+        modify(player, Attributes.ATTACK_DAMAGE, SWING, p.swing() - 1);
+        modify(player, Attributes.BLOCK_BREAK_SPEED, WORK, p.work() - 1);
+        if (!p.sprint() && player.isSprinting()) player.setSprinting(false);
+        if (p.dropOffhand()) {
+            ItemStack off = player.getOffhandItem();
+            if (!off.isEmpty()) {
+                player.setItemInHand(InteractionHand.OFF_HAND, ItemStack.EMPTY);
+                player.drop(off, true);
+                player.displayClientMessage(Component.translatable("exile_core.body.drop_offhand"), true);
+            }
+        }
+        if (p.nausea() && !player.hasEffect(MobEffects.CONFUSION) && player.getRandom().nextInt(20) == 0) {
+            player.addEffect(new MobEffectInstance(MobEffects.CONFUSION, 160, 0, false, false, true));
+        }
+    }
+
+    private static void modify(ServerPlayer player, Holder<Attribute> attribute, ResourceLocation id, double amount) {
+        AttributeInstance inst = player.getAttribute(attribute);
+        if (inst == null) return;
+        if (Math.abs(amount) < 1e-4) {
+            inst.removeModifier(id);
+        } else {
+            inst.addOrUpdateTransientModifier(new AttributeModifier(id, amount, AttributeModifier.Operation.ADD_MULTIPLIED_TOTAL));
+        }
+    }
+
+    static void sync(ServerPlayer player, BodyData d, BodyHealth body) {
+        float[] f = new float[BodyPart.values().length];
+        int bandaged = 0;
+        int splinted = 0;
+        for (BodyPart p : BodyPart.values()) {
+            f[p.ordinal()] = body == null ? 1f : (float) body.fraction(p);
+            if (d.wounds.bandaged(p)) bandaged |= 1 << p.ordinal();
+            if (d.wounds.splinted(p)) splinted |= 1 << p.ordinal();
+        }
+        int sick = 0;
+        for (Sickness s : d.sicknesses.active()) sick |= 1 << s.ordinal();
+        BodyPenalties p = d.penalties;
+        BodySync msg = new BodySync(body != null, f, bandaged, splinted, sick, (float) p.visionBlur(), !p.sprint(), p.nausea());
+        if (msg.sameAs(d.last)) return;
+        d.last = msg;
+        PacketDistributor.sendToPlayer(player, msg);
+    }
+}
