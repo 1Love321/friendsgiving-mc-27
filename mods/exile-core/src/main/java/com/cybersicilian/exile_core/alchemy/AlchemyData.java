@@ -27,7 +27,6 @@ public final class AlchemyData implements INBTSerializable<CompoundTag> {
     private final Set<String> ledger = new LinkedHashSet<>();
     private final Set<String> elements = new LinkedHashSet<>();
     private final List<Active> active = new ArrayList<>();
-    private final List<SkillRules.Boost> boosts = new ArrayList<>();
     private double healLeft;
     private int healTicks;
     private double mana;
@@ -38,7 +37,6 @@ public final class AlchemyData implements INBTSerializable<CompoundTag> {
 
     public List<Active> active() { return active; }
 
-    public List<SkillRules.Boost> boosts() { return boosts; }
 
     /** Active draughts that count against tolerance. */
     public int toleranceUsed(long now) {
@@ -69,19 +67,7 @@ public final class AlchemyData implements INBTSerializable<CompoundTag> {
                 it.remove();
             }
         }
-        boosts.removeIf(b -> b.untilTick() <= now);
         return out;
-    }
-
-    public void addBoost(SkillRules.Boost b) {
-        boosts.removeIf(x -> x.skill() == b.skill());
-        boosts.add(b);
-    }
-
-    /** The flask boost to a skill now (0 when none). */
-    public int boost(Skill skill, long now) {
-        for (SkillRules.Boost b : boosts) if (b.skill() == skill && b.untilTick() > now) return b.amount();
-        return 0;
     }
 
     /** Heal over {@code ticks}; a new flask replaces what is still flowing (healing never stacks with itself). */
@@ -111,7 +97,6 @@ public final class AlchemyData implements INBTSerializable<CompoundTag> {
     /** Death ends every active brew; the Ledger and elements stay. */
     public void clearActive() {
         active.clear();
-        boosts.clear();
         healLeft = 0;
         healTicks = 0;
     }
@@ -134,15 +119,6 @@ public final class AlchemyData implements INBTSerializable<CompoundTag> {
             act.add(t);
         }
         tag.put("active", act);
-        ListTag bl = new ListTag();
-        for (SkillRules.Boost b : boosts) {
-            CompoundTag t = new CompoundTag();
-            t.putString("skill", b.skill().id());
-            t.putInt("amount", b.amount());
-            t.putLong("until", b.untilTick());
-            bl.add(t);
-        }
-        tag.put("boosts", bl);
         tag.putDouble("heal", healLeft);
         tag.putInt("healTicks", healTicks);
         tag.putDouble("mana", mana);
@@ -161,18 +137,6 @@ public final class AlchemyData implements INBTSerializable<CompoundTag> {
             CompoundTag t = act.getCompound(i);
             active.add(new Active(t.getString("id"), t.getString("kind"), t.getInt("grade"), t.getDouble("mag"),
                     t.getLong("until"), t.getBoolean("tol"), t.getBoolean("attr")));
-        }
-        boosts.clear();
-        ListTag bl = tag.getList("boosts", Tag.TAG_COMPOUND);
-        for (int i = 0; i < bl.size(); i++) {
-            CompoundTag t = bl.getCompound(i);
-            Skill.byId(t.getString("skill")).ifPresent(s -> {
-                try {
-                    boosts.add(new SkillRules.Boost(s, t.getInt("amount"), SkillRules.BoostSource.FLASK, t.getLong("until")));
-                } catch (IllegalArgumentException ignored) {
-                    // a boost the rules no longer allow is dropped
-                }
-            });
         }
         healLeft = tag.getDouble("heal");
         healTicks = tag.getInt("healTicks");

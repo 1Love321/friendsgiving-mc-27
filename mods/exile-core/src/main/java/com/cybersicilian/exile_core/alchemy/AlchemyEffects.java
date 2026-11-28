@@ -1,5 +1,6 @@
 package com.cybersicilian.exile_core.alchemy;
 
+import com.cybersicilian.exile_core.data.ExileXp;
 import com.cybersicilian.exile.rules.Skill;
 import com.cybersicilian.exile.rules.SkillRules;
 import com.cybersicilian.exile.rules.alchemy.AlchemyBrew;
@@ -52,7 +53,11 @@ public final class AlchemyEffects {
     public static int level(Player p, String effectId) { return data(p).level(effectId, p.level().getGameTime()); }
 
     /** The flask boost to a Fight skill now (0 when none). */
-    public static int boost(Player p, Skill skill) { return data(p).boost(skill, p.level().getGameTime()); }
+    public static int boost(Player p, Skill skill) {
+        if (!(p instanceof net.minecraft.server.level.ServerPlayer sp)) return 0;
+        SkillRules.Boost b = ExileXp.of(sp).progress().boosts().get(skill);
+        return b == null || b.source() != SkillRules.BoostSource.FLASK || b.untilTick() <= p.level().getGameTime() ? 0 : b.amount();
+    }
 
     /** Applies a vial's effects to a target; {@code thrown} marks splash and lingering hits. */
     public static void apply(LivingEntity target, AlchemyComponents.Brew brew, boolean thrown) {
@@ -108,8 +113,8 @@ public final class AlchemyEffects {
             Optional<Skill> skill = Skill.byId(spec.boost());
             if (skill.isPresent()) {
                 try {
-                    data(player).addBoost(new SkillRules.Boost(skill.get(), Mth.clamp(grade, 1, SkillRules.MAX_BOOST),
-                            SkillRules.BoostSource.FLASK, now + ticks));
+                    ExileXp.of(player).progress().boost(new SkillRules.Boost(skill.get(), Mth.clamp(grade, 1, SkillRules.MAX_BOOST),
+                            SkillRules.BoostSource.FLASK, now + ticks), now);
                 } catch (IllegalArgumentException ex) {
                     ExileCore.LOGGER.warn("Alchemy effect {}: {}", spec.id(), ex.getMessage());
                 }

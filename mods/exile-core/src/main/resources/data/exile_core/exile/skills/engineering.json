@@ -1,0 +1,162 @@
+{
+  "skill": "engineering",
+  "area": "make",
+  "trained_by": "Building machines and multiblocks, a machine's first run of each recipe, wiring, repairing breakdowns",
+  "stations": "Workbench, engineering bench, grand assembly table",
+  "root": {
+    "name": "Engineering mastery",
+    "text": "Each rank adds 10% to Engineering's flat bonus"
+  },
+  "bonuses": [
+    {
+      "stat": "engineering.machine_speed",
+      "at99": 0.2,
+      "text": "speed on machines you build"
+    },
+    {
+      "stat": "engineering.breakdowns",
+      "at99": 0.3,
+      "text": "fewer breakdowns"
+    }
+  ],
+  "unlocks": [
+    {
+      "level": 1,
+      "text": "Create andesite parts"
+    },
+    {
+      "level": 20,
+      "text": "ring 4"
+    },
+    {
+      "level": 30,
+      "text": "wiring logic gates"
+    },
+    {
+      "level": 45,
+      "text": "ring 5; assembler patterns"
+    },
+    {
+      "level": 60,
+      "text": "machines break down less often"
+    },
+    {
+      "level": 70,
+      "text": "ring 6"
+    },
+    {
+      "level": 99,
+      "text": "one more upgrade slot on every machine you build"
+    }
+  ],
+  "branches": [
+    {
+      "id": "mechanic",
+      "name": "Mechanic",
+      "nodes": [
+        {
+          "id": "greased",
+          "name": "Greased",
+          "text": "machines you build run 5% faster",
+          "level": 15
+        },
+        {
+          "id": "field_repair",
+          "name": "Field Repair",
+          "text": "fix one breakdown a day without parts",
+          "level": 30
+        },
+        {
+          "id": "overclock",
+          "name": "Overclock",
+          "text": "one machine runs 25% faster at more stress",
+          "level": 50
+        },
+        {
+          "id": "precision",
+          "name": "Precision",
+          "text": "mechanical crafter output gains a quality grade",
+          "level": 70
+        },
+        {
+          "id": "clockmaker",
+          "name": "Clockmaker",
+          "text": "your Create machines need 10% less stress",
+          "level": 90
+        }
+      ]
+    },
+    {
+      "id": "electrician",
+      "name": "Electrician",
+      "nodes": [
+        {
+          "id": "clean_wiring",
+          "name": "Clean Wiring",
+          "text": "wire costs 20% less",
+          "level": 15
+        },
+        {
+          "id": "logic",
+          "name": "Logic",
+          "text": "more gates per wiring block",
+          "level": 30
+        },
+        {
+          "id": "grid_balance",
+          "name": "Grid Balance",
+          "text": "power networks lose less",
+          "level": 50
+        },
+        {
+          "id": "insulation",
+          "name": "Insulation",
+          "text": "no shocks from live lines",
+          "level": 70
+        },
+        {
+          "id": "lightning_tamer",
+          "name": "Lightning Tamer",
+          "text": "batteries you build store twice as much",
+          "level": 90
+        }
+      ]
+    },
+    {
+      "id": "architect",
+      "name": "Architect",
+      "nodes": [
+        {
+          "id": "plumb_line",
+          "name": "Plumb Line",
+          "text": "ghost preview for multiblocks",
+          "level": 15
+        },
+        {
+          "id": "belt_sense",
+          "name": "Belt Sense",
+          "text": "see throughput on belts and pipes",
+          "level": 30
+        },
+        {
+          "id": "dual_patterns",
+          "name": "Dual Patterns",
+          "text": "assemblers hold two recipes",
+          "level": 50
+        },
+        {
+          "id": "grand_plans",
+          "name": "Grand Plans",
+          "text": "multiblocks cost 10% less",
+          "level": 70
+        },
+        {
+          "id": "factory_mind",
+          "name": "Factory Mind",
+          "text": "the Ledger plans and shows your production chains",
+          "level": 90
+        }
+      ]
+    }
+  ]
+}

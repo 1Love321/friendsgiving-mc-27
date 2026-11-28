@@ -3,22 +3,23 @@ package com.cybersicilian.exile_core.alchemy;
 import com.cybersicilian.exile.rules.Skill;
 import com.cybersicilian.exile.rules.alchemy.AlchemySkill;
 import com.cybersicilian.exile_core.data.ExileXp;
+import com.cybersicilian.exile_core.skills.ExileSkills;
 import java.util.List;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.item.ItemStack;
 
 /**
  * The player-side numbers the cauldron reads: Alchemy level and the perks that change brewing (Skills and perks tab,
- * Alchemy constellation). Perk ownership is not stored anywhere yet, so every perk reads as not taken; when the perk
- * system lands, only {@link #hasPerk} changes.
+ * Alchemy constellation). Perks are read from the player's
+ * skill progress.
  */
 public final class AlchemyPlayers {
     private AlchemyPlayers() {}
 
     public static int level(ServerPlayer p) { return ExileXp.of(p).level(Skill.ALCHEMY); }
 
-    /** Whether the player has taken a perk node (e.g. "alchemy.wide_nodes"). Not stored yet: always false. */
-    public static boolean hasPerk(ServerPlayer p, String nodeId) { return false; }
+    /** Whether the player has taken a perk node (e.g. "alchemy.wide_nodes"). */
+    public static boolean hasPerk(ServerPlayer p, String nodeId) { return ExileSkills.has(p, nodeId); }
 
     public static AlchemySkill.Brewer brewer(ServerPlayer p) {
         return new AlchemySkill.Brewer(level(p), hasPerk(p, "alchemy.steady_paddle"), hasPerk(p, "alchemy.wide_nodes"),
@@ -34,7 +35,7 @@ public final class AlchemyPlayers {
     public static int flaskCharges(ServerPlayer p, int base) { return Math.max(1, base); }
 
     public static int finishingSlots(ServerPlayer p) {
-        return AlchemySkill.finishingSlots(level(p), hasPerk(p, "alchemy.finisher_capstone"));
+        return AlchemySkill.finishingSlots(level(p), hasPerk(p, "alchemy.fourth_finish"));
     }
 
     public static boolean cleanSeal(ServerPlayer p) { return hasPerk(p, "alchemy.clean_seal"); }
