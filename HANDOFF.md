@@ -52,7 +52,7 @@ real level, `/exile stats` and `/exile scanroom`, and the `api` package (RoomSum
 Exile Tinkers is still the bare template. No dev instance exists yet (#3). The pack manifest and ore data pack are
 empty skeletons. The design lives in two Claude Docs: the pack plan (what is in the pack) and the design bible
 (https://claude.ai/artifact/Ujt8iJHEGp1DKJyh1uttep: the progression map in twelve acts, the numbers, the one-mod rule
-and redundancy audit, what the pack removes, vehicles, multiblocks, the style guide and the integration pass).
+and redundancy audit, chemistry, what the pack removes, vehicles, multiblocks, the style guide and the integration pass).
 Exile Frontier's first slice is in PR #15 from the Terraria-track work. Every decision is recorded on the
 Engineering Journal page "Friendsgiving 2027 design log" (a copy is in `docs/journal/`).
 
@@ -93,6 +93,8 @@ the pack ships as a packwiz export (`cd pack && packwiz modrinth export`). Serve
 - #17 Later: dynamic content hooks for AI-generated content
 - #19 Exile Core: combat skills, Agility, bestiary, map, body parts, sickness, implants
 - #20 Exile Core: crafting overhaul
+- #30 Vehicles; #31 One-mod rule as pack tests; #32 UI kit and resource pack
+- #34 Chemistry: one periodic table under alchemy, ores, alloys, soil and pollution
 
 ## Known issues and gotchas
 
@@ -109,6 +111,7 @@ the pack ships as a packwiz export (`cd pack && packwiz modrinth export`). Serve
 - 2026-11-28: the design bible wins on order, numbers and style; the plan wins on what is in the pack.
 - 2026-11-28: no vanilla XP, blocks only in stockpiles, finite world before Act 7, inventory grows by act (#16).
 - 2026-11-28: Oritech (open source, NeoForge 1.21.1) is forked privately and reshaped to the pack's rules rather than written from scratch (#8).
+- 2026-11-28: alchemy is chemistry on one periodic table (ChemLib, six fantasy elements); Alchemistry's machines cut (#34).
 - Detailed design decisions are in the plan doc's "Open questions and decisions".
 
 ## Deltas
