@@ -14,6 +14,7 @@ import net.minecraft.resources.ResourceLocation;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.level.biome.Biome;
+import net.minecraft.client.CloudStatus;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.Screenshot;
 import net.minecraft.client.gui.screens.AccessibilityOnboardingScreen;
@@ -168,6 +169,8 @@ final class LensClient {
         report.clear();
         shotIndex = 0;
         defaultWait = tour.has("wait_ticks") ? tour.get("wait_ticks").getAsInt() : 200;
+        // Clouds hide the land from any height worth shooting from, so tours turn them off unless asked.
+        mc.options.cloudStatus().set(tour.has("clouds") && tour.get("clouds").getAsBoolean() ? CloudStatus.FANCY : CloudStatus.OFF);
         if (tour.has("render_distance")) {
             mc.options.renderDistance().set(tour.get("render_distance").getAsInt());
         }
