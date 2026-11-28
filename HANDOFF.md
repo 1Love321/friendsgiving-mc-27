@@ -70,6 +70,7 @@ Agents:
 - #20 large: Exile Core crafting overhaul (stations, menu, craft from nearby).
 - #8 large: Oritech fork as the multiblock tier; the unchanged fork builds and its server reaches Done on the Mac (392e5a4, 22 min build). Next: the reshaping and the recipe changes in the #8 comments; done when it fits the design document.
 - #54 large: bees and genetics (one genome in exile-rules, Complicated Bees fork); done when two bee species cross with Ledger odds the tests verify.
+- #59 medium: split the Abiotic Factor verdicts into owner-mod work (bench attachments into #20, research into #22, hazards, raids).
 - #52 large: materials as data (one table, one alloy recipe set, heat ladder, processing chain); done when the pack test finds no material without a row and no alloy with two recipes.
 - #24 medium: playtest Exile Commons' first slice in a server (build and 25 tests already green on the Mac); done when the checks in the issue pass.
 - #27 large: wire Commons to Core's room scanner, stockpiles and judge (after #5, #16).
@@ -77,6 +78,8 @@ Agents:
 
 Human (Ian):
 - #3 small: make the Prism instance and register it in Modlab.
+- #57 small: steer the skill and perk tree draft (Skills and perks tab); then it moves to the agents' lane as data files and exile-rules tests.
+- #58 small: review the flora, fauna and food draft.
 
 Blocked: none.
 
@@ -110,6 +113,9 @@ the pack ships as a packwiz export (`cd pack && packwiz modrinth export`). Serve
 - #34 Chemistry: one periodic table under alchemy, ores, alloys, soil and pollution
 - #52 Materials: one table, alloy recipes, heat ladder and processing chain
 - #54 Bees and genetics: one genome for bees, crops, trees and livestock
+- #57 Skills, perk trees and the talent tree (draft on the Skills and perks tab, waiting on Ian)
+- #58 Flora, fauna and the culinary system (Flora, fauna and food tab)
+- #59 Abiotic Factor ideas: backgrounds, research by teardown, bench attachments, hazards, raids
 
 ## Known issues and gotchas
 
