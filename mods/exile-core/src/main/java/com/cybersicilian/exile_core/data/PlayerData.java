@@ -1,6 +1,7 @@
 package com.cybersicilian.exile_core.data;
 
 import com.cybersicilian.exile.rules.CalorieReserve;
+import com.cybersicilian.exile.rules.FoodTier;
 import com.cybersicilian.exile.rules.HomeScore;
 import com.cybersicilian.exile.rules.Nutrients;
 import com.cybersicilian.exile.rules.RulesConfig;
@@ -83,6 +84,7 @@ public final class PlayerData implements INBTSerializable<CompoundTag> {
             m.putDouble("p", n.protein());
             m.putDouble("f", n.fat());
             m.putDouble("v", n.vitamins());
+            m.putString("t", e.tier().id());
             meals.add(m);
         }
         tag.put("stomach", meals);
@@ -109,7 +111,8 @@ public final class PlayerData implements INBTSerializable<CompoundTag> {
         for (int i = 0; i < meals.size(); i++) {
             CompoundTag m = meals.getCompound(i);
             stomach.restore(new Stomach.Entry(m.getString("food"), m.getDouble("cal"),
-                    new Nutrients(m.getDouble("c"), m.getDouble("p"), m.getDouble("f"), m.getDouble("v"))));
+                    new Nutrients(m.getDouble("c"), m.getDouble("p"), m.getDouble("f"), m.getDouble("v")),
+                    FoodTier.byId(m.getString("t")).orElse(FoodTier.RAW)));
         }
         rooms.clear();
         ListTag roomList = tag.getList("rooms", Tag.TAG_COMPOUND);

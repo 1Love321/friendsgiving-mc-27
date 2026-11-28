@@ -32,6 +32,7 @@ public final class ExileCore {
     public ExileCore(IEventBus modBus, ModContainer container) {
         ExileAttachments.TYPES.register(modBus);
         if (FMLEnvironment.dist == Dist.CLIENT) ExileClient.init(modBus);
+        com.cybersicilian.exile_core.food.ExileFood.init(modBus);
 
         IEventBus game = NeoForge.EVENT_BUS;
         game.register(new VanillaXpRemoval());
