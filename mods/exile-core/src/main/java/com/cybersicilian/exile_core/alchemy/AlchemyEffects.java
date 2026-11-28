@@ -228,7 +228,7 @@ public final class AlchemyEffects {
                 for (int i = 0; i < 16; i++) {
                     double x = player.getX() + (player.getRandom().nextDouble() - 0.5) * 32;
                     double y = Mth.clamp(player.getY() + (player.getRandom().nextInt(32) - 16), level.getMinBuildHeight(),
-                            level.getMinBuildHeight() + level.getLogicalHeight() - 1);
+                            level.getMinBuildHeight() + level.dimensionType().logicalHeight() - 1);
                     double z = player.getZ() + (player.getRandom().nextDouble() - 0.5) * 32;
                     if (player.randomTeleport(x, y, z, true)) break;
                 }
