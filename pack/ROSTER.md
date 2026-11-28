@@ -18,6 +18,8 @@ Dependencies pulled in automatically are listed under the mod that needs them. P
 | EMI | `emi` | 1.1.24+1.21.1+neoforge | MIT |  |
 | Jade 🔍 | `jade` | 15.10.6+neoforge | CC-BY-NC-SA-4.0 |  |
 | Storage Drawers | `storagedrawers` | 1.21.1-13.11.4 | MIT | Bulk storage for blocks and items; counts as a stockpile. Compacting drawers and the conversion and void upgrades stay; recipes need resonance crystals or another magical element; AE2 disks take over at higher tiers (Ian, 2026-11-28; #76) |
+| Sophisticated Backpacks | `sophisticated-backpacks` | 1.21.1-3.26.23.2263 | ARR | Worn in a Curios slot; tiers and upgrades on the act ladder (#95) |
+| Sophisticated Core | `sophisticated-core` | 1.21.1-1.5.43.2504 | ARR | Library for Sophisticated Backpacks |
 | Polymorph | `polymorph` | 1.1.0+1.21.1 | LGPL-3.0-or-later |  |
 
 ## Magic (rooted in tech)
@@ -283,5 +285,5 @@ These have no NeoForge 1.21.1 build on Modrinth. `tools/add-curseforge.sh` adds 
 ## Not added on purpose
 
 Mekanism and Thermal (Oritech instead), Cooking for Blockheads (our own kitchen), Modonomicon (no menus), Create: Numismatics (our coins),
-Advent of Ascension, Trash Cans, AdvancedAE, Applied Flux, ME Requester, Applied Mekanistics, Sophisticated Backpacks, Waystones, Xaero's,
+Advent of Ascension, Trash Cans, AdvancedAE, Applied Flux, ME Requester, Applied Mekanistics, Waystones, Xaero's,
 Tough As Nails, Cold Sweat, Botania, Rechiseled (Chipped instead, #91), MineColonies, When Dungeons Arise, JEI (EMI only), KubeJS (data packs instead).
