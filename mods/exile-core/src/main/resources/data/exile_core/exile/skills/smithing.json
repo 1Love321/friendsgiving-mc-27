@@ -4,8 +4,8 @@
   "trained_by": "The forging step (heat, shape, quench, temper) and casting at the smeltery",
   "stations": "Forge",
   "root": {
-    "name": "Smithing mastery",
-    "text": "Each rank adds 10% to Smithing's flat bonus"
+    "name": "Smithing",
+    "text": "Free: names Smithing as a skill you're working at and opens its three branches"
   },
   "bonuses": [
     {
@@ -38,7 +38,7 @@
     },
     {
       "level": 60,
-      "text": "quality cap one grade higher"
+      "text": "read a flaw in a part and work it out"
     },
     {
       "level": 70,
@@ -55,9 +55,9 @@
       "name": "Bladesmith",
       "nodes": [
         {
-          "id": "even_heat",
-          "name": "Even Heat",
-          "text": "the forge holds heat 20% longer",
+          "id": "forge_welding",
+          "name": "Forge Welding",
+          "text": "weld two metals into one part, such as a steel edge on an iron body",
           "level": 15
         },
         {
@@ -73,15 +73,15 @@
           "level": 50
         },
         {
-          "id": "hardened_edge",
-          "name": "Hardened Edge",
-          "text": "tempered tools keep one more quality grade",
+          "id": "differential_hardening",
+          "name": "Differential Hardening",
+          "text": "harden only the edge, and the part gains a second trait",
           "level": 70
         },
         {
-          "id": "masterwright",
-          "name": "Masterwright",
-          "text": "masterwork chance doubled",
+          "id": "maker_s_mark",
+          "name": "Maker's Mark",
+          "text": "sign your work; marked gear can be traced and called back to you",
           "level": 90
         }
       ]
@@ -91,15 +91,15 @@
       "name": "Armourer",
       "nodes": [
         {
-          "id": "rivet_work",
-          "name": "Rivet Work",
-          "text": "+5% durability on armour parts",
+          "id": "field_rivets",
+          "name": "Field Rivets",
+          "text": "repair armour in the field with rivets",
           "level": 15
         },
         {
-          "id": "fitted_plates",
-          "name": "Fitted Plates",
-          "text": "armour covers its limb better",
+          "id": "articulation",
+          "name": "Articulation",
+          "text": "armour joints that never block parkour moves",
           "level": 30
         },
         {
@@ -127,9 +127,9 @@
       "name": "Founder",
       "nodes": [
         {
-          "id": "clean_pour",
-          "name": "Clean Pour",
-          "text": "20% less casting waste",
+          "id": "lost_wax_casting",
+          "name": "Lost-Wax Casting",
+          "text": "cast intricate parts like gears and filigree in one pour",
           "level": 15
         },
         {
@@ -141,19 +141,19 @@
         {
           "id": "twin_cast",
           "name": "Twin Cast",
-          "text": "casts two parts at once",
+          "text": "cast two parts at once",
           "level": 50
         },
         {
-          "id": "slag_recovery",
-          "name": "Slag Recovery",
-          "text": "slag returns 10% of its metal",
+          "id": "slag_glass",
+          "name": "Slag Glass",
+          "text": "turn slag into glass and building blocks",
           "level": 70
         },
         {
-          "id": "foundry_heart",
-          "name": "Foundry Heart",
-          "text": "smeltery capacity doubled",
+          "id": "bell_founding",
+          "name": "Bell Founding",
+          "text": "cast bells, cannon and parts too large for any mould",
           "level": 90
         }
       ]

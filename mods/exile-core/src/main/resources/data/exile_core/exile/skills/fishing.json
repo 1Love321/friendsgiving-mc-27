@@ -4,8 +4,8 @@
   "trained_by": "Catches, crates, the Netmender's quest fish",
   "stations": "None",
   "root": {
-    "name": "Fishing mastery",
-    "text": "Each rank adds 10% to Fishing's flat bonus"
+    "name": "Fishing",
+    "text": "Free: names Fishing as a skill you're working at and opens its three branches"
   },
   "bonuses": [
     {
@@ -34,7 +34,7 @@
     },
     {
       "level": 45,
-      "text": "better crates"
+      "text": "read a fish's size on the line, and let small ones go to keep the stock up"
     },
     {
       "level": 60,
@@ -55,33 +55,33 @@
       "name": "Angler",
       "nodes": [
         {
-          "id": "patient_cast",
-          "name": "Patient Cast",
-          "text": "bites come 15% sooner",
+          "id": "fly_casting",
+          "name": "Fly Casting",
+          "text": "cast to a spot you can see and choose which fish to target",
           "level": 15
         },
         {
-          "id": "lure_lore",
-          "name": "Lure Lore",
-          "text": "bait lasts twice as long",
+          "id": "lure_making",
+          "name": "Lure Making",
+          "text": "tie lures that need no bait",
           "level": 30
         },
         {
-          "id": "trophy_hunter",
-          "name": "Trophy Hunter",
-          "text": "+25% rare fish",
+          "id": "trophy_mounts",
+          "name": "Trophy Mounts",
+          "text": "mount a catch as furniture that counts for room value",
           "level": 50
         },
         {
-          "id": "storm_caster",
-          "name": "Storm Caster",
-          "text": "double catches in storms",
+          "id": "night_lines",
+          "name": "Night Lines",
+          "text": "set lines overnight and check them in the morning",
           "level": 70
         },
         {
           "id": "legend_seeker",
           "name": "Legend Seeker",
-          "text": "legendary fish twice as likely",
+          "text": "legendary fish leave signs you can track on the map",
           "level": 90
         }
       ]
@@ -91,15 +91,15 @@
       "name": "Netter",
       "nodes": [
         {
-          "id": "mender",
-          "name": "Mender",
-          "text": "lines and nets wear 30% slower",
+          "id": "cast_net",
+          "name": "Cast Net",
+          "text": "throw a net over a school of small fish",
           "level": 15
         },
         {
-          "id": "crate_sense",
-          "name": "Crate Sense",
-          "text": "+20% crates",
+          "id": "salvage_hook",
+          "name": "Salvage Hook",
+          "text": "fish up anything dropped or lost in water, your own things included",
           "level": 30
         },
         {
@@ -129,7 +129,7 @@
         {
           "id": "sea_legs",
           "name": "Sea Legs",
-          "text": "no stamina loss on boats",
+          "text": "fish from a moving boat",
           "level": 15
         },
         {

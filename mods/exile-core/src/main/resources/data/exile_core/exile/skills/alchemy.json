@@ -4,8 +4,8 @@
   "trained_by": "Steering a new brew on the cauldron map (full XP), repeating a recipe card by hand (a little), finishing brews",
   "stations": "Alchemy bench",
   "root": {
-    "name": "Alchemy mastery",
-    "text": "Each rank adds 10% to Alchemy's flat bonus"
+    "name": "Alchemy",
+    "text": "Free: names Alchemy as a skill you're working at and opens its three branches"
   },
   "bonuses": [
     {
@@ -34,7 +34,7 @@
     },
     {
       "level": 30,
-      "text": "effect nodes catch the marker from 25% farther"
+      "text": "feel a node's pull as the marker nears it"
     },
     {
       "level": 45,
@@ -42,7 +42,7 @@
     },
     {
       "level": 60,
-      "text": "brews come out one grade stronger; draught tolerance rises to 4"
+      "text": "the cauldron previews side drift; draught tolerance rises to 4"
     },
     {
       "level": 70,
@@ -54,7 +54,7 @@
     },
     {
       "level": 99,
-      "text": "a dead-centre landing makes a masterwork brew with double duration"
+      "text": "a dead-centre landing makes a masterwork brew"
     }
   ],
   "branches": [
@@ -69,9 +69,9 @@
           "level": 15
         },
         {
-          "id": "wide_nodes",
-          "name": "Wide Nodes",
-          "text": "nodes catch the marker from 25% farther",
+          "id": "counter_stir",
+          "name": "Counter-stir",
+          "text": "stir an ingredient's path backwards",
           "level": 30
         },
         {
@@ -99,9 +99,9 @@
       "name": "Brewer",
       "nodes": [
         {
-          "id": "measured_dose",
-          "name": "Measured Dose",
-          "text": "20% fewer ingredients per brew",
+          "id": "mother_liquor",
+          "name": "Mother Liquor",
+          "text": "keep a brew's dregs to start the next batch of the same brew",
           "level": 15
         },
         {
@@ -111,15 +111,15 @@
           "level": 30
         },
         {
-          "id": "deep_pot",
-          "name": "Deep Pot",
-          "text": "a brew fills six vials instead of three",
+          "id": "cask_ageing",
+          "name": "Cask Ageing",
+          "text": "age a draught in a cask; it gains a minor side effect you choose",
           "level": 50
         },
         {
-          "id": "distiller",
-          "name": "Distiller",
-          "text": "flask charges refill faster from kills",
+          "id": "essences",
+          "name": "Essences",
+          "text": "distil one ingredient into an essence that moves the marker without side drift",
           "level": 70
         },
         {
@@ -135,27 +135,27 @@
       "name": "Finisher",
       "nodes": [
         {
-          "id": "clean_seal",
-          "name": "Clean Seal",
-          "text": "beeswax extends duration 50% more",
+          "id": "infusion",
+          "name": "Infusion",
+          "text": "finish a brew into a dish or a coating instead of a vial",
           "level": 15
         },
         {
-          "id": "long_throw",
-          "name": "Long Throw",
-          "text": "splash brews fly farther",
+          "id": "bottle_traps",
+          "name": "Bottle Traps",
+          "text": "rig splash brews on tripwires",
           "level": 30
         },
         {
-          "id": "lingerer",
-          "name": "Lingerer",
-          "text": "lingering clouds last longer",
+          "id": "fumigation",
+          "name": "Fumigation",
+          "text": "lingering clouds drift on air currents and fill rooms",
           "level": 50
         },
         {
           "id": "volatile_mastery",
           "name": "Volatile Mastery",
-          "text": "splash and lingering forms lose no strength",
+          "text": "splash and lingering forms keep full strength",
           "level": 70
         },
         {
