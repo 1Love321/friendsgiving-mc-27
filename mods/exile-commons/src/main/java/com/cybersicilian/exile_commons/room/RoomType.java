@@ -1,0 +1,21 @@
+package com.cybersicilian.exile_commons.room;
+
+/** What a room is for. Each type opens jobs or lifts a need. */
+public enum RoomType {
+    BEDROOM, KITCHEN, TAVERN, WORKSHOP, FARMHOUSE, STOREHOUSE, SHOP, STUDY, SHRINE, CLINIC, GUARDHOUSE, TOWN_HALL,
+    /** Valid room the rules and judge couldn't place. */
+    UNKNOWN;
+
+    public String id() {
+        return name().toLowerCase();
+    }
+
+    public static RoomType byId(String id) {
+        for (RoomType t : values()) {
+            if (t.id().equals(id)) {
+                return t;
+            }
+        }
+        return null;
+    }
+}

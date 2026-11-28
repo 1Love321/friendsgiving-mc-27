@@ -14,4 +14,5 @@ rootProject.name = 'friendsgiving-mc-27'
 
 includeBuild 'mods/exile-core'
 includeBuild 'mods/exile-tinkers'
+includeBuild 'mods/exile-commons'
 // includeBuild 'mods/exile-frontier'   // reserved for the Terraria-track mod (see mods/exile-frontier/README.md)
