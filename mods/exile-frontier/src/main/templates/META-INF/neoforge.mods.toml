@@ -1,0 +1,45 @@
+modLoader="javafml"
+loaderVersion="${loader_version_range}"
+license="${mod_license}"
+issueTrackerURL="https://github.com/cybersicilian/friendsgiving-mc-27/issues"
+
+[[mods]]
+modId="${mod_id}"
+version="${mod_version}"
+displayName="${mod_name}"
+authors="${mod_authors}"
+description='''
+The Friendsgiving 2027 pack's frontier: town folk who move into rooms you build, summonable progression bosses,
+Frontier biomes, and the Sunken Foundry at the world's center.
+'''
+
+[[dependencies.${mod_id}]]
+    modId="neoforge"
+    type="required"
+    versionRange="[${neo_version},)"
+    ordering="NONE"
+    side="BOTH"
+
+[[dependencies.${mod_id}]]
+    modId="minecraft"
+    type="required"
+    versionRange="${minecraft_version_range}"
+    ordering="NONE"
+    side="BOTH"
+
+# Exile Core provides the shared room scanner, stats and skills. Optional until Core ships the scanner;
+# Frontier uses its stand-in meanwhile. Becomes required then.
+[[dependencies.${mod_id}]]
+    modId="exile_core"
+    type="optional"
+    versionRange="*"
+    ordering="AFTER"
+    side="BOTH"
+
+# Places Frontier biomes. Without it the biomes exist but don't generate.
+[[dependencies.${mod_id}]]
+    modId="terrablender"
+    type="optional"
+    versionRange="[4.1.0.8,)"
+    ordering="NONE"
+    side="BOTH"

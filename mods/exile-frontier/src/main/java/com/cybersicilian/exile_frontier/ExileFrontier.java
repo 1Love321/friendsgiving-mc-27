@@ -1,0 +1,63 @@
+package com.cybersicilian.exile_frontier;
+
+import com.cybersicilian.exile_frontier.boss.TollingBellEntity;
+import com.cybersicilian.exile_frontier.boss.TollingRingEntity;
+import com.cybersicilian.exile_frontier.registry.FrontierRegistries;
+import com.cybersicilian.exile_frontier.resident.ArrivalScheduler;
+import com.cybersicilian.exile_frontier.resident.ResidentDefinitions;
+import com.cybersicilian.exile_frontier.resident.ResidentEntity;
+import com.cybersicilian.exile_frontier.world.NetherPortalLockout;
+import com.mojang.logging.LogUtils;
+import net.minecraft.resources.ResourceLocation;
+import net.neoforged.bus.api.IEventBus;
+import net.neoforged.fml.ModContainer;
+import net.neoforged.fml.ModList;
+import net.neoforged.fml.common.Mod;
+import net.neoforged.fml.event.lifecycle.FMLCommonSetupEvent;
+import net.neoforged.neoforge.common.NeoForge;
+import net.neoforged.neoforge.event.AddReloadListenerEvent;
+import net.neoforged.neoforge.event.entity.EntityAttributeCreationEvent;
+import org.slf4j.Logger;
+
+/**
+ * Exile Frontier: the pack's Terraria-style track. Town folk who move into rooms you build, summonable
+ * progression bosses, and Frontier biomes. See the pack plan's Frontier sections for the design.
+ */
+@Mod(ExileFrontier.MOD_ID)
+public final class ExileFrontier {
+    public static final String MOD_ID = "exile_frontier";
+    public static final Logger LOG = LogUtils.getLogger();
+
+    public ExileFrontier(IEventBus modBus, ModContainer container) {
+        FrontierRegistries.register(modBus);
+        modBus.addListener(this::attributes);
+        modBus.addListener(this::commonSetup);
+
+        NeoForge.EVENT_BUS.addListener(this::reloadListeners);
+        NeoForge.EVENT_BUS.register(ArrivalScheduler.class);
+        NeoForge.EVENT_BUS.register(NetherPortalLockout.class);
+    }
+
+    public static ResourceLocation id(String path) {
+        return ResourceLocation.fromNamespaceAndPath(MOD_ID, path);
+    }
+
+    private void attributes(EntityAttributeCreationEvent event) {
+        event.put(FrontierRegistries.RESIDENT.get(), ResidentEntity.createAttributes().build());
+        event.put(FrontierRegistries.TOLLING_RING.get(), TollingRingEntity.createAttributes().build());
+        event.put(FrontierRegistries.TOLLING_BELL.get(), TollingBellEntity.createAttributes().build());
+    }
+
+    private void commonSetup(FMLCommonSetupEvent event) {
+        if (ModList.get().isLoaded("terrablender")) {
+            // Kept in its own class so TerraBlender's types only load when TerraBlender is present.
+            event.enqueueWork(com.cybersicilian.exile_frontier.world.TerraBlenderCompat::registerRegions);
+        } else {
+            LOG.warn("TerraBlender is not installed, so Frontier biomes will not generate.");
+        }
+    }
+
+    private void reloadListeners(AddReloadListenerEvent event) {
+        event.addListener(new ResidentDefinitions());
+    }
+}

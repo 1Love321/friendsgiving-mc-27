@@ -31,7 +31,7 @@ Prior work and decisions also sit in Ian's Engineering Journal (Composite), jour
 - `mods/exile-core/`, `mods/exile-tinkers/`: our mods, each a standalone ModDevGradle 2 project (package
   `com.cybersicilian.<modid>`), rendered from Composite Modlab's `neoforge-mod` template
   (tenpointdata/composite, `src/ejournal/modlab/templates/neoforge-mod/`). `./gradlew build` copies the jar to `dist/<modid>.jar`.
-- `mods/exile-frontier/`: reserved for the Terraria-track mod (bosses, biomes, town folk); see its README.
+- `mods/exile-frontier/`: the Terraria-track mod (bosses, biomes, town folk, the Sunken Foundry); first slice in, see its README.
 - `settings.gradle` (root): Gradle composite, `includeBuild` per mod; `build.gradle` has `buildMods` and `cleanMods`.
 - `pack/`: packwiz manifest (`pack.toml`, `index.toml`); empty of mods so far.
 - `datapacks/exile-ores/`: the one ore data pack (pack_format 48); empty so far.
@@ -44,11 +44,13 @@ The repo was restructured on `user/Ian` from the old Forge 26.3 starter into the
 `@Mod` classes from the template. Nothing has been built: the cloud session that wrote this cannot reach
 maven.neoforged.net (#2). No dev instance exists yet (#3). The pack manifest and ore data pack are empty skeletons.
 The design is far along in the plan doc; the next design pass is the progression map, content spec and style guides.
+Exile Frontier's first slice is written (room check, three town folk, the Tolling Ring, Verdigris Wilds, portal lockout); only its room-scan logic is compiled and unit tested so far (#9).
 
 ## Triage
 
 Agents:
 - #2 small: build both mods with Java 21 (`./gradlew buildMods`); done when both jars land in `dist/`.
+- #9 small: build and playtest Exile Frontier's first slice; done when its five in-game checks pass.
 - #5 large: Exile Core first slice; done when skill XP rises with the meal x home multiplier in a dev world.
 - #4 medium: first wave of mods in `pack/`; done when the exported .mrpack launches.
 - #6 large: Exile Tinkers first slice; done when the bridge maps an Apotheosis enchantment to a Tinkers modifier in game.
@@ -63,7 +65,7 @@ Blocked: none.
 ## Set up/run/test/deploy
 
 Java 21. `./gradlew buildMods` from the root, or `./gradlew :exile_core:build`. A dev client: `cd mods/exile-core && ../../gradlew runClient`.
-No tests yet. Deploy: install jars into a launcher instance with Modlab (Install links `dist/<modid>.jar` into `mods/`);
+Exile Frontier has JUnit tests for the room scan (`./gradlew :exile_frontier:test`); the other mods have none yet. Deploy: install jars into a launcher instance with Modlab (Install links `dist/<modid>.jar` into `mods/`);
 the pack ships as a packwiz export (`cd pack && packwiz modrinth export`). Server hosting is not chosen.
 
 ## Open work
@@ -75,6 +77,12 @@ the pack ships as a packwiz export (`cd pack && packwiz modrinth export`). Serve
 - #6 Exile Tinkers: first slice (bridge, spear, hammer, wings, rod)
 - #7 The one ore data pack
 - #8 Oritech: fork and fit it as the multiblock tier
+- #9 Exile Frontier: build and playtest the first slice
+- #10 Exile Frontier: switch rooms to Exile Core's room scanner
+- #11 Move town folk into Exile Commons' townsperson system
+- #12 Exile Frontier: Sunken Foundry at world center, Foundry Keeper and the Descent
+- #13 Exile Frontier: rest of the first wave
+- #14 Exile Frontier: art for the Tolling Ring and town folk
 
 ## Known issues and gotchas
 
@@ -88,10 +96,13 @@ the pack ships as a packwiz export (`cd pack && packwiz modrinth export`). Serve
 - 2026-11-28: NeoForge 1.21.1, not Forge 26.3 (the roster lives there). Write our own ARPG core rather than use Mine and Slash (Forge 1.20.1, ARR).
 - 2026-11-28: one repo for the pack: our mods as a Gradle composite, the pack as packwiz, ores as one data pack.
 - 2026-11-28: Oritech (open source, NeoForge 1.21.1) is forked privately and reshaped to the pack's rules rather than written from scratch (#8).
+- 2026-11-28: Frontier's town folk are a stand-in; Exile Commons will host the one townsperson system (villagers and town folk unified), and Frontier supplies specialists as data (#11).
+- 2026-11-28: Confluence: Otherworld (a straight Terraria port with its own gear) is not used; Frontier content is original.
 - Detailed design decisions are in the plan doc's "Open questions and decisions".
 
 ## Deltas
 
+- 2026-11-28: Exile Frontier first slice added under mods/exile-frontier; issues #9-#14 opened.
 - 2026-11-28: restructured from the Forge starter into mods/pack/datapacks; issues #2-#8 opened, #1 closed as superseded.
 
 ## Updating this document

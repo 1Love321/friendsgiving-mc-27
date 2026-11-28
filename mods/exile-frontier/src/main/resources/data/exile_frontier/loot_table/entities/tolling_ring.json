@@ -1,0 +1,10 @@
+{
+  "type": "minecraft:entity",
+  "pools": [
+    { "rolls": 1, "entries": [ { "type": "minecraft:item", "name": "exile_frontier:tuned_core" } ] },
+    { "rolls": 1, "entries": [ { "type": "minecraft:item", "name": "exile_frontier:bellbronze_ingot",
+        "functions": [ { "function": "minecraft:set_count", "count": { "type": "minecraft:uniform", "min": 6, "max": 12 } } ] } ] },
+    { "rolls": 1, "entries": [ { "type": "minecraft:item", "name": "exile_frontier:bell_shard",
+        "functions": [ { "function": "minecraft:set_count", "count": { "type": "minecraft:uniform", "min": 3, "max": 6 } } ] } ] }
+  ]
+}
