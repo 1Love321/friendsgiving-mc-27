@@ -27,7 +27,6 @@ Dependencies pulled in automatically are listed under the mod that needs them. P
 | Mod | Slug | Version | License | Notes |
 |---|---|---|---|---|
 | Iron's Spells 'n Spellbooks | `irons-spells-n-spellbooks` | 1.21.1-3.16.4 | LicenseRef-All-Rights-Reserved |  |
-| Ars Nouveau | `ars-nouveau` | 5.13.5 | LicenseRef-All-Rights-Reserved | ARR; private fork allowed if needed |
 
 ## Bosses and dungeons
 
@@ -288,4 +287,4 @@ These have no NeoForge 1.21.1 build on Modrinth. `tools/add-curseforge.sh` adds 
 
 Mekanism and Thermal (Oritech instead), Cooking for Blockheads (our own kitchen), Modonomicon (no menus), Create: Numismatics (our coins),
 Advent of Ascension, Trash Cans, AdvancedAE, Applied Flux, ME Requester, Applied Mekanistics, Waystones, Xaero's,
-Tough As Nails, Cold Sweat, Botania, Rechiseled (Chipped instead, #91), MineColonies, When Dungeons Arise, JEI (EMI only), KubeJS (data packs instead).
+Tough As Nails, Cold Sweat, Botania, Ars Nouveau (Iron's Spells is the one magic system), Rechiseled (Chipped instead, #91), MineColonies, When Dungeons Arise, JEI (EMI only), KubeJS (data packs instead).
