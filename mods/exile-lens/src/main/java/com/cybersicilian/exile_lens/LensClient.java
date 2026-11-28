@@ -122,6 +122,11 @@ final class LensClient {
             return;
         }
         if (current != null) {
+            // Don't shoot a half-built horizon: wait until the rendered section count holds still for 2 seconds
+            // (fresh terrain on the full stack can take far longer than a fixed wait), up to a minute.
+            if (current.name() != null && !settled(mc)) {
+                return;
+            }
             shoot(current.name());
             current = null;
         }
@@ -132,6 +137,26 @@ final class LensClient {
         current = stops.poll();
         phase = 0;
         runPhase(mc);
+    }
+
+    private int lastSections = -1;
+    private int stableTicks;
+    private int settleTicks;
+
+    private boolean settled(Minecraft mc) {
+        int sections = mc.levelRenderer.countRenderedSections();
+        stableTicks = sections == lastSections && sections > 0 ? stableTicks + 1 : 0;
+        lastSections = sections;
+        if (stableTicks >= 40 || ++settleTicks >= 1200) {
+            if (settleTicks >= 1200) {
+                ExileLens.LOGGER.warn("Exile Lens: {} never settled ({} sections), shooting anyway", current.name(), sections);
+            }
+            lastSections = -1;
+            stableTicks = 0;
+            settleTicks = 0;
+            return true;
+        }
+        return false;
     }
 
     private void runPhase(Minecraft mc) {
