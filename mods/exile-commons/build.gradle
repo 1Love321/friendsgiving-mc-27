@@ -18,12 +18,13 @@ base {
 
 java.toolchain.languageVersion = JavaLanguageVersion.of(21)
 
-// Exile Core's pure rules (libs/exile-rules): compiled against, never packed. At runtime they come from
-// exile_core's jar, which is a required dependency, so the pack has one copy of each rule.
-sourceSets {
-    rules {
-        java.srcDir('../../libs/exile-rules/src/main/java')
-    }
+// Exile Core's pure rules (libs/exile-rules) compile with this mod, as in exile-core, but are left out of the
+// jar: at runtime they come from exile_core's jar (a required dependency), so the pack has one copy of each rule.
+sourceSets.main.java {
+    srcDir('../../libs/exile-rules/src/main/java')
+}
+tasks.named('jar', Jar) {
+    exclude('com/cybersicilian/exile/rules/**')
 }
 
 sourceSets.main.resources {
@@ -74,9 +75,6 @@ configurations {
 }
 
 dependencies {
-    compileOnly sourceSets.rules.output
-    testImplementation sourceSets.rules.output
-
     // Exile Core (room scanner, stockpiles, judge service) is wired through interfaces in compat/ for now;
     // add it here as compileOnly once Core publishes those APIs.
 

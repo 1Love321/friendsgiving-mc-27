@@ -12,7 +12,7 @@ Design: the pack plan's "Villages and the economy" section.
 - `compat/StockpileAccess` and `room/JudgeService` are Commons' own interfaces; Exile Core's implementations get
   adapted to them (#27).
 
-`./gradlew :exile_commons:test` runs the logic tests; `./gradlew build` copies the jar to `dist/exile_commons.jar`.
+`./gradlew :exile-commons:test` runs the logic tests; `./gradlew build` copies the jar to `dist/exile_commons.jar`.
 
 Playtest until the Charter and room scanner land: `/commons found <name>`, `/commons set rooms <type> <n>`,
 `/commons set bedrooms <n>`, `/commons set stock <commodity> <amount>`, `/commons step`, `/commons info`.
