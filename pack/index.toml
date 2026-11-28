@@ -471,6 +471,11 @@ hash = "2245e143a7f25789d22a1807aeb0b240aba3bf542fe280d5759de9c49c48c564"
 metafile = true
 
 [[files]]
+file = "mods/every-compat.pw.toml"
+hash = "0058933d8c4f7f49bffee81799feb68d557e3b805dcbd48a0263c81acd707a11"
+metafile = true
+
+[[files]]
 file = "mods/ex-pattern-provider.pw.toml"
 hash = "34060f845cd0e451231f2ca2f9d702b890f06cf98267275ff62324f20d85dd38"
 metafile = true
