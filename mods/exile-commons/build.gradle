@@ -113,7 +113,7 @@ var distName = "${mod_id}.jar"
 var copyToDist = tasks.register('copyToDist', Copy) {
     from tasks.named('jar')
     into 'dist'
-    rename { distName }
+    rename(/^.*\.jar$/, distName)
 }
 tasks.named('build') { finalizedBy copyToDist }
 
