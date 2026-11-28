@@ -1,0 +1,239 @@
+package com.cybersicilian.exile_core.alchemy;
+
+import com.cybersicilian.exile.rules.Skill;
+import com.cybersicilian.exile.rules.SkillRules;
+import com.cybersicilian.exile.rules.alchemy.AlchemyBrew;
+import com.cybersicilian.exile.rules.alchemy.AlchemyConfig;
+import com.cybersicilian.exile.rules.alchemy.AlchemyFinish;
+import com.cybersicilian.exile.rules.alchemy.AlchemyMap;
+import com.cybersicilian.exile.rules.alchemy.AlchemyPotency;
+import com.cybersicilian.exile.rules.alchemy.BrewKind;
+import com.cybersicilian.exile_core.ExileCore;
+import java.util.List;
+import java.util.Optional;
+import net.minecraft.core.BlockPos;
+import net.minecraft.core.Holder;
+import net.minecraft.core.particles.ParticleTypes;
+import net.minecraft.core.registries.BuiltInRegistries;
+import net.minecraft.network.chat.Component;
+import net.minecraft.resources.ResourceLocation;
+import net.minecraft.server.level.ServerLevel;
+import net.minecraft.server.level.ServerPlayer;
+import net.minecraft.util.Mth;
+import net.minecraft.world.effect.MobEffect;
+import net.minecraft.world.effect.MobEffectInstance;
+import net.minecraft.world.entity.LivingEntity;
+import net.minecraft.world.entity.ai.attributes.Attribute;
+import net.minecraft.world.entity.ai.attributes.AttributeInstance;
+import net.minecraft.world.entity.ai.attributes.AttributeModifier;
+import net.minecraft.world.entity.animal.Animal;
+import net.minecraft.world.entity.monster.Enemy;
+import net.minecraft.world.entity.player.Player;
+import net.minecraft.world.level.Level;
+
+/**
+ * What brewed effects do (Alchemy tab, the full roster). Each effect's JSON names its mechanisms: a vanilla status
+ * effect, a temporary attribute modifier, a flask boost to a Fight skill, healing (life flasks heal over 2 seconds
+ * unless Quick), mana, an instant action (homing, scatter, fondness), or a custom effect that is only recorded on the
+ * player for its own system to read through {@link #level}.
+ */
+public final class AlchemyEffects {
+    public static final AlchemyConfig CFG = AlchemyConfig.DEFAULTS;
+    /** A life flask heals over 2 seconds unless it is Quick. */
+    public static final int FLASK_FLOW_TICKS = 40;
+    public static final double SPLASH_RADIUS = 2.0;
+    public static final double THROW_RANGE = 8.0;
+
+    private AlchemyEffects() {}
+
+    public static AlchemyData data(Player p) { return p.getData(AlchemyRegistry.DATA); }
+
+    /** The grade of an active brewed effect on a player, 0 when none. Other systems read custom effects here. */
+    public static int level(Player p, String effectId) { return data(p).level(effectId, p.level().getGameTime()); }
+
+    /** The flask boost to a Fight skill now (0 when none). */
+    public static int boost(Player p, Skill skill) { return data(p).boost(skill, p.level().getGameTime()); }
+
+    /** Applies a vial's effects to a target; {@code thrown} marks splash and lingering hits. */
+    public static void apply(LivingEntity target, AlchemyComponents.Brew brew, boolean thrown) {
+        AlchemyFinish.Stats stats = AlchemyFinish.stats(brew.finishList(), false);
+        for (AlchemyComponents.BrewEffect e : brew.effects()) {
+            String id = e.id();
+            int grade = e.grade();
+            if (brew.sludge()) {
+                AlchemyTables.MapEntry m = AlchemyTables.map(brew.map());
+                if (m == null || m.map().nodes().isEmpty()) continue;
+                AlchemyMap.Node pick = AlchemyBrew.sludgeEffect(m.map(), brew.seed());
+                id = pick.id();
+                grade = 1;
+            }
+            AlchemyTables.EffectSpec spec = AlchemyTables.effect(id);
+            if (spec == null) {
+                ExileCore.LOGGER.warn("No alchemy effect {}", id);
+                continue;
+            }
+            applyOne(target, spec, grade, stats, brew.masterwork(), thrown);
+        }
+    }
+
+    static void applyOne(LivingEntity target, AlchemyTables.EffectSpec spec, int grade, AlchemyFinish.Stats stats,
+                         boolean masterwork, boolean thrown) {
+        Level level = target.level();
+        long now = level.getGameTime();
+        double str = stats.strengthMult();
+        int ticks = spec.seconds() > 0 ? AlchemyPotency.durationTicks(spec.seconds(), stats.durationMult(), masterwork, CFG) : 0;
+        ServerPlayer player = target instanceof ServerPlayer sp ? sp : null;
+        boolean recorded = false;
+
+        if (spec.heal() > 0) {
+            double amount = AlchemyPotency.magnitude(spec.heal(), grade, str, CFG);
+            if (stats.instant() || player == null) target.heal((float) amount);
+            else data(player).healOver(amount, FLASK_FLOW_TICKS);
+        }
+        if (spec.mana() > 0 && player != null) data(player).addMana(AlchemyPotency.magnitude(spec.mana(), grade, str, CFG));
+        if (spec.mobEffect() != null && ticks > 0) {
+            mobEffect(spec.mobEffect()).ifPresent(h -> target.addEffect(
+                    new MobEffectInstance(h, ticks, AlchemyPotency.amplifier(grade, str) + spec.amplifierBonus())));
+        }
+        if (player == null) return; // the rest are a player's: attributes, boosts, custom effects, instant actions
+
+        if (spec.attribute() != null && ticks > 0) {
+            double amount = AlchemyPotency.magnitude(spec.attribute().amount(), grade, str, CFG);
+            addModifier(player, spec, amount);
+            data(player).activate(new AlchemyData.Active(spec.id(), spec.kind().id(), grade, amount, now + ticks,
+                    countsTolerance(spec, stats, thrown), true));
+            recorded = true;
+        }
+        if (spec.boost() != null && ticks > 0) {
+            Optional<Skill> skill = Skill.byId(spec.boost());
+            if (skill.isPresent()) {
+                try {
+                    data(player).addBoost(new SkillRules.Boost(skill.get(), Mth.clamp(grade, 1, SkillRules.MAX_BOOST),
+                            SkillRules.BoostSource.FLASK, now + ticks));
+                } catch (IllegalArgumentException ex) {
+                    ExileCore.LOGGER.warn("Alchemy effect {}: {}", spec.id(), ex.getMessage());
+                }
+            }
+        }
+        if (spec.instant() != null) instant(player, spec.instant(), grade);
+        if (!recorded && ticks > 0) {
+            data(player).activate(new AlchemyData.Active(spec.id(), spec.kind().id(), grade,
+                    AlchemyPotency.magnitude(1, grade, str, CFG), now + ticks, countsTolerance(spec, stats, thrown), false));
+        }
+    }
+
+    private static boolean countsTolerance(AlchemyTables.EffectSpec spec, AlchemyFinish.Stats stats, boolean thrown) {
+        return spec.kind() == BrewKind.DRAUGHT && stats.countsTolerance() && !thrown;
+    }
+
+    // --- coatings --------------------------------------------------------------------------------------------
+
+    /** A coated weapon's hit on a target. */
+    public static void coatingHit(LivingEntity target, AlchemyComponents.Coating coating) {
+        AlchemyTables.EffectSpec spec = AlchemyTables.effect(coating.effect());
+        if (spec == null || spec.onHit() == null) return;
+        AlchemyTables.OnHit hit = spec.onHit();
+        double grow = 1 + CFG.potencyPerGrade() * (coating.grade() - 1);
+        if (hit.mobEffect() != null && hit.seconds() > 0) {
+            mobEffect(hit.mobEffect()).ifPresent(h -> target.addEffect(
+                    new MobEffectInstance(h, (int) Math.round(hit.seconds() * 20 * grow), coating.grade() - 1)));
+        }
+        if (hit.ignite() > 0) target.setRemainingFireTicks(Math.max(target.getRemainingFireTicks(), (int) Math.round(hit.ignite() * 20 * grow)));
+        if (hit.confetti() && target.level() instanceof ServerLevel sl) {
+            sl.sendParticles(ParticleTypes.FIREWORK, target.getX(), target.getY() + target.getBbHeight() / 2, target.getZ(),
+                    12, 0.3, 0.3, 0.3, 0.1);
+        }
+    }
+
+    // --- ticking ---------------------------------------------------------------------------------------------
+
+    /** Every player tick: flowing heals, expiry, and the effects that act over time (Smolder). */
+    public static void tick(ServerPlayer player) {
+        AlchemyData d = data(player);
+        double heal = d.takeHeal();
+        if (heal > 0) player.heal((float) heal);
+        long now = player.level().getGameTime();
+        if (now % 20 != 0) return;
+        for (AlchemyData.Active a : d.expire(now)) if (a.attribute()) removeModifier(player, a.id());
+        int smolder = d.level("smolder", now);
+        if (smolder > 0) {
+            double r = 2.5 + 0.5 * smolder;
+            for (LivingEntity e : player.level().getEntitiesOfClass(LivingEntity.class, player.getBoundingBox().inflate(r),
+                    e -> e instanceof Enemy && e.isAlive())) {
+                e.setRemainingFireTicks(Math.max(e.getRemainingFireTicks(), 40));
+            }
+        }
+    }
+
+    /** Transient modifiers are lost on logout; put the active ones back. */
+    public static void restoreModifiers(ServerPlayer player) {
+        long now = player.level().getGameTime();
+        for (AlchemyData.Active a : data(player).active()) {
+            if (!a.attribute() || a.untilTick() <= now) continue;
+            AlchemyTables.EffectSpec spec = AlchemyTables.effect(a.id());
+            if (spec != null && spec.attribute() != null) addModifier(player, spec, a.magnitude());
+        }
+    }
+
+    // --- helpers ---------------------------------------------------------------------------------------------
+
+    static Optional<? extends Holder<MobEffect>> mobEffect(String id) {
+        try {
+            return BuiltInRegistries.MOB_EFFECT.getHolder(ResourceLocation.parse(id));
+        } catch (RuntimeException e) {
+            return Optional.empty();
+        }
+    }
+
+    static ResourceLocation modifierId(String effectId) {
+        return ResourceLocation.fromNamespaceAndPath(ExileCore.MODID, "alchemy/" + effectId);
+    }
+
+    private static void addModifier(ServerPlayer player, AlchemyTables.EffectSpec spec, double amount) {
+        Optional<? extends Holder<Attribute>> attr = BuiltInRegistries.ATTRIBUTE.getHolder(spec.attribute().id());
+        if (attr.isEmpty()) return;
+        AttributeInstance inst = player.getAttribute(attr.get());
+        if (inst == null) return;
+        inst.addOrUpdateTransientModifier(new AttributeModifier(modifierId(spec.id()), amount, spec.attribute().operation()));
+    }
+
+    private static void removeModifier(ServerPlayer player, String effectId) {
+        AlchemyTables.EffectSpec spec = AlchemyTables.effect(effectId);
+        if (spec == null || spec.attribute() == null) return;
+        BuiltInRegistries.ATTRIBUTE.getHolder(spec.attribute().id()).ifPresent(h -> {
+            AttributeInstance inst = player.getAttribute(h);
+            if (inst != null) inst.removeModifier(modifierId(effectId));
+        });
+    }
+
+    /** Instant draughts. Tether and round-trip need the group and rift systems and only say so for now. */
+    static void instant(ServerPlayer player, String action, int grade) {
+        switch (action) {
+            case "homing" -> {
+                ServerLevel target = player.server.getLevel(player.getRespawnDimension());
+                BlockPos at = player.getRespawnPosition();
+                if (target == null || at == null) {
+                    target = player.server.overworld();
+                    at = target.getSharedSpawnPos();
+                }
+                player.teleportTo(target, at.getX() + 0.5, at.getY() + 0.6, at.getZ() + 0.5, player.getYRot(), player.getXRot());
+            }
+            case "scatter" -> {
+                Level level = player.level();
+                for (int i = 0; i < 16; i++) {
+                    double x = player.getX() + (player.getRandom().nextDouble() - 0.5) * 32;
+                    double y = Mth.clamp(player.getY() + (player.getRandom().nextInt(32) - 16), level.getMinBuildHeight(),
+                            level.getMinBuildHeight() + level.getLogicalHeight() - 1);
+                    double z = player.getZ() + (player.getRandom().nextDouble() - 0.5) * 32;
+                    if (player.randomTeleport(x, y, z, true)) break;
+                }
+            }
+            case "fondness" -> {
+                double r = 6 + 2 * grade;
+                List<Animal> animals = player.level().getEntitiesOfClass(Animal.class, player.getBoundingBox().inflate(r));
+                for (Animal a : animals) if (a.canFallInLove() && !a.isBaby()) a.setInLove(player);
+            }
+            default -> player.displayClientMessage(Component.translatable("exile_core.alchemy.not_yet", action), true);
+        }
+    }
+}
