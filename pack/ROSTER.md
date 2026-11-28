@@ -177,9 +177,8 @@ Dependencies pulled in automatically are listed under the mod that needs them. P
 | Supplementaries | `supplementaries` | 1.21.1-4.1.4 | LicenseRef-Supplementaries-Team-License | Sacks, safes, cannon, slingshot, globe and redstone cut by config |
 | Amendments | `amendments` | 1.21-2.3.1 | LicenseRef-Supplementaries-Team-License-1.1 |  |
 | Quark | `quark` | 4.1-489 | CC-BY-NC-SA-3.0 | Most modules off; keep building blocks and small world touches |
-| Rechiseled | `rechiseled` | 1.2.6-neoforge-mc1.21 | LicenseRef-All-Rights-Reserved | ARR; private fork allowed if needed |
-| Rechiseled: Create | `rechiseled-create` | 1.1.1-neoforge-mc1.21 | LicenseRef-All-Rights-Reserved |  |
 | Every Compat (Wood Good) | `every-compat` | 1.21-2.11.62 | ? | Every wood gets every wood block in every mod (#88); needs Moonlight |
+| Chipped | `chipped` | 4.0.2 | ARR | Basis for chisel decoration; its bench screens are an allowed menu (Ian). Variants for our woods and stones (#91) |
 | Handcrafted | `handcrafted` | 4.0.3 | LicenseRef-Terrarium-Licence |  |
 | Macaw's Furniture | `macaws-furniture` | 3.4.1 | LicenseRef-All-Rights-Reserved | ARR; private fork allowed if needed |
 | FramedBlocks | `framedblocks` | 10.6.3 | LGPL-3.0-only |  |
@@ -237,7 +236,6 @@ Dependencies pulled in automatically are listed under the mod that needs them. P
 | Cloth Config API | `cloth-config` | 15.0.140+neoforge | LGPL-3.0-only | immersive-portals-neoforge |
 | Create: Dragons Plus | `create-dragons-plus` | 1.11.9 | LGPL-3.0-or-later | create-enchantment-industry |
 | DragonLib | `dragonlib` | 3.0.29+1.21.1-neoforge | GPL-3.0-or-later | create-pantographs-and-wires |
-| Fusion (Connected Textures) | `fusion-connected-textures` | 1.3.16-neoforge-mc1.21.1 | LicenseRef-All-Rights-Reserved | rechiseled |
 | Geckolib | `geckolib` | 4.9.5 | MIT | mowzies-mobs, oritech, create-pantographs-and-wires |
 | GlitchCore | `glitchcore` | 2.1.0.2 (beta) | LicenseRef-All-Rights-Reserved | serene-seasons |
 | GuideME | `guideme` | 21.1.22 | LicenseRef-Multiple-OSS-Licenses | ae2 |
@@ -252,8 +250,6 @@ Dependencies pulled in automatically are listed under the mod that needs them. P
 | Resourceful Lib | `resourceful-lib` | 3.0.12 | MIT | handcrafted |
 | Ritchie's Projectile Library | `rpl` | 2.1.2 | MIT | create-big-cannons |
 | Strut Your Stuff (Struts) | `strut-your-stuff` | 1.3.1 | MIT | create-bits-n-bobs |
-| SuperMartijn642's Config Lib | `supermartijn642s-config-lib` | 1.1.8-neoforge-mc1.21 | LicenseRef-All-Rights-Reserved | rechiseled |
-| SuperMartijn642's Core Lib | `supermartijn642s-core-lib` | 1.1.26b-neoforge-mc1.21 | LicenseRef-All-Rights-Reserved | rechiseled |
 | Tom's Simple Storage Mod | `toms-storage` | 1.21-2.4.2 | MIT | create-contraption-terminals; FLAG: pulled in by Contraption Terminals; second storage network vs AE2 (#49) |
 | YUNG's API | `yungs-api` | 1.21.1-NeoForge-5.1.9 | LGPL-3.0-only | yungs-better-witch-huts, yungs-better-end-island, yungs-extras, yungs-better-nether-fortresses, yungs-bridges |
 | Zeta | `zeta` | 1.1-41 | CC-BY-NC-SA-3.0 | quark |
@@ -271,7 +267,7 @@ These have no NeoForge 1.21.1 build on Modrinth. `tools/add-curseforge.sh` adds 
 | ExtendedAE | `ex-pattern-provider` | Infinity and void cells cut by config |
 | FTB Ultimine | `ftb-ultimine-forge` | Block cap gated by Mining level; pulls FTB Library |
 | CelesTech | `celestech` (project 1797008) | ARR alpha; upstream jar for compat only, private fork later, never published |
-| Chisels & Bits | `chisels-bits` | NeoForge 21.1.40 per the design doc |
+| Chisels & Bits | `chisels-bits` | Micro-blocks only; Chipped owns block variants (#91) |
 | Create: Advanced Electricity | to find | Not on Modrinth |
 | Create: Mad Lab | to find | Not on Modrinth |
 
@@ -288,4 +284,4 @@ These have no NeoForge 1.21.1 build on Modrinth. `tools/add-curseforge.sh` adds 
 
 Mekanism and Thermal (Oritech instead), Cooking for Blockheads (our own kitchen), Modonomicon (no menus), Create: Numismatics (our coins),
 Advent of Ascension, Trash Cans, AdvancedAE, Applied Flux, ME Requester, Applied Mekanistics, Sophisticated Backpacks, Waystones, Xaero's,
-Tough As Nails, Cold Sweat, Botania, MineColonies, When Dungeons Arise, JEI (EMI only), KubeJS (data packs instead).
+Tough As Nails, Cold Sweat, Botania, Rechiseled (Chipped instead, #91), MineColonies, When Dungeons Arise, JEI (EMI only), KubeJS (data packs instead).
