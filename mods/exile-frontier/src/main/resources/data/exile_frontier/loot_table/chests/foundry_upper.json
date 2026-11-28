@@ -102,6 +102,11 @@
           "type": "minecraft:item",
           "name": "minecraft:writable_book",
           "weight": 2
+        },
+        {
+          "type": "minecraft:item",
+          "name": "exile_frontier:cast_key",
+          "weight": 3
         }
       ]
     }

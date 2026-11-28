@@ -82,6 +82,11 @@
               }
             }
           ]
+        },
+        {
+          "type": "minecraft:item",
+          "name": "exile_frontier:cast_key",
+          "weight": 3
         }
       ]
     }

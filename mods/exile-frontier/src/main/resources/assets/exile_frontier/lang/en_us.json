@@ -50,5 +50,10 @@
   "exile_frontier.bestiary.tolling_bell.lore": "A bell shaken loose from the Tolling Ring, still humming with its last toll.",
   "exile_frontier.bestiary.tolling_bell.behaviour": "Flies straight at you and strikes on contact. While any bell rings, the Ring is shielded. Silence them first.",
   "exile_frontier.bestiary.foundry_keeper.lore": "The cast-iron caretaker of the Sunken Foundry. When the Foundry sank it kept working, and it keeps the Archivist chained to its ledgers.",
-  "exile_frontier.bestiary.foundry_keeper.behaviour": "Walks you down and swings hard. Every few seconds it tips its crucible: a line of floor glows, then floods with molten metal. Later it casts copies of whatever you hold and throws them. It won't leave its hall, and cools if you drag it out."
+  "exile_frontier.bestiary.foundry_keeper.behaviour": "Walks you down and swings hard. Every few seconds it tips its crucible: a line of floor glows, then floods with molten metal. Later it casts copies of whatever you hold and throws them. It won't leave its hall, and cools if you drag it out.",
+  "block.exile_frontier.cast_lock": "Cast Lock",
+  "block.exile_frontier.keeper_seal": "Keeper's Seal",
+  "item.exile_frontier.cast_key": "Cast Key",
+  "exile_frontier.cast_lock.locked": "A cast-iron lock. It wants a Cast Key.",
+  "exile_frontier.keeper_seal.holds": "The seal holds. It answers to the Keeper, and the Keeper still works."
 }

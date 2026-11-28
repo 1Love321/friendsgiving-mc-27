@@ -7,6 +7,7 @@ import com.cybersicilian.exile_frontier.boss.FoundryKeeperEntity;
 import com.cybersicilian.exile_frontier.boss.TollingBellEntity;
 import com.cybersicilian.exile_frontier.boss.TollingRingEntity;
 import com.cybersicilian.exile_frontier.foundry.DescentGateBlock;
+import com.cybersicilian.exile_frontier.foundry.FoundryBarrierBlock;
 import com.cybersicilian.exile_frontier.resident.HousingLedgerItem;
 import com.cybersicilian.exile_frontier.resident.ResidentEntity;
 import java.util.List;
@@ -66,6 +67,11 @@ public final class FrontierRegistries {
     public static final DeferredBlock<Block> ASCENT_GATE = BLOCKS.registerBlock("ascent_gate",
             p -> new DescentGateBlock(false, p), gateProperties());
 
+    public static final DeferredBlock<Block> CAST_LOCK = BLOCKS.registerBlock("cast_lock",
+            p -> new FoundryBarrierBlock(FoundryBarrierBlock.Mode.CAST_LOCK, p), gateProperties().noOcclusion());
+    public static final DeferredBlock<Block> KEEPER_SEAL = BLOCKS.registerBlock("keeper_seal",
+            p -> new FoundryBarrierBlock(FoundryBarrierBlock.Mode.KEEPER_SEAL, p), gateProperties());
+
     // Items
     public static final DeferredItem<Item> HOUSING_LEDGER = ITEMS.registerItem("housing_ledger",
             HousingLedgerItem::new, new Item.Properties().stacksTo(1));
@@ -86,6 +92,10 @@ public final class FrontierRegistries {
     public static final DeferredItem<Item> SCORCHSTEEL_INGOT = ITEMS.registerSimpleItem("scorchsteel_ingot",
             new Item.Properties().fireResistant());
 
+    /** Opens one Cast Lock in the Sunken Foundry. Found in Foundry chests and on its guardians. */
+    public static final DeferredItem<Item> CAST_KEY = ITEMS.registerSimpleItem("cast_key",
+            new Item.Properties().stacksTo(16).rarity(Rarity.UNCOMMON));
+
     public static final DeferredItem<Item> TOLLING_RING_SPAWN_EGG = ITEMS.registerItem("tolling_ring_spawn_egg",
             p -> new net.neoforged.neoforge.common.DeferredSpawnEggItem(TOLLING_RING, 0x8a5a2b, 0xe8c67a, p),
             new Item.Properties());
@@ -100,7 +110,7 @@ public final class FrontierRegistries {
             .title(Component.translatable("itemGroup.exile_frontier"))
             .icon(() -> new ItemStack(TUNED_CORE.get()))
             .displayItems((params, out) -> List.of(HOUSING_LEDGER, CRACKED_TUNING_FORK, TUNED_CORE, BELLBRONZE_INGOT,
-                    BELL_SHARD, KEEPERS_CRUCIBLE, SCORCHSTEEL_INGOT, TOLLING_RING_SPAWN_EGG, FOUNDRY_KEEPER_SPAWN_EGG,
+                    BELL_SHARD, KEEPERS_CRUCIBLE, SCORCHSTEEL_INGOT, CAST_KEY, TOLLING_RING_SPAWN_EGG, FOUNDRY_KEEPER_SPAWN_EGG,
                     RESIDENT_SPAWN_EGG).forEach(i -> out.accept(i.get())))
             .build());
 

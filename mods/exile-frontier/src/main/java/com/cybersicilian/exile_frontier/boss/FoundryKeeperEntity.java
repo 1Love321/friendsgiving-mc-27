@@ -205,7 +205,15 @@ public class FoundryKeeperEntity extends Monster {
     public void die(DamageSource source) {
         super.die(source);
         if (level() instanceof ServerLevel server) {
-            TownData.get(server.getServer()).setFlag(FLAG);
+            TownData town = TownData.get(server.getServer());
+            town.setFlag(FLAG);
+            // Every Keeper's Seal in the Foundry breaks with it: the Deep level and the lower stair open.
+            for (net.minecraft.core.BlockPos seal : town.takeSeals()) {
+                if (server.getBlockState(seal).is(com.cybersicilian.exile_frontier.registry.FrontierRegistries.KEEPER_SEAL.get())) {
+                    com.cybersicilian.exile_frontier.foundry.FoundryBarrierBlock.open(server, seal,
+                            com.cybersicilian.exile_frontier.registry.FrontierRegistries.KEEPER_SEAL.get());
+                }
+            }
             // The Archivist's chains break with the Keeper; he'll move into town once there's a room.
             server.getEntitiesOfClass(ResidentEntity.class, getBoundingBox().inflate(64.0),
                     r -> r.isBound() && r.residentId().map(id -> id.toString().equals(BoundCaptives.ARCHIVIST)).orElse(false))

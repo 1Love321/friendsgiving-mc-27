@@ -30,6 +30,7 @@ public final class FoundryWorld {
         overworld.getChunk(0, 0); // make sure the center is generated before reading its height
         FoundryBuilder.Layout layout = new FoundryBuilder(overworld).build();
         town.recordFoundry(layout.keeper(), layout.descent());
+        town.recordSeals(layout.seals(), layout.top(), layout.bottom());
         seat(overworld, BoundCaptives.ARCHIVIST, layout.archivist());
         seat(overworld, BoundCaptives.MECHANIST, layout.mechanist());
         // Build the Nether landing now too, so the first trip down doesn't stall and it's there to see.

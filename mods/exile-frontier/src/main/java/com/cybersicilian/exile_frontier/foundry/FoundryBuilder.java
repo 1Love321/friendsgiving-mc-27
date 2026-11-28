@@ -55,12 +55,14 @@ public final class FoundryBuilder {
     }
 
     /** What the builder made, for TownData and for placing the captives. */
-    public record Layout(BlockPos archivist, BlockPos keeper, BlockPos mechanist, BlockPos descent) {
+    public record Layout(BlockPos archivist, BlockPos keeper, BlockPos mechanist, BlockPos descent,
+                         List<BlockPos> seals, int top, int bottom) {
     }
 
     private final ServerLevel level;
     private final long seed;
     private final List<Hall> halls = new ArrayList<>();
+    private final List<BlockPos> seals = new ArrayList<>();
 
     public FoundryBuilder(ServerLevel level) {
         this.level = level;
@@ -84,19 +86,52 @@ public final class FoundryBuilder {
                 Blocks.POLISHED_BLACKSTONE, Blocks.TUFF_BRICKS, Blocks.CHISELED_TUFF_BRICKS, Blocks.SEA_LANTERN,
                 Blocks.SOUL_LANTERN, 0.9);
 
+        Style works = new Style(FoundryPalette.DEEPSLATE_WALL, Blocks.DEEPSLATE_TILE_STAIRS,
+                Blocks.DEEPSLATE_TILES, Blocks.POLISHED_DEEPSLATE, Blocks.CHISELED_DEEPSLATE, Blocks.SHROOMLIGHT,
+                Blocks.LANTERN, 0.4);
+        Style deep = new Style(FoundryPalette.BLACKSTONE_WALL, Blocks.POLISHED_BLACKSTONE_BRICK_STAIRS,
+                Blocks.POLISHED_BLACKSTONE_BRICKS, Blocks.TUFF_BRICKS, Blocks.CHISELED_POLISHED_BLACKSTONE,
+                Blocks.SEA_LANTERN, Blocks.SOUL_LANTERN, 0.75);
+        int worksFloor = upperFloor - 14;
+        int deepFloor = keeperFloor - 12;
+
+        // Keeper's Hall before the Works landing: its ceiling is the landing's floor level.
         Hall upper = hall(upperFloor, 11, 8, archive);
         Hall keeper = hall(keeperFloor, 13, 12, forge);
+        Hall worksLanding = hall(worksFloor, 5, 5, works);
+        Hall deepLanding = hall(deepFloor, 5, 5, deep);
         Hall lower = hall(descentFloor, 7, 7, descent);
 
         dressArchive(upperFloor);
         dressForge(keeperFloor);
         BlockPos gate = dressDescent(descentFloor);
 
+        // The labyrinth: four maze levels around the halls, joined by side stairwells (see FoundryLabyrinth).
+        FoundryLabyrinth maze = new FoundryLabyrinth(this, level, seed);
+        maze.addLevel(upperFloor, 11, archive, FoundryLabyrinth.Theme.ARCHIVE, UPPER_LOOT);
+        maze.addLevel(worksFloor, 5, works, FoundryLabyrinth.Theme.WORKS, UPPER_LOOT);
+        maze.addLevel(keeperFloor, 13, forge, FoundryLabyrinth.Theme.FORGE, LOWER_LOOT);
+        maze.addLevel(deepFloor, 5, deep, FoundryLabyrinth.Theme.DEEP, LOWER_LOOT);
+        maze.build();
+
         spiral(surface - 1, descentFloor);
-        railings(surface - 1, upper, keeper, lower);
+        railings(surface - 1, upper, worksLanding, keeper, deepLanding, lower);
+
+        // Below the Keeper's Hall the stair is sealed until the Keeper falls: two seal blocks over two steps.
+        int[][] ring = ring();
+        int k = (surface - 1) - (keeperFloor - 3);
+        int[] c0 = ring[k % ring.length];
+        int[] c1 = ring[(k + 1) % ring.length];
+        int sy = keeperFloor - 3;
+        for (BlockPos p : List.of(new BlockPos(c0[0], sy + 1, c0[1]), new BlockPos(c0[0], sy + 2, c0[1]),
+                new BlockPos(c1[0], sy, c1[1]), new BlockPos(c1[0], sy + 1, c1[1]))) {
+            level.setBlock(p, FrontierRegistries.KEEPER_SEAL.get().defaultBlockState(), Block.UPDATE_CLIENTS);
+            seals.add(p);
+        }
+        seals.addAll(maze.seals());
 
         return new Layout(new BlockPos(0, upperFloor + 1, -9), new BlockPos(0, keeperFloor + 1, -8),
-                new BlockPos(-6, descentFloor + 1, 0), gate);
+                new BlockPos(-6, descentFloor + 1, 0), gate, List.copyOf(seals), upperFloor + 8, descentFloor);
     }
 
     // ---- block helpers -------------------------------------------------------------------------------------
@@ -116,36 +151,47 @@ public final class FoundryBuilder {
         return y - 1;
     }
 
-    private void set(int x, int y, int z, BlockState state) {
+    void set(int x, int y, int z, BlockState state) {
         level.setBlock(new BlockPos(x, y, z), state, Block.UPDATE_CLIENTS);
     }
 
-    private void set(int x, int y, int z, Block block) {
+    void set(int x, int y, int z, Block block) {
         set(x, y, z, block.defaultBlockState());
     }
 
-    private void mix(int x, int y, int z, FoundryPalette.Mix mix) {
+    void mix(int x, int y, int z, FoundryPalette.Mix mix) {
         set(x, y, z, mix.pick(seed, x, y, z));
     }
 
-    private boolean chance(int x, int y, int z, int inN) {
+    boolean chance(int x, int y, int z, int inN) {
         return Math.floorMod(FoundryPalette.hash(seed + 17, x, y, z), inN) == 0;
     }
 
-    private static BlockState stair(Block stairs, Direction facing, boolean upsideDown) {
+    static BlockState stair(Block stairs, Direction facing, boolean upsideDown) {
         return stairs.defaultBlockState().setValue(StairBlock.FACING, facing)
                 .setValue(StairBlock.HALF, upsideDown ? Half.TOP : Half.BOTTOM);
     }
 
-    private static BlockState hanging(Block lantern) {
+    static BlockState hanging(Block lantern) {
         return lantern.defaultBlockState().setValue(LanternBlock.HANGING, true);
     }
 
-    private static BlockState candles(int count) {
+    static BlockState candles(int count) {
         return Blocks.CANDLE.defaultBlockState().setValue(CandleBlock.CANDLES, count).setValue(CandleBlock.LIT, true);
     }
 
-    private boolean inAnyHall(int x, int y, int z) {
+    /** Whether a position is inside a hall or its two-thick walls, floor and ceiling. */
+    boolean inHallShell(int x, int y, int z) {
+        for (Hall h : halls) {
+            if (x >= h.minX() - 2 && x <= h.maxX() + 2 && z >= h.minZ() - 2 && z <= h.maxZ() + 2
+                    && y >= h.minY() - 2 && y <= h.maxY() + 2) {
+                return true;
+            }
+        }
+        return false;
+    }
+
+    boolean inAnyHall(int x, int y, int z) {
         for (Hall h : halls) {
             if (h.containsInterior(x, y, z)) {
                 return true;
@@ -154,7 +200,7 @@ public final class FoundryBuilder {
         return false;
     }
 
-    private void chest(int x, int y, int z, ResourceKey<LootTable> loot) {
+    void chest(int x, int y, int z, ResourceKey<LootTable> loot) {
         BlockPos pos = new BlockPos(x, y, z);
         level.setBlock(pos, Blocks.CHEST.defaultBlockState(), Block.UPDATE_CLIENTS);
         RandomizableContainer.setBlockEntityLootTable(level, level.random, pos, loot);

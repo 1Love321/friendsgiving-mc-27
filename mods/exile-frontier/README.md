@@ -15,7 +15,9 @@ Frontier biomes, Town folk and housing, Accessories, Fishing, Frontier build pla
 | The Tolling Ring: Cracked Tuning Fork summon, two phases, boss bar, drops, `boss/tolling_ring` flag | `boss/` | Placeholder look (#14) |
 | Verdigris Wilds biome via TerraBlender | `world/`, `data/exile_frontier/worldgen/biome/` | Replaces sparse jungle in Frontier's region |
 | Nether portals never light | `world/NetherPortalLockout` | The Descent replaces them |
-| Sunken Foundry at (0, 0): gatehouse, spiral stair, Upper Hall, Keeper's Hall, Descent chamber, loot chests | `foundry/FoundryBuilder`, `foundry/FoundryWorld` | Built once on first server start, plain vanilla blocks (#12) |
+| Sunken Foundry at (0, 0): gatehouse, central spiral stair, the Archive, the Works, the Keeper's Hall, the Deep, the Descent chamber | `foundry/FoundryBuilder`, `foundry/FoundryPalette`, `foundry/FoundryWorld` | Built once on first server start (#12) |
+| The labyrinth: a maze on four levels (11x11 cells, ~110 blocks across) with branching corridors, loops, dead-end loot rooms, Cast Lock vaults (Cast Keys from chests), lava, web and collapse rooms, themed rooms, side stairwells; the Deep is sealed (Keeper's Seal) until the Keeper falls | `foundry/FoundryLabyrinth`, `foundry/FoundryBarrierBlock` | |
+| Foundry spawns: guardians top up around players inside it, harder below the Keeper | `foundry/FoundrySpawns` | Vanilla stand-ins until the roster (#56) |
 | Foundry Keeper: summoned by talking to the bound Archivist at night; melee, telegraphed molten pours, phase 2 throws hot casts of your held item; 30-block hall leash; `boss/foundry_keeper` flag | `boss/FoundryKeeperEntity`, `boss/CastCopyProjectile` | Placeholder look (#14) |
 | Captives: Archivist (freed when the Keeper falls) and Mechanist (talk to her after; `rescued/mechanist`) then move to town | `foundry/BoundCaptives`, `residents/archivist.json`, `residents/mechanist.json` | |
 | The Descent: gate sealed until the Keeper falls, then down to a blackstone landing in the Nether with an Ascent gate back up | `foundry/DescentGateBlock` | Only way into the Nether (#12) |
