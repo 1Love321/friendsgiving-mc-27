@@ -1,6 +1,6 @@
 {
   "entity": "exile_frontier:tolling_ring",
-  "act": 2,
+  "act": 1,
   "kind": "boss",
   "habitat": [
     "minecraft:overworld"

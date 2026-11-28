@@ -1,6 +1,6 @@
 {
   "entity": "exile_frontier:tolling_bell",
-  "act": 2,
+  "act": 1,
   "kind": "monster",
   "habitat": [
     "minecraft:overworld"
