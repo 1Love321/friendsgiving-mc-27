@@ -36,6 +36,8 @@ public final class ExileCore {
         ExileAttachments.TYPES.register(modBus);
         if (FMLEnvironment.dist == Dist.CLIENT) ExileClient.init(modBus);
 
+        com.cybersicilian.exile_core.congruency.CongruencyInit.init(modBus);
+
         IEventBus game = NeoForge.EVENT_BUS;
         game.register(new VanillaXpRemoval());
         game.register(new WorkEvents());
