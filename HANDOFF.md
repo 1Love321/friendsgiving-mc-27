@@ -31,7 +31,7 @@ Prior work and decisions also sit in Ian's Engineering Journal (Composite), jour
 - `mods/exile-core/`, `mods/exile-tinkers/`: our mods, each a standalone ModDevGradle 2 project (package
   `com.cybersicilian.<modid>`), rendered from Composite Modlab's `neoforge-mod` template
   (tenpointdata/composite, `src/ejournal/modlab/templates/neoforge-mod/`). `./gradlew build` copies the jar to `dist/<modid>.jar`.
-- `libs/exile-rules/`: the pack's pure rules in plain Java (XP curve, calories and stomach, room scan, home score,
+- `libs/exile-rules/`: the pack's pure rules in plain Java (XP curve, calories and stomach, spoilage, crafting grid cells, room scan, home score,
   multiplier, scaling, coins, inventory). No Minecraft classes; tested with `cd libs/exile-rules && ../../gradlew test`.
   Exile Core compiles these sources into its jar (`srcDir` in its `build.gradle`).
 - `mods/exile-frontier/`: reserved for the Terraria-track mod (bosses, biomes, town folk); see its README.
@@ -44,7 +44,7 @@ Prior work and decisions also sit in Ian's Engineering Journal (Composite), jour
 ## Current state — 2026-11-28
 
 The repo was restructured on `user/Ian` from the old Forge 26.3 starter into the layout above. The rules library
-(`libs/exile-rules`) is written and its 19 tests pass. Exile Core's first slice (#5) is written but not yet compiled,
+(`libs/exile-rules`) is written and its tests pass (33). Exile Core's first slice (#5) is written but not yet compiled,
 because this cloud session cannot reach maven.neoforged.net (#2): player data as an attachment, vanilla XP removed,
 block-break and combat XP through one award path (meals x home multiplier, no calories means no XP), calorie
 metabolism driving the hunger bar, food/furniture/skill-XP data tables with vanilla samples, the room scanner on a
@@ -96,6 +96,7 @@ the pack ships as a packwiz export (`cd pack && packwiz modrinth export`). Serve
 - #30 Vehicles; #31 One-mod rule as pack tests; #32 UI kit and resource pack
 - #35 Units: one energy, power and fluid system
 - #36 Shaders and performance stack
+- #37 Broken, not gone: repairable broken items
 - #34 Chemistry: one periodic table under alchemy, ores, alloys, soil and pollution
 
 ## Known issues and gotchas
@@ -115,6 +116,7 @@ the pack ships as a packwiz export (`cd pack && packwiz modrinth export`). Serve
 - 2026-11-28: Oritech (open source, NeoForge 1.21.1) is forked privately and reshaped to the pack's rules rather than written from scratch (#8).
 - 2026-11-28: alchemy is chemistry on one periodic table (ChemLib, six fantasy elements); Alchemistry's machines cut (#34).
 - 2026-11-28: one unit system (J, W, mB, °C, Cal) with fixed conversions (#35); GUI scale 3 set once on first launch by Exile Core; Sodium plus Iris with a light shader pack and a measured fps budget (#36).
+- 2026-11-28: crafting grids are bought cell by cell (inventory 1x1, stations 2x2 up to 6x6 by multiblock), revising 'no vanilla grid' (#20); spoilage by batch day so food still stacks (#21); broken items stay and are repaired (#37).
 - Detailed design decisions are in the plan doc's "Open questions and decisions".
 
 ## Deltas

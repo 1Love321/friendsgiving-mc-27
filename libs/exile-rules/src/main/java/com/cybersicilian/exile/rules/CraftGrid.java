@@ -1,0 +1,97 @@
+package com.cybersicilian.exile.rules;
+
+import java.util.ArrayList;
+import java.util.List;
+
+/**
+ * A crafting grid whose cells are bought one at a time (design bible: Crafting, the grid). Cells live on a 6x6
+ * board; a grid starts with the 2x2 in the top-left corner, grows only into cells next to ones it owns, and never
+ * past its station's ring cap. A recipe fits when its shape, slid anywhere on the board (and mirrored, as vanilla
+ * allows), lands only on owned cells. So the cells you choose decide the shapes you can craft.
+ */
+public final class CraftGrid {
+    public static final int MAX = 6;
+    private long cells; // bit (row * MAX + col)
+    private final int ringCap;
+
+    /** A fresh grid: the starting 2x2, capped at {@code ringCap} (1 for the player's own grid, up to 6). */
+    public CraftGrid(int ringCap) {
+        if (ringCap < 1 || ringCap > MAX) throw new IllegalArgumentException("ring cap 1..6");
+        this.ringCap = ringCap;
+        int start = Math.min(2, ringCap);
+        for (int r = 0; r < start; r++) for (int c = 0; c < start; c++) cells |= bit(r, c);
+    }
+
+    public CraftGrid(int ringCap, long cells) { this.ringCap = ringCap; this.cells = cells; }
+
+    private static long bit(int r, int c) { return 1L << (r * MAX + c); }
+
+    public long bits() { return cells; }
+
+    public int ringCap() { return ringCap; }
+
+    public boolean owns(int r, int c) { return r >= 0 && c >= 0 && r < MAX && c < MAX && (cells & bit(r, c)) != 0; }
+
+    public int size() { return Long.bitCount(cells); }
+
+    /** The ring a cell belongs to: ring n is the cells of the n x n square that are not in the (n-1) x (n-1). */
+    public static int ringOf(int r, int c) { return Math.max(r, c) + 1; }
+
+    /** The highest ring the grid has any cell in. */
+    public int ring() {
+        int ring = 0;
+        for (int r = 0; r < MAX; r++) for (int c = 0; c < MAX; c++) if (owns(r, c)) ring = Math.max(ring, ringOf(r, c));
+        return ring;
+    }
+
+    /** Whether the cell can be bought now: inside the cap, not owned, and beside an owned cell. */
+    public boolean canBuy(int r, int c) {
+        if (r < 0 || c < 0 || r >= MAX || c >= MAX || owns(r, c) || ringOf(r, c) > ringCap) return false;
+        return owns(r - 1, c) || owns(r + 1, c) || owns(r, c - 1) || owns(r, c + 1);
+    }
+
+    public boolean buy(int r, int c) {
+        if (!canBuy(r, c)) return false;
+        cells |= bit(r, c);
+        return true;
+    }
+
+    public List<int[]> buyable() {
+        List<int[]> out = new ArrayList<>();
+        for (int r = 0; r < MAX; r++) for (int c = 0; c < MAX; c++) if (canBuy(r, c)) out.add(new int[]{r, c});
+        return out;
+    }
+
+    /**
+     * Where a recipe shape fits, as {row, col, mirrored(0/1)}, or null. {@code shape} rows are strings, a space
+     * meaning an empty slot, as in vanilla recipe patterns.
+     */
+    public int[] fit(String[] shape) {
+        int h = shape.length, w = 0;
+        for (String row : shape) w = Math.max(w, row.length());
+        for (int m = 0; m < 2; m++) {
+            for (int r0 = 0; r0 + h <= MAX; r0++) {
+                for (int c0 = 0; c0 + w <= MAX; c0++) {
+                    if (fitsAt(shape, w, r0, c0, m == 1)) return new int[]{r0, c0, m};
+                }
+            }
+        }
+        return null;
+    }
+
+    public boolean fits(String[] shape) { return fit(shape) != null; }
+
+    private boolean fitsAt(String[] shape, int w, int r0, int c0, boolean mirror) {
+        for (int r = 0; r < shape.length; r++) {
+            for (int c = 0; c < shape[r].length(); c++) {
+                if (shape[r].charAt(c) == ' ') continue;
+                int col = mirror ? c0 + (w - 1 - c) : c0 + c;
+                if (!owns(r0 + r, col)) return false;
+            }
+        }
+        return true;
+    }
+
+    /** Cells in a ring: ring n holds 2n - 1. The full 6x6 is 36 cells. */
+    public static int cellsInRing(int n) { return 2 * n - 1; }
+}
