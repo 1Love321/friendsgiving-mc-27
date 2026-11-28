@@ -1,0 +1,69 @@
+package com.cybersicilian.exile_frontier.foundry;
+
+import com.cybersicilian.exile_frontier.boss.FoundryKeeperEntity;
+import com.cybersicilian.exile_frontier.resident.TownData;
+import net.minecraft.core.BlockPos;
+import net.minecraft.core.particles.ParticleTypes;
+import net.minecraft.network.chat.Component;
+import net.minecraft.server.level.ServerLevel;
+import net.minecraft.server.level.ServerPlayer;
+import net.minecraft.sounds.SoundEvents;
+import net.minecraft.sounds.SoundSource;
+import net.minecraft.world.InteractionResult;
+import net.minecraft.world.entity.player.Player;
+import net.minecraft.world.level.Level;
+import net.minecraft.world.level.block.Block;
+import net.minecraft.world.level.block.state.BlockState;
+import net.minecraft.world.phys.BlockHitResult;
+
+/**
+ * The Descent and Ascent gates: a cast-iron hatch you open by hand. The Descent gate at the bottom of the
+ * Sunken Foundry is the only way into the Nether, and it stays sealed until the Foundry Keeper falls. The
+ * Ascent gate in the Nether landing takes you back up to the Descent chamber.
+ */
+public class DescentGateBlock extends Block {
+    private final boolean down;
+
+    public DescentGateBlock(boolean down, Properties properties) {
+        super(properties);
+        this.down = down;
+    }
+
+    @Override
+    protected InteractionResult useWithoutItem(BlockState state, Level level, BlockPos pos, Player player,
+            BlockHitResult hit) {
+        if (level.isClientSide || !(player instanceof ServerPlayer sp)) {
+            return InteractionResult.SUCCESS;
+        }
+        ServerLevel here = (ServerLevel) level;
+        TownData town = TownData.get(here.getServer());
+        if (down) {
+            if (!town.hasFlag(FoundryKeeperEntity.FLAG)) {
+                player.sendSystemMessage(Component.translatable("exile_frontier.descent.sealed"));
+                level.playSound(null, pos, SoundEvents.IRON_TRAPDOOR_CLOSE, SoundSource.BLOCKS, 1.0F, 0.6F);
+                return InteractionResult.CONSUME;
+            }
+            ServerLevel nether = here.getServer().getLevel(Level.NETHER);
+            if (nether == null) {
+                return InteractionResult.FAIL;
+            }
+            BlockPos landing = town.netherLanding();
+            if (landing == null) {
+                // Same x/z as the Foundry, safely inside the Nether's middle band.
+                landing = FoundryBuilder.buildNetherLanding(nether, new BlockPos(0, 64, 0));
+                town.recordNetherLanding(landing);
+            }
+            travel(sp, nether, landing.offset(1, 0, 0));
+        } else {
+            ServerLevel overworld = here.getServer().overworld();
+            travel(sp, overworld, town.descentPos().offset(-2, 0, 0));
+        }
+        return InteractionResult.CONSUME;
+    }
+
+    private static void travel(ServerPlayer player, ServerLevel to, BlockPos at) {
+        player.teleportTo(to, at.getX() + 0.5, at.getY(), at.getZ() + 0.5, player.getYRot(), player.getXRot());
+        to.playSound(null, at, SoundEvents.IRON_DOOR_OPEN, SoundSource.BLOCKS, 1.0F, 0.5F);
+        to.sendParticles(ParticleTypes.LARGE_SMOKE, at.getX() + 0.5, at.getY() + 1, at.getZ() + 0.5, 30, 0.4, 0.8, 0.4, 0.01);
+    }
+}

@@ -5,7 +5,7 @@ Frontier biomes, town folk who move into rooms you build, and the Sunken Foundry
 Design: the pack plan's Frontier sections (Frontier track, Boss roster, First wave, The four Reaches,
 Frontier biomes, Town folk and housing, Accessories, Fishing, Frontier build plan).
 
-## What's in the first slice
+## What's in it so far
 
 | Piece | Where | Status |
 | --- | --- | --- |
@@ -14,7 +14,11 @@ Frontier biomes, Town folk and housing, Accessories, Fishing, Frontier build pla
 | Town folk: Wayfinder, Peddler, Mender as data, dawn arrival check, trades, lines | `resident/`, `data/exile_frontier/residents/` | Stand-in until Exile Commons hosts townspeople (#11) |
 | The Tolling Ring: Cracked Tuning Fork summon, two phases, boss bar, drops, `boss/tolling_ring` flag | `boss/` | Placeholder look (#14) |
 | Verdigris Wilds biome via TerraBlender | `world/`, `data/exile_frontier/worldgen/biome/` | Replaces sparse jungle in Frontier's region |
-| Nether portals never light | `world/NetherPortalLockout` | The Descent replaces them (#12) |
+| Nether portals never light | `world/NetherPortalLockout` | The Descent replaces them |
+| Sunken Foundry at (0, 0): gatehouse, spiral stair, Upper Hall, Keeper's Hall, Descent chamber, loot chests | `foundry/FoundryBuilder`, `foundry/FoundryWorld` | Built once on first server start, plain vanilla blocks (#12) |
+| Foundry Keeper: summoned by talking to the bound Archivist at night; melee, telegraphed molten pours, phase 2 throws hot casts of your held item; 30-block hall leash; `boss/foundry_keeper` flag | `boss/FoundryKeeperEntity`, `boss/CastCopyProjectile` | Placeholder look (#14) |
+| Captives: Archivist (freed when the Keeper falls) and Mechanist (talk to her after; `rescued/mechanist`) then move to town | `foundry/BoundCaptives`, `residents/archivist.json`, `residents/mechanist.json` | |
+| The Descent: gate sealed until the Keeper falls, then down to a blackstone landing in the Nether with an Ascent gate back up | `foundry/DescentGateBlock` | Only way into the Nether (#12) |
 
 Not yet compiled against Minecraft: the cloud session that wrote it can't reach the NeoForge maven (#9).
 

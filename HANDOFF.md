@@ -44,7 +44,7 @@ The repo was restructured on `user/Ian` from the old Forge 26.3 starter into the
 `@Mod` classes from the template. Nothing has been built: the cloud session that wrote this cannot reach
 maven.neoforged.net (#2). No dev instance exists yet (#3). The pack manifest and ore data pack are empty skeletons.
 The design is far along in the plan doc; the next design pass is the progression map, content spec and style guides.
-Exile Frontier's first slice is written (room check, three town folk, the Tolling Ring, Verdigris Wilds, portal lockout); only its room-scan logic is compiled and unit tested so far (#9).
+Exile Frontier's first slice is written (room check, three town folk, the Tolling Ring, Verdigris Wilds, portal lockout); only its room-scan logic is compiled and unit tested so far (#9). The second slice (Sunken Foundry, Foundry Keeper, the Descent, Archivist and Mechanist captives) is written on `claude/exile-frontier-foundry`, stacked on the first, and not yet compiled (#12).
 
 ## Triage
 
@@ -97,6 +97,8 @@ the pack ships as a packwiz export (`cd pack && packwiz modrinth export`). Serve
 - 2026-11-28: one repo for the pack: our mods as a Gradle composite, the pack as packwiz, ores as one data pack.
 - 2026-11-28: Oritech (open source, NeoForge 1.21.1) is forked privately and reshaped to the pack's rules rather than written from scratch (#8).
 - 2026-11-28: Frontier's town folk are a stand-in; Exile Commons will host the one townsperson system (villagers and town folk unified), and Frontier supplies specialists as data (#11).
+- 2026-11-28: The Descent gate stays sealed until the Foundry Keeper falls, so the Keeper gates the Nether the way the dungeon boss gates the dungeon in the genre. The Foundry is placed in code at (0, 0) rather than as a structure file, so it always lands at the center.
+- 2026-11-28: Ian's one-mod rule (design bible) binds Frontier: every item, block and mob has an act, an input and an output; screens use the UI kit; no system that duplicates a redundancy-audit row.
 - 2026-11-28: Confluence: Otherworld (a straight Terraria port with its own gear) is not used; Frontier content is original.
 - Detailed design decisions are in the plan doc's "Open questions and decisions".
 

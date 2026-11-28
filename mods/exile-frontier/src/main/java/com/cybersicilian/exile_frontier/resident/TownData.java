@@ -33,6 +33,12 @@ public final class TownData extends SavedData {
     long lastDay = -1;
     long lastArrivalDay = -1;
 
+    // The Sunken Foundry (built once, at the world's center) and the Descent.
+    private boolean foundryBuilt;
+    private long keeperPos;
+    private long descentPos;
+    private long netherLanding;
+
     public static TownData get(MinecraftServer server) {
         return server.overworld().getDataStorage().computeIfAbsent(
                 new SavedData.Factory<>(TownData::new, TownData::load, null), NAME);
@@ -55,6 +61,35 @@ public final class TownData extends SavedData {
     public boolean isAway(String resident, long gameTime) {
         Long until = returnsAt.get(resident);
         return until != null && gameTime < until;
+    }
+
+    public boolean foundryBuilt() {
+        return foundryBuilt;
+    }
+
+    public void recordFoundry(BlockPos keeper, BlockPos descent) {
+        foundryBuilt = true;
+        keeperPos = keeper.asLong();
+        descentPos = descent.asLong();
+        setDirty();
+    }
+
+    public BlockPos keeperPos() {
+        return BlockPos.of(keeperPos);
+    }
+
+    public BlockPos descentPos() {
+        return BlockPos.of(descentPos);
+    }
+
+    /** Where the Descent lets you out in the Nether, or null before the landing is built. */
+    public BlockPos netherLanding() {
+        return netherLanding == 0L ? null : BlockPos.of(netherLanding);
+    }
+
+    public void recordNetherLanding(BlockPos landing) {
+        netherLanding = landing.asLong();
+        setDirty();
     }
 
     void addRoom(BlockPos anchor) {
@@ -98,6 +133,10 @@ public final class TownData extends SavedData {
         tag.put("Flags", flagTag);
         tag.putLong("LastDay", lastDay);
         tag.putLong("LastArrivalDay", lastArrivalDay);
+        tag.putBoolean("FoundryBuilt", foundryBuilt);
+        tag.putLong("KeeperPos", keeperPos);
+        tag.putLong("DescentPos", descentPos);
+        tag.putLong("NetherLanding", netherLanding);
         return tag;
     }
 
@@ -121,6 +160,10 @@ public final class TownData extends SavedData {
         }
         data.lastDay = tag.getLong("LastDay");
         data.lastArrivalDay = tag.getLong("LastArrivalDay");
+        data.foundryBuilt = tag.getBoolean("FoundryBuilt");
+        data.keeperPos = tag.getLong("KeeperPos");
+        data.descentPos = tag.getLong("DescentPos");
+        data.netherLanding = tag.getLong("NetherLanding");
         return data;
     }
 }
