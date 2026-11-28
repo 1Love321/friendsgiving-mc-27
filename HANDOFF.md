@@ -80,6 +80,7 @@ Human (Ian):
 - #3 small: make the Prism instance and register it in Modlab.
 - #57 small: steer the skill and perk tree draft (Skills and perks tab); then it moves to the agents' lane as data files and exile-rules tests.
 - #58 small: review the flora, fauna and food draft.
+- #63 small: review the Alchemy tab (roster, cauldron map, Alchemy as its own skill).
 
 Blocked: none.
 
@@ -116,6 +117,8 @@ the pack ships as a packwiz export (`cd pack && packwiz modrinth export`). Serve
 - #57 Skills, perk trees and the talent tree (draft on the Skills and perks tab, waiting on Ian)
 - #58 Flora, fauna and the culinary system (Flora, fauna and food tab)
 - #59 Abiotic Factor ideas: backgrounds, research by teardown, bench attachments, hazards, raids
+- #62 Exile Core: Jev client for JudgeService (text and room pictures)
+- #63 Alchemy: flasks, draughts and coatings brewed on a cauldron map (Alchemy tab)
 
 ## Known issues and gotchas
 
