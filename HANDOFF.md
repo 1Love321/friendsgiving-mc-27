@@ -43,7 +43,10 @@ Prior work and decisions also sit in Ian's Engineering Journal (Composite), jour
 The repo was restructured on `user/Ian` from the old Forge 26.3 starter into the layout above. Both mods are bare
 `@Mod` classes from the template. Nothing has been built: the cloud session that wrote this cannot reach
 maven.neoforged.net (#2). No dev instance exists yet (#3). The pack manifest and ore data pack are empty skeletons.
-The design is far along in the plan doc; the next design pass is the progression map, content spec and style guides.
+The design lives in two Claude Docs: the pack plan (what is in the pack) and the design bible
+(https://claude.ai/artifact/Ujt8iJHEGp1DKJyh1uttep: the progression map in twelve acts, the numbers, what the pack removes,
+multiblocks, the style guide and the integration pass). Exile Frontier's first slice is in PR #15 from the Terraria-track work.
+Ian's Engineering Journal was unreachable; \`docs/journal/2026-11-28.md\` holds the day's record to import.
 
 ## Triage
 
@@ -53,7 +56,9 @@ Agents:
 - #4 medium: first wave of mods in `pack/`; done when the exported .mrpack launches.
 - #6 large: Exile Tinkers first slice; done when the bridge maps an Apotheosis enchantment to a Tinkers modifier in game.
 - #7 medium: the ore data pack; done when vanilla and mod ores are placed only by it.
+- #16 large: Exile Core world systems (no vanilla XP, stockpiles, inventory growth, finite world, pollution, garbage).
 - #8 large: Oritech fork as the multiblock tier; done when the fork builds and fits the design bible.
+- #9-#15: Exile Frontier work, claimed by the Terraria-track thread.
 
 Human (Ian):
 - #3 small: make the Prism instance and register it in Modlab.
@@ -75,6 +80,9 @@ the pack ships as a packwiz export (`cd pack && packwiz modrinth export`). Serve
 - #6 Exile Tinkers: first slice (bridge, spear, hammer, wings, rod)
 - #7 The one ore data pack
 - #8 Oritech: fork and fit it as the multiblock tier
+- #9-#15 Exile Frontier (first slice in PR #15, art, Sunken Foundry, town folk into Exile Commons)
+- #16 Exile Core: world systems
+- #17 Later: dynamic content hooks for AI-generated content
 
 ## Known issues and gotchas
 
@@ -87,12 +95,15 @@ the pack ships as a packwiz export (`cd pack && packwiz modrinth export`). Serve
 
 - 2026-11-28: NeoForge 1.21.1, not Forge 26.3 (the roster lives there). Write our own ARPG core rather than use Mine and Slash (Forge 1.20.1, ARR).
 - 2026-11-28: one repo for the pack: our mods as a Gradle composite, the pack as packwiz, ores as one data pack.
+- 2026-11-28: the design bible wins on order, numbers and style; the plan wins on what is in the pack.
+- 2026-11-28: no vanilla XP, blocks only in stockpiles, finite world before Act 7, inventory grows by act (#16).
 - 2026-11-28: Oritech (open source, NeoForge 1.21.1) is forked privately and reshaped to the pack's rules rather than written from scratch (#8).
 - Detailed design decisions are in the plan doc's "Open questions and decisions".
 
 ## Deltas
 
 - 2026-11-28: restructured from the Forge starter into mods/pack/datapacks; issues #2-#8 opened, #1 closed as superseded.
+- 2026-11-28: design bible written; #16 and #17 opened; journal backfill in docs/journal.
 
 ## Updating this document
 
