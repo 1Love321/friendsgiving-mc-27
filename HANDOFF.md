@@ -59,8 +59,7 @@ Engineering Journal page "Friendsgiving 2027 design log" (a copy is in `docs/jou
 ## Triage
 
 Agents:
-- #2 small: build both mods with Java 21 (`./gradlew buildMods`); done when both jars land in `dist/`.
-- #5 large: Exile Core first slice; done when skill XP rises with the meal x home multiplier in a dev world.
+- #5 large: Exile Core first slice (code written at e969801, awaiting its first compile on the Mac); done when skill XP rises with the meal x home multiplier in a dev world.
 - #4 medium: first wave of mods in `pack/`; done when the exported .mrpack launches.
 - #6 large: Exile Tinkers first slice; done when the bridge maps an Apotheosis enchantment to a Tinkers modifier in game.
 - #7 medium: the ore data pack; done when vanilla and mod ores are placed only by it.
@@ -83,7 +82,6 @@ the pack ships as a packwiz export (`cd pack && packwiz modrinth export`). Serve
 
 ## Open work
 
-- #2 Verify the mod build on a real machine
 - #3 Create the dev instance and register it in Modlab
 - #4 Pack manifest: first wave of third-party mods
 - #5 Exile Core: first slice (stats, skills, room scanner)
@@ -98,7 +96,7 @@ the pack ships as a packwiz export (`cd pack && packwiz modrinth export`). Serve
 
 ## Known issues and gotchas
 
-- Not built yet (#2). The template's versions come from the official MDK-1.21.1-ModDevGradle; Gradle wrapper is 9.2.1.
+- The toolchain builds on Ian's Mac (#2 closed). The cloud cannot reach maven.neoforged.net, so compile through the Mac session. The template's versions come from the official MDK-1.21.1-ModDevGradle; Gradle wrapper is 9.2.1.
 - Included builds share the root Gradle and root `gradle.properties`; each mod's own `gradle.properties` sets its versions and mod metadata.
 - Third-party ARR mods (CelesTech, Ars Nouveau, Rechiseled, Macaw's) may be forked for this private pack only, never published.
 - `main` is stale (Forge 26.3); work merges into `user/Ian`. Main's last note: the dev client crashed headless with SDL "No available video device"; run clients in a graphical session.
