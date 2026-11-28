@@ -24,8 +24,9 @@ Not yet compiled against Minecraft: the cloud session that wrote it can't reach 
 
 ## Build and test
 
-Java 21. From the repo root: `./gradlew :exile_frontier:build` (also runs the unit tests).
-Dev client: `cd mods/exile-frontier && ../../gradlew runClient` (TerraBlender is on the dev runtime classpath).
+Java 21. Always from the repo root, because Exile Core comes from the composite build: `./gradlew :exile-frontier:build`,
+`./gradlew :exile-frontier:runServer`, `./gradlew :exile-frontier:runClient` (Exile Core and TerraBlender are on the dev runtime classpath).
+Running Gradle from inside `mods/exile-frontier` builds outside the composite and can't find `exile_core`.
 
 ## Data you can add without code
 
