@@ -72,6 +72,7 @@ Agents:
 - #20 large: Exile Core crafting overhaul (stations, menu, craft from nearby).
 - #8 large: Oritech fork as the multiblock tier; the unchanged fork builds and its server reaches Done on the Mac (392e5a4, 22 min build). Next: the reshaping and the recipe changes in the #8 comments; done when it fits the design document.
 - #54 large: bees and genetics (one genome in exile-rules, Complicated Bees fork); done when two bee species cross with Ledger odds the tests verify.
+- #90 large: logical completion: the `exile/families` manifest, a pack test and gap fill (Design tab rules 5 and 6); done when the test is green.
 - #59 medium: split the Abiotic Factor verdicts into owner-mod work (bench attachments into #20, research into #22, hazards, raids).
 - #52 large: materials as data (one table, one alloy recipe set, heat ladder, processing chain); done when the pack test finds no material without a row and no alloy with two recipes.
 - #24 medium: playtest Exile Commons' first slice in a server (build and 25 tests already green on the Mac); done when the checks in the issue pass.
@@ -82,9 +83,10 @@ Agents:
 
 Human (Ian):
 - #3 small: make the Prism instance and register it in Modlab.
-- #57 small: steer the skill and perk tree draft (Skills and perks tab); then it moves to the agents' lane as data files and exile-rules tests.
+- #57 small: review the third skills draft (21 skills in three areas of seven, verb perks, feats; Skills and perks tab); PR #77 encodes it.
+- #89 small: review the Magic tab (one magic system on Iron's Spells, foci, constructs, accessories).
 - #58 small: review the flora, fauna and food draft.
-- #63 small: review the Alchemy tab (roster, cauldron map, Alchemy as its own skill).
+- #63 small: review the Alchemy tab (roster, cauldron map, Alchemy as its own skill; flask and draught properties now verbs).
 
 Blocked: none.
 
@@ -126,6 +128,8 @@ the pack ships as a packwiz export (`cd pack && packwiz modrinth export`). Serve
 - #63 Alchemy: flasks, draughts and coatings brewed on a cauldron map (Alchemy tab)
 - #68 Regenerate the Artificer's Compendium after the skill-tree rework and cryopod intro
 - #69 Draw the five embedded diagrams as Compendium plates
+- #89 Magic items and weapons: one magic system on Iron's Spells, Channeling and Summoning (Magic tab)
+- #90 Logical completion: family manifest, pack test and gap fill
 
 ## Known issues and gotchas
 
@@ -152,6 +156,9 @@ the pack ships as a packwiz export (`cd pack && packwiz modrinth export`). Serve
 - 2026-11-28: redundancy audit (#49): one room scanner, RoomSummary, JudgeService and StockpileAccess (Core; the first two in exile-rules); townsfolk are one Commons entity (Frontier's specialists are data on it, one dawn arrival check, #25); trading over shop counters, no merchant screen (#26); Waystones folded into Commons' Transport as rideable coach stops, no teleport (#29); Commons dropped its own copies of the shared types; a second machine may run the same recipe faster, never a different recipe for the same output.
 - 2026-11-28: Jev's room judging also gets up to 3 pictures from a player's client standing in the room (#60); capture is automatic and unseen (Ian): read from the game render after the world pass, before hand/HUD; never stored; only choose among types the blocks support; README has one privacy line. Jev accepts images (Ian).
 - 2026-11-28: the design document is also bound as a book-style encyclopaedia (the Artificer's Compendium), generated from the doc's Markdown exports by `tools/encyclopedia/build.py`. The doc stays the source of truth, and the book is regenerated from it, never edited by hand.
+- 2026-11-28: verbs, not numbers (Ian: "content shouldn't just be stat porn"): perks, feats, flask and draught properties, table effects and magic accessories are verbs; numbers grow only through skill-level flat bonuses and act scaling. Root nodes are free; attribute picks replaced by feats every tenth level; dish skill boosts replaced by table effects.
+- 2026-11-28: magic (Ian: Terraria-style magic items): one magic system with Iron's Spells as the engine, cast through Tinkers-built foci; Ars Nouveau out; Channeling and Summoning join Fight, Tailoring joins Make, Agility moves to Settle: 21 skills, three areas of seven (#89, #57).
+- 2026-11-28: logical completion (Ian) and decor welcome: every variant gets every member of its families, checked by a pack test (#90). Storage Drawers stays as stockpiles made with Resonium (Act 3), with compacting, conversion and void upgrades; Resonium AE2 cells hold blocks from Act 7 (#76).
 - Detailed design decisions are in the plan doc's "Open questions and decisions".
 
 ## Deltas
