@@ -23,7 +23,7 @@ skeuomorphic tech ladder (Create first), all gear from Tinkers plus Apotheosis (
 magic rooted in tech, Eco-style meals and homes multiplying RuneScape-style skill XP, and a boss ladder (with the
 Warden, Wither and Ender Dragon as rungs, then four pillar dimensions) ending at an original final boss, the Hollow Star.
 
-The design source of truth is the pack plan, a Claude Doc: https://claude.ai/artifact/7JJigxn1maUtEEhHH4Jtmo.
+The design source of truth is one Claude Doc, the design document: https://claude.ai/artifact/Ujt8iJHEGp1DKJyh1uttep. Its Design tab (formerly the design bible) holds order, numbers, rules and style; its What's in the pack tab (formerly the pack plan, https://claude.ai/artifact/7JJigxn1maUtEEhHH4Jtmo, now frozen) holds contents. Concept art: the Art Gallery, https://claude.ai/artifact/AeDEpHVCRMw4ndtsvEsoJ7.
 Prior work and decisions also sit in Ian's Engineering Journal (Composite), journal project `friendsgiving-mc-27`.
 
 ## Where things live
@@ -52,7 +52,7 @@ block-break and combat XP through one award path (meals x home multiplier, no ca
 metabolism driving the hunger bar, food/furniture/skill-XP data tables with vanilla samples, the room scanner on a
 real level, GUI scale 3 on first launch, `/exile stats` and `/exile scanroom`, and the `api` package (StockpileAccess, ExileServices; RoomSummary and JudgeService live in exile-rules).
 Exile Tinkers is still the bare template. No dev instance exists yet (#3). The pack manifest and ore data pack are
-empty skeletons. The design lives in two Claude Docs: the pack plan (what is in the pack) and the design bible
+empty skeletons. The design lives in one Claude Doc, the design document, with two tabs: What's in the pack and Design
 (https://claude.ai/artifact/Ujt8iJHEGp1DKJyh1uttep: the progression map in twelve acts, the numbers, the one-mod rule
 and redundancy audit, chemistry, what the pack removes, vehicles, multiblocks, the style guide and the integration pass).
 Exile Frontier: slice 1 (PR #15) and slice 2, the Sunken Foundry, Foundry Keeper and the Descent (PR #23, stacked), both build and start a server cleanly on the Mac; the Foundry had a visual pass on 2026-11-28 after Ian found the first look too plain. Later that day Ian reshaped it:
@@ -73,13 +73,19 @@ Agents:
 - #16 large: Exile Core world systems (no vanilla XP, stockpiles, inventory growth, finite world, pollution, garbage).
 - #19 large: Exile Core combat skills, Agility, bestiary, map, body, implants.
 - #20 large: Exile Core crafting overhaul (stations, menu, craft from nearby).
-- #8 large: Oritech fork as the multiblock tier; done when the fork builds and fits the design bible.
+- #8 large: Oritech fork as the multiblock tier; the unchanged fork builds and its server reaches Done on the Mac (392e5a4, 22 min build). Next: the reshaping and the recipe changes in the #8 comments; done when it fits the design document.
+- #54 large: bees and genetics (one genome in exile-rules, Complicated Bees fork); done when two bee species cross with Ledger odds the tests verify.
+- #59 medium: split the Abiotic Factor verdicts into owner-mod work (bench attachments into #20, research into #22, hazards, raids).
+- #52 large: materials as data (one table, one alloy recipe set, heat ladder, processing chain); done when the pack test finds no material without a row and no alloy with two recipes.
 - #24 medium: playtest Exile Commons' first slice in a server (build and 25 tests already green on the Mac); done when the checks in the issue pass.
 - #27 large: wire Commons to Core's room scanner, stockpiles and judge (after #5, #16).
 - #9-#15: Exile Frontier work, claimed by the Terraria-track thread.
 
 Human (Ian):
 - #3 small: make the Prism instance and register it in Modlab.
+- #57 small: steer the skill and perk tree draft (Skills and perks tab); then it moves to the agents' lane as data files and exile-rules tests.
+- #58 small: review the flora, fauna and food draft.
+- #63 small: review the Alchemy tab (roster, cauldron map, Alchemy as its own skill).
 
 Blocked: none.
 
@@ -103,6 +109,7 @@ the pack ships as a packwiz export (`cd pack && packwiz modrinth export`). Serve
 - #19 Exile Core: combat skills, Agility, bestiary, map, body parts, sickness, implants
 - #20 Exile Core: crafting overhaul
 - #24-#29 Exile Commons: server playtest, townsperson entity, market screen, Core wiring, Charter and data, links between towns
+- #60 Exile Commons: room pictures for Jev (client renders on close calls; glue uncompiled; Core's Jev client must send them as images)
 - #30 Vehicles; #31 One-mod rule as pack tests; #32 UI kit and resource pack
 - #35 Units: one energy, power and fluid system
 - #36 Shaders and performance stack
@@ -111,6 +118,13 @@ the pack ships as a packwiz export (`cd pack && packwiz modrinth export`). Serve
 - #39 Second wave of mods
 - #37 Broken, not gone: repairable broken items
 - #34 Chemistry: one periodic table under alchemy, ores, alloys, soil and pollution
+- #52 Materials: one table, alloy recipes, heat ladder and processing chain
+- #54 Bees and genetics: one genome for bees, crops, trees and livestock
+- #57 Skills, perk trees and the talent tree (draft on the Skills and perks tab, waiting on Ian)
+- #58 Flora, fauna and the culinary system (Flora, fauna and food tab)
+- #59 Abiotic Factor ideas: backgrounds, research by teardown, bench attachments, hazards, raids
+- #62 Exile Core: Jev client for JudgeService (text and room pictures)
+- #63 Alchemy: flasks, draughts and coatings brewed on a cauldron map (Alchemy tab)
 
 ## Known issues and gotchas
 
@@ -118,6 +132,7 @@ the pack ships as a packwiz export (`cd pack && packwiz modrinth export`). Serve
 - Included builds share the root Gradle and root `gradle.properties`; each mod's own `gradle.properties` sets its versions and mod metadata.
 - Third-party ARR mods (CelesTech, Ars Nouveau, Rechiseled, Macaw's) may be forked for this private pack only, never published.
 - `main` is stale (Forge 26.3); work merges into `user/Ian`. Main's last note: the dev client crashed headless with SDL "No available video device"; run clients in a graphical session.
+- A mod that compiles `libs/exile-rules` in and also loads exile_core at runtime fails runServer with "Modules exile_frontier and exile_core export package com.cybersicilian.exile.rules" (dev runs load build/classes, so jar excludes don't help). Take the rules through `compileOnly` plus `localRuntime` exile_core, as Frontier does; Commons needs the same once Core is on its runtime.
 - Add later decisions to the journal page "Friendsgiving 2027 design log" (the journal is sometimes unreachable from cloud sessions; then append to `docs/journal/`).
 
 ## Decisions
@@ -125,15 +140,17 @@ the pack ships as a packwiz export (`cd pack && packwiz modrinth export`). Serve
 - 2026-11-28: The Sunken Foundry is the pack's intro and its dungeon. Players wake from cryopods in the Wake Hall (world spawn) on top of it. The labyrinth is an irregular 3D maze under the Keeper's Hall, sealed until the Keeper falls. Its walls are Foundry stone, Terraria-dungeon-brick style: blast-proof, no vanilla spawns, and about an hour a block without a breaker tool. Ian picked the breaker tier: the first Nether-side Tinkers metal, so Scorchsteel from the Keeper doesn't count (#65). The Foundry's own spawner is the only source of its monsters.
 - 2026-11-28: NeoForge 1.21.1, not Forge 26.3 (the roster lives there). Write our own ARPG core rather than use Mine and Slash (Forge 1.20.1, ARR).
 - 2026-11-28: one repo for the pack: our mods as a Gradle composite, the pack as packwiz, ores as one data pack.
-- 2026-11-28: the design bible wins on order, numbers and style; the plan wins on what is in the pack.
+- 2026-11-28: the design document's Design tab wins on order, numbers and style; its What's in the pack tab wins on contents. The plan and the bible were merged into one doc (the old plan doc is frozen with a pointer).
 - 2026-11-28: no vanilla XP, blocks only in stockpiles, finite world before Act 7, inventory grows by act (#16).
 - 2026-11-28: Oritech (open source, NeoForge 1.21.1) is forked privately and reshaped to the pack's rules rather than written from scratch (#8).
 - 2026-11-28: alchemy is chemistry on one periodic table (ChemLib, six fantasy elements); Alchemistry's machines cut (#34).
+- 2026-11-28: materials map (Materials tab of the design document, #52): one heat ladder (Fire, Hot, Blazing, Starfire), one processing chain with three tiers, one alloy recipe each, one anvil; electrum Au+Ag, steel Fe+C at Act 4, fluxite merged into fluix, pig iron becomes cast iron, Tinkers slime metals cut, flasks owned by Exile Core.
 - 2026-11-28: one unit system (J, W, mB, °C, Cal) with fixed conversions (#35); GUI scale 3 set once on first launch by Exile Core; Sodium plus Iris with a light shader pack and a measured fps budget (#36).
 - 2026-11-28: crafting grids are bought cell by cell (inventory 1x1, stations 2x2 up to 6x6 by multiblock), revising 'no vanilla grid' (#20); spoilage by batch day so food still stacks (#21); broken items stay and are repaired (#37).
 - 2026-11-28: no menus, every interface is an in-world surface (#38); Oritech forked into mods/oritech (#8); second wave of mods approved, Modonomicon dropped for no-menus (#39).
 - 2026-11-28: Exile Commons owns the one townsperson entity, settlement ledger, relationships, refusals, the four coins (exile_commons:copper_coin...platinum_coin) and chunk keeping; Frontier supplies specialist definitions as data. Jev is used only for close-call room typing, cached, about 50 calls a day.
-- 2026-11-28: redundancy audit (#49): one room scanner, RoomSummary, JudgeService and StockpileAccess (Core; the first two in exile-rules); townsfolk are one Commons entity; a second machine may run the same recipe faster, never a different recipe for the same output.
+- 2026-11-28: redundancy audit (#49): one room scanner, RoomSummary, JudgeService and StockpileAccess (Core; the first two in exile-rules); townsfolk are one Commons entity (Frontier's specialists are data on it, one dawn arrival check, #25); trading over shop counters, no merchant screen (#26); Waystones folded into Commons' Transport as rideable coach stops, no teleport (#29); Commons dropped its own copies of the shared types; a second machine may run the same recipe faster, never a different recipe for the same output.
+- 2026-11-28: Jev's room judging also gets up to 3 pictures from a player's client standing in the room (#60); capture is automatic and unseen (Ian): read from the game render after the world pass, before hand/HUD; never stored; only choose among types the blocks support; README has one privacy line. Jev accepts images (Ian).
 - Detailed design decisions are in the plan doc's "Open questions and decisions".
 
 ## Deltas

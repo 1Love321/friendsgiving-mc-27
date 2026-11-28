@@ -10,7 +10,11 @@ import java.util.Set;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.core.registries.BuiltInRegistries;
+import net.minecraft.core.registries.Registries;
+import net.minecraft.resources.ResourceLocation;
 import net.minecraft.tags.BlockTags;
+import net.minecraft.tags.TagKey;
+import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.LightLayer;
 import net.minecraft.world.level.block.Blocks;
@@ -19,6 +23,10 @@ import net.minecraft.world.level.block.state.BlockState;
 
 /** Builds the one {@link RoomSummary} from a scanned room in a real level. Every mod reads rooms through this. */
 public final class RoomSummaries {
+    /** Work blocks without a block entity (smithing table, anvil, loom...); anything with a block entity counts too. */
+    public static final TagKey<Block> WORK_BLOCKS =
+            TagKey.create(Registries.BLOCK, ResourceLocation.fromNamespaceAndPath("exile_core", "work_blocks"));
+
     private RoomSummaries() {}
 
     public static RoomSummary of(Level level, RoomScan.Room room) {
@@ -39,7 +47,7 @@ public final class RoomSummaries {
             BlockState s = level.getBlockState(at);
             lightSum += level.getBrightness(LightLayer.BLOCK, at);
             if (s.getBlock() instanceof CropBlock || s.is(Blocks.FARMLAND)) crops++;
-            if (s.hasBlockEntity() && !s.is(BlockTags.BEDS)) work.add(BuiltInRegistries.BLOCK.getKey(s.getBlock()).toString());
+            if ((s.hasBlockEntity() && !s.is(BlockTags.BEDS)) || s.is(WORK_BLOCKS)) work.add(BuiltInRegistries.BLOCK.getKey(s.getBlock()).toString());
             for (Direction d : Direction.values()) {
                 BlockPos n = at.relative(d);
                 if (!room.interior().contains(new Pos(n.getX(), n.getY(), n.getZ())) && shell.add(n)) {
