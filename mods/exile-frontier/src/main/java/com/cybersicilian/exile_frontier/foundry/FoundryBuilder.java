@@ -1,6 +1,7 @@
 package com.cybersicilian.exile_frontier.foundry;
 
 import com.cybersicilian.exile_frontier.ExileFrontier;
+import com.cybersicilian.exile_frontier.mixin.ChunkAccessAccessor;
 import com.cybersicilian.exile_frontier.registry.FrontierRegistries;
 import java.util.ArrayList;
 import java.util.List;
@@ -171,12 +172,11 @@ public final class FoundryBuilder {
 
     void set(int x, int y, int z, BlockState state) {
         BlockPos pos = new BlockPos(x, y, z);
-        if (level.getBlockState(pos).hasBlockEntity()) {
-            // A freshly generated chunk keeps its chests and spawners as pending NBT until something asks for
-            // them. Ask now, so the block entity exists and setBlock removes it; otherwise the stale tag outlives
-            // the block and the chunk logs a failed block entity load (#93).
-            level.getBlockEntity(pos);
-        }
+        // A generated chunk keeps block entity tags (often world gen's "DUMMY" placeholders) pending until
+        // something asks for them, and setBlock never clears them. Drop the one here, or it outlives the block
+        // and the chunk logs a failed block entity load when it saves (#93). A live block entity is removed by
+        // setBlock as usual.
+        ((ChunkAccessAccessor) level.getChunkAt(pos)).exileFrontier$pendingBlockEntities().remove(pos);
         level.setBlock(pos, state, Block.UPDATE_CLIENTS);
     }
 
