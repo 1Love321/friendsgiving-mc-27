@@ -1,8 +1,40 @@
-# Exile Frontier (reserved)
+# Exile Frontier
 
-The Terraria-track mod: original bosses, biomes, loot, town folk and housing, the Sunken Foundry and the Descent.
-It is owned by the Terraria-track thread of the project and is not scaffolded yet.
+The pack's Terraria-style track, as our own content in the Starfall story: summonable progression bosses,
+Frontier biomes, town folk who move into rooms you build, and the Sunken Foundry at the world's center.
+Design: the pack plan's Frontier sections (Frontier track, Boss roster, First wave, The four Reaches,
+Frontier biomes, Town folk and housing, Accessories, Fishing, Frontier build plan).
 
-When it starts, scaffold it from Modlab's `neoforge-mod` template into this folder (mod id `exile_frontier`,
-package `com.cybersicilian.exile_frontier`) and uncomment its `includeBuild` line in the root `settings.gradle`.
-It depends on Exile Core for stats, skills and the room scanner (NPC housing).
+## What's in it so far
+
+| Piece | Where | Status |
+| --- | --- | --- |
+| Room check | Exile Core's one room rule (`RoomScan`, `HomeScore.bedroomProblems`, `LevelBlockGrid`, `RoomSummaries`) | Frontier has no room code of its own (#10, #49) |
+| Ledger: Housing item: checks a room, says what's missing, registers it | `resident/HousingLedgerItem` | Stand-in for the Ledger page |
+| Town folk: Wayfinder, Peddler, Mender as data, dawn arrival check, trades, lines | `resident/`, `data/exile_frontier/residents/` | Stand-in until Exile Commons hosts townspeople (#11) |
+| The Tolling Ring: Cracked Tuning Fork summon, two phases, boss bar, drops, `boss/tolling_ring` flag | `boss/` | Placeholder look (#14) |
+| Verdigris Wilds biome via TerraBlender | `world/`, `data/exile_frontier/worldgen/biome/` | Replaces sparse jungle in Frontier's region |
+| Nether portals never light | `world/NetherPortalLockout` | The Descent replaces them |
+| Sunken Foundry at (0, 0): the Wake Hall, a central spiral stair, the Archive, the Keeper's Hall, the Keeper's Seal plugging the stair, then the labyrinth with the Descent chamber at its far end | `foundry/FoundryBuilder`, `foundry/FoundryPalette`, `foundry/FoundryWorld` | Built once on first server start (#12) |
+| The Wake Hall (world spawn): 11 cryopods (block entities with a custom model and a swinging glass door). A player's first login wakes them in their own pod as Iteration 1. Every death adds an Iteration, and respawning without a bed wakes them in the pod again: the title and the pod's panel show the Iteration, it hisses, frost vents and it unseals, then the door swings open. Spawn radius is set to 0 | `foundry/CryoWake`, `foundry/CryoData`, `foundry/CryopodBlock`, `foundry/CryopodBlockEntity`, `client/CryopodRenderer` | Intro text and starter kit: #67. Own model art and sounds: #66 |
+| The labyrinth: an irregular 3D maze under the Keeper's Hall, sealed until the Keeper falls. Jittered rooms sit on a loose 9x9 lattice on up to 4 layers, with about a fifth left solid. Links are level corridors, ladder shafts and diagonal stair galleries that climb a layer and bridge through other rooms. It has dead-end loot rooms, Cast Lock vaults (Cast Keys come from chests), lava, web, collapse and themed rooms. The Descent is the room farthest from the way in | `foundry/FoundryLabyrinth`, `foundry/FoundryBarrierBlock` | |
+| Foundry and Forge stone: the dungeon's walls. They are blast- and Wither-proof, can't be pushed and allow no vanilla spawns. They mine at 0.3% speed without a breaker tool (`#exile_frontier:foundry_breakers` or `FoundryStone.registerBreaker`) and drop only to a breaker | `foundry/FoundryStone`, `registry/FrontierRegistries` | Breaker tier: #65. Own textures: #66 |
+| Foundry spawns: guardians top up around players inside it, harder below the Keeper | `foundry/FoundrySpawns` | Vanilla stand-ins until the roster (#56) |
+| Foundry Keeper: summoned by talking to the bound Archivist at night; melee, telegraphed molten pours, phase 2 throws hot casts of your held item; 30-block hall leash; `boss/foundry_keeper` flag | `boss/FoundryKeeperEntity`, `boss/CastCopyProjectile` | Placeholder look (#14) |
+| Captives: Archivist (freed when the Keeper falls) and Mechanist (talk to her after; `rescued/mechanist`) then move to town | `foundry/BoundCaptives`, `residents/archivist.json`, `residents/mechanist.json` | |
+| The Descent: gate sealed until the Keeper falls, then down to a blackstone landing in the Nether with an Ascent gate back up | `foundry/DescentGateBlock` | Only way into the Nether (#12) |
+
+Not yet compiled against Minecraft: the cloud session that wrote it can't reach the NeoForge maven (#9).
+
+## Build and test
+
+Java 21. Always from the repo root, because Exile Core comes from the composite build: `./gradlew :exile-frontier:build`,
+`./gradlew :exile-frontier:runServer`, `./gradlew :exile-frontier:runClient` (Exile Core and TerraBlender are on the dev runtime classpath).
+Running Gradle from inside `mods/exile-frontier` builds outside the composite and can't find `exile_core`.
+
+## Data you can add without code
+
+- A resident: `data/<namespace>/residents/<name>.json` with `name`, `order`, `arrival`
+  (`always`, `player_has_item` with `items`, or `flag` with `flag`), optional `work_block`, `trades`, `lines`.
+  Each item slot lists ids in preference order, so a pack item can name a fallback.
+- Boss loot: `data/exile_frontier/loot_table/entities/<boss>.json`.
