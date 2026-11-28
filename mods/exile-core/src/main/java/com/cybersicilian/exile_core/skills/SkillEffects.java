@@ -10,7 +10,6 @@ import net.minecraft.world.damagesource.DamageSource;
 import net.minecraft.world.entity.ai.attributes.AttributeInstance;
 import net.minecraft.world.entity.ai.attributes.AttributeModifier;
 import net.minecraft.world.entity.ai.attributes.Attributes;
-import net.minecraft.world.entity.projectile.Projectile;
 import net.neoforged.bus.api.SubscribeEvent;
 import net.neoforged.neoforge.event.entity.living.LivingIncomingDamageEvent;
 import net.neoforged.neoforge.event.entity.player.PlayerEvent;
@@ -38,7 +37,7 @@ public final class SkillEffects {
         DamageSource source = event.getSource();
         float amount = event.getAmount();
         if (source.getEntity() instanceof ServerPlayer attacker && attacker != event.getEntity()) {
-            Skill s = source.getDirectEntity() instanceof Projectile ? Skill.ARCHERY : CombatEvents.classOf(attacker.getMainHandItem());
+            Skill s = CombatEvents.skillFor(source, attacker);
             if (s != null) amount *= (float) (1.0 + ExileSkills.bonus(attacker, s.id() + ".damage"));
         }
         if (event.getEntity() instanceof ServerPlayer victim) {
