@@ -57,7 +57,9 @@ Commons' room rules), Biomes O' Plenty (new wood and blocks overlap Terralith's 
 river valleys. It keeps the world -64 to 320. The centre (0, 0) is where the Sunken Foundry goes; Frontier places it
 with its own structure and terrain adaptation, and this pack keeps other structures out of a 512-block radius there
 (#42). Frontier places the Foundry in code on first server start and owns the exclusion in code too: a hook skips
-structure starts within 32 chunks of the origin, with the tag `exile_frontier:allowed_near_foundry` for exceptions.
+structure starts within 32 chunks of the origin, with the tag `exile_frontier:allowed_near_foundry` for exceptions. The Foundry itself is a labyrinth about 115 by 115
+blocks (x and z from -57 to 57, y 24 down to the Descent chamber at -28) that Frontier overwrites solid and carves, so
+ores and caves inside that box are simply replaced; the ore pack places nothing special there.
 
 **Biomes.** Terralith over Tectonic, plus Frontier's three. Biome colours (grass, foliage, water, fog, sky) stay
 Terralith's until the tour says otherwise; any tuning goes in `datapacks/exile-world` as overrides, one biome a file.
