@@ -7,10 +7,10 @@ import com.cybersicilian.exile.rules.Nutrients;
 import com.cybersicilian.exile.rules.RulesConfig;
 import com.cybersicilian.exile.rules.Skill;
 import com.cybersicilian.exile.rules.Stomach;
-import com.cybersicilian.exile.rules.XpCurve;
+import com.cybersicilian.exile.rules.Progress;
+import com.cybersicilian.exile_core.skills.ProgressNbt;
 import com.cybersicilian.exile.rules.XpMultiplier;
 import java.util.ArrayList;
-import java.util.EnumMap;
 import java.util.LinkedHashMap;
 import java.util.List;
 import java.util.Map;
@@ -20,30 +20,27 @@ import net.minecraft.nbt.ListTag;
 import net.minecraft.nbt.Tag;
 import net.neoforged.neoforge.common.util.INBTSerializable;
 
-/** Everything Exile Core keeps on a player: skill XP, calories, the stomach and scanned rooms. */
+/** Everything Exile Core keeps on a player: skills and character progress, calories, the stomach and scanned rooms. */
 public final class PlayerData implements INBTSerializable<CompoundTag> {
     public static final RulesConfig CFG = RulesConfig.DEFAULTS;
     private static final int MAX_ROOMS = 8;
 
-    private final EnumMap<Skill, Long> xp = new EnumMap<>(Skill.class);
+    private Progress progress = new Progress();
     private CalorieReserve calories = new CalorieReserve(CFG.maxCalories(), CFG.maxCalories() / 2.0);
     private Stomach stomach = new Stomach(CFG);
     /** Scanned room scores keyed by the room's start position (BlockPos.asLong). */
     private final Map<Long, Double> rooms = new LinkedHashMap<>();
     private int frameTier;
 
-    public long xp(Skill s) { return xp.getOrDefault(s, 0L); }
+    /** Skills, character level, perks, attributes, background, firsts and boosts (exile-rules Progress). */
+    public Progress progress() { return progress; }
 
-    public int level(Skill s) { return XpCurve.levelForXp(xp(s)); }
+    public long xp(Skill s) { return progress.xp(s); }
 
-    /** Adds XP and returns the new level if it went up, else 0. */
-    public int addXp(Skill s, long amount) {
-        if (amount <= 0) return 0;
-        int before = level(s);
-        xp.merge(s, amount, Long::sum);
-        int after = level(s);
-        return after > before ? after : 0;
-    }
+    public int level(Skill s) { return progress.level(s); }
+
+    /** Skill the player last trained, for the XP bar (not saved). */
+    public Skill lastTrained;
 
     public CalorieReserve calories() { return calories; }
 
@@ -70,9 +67,7 @@ public final class PlayerData implements INBTSerializable<CompoundTag> {
     @Override
     public CompoundTag serializeNBT(HolderLookup.Provider provider) {
         CompoundTag tag = new CompoundTag();
-        CompoundTag xpTag = new CompoundTag();
-        xp.forEach((s, v) -> xpTag.putLong(s.id(), v));
-        tag.put("xp", xpTag);
+        tag.put("progress", ProgressNbt.write(progress));
         tag.putDouble("calories", calories.calories());
         ListTag meals = new ListTag();
         for (Stomach.Entry e : stomach.entries()) {
@@ -102,9 +97,7 @@ public final class PlayerData implements INBTSerializable<CompoundTag> {
 
     @Override
     public void deserializeNBT(HolderLookup.Provider provider, CompoundTag tag) {
-        xp.clear();
-        CompoundTag xpTag = tag.getCompound("xp");
-        for (Skill s : Skill.values()) if (xpTag.contains(s.id())) xp.put(s, xpTag.getLong(s.id()));
+        progress = tag.contains("progress") ? ProgressNbt.read(tag.getCompound("progress")) : ProgressNbt.fromLegacyXp(tag.getCompound("xp"));
         calories = new CalorieReserve(CFG.maxCalories(), tag.contains("calories") ? tag.getDouble("calories") : CFG.maxCalories() / 2.0);
         stomach = new Stomach(CFG);
         ListTag meals = tag.getList("stomach", Tag.TAG_COMPOUND);
@@ -127,7 +120,16 @@ public final class PlayerData implements INBTSerializable<CompoundTag> {
         List<String> out = new ArrayList<>();
         out.add(String.format("Calories %.0f / %d", calories.calories(), calories.max()));
         out.add(String.format("Meals x%.2f  Home x%.2f  =  x%.2f", mealsMultiplier(), homeMultiplier(), multiplier()));
-        for (Skill s : Skill.values()) out.add(String.format("%-12s %2d  (%d xp)", s.id(), level(s), xp(s)));
+        out.add(String.format("Character level %d  (%d perk points, %d attribute picks free)", progress.characterLevel(),
+                progress.perkPointsFree(), progress.attributePicksFree()));
+        for (Skill.Area a : Skill.Area.values()) {
+            StringBuilder line = new StringBuilder(a.id()).append(":");
+            for (Skill s : a.skills()) {
+                line.append(' ').append(s.id()).append(' ').append(level(s));
+                if (progress.legendary(s) > 0) line.append('*');
+            }
+            out.add(line.toString());
+        }
         return out;
     }
 }

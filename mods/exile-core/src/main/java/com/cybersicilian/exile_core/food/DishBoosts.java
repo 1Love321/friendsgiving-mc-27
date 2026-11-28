@@ -1,6 +1,8 @@
 package com.cybersicilian.exile_core.food;
 
 import com.cybersicilian.exile.rules.Skill;
+import com.cybersicilian.exile.rules.SkillRules;
+import com.cybersicilian.exile_core.data.ExileXp;
 import net.minecraft.server.level.ServerPlayer;
 
 /**
@@ -13,6 +15,7 @@ public final class DishBoosts {
 
     /** The active dish boost on {@code skill} (0 when none; always 0 for Fight skills). */
     public static int boost(ServerPlayer player, Skill skill) {
-        return player.getData(ExileFood.STATE).boost(skill, player.level().getGameTime());
+        SkillRules.Boost b = ExileXp.of(player).progress().boosts().get(skill);
+        return b == null || b.source() != SkillRules.BoostSource.DISH || b.untilTick() <= player.level().getGameTime() ? 0 : b.amount();
     }
 }

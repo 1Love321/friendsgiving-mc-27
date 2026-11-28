@@ -30,7 +30,7 @@ final class FoodCommand {
                     say(ctx.getSource(), String.format("Meals x%.2f: density %.2f, balance %.2f, variety %.2f",
                             s.mealsMultiplier(), s.density(), s.balance(), s.variety()));
                     say(ctx.getSource(), String.format("Variety hearts %.1f from %d dishes ever eaten", st.varietyHearts(), st.eatenEver().size()));
-                    for (SkillRules.Boost b : st.boosts().values()) {
+                    for (SkillRules.Boost b : ExileXp.of(p).progress().boosts().values()) {
                         if (b.untilTick() > now) say(ctx.getSource(), String.format("Boost %s +%d, %d min left", b.skill().id(), b.amount(), (b.untilTick() - now) / 1200));
                     }
                     ItemStack held = p.getMainHandItem();

@@ -69,7 +69,7 @@ public final class FoodEvents {
         if (row != null && row.boost() != null) {
             int cookLevel = stamp == null ? 0 : stamp.cookLevel();
             Cuisine.dishBoost(row.boost(), food.tier(), cookLevel, false, now, ExileFood.CFG).ifPresent(b -> {
-                state.addBoost(b, now);
+                ExileXp.of(player).progress().boost(b, now);
                 player.displayClientMessage(Component.translatable("exile_core.food.boost",
                         Component.translatable("exile_core.skill." + b.skill().id()), b.amount(),
                         (b.untilTick() - now) / 1200), true);
@@ -110,7 +110,6 @@ public final class FoodEvents {
                 state.varietyHearts() * 2.0, AttributeModifier.Operation.ADD_VALUE);
         if (player.getHealth() > player.getMaxHealth()) player.setHealth(player.getMaxHealth());
 
-        state.pruneBoosts(player.level().getGameTime());
         if (player.tickCount % (20 * STACK_PASS_SECONDS) == 0) FoodStacks.maintain(player.getInventory(), player.level());
     }
 
@@ -148,7 +147,7 @@ public final class FoodEvents {
         Food food = FoodStacks.food(result);
         if (food == null || food.tier() == FoodTier.RAW) return;
         if (ExileXp.of(player).calories().empty()) return;
-        boolean first = player.getData(ExileFood.STATE).recordCooked(food.id());
+        boolean first = ExileXp.of(player).progress().first("cook:" + food.id()) > 1;
         double xp = Cuisine.cookingXp(null, food.tier(), ExileFood.CFG);
         ExileXp.award(player, com.cybersicilian.exile.rules.Skill.COOKING, xp * (first ? SkillRules.FIRST_MULTIPLIER : 1.0));
     }
