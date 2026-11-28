@@ -24,14 +24,25 @@ java -jar "$BOOT" -g -s server "file://$PACK/pack.toml"
 (cd "$RUN/client" && java -jar "$BOOT" -g -s client "file://$PACK/pack.toml")
 
 # Boot once: stop as soon as the server reports Done, or give up after 15 minutes.
+# BOOT_SKIP="name1 name2" moves mods/<name>*.jar aside for this run only (to look past a known conflict); the
+# manifest is untouched and the next install puts them back.
 cd "$RUN/server"
+mkdir -p mods-skipped
+mv mods-skipped/*.jar mods/ 2>/dev/null || true
+for skip in ${BOOT_SKIP:-}; do mv mods/"$skip"*.jar mods-skipped/ 2>/dev/null && echo "Skipping $skip for this boot"; done
+# Boot on a spare port (BOOT_PORT, default 25599) so a dev server already on 25565 does not block the bind.
+PORT="${BOOT_PORT:-25599}"
+touch server.properties
+if grep -q '^server-port=' server.properties; then sed -i.bak "s/^server-port=.*/server-port=$PORT/" server.properties; rm -f server.properties.bak
+else echo "server-port=$PORT" >> server.properties; fi
 rm -f boot.log
 mkfifo -m 600 console.fifo 2>/dev/null || true
 ( sleep 900; echo stop ) > console.fifo &
 TIMER=$!
 ./run.sh nogui < console.fifo 2>&1 | tee boot.log | while IFS= read -r line; do
   case "$line" in *"Done ("*) kill "$TIMER" 2>/dev/null; echo stop > console.fifo & ;; esac
-done
+done || echo "Server exited with an error"
+kill "$TIMER" 2>/dev/null || true
 rm -f console.fifo
 grep -E "Done \(|ERROR|Exception|Mixin apply failed|Missing or unsupported mandatory dependencies" boot.log | head -200 > boot-summary.txt || true
 echo "Log: $RUN/server/boot.log  Summary: $RUN/server/boot-summary.txt"
