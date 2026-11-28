@@ -1,0 +1,85 @@
+"""Checks the pack's data packs without starting Minecraft.
+
+  python3 datapacks/tools/check_datapacks.py
+
+Fails (exit 1) when: a JSON file doesn't parse; a placed feature or biome modifier names a feature that doesn't
+exist; an ore block is placed by more than one feature; a vanilla Overworld ore feature isn't removed; or
+ore_table.json disagrees with the features (regenerate with gen_ores.py).
+"""
+import json, pathlib, sys
+
+ROOT = pathlib.Path(__file__).resolve().parent.parent
+VANILLA_OVERWORLD_ORES = {
+    "ore_coal_upper", "ore_coal_lower", "ore_iron_upper", "ore_iron_middle", "ore_iron_small", "ore_gold",
+    "ore_gold_lower", "ore_gold_extra", "ore_redstone", "ore_redstone_lower", "ore_diamond", "ore_diamond_medium",
+    "ore_diamond_large", "ore_diamond_buried", "ore_lapis", "ore_lapis_buried", "ore_copper", "ore_copper_large",
+    "ore_emerald",
+}
+errors = []
+
+def load(p):
+    try:
+        return json.loads(p.read_text())
+    except Exception as e:
+        errors.append(f"{p.relative_to(ROOT)}: does not parse: {e}")
+        return None
+
+def rid(p, kind):
+    # data/<ns>/<kind>/<path>.json -> ns:path
+    parts = p.relative_to(ROOT).parts
+    i = parts.index("data")
+    ns = parts[i + 1]
+    k = len(kind.split("/"))
+    return f"{ns}:{'/'.join(parts[i + 2 + k:])[:-5]}"
+
+docs = {}
+for p in ROOT.glob("*/data/**/*.json"):
+    docs[p] = load(p)
+for p in ROOT.glob("*/pack.mcmeta"):
+    load(p)
+
+configured = {rid(p, "worldgen/configured_feature"): d for p, d in docs.items() if "worldgen/configured_feature" in p.as_posix()}
+placed = {rid(p, "worldgen/placed_feature"): d for p, d in docs.items() if "worldgen/placed_feature" in p.as_posix()}
+
+for name, d in placed.items():
+    if d and d.get("feature") not in configured and not str(d.get("feature", "")).startswith("minecraft:"):
+        errors.append(f"placed feature {name} names missing configured feature {d.get('feature')}")
+
+ore_blocks = {}
+for name, d in configured.items():
+    if d and d.get("type") == "minecraft:ore":
+        for t in d["config"]["targets"]:
+            b = t["state"]["Name"]
+            if b in ore_blocks:
+                errors.append(f"{b} is placed by both {ore_blocks[b]} and {name}")
+            ore_blocks[b] = name
+
+removed = set()
+for p, d in docs.items():
+    if not d or "neoforge/biome_modifier" not in p.as_posix():
+        continue
+    t = d.get("type")
+    feats = d.get("features", [])
+    feats = [feats] if isinstance(feats, str) else feats
+    if t == "neoforge:remove_features":
+        removed |= {f.split(":", 1)[1] for f in feats if f.startswith("minecraft:")}
+    if t == "neoforge:add_features":
+        for f in feats:
+            if not f.startswith("#") and f not in placed:
+                errors.append(f"{p.relative_to(ROOT)} adds missing placed feature {f}")
+
+missing = VANILLA_OVERWORLD_ORES - removed
+if missing:
+    errors.append(f"vanilla ore features still active: {sorted(missing)}")
+
+table = ROOT / "exile-ores/data/exile_ores/ore_table.json"
+if table.exists():
+    t = json.loads(table.read_text())
+    table_blocks = {b for row in t["ores"] for b in row["blocks"]}
+    if table_blocks != set(ore_blocks):
+        errors.append(f"ore_table.json and the features disagree: {sorted(table_blocks ^ set(ore_blocks))}")
+
+if errors:
+    print("\n".join(errors))
+    sys.exit(1)
+print(f"OK: {len(docs)} JSON files, {len(ore_blocks)} ore blocks each placed once, {len(removed)} vanilla ore features removed")
