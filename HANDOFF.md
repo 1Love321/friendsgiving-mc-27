@@ -37,7 +37,10 @@ Prior work and decisions also sit in Ian's Engineering Journal (Composite), jour
 - `mods/exile-frontier/`: reserved for the Terraria-track mod (bosses, biomes, town folk); see its README.
 - `settings.gradle` (root): Gradle composite, `includeBuild` per mod; `build.gradle` has `buildMods` and `cleanMods`.
 - `pack/`: packwiz manifest (`pack.toml`, `index.toml`); empty of mods so far.
-- `datapacks/exile-ores/`: the one ore data pack (pack_format 48); empty so far.
+- `datapacks/exile-ores/`: the one ore data pack (pack_format 48), generated from one act-keyed table by `datapacks/tools/gen_ores.py`.
+- `datapacks/exile-world/`: the world's rules and shape (finite fluids, structure spacing; later ruins and village pieces).
+- `docs/worldgen.md`: the world generation spec (stack, ores, structures, storytelling and lore books, villages).
+- `mods/exile-lens/`: dev-only client mod that makes a world, flies a camera tour and saves screenshots (not in the pack).
 - Remote: https://github.com/cybersicilian/friendsgiving-mc-27 (private). Working branch `user/Ian`; `main` still holds the old Forge 26.3 starter.
 - Ian's local checkout: `~/Documents/Projects/friendsgiving-mc-27`. Modlab workspace: `~/Documents/Projects/modlab`.
 
@@ -53,7 +56,11 @@ Exile Tinkers is still the bare template. No dev instance exists yet (#3). The p
 empty skeletons. The design lives in two Claude Docs: the pack plan (what is in the pack) and the design bible
 (https://claude.ai/artifact/Ujt8iJHEGp1DKJyh1uttep: the progression map in twelve acts, the numbers, the one-mod rule
 and redundancy audit, chemistry, what the pack removes, vehicles, multiblocks, the style guide and the integration pass).
-Exile Frontier's first slice is in PR #15 from the Terraria-track work. Every decision is recorded on the
+Exile Frontier's first slice is in PR #15 from the Terraria-track work. World generation (branch
+`claude/project-thread-5lv2ty`, PR into `user/Ian`): the worldgen stack is pinned in `pack/mods/` (19 mods), the ore
+data pack places eight ores from one table and passes `datapacks/tools/check_datapacks.py`, `exile-world` makes water
+and lava finite, and Exile Lens is written but not yet compiled or run; nothing in world generation has been seen in
+game yet. Every decision is recorded on the
 Engineering Journal page "Friendsgiving 2027 design log" (a copy is in `docs/journal/`).
 
 ## Triage
@@ -62,7 +69,8 @@ Agents:
 - #5 large: Exile Core first slice (code written at e969801, awaiting its first compile on the Mac); done when skill XP rises with the meal x home multiplier in a dev world.
 - #4 medium: first wave of mods in `pack/`; done when the exported .mrpack launches.
 - #6 large: Exile Tinkers first slice; done when the bridge maps an Apotheosis enchantment to a Tinkers modifier in game.
-- #7 medium: the ore data pack; done when vanilla and mod ores are placed only by it.
+- #7 medium: the ore data pack (claimed by the world generation thread; table and vanilla rows done); done when vanilla and mod ores are placed only by it.
+- World generation, looks first: run the Exile Lens survey on the Mac and judge it, then #40 (configs), #42 (centre), #44 (villages), #43 (ruins), #45 (lore books), #41 (Nether).
 - #16 large: Exile Core world systems (no vanilla XP, stockpiles, inventory growth, finite world, pollution, garbage).
 - #19 large: Exile Core combat skills, Agility, bestiary, map, body, implants.
 - #20 large: Exile Core crafting overhaul (stations, menu, craft from nearby).
@@ -77,7 +85,7 @@ Blocked: none.
 ## Set up/run/test/deploy
 
 Java 21. `./gradlew buildMods` from the root, or `./gradlew :exile_core:build`. A dev client: `cd mods/exile-core && ../../gradlew runClient`.
-Rules tests: `cd libs/exile-rules && ../../gradlew test` (plain Java, runs anywhere). In game: `/exile stats`, `/exile scanroom`. Deploy: install jars into a launcher instance with Modlab (Install links `dist/<modid>.jar` into `mods/`);
+Rules tests: `cd libs/exile-rules && ../../gradlew test` (plain Java, runs anywhere). Data packs: `python3 datapacks/tools/check_datapacks.py`. World look: `cd mods/exile-lens && ../../gradlew runClient -PlensTour=survey` (graphical session; shots in `run/screenshots/`). In game: `/exile stats`, `/exile scanroom`. Deploy: install jars into a launcher instance with Modlab (Install links `dist/<modid>.jar` into `mods/`);
 the pack ships as a packwiz export (`cd pack && packwiz modrinth export`). Server hosting is not chosen.
 
 ## Open work
@@ -96,6 +104,12 @@ the pack ships as a packwiz export (`cd pack && packwiz modrinth export`). Serve
 - #30 Vehicles; #31 One-mod rule as pack tests; #32 UI kit and resource pack
 - #35 Units: one energy, power and fluid system
 - #36 Shaders and performance stack
+- #40 World gen: configure Terralith, YUNG's and Let The Adventure Begin to the look and the lore
+- #41 World gen: the reworked Nether on Incendium and Amplified Nether
+- #42 World gen: keep the world centre clear for the Sunken Foundry
+- #43 World gen: artificer ruins that tell the story
+- #44 World gen: villages rebuilt for Exile Commons
+- #45 Lore books: logged in the Ledger, treatises raise skills
 - #34 Chemistry: one periodic table under alchemy, ores, alloys, soil and pollution
 
 ## Known issues and gotchas
@@ -115,6 +129,7 @@ the pack ships as a packwiz export (`cd pack && packwiz modrinth export`). Serve
 - 2026-11-28: Oritech (open source, NeoForge 1.21.1) is forked privately and reshaped to the pack's rules rather than written from scratch (#8).
 - 2026-11-28: alchemy is chemistry on one periodic table (ChemLib, six fantasy elements); Alchemistry's machines cut (#34).
 - 2026-11-28: one unit system (J, W, mB, °C, Cal) with fixed conversions (#35); GUI scale 3 set once on first launch by Exile Core; Sodium plus Iris with a light shader pack and a measured fps budget (#36).
+- 2026-11-28: world generation is judged by eye first (Ian: make it pretty before adding more); every worldgen change lands with an Exile Lens tour. Stack: Tectonic + Lithostitched, Terralith, TerraBlender, Incendium + Amplified Nether, Nullscape, YUNG's set, Create: Let The Adventure Begin. Out: When Dungeons Arise and village packs (second style, licences, room rules). Vanilla villages are replaced by Commons-ready pools, not reskinned. Lore books are logged in the Ledger; treatises raise a skill one level once (#45). Data packs ride in a mod jar rather than a loader mod (proposal, #7).
 - Detailed design decisions are in the plan doc's "Open questions and decisions".
 
 ## Deltas
