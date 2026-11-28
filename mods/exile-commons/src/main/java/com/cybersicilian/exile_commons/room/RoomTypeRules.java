@@ -1,0 +1,102 @@
+package com.cybersicilian.exile_commons.room;
+
+import java.util.ArrayList;
+import java.util.Comparator;
+import java.util.EnumMap;
+import java.util.List;
+import java.util.Map;
+
+/**
+ * Rule-based room typing from furniture, work blocks and make-up. Decides most rooms; only close calls go to
+ * the judge. Weights are per furniture category (Core's furniture table) and per work-block id fragment.
+ */
+public final class RoomTypeRules {
+    /** A clear winner needs at least this score... */
+    public static final double MIN_SCORE = 4.0;
+    /** ...and this lead over the runner-up, as a share of its own score (at least 2 points). */
+    public static final double MIN_LEAD_SHARE = 0.25;
+    /** Weight of one Core furniture-table hint toward its type. */
+    public static final double HINT_WEIGHT = 3.0;
+
+    private static final Map<RoomType, Map<String, Double>> FURNITURE = new EnumMap<>(RoomType.class);
+    private static final Map<RoomType, Map<String, Double>> WORK = new EnumMap<>(RoomType.class);
+
+    static {
+        FURNITURE.put(RoomType.BEDROOM, Map.of("bed", 4.0, "storage", 0.5, "wardrobe", 1.0, "lamp", 0.5));
+        FURNITURE.put(RoomType.KITCHEN, Map.of("stove", 4.0, "counter", 1.0, "food_storage", 1.5, "sink", 1.5));
+        FURNITURE.put(RoomType.TAVERN, Map.of("seat", 0.75, "table", 1.5, "barrel", 1.5, "bar", 3.0));
+        FURNITURE.put(RoomType.WORKSHOP, Map.of("tool_rack", 1.5, "workbench", 2.0, "anvil", 3.0));
+        FURNITURE.put(RoomType.FARMHOUSE, Map.of("composter", 3.0, "trough", 3.0, "seed_storage", 1.0));
+        FURNITURE.put(RoomType.STOREHOUSE, Map.of("storage", 1.0, "crate", 1.0));
+        FURNITURE.put(RoomType.SHOP, Map.of("counter", 2.0, "display", 2.5, "register", 3.0));
+        FURNITURE.put(RoomType.STUDY, Map.of("lectern", 3.0, "bookshelf", 1.0, "desk", 2.0));
+        FURNITURE.put(RoomType.SHRINE, Map.of("altar", 4.0, "resonance_lamp", 3.0, "candle", 0.5));
+        FURNITURE.put(RoomType.CLINIC, Map.of("basin", 3.0, "flask_shelf", 3.0, "bed", 0.75));
+        FURNITURE.put(RoomType.GUARDHOUSE, Map.of("weapon_rack", 3.0, "armor_stand", 2.0, "bed", 0.5));
+        FURNITURE.put(RoomType.TOWN_HALL, Map.of("meeting_table", 3.0, "banner", 0.5));
+
+        WORK.put(RoomType.WORKSHOP, Map.of("smeltery", 5.0, "anvil", 3.0, "create:mechanical_crafter", 4.0,
+                "create:", 1.5, "tconstruct:", 2.0));
+        WORK.put(RoomType.KITCHEN, Map.of("smoker", 4.0, "farmersdelight:stove", 4.0, "farmersdelight:cooking_pot", 3.0));
+        WORK.put(RoomType.FARMHOUSE, Map.of("composter", 3.0));
+        WORK.put(RoomType.STOREHOUSE, Map.of("exile_core:stockpile", 4.0, "exile_core:storehouse", 4.0));
+        WORK.put(RoomType.STUDY, Map.of("lectern", 3.0));
+        WORK.put(RoomType.SHRINE, Map.of("resonance", 3.0));
+        WORK.put(RoomType.TOWN_HALL, Map.of("exile_commons:town_ledger", 10.0));
+        WORK.put(RoomType.SHOP, Map.of("exile_commons:market_stall", 5.0, "exile_commons:trade_post", 5.0));
+    }
+
+    private RoomTypeRules() {
+    }
+
+    public record Score(RoomType type, double score) {
+    }
+
+    /** Result of the rules: ranked scores and whether the winner is clear. */
+    public record Verdict(List<Score> ranked, boolean confident) {
+        public RoomType best() {
+            return ranked.isEmpty() || ranked.get(0).score() <= 0 ? RoomType.UNKNOWN : ranked.get(0).type();
+        }
+
+        public RoomType second() {
+            return ranked.size() < 2 || ranked.get(1).score() <= 0 ? RoomType.UNKNOWN : ranked.get(1).type();
+        }
+    }
+
+    public static Verdict classify(RoomSummary room) {
+        List<Score> scores = new ArrayList<>();
+        for (RoomType type : RoomType.values()) {
+            if (type == RoomType.UNKNOWN) {
+                continue;
+            }
+            double s = 0;
+            for (Map.Entry<String, Double> w : FURNITURE.getOrDefault(type, Map.of()).entrySet()) {
+                s += room.count(w.getKey()) * w.getValue();
+            }
+            for (Map.Entry<String, Double> w : WORK.getOrDefault(type, Map.of()).entrySet()) {
+                for (String block : room.workBlocks()) {
+                    if (block.contains(w.getKey())) {
+                        s += w.getValue();
+                    }
+                }
+            }
+            s += room.hints().getOrDefault(type.id(), 0) * HINT_WEIGHT;
+            if (type == RoomType.FARMHOUSE) {
+                s += Math.min(room.crops(), 16) * 0.25;
+            }
+            if (type == RoomType.SHRINE) {
+                s += room.materials().entrySet().stream()
+                        .filter(e -> e.getKey().contains("stained_glass")).mapToInt(Map.Entry::getValue).sum() * 0.1;
+            }
+            if (type == RoomType.TAVERN && room.count("seat") < 4) {
+                s *= 0.5; // a table and two chairs is a dining nook, not a tavern
+            }
+            scores.add(new Score(type, s));
+        }
+        scores.sort(Comparator.comparingDouble(Score::score).reversed());
+        double top = scores.get(0).score();
+        double second = scores.size() > 1 ? scores.get(1).score() : 0;
+        boolean confident = top >= MIN_SCORE && top - second >= Math.max(2.0, top * MIN_LEAD_SHARE);
+        return new Verdict(List.copyOf(scores), confident);
+    }
+}

@@ -1,0 +1,18 @@
+{
+  "skill": "mining",
+  "entries": {
+    "#minecraft:base_stone_overworld": { "xp": 1, "calories": 2 },
+    "#minecraft:base_stone_nether": { "xp": 1, "calories": 2 },
+    "#c:ores/coal": { "xp": 8, "calories": 4 },
+    "#c:ores/copper": { "xp": 10, "calories": 4 },
+    "#c:ores/iron": { "xp": 18, "calories": 5 },
+    "#c:ores/gold": { "xp": 30, "calories": 5 },
+    "#c:ores/redstone": { "xp": 20, "calories": 5 },
+    "#c:ores/lapis": { "xp": 20, "calories": 5 },
+    "#c:ores/diamond": { "xp": 60, "calories": 6 },
+    "#c:ores/emerald": { "xp": 60, "calories": 6 },
+    "minecraft:ancient_debris": { "xp": 120, "calories": 8 },
+    "#minecraft:logs": { "skill": "construction", "xp": 4, "calories": 3 },
+    "#minecraft:crops": { "skill": "farming", "xp": 3, "calories": 1 }
+  }
+}

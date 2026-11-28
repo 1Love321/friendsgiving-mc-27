@@ -1,0 +1,49 @@
+package com.cybersicilian.exile_commons.town;
+
+import java.util.HashMap;
+import java.util.Map;
+import java.util.Objects;
+import java.util.UUID;
+
+/**
+ * One person in a settlement: common folk, or a named specialist when {@code specialist} is set
+ * (Exile Frontier's resident definitions). The entity in the world mirrors this record.
+ */
+public final class Townsperson {
+    public final UUID id;
+    /** Specialist definition id such as "exile_frontier:mender", or null for common folk. */
+    public final String specialist;
+    public String profession;
+    public final Map<String, Long> skillXp = new HashMap<>();
+    public final Map<UUID, Integer> relationships = new HashMap<>();
+    public final Needs needs = new Needs();
+    public boolean housed = true;
+    public double homeValue = 50;
+    /** Distinct food commodities eaten recently, for variety. */
+    public int foodVariety;
+
+    public Townsperson(UUID id, String specialist) {
+        this.id = Objects.requireNonNull(id);
+        this.specialist = specialist;
+    }
+
+    public boolean isSpecialist() {
+        return specialist != null;
+    }
+
+    public int level(String skill) {
+        return Profession.levelForXp(skillXp.getOrDefault(skill, 0L));
+    }
+
+    public void addXp(String skill, long xp) {
+        skillXp.merge(skill, xp, Long::sum);
+    }
+
+    public int relationship(UUID player) {
+        return relationships.getOrDefault(player, 0);
+    }
+
+    public void feel(UUID player, Relationship.Event event) {
+        relationships.put(player, Relationship.apply(relationship(player), event));
+    }
+}

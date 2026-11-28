@@ -1,0 +1,18 @@
+{
+  "minecraft:apple": { "calories": 250, "carbs": 9, "protein": 0, "fat": 0, "vitamins": 7, "spoil_days": 8 },
+  "minecraft:sweet_berries": { "calories": 120, "carbs": 6, "protein": 0, "fat": 0, "vitamins": 8, "spoil_days": 3 },
+  "minecraft:carrot": { "calories": 150, "carbs": 6, "protein": 1, "fat": 0, "vitamins": 9, "spoil_days": 10 },
+  "minecraft:potato": { "calories": 200, "carbs": 10, "protein": 1, "fat": 0, "vitamins": 2, "spoil_days": 14 },
+  "minecraft:baked_potato": { "calories": 450, "carbs": 14, "protein": 2, "fat": 1, "vitamins": 4, "spoil_days": 4 },
+  "minecraft:bread": { "calories": 600, "carbs": 15, "protein": 4, "fat": 1, "vitamins": 2, "spoil_days": 5 },
+  "minecraft:cooked_beef": { "calories": 800, "carbs": 0, "protein": 18, "fat": 12, "vitamins": 2, "spoil_days": 3 },
+  "minecraft:cooked_porkchop": { "calories": 800, "carbs": 0, "protein": 16, "fat": 14, "vitamins": 1, "spoil_days": 3 },
+  "minecraft:cooked_chicken": { "calories": 600, "carbs": 0, "protein": 18, "fat": 5, "vitamins": 2, "spoil_days": 2 },
+  "minecraft:cooked_cod": { "calories": 450, "carbs": 0, "protein": 16, "fat": 3, "vitamins": 5, "spoil_days": 2 },
+  "minecraft:cooked_salmon": { "calories": 550, "carbs": 0, "protein": 15, "fat": 8, "vitamins": 6, "spoil_days": 2 },
+  "minecraft:mushroom_stew": { "calories": 500, "carbs": 8, "protein": 6, "fat": 2, "vitamins": 10, "spoil_days": 2 },
+  "minecraft:beetroot_soup": { "calories": 500, "carbs": 10, "protein": 2, "fat": 1, "vitamins": 12, "spoil_days": 2 },
+  "minecraft:rabbit_stew": { "calories": 1100, "carbs": 9, "protein": 14, "fat": 6, "vitamins": 10, "spoil_days": 2 },
+  "minecraft:pumpkin_pie": { "calories": 900, "carbs": 14, "protein": 3, "fat": 9, "vitamins": 6, "spoil_days": 4 },
+  "minecraft:rotten_flesh": { "calories": 100, "carbs": 0, "protein": 4, "fat": 2, "vitamins": 0, "spoil_days": 0 }
+}

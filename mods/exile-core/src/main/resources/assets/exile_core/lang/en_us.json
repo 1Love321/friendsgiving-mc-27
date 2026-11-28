@@ -1,1 +1,18 @@
-{}
+{
+  "exile_core.level_up": "%s rises to level %s",
+  "exile_core.skill.mining": "Mining",
+  "exile_core.skill.smithing": "Smithing",
+  "exile_core.skill.engineering": "Engineering",
+  "exile_core.skill.arcana": "Arcana",
+  "exile_core.skill.cooking": "Cooking",
+  "exile_core.skill.farming": "Farming",
+  "exile_core.skill.fishing": "Fishing",
+  "exile_core.skill.construction": "Construction",
+  "exile_core.skill.exploration": "Exploration",
+  "exile_core.skill.agility": "Agility",
+  "exile_core.skill.blades": "Blades",
+  "exile_core.skill.blunt": "Blunt",
+  "exile_core.skill.polearms": "Polearms",
+  "exile_core.skill.archery": "Archery",
+  "exile_core.skill.defense": "Defense"
+}
