@@ -34,6 +34,7 @@ Prior work and decisions also sit in Ian's Engineering Journal (Composite), jour
 - `libs/exile-rules/`: the pack's pure rules in plain Java (XP curve, calories and stomach, spoilage, crafting grid cells, room scan, home score,
   multiplier, scaling, coins, inventory). No Minecraft classes; tested with `cd libs/exile-rules && ../../gradlew test`.
   Exile Core compiles these sources into its jar (`srcDir` in its `build.gradle`).
+- `mods/oritech/`: our private Oritech fork (upstream 1.2.15, CC0), its own Gradle build: `cd mods/oritech && ./gradlew :neoforge:build`. See its FORK.md.
 - `mods/exile-frontier/`: reserved for the Terraria-track mod (bosses, biomes, town folk); see its README.
 - `settings.gradle` (root): Gradle composite, `includeBuild` per mod; `build.gradle` has `buildMods` and `cleanMods`.
 - `pack/`: packwiz manifest (`pack.toml`, `index.toml`); empty of mods so far.
@@ -95,6 +96,8 @@ the pack ships as a packwiz export (`cd pack && packwiz modrinth export`). Serve
 - #30 Vehicles; #31 One-mod rule as pack tests; #32 UI kit and resource pack
 - #35 Units: one energy, power and fluid system
 - #36 Shaders and performance stack
+- #38 Surfaces: in-world interfaces instead of menus
+- #39 Second wave of mods
 - #37 Broken, not gone: repairable broken items
 - #34 Chemistry: one periodic table under alchemy, ores, alloys, soil and pollution
 
@@ -116,6 +119,7 @@ the pack ships as a packwiz export (`cd pack && packwiz modrinth export`). Serve
 - 2026-11-28: alchemy is chemistry on one periodic table (ChemLib, six fantasy elements); Alchemistry's machines cut (#34).
 - 2026-11-28: one unit system (J, W, mB, °C, Cal) with fixed conversions (#35); GUI scale 3 set once on first launch by Exile Core; Sodium plus Iris with a light shader pack and a measured fps budget (#36).
 - 2026-11-28: crafting grids are bought cell by cell (inventory 1x1, stations 2x2 up to 6x6 by multiblock), revising 'no vanilla grid' (#20); spoilage by batch day so food still stacks (#21); broken items stay and are repaired (#37).
+- 2026-11-28: no menus, every interface is an in-world surface (#38); Oritech forked into mods/oritech (#8); second wave of mods approved, Modonomicon dropped for no-menus (#39).
 - Detailed design decisions are in the plan doc's "Open questions and decisions".
 
 ## Deltas
