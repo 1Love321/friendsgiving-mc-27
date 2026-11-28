@@ -25,10 +25,14 @@ import net.minecraft.world.level.levelgen.Heightmap;
 import net.minecraft.world.level.storage.loot.LootTable;
 
 /**
- * Builds the Sunken Foundry once, straight down from the world's center: a stone gatehouse with a hipped roof,
- * a spiral stair of steps around a solid core, the Archive (the bound Archivist), the Keeper's Hall (a working
- * foundry floor), and the Descent chamber (the bound Mechanist and the Descent gate, the only way into the
- * Nether).
+ * Builds the Sunken Foundry once, straight down from the world's center: the Wake Hall on the surface, where
+ * every player first wakes from a cryopod (it's the world spawn); a spiral stair of steps around a solid core;
+ * the Archive (the bound Archivist); the Keeper's Hall (a working foundry floor); a Keeper's Seal plugging the
+ * stair; and under it the labyrinth ({@link FoundryLabyrinth}), with the Descent chamber (the bound Mechanist
+ * and the Descent gate, the only way into the Nether) at its far end.
+ *
+ * <p>Everything below the Wake Hall is Foundry stone ({@link FoundryStone}): blast-proof and next to
+ * unbreakable until you have a tool from beyond the Foundry, so the way down is the way it was built.
  *
  * <p>It's placed in code so it always lands at (0, 0). The look comes from {@link FoundryPalette}: weathered
  * block mixes, two-thick walls with pilasters, a stair-step cornice, timber beams with hanging lanterns,
@@ -54,15 +58,16 @@ public final class FoundryBuilder {
                  Block hangingLight, double depth) {
     }
 
-    /** What the builder made, for TownData and for placing the captives. */
+    /** What the builder made, for TownData, the wake and placing the captives. */
     public record Layout(BlockPos archivist, BlockPos keeper, BlockPos mechanist, BlockPos descent,
-                         List<BlockPos> seals, int top, int bottom) {
+                         List<BlockPos> seals, int top, int bottom, List<CryoData.Pod> pods, BlockPos spawn) {
     }
 
     private final ServerLevel level;
     private final long seed;
     private final List<Hall> halls = new ArrayList<>();
     private final List<BlockPos> seals = new ArrayList<>();
+    private BlockPos spawn;
 
     public FoundryBuilder(ServerLevel level) {
         this.level = level;
@@ -71,67 +76,66 @@ public final class FoundryBuilder {
 
     public Layout build() {
         int surface = Math.max(groundAt(0, 0), level.getSeaLevel());
-        int upperFloor = Math.min(24, surface - 14);
+        int upperFloor = Math.min(24, surface - 16);
         int keeperFloor = upperFloor - 28;
-        int descentFloor = Math.max(level.getMinBuildHeight() + 8, keeperFloor - 24);
 
-        gatehouse(surface);
+        List<CryoData.Pod> pods = wakeHall(surface);
         Style archive = new Style(FoundryPalette.DEEPSLATE_WALL, Blocks.DEEPSLATE_BRICK_STAIRS,
-                Blocks.POLISHED_DEEPSLATE, Blocks.DEEPSLATE_TILES, Blocks.CHISELED_DEEPSLATE, Blocks.SHROOMLIGHT,
-                Blocks.LANTERN, 0.2);
+                FrontierRegistries.POLISHED_FOUNDRY_STONE.get(), FrontierRegistries.FOUNDRY_TILES.get(),
+                FrontierRegistries.CHISELED_FOUNDRY_STONE.get(), Blocks.SHROOMLIGHT, Blocks.LANTERN, 0.2);
         Style forge = new Style(FoundryPalette.BLACKSTONE_WALL, Blocks.POLISHED_BLACKSTONE_BRICK_STAIRS,
-                Blocks.POLISHED_BLACKSTONE, Blocks.POLISHED_DEEPSLATE, Blocks.CHISELED_POLISHED_BLACKSTONE,
-                Blocks.SHROOMLIGHT, Blocks.LANTERN, 0.55);
-        Style descent = new Style(FoundryPalette.BLACKSTONE_WALL, Blocks.POLISHED_BLACKSTONE_BRICK_STAIRS,
-                Blocks.POLISHED_BLACKSTONE, Blocks.TUFF_BRICKS, Blocks.CHISELED_TUFF_BRICKS, Blocks.SEA_LANTERN,
-                Blocks.SOUL_LANTERN, 0.9);
+                FrontierRegistries.FORGE_STONE.get(), FrontierRegistries.POLISHED_FOUNDRY_STONE.get(),
+                FrontierRegistries.CHISELED_FORGE_STONE.get(), Blocks.SHROOMLIGHT, Blocks.LANTERN, 0.45);
+        Style[] mazeStyles = {
+            new Style(FoundryPalette.DEEPSLATE_WALL, Blocks.DEEPSLATE_TILE_STAIRS,
+                    FrontierRegistries.FOUNDRY_TILES.get(), FrontierRegistries.POLISHED_FOUNDRY_STONE.get(),
+                    FrontierRegistries.CHISELED_FOUNDRY_STONE.get(), Blocks.SHROOMLIGHT, Blocks.LANTERN, 0.6),
+            new Style(FoundryPalette.BLACKSTONE_WALL, Blocks.POLISHED_BLACKSTONE_BRICK_STAIRS,
+                    FrontierRegistries.FORGE_STONE.get(), FrontierRegistries.FORGE_BRICKS.get(),
+                    FrontierRegistries.CHISELED_FORGE_STONE.get(), Blocks.SHROOMLIGHT, Blocks.LANTERN, 0.7),
+            new Style(FoundryPalette.BLACKSTONE_WALL, Blocks.POLISHED_BLACKSTONE_BRICK_STAIRS,
+                    FrontierRegistries.FORGE_BRICKS.get(), FrontierRegistries.FORGE_STONE.get(),
+                    FrontierRegistries.CHISELED_FORGE_STONE.get(), Blocks.SHROOMLIGHT, Blocks.SOUL_LANTERN, 0.8),
+            new Style(FoundryPalette.BLACKSTONE_WALL, Blocks.POLISHED_BLACKSTONE_BRICK_STAIRS,
+                    FrontierRegistries.FORGE_BRICKS.get(), FrontierRegistries.POLISHED_FOUNDRY_STONE.get(),
+                    FrontierRegistries.CHISELED_FORGE_STONE.get(), Blocks.SEA_LANTERN, Blocks.SOUL_LANTERN, 0.95),
+        };
 
-        Style works = new Style(FoundryPalette.DEEPSLATE_WALL, Blocks.DEEPSLATE_TILE_STAIRS,
-                Blocks.DEEPSLATE_TILES, Blocks.POLISHED_DEEPSLATE, Blocks.CHISELED_DEEPSLATE, Blocks.SHROOMLIGHT,
-                Blocks.LANTERN, 0.4);
-        Style deep = new Style(FoundryPalette.BLACKSTONE_WALL, Blocks.POLISHED_BLACKSTONE_BRICK_STAIRS,
-                Blocks.POLISHED_BLACKSTONE_BRICKS, Blocks.TUFF_BRICKS, Blocks.CHISELED_POLISHED_BLACKSTONE,
-                Blocks.SEA_LANTERN, Blocks.SOUL_LANTERN, 0.75);
-        int worksFloor = upperFloor - 14;
-        int deepFloor = keeperFloor - 12;
-
-        // Keeper's Hall before the Works landing: its ceiling is the landing's floor level.
         Hall upper = hall(upperFloor, 11, 8, archive);
         Hall keeper = hall(keeperFloor, 13, 12, forge);
-        Hall worksLanding = hall(worksFloor, 5, 5, works);
-        Hall deepLanding = hall(deepFloor, 5, 5, deep);
-        Hall lower = hall(descentFloor, 7, 7, descent);
-
         dressArchive(upperFloor);
         dressForge(keeperFloor);
-        BlockPos gate = dressDescent(descentFloor);
 
-        // The labyrinth: four maze levels around the halls, joined by side stairwells (see FoundryLabyrinth).
-        FoundryLabyrinth maze = new FoundryLabyrinth(this, level, seed);
-        maze.addLevel(upperFloor, 11, archive, FoundryLabyrinth.Theme.ARCHIVE, UPPER_LOOT);
-        maze.addLevel(worksFloor, 5, works, FoundryLabyrinth.Theme.WORKS, UPPER_LOOT);
-        maze.addLevel(keeperFloor, 13, forge, FoundryLabyrinth.Theme.FORGE, LOWER_LOOT);
-        maze.addLevel(deepFloor, 5, deep, FoundryLabyrinth.Theme.DEEP, LOWER_LOOT);
-        maze.build();
+        // Under the Keeper's Hall: the labyrinth, cast in Foundry stone, with the Descent at its far end.
+        FoundryLabyrinth maze = new FoundryLabyrinth(this, level, seed, keeperFloor - 6, mazeStyles.length,
+                k -> mazeStyles[Math.min(k, mazeStyles.length - 1)],
+                k -> k == 0 ? FoundryLabyrinth.Theme.WORKS
+                        : k >= 3 ? FoundryLabyrinth.Theme.DEEP : FoundryLabyrinth.Theme.FORGE,
+                LOWER_LOOT);
+        FoundryLabyrinth.Result labyrinth = maze.build();
+        int entryFloor = labyrinth.entry().f;
+        Hall entry = halls.get(halls.size() - 1);
 
-        spiral(surface - 1, descentFloor);
-        railings(surface - 1, upper, worksLanding, keeper, deepLanding, lower);
+        spiral(surface - 1, entryFloor);
+        railings(surface - 1, upper, keeper, entry);
 
-        // Below the Keeper's Hall the stair is sealed until the Keeper falls: two seal blocks over two steps.
-        int[][] ring = ring();
-        int k = (surface - 1) - (keeperFloor - 3);
-        int[] c0 = ring[k % ring.length];
-        int[] c1 = ring[(k + 1) % ring.length];
-        int sy = keeperFloor - 3;
-        for (BlockPos p : List.of(new BlockPos(c0[0], sy + 1, c0[1]), new BlockPos(c0[0], sy + 2, c0[1]),
-                new BlockPos(c1[0], sy, c1[1]), new BlockPos(c1[0], sy + 1, c1[1]))) {
-            level.setBlock(p, FrontierRegistries.KEEPER_SEAL.get().defaultBlockState(), Block.UPDATE_CLIENTS);
-            seals.add(p);
+        // Below the Keeper's Hall the stair is plugged until the Keeper falls: the whole stairwell, two deep.
+        int sy = keeperFloor - 4;
+        for (int[] c : ring()) {
+            for (int y = sy; y <= sy + 1; y++) {
+                BlockPos p = new BlockPos(c[0], y, c[1]);
+                level.setBlock(p, FrontierRegistries.KEEPER_SEAL.get().defaultBlockState(), Block.UPDATE_CLIENTS);
+                seals.add(p);
+            }
         }
-        seals.addAll(maze.seals());
 
         return new Layout(new BlockPos(0, upperFloor + 1, -9), new BlockPos(0, keeperFloor + 1, -8),
-                new BlockPos(-6, descentFloor + 1, 0), gate, List.copyOf(seals), upperFloor + 8, descentFloor);
+                labyrinth.mechanist(), labyrinth.gate(), List.copyOf(seals), upperFloor + 8, labyrinth.bottom(),
+                pods, spawn);
+    }
+
+    void addHall(Hall hall) {
+        halls.add(hall);
     }
 
     // ---- block helpers -------------------------------------------------------------------------------------
@@ -206,75 +210,85 @@ public final class FoundryBuilder {
         RandomizableContainer.setBlockEntityLootTable(level, level.random, pos, loot);
     }
 
-    // ---- the gatehouse -------------------------------------------------------------------------------------
+    // ---- the Wake Hall -------------------------------------------------------------------------------------
 
-    /** A stone gatehouse over the shaft: plinth, banded walls, an arched door south, a hipped tile roof. */
-    private void gatehouse(int y) {
+    static final int WAKE_R = 8; // the hall's walls stand this far out from the shaft
+
+    /**
+     * The Wake Hall over the shaft, where everyone starts: a stone hall with a hipped roof, eleven cryopods set
+     * into its walls, and the Foundry's stair opening in the middle of the floor. Each pod is a frosted alcove
+     * behind a pane of cryopod glass, lit cold from above, its machinery bulging out of the wall behind.
+     */
+    private List<CryoData.Pod> wakeHall(int y) {
+        int r = WAKE_R;
         // Clear the plot and fill a foundation down to the ground, so it never stands on stilts.
-        for (int x = -7; x <= 7; x++) {
-            for (int z = -7; z <= 7; z++) {
-                for (int dy = 1; dy <= 26; dy++) {
+        for (int x = -r - 3; x <= r + 3; x++) {
+            for (int z = -r - 3; z <= r + 3; z++) {
+                for (int dy = 1; dy <= 24; dy++) {
                     set(x, y + dy, z, Blocks.AIR);
                 }
                 for (int fy = y - 1; fy > level.getMinBuildHeight()
                         && level.getBlockState(new BlockPos(x, fy, z)).canBeReplaced(); fy--) {
                     mix(x, fy, z, FoundryPalette.RUBBLE);
                 }
-                boolean apron = Math.abs(x) >= 6 || Math.abs(z) >= 6;
-                set(x, y, z, apron ? Blocks.POLISHED_TUFF : (x + z & 1) == 0 ? Blocks.BRICKS : Blocks.TUFF_BRICKS);
+                int edge = Math.max(Math.abs(x), Math.abs(z));
+                set(x, y, z, edge >= r ? Blocks.POLISHED_TUFF
+                        : edge == 5 ? FoundryPalette.copperTrim(0.0)
+                        : ((x + z) & 1) == 0 ? Blocks.POLISHED_DEEPSLATE : Blocks.TUFF_BRICKS);
             }
         }
         Block trim = FoundryPalette.copperTrim(0.0);
-        for (int x = -5; x <= 5; x++) {
-            for (int z = -5; z <= 5; z++) {
-                boolean wall = Math.abs(x) == 5 || Math.abs(z) == 5;
-                boolean corner = Math.abs(x) == 5 && Math.abs(z) == 5;
-                for (int dy = 1; dy <= 5; dy++) {
+        for (int x = -r; x <= r; x++) {
+            for (int z = -r; z <= r; z++) {
+                boolean wall = Math.abs(x) == r || Math.abs(z) == r;
+                boolean corner = Math.abs(x) == r && Math.abs(z) == r;
+                for (int dy = 1; dy <= 6; dy++) {
                     if (!wall) {
                         set(x, y + dy, z, Blocks.AIR);
                     } else if (corner) {
                         set(x, y + dy, z, Blocks.POLISHED_DEEPSLATE);
                     } else if (dy == 1) {
                         set(x, y + dy, z, Blocks.POLISHED_TUFF);
-                    } else if (dy == 4) {
+                    } else if (dy == 5) {
                         set(x, y + dy, z, trim);
                     } else {
                         mix(x, y + dy, z, FoundryPalette.GATEHOUSE_WALL);
                     }
                 }
-                set(x, y + 6, z, Blocks.POLISHED_DEEPSLATE);
+                set(x, y + 7, z, Blocks.POLISHED_DEEPSLATE);
             }
         }
-        // Narrow windows with copper grates, two per side wall.
-        for (int s : new int[]{-5, 5}) {
-            for (int t : new int[]{-2, 2}) {
-                set(s, y + 3, t, Blocks.WAXED_COPPER_GRATE);
-                set(t, y + 3, -5, Blocks.WAXED_COPPER_GRATE);
+        // The pods: three on each wall, two on the south either side of the door.
+        List<CryoData.Pod> pods = new ArrayList<>();
+        for (Direction side : new Direction[]{Direction.NORTH, Direction.EAST, Direction.WEST, Direction.SOUTH}) {
+            for (int t : side == Direction.SOUTH ? new int[]{-4, 4} : new int[]{-4, 0, 4}) {
+                pods.add(pod(y, side, t));
             }
         }
         // The arched doorway, three wide, south.
         for (int dy = 1; dy <= 3; dy++) {
             for (int x = -1; x <= 1; x++) {
-                set(x, y + dy, 5, Blocks.AIR);
+                set(x, y + dy, r, Blocks.AIR);
             }
         }
-        set(-1, y + 3, 5, stair(Blocks.POLISHED_DEEPSLATE_STAIRS, Direction.EAST, true));
-        set(1, y + 3, 5, stair(Blocks.POLISHED_DEEPSLATE_STAIRS, Direction.WEST, true));
-        set(-2, y + 2, 6, Blocks.LANTERN.defaultBlockState());
-        set(2, y + 2, 6, Blocks.LANTERN.defaultBlockState());
-        set(-2, y + 1, 6, Blocks.POLISHED_DEEPSLATE_WALL);
-        set(2, y + 1, 6, Blocks.POLISHED_DEEPSLATE_WALL);
+        set(-1, y + 3, r, stair(Blocks.POLISHED_DEEPSLATE_STAIRS, Direction.EAST, true));
+        set(1, y + 3, r, stair(Blocks.POLISHED_DEEPSLATE_STAIRS, Direction.WEST, true));
+        set(-2, y + 2, r + 1, Blocks.LANTERN.defaultBlockState());
+        set(2, y + 2, r + 1, Blocks.LANTERN.defaultBlockState());
+        set(-2, y + 1, r + 1, Blocks.POLISHED_DEEPSLATE_WALL);
+        set(2, y + 1, r + 1, Blocks.POLISHED_DEEPSLATE_WALL);
         // A hipped roof of deepslate tiles, overhanging by one, with a Resonance spire at the peak.
-        for (int k = 0; k <= 6; k++) {
-            int r = 6 - k;
-            int ry = y + 6 + k;
-            for (int x = -r; x <= r; x++) {
-                for (int z = -r; z <= r; z++) {
-                    if (Math.abs(x) == r || Math.abs(z) == r) {
-                        Direction out = Math.abs(x) == r && Math.abs(x) >= Math.abs(z)
+        int peak = r + 1;
+        for (int k = 0; k <= peak; k++) {
+            int rr = peak - k;
+            int ry = y + 7 + k;
+            for (int x = -rr; x <= rr; x++) {
+                for (int z = -rr; z <= rr; z++) {
+                    if (Math.abs(x) == rr || Math.abs(z) == rr) {
+                        Direction out = Math.abs(x) == rr && Math.abs(x) >= Math.abs(z)
                                 ? (x > 0 ? Direction.WEST : Direction.EAST)
                                 : (z > 0 ? Direction.NORTH : Direction.SOUTH);
-                        set(x, ry, z, r == 0 ? Blocks.DEEPSLATE_TILES.defaultBlockState()
+                        set(x, ry, z, rr == 0 ? Blocks.DEEPSLATE_TILES.defaultBlockState()
                                 : stair(Blocks.DEEPSLATE_TILE_STAIRS, out, false));
                     } else if (k > 0) {
                         set(x, ry, z, Blocks.DEEPSLATE_TILES);
@@ -282,19 +296,63 @@ public final class FoundryBuilder {
                 }
             }
         }
-        set(0, y + 13, 0, FoundryPalette.brass());
-        set(0, y + 14, 0, Blocks.LIGHTNING_ROD);
-        set(0, y + 15, 0, Blocks.END_ROD);
-        // Inside: forge corners, barrels, hanging lanterns.
-        set(-4, y + 1, -4, Blocks.BLAST_FURNACE);
-        set(4, y + 1, -4, Blocks.BLAST_FURNACE);
-        set(-4, y + 1, 4, Blocks.BARREL);
-        set(4, y + 1, 4, Blocks.BARREL);
-        set(4, y + 2, 4, candles(3));
-        for (int[] p : new int[][]{{-3, -3}, {3, -3}, {-3, 3}, {3, 3}}) {
-            set(p[0], y + 5, p[1], Blocks.CHAIN);
-            set(p[0], y + 4, p[1], hanging(Blocks.LANTERN));
+        set(0, y + 8 + peak, 0, FoundryPalette.brass());
+        set(0, y + 9 + peak, 0, Blocks.LIGHTNING_ROD);
+        set(0, y + 10 + peak, 0, Blocks.END_ROD);
+        // Inside: lanterns on chains, supply barrels by the door, frost on the floor in front of the pods.
+        for (int[] p : new int[][]{{-4, -4}, {4, -4}, {-4, 4}, {4, 4}}) {
+            set(p[0], y + 6, p[1], Blocks.CHAIN);
+            set(p[0], y + 5, p[1], hanging(Blocks.LANTERN));
         }
+        set(-r + 1, y + 1, r - 1, Blocks.BARREL);
+        set(r - 1, y + 1, r - 1, Blocks.BARREL);
+        set(r - 1, y + 2, r - 1, candles(3));
+        for (CryoData.Pod pod : pods) {
+            BlockPos front = pod.at.relative(pod.out, 2);
+            if (chance(front.getX(), y, front.getZ(), 2)) {
+                level.setBlock(front, Blocks.SNOW.defaultBlockState(), Block.UPDATE_CLIENTS);
+            }
+        }
+        spawn = new BlockPos(0, y + 1, 5);
+        return pods;
+    }
+
+    /** One cryopod in the wall on the given side, t blocks along it. Returns where its sleeper stands. */
+    private CryoData.Pod pod(int y, Direction side, int t) {
+        int r = WAKE_R;
+        Direction along = side.getClockWise();
+        BlockPos wall = new BlockPos(side.getStepX() * r + along.getStepX() * t, y,
+                side.getStepZ() * r + along.getStepZ() * t);
+        BlockPos inside = wall.relative(side);
+        BlockPos back = inside.relative(side);
+        for (int s = -1; s <= 1; s += 2) {
+            for (int dy = 1; dy <= 3; dy++) {
+                for (BlockPos p : new BlockPos[]{wall, inside, back}) {
+                    level.setBlock(p.relative(along, s).above(dy), Blocks.POLISHED_DEEPSLATE.defaultBlockState(),
+                            Block.UPDATE_CLIENTS);
+                }
+            }
+        }
+        for (int s = -1; s <= 1; s++) {
+            for (BlockPos p : new BlockPos[]{inside, back}) {
+                level.setBlock(p.relative(along, s).above(4), Blocks.POLISHED_DEEPSLATE_SLAB.defaultBlockState(),
+                        Block.UPDATE_CLIENTS);
+                level.setBlock(p.relative(along, s), Blocks.POLISHED_DEEPSLATE.defaultBlockState(),
+                        Block.UPDATE_CLIENTS);
+            }
+        }
+        level.setBlock(inside, Blocks.WAXED_OXIDIZED_CUT_COPPER.defaultBlockState(), Block.UPDATE_CLIENTS);
+        level.setBlock(inside.above(), Blocks.AIR.defaultBlockState(), Block.UPDATE_CLIENTS);
+        level.setBlock(inside.above(2), Blocks.AIR.defaultBlockState(), Block.UPDATE_CLIENTS);
+        level.setBlock(inside.above(3), Blocks.SEA_LANTERN.defaultBlockState(), Block.UPDATE_CLIENTS);
+        level.setBlock(back.above(), Blocks.WAXED_EXPOSED_COPPER.defaultBlockState(), Block.UPDATE_CLIENTS);
+        level.setBlock(back.above(2), Blocks.WAXED_COPPER_BULB.defaultBlockState()
+                .setValue(net.minecraft.world.level.block.CopperBulbBlock.LIT, true), Block.UPDATE_CLIENTS);
+        level.setBlock(back.above(3), Blocks.POLISHED_DEEPSLATE.defaultBlockState(), Block.UPDATE_CLIENTS);
+        level.setBlock(wall.above(), FrontierRegistries.CRYOPOD_GLASS.get().defaultBlockState(), Block.UPDATE_CLIENTS);
+        level.setBlock(wall.above(2), FrontierRegistries.CRYOPOD_GLASS.get().defaultBlockState(), Block.UPDATE_CLIENTS);
+        level.setBlock(wall.above(3), FoundryPalette.copperTrim(0.0).defaultBlockState(), Block.UPDATE_CLIENTS);
+        return new CryoData.Pod(inside.above(), side.getOpposite());
     }
 
     // ---- halls ---------------------------------------------------------------------------------------------
@@ -336,7 +394,7 @@ public final class FoundryBuilder {
             for (int[] p : new int[][]{{t, -r}, {t, r}, {-r, t}, {r, t}}) {
                 set(p[0], floorY + 1, p[1], style.base());
                 for (int y = floorY + 2; y < top; y++) {
-                    set(p[0], y, p[1], Blocks.POLISHED_DEEPSLATE);
+                    set(p[0], y, p[1], FrontierRegistries.POLISHED_FOUNDRY_STONE.get());
                 }
                 set(p[0], top, p[1], trim);
             }
@@ -479,40 +537,6 @@ public final class FoundryBuilder {
         }
     }
 
-    /** The Descent: a Resonance chamber, cold blue light, the Mechanist's cell and the gate on its dais. */
-    private BlockPos dressDescent(int f) {
-        // The Mechanist's cell on the west wall, with her workbench.
-        for (int z = -2; z <= 2; z++) {
-            for (int dy = 1; dy <= 3; dy++) {
-                set(-5, f + dy, z, Blocks.IRON_BARS);
-            }
-        }
-        set(-7, f + 1, -2, Blocks.SMITHING_TABLE);
-        set(-7, f + 1, 2, Blocks.BARREL);
-        set(-7, f + 2, 2, candles(1));
-        chest(5, f + 1, -5, LOWER_LOOT);
-        chest(5, f + 1, 5, LOWER_LOOT);
-        // Amethyst growing in the corners: Starfall residue.
-        for (int[] p : new int[][]{{-6, -6}, {6, -6}, {-6, 6}, {6, 6}}) {
-            set(p[0], f, p[1], Blocks.AMETHYST_BLOCK);
-            set(p[0], f + 1, p[1], Blocks.AMETHYST_CLUSTER);
-        }
-        // The Descent gate on a dais of crying obsidian, flanked by soul-fire braziers.
-        BlockPos gate = new BlockPos(5, f + 1, 0);
-        for (int x = 3; x <= 6; x++) {
-            for (int z = -2; z <= 2; z++) {
-                set(x, f, z, Math.abs(z) == 2 || x == 3 ? Blocks.POLISHED_BLACKSTONE_BRICKS : Blocks.CRYING_OBSIDIAN);
-            }
-        }
-        for (int z : new int[]{-2, 2}) {
-            set(5, f + 1, z, Blocks.POLISHED_BLACKSTONE_WALL);
-            set(5, f + 2, z, Blocks.SOUL_CAMPFIRE);
-        }
-        set(6, f + 3, 0, Blocks.END_ROD);
-        level.setBlock(gate, FrontierRegistries.DESCENT_GATE.get().defaultBlockState(), Block.UPDATE_CLIENTS);
-        return gate;
-    }
-
     // ---- the stair -----------------------------------------------------------------------------------------
 
     /**
@@ -526,10 +550,11 @@ public final class FoundryBuilder {
                 for (int z = -SHAFT; z <= SHAFT; z++) {
                     boolean core = Math.abs(x) <= 1 && Math.abs(z) <= 1;
                     if (y == topY + 1 && !core) {
-                        continue; // keep the gatehouse floor's opening as the shaft's mouth
+                        continue; // keep the Wake Hall floor's opening as the shaft's mouth
                     }
                     if (core) {
-                        set(x, y, z, x == 0 && z == 0 ? Blocks.POLISHED_DEEPSLATE : Blocks.DEEPSLATE_BRICKS);
+                        set(x, y, z, x == 0 && z == 0 ? FrontierRegistries.POLISHED_FOUNDRY_STONE.get()
+                                : FrontierRegistries.FOUNDRY_BRICKS.get());
                     } else {
                         set(x, y, z, Blocks.AIR);
                     }
@@ -557,7 +582,7 @@ public final class FoundryBuilder {
                 }
             }
         }
-        // Clear the opening in the gatehouse floor.
+        // Clear the opening in the Wake Hall floor, and rail it, open by the first step.
         for (int x = -SHAFT; x <= SHAFT; x++) {
             for (int z = -SHAFT; z <= SHAFT; z++) {
                 if (Math.abs(x) > 1 || Math.abs(z) > 1) {
@@ -566,6 +591,14 @@ public final class FoundryBuilder {
             }
         }
         set(0, topY + 2, 0, Blocks.LANTERN.defaultBlockState());
+        for (int x = -SHAFT - 1; x <= SHAFT + 1; x++) {
+            for (int z = -SHAFT - 1; z <= SHAFT + 1; z++) {
+                boolean edge = Math.abs(x) == SHAFT + 1 || Math.abs(z) == SHAFT + 1;
+                if (edge && Math.max(Math.abs(x - ring[0][0]), Math.abs(z - ring[0][1])) > 1) {
+                    set(x, topY + 2, z, Blocks.POLISHED_DEEPSLATE_WALL);
+                }
+            }
+        }
         for (int i = 0, y = topY; y >= bottomY; i++, y--) {
             int[] p = ring[i % ring.length];
             int[] prev = ring[Math.floorMod(i - 1, ring.length)];

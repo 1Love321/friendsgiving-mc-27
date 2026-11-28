@@ -24,7 +24,7 @@ import net.neoforged.neoforge.event.tick.LevelTickEvent;
  */
 public final class FoundrySpawns {
     static final String TAG = "exile_frontier.foundry";
-    static final int RADIUS = 56;
+    static final int RADIUS = FoundryLabyrinth.SPAN;
     static final int CAP = 5;
 
     private FoundrySpawns() {

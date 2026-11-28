@@ -55,5 +55,19 @@
   "block.exile_frontier.keeper_seal": "Keeper's Seal",
   "item.exile_frontier.cast_key": "Cast Key",
   "exile_frontier.cast_lock.locked": "A cast-iron lock. It wants a Cast Key.",
-  "exile_frontier.keeper_seal.holds": "The seal holds. It answers to the Keeper, and the Keeper still works."
+  "exile_frontier.keeper_seal.holds": "The seal holds. It answers to the Keeper, and the Keeper still works.",
+  "block.exile_frontier.foundry_bricks": "Foundry Bricks",
+  "block.exile_frontier.cracked_foundry_bricks": "Cracked Foundry Bricks",
+  "block.exile_frontier.foundry_tiles": "Foundry Tiles",
+  "block.exile_frontier.cracked_foundry_tiles": "Cracked Foundry Tiles",
+  "block.exile_frontier.polished_foundry_stone": "Polished Foundry Stone",
+  "block.exile_frontier.chiseled_foundry_stone": "Chiseled Foundry Stone",
+  "block.exile_frontier.forge_bricks": "Forge Bricks",
+  "block.exile_frontier.cracked_forge_bricks": "Cracked Forge Bricks",
+  "block.exile_frontier.forge_stone": "Forge Stone",
+  "block.exile_frontier.chiseled_forge_stone": "Chiseled Forge Stone",
+  "block.exile_frontier.cryopod_glass": "Cryopod Glass",
+  "exile_frontier.cryo.title": "You wake.",
+  "exile_frontier.cryo.subtitle": "The cold lets go, slowly.",
+  "exile_frontier.cryo.open": "The pod glass gives way. The Foundry stair waits in the middle of the hall."
 }

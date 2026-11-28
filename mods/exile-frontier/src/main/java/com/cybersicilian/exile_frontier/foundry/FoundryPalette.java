@@ -1,5 +1,6 @@
 package com.cybersicilian.exile_frontier.foundry;
 
+import com.cybersicilian.exile_frontier.registry.FrontierRegistries;
 import java.util.ArrayList;
 import java.util.List;
 import net.minecraft.core.registries.BuiltInRegistries;
@@ -40,12 +41,15 @@ final class FoundryPalette {
         return h;
     }
 
+    /** Foundry stone (deepslate look): the Archive, the shaft and the upper labyrinth. */
     static final Mix DEEPSLATE_WALL = new Mix()
-            .add(Blocks.DEEPSLATE_BRICKS, 10).add(Blocks.CRACKED_DEEPSLATE_BRICKS, 4)
-            .add(Blocks.DEEPSLATE_TILES, 3).add(Blocks.CRACKED_DEEPSLATE_TILES, 1).add(Blocks.POLISHED_DEEPSLATE, 2);
+            .add(FrontierRegistries.FOUNDRY_BRICKS.get(), 10).add(FrontierRegistries.CRACKED_FOUNDRY_BRICKS.get(), 4)
+            .add(FrontierRegistries.FOUNDRY_TILES.get(), 3).add(FrontierRegistries.CRACKED_FOUNDRY_TILES.get(), 1)
+            .add(FrontierRegistries.POLISHED_FOUNDRY_STONE.get(), 2);
+    /** Forge stone (blackstone look): the Keeper's Hall and the deep labyrinth. */
     static final Mix BLACKSTONE_WALL = new Mix()
-            .add(Blocks.POLISHED_BLACKSTONE_BRICKS, 10).add(Blocks.CRACKED_POLISHED_BLACKSTONE_BRICKS, 4)
-            .add(Blocks.POLISHED_BLACKSTONE, 3).add(Blocks.BLACKSTONE, 1);
+            .add(FrontierRegistries.FORGE_BRICKS.get(), 10).add(FrontierRegistries.CRACKED_FORGE_BRICKS.get(), 4)
+            .add(FrontierRegistries.FORGE_STONE.get(), 3);
     static final Mix GATEHOUSE_WALL = new Mix()
             .add(Blocks.STONE_BRICKS, 10).add(Blocks.CRACKED_STONE_BRICKS, 3).add(Blocks.MOSSY_STONE_BRICKS, 3)
             .add(Blocks.TUFF_BRICKS, 2);

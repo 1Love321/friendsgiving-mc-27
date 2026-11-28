@@ -72,7 +72,55 @@ public final class FrontierRegistries {
     public static final DeferredBlock<Block> KEEPER_SEAL = BLOCKS.registerBlock("keeper_seal",
             p -> new FoundryBarrierBlock(FoundryBarrierBlock.Mode.KEEPER_SEAL, p), gateProperties());
 
+    // Foundry stone: the Sunken Foundry's walls. Blast-proof, never a vanilla spawn floor, and next to unbreakable
+    // without a tool from #exile_frontier:foundry_breakers (see FoundryStone). Textures are the vanilla ones for now.
+    private static BlockBehaviour.Properties foundryStone(MapColor color, SoundType sound) {
+        return BlockBehaviour.Properties.of().mapColor(color).strength(50.0F, 1200.0F).sound(sound)
+                .pushReaction(net.minecraft.world.level.material.PushReaction.BLOCK)
+                .isValidSpawn((state, getter, pos, type) -> false);
+    }
+
+    private static DeferredBlock<Block> foundryStone(String name, MapColor color, SoundType sound) {
+        DeferredBlock<Block> block = BLOCKS.registerSimpleBlock(name, foundryStone(color, sound));
+        FOUNDRY_STONE.add(block);
+        return block;
+    }
+
+    public static final List<DeferredBlock<Block>> FOUNDRY_STONE = new java.util.ArrayList<>();
+    public static final DeferredBlock<Block> FOUNDRY_BRICKS =
+            foundryStone("foundry_bricks", MapColor.DEEPSLATE, SoundType.DEEPSLATE_BRICKS);
+    public static final DeferredBlock<Block> CRACKED_FOUNDRY_BRICKS =
+            foundryStone("cracked_foundry_bricks", MapColor.DEEPSLATE, SoundType.DEEPSLATE_BRICKS);
+    public static final DeferredBlock<Block> FOUNDRY_TILES =
+            foundryStone("foundry_tiles", MapColor.DEEPSLATE, SoundType.DEEPSLATE_TILES);
+    public static final DeferredBlock<Block> CRACKED_FOUNDRY_TILES =
+            foundryStone("cracked_foundry_tiles", MapColor.DEEPSLATE, SoundType.DEEPSLATE_TILES);
+    public static final DeferredBlock<Block> POLISHED_FOUNDRY_STONE =
+            foundryStone("polished_foundry_stone", MapColor.DEEPSLATE, SoundType.POLISHED_DEEPSLATE);
+    public static final DeferredBlock<Block> CHISELED_FOUNDRY_STONE =
+            foundryStone("chiseled_foundry_stone", MapColor.DEEPSLATE, SoundType.DEEPSLATE_BRICKS);
+    public static final DeferredBlock<Block> FORGE_BRICKS =
+            foundryStone("forge_bricks", MapColor.COLOR_BLACK, SoundType.POLISHED_DEEPSLATE);
+    public static final DeferredBlock<Block> CRACKED_FORGE_BRICKS =
+            foundryStone("cracked_forge_bricks", MapColor.COLOR_BLACK, SoundType.POLISHED_DEEPSLATE);
+    public static final DeferredBlock<Block> FORGE_STONE =
+            foundryStone("forge_stone", MapColor.COLOR_BLACK, SoundType.POLISHED_DEEPSLATE);
+    public static final DeferredBlock<Block> CHISELED_FORGE_STONE =
+            foundryStone("chiseled_forge_stone", MapColor.COLOR_BLACK, SoundType.POLISHED_DEEPSLATE);
+
+    /** The frosted front of a cryopod in the Wake Hall. It shatters when its sleeper wakes. */
+    public static final DeferredBlock<Block> CRYOPOD_GLASS = BLOCKS.registerBlock("cryopod_glass",
+            net.minecraft.world.level.block.TransparentBlock::new,
+            BlockBehaviour.Properties.of().mapColor(MapColor.ICE).strength(-1.0F, 3600000.0F).sound(SoundType.GLASS)
+                    .noOcclusion().lightLevel(s -> 6).noLootTable()
+                    .isValidSpawn((state, getter, pos, type) -> false)
+                    .isRedstoneConductor((state, getter, pos) -> false)
+                    .isSuffocating((state, getter, pos) -> false)
+                    .isViewBlocking((state, getter, pos) -> false));
+
     // Items
+    public static final List<DeferredItem<net.minecraft.world.item.BlockItem>> FOUNDRY_STONE_ITEMS =
+            FOUNDRY_STONE.stream().map(ITEMS::registerSimpleBlockItem).toList();
     public static final DeferredItem<Item> HOUSING_LEDGER = ITEMS.registerItem("housing_ledger",
             HousingLedgerItem::new, new Item.Properties().stacksTo(1));
     public static final DeferredItem<Item> CRACKED_TUNING_FORK = ITEMS.registerItem("cracked_tuning_fork",
@@ -109,9 +157,12 @@ public final class FrontierRegistries {
     public static final Supplier<CreativeModeTab> TAB = TABS.register("main", () -> CreativeModeTab.builder()
             .title(Component.translatable("itemGroup.exile_frontier"))
             .icon(() -> new ItemStack(TUNED_CORE.get()))
-            .displayItems((params, out) -> List.of(HOUSING_LEDGER, CRACKED_TUNING_FORK, TUNED_CORE, BELLBRONZE_INGOT,
+            .displayItems((params, out) -> {
+                List.of(HOUSING_LEDGER, CRACKED_TUNING_FORK, TUNED_CORE, BELLBRONZE_INGOT,
                     BELL_SHARD, KEEPERS_CRUCIBLE, SCORCHSTEEL_INGOT, CAST_KEY, TOLLING_RING_SPAWN_EGG, FOUNDRY_KEEPER_SPAWN_EGG,
-                    RESIDENT_SPAWN_EGG).forEach(i -> out.accept(i.get())))
+                    RESIDENT_SPAWN_EGG).forEach(i -> out.accept(i.get()));
+                FOUNDRY_STONE_ITEMS.forEach(i -> out.accept(i.get()));
+            })
             .build());
 
     private FrontierRegistries() {

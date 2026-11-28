@@ -10,11 +10,15 @@ import net.minecraft.core.BlockPos;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.world.entity.MobSpawnType;
+import net.minecraft.world.level.GameRules;
 import net.minecraft.world.level.Level;
 import net.neoforged.bus.api.SubscribeEvent;
 import net.neoforged.neoforge.event.server.ServerStartedEvent;
 
-/** Builds the Sunken Foundry the first time a world starts, and seats its two captives. */
+/**
+ * Builds the Sunken Foundry the first time a world starts, makes its Wake Hall the world spawn, and seats its
+ * two captives.
+ */
 public final class FoundryWorld {
     private FoundryWorld() {
     }
@@ -31,6 +35,10 @@ public final class FoundryWorld {
         FoundryBuilder.Layout layout = new FoundryBuilder(overworld).build();
         town.recordFoundry(layout.keeper(), layout.descent());
         town.recordSeals(layout.seals(), layout.top(), layout.bottom());
+        CryoData.get(event.getServer()).recordPods(layout.pods());
+        // The Wake Hall is where the world starts and where you come back to without a bed.
+        overworld.setDefaultSpawnPos(layout.spawn(), 180.0F);
+        overworld.getGameRules().getRule(GameRules.RULE_SPAWN_RADIUS).set(0, event.getServer());
         seat(overworld, BoundCaptives.ARCHIVIST, layout.archivist());
         seat(overworld, BoundCaptives.MECHANIST, layout.mechanist());
         // Build the Nether landing now too, so the first trip down doesn't stall and it's there to see.
