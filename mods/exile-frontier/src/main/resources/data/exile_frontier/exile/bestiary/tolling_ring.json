@@ -1,0 +1,40 @@
+{
+  "entity": "exile_frontier:tolling_ring",
+  "act": 2,
+  "kind": "boss",
+  "habitat": [
+    "minecraft:overworld"
+  ],
+  "lore": "exile_frontier.bestiary.tolling_ring.lore",
+  "tiers": [
+    {
+      "kills": 1,
+      "reveals": [
+        "name",
+        "lore",
+        "habitat"
+      ]
+    },
+    {
+      "kills": 5,
+      "exploration": 20,
+      "reveals": [
+        "drops",
+        "health"
+      ]
+    },
+    {
+      "kills": 15,
+      "exploration": 40,
+      "reveals": [
+        "weaknesses",
+        "behaviour"
+      ]
+    }
+  ],
+  "weaknesses": [
+    "ranged",
+    "lightning"
+  ],
+  "behaviour": "exile_frontier.bestiary.tolling_ring.behaviour"
+}

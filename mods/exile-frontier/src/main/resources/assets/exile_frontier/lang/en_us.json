@@ -44,5 +44,11 @@
   "exile_frontier.boss.foundry_keeper.awakens": "The Foundry Keeper stirs beneath the world's center.",
   "exile_frontier.boss.foundry_keeper.defeated": "The Foundry Keeper has gone cold. The Descent is open.",
   "exile_frontier.descent.sealed": "The Descent is sealed. Something below still keeps the keys.",
-  "exile_frontier.room.problem.too_big": "It's too big to be one room."
+  "exile_frontier.room.problem.too_big": "It's too big to be one room.",
+  "exile_frontier.bestiary.tolling_ring.lore": "A crown of cracked bronze bells that fell with the first Starfall. On clear nights it still rings for a service no one remembers.",
+  "exile_frontier.bestiary.tolling_ring.behaviour": "Circles overhead and tolls. Each toll is warned by a low note and sparks underfoot: jump it, or the shockwave hits you. At half strength four bells break loose to hunt you, and the ring barely feels a blow while they ring. Fades at dawn.",
+  "exile_frontier.bestiary.tolling_bell.lore": "A bell shaken loose from the Tolling Ring, still humming with its last toll.",
+  "exile_frontier.bestiary.tolling_bell.behaviour": "Flies straight at you and strikes on contact. While any bell rings, the Ring is shielded. Silence them first.",
+  "exile_frontier.bestiary.foundry_keeper.lore": "The cast-iron caretaker of the Sunken Foundry. When the Foundry sank it kept working, and it keeps the Archivist chained to its ledgers.",
+  "exile_frontier.bestiary.foundry_keeper.behaviour": "Walks you down and swings hard. Every few seconds it tips its crucible: a line of floor glows, then floods with molten metal. Later it casts copies of whatever you hold and throws them. It won't leave its hall, and cools if you drag it out."
 }
