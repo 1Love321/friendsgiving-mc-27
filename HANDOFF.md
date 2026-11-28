@@ -55,7 +55,12 @@ Exile Tinkers is still the bare template. No dev instance exists yet (#3). The p
 empty skeletons. The design lives in two Claude Docs: the pack plan (what is in the pack) and the design bible
 (https://claude.ai/artifact/Ujt8iJHEGp1DKJyh1uttep: the progression map in twelve acts, the numbers, the one-mod rule
 and redundancy audit, chemistry, what the pack removes, vehicles, multiblocks, the style guide and the integration pass).
-Exile Frontier: slice 1 (PR #15) and slice 2, the Sunken Foundry, Foundry Keeper and the Descent (PR #23, stacked), both build and start a server cleanly on the Mac; the Foundry had a visual pass on 2026-11-28 after Ian found the first look too plain. New Frontier content is paused until things look good. Per the redundancy audit (#49) Frontier is moving onto Core's room rule and Commons' townsperson. Every decision is recorded on the
+Exile Frontier: slice 1 (PR #15) and slice 2, the Sunken Foundry, Foundry Keeper and the Descent (PR #23, stacked), both build and start a server cleanly on the Mac; the Foundry had a visual pass on 2026-11-28 after Ian found the first look too plain. Later that day Ian reshaped it:
+- The surface gatehouse is now the Wake Hall, the world spawn, where every player first wakes from a cryopod.
+- Below the Keeper's Hall is an irregular 3D labyrinth with the Descent at its far end.
+- The walls are Foundry stone, which is blast-proof and nearly unbreakable without a post-dungeon tool (tier still to be decided, #65).
+
+The flat four-level maze is gone. New Frontier content is paused until things look good. Per the redundancy audit (#49) Frontier is moving onto Core's room rule and Commons' townsperson. Every decision is recorded on the
 Engineering Journal page "Friendsgiving 2027 design log" (a copy is in `docs/journal/`).
 
 ## Triage
@@ -117,6 +122,7 @@ the pack ships as a packwiz export (`cd pack && packwiz modrinth export`). Serve
 
 ## Decisions
 
+- 2026-11-28: The Sunken Foundry is the pack's intro and its dungeon. Players wake from cryopods in the Wake Hall (world spawn) on top of it. The labyrinth is an irregular 3D maze under the Keeper's Hall, sealed until the Keeper falls. Its walls are Foundry stone, Terraria-dungeon-brick style: blast-proof, no vanilla spawns, and about an hour a block without a breaker tool from beyond the Foundry (#65). The Foundry's own spawner is the only source of its monsters.
 - 2026-11-28: NeoForge 1.21.1, not Forge 26.3 (the roster lives there). Write our own ARPG core rather than use Mine and Slash (Forge 1.20.1, ARR).
 - 2026-11-28: one repo for the pack: our mods as a Gradle composite, the pack as packwiz, ores as one data pack.
 - 2026-11-28: the design bible wins on order, numbers and style; the plan wins on what is in the pack.
