@@ -46,7 +46,7 @@ maven.neoforged.net (#2). No dev instance exists yet (#3). The pack manifest and
 The design lives in two Claude Docs: the pack plan (what is in the pack) and the design bible
 (https://claude.ai/artifact/Ujt8iJHEGp1DKJyh1uttep: the progression map in twelve acts, the numbers, what the pack removes,
 multiblocks, the style guide and the integration pass). Exile Frontier's first slice is in PR #15 from the Terraria-track work.
-Ian's Engineering Journal was unreachable; \`docs/journal/2026-11-28.md\` holds the day's record to import.
+Every decision is recorded on the Engineering Journal page "Friendsgiving 2027 design log" (a copy is in `docs/journal/`).
 
 ## Triage
 
@@ -93,7 +93,8 @@ the pack ships as a packwiz export (`cd pack && packwiz modrinth export`). Serve
 - Not built yet (#2). The template's versions come from the official MDK-1.21.1-ModDevGradle; Gradle wrapper is 9.2.1.
 - Included builds share the root Gradle and root `gradle.properties`; each mod's own `gradle.properties` sets its versions and mod metadata.
 - Third-party ARR mods (CelesTech, Ars Nouveau, Rechiseled, Macaw's) may be forked for this private pack only, never published.
-- `main` is stale (Forge 26.3); work merges into `user/Ian`.
+- `main` is stale (Forge 26.3); work merges into `user/Ian`. Main's last note: the dev client crashed headless with SDL "No available video device"; run clients in a graphical session.
+- Add later decisions to the journal page "Friendsgiving 2027 design log" (the journal is sometimes unreachable from cloud sessions; then append to `docs/journal/`).
 
 ## Decisions
 
