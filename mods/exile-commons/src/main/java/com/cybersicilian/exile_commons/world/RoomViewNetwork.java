@@ -31,7 +31,7 @@ import net.neoforged.neoforge.server.ServerLifecycleHooks;
 /**
  * Pictures of a room for the judge. The server can't render, so on a close call that is already going to the judge
  * it asks one player standing in the room for a few renders of what they see; their client sends small PNGs back in
- * parts. If nobody is in the room, the player declines (client setting), or nothing arrives in
+ * parts. If nobody is in the room, the player walks out, or nothing arrives in
  * {@link RoomViews#WAIT_MS}, the judge gets the block data alone. The pictures only go to the server-side judge,
  * never to other players, and are not stored.
  */
@@ -77,7 +77,7 @@ public final class RoomViewNetwork {
         }
     }
 
-    /** Client to server: finished (or declined); use what arrived. */
+    /** Client to server: finished (or the player left the room); use what arrived. */
     public record Done(int id) implements CustomPacketPayload {
         public static final Type<Done> TYPE = new Type<>(ExileCommons.id("room_view_done"));
         public static final StreamCodec<ByteBuf, Done> CODEC = ByteBufCodecs.VAR_INT.map(Done::new, Done::id);

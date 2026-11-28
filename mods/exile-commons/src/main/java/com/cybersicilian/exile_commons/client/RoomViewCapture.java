@@ -8,32 +8,21 @@ import java.io.IOException;
 import java.util.List;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.Screenshot;
-import net.minecraft.network.chat.Component;
 import net.minecraft.world.phys.AABB;
 import net.neoforged.bus.api.SubscribeEvent;
 import net.neoforged.neoforge.client.event.ClientTickEvent;
-import net.neoforged.neoforge.client.event.RenderFrameEvent;
-import net.neoforged.neoforge.common.ModConfigSpec;
+import net.neoforged.neoforge.client.event.RenderLevelStageEvent;
 import net.neoforged.neoforge.network.PacketDistributor;
 
 /**
  * Takes the room pictures the server asks for: up to {@link RoomViews#MAX_VIEWS} frames of what this player sees,
- * a second and a half apart, with the HUD and chat hidden, downscaled to {@link RoomViews#WIDTH}x{@link RoomViews#HEIGHT}.
- * Only while the player is inside the room with no screen open; otherwise it declines. A player can turn it off
- * ("shareRoomViews" in the client config); the action bar says when a picture was taken.
+ * a second and a half apart, downscaled to {@link RoomViews#WIDTH}x{@link RoomViews#HEIGHT}. Automatic and unseen
+ * (Ian, 28 Nov 2026): the frame is read from the game's own render target right after the world is drawn and before
+ * the hand, HUD, chat and screens, so nothing flickers and nothing outside the game window is ever read. Only while
+ * the player is inside the room. Pictures go to the server's judge and are never written to disk. The pack README
+ * says that room judging may use in-game views.
  */
 public final class RoomViewCapture {
-    public static final ModConfigSpec SPEC;
-    public static final ModConfigSpec.BooleanValue SHARE;
-
-    static {
-        ModConfigSpec.Builder b = new ModConfigSpec.Builder();
-        SHARE = b.comment("Let the town clerk take a few pictures of a room you stand in, to help judge what kind of room it is.",
-                        "They go only to the server's judge and are not kept.")
-                .define("shareRoomViews", true);
-        SPEC = b.build();
-    }
-
     private static final int TICKS_BETWEEN = 30;
 
     private static int id;
@@ -41,7 +30,6 @@ public final class RoomViewCapture {
     private static int taken;
     private static int wait;
     private static boolean armed;
-    private static boolean hudWasHidden;
 
     private RoomViewCapture() {
     }
@@ -53,7 +41,7 @@ public final class RoomViewCapture {
         }
         AABB box = new AABB(r.min().getX(), r.min().getY(), r.min().getZ(),
                 r.max().getX() + 1, r.max().getY() + 1, r.max().getZ() + 1);
-        if (!SHARE.get() || mc.player == null || !box.contains(mc.player.position())) {
+        if (mc.player == null || !box.contains(mc.player.position())) {
             PacketDistributor.sendToServer(new RoomViewNetwork.Done(r.id()));
             return;
         }
@@ -77,22 +65,17 @@ public final class RoomViewCapture {
             wait--;
             return;
         }
-        if (mc.screen != null) {
-            return; // wait until the player closes it
-        }
-        hudWasHidden = mc.options.hideGui;
-        mc.options.hideGui = true; // the next frame renders without HUD or chat
-        armed = true;
+        armed = true; // the next frame's world pass is captured
     }
 
     @SubscribeEvent
-    public static void onFrame(RenderFrameEvent.Post event) {
-        if (!armed) {
+    public static void onWorldDrawn(RenderLevelStageEvent event) {
+        // AFTER_LEVEL: the world is in the main target; the hand, HUD, chat and any screen are not drawn yet.
+        if (!armed || event.getStage() != RenderLevelStageEvent.Stage.AFTER_LEVEL) {
             return;
         }
         armed = false;
         Minecraft mc = Minecraft.getInstance();
-        mc.options.hideGui = hudWasHidden;
         try (NativeImage shot = Screenshot.takeScreenshot(mc.getMainRenderTarget());
              NativeImage small = new NativeImage(RoomViews.WIDTH, RoomViews.HEIGHT, false)) {
             shot.resizeSubRectTo(0, 0, shot.getWidth(), shot.getHeight(), small);
@@ -103,9 +86,6 @@ public final class RoomViewCapture {
                     PacketDistributor.sendToServer(new RoomViewNetwork.Part(id, taken, i, parts.size(), parts.get(i)));
                 }
                 taken++;
-                if (mc.player != null) {
-                    mc.player.displayClientMessage(Component.translatable("exile_commons.room_views.taken"), true);
-                }
             }
         } catch (IOException | RuntimeException e) {
             ExileCommons.LOG.warn("Room picture failed", e);
@@ -123,10 +103,7 @@ public final class RoomViewCapture {
         if (room != null) {
             PacketDistributor.sendToServer(new RoomViewNetwork.Done(id));
         }
-        if (armed) {
-            Minecraft.getInstance().options.hideGui = hudWasHidden;
-            armed = false;
-        }
+        armed = false;
         room = null;
     }
 }

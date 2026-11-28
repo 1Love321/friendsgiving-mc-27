@@ -12,7 +12,6 @@ import net.neoforged.api.distmarker.Dist;
 import net.neoforged.bus.api.IEventBus;
 import net.neoforged.fml.ModContainer;
 import net.neoforged.fml.common.Mod;
-import net.neoforged.fml.config.ModConfig;
 import net.neoforged.fml.loading.FMLEnvironment;
 import net.neoforged.neoforge.common.NeoForge;
 import org.slf4j.Logger;
@@ -37,7 +36,6 @@ public final class ExileCommons {
         NeoForge.EVENT_BUS.addListener(CommonsCommands::register);
 
         if (FMLEnvironment.dist == Dist.CLIENT) {
-            container.registerConfig(ModConfig.Type.CLIENT, com.cybersicilian.exile_commons.client.RoomViewCapture.SPEC);
             NeoForge.EVENT_BUS.register(com.cybersicilian.exile_commons.client.RoomViewCapture.class);
         }
     }
