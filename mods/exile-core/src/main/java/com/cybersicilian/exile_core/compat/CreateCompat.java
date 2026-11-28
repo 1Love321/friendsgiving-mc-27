@@ -1,0 +1,22 @@
+package com.cybersicilian.exile_core.compat;
+
+import net.neoforged.bus.api.IEventBus;
+
+/**
+ * Create (mod id {@code create}). Engineering: placing a machine from {@code machine_xp/create.json} pays its builder
+ * (via {@link MachineBuilding}); zinc ore trains Mining ({@code skill_xp/create.json}); seats, toolboxes and the
+ * schematic table are furniture ({@code furniture/create.json}). Deployers act as fake players and train nothing.
+ *
+ * <p>TODO(first runs): Create fires no event when a machine finishes a recipe, and its API has no hook for it. The
+ * press, mixer, millstone, crushing wheels, fan, spout, deployer and mechanical crafter should each call
+ * {@link MachineBuilding#firstRun} with the recipe id when they finish one. That needs mixins into Create's processing
+ * block entities (compileOnly against the Create jar), which belong in their own change. Until then Create machines pay
+ * only for being built. See docs/wiring.md.
+ */
+final class CreateCompat {
+    private CreateCompat() {}
+
+    static void init(IEventBus game) {
+        MachineBuilding.watch(ExileCompat.CREATE);
+    }
+}

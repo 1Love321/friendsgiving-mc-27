@@ -1,6 +1,10 @@
 hash-format = "sha256"
 
 [[files]]
+file = "defaultconfigs/create-server.toml"
+hash = "4ba17af1756c2176bc0758734a1de1e1c9fe8dfae0c729eb44070b2a6c0d2fb6"
+
+[[files]]
 file = "mods/ae2.pw.toml"
 hash = "e5a4c0315e40bab4b2ba410dd5d2dd8b7662eaea525c1b2e6bebfa35fe3e71c7"
 metafile = true

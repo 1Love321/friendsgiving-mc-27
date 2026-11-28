@@ -1,0 +1,410 @@
+"""Generates Exile Core's alchemy data tables (maps, ingredients, effects, finishes) and lang keys.
+
+Node positions come from their key ingredients' paths (chemistry is the map): a node sits where its two key
+ingredients, fully ground and stirred out, take the marker. Overlaps are nudged apart.
+"""
+import json
+import math
+import os
+import sys
+
+OUT = sys.argv[1]  # mods/exile-core/src/main/resources
+DATA = os.path.join(OUT, "data/exile_core/exile")
+
+# ---------------------------------------------------------------- ingredients
+# id: (placeholder items, legs, element, display name)
+ING = {
+    # keystone herbs
+    "sunwort": (["minecraft:dandelion"], [(0, 3), (1.5, 0.5)], None, "Sunwort"),
+    "nightlace": (["minecraft:blue_orchid"], [(2.5, 0), (0.8, 0.8), (-0.3, 1.0)], None, "Nightlace"),
+    "flickerroot": (["minecraft:glow_lichen"], [(1, 0.7), (1, -1.4), (1, 1.4), (1, -0.7)], None, "Flickerroot"),
+    "rainleaf": (["minecraft:fern"], [(0, 5)], None, "Rainleaf"),
+    "frostspine": (["minecraft:azure_bluet"], [(0, 3), (0.7, -0.5), (0.3, -1)], None, "Frostspine"),
+    "gravebell": (["minecraft:wither_rose"], [(0, -2.5), (-2, 0)], None, "Gravebell"),
+    "cinderbloom": (["minecraft:crimson_fungus"], [(-3, 0)], None, "Cinderbloom"),
+    "yarrow": (["minecraft:oxeye_daisy"], [(0, 2), (0.3, 0.5)], None, "Yarrow"),
+    "meadowsweet": (["minecraft:lily_of_the_valley"], [(0, 1.5), (-0.8, 0.3)], None, "Meadowsweet"),
+    # movement and the body
+    "rabbit_foot": (["minecraft:rabbit_foot"], [(2, 0.5)], None, "Rabbit foot"),
+    "chicken_feather": (["minecraft:feather"], [(0.5, 1.5)], None, "Chicken feather"),
+    "cactus": (["minecraft:cactus"], [(1, -1)], None, "Cactus"),
+    "deer_sinew": (["minecraft:leather"], [(1.5, -0.5), (0.5, 0.5)], None, "Deer sinew"),
+    "cogvine": (["minecraft:twisting_vines"], [(-1, 1), (-1, 1)], None, "Cogvine"),
+    "steam_toad_oil": (["minecraft:pearlescent_froglight"], [(-1.5, 1)], None, "Steam toad oil"),
+    # senses and light
+    "glow_berries": (["minecraft:glow_berries"], [(1, 1)], None, "Glow berries"),
+    "glow_ink": (["minecraft:glow_ink_sac"], [(1.5, -1)], None, "Glow ink"),
+    "starmoss": (["minecraft:moss_carpet"], [(0.5, 2), (0.5, 0)], None, "Starmoss"),
+    "blind_cave_fish_eye": (["minecraft:tropical_fish"], [(2, -1)], None, "Blind cave fish eye"),
+    # water and air
+    "kelp": (["minecraft:kelp", "minecraft:dried_kelp"], [(-1, 2)], None, "Kelp"),
+    "salmon_roe": (["minecraft:salmon"], [(1.5, 1.5)], None, "Salmon roe"),
+    "eel_slime": (["minecraft:slime_ball"], [(-1, 1.5), (-0.5, 0)], None, "Eel slime"),
+    # fire and cold
+    "ember_pepper": (["minecraft:nether_wart"], [(2, -0.5), (-0.5, -0.5)], None, "Ember pepper"),
+    "lava_eel_fire_oil": (["minecraft:magma_cream"], [(-2, -0.5)], None, "Lava eel fire oil"),
+    "blaze_powder": (["minecraft:blaze_powder"], [(-1.5, -1.5)], None, "Blaze powder"),
+    "polar_bear_fat": (["minecraft:snowball"], [(-1.5, 1.5)], None, "Polar bear fat"),
+    "lichen": (["minecraft:hanging_roots"], [(-0.5, -1.5)], None, "Lichen"),
+    # poisons
+    "scorpion_venom": (["minecraft:spider_eye"], [(0, -2), (0.5, -0.5)], None, "Scorpion venom"),
+    "pitcher_plant_fluid": (["minecraft:pitcher_plant"], [(-1, -1.5)], None, "Pitcher plant fluid"),
+    "copperleaf": (["minecraft:small_dripleaf"], [(0.5, -1.5)], None, "Copperleaf"),
+    "mercury": (["minecraft:ghast_tear"], [(-2, -1)], None, "Mercury"),
+    "arsenic": (["minecraft:poisonous_potato"], [(0, -2.5)], None, "Arsenic"),
+    # mind and luck
+    "truffle": (["minecraft:brown_mushroom"], [(1, 2), (0, 0.5)], None, "Truffle"),
+    "pearl": (["minecraft:prismarine_crystals"], [(-0.5, 1.5), (0.5, 0.5)], None, "Pearl"),
+    "chime_lily": (["minecraft:allium"], [(-1.5, 2)], None, "Chime lily"),
+    "sculk_bloom": (["minecraft:sculk"], [(-2, -2)], None, "Sculk bloom"),
+    "coffee_beans": (["minecraft:cocoa_beans"], [(2.5, 0)], None, "Coffee beans"),
+    # earth and building
+    "bone_ash": (["minecraft:bone_meal"], [(-0.5, 1)], None, "Bone ash"),
+    "quicklime": (["minecraft:calcite"], [(0.5, -1), (0.5, 0)], None, "Quicklime"),
+    "crater_beetle_shell": (["minecraft:flint"], [(1, -1.5)], None, "Crater beetle shell"),
+    "armadillo_scute": (["minecraft:armadillo_scute"], [(0.5, -0.5), (0, -1)], None, "Armadillo scute"),
+    # others named by the roster
+    "honey": (["minecraft:honey_bottle", "minecraft:honeycomb"], [(0, 1.5)], None, "Honey"),
+    "goat_horn": (["minecraft:goat_horn"], [(-1, -1)], None, "Goat horn"),
+    "reed": (["minecraft:sugar_cane"], [(-1, 0.5)], None, "Reed"),
+    "bramble_berries": (["minecraft:sweet_berries"], [(1, 1.5)], None, "Bramble berries"),
+    "earthworm": (["minecraft:wheat_seeds"], [(0.5, -0.5)], None, "Earthworm"),
+    "raw_meat": (["minecraft:beef", "minecraft:porkchop", "minecraft:mutton"], [(1, -1)], None, "Raw meat"),
+    "goat_milk": (["minecraft:milk_bucket"], [(0, 1)], None, "Goat milk"),
+    "magnetite_dust": (["minecraft:iron_nugget"], [(1, 0.5)], None, "Magnetite dust"),
+    "four_leaf_clover": (["minecraft:torchflower"], [(0, 2), (1, 0)], None, "Four-leaf clover"),
+    "gold_dust": (["minecraft:gold_nugget"], [(1, 0)], None, "Gold dust"),
+    "dyes": (["#c:dyes"], [(0.5, 0.5)], None, "Dye"),
+    "sugar": (["minecraft:sugar"], [(1.5, 0)], None, "Sugar"),
+    "shardglass_dust": (["minecraft:echo_shard"], [(-1, -2)], None, "Shardglass dust"),
+}
+
+# Far regions of the resonant base's outer ring: element -> (from bearing, to bearing). Bearings clockwise from north.
+FAR = {
+    "resonium": (330, 30), "fulgurium": (30, 90), "tensium": (90, 150),
+    "nullium": (150, 210), "pyrrhium": (210, 270), "prismium": (270, 330),
+}
+REAGENT_ITEMS = {
+    "resonium": "minecraft:amethyst_shard", "fulgurium": "minecraft:lightning_rod", "tensium": "minecraft:breeze_rod",
+    "nullium": "minecraft:ender_pearl", "pyrrhium": "minecraft:fire_charge", "prismium": "minecraft:prismarine_shard",
+}
+
+
+def centre_bearing(el):
+    a, b = FAR[el]
+    if b < a:
+        b += 360
+    return ((a + b) / 2) % 360
+
+
+def polar(bearing, r):
+    t = math.radians(bearing)
+    return (r * math.sin(t), r * math.cos(t))
+
+
+for el in FAR:
+    bx, by = polar(centre_bearing(el), 9)
+    ING[el + "_reagent"] = ([REAGENT_ITEMS[el]], [(round(bx, 3), round(by, 3))] * 2, el, el.capitalize() + " reagent")
+
+ING["prismium_dust"] = (["minecraft:prismarine_shard"], [(-0.5, 1.0)], None, "Prismium dust")
+# prismium dust shares the prismium reagent's placeholder item; keep it data-only until the chemistry thread lands
+del ING["prismium_dust"]
+
+
+def end(i):
+    x = y = 0.0
+    for dx, dy in ING[i][1]:
+        x += dx
+        y += dy
+    return (x, y)
+
+
+# ---------------------------------------------------------------- effects
+# id: dict(kind, act, keys, name, desc, spec...) ; "far": element for resonant-ring nodes; "scale": push outward
+E = {}
+
+
+def eff(id_, kind, act, keys, name, desc, **spec):
+    E[id_] = dict(kind=kind, act=act, keys=keys, name=name, desc=desc, **spec)
+
+
+# Flasks
+eff("life_flask_1", "flask", 0, ["sunwort", "yarrow"], "Life flask I", "Heals over 2 seconds", heal=6, charges=3)
+eff("life_flask_2", "flask", 2, ["sunwort", "yarrow"], "Life flask II", "Heals over 2 seconds", heal=10, charges=3, scale=1.45)
+eff("life_flask_3", "flask", 5, ["sunwort", "yarrow"], "Life flask III", "Heals over 2 seconds", heal=16, charges=3, scale=1.9)
+eff("life_flask_4", "flask", 8, ["sunwort", "yarrow"], "Life flask IV", "Heals over 2 seconds", heal=24, charges=3, far="resonium")
+eff("mana_flask_1", "flask", 2, ["nightlace", "chime_lily"], "Mana flask I", "Restores mana", mana=20, charges=3)
+eff("mana_flask_2", "flask", 4, ["nightlace", "chime_lily"], "Mana flask II", "Restores mana", mana=35, charges=3, scale=1.5)
+eff("mana_flask_3", "flask", 6, ["nightlace", "chime_lily"], "Mana flask III", "Restores mana", mana=55, charges=3, scale=2.0)
+eff("mana_flask_4", "flask", 8, ["nightlace", "chime_lily"], "Mana flask IV", "Restores mana", mana=80, charges=3, far="fulgurium")
+eff("twin_flask", "flask", 4, ["sunwort", "nightlace"], "Twin flask", "Heals and restores mana, less of each", heal=5, mana=15, charges=3)
+eff("fury", "flask", 2, ["ember_pepper", "sunwort"], "Fury flask", "+10% damage while active", seconds=20, charges=3,
+    attribute=dict(id="minecraft:generic.attack_damage", amount=0.10, operation="add_multiplied_total"))
+eff("keen", "flask", 2, ["coffee_beans", "flickerroot"], "Keen flask", "+10% critical chance", seconds=20, charges=3, custom=True)
+eff("iron", "flask", 1, ["quicklime", "armadillo_scute"], "Iron flask", "+armour", seconds=20, charges=3,
+    attribute=dict(id="minecraft:generic.armor", amount=2, operation="add_value"))
+eff("steadfast", "flask", 4, ["frostspine", "deer_sinew"], "Steadfast flask", "10% less damage taken; Defense +1 a grade", seconds=20, charges=3,
+    boost="defense", custom=True)
+eff("mending", "flask", 1, ["sunwort", "honey"], "Mending flask", "Health regenerates while active", seconds=10, charges=3,
+    mob_effect="minecraft:regeneration")
+eff("vigor", "flask", 5, ["truffle", "sunwort"], "Vigor flask", "+20% max health while active", seconds=30, charges=3,
+    attribute=dict(id="minecraft:generic.max_health", amount=0.20, operation="add_multiplied_total"))
+eff("arcane", "flask", 3, ["chime_lily", "starmoss"], "Arcane flask", "+spell power", seconds=20, charges=3, custom=True)
+eff("flow", "flask", 3, ["nightlace", "starmoss"], "Flow flask", "Faster mana regeneration", seconds=20, charges=3, custom=True)
+eff("fletch", "flask", 1, ["chicken_feather", "rainleaf"], "Fletch flask", "Faster arrows, more archery damage; Archery +1 a grade",
+    seconds=20, charges=3, boost="archery")
+eff("thrift", "flask", 2, ["rainleaf", "reed"], "Thrift flask", "20% chance not to use an arrow", seconds=30, charges=3, custom=True)
+eff("legion", "flask", 6, ["sculk_bloom", "chime_lily"], "Legion flask", "One more summon", seconds=60, charges=3, custom=True)
+eff("heft", "flask", 3, ["goat_horn", "frostspine"], "Heft flask", "More knockback; Blunt +1 a grade", seconds=20, charges=3,
+    boost="blunt", attribute=dict(id="minecraft:generic.attack_knockback", amount=0.5, operation="add_value"))
+eff("bramble", "flask", 1, ["cactus", "bramble_berries"], "Bramble flask", "Attackers take damage", seconds=20, charges=3, custom=True)
+eff("smolder", "flask", 5, ["cinderbloom", "lava_eel_fire_oil"], "Smolder flask", "Nearby enemies catch fire", seconds=15, charges=3, custom=True)
+
+# Draughts (3 to 8 minutes)
+D = "draught"
+eff("hares_draught", D, 0, ["sunwort", "rabbit_foot"], "Hare's draught", "+25% movement speed", seconds=240,
+    attribute=dict(id="minecraft:generic.movement_speed", amount=0.25, operation="add_multiplied_base"))
+eff("thistledown_draught", D, 0, ["sunwort", "chicken_feather"], "Thistledown draught", "Slow fall", seconds=300, mob_effect="minecraft:slow_falling")
+eff("owl_eye_draught", D, 1, ["nightlace", "glow_berries"], "Owl-eye draught", "Night vision", seconds=480, mob_effect="minecraft:night_vision")
+eff("lantern_draught", D, 1, ["flickerroot", "glow_ink"], "Lantern draught", "You glow, lighting the way", seconds=480, custom=True)
+eff("prospectors_draught", D, 1, ["flickerroot", "crater_beetle_shell"], "Prospector's draught", "Vein sense reaches 20 blocks and shows through stone", seconds=240, custom=True)
+eff("trackers_draught", D, 2, ["nightlace", "blind_cave_fish_eye"], "Tracker's draught", "Shows creatures nearby, with their bestiary stage", seconds=240, custom=True)
+eff("wary_draught", D, 2, ["gravebell", "starmoss"], "Wary draught", "Traps, gas pockets and unstable ground glow", seconds=300, custom=True)
+eff("quarry_draught", D, 1, ["flickerroot", "quicklime"], "Quarry draught", "+25% digging speed", seconds=300,
+    attribute=dict(id="minecraft:player.block_break_speed", amount=0.25, operation="add_multiplied_base"))
+eff("masons_draught", D, 1, ["sunwort", "bone_ash"], "Mason's draught", "Longer reach and faster block placement", seconds=300,
+    attribute=dict(id="minecraft:player.block_interaction_range", amount=1.0, operation="add_value"))
+eff("kelp_draught", D, 0, ["rainleaf", "kelp"], "Kelp draught", "Breathe underwater", seconds=300, mob_effect="minecraft:water_breathing")
+eff("otter_draught", D, 1, ["rainleaf", "salmon_roe"], "Otter draught", "Swim fast", seconds=300, mob_effect="minecraft:dolphins_grace")
+eff("striders_draught", D, 2, ["rainleaf", "eel_slime"], "Strider's draught", "Walk on water", seconds=240, custom=True)
+eff("ember_hide_draught", D, 4, ["cinderbloom", "steam_toad_oil"], "Ember-hide draught", "Lava and fire immunity; adds to heat resistance", seconds=240, mob_effect="minecraft:fire_resistance")
+eff("hearthblood_draught", D, 1, ["frostspine", "polar_bear_fat"], "Hearthblood draught", "Resistance to cold; adds to cold resistance", seconds=480, custom=True)
+eff("tensile_draught", D, 10, ["tensium_reagent", "cogvine"], "Tensile draught", "Flip your gravity at will", seconds=180, custom=True, far="tensium")
+eff("veil_draught", D, 3, ["gravebell", "glow_ink"], "Veil draught", "Invisible to most creatures; armour still shows", seconds=180, mob_effect="minecraft:invisibility")
+eff("anglers_draught", D, 0, ["rainleaf", "earthworm"], "Angler's draught", "+15 fishing power", seconds=480, custom=True)
+eff("sounding_draught", D, 2, ["nightlace", "salmon_roe"], "Sounding draught", "See what's on the hook before you reel it in", seconds=480, custom=True)
+eff("wreckers_draught", D, 3, ["rainleaf", "pearl"], "Wrecker's draught", "More crates", seconds=480, custom=True)
+eff("lure_draught", D, 2, ["gravebell", "raw_meat"], "Lure draught", "More creatures spawn near you", seconds=240, custom=True)
+eff("hush_draught", D, 1, ["meadowsweet", "frostspine"], "Hush draught", "Fewer creatures spawn near you", seconds=480, custom=True)
+eff("magnet_draught", D, 1, ["flickerroot", "magnetite_dust"], "Magnet draught", "Pick up items from farther away", seconds=300, custom=True)
+eff("fortune_draught_1", D, 3, ["pearl", "truffle"], "Fortune draught I", "Raises luck", seconds=300, mob_effect="minecraft:luck")
+eff("fortune_draught_2", D, 5, ["pearl", "truffle"], "Fortune draught II", "Raises luck", seconds=300, mob_effect="minecraft:luck", amplifier_bonus=1, scale=1.5)
+eff("fortune_draught_3", D, 8, ["pearl", "four_leaf_clover"], "Fortune draught III", "Raises luck", seconds=300, mob_effect="minecraft:luck", amplifier_bonus=2, far="prismium")
+eff("survey_draught", D, 2, ["gravebell", "lichen"], "Survey draught", "Shows biome borders, Dissonance spread and climate", seconds=300, custom=True)
+eff("homing_draught", D, 9, ["nullium_reagent", "sunwort"], "Homing draught", "Returns you to your home's bed", instant="homing", far="nullium")
+eff("scatter_draught", D, 9, ["nullium_reagent", "flickerroot"], "Scatter draught", "Teleports you to a random nearby surface", instant="scatter", far="nullium")
+eff("tether_draught", D, 9, ["nullium_reagent", "chime_lily"], "Tether draught", "Teleports you to a member of your group", instant="tether", far="nullium")
+eff("round_trip_draught", D, 10, ["nullium_reagent", "resonium_reagent"], "Round-trip draught", "Home, then a rift back to where you drank it", instant="round_trip", far="nullium")
+eff("fondness_draught", D, 1, ["meadowsweet", "honey"], "Fondness draught", "Animals nearby want to breed", instant="fondness")
+eff("musk_draught", D, 2, ["pitcher_plant_fluid", "goat_milk"], "Musk draught", "Creatures target you first", seconds=180, custom=True)
+
+# Coatings (oil base)
+C = "coating"
+eff("fire_oil", C, 4, ["lava_eel_fire_oil", "cinderbloom"], "Fire oil", "Hits set targets alight", hits=20, on_hit=dict(ignite=4))
+eff("bane_oil", C, 1, ["scorpion_venom", "copperleaf"], "Bane oil", "Hits poison", hits=20, on_hit=dict(mob_effect="minecraft:poison", seconds=5))
+eff("black_bane", C, 6, ["scorpion_venom", "mercury"], "Black bane", "Strong poison that stops regeneration", hits=20,
+    on_hit=dict(mob_effect="minecraft:wither", seconds=5))
+eff("dissonant_pitch", C, 5, ["gravebell", "shardglass_dust"], "Dissonant pitch", "Hits burn with sour Resonance", hits=20,
+    on_hit=dict(mob_effect="minecraft:wither", seconds=3, ignite=2))
+eff("rot_oil", C, 5, ["pitcher_plant_fluid", "arsenic"], "Rot oil", "Hits lower the target's armour", hits=20,
+    on_hit=dict(mob_effect="minecraft:weakness", seconds=6))
+eff("gilt_oil", C, 3, ["gold_dust", "pearl"], "Gilt oil", "Kills drop more coin", hits=30, on_hit=dict(custom=True))
+eff("static_oil", C, 10, ["fulgurium_reagent", "copperleaf"], "Static oil", "Hits confuse", hits=15,
+    on_hit=dict(mob_effect="minecraft:slowness", seconds=3), element="fulgurium")
+eff("festival_oil", C, 1, ["dyes", "sugar"], "Festival oil", "Hits burst into confetti", hits=40, on_hit=dict(confetti=True))
+
+# ---------------------------------------------------------------- positions
+pos = {}
+for i, e in E.items():
+    a, b = e["keys"]
+    ax, ay = end(a)
+    bx, by = end(b)
+    x, y = ax + bx, ay + by
+    if "far" in e:
+        # Out in the element's far region, offset by the secondary ingredient.
+        rx, ry = polar(centre_bearing(e["far"]), 19.5)
+        x, y = rx + bx * 0.6, ry + by * 0.6
+    k = e.get("scale", 1.0)
+    pos[i] = [x * k, y * k]
+
+CURDLES = {
+    "water": [(-5, -5, 1.4), (-2.5, -7.5, 1.1), (-7.5, -2.5, 1.1)],
+    "tincture_extra": [(-10, -10, 1.8), (-12, -4.5, 1.4), (-4.5, -12, 1.4), (-1.5, -13.5, 1.0)],
+    "oil": [(-4, -6, 1.3), (-7, -3, 1.2), (3, -8, 1.0)],
+    "resonant_extra": [(-17.5, -1, 1.6), (-1, -17.5, 1.6)],
+}
+
+
+def map_of(i):
+    e = E[i]
+    if e["kind"] == "coating":
+        return "oil"
+    if "far" in e:
+        return "resonant"
+    if e["kind"] == "draught" and e["act"] <= 1 or i == "life_flask_1":
+        return "water"
+    return "tincture"
+
+
+LIMIT = {"water": 9.0, "tincture": 14.8, "oil": 11.0}
+
+
+def relax(ids, curdles, min_sep=2.1):
+    for _ in range(400):
+        moved = False
+        for a in ids:
+            for b in ids:
+                if a >= b:
+                    continue
+                pa, pb = pos[a], pos[b]
+                dx, dy = pb[0] - pa[0], pb[1] - pa[1]
+                d = math.hypot(dx, dy)
+                if d < min_sep:
+                    if d < 1e-6:
+                        dx, dy, d = 1.0, 0.3, math.hypot(1.0, 0.3)
+                    push = (min_sep - d) / 2 + 0.01
+                    ux, uy = dx / d, dy / d
+                    pa[0] -= ux * push
+                    pa[1] -= uy * push
+                    pb[0] += ux * push
+                    pb[1] += uy * push
+                    moved = True
+        for a in ids:
+            p = pos[a]
+            for cx, cy, r in curdles:
+                dx, dy = p[0] - cx, p[1] - cy
+                d = math.hypot(dx, dy) or 1e-6
+                need = r + 1.3
+                if d < need:
+                    p[0] = cx + dx / d * need
+                    p[1] = cy + dy / d * need
+                    moved = True
+            m = map_of(a)
+            if m in LIMIT:
+                d = math.hypot(*p)
+                if d > LIMIT[m]:
+                    p[0] *= LIMIT[m] / d
+                    p[1] *= LIMIT[m] / d
+                    moved = True
+            else:  # far nodes stay in the outer ring, inside their sector
+                d = math.hypot(*p)
+                r = min(22.5, max(17.5, d))
+                p[0] *= r / d
+                p[1] *= r / d
+        if not moved:
+            break
+
+
+inner_ids = [i for i in E if map_of(i) != "oil"]
+coat_ids = [i for i in E if map_of(i) == "oil"]
+relax(inner_ids, CURDLES["water"] + CURDLES["tincture_extra"] + CURDLES["resonant_extra"])
+relax(coat_ids, CURDLES["oil"])
+
+# far nodes must sit in their own sector
+for i, e in E.items():
+    if "far" in e:
+        x, y = pos[i]
+        b = math.degrees(math.atan2(x, y)) % 360
+        lo, hi = FAR[e["far"]]
+        ok = (lo <= b < hi) if lo < hi else (b >= lo or b < hi)
+        assert ok, (i, b)
+
+
+def node_json(i, radius):
+    e = E[i]
+    n = dict(id=i, kind=e["kind"], x=round(pos[i][0], 2), y=round(pos[i][1], 2), radius=radius, xp=6 + 3 * e["act"])
+    el = e.get("far") or e.get("element")
+    if el:
+        n["element"] = el
+    return n
+
+
+def write(path, obj):
+    full = os.path.join(DATA, path)
+    os.makedirs(os.path.dirname(full), exist_ok=True)
+    with open(full, "w") as f:
+        json.dump(obj, f, indent=2)
+        f.write("\n")
+
+
+def curd(lst):
+    return [dict(x=x, y=y, radius=r) for x, y, r in lst]
+
+
+water = [i for i in E if map_of(i) == "water"]
+tinct = water + [i for i in E if map_of(i) == "tincture"]
+reson = tinct + [i for i in E if map_of(i) == "resonant"]
+write("alchemy_maps/water.json", dict(
+    _comment="Water base (Act 0): basic draughts and the first life flask. Generated by gen_alchemy.py; positions follow the key ingredients' paths.",
+    base="water", act=0, inner_radius=10, outer_radius=10, fill=["minecraft:water_bucket"],
+    nodes=[node_json(i, 1.0) for i in water], curdles=curd(CURDLES["water"]), far_regions=[]))
+write("alchemy_maps/tincture.json", dict(
+    _comment="Tincture base (Act 2, ethanol from the still): most draughts and the flask properties. Fill item is a placeholder until the still exists.",
+    base="tincture", act=2, inner_radius=16, outer_radius=16, fill=["#exile_core:alchemy_bases/tincture"],
+    nodes=[node_json(i, 1.0 if i in water else 0.9) for i in tinct],
+    curdles=curd(CURDLES["water"] + CURDLES["tincture_extra"]), far_regions=[]))
+write("alchemy_maps/oil.json", dict(
+    _comment="Oil base (Act 2, rendered fat or seed oil): coatings only.",
+    base="oil", act=2, inner_radius=12, outer_radius=12, fill=["#exile_core:alchemy_bases/oil"],
+    nodes=[node_json(i, 1.0) for i in coat_ids], curdles=curd(CURDLES["oil"]), far_regions=[]))
+write("alchemy_maps/resonant.json", dict(
+    _comment="Resonant base (Act 7, water charged with Resonium): the outer ring opens six far regions, one per fantasy element.",
+    base="resonant", act=7, inner_radius=16, outer_radius=24, fill=["#exile_core:alchemy_bases/resonant"],
+    nodes=[node_json(i, 1.0 if i in water else (1.2 if map_of(i) == "resonant" else 0.9)) for i in reson],
+    curdles=curd(CURDLES["water"] + CURDLES["tincture_extra"] + CURDLES["resonant_extra"]),
+    far_regions=[dict(element=k, **{"from": v[0], "to": v[1]}) for k, v in FAR.items()]))
+
+ings = {}
+for i, (items, legs, el, name) in ING.items():
+    o = dict(items=items, path=[[round(a, 3), round(b, 3)] for a, b in legs])
+    if el:
+        o["element"] = el
+    ings[i] = o
+write("alchemy_ingredients/roster.json", dict(
+    _comment="Alchemy tab ingredients. items are vanilla placeholders until the flora, fauna and chemistry threads add the real species and reagents; path legs are [east, north] map units, fully ground.",
+    ingredients=ings,
+    salts={
+        "sea_salt": dict(items=["exile_core:sea_salt"], degrees=15),
+        "rock_salt": dict(items=["exile_core:rock_salt"], degrees=-15),
+        "saltpeter": dict(items=["exile_core:saltpeter"], degrees=45),
+        "alum": dict(items=["exile_core:alum"], degrees=-45),
+    }))
+
+effects = {}
+for i, e in E.items():
+    o = {k: v for k, v in e.items() if k not in ("keys", "name", "desc", "scale", "far", "element", "act")}
+    o["act"] = e["act"]
+    o["ingredients"] = e["keys"]
+    effects[i] = o
+effects["sludge"] = dict(kind="draught", act=0, sludge=True, ingredients=[])
+write("alchemy_effects/roster.json", dict(
+    _comment="Alchemy tab roster: what each brewed effect does. mob_effect and attribute effects work now; custom effects are recorded on the player for their own system to read (see AlchemyEffects.level).",
+    effects=effects))
+
+write("alchemy_finishes/roster.json", dict(
+    _comment="Finishing ingredients at the Alchemy bench (finishing rack). Placeholders until the chemistry thread adds beeswax, black powder, alum and the rest.",
+    finishes={
+        "sealed": ["minecraft:honeycomb"],
+        "concentrated": ["minecraft:glowstone_dust"],
+        "splash": ["minecraft:gunpowder"],
+        "lingering": ["minecraft:dragon_breath"],
+        "stabilised": ["exile_core:alum"],
+        "quick": ["minecraft:ghast_tear"],
+        "deep": ["exile_core:flask_body"],
+        "tacky": ["minecraft:slime_ball"],
+        "resonant": ["minecraft:amethyst_shard"],
+    }))
+
+# lang
+lang = {}
+for i, e in E.items():
+    lang["exile_core.alchemy.effect." + i] = e["name"]
+    lang["exile_core.alchemy.effect." + i + ".desc"] = e["desc"]
+lang["exile_core.alchemy.effect.sludge"] = "Sludge"
+lang["exile_core.alchemy.effect.sludge.desc"] = "One random effect, good or bad"
+for i, (_, _, _, name) in ING.items():
+    lang["exile_core.alchemy.ingredient." + i] = name
+with open(os.path.join(sys.argv[2]), "w") as f:
+    json.dump(lang, f, indent=2)
+
+print(len(E), "effects;", len(ING), "ingredients;", len(water), "water,", len(tinct), "tincture,", len(reson), "resonant,", len(coat_ids), "oil nodes")

@@ -11,7 +11,7 @@ Design: the pack plan's "Villages and the economy" section.
   coin drops, `/commons` commands).
 - Shared with Exile Core, no copies here (#49): `exile.rules.RoomSummary`, `exile.rules.JudgeService`
   (live: `ExileServices.judge()`), `exile_core.api.StockpileAccess` (live: `ExileServices.stockpiles()`, box-based, a
-  settlement maps to its town-ground bounds). Commons only types rooms; home rules are Core's `HomeScore` (#27).
+  settlement maps to its town-ground bounds). Commons only types rooms; home rules are Core's `HomeScore` (#27). Room pictures for the judge: `room/RoomViews`, `world/RoomViewNetwork`, `client/RoomViewCapture` (#60).
 
 `./gradlew :exile-commons:test` runs the logic tests; `./gradlew build` copies the jar to `dist/exile_commons.jar`.
 

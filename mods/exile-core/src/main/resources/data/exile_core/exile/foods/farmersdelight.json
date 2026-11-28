@@ -1,0 +1,13 @@
+{
+  "farmersdelight:cabbage": {"calories": 60, "carbs": 3, "protein": 1, "fat": 0, "vitamins": 8, "tier": "raw", "group": "fruit"},
+  "farmersdelight:tomato": {"calories": 60, "carbs": 3, "protein": 0, "fat": 0, "vitamins": 8, "tier": "raw", "group": "fruit"},
+  "farmersdelight:onion": {"calories": 50, "carbs": 3, "protein": 0, "fat": 0, "vitamins": 5, "tier": "raw", "group": "root"},
+  "farmersdelight:fried_egg": {"calories": 250, "carbs": 0, "protein": 8, "fat": 6, "vitamins": 1, "tier": "campfire", "group": "cooked"},
+  "farmersdelight:beef_stew": {"calories": 1000, "carbs": 8, "protein": 18, "fat": 10, "vitamins": 14, "tier": "complex", "group": "cooked", "table_effect": "warm_belly", "minutes": 10},
+  "farmersdelight:vegetable_soup": {"calories": 450, "carbs": 8, "protein": 3, "fat": 1, "vitamins": 12, "tier": "cooked", "group": "cooked"},
+  "farmersdelight:chicken_soup": {"calories": 700, "carbs": 8, "protein": 12, "fat": 4, "vitamins": 10, "tier": "complex", "group": "cooked", "table_effect": "green_thumb", "minutes": 10},
+  "farmersdelight:fish_stew": {"calories": 1000, "carbs": 10, "protein": 16, "fat": 12, "vitamins": 8, "tier": "complex", "group": "cooked", "table_effect": "taut_line", "minutes": 10},
+  "farmersdelight:pasta_with_meatballs": {"calories": 1000, "carbs": 18, "protein": 10, "fat": 8, "vitamins": 12, "tier": "complex", "group": "cooked", "table_effect": "steady_hands", "minutes": 10},
+  "farmersdelight:mushroom_rice": {"calories": 700, "carbs": 16, "protein": 4, "fat": 3, "vitamins": 8, "tier": "cooked", "group": "cooked"},
+  "farmersdelight:fried_rice": {"calories": 800, "carbs": 16, "protein": 6, "fat": 8, "vitamins": 6, "tier": "cooked", "group": "cooked"}
+}

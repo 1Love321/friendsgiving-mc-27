@@ -33,3 +33,7 @@ cd mods/exile-core && ../../gradlew runClient   # a dev client with that mod
 
 Install into a launcher instance with Modlab (Composite): add the instance as a folder, then Install each mod, which
 links its built jar into the instance's `mods/`.
+
+## Privacy
+
+Town room judging may send a few in-game views of a room (game render only, never stored) to the server's judge.

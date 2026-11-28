@@ -1,0 +1,52 @@
+package com.cybersicilian.exile_wilderness;
+
+import com.cybersicilian.exile_wilderness.block.WildBlocks;
+import com.cybersicilian.exile_wilderness.world.WildFeatures;
+import com.mojang.logging.LogUtils;
+import net.minecraft.resources.ResourceLocation;
+import net.minecraft.world.item.CreativeModeTabs;
+import net.neoforged.bus.api.IEventBus;
+import net.neoforged.fml.ModContainer;
+import net.neoforged.fml.ModList;
+import net.neoforged.fml.common.Mod;
+import net.neoforged.fml.event.lifecycle.FMLCommonSetupEvent;
+import net.neoforged.neoforge.event.BuildCreativeModeTabContentsEvent;
+import org.slf4j.Logger;
+
+/**
+ * Exile Wilderness: the world generation thread's content (docs/worldgen.md). First: the redwood grove and its
+ * giant redwoods, from 1x1 young trees to 7x7 hollow elders, grown from squares of saplings up to 7x7.
+ */
+@Mod(ExileWilderness.MODID)
+public final class ExileWilderness {
+    public static final String MODID = "exile_wilderness";
+    public static final Logger LOGGER = LogUtils.getLogger();
+
+    public ExileWilderness(IEventBus modBus, ModContainer container) {
+        WildBlocks.BLOCKS.register(modBus);
+        WildBlocks.ITEMS.register(modBus);
+        WildFeatures.FEATURES.register(modBus);
+        modBus.addListener(this::commonSetup);
+        modBus.addListener(this::creativeTabs);
+    }
+
+    public static ResourceLocation id(String path) {
+        return ResourceLocation.fromNamespaceAndPath(MODID, path);
+    }
+
+    private void commonSetup(FMLCommonSetupEvent event) {
+        event.enqueueWork(WildBlocks::addSignBlocks);
+        if (ModList.get().isLoaded("terrablender")) {
+            // Its own class, so TerraBlender's types only load when TerraBlender is present.
+            event.enqueueWork(com.cybersicilian.exile_wilderness.world.TerraBlenderCompat::registerRegions);
+        } else {
+            LOGGER.warn("TerraBlender is not installed, so the redwood grove will not generate.");
+        }
+    }
+
+    private void creativeTabs(BuildCreativeModeTabContentsEvent event) {
+        if (event.getTabKey() == CreativeModeTabs.BUILDING_BLOCKS || event.getTabKey() == CreativeModeTabs.NATURAL_BLOCKS) {
+            WildBlocks.ITEMS.getEntries().forEach(item -> event.accept(item.get()));
+        }
+    }
+}
