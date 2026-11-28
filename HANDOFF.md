@@ -69,6 +69,7 @@ Agents:
 - #19 large: Exile Core combat skills, Agility, bestiary, map, body, implants.
 - #20 large: Exile Core crafting overhaul (stations, menu, craft from nearby).
 - #8 large: Oritech fork as the multiblock tier; the unchanged fork builds and its server reaches Done on the Mac (392e5a4, 22 min build). Next: the reshaping and the recipe changes in the #8 comments; done when it fits the design document.
+- #54 large: bees and genetics (one genome in exile-rules, Complicated Bees fork); done when two bee species cross with Ledger odds the tests verify.
 - #52 large: materials as data (one table, one alloy recipe set, heat ladder, processing chain); done when the pack test finds no material without a row and no alloy with two recipes.
 - #24 medium: playtest Exile Commons' first slice in a server (build and 25 tests already green on the Mac); done when the checks in the issue pass.
 - #27 large: wire Commons to Core's room scanner, stockpiles and judge (after #5, #16).
@@ -108,6 +109,7 @@ the pack ships as a packwiz export (`cd pack && packwiz modrinth export`). Serve
 - #37 Broken, not gone: repairable broken items
 - #34 Chemistry: one periodic table under alchemy, ores, alloys, soil and pollution
 - #52 Materials: one table, alloy recipes, heat ladder and processing chain
+- #54 Bees and genetics: one genome for bees, crops, trees and livestock
 
 ## Known issues and gotchas
 
@@ -115,6 +117,7 @@ the pack ships as a packwiz export (`cd pack && packwiz modrinth export`). Serve
 - Included builds share the root Gradle and root `gradle.properties`; each mod's own `gradle.properties` sets its versions and mod metadata.
 - Third-party ARR mods (CelesTech, Ars Nouveau, Rechiseled, Macaw's) may be forked for this private pack only, never published.
 - `main` is stale (Forge 26.3); work merges into `user/Ian`. Main's last note: the dev client crashed headless with SDL "No available video device"; run clients in a graphical session.
+- A mod that compiles `libs/exile-rules` in and also loads exile_core at runtime fails runServer with "Modules exile_frontier and exile_core export package com.cybersicilian.exile.rules" (dev runs load build/classes, so jar excludes don't help). Take the rules through `compileOnly` plus `localRuntime` exile_core, as Frontier does; Commons needs the same once Core is on its runtime.
 - Add later decisions to the journal page "Friendsgiving 2027 design log" (the journal is sometimes unreachable from cloud sessions; then append to `docs/journal/`).
 
 ## Decisions
