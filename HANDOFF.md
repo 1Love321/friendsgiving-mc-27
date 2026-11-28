@@ -50,7 +50,7 @@ The repo was restructured on `user/Ian` from the old Forge 26.3 starter into the
 (`libs/exile-rules`) is written and its 28 tests pass. Exile Core's first slice (#5) compiles and a dev server reaches Done on Ian's Mac (3694b4f). It has not been played in a client yet: player data as an attachment, vanilla XP removed,
 block-break and combat XP through one award path (meals x home multiplier, no calories means no XP), calorie
 metabolism driving the hunger bar, food/furniture/skill-XP data tables with vanilla samples, the room scanner on a
-real level, GUI scale 3 on first launch, `/exile stats` and `/exile scanroom`, and the `api` package (RoomSummary, StockpileAccess, JudgeService).
+real level, GUI scale 3 on first launch, `/exile stats` and `/exile scanroom`, and the `api` package (StockpileAccess, ExileServices; RoomSummary and JudgeService live in exile-rules).
 Exile Tinkers is still the bare template. No dev instance exists yet (#3). The pack manifest and ore data pack are
 empty skeletons. The design lives in two Claude Docs: the pack plan (what is in the pack) and the design bible
 (https://claude.ai/artifact/Ujt8iJHEGp1DKJyh1uttep: the progression map in twelve acts, the numbers, the one-mod rule
@@ -101,6 +101,7 @@ the pack ships as a packwiz export (`cd pack && packwiz modrinth export`). Serve
 - #30 Vehicles; #31 One-mod rule as pack tests; #32 UI kit and resource pack
 - #35 Units: one energy, power and fluid system
 - #36 Shaders and performance stack
+- #49 Redundancy audit: nothing done two ways (table in the bible)
 - #38 Surfaces: in-world interfaces instead of menus
 - #39 Second wave of mods
 - #37 Broken, not gone: repairable broken items
@@ -126,6 +127,7 @@ the pack ships as a packwiz export (`cd pack && packwiz modrinth export`). Serve
 - 2026-11-28: crafting grids are bought cell by cell (inventory 1x1, stations 2x2 up to 6x6 by multiblock), revising 'no vanilla grid' (#20); spoilage by batch day so food still stacks (#21); broken items stay and are repaired (#37).
 - 2026-11-28: no menus, every interface is an in-world surface (#38); Oritech forked into mods/oritech (#8); second wave of mods approved, Modonomicon dropped for no-menus (#39).
 - 2026-11-28: Exile Commons owns the one townsperson entity, settlement ledger, relationships, refusals, the four coins (exile_commons:copper_coin...platinum_coin) and chunk keeping; Frontier supplies specialist definitions as data. Jev is used only for close-call room typing, cached, about 50 calls a day.
+- 2026-11-28: redundancy audit (#49): one room scanner, RoomSummary, JudgeService and StockpileAccess (Core; the first two in exile-rules); townsfolk are one Commons entity; a second machine may run the same recipe faster, never a different recipe for the same output.
 - Detailed design decisions are in the plan doc's "Open questions and decisions".
 
 ## Deltas

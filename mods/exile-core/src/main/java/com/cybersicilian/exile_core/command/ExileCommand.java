@@ -3,10 +3,11 @@ package com.cybersicilian.exile_core.command;
 import com.cybersicilian.exile.rules.HomeScore;
 import com.cybersicilian.exile.rules.Pos;
 import com.cybersicilian.exile.rules.RoomScan;
-import com.cybersicilian.exile_core.api.RoomSummary;
+import com.cybersicilian.exile.rules.RoomSummary;
 import com.cybersicilian.exile_core.data.ExileXp;
 import com.cybersicilian.exile_core.data.PlayerData;
 import com.cybersicilian.exile_core.world.LevelBlockGrid;
+import com.cybersicilian.exile_core.world.RoomSummaries;
 import com.mojang.brigadier.CommandDispatcher;
 import net.minecraft.commands.CommandSourceStack;
 import net.minecraft.commands.Commands;
@@ -36,17 +37,18 @@ public final class ExileCommand {
                     RoomScan.Room room = RoomScan.scan(new LevelBlockGrid(player.level()),
                             new Pos(at.getX(), at.getY(), at.getZ()), RoomScan.DEFAULT_MAX_VOLUME);
                     double score = HomeScore.roomScore(room, 0);
-                    RoomSummary summary = RoomSummary.of(room, score);
+                    RoomSummary summary = RoomSummaries.of(player.level(), room);
                     PlayerData data = ExileXp.of(player);
                     if (score > 0) data.recordRoom(at.asLong(), score);
-                    String verdict = !room.enclosed() ? "Not enclosed (outdoors or too big)"
-                            : score > 0 ? String.format("Room scores %.1f", score)
-                            : "Not a valid room: it needs a door, light or a window, and a bed or seat";
+                    java.util.List<String> problems = HomeScore.problems(room);
+                    String verdict = score > 0 ? String.format("Room scores %.1f", score)
+                            : problems.isEmpty() ? "Not a home room yet: it needs a bed or a seat"
+                            : "Not a valid room: " + String.join(", ", problems);
                     ctx.getSource().sendSuccess(() -> Component.literal(verdict), false);
                     ctx.getSource().sendSuccess(() -> Component.literal(String.format(
-                            "Volume %d, floor %d, doors %d, windows %d, lights %d, furniture %s",
-                            summary.volume(), summary.floorArea(), summary.doors(), summary.windows(),
-                            summary.lights(), summary.categories())), false);
+                            "Volume %d, floor %d, doors %d, windows %d, light %d, furniture %s, work %s",
+                            summary.volume(), room.floorArea(), summary.doors(), summary.windows(),
+                            summary.light(), summary.furniture(), summary.workBlocks())), false);
                     ctx.getSource().sendSuccess(() -> Component.literal(String.format(
                             "Home x%.2f, total XP multiplier x%.2f", data.homeMultiplier(), data.multiplier())), false);
                     return 1;

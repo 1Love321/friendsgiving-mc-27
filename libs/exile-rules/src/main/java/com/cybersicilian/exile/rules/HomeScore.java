@@ -12,12 +12,57 @@ import java.util.Map;
 public final class HomeScore {
     private HomeScore() {}
 
-    /** A valid room is enclosed, has a door, some light, and at least one bed or seat. */
+    public static final int MIN_VOLUME = 24;
+    public static final int MAX_VOLUME = 750;
+    public static final int MIN_HEADROOM = 2;
+
+    /**
+     * What a room lacks, as codes the Ledger turns into advice: not_enclosed, too_small, too_big, too_low, no_door,
+     * no_light. This is the one room rule for the whole pack: player homes, town bedrooms and Frontier specialists
+     * all start from it (#49).
+     */
+    public static java.util.List<String> problems(RoomScan.Room room) {
+        java.util.List<String> out = new java.util.ArrayList<>();
+        if (!room.enclosed()) {
+            out.add("not_enclosed");
+            return out;
+        }
+        if (room.volume() < MIN_VOLUME) out.add("too_small");
+        if (room.volume() > MAX_VOLUME) out.add("too_big");
+        if (headroom(room) < MIN_HEADROOM) out.add("too_low");
+        if (room.doors().isEmpty()) out.add("no_door");
+        if (room.lights() == 0 && room.windows() == 0) out.add("no_light");
+        return out;
+    }
+
+    /** A bedroom someone can live in: the base rule plus a bed (adds no_bed). */
+    public static java.util.List<String> bedroomProblems(RoomScan.Room room) {
+        java.util.List<String> out = problems(room);
+        if (room.enclosed() && !has(room, "bed")) out.add("no_bed");
+        return out;
+    }
+
+    /** A room counts toward a player's home when it passes the base rule and has a bed or a seat. */
     public static boolean valid(RoomScan.Room room) {
-        if (!room.enclosed() || room.doors().isEmpty()) return false;
-        boolean restful = room.furniture().stream()
-                .anyMatch(p -> p.spec().category().equals("bed") || p.spec().category().equals("seat"));
-        return restful && (room.lights() > 0 || room.windows() > 0);
+        return problems(room).isEmpty() && (has(room, "bed") || has(room, "seat"));
+    }
+
+    static boolean has(RoomScan.Room room, String category) {
+        return room.furniture().stream().anyMatch(p -> p.spec().category().equals(category));
+    }
+
+    /** The tallest open column inside the room. */
+    static int headroom(RoomScan.Room room) {
+        java.util.Map<Long, int[]> cols = new java.util.HashMap<>();
+        for (Pos p : room.interior()) {
+            long k = ((long) p.x() << 32) ^ (p.z() & 0xffffffffL);
+            int[] mm = cols.computeIfAbsent(k, x -> new int[]{Integer.MAX_VALUE, Integer.MIN_VALUE});
+            mm[0] = Math.min(mm[0], p.y());
+            mm[1] = Math.max(mm[1], p.y());
+        }
+        int best = 0;
+        for (int[] mm : cols.values()) best = Math.max(best, mm[1] - mm[0] + 1);
+        return best;
     }
 
     /** Score of one room: diminishing furniture value x size factor x light factor, minus garbage. */
