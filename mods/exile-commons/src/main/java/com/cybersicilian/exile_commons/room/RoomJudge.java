@@ -1,5 +1,8 @@
 package com.cybersicilian.exile_commons.room;
 
+import com.cybersicilian.exile.rules.RoomSummary;
+import com.cybersicilian.exile.rules.JudgeService;
+
 import java.util.EnumSet;
 import java.util.HashMap;
 import java.util.HashSet;
@@ -118,8 +121,8 @@ public final class RoomJudge {
         schema.put("second", allowed);
         schema.put("reason", Set.of());
         schema.put("name", Set.of());
-        String summary = "{\"room\":" + room.toJson() + ",\"rules_guess\":" + RoomSummary.quote(rules.best().id())
-                + ",\"rules_second\":" + RoomSummary.quote(rules.second().id()) + "}";
+        String summary = "{\"room\":" + room.toJson() + ",\"rules_guess\":" + "\"" + rules.best().id() + "\""
+                + ",\"rules_second\":" + "\"" + rules.second().id() + "\"" + "}";
         judge.ask(QUESTION, summary, schema)
                 .exceptionally(t -> Optional.empty())
                 .thenAccept(answer -> {
