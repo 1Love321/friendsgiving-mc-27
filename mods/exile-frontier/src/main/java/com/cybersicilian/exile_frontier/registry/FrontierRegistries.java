@@ -6,6 +6,7 @@ import com.cybersicilian.exile_frontier.boss.CrackedTuningForkItem;
 import com.cybersicilian.exile_frontier.boss.FoundryKeeperEntity;
 import com.cybersicilian.exile_frontier.boss.TollingBellEntity;
 import com.cybersicilian.exile_frontier.boss.TollingRingEntity;
+import com.cybersicilian.exile_frontier.foundry.CryopodBlockEntity;
 import com.cybersicilian.exile_frontier.foundry.DescentGateBlock;
 import com.cybersicilian.exile_frontier.foundry.FoundryBarrierBlock;
 import com.cybersicilian.exile_frontier.resident.HousingLedgerItem;
@@ -14,6 +15,7 @@ import java.util.List;
 import java.util.function.Supplier;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.network.chat.Component;
+import net.minecraft.sounds.SoundEvent;
 import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.entity.MobCategory;
 import net.minecraft.world.item.CreativeModeTab;
@@ -22,6 +24,7 @@ import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Rarity;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.SoundType;
+import net.minecraft.world.level.block.entity.BlockEntityType;
 import net.minecraft.world.level.block.state.BlockBehaviour;
 import net.minecraft.world.level.material.MapColor;
 import net.neoforged.bus.api.IEventBus;
@@ -108,15 +111,32 @@ public final class FrontierRegistries {
     public static final DeferredBlock<Block> CHISELED_FORGE_STONE =
             foundryStone("chiseled_forge_stone", MapColor.COLOR_BLACK, SoundType.POLISHED_DEEPSLATE);
 
-    /** The frosted front of a cryopod in the Wake Hall. It shatters when its sleeper wakes. */
-    public static final DeferredBlock<Block> CRYOPOD_GLASS = BLOCKS.registerBlock("cryopod_glass",
-            net.minecraft.world.level.block.TransparentBlock::new,
-            BlockBehaviour.Properties.of().mapColor(MapColor.ICE).strength(-1.0F, 3600000.0F).sound(SoundType.GLASS)
-                    .noOcclusion().lightLevel(s -> 6).noLootTable()
+    /** A cryopod in the Wake Hall: where players first wake, and where they wake again after each death. */
+    public static final DeferredBlock<Block> CRYOPOD = BLOCKS.registerBlock("cryopod",
+            com.cybersicilian.exile_frontier.foundry.CryopodBlock::new,
+            BlockBehaviour.Properties.of().mapColor(MapColor.METAL).strength(-1.0F, 3600000.0F)
+                    .sound(SoundType.COPPER).noOcclusion().lightLevel(s -> 9).noLootTable()
                     .isValidSpawn((state, getter, pos, type) -> false)
                     .isRedstoneConductor((state, getter, pos) -> false)
                     .isSuffocating((state, getter, pos) -> false)
                     .isViewBlocking((state, getter, pos) -> false));
+
+    public static final DeferredRegister<BlockEntityType<?>> BLOCK_ENTITIES =
+            DeferredRegister.create(Registries.BLOCK_ENTITY_TYPE, ExileFrontier.MOD_ID);
+    public static final Supplier<BlockEntityType<CryopodBlockEntity>> CRYOPOD_ENTITY =
+            BLOCK_ENTITIES.register("cryopod",
+                    () -> BlockEntityType.Builder.of(CryopodBlockEntity::new, CRYOPOD.get()).build(null));
+
+    // Sounds: the cryopod's wake cycle. sounds.json points them at vanilla clips until the pack has its own.
+    public static final DeferredRegister<SoundEvent> SOUNDS =
+            DeferredRegister.create(Registries.SOUND_EVENT, ExileFrontier.MOD_ID);
+    public static final Supplier<SoundEvent> CRYOPOD_HISS = sound("block.cryopod.hiss");
+    public static final Supplier<SoundEvent> CRYOPOD_VENT = sound("block.cryopod.vent");
+    public static final Supplier<SoundEvent> CRYOPOD_UNSEAL = sound("block.cryopod.unseal");
+
+    private static Supplier<SoundEvent> sound(String name) {
+        return SOUNDS.register(name, () -> SoundEvent.createVariableRangeEvent(ExileFrontier.id(name)));
+    }
 
     // Items
     public static final List<DeferredItem<net.minecraft.world.item.BlockItem>> FOUNDRY_STONE_ITEMS =
@@ -170,6 +190,8 @@ public final class FrontierRegistries {
 
     public static void register(IEventBus modBus) {
         BLOCKS.register(modBus);
+        BLOCK_ENTITIES.register(modBus);
+        SOUNDS.register(modBus);
         ENTITIES.register(modBus);
         ITEMS.register(modBus);
         TABS.register(modBus);

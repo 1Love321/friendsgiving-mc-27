@@ -19,6 +19,7 @@ import net.minecraft.world.level.block.RotatedPillarBlock;
 import net.minecraft.world.level.block.SlabBlock;
 import net.minecraft.world.level.block.StairBlock;
 import net.minecraft.world.level.block.state.BlockState;
+import net.minecraft.world.level.block.state.properties.DoubleBlockHalf;
 import net.minecraft.world.level.block.state.properties.Half;
 import net.minecraft.world.level.block.state.properties.SlabType;
 import net.minecraft.world.level.levelgen.Heightmap;
@@ -216,8 +217,8 @@ public final class FoundryBuilder {
 
     /**
      * The Wake Hall over the shaft, where everyone starts: a stone hall with a hipped roof, eleven cryopods set
-     * into its walls, and the Foundry's stair opening in the middle of the floor. Each pod is a frosted alcove
-     * behind a pane of cryopod glass, lit cold from above, its machinery bulging out of the wall behind.
+     * into its walls, and the Foundry's stair opening in the middle of the floor. Each pod stands in an alcove,
+     * lit cold from above, its machinery bulging out of the wall behind. They start sealed.
      */
     private List<CryoData.Pod> wakeHall(int y) {
         int r = WAKE_R;
@@ -308,7 +309,7 @@ public final class FoundryBuilder {
         set(r - 1, y + 1, r - 1, Blocks.BARREL);
         set(r - 1, y + 2, r - 1, candles(3));
         for (CryoData.Pod pod : pods) {
-            BlockPos front = pod.at.relative(pod.out, 2);
+            BlockPos front = pod.at().relative(pod.out(), 2);
             if (chance(front.getX(), y, front.getZ(), 2)) {
                 level.setBlock(front, Blocks.SNOW.defaultBlockState(), Block.UPDATE_CLIENTS);
             }
@@ -342,15 +343,17 @@ public final class FoundryBuilder {
             }
         }
         level.setBlock(inside, Blocks.WAXED_OXIDIZED_CUT_COPPER.defaultBlockState(), Block.UPDATE_CLIENTS);
-        level.setBlock(inside.above(), Blocks.AIR.defaultBlockState(), Block.UPDATE_CLIENTS);
-        level.setBlock(inside.above(2), Blocks.AIR.defaultBlockState(), Block.UPDATE_CLIENTS);
+        BlockState podState = FrontierRegistries.CRYOPOD.get().defaultBlockState()
+                .setValue(CryopodBlock.FACING, side.getOpposite());
+        level.setBlock(inside.above(), podState.setValue(CryopodBlock.HALF, DoubleBlockHalf.LOWER), Block.UPDATE_CLIENTS);
+        level.setBlock(inside.above(2), podState.setValue(CryopodBlock.HALF, DoubleBlockHalf.UPPER), Block.UPDATE_CLIENTS);
         level.setBlock(inside.above(3), Blocks.SEA_LANTERN.defaultBlockState(), Block.UPDATE_CLIENTS);
         level.setBlock(back.above(), Blocks.WAXED_EXPOSED_COPPER.defaultBlockState(), Block.UPDATE_CLIENTS);
         level.setBlock(back.above(2), Blocks.WAXED_COPPER_BULB.defaultBlockState()
                 .setValue(net.minecraft.world.level.block.CopperBulbBlock.LIT, true), Block.UPDATE_CLIENTS);
         level.setBlock(back.above(3), Blocks.POLISHED_DEEPSLATE.defaultBlockState(), Block.UPDATE_CLIENTS);
-        level.setBlock(wall.above(), FrontierRegistries.CRYOPOD_GLASS.get().defaultBlockState(), Block.UPDATE_CLIENTS);
-        level.setBlock(wall.above(2), FrontierRegistries.CRYOPOD_GLASS.get().defaultBlockState(), Block.UPDATE_CLIENTS);
+        level.setBlock(wall.above(), Blocks.AIR.defaultBlockState(), Block.UPDATE_CLIENTS);
+        level.setBlock(wall.above(2), Blocks.AIR.defaultBlockState(), Block.UPDATE_CLIENTS);
         level.setBlock(wall.above(3), FoundryPalette.copperTrim(0.0).defaultBlockState(), Block.UPDATE_CLIENTS);
         return new CryoData.Pod(inside.above(), side.getOpposite());
     }
