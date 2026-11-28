@@ -1,18 +1,21 @@
 package com.cybersicilian.exile.rules;
 
 import java.util.ArrayList;
+import java.util.Collection;
 import java.util.Collections;
 import java.util.EnumMap;
 import java.util.HashSet;
-import java.util.LinkedHashMap;
+import java.util.LinkedHashSet;
 import java.util.List;
 import java.util.Map;
 import java.util.Set;
 
 /**
  * A character's progress (Skills and perks tab): skill XP on the RuneScape curve, the one character level fed by
- * skill level-ups, perk ranks, attribute picks, the background, Legendary skills, firsts and temporary boosts.
- * Pure state and rules; Exile Core keeps one per player and saves it.
+ * skill level-ups, perks taken, attribute picks, feats, the background, Legendary skills and firsts. Every character
+ * level past the first gives one perk point and one attribute pick; every tenth gives a feat. Nothing temporarily
+ * boosts a skill level (third draft: dishes carry table effects, flasks carry combat verbs). Pure state and rules;
+ * Exile Core keeps one per player and saves it.
  */
 public final class Progress {
     /** What a skill XP gain did. {@code skillLevels} lists each new level reached (usually none or one). */
@@ -23,9 +26,9 @@ public final class Progress {
     private final EnumMap<Skill, Long> xp = new EnumMap<>(Skill.class);
     private final EnumMap<Skill, Integer> legendary = new EnumMap<>(Skill.class);
     private final EnumMap<Attribute, Integer> attributes = new EnumMap<>(Attribute.class);
-    private final Map<String, Integer> perkRanks = new LinkedHashMap<>();
+    private final Set<String> perks = new LinkedHashSet<>();
+    private final Set<String> feats = new LinkedHashSet<>();
     private final Set<String> firsts = new HashSet<>();
-    private final EnumMap<Skill, SkillRules.Boost> boosts = new EnumMap<>(Skill.class);
     private double characterXp;
     private String background;
     private boolean flawBoughtOff;
@@ -34,14 +37,8 @@ public final class Progress {
 
     public long xp(Skill s) { return xp.getOrDefault(s, 0L); }
 
-    /** The base level, 1..99. Boosts never count here. */
+    /** The level, 1..99. Nothing boosts it. */
     public int level(Skill s) { return XpCurve.levelForXp(xp(s)); }
-
-    /** The level with an active boost, for checks that allow boosts (never grid rings or character XP). */
-    public int effectiveLevel(Skill s, long now) {
-        SkillRules.Boost b = boosts.get(s);
-        return level(s) + (b != null && b.untilTick() > now ? b.amount() : 0);
-    }
 
     /** Adds skill XP; each skill level reached gives character XP equal to the new level. */
     public Gain addXp(Skill s, long amount) {
@@ -74,7 +71,7 @@ public final class Progress {
     /** The grid ring cap at this skill's stations, from the base level. */
     public int ringCap(Skill s) { return SkillRules.ringCap(level(s)); }
 
-    // --- character level, points and attributes ---
+    // --- character level, points, attributes and feats ---
 
     public double characterXp() { return characterXp; }
 
@@ -83,10 +80,14 @@ public final class Progress {
     /** One perk point per character level past the first. */
     public int perkPointsEarned() { return characterLevel() - 1; }
 
+    /** Points spent: one per branch node taken (roots are free), plus a bought-off flaw. */
     public int perkPointsSpent() {
-        int spent = perkRanks.values().stream().mapToInt(Integer::intValue).sum();
+        int spent = 0;
+        for (String id : perks) if (!isRootId(id)) spent++;
         return spent + (flawBoughtOff ? Perks.FLAW_BUYOFF_POINTS : 0);
     }
+
+    private static boolean isRootId(String id) { return id.endsWith(".root"); }
 
     public int perkPointsFree() { return perkPointsEarned() - perkPointsSpent(); }
 
@@ -103,6 +104,26 @@ public final class Progress {
         return true;
     }
 
+    /** Feats earned so far: one per ten character levels. */
+    public int featsEarned() { return Feats.earned(characterLevel()); }
+
+    public int featsFree() { return featsEarned() - feats.size(); }
+
+    public boolean hasFeat(String id) { return feats.contains(id); }
+
+    public Set<String> feats() { return Collections.unmodifiableSet(feats); }
+
+    /**
+     * Takes a feat from the list {@code known} (the feats table's ids). Feats are permanent: nothing refunds them.
+     */
+    public Feats.TakeResult takeFeat(String id, Collection<String> known) {
+        if (id == null || !known.contains(id)) return Feats.TakeResult.UNKNOWN;
+        if (feats.contains(id)) return Feats.TakeResult.ALREADY_TAKEN;
+        if (featsFree() <= 0) return Feats.TakeResult.NONE_FREE;
+        feats.add(id);
+        return Feats.TakeResult.OK;
+    }
+
     public int limbHealthBonus() { return sum(a -> a.limbHealth); }
     public int staminaBonus() { return sum(a -> a.stamina); }
     public int carryBonus() { return sum(a -> a.carry); }
@@ -117,34 +138,35 @@ public final class Progress {
 
     // --- perks ---
 
-    public int ranks(String nodeId) { return perkRanks.getOrDefault(nodeId, 0); }
+    public boolean has(String nodeId) { return perks.contains(nodeId); }
 
-    public boolean has(String nodeId) { return ranks(nodeId) > 0; }
+    /** The perk node ids taken, roots included. */
+    public Set<String> perks() { return Collections.unmodifiableSet(perks); }
 
-    public Map<String, Integer> perkRanks() { return Collections.unmodifiableMap(perkRanks); }
+    /** Whether the skill's free root is taken: it names the skill as one you're working at. */
+    public boolean workingAt(Skill s) { return perks.contains(Perks.rootId(s)); }
 
     public Perks.TakeResult check(Perks.Node node) {
-        return Perks.check(node, level(node.skill()), perkRanks, perkPointsFree());
+        return Perks.check(node, level(node.skill()), perks, perkPointsFree());
     }
 
     public Perks.TakeResult take(Perks.Node node) {
         Perks.TakeResult r = check(node);
-        if (r == Perks.TakeResult.OK) perkRanks.merge(node.id(), 1, Integer::sum);
+        if (r == Perks.TakeResult.OK) perks.add(node.id());
         return r;
     }
 
-    /** Root node ranks for a skill (they raise its flat bonus). */
-    public int rootRanks(Skill s) { return ranks(s.id() + ".root"); }
+    /** The flat bonus share for a skill (0..1): its level alone. */
+    public double flatBonusScale(Skill s) { return FlatBonus.scale(level(s)); }
 
-    /** The flat bonus share for a skill (0..1.5): base level and root ranks. */
-    public double flatBonusScale(Skill s) { return FlatBonus.scale(level(s), rootRanks(s)); }
-
-    /** Clears a constellation and refunds its points (a Scribe's reset, or Legendary). Returns points refunded. */
+    /**
+     * Clears a constellation and refunds its points (a Scribe's reset, or Legendary). Returns points refunded. Feats
+     * and attribute picks are never refunded.
+     */
     public int resetConstellation(Perks.Constellation c) {
         int refunded = 0;
         for (Perks.Node n : c.nodes()) {
-            Integer r = perkRanks.remove(n.id());
-            if (r != null) refunded += r;
+            if (perks.remove(n.id())) refunded += n.cost();
         }
         return refunded;
     }
@@ -196,26 +218,15 @@ public final class Progress {
 
     public Set<String> firsts() { return Collections.unmodifiableSet(firsts); }
 
-    // --- boosts ---
-
-    /** Applies a boost; a weaker or equal one never replaces a stronger active one. */
-    public boolean boost(SkillRules.Boost b, long now) {
-        SkillRules.Boost old = boosts.get(b.skill());
-        if (old != null && old.untilTick() > now && old.amount() > b.amount()) return false;
-        boosts.put(b.skill(), b);
-        return true;
-    }
-
-    public Map<Skill, SkillRules.Boost> boosts() { return Collections.unmodifiableMap(boosts); }
-
     // --- restore (persistence) ---
 
     public void restoreXp(Skill s, long v) { xp.put(s, Math.max(0, v)); }
     public void restoreLegendary(Skill s, int v) { if (v > 0) legendary.put(s, v); }
     public void restoreAttribute(Attribute a, int v) { if (v > 0) attributes.put(a, v); }
-    public void restoreRanks(String id, int v) { if (v > 0) perkRanks.put(id, v); }
+    /** Restores a taken perk node (older saves stored ranks; any rank above zero counts as taken). */
+    public void restorePerk(String id) { perks.add(id); }
+    public void restoreFeat(String id) { feats.add(id); }
     public void restoreFirst(String key) { firsts.add(key); }
-    public void restoreBoost(SkillRules.Boost b) { boosts.put(b.skill(), b); }
     public void restoreCharacterXp(double v) { characterXp = Math.max(0, v); }
     public void restoreBackground(String id, boolean flawOff) { background = id; flawBoughtOff = flawOff; }
 }

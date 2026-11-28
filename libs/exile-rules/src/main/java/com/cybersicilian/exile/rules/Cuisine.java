@@ -45,11 +45,11 @@ public final class Cuisine {
 
     /**
      * The quality grades a cook's Cooking level gives on average: one at Cooking 10, plus the flat bonus that grows
-     * to +2 at 99 (more with the root node's ranks), plus one for the Signature Dish perk on its dish.
+     * to +2 at 99, plus one for a signature dish. The cook's own Cooking level only: nothing boosts it.
      */
-    public static double expectedGrades(int cookingLevel, int rootRanks, boolean signatureDish, FoodConfig cfg) {
+    public static double expectedGrades(int cookingLevel, boolean signatureDish, FoodConfig cfg) {
         double g = cookingLevel >= cfg.gradeLevel() ? 1 : 0;
-        g += FlatBonus.at(cfg.gradesAt99(), cookingLevel, rootRanks);
+        g += FlatBonus.at(cfg.gradesAt99(), cookingLevel);
         if (signatureDish) g += 1;
         return g;
     }
@@ -58,9 +58,9 @@ public final class Cuisine {
      * Rolls a dish's grade: the whole grades always, the fraction as a chance of one more. At Cooking 99 a dish
      * also has a chance to be perfect (the top grade). {@code roll} and {@code perfectRoll} are uniform in [0, 1).
      */
-    public static int rollGrade(int cookingLevel, int rootRanks, boolean signatureDish, double roll, double perfectRoll, FoodConfig cfg) {
+    public static int rollGrade(int cookingLevel, boolean signatureDish, double roll, double perfectRoll, FoodConfig cfg) {
         if (cookingLevel >= XpCurve.MAX_LEVEL && perfectRoll < cfg.perfectChanceAt99()) return cfg.maxGrade();
-        double g = expectedGrades(cookingLevel, rootRanks, signatureDish, cfg);
+        double g = expectedGrades(cookingLevel, signatureDish, cfg);
         int whole = (int) Math.floor(g);
         if (roll < g - whole) whole++;
         return Math.max(0, Math.min(cfg.maxGrade(), whole));
@@ -71,42 +71,38 @@ public final class Cuisine {
         return 1.0 + cfg.nutrientsPerGrade() * Math.max(0, Math.min(cfg.maxGrade(), grade));
     }
 
-    /** The kitchen grid ring a cook's base Cooking level reaches (boosts never raise it). */
+    /** The kitchen grid ring a cook's Cooking level reaches. */
     public static int kitchenRing(int baseCookingLevel) { return SkillRules.ringCap(baseCookingLevel); }
 
-    // ---- Dish boosts ---------------------------------------------------------------------------------------
+    // ---- Table effects -------------------------------------------------------------------------------------
 
-    /** A dish's boost as the food table gives it: which skill, how many levels, for how many minutes. */
-    public record BoostSpec(Skill skill, int amount, double minutes) {
-        public BoostSpec {
-            if (!SkillRules.BoostSource.DISH.canBoost(skill)) throw new IllegalArgumentException("dishes cannot boost " + skill.id());
-            amount = Math.max(1, Math.min(SkillRules.MAX_BOOST, amount));
+    /**
+     * A dish's table effect as the food table gives it: a work verb such as "steady_hands" (no wobble in the forging
+     * game), "green_thumb", "taut_line", "warm_belly", "sure_foot" or "keen_nose", for so many minutes.
+     */
+    public record TableEffectSpec(String effect, double minutes) {
+        public TableEffectSpec {
+            if (effect == null || effect.isBlank()) throw new IllegalArgumentException("a table effect needs an id");
+            minutes = Math.max(0, minutes);
         }
     }
 
-    /**
-     * The boost eating a dish gives (food tab: dish buffs come only from complex dishes; cooked dishes give a small
-     * one at Cooking 60). Cooking 60 makes buffs last longer; Master Chef lifts the boost one level. Never a Fight
-     * skill: {@link SkillRules.BoostSource#DISH} refuses them.
-     */
-    public static Optional<SkillRules.Boost> dishBoost(BoostSpec spec, FoodTier tier, int cookLevel, boolean masterChef,
-                                                      long nowTick, FoodConfig cfg) {
-        if (spec == null) return Optional.empty();
-        int amount;
-        if (tier == FoodTier.COMPLEX) amount = spec.amount();
-        else if (tier == FoodTier.COOKED && cookLevel >= cfg.cookedBoostLevel()) amount = 1;
-        else return Optional.empty();
-        if (masterChef) amount = Math.min(SkillRules.MAX_BOOST, amount + 1);
-        double minutes = spec.minutes() * (cookLevel >= cfg.longerBuffsLevel() ? cfg.longerBuffsFactor() : 1.0);
-        long until = nowTick + (long) Math.round(minutes * 60 * 20);
-        return Optional.of(new SkillRules.Boost(spec.skill(), amount, SkillRules.BoostSource.DISH, until));
+    /** An active table effect on a diner, until {@code untilTick} (game time). */
+    public record TableEffect(String effect, long untilTick) {
+        public boolean active(long nowTick) { return untilTick > nowTick; }
     }
 
-    /** Of an old and a new boost on one skill, the one that stays: the higher, and the later on a tie. */
-    public static SkillRules.Boost stronger(SkillRules.Boost old, SkillRules.Boost now, long nowTick) {
-        if (old == null || old.untilTick() <= nowTick) return now;
-        if (now.amount() != old.amount()) return now.amount() > old.amount() ? now : old;
-        return now.untilTick() >= old.untilTick() ? now : old;
+    /**
+     * The table effect eating a dish gives (Skills and perks tab: dishes carry table effects, never skill boosts).
+     * Complex dishes always carry theirs; a cooked dish carries it once its cook has Cooking 60; campfire and raw
+     * food never do.
+     */
+    public static Optional<TableEffect> tableEffect(TableEffectSpec spec, FoodTier tier, int cookLevel, long nowTick,
+                                                    FoodConfig cfg) {
+        if (spec == null) return Optional.empty();
+        boolean carries = tier == FoodTier.COMPLEX || (tier == FoodTier.COOKED && cookLevel >= cfg.tableEffectLevel());
+        if (!carries) return Optional.empty();
+        return Optional.of(new TableEffect(spec.effect(), nowTick + Math.round(spec.minutes() * 60 * 20)));
     }
 
     // ---- Variety hearts ------------------------------------------------------------------------------------

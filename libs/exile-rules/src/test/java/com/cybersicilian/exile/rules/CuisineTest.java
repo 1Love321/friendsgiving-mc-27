@@ -8,7 +8,7 @@ import java.util.Map;
 import java.util.Set;
 import org.junit.jupiter.api.Test;
 
-/** The food tab's tiers, shelf lives, variety hearts, Cooking quality, dish boosts and the kitchen. */
+/** The food tab's tiers, shelf lives, variety hearts, Cooking quality, table effects and the kitchen. */
 class CuisineTest {
     private final RulesConfig cfg = RulesConfig.DEFAULTS;
     private final FoodConfig food = FoodConfig.DEFAULTS;
@@ -142,15 +142,15 @@ class CuisineTest {
 
     @Test
     void cookingLevelRaisesQualityGrades() {
-        assertEquals(0, Cuisine.rollGrade(1, 0, false, 0.0, 1.0, food));
-        assertEquals(1, Cuisine.rollGrade(10, 0, false, 0.99, 1.0, food), "Cooking 10: one grade better");
-        assertEquals(3.0, Cuisine.expectedGrades(99, 0, false, food), 1e-9, "Cooking 99: +2 more grades");
-        assertEquals(3, Cuisine.rollGrade(99, 0, false, 0.5, 0.5, food));
-        assertEquals(food.maxGrade(), Cuisine.rollGrade(99, 0, false, 0.5, 0.05, food), "a chance of a perfect dish");
-        assertEquals(4, Cuisine.rollGrade(99, 0, true, 0.5, 0.5, food), "Signature Dish: one grade better");
+        assertEquals(0, Cuisine.rollGrade(1, false, 0.0, 1.0, food));
+        assertEquals(1, Cuisine.rollGrade(10, false, 0.99, 1.0, food), "Cooking 10: one grade better");
+        assertEquals(3.0, Cuisine.expectedGrades(99, false, food), 1e-9, "Cooking 99: +2 more grades");
+        assertEquals(3, Cuisine.rollGrade(99, false, 0.5, 0.5, food));
+        assertEquals(food.maxGrade(), Cuisine.rollGrade(99, false, 0.5, 0.05, food), "a chance of a perfect dish");
+        assertEquals(4, Cuisine.rollGrade(99, true, 0.5, 0.5, food), "Signature Dish: one grade better");
         // At Cooking 40 the flat bonus is part of a grade, so the roll decides the next one.
-        int low = Cuisine.rollGrade(40, 0, false, 0.99, 1.0, food);
-        int high = Cuisine.rollGrade(40, 0, false, 0.0, 1.0, food);
+        int low = Cuisine.rollGrade(40, false, 0.99, 1.0, food);
+        int high = Cuisine.rollGrade(40, false, 0.0, 1.0, food);
         assertEquals(1, high - low);
         assertEquals(1.0, Cuisine.gradeQuality(0, food), 1e-9);
         assertEquals(1.3, Cuisine.gradeQuality(3, food), 1e-9);
@@ -165,32 +165,18 @@ class CuisineTest {
     }
 
     @Test
-    void dishBoostsComeFromComplexDishesAndNeverFight() {
-        Cuisine.BoostSpec mining = new Cuisine.BoostSpec(Skill.MINING, 3, 10);
-        SkillRules.Boost b = Cuisine.dishBoost(mining, FoodTier.COMPLEX, 1, false, 0, food).orElseThrow();
-        assertEquals(3, b.amount());
-        assertEquals(SkillRules.BoostSource.DISH, b.source());
-        assertEquals(10 * 60 * 20, b.untilTick());
-
-        assertTrue(Cuisine.dishBoost(mining, FoodTier.COOKED, 59, false, 0, food).isEmpty());
-        assertEquals(1, Cuisine.dishBoost(mining, FoodTier.COOKED, 60, false, 0, food).orElseThrow().amount(),
-                "cooked dishes give a small boost at Cooking 60");
-        assertTrue(Cuisine.dishBoost(mining, FoodTier.CAMPFIRE, 99, false, 0, food).isEmpty());
-        assertEquals(15 * 60 * 20, Cuisine.dishBoost(mining, FoodTier.COMPLEX, 60, false, 0, food).orElseThrow().untilTick(),
-                "Cooking 60: buffs last longer");
-        assertEquals(5, Cuisine.dishBoost(new Cuisine.BoostSpec(Skill.MINING, 5, 1), FoodTier.COMPLEX, 1, true, 0, food)
-                .orElseThrow().amount(), "Master Chef never passes +5");
-        assertThrows(IllegalArgumentException.class, () -> new Cuisine.BoostSpec(Skill.BLADES, 2, 10));
-        assertThrows(IllegalArgumentException.class, () -> new Cuisine.BoostSpec(Skill.AGILITY, 2, 10));
-    }
-
-    @Test
-    void theStrongerBoostStays() {
-        SkillRules.Boost two = new SkillRules.Boost(Skill.MINING, 2, SkillRules.BoostSource.DISH, 1000);
-        SkillRules.Boost three = new SkillRules.Boost(Skill.MINING, 3, SkillRules.BoostSource.DISH, 500);
-        assertSame(three, Cuisine.stronger(two, three, 0));
-        assertSame(three, Cuisine.stronger(three, two, 0));
-        assertSame(two, Cuisine.stronger(three, two, 600), "an expired boost gives way");
+    void dishesCarryTableEffectsNotSkillBoosts() {
+        Cuisine.TableEffectSpec hands = new Cuisine.TableEffectSpec("steady_hands", 10);
+        Cuisine.TableEffect e = Cuisine.tableEffect(hands, FoodTier.COMPLEX, 1, 100, food).orElseThrow();
+        assertEquals("steady_hands", e.effect());
+        assertEquals(100 + 10 * 60 * 20, e.untilTick(), "complex dishes always carry theirs");
+        assertTrue(e.active(100));
+        assertFalse(e.active(100 + 10 * 60 * 20));
+        assertTrue(Cuisine.tableEffect(hands, FoodTier.COOKED, 59, 0, food).isEmpty());
+        assertTrue(Cuisine.tableEffect(hands, FoodTier.COOKED, 60, 0, food).isPresent(), "a cooked dish carries one at Cooking 60");
+        assertTrue(Cuisine.tableEffect(hands, FoodTier.CAMPFIRE, 99, 0, food).isEmpty());
+        assertTrue(Cuisine.tableEffect(null, FoodTier.COMPLEX, 99, 0, food).isEmpty());
+        assertThrows(IllegalArgumentException.class, () -> new Cuisine.TableEffectSpec(" ", 10));
     }
 
     @Test

@@ -2,16 +2,28 @@ package com.cybersicilian.exile.rules;
 
 import static org.junit.jupiter.api.Assertions.*;
 
+import java.util.LinkedHashMap;
 import java.util.List;
+import java.util.Map;
+import java.util.Set;
 import org.junit.jupiter.api.Test;
 
 class ProgressTest {
-    static Perks.Constellation mining() {
-        Perks.Node root = Perks.Constellation.standardRoot(Skill.MINING, "Miner", "+10% flat bonus per rank");
-        Perks.Node keen = new Perks.Node("mining.keen_eye", Skill.MINING, "Keen Eye", "", "prospector", null, new int[] {15}, false);
-        Perks.Node assay = new Perks.Node("mining.assayer", Skill.MINING, "Assayer", "", "prospector", "mining.keen_eye", new int[] {30}, false);
-        return new Perks.Constellation(Skill.MINING, List.of(root, keen, assay));
+    static List<String[]> branch(String prefix) {
+        List<String[]> out = new java.util.ArrayList<>();
+        for (int i = 1; i <= 5; i++) out.add(new String[] {prefix + i, prefix + " " + i, "a verb"});
+        return out;
     }
+
+    static Perks.Constellation mining() {
+        Map<String, List<String[]>> branches = new LinkedHashMap<>();
+        branches.put("prospector", branch("p"));
+        branches.put("delver", branch("d"));
+        branches.put("hewer", branch("h"));
+        return Perks.Constellation.standard(Skill.MINING, "Mining", "names Mining as a skill you're working at", branches);
+    }
+
+    static final List<String> FEAT_IDS = List.of("second_wind", "night_eyes", "iron_stomach");
 
     @Test
     void characterLevelCurveIsSkyrims() {
@@ -49,43 +61,142 @@ class ProgressTest {
         for (Skill s : Skill.values()) p.addXp(s, XpCurve.xpForLevel(99));
         assertEquals(100, p.characterLevel());
         assertEquals(99, p.perkPointsEarned());
-        assertEquals(18, Skill.values().length);
-        for (Skill.Area a : Skill.Area.values()) assertEquals(6, a.skills().size());
     }
 
     @Test
-    void nodesNeedSkillLevelPreviousNodeAndPoints() {
+    void twentyOneSkillsInThreeAreasOfSeven() {
+        assertEquals(21, Skill.values().length);
+        for (Skill.Area a : Skill.Area.values()) assertEquals(7, a.skills().size());
+        assertEquals(List.of(Skill.MINING, Skill.LOGGING, Skill.FARMING, Skill.FISHING, Skill.EXPLORATION, Skill.TRADE,
+                Skill.AGILITY), Skill.Area.SETTLE.skills());
+        assertEquals(List.of(Skill.SMITHING, Skill.ENGINEERING, Skill.ARCANA, Skill.ALCHEMY, Skill.COOKING,
+                Skill.CONSTRUCTION, Skill.TAILORING), Skill.Area.MAKE.skills());
+        assertEquals(List.of(Skill.BLADES, Skill.BLUNT, Skill.POLEARMS, Skill.ARCHERY, Skill.CHANNELING,
+                Skill.SUMMONING, Skill.DEFENSE), Skill.Area.FIGHT.skills());
+        for (Skill s : Skill.values()) assertEquals(s.area() == Skill.Area.FIGHT, s.isCombat(), s.id());
+        assertEquals(Skill.CHANNELING, Skill.byId("channeling").orElseThrow());
+    }
+
+    @Test
+    void theRootIsFreeAndOpensTheBranches() {
         Progress p = new Progress();
         Perks.Constellation c = mining();
-        Perks.Node keen = c.node("mining.keen_eye").orElseThrow();
-        Perks.Node assay = c.node("mining.assayer").orElseThrow();
+        assertEquals(16, c.nodes().size());
+        assertEquals(15, c.totalCost());
+        assertEquals(List.of("prospector", "delver", "hewer"), c.branches());
         Perks.Node root = c.root().orElseThrow();
-        assertEquals(Perks.TakeResult.NO_POINTS, p.check(root));
-        p.addXp(Skill.BLADES, XpCurve.xpForLevel(30)); // plenty of character XP
-        assertTrue(p.perkPointsFree() >= 4);
-        assertEquals(Perks.TakeResult.SKILL_TOO_LOW, p.check(keen));
-        assertEquals(Perks.TakeResult.NEEDS_PREVIOUS, p.check(assay));
-        assertEquals(Perks.TakeResult.OK, p.take(root));
-        assertEquals(Perks.TakeResult.SKILL_TOO_LOW, p.check(root)); // rank 2 needs 20
-        p.addXp(Skill.MINING, XpCurve.xpForLevel(30));
-        assertEquals(Perks.TakeResult.OK, p.take(keen));
-        assertEquals(Perks.TakeResult.MAXED, p.check(keen));
-        assertEquals(Perks.TakeResult.OK, p.take(assay));
-        assertEquals(Perks.TakeResult.OK, p.take(root));
-        assertEquals(2, p.rootRanks(Skill.MINING));
+        assertEquals("mining.root", root.id());
+        assertEquals(0, root.cost());
+        assertEquals(0, p.perkPointsFree());
+        assertEquals(Perks.TakeResult.NEEDS_PREVIOUS, p.check(c.node("mining.p1").orElseThrow()));
+        assertEquals(Perks.TakeResult.OK, p.take(root), "free at character level 1, skill level 1");
+        assertTrue(p.workingAt(Skill.MINING));
+        assertEquals(0, p.perkPointsSpent());
+        assertEquals(Perks.TakeResult.MAXED, p.check(root), "a single node, no ranks");
     }
 
     @Test
-    void boostsNeverCountForRingsOrPerks() {
+    void branchNodesGateAt15_30_50_70_90AndNeedTheOneBefore() {
         Progress p = new Progress();
-        p.addXp(Skill.MINING, XpCurve.xpForLevel(18));
-        p.boost(new SkillRules.Boost(Skill.MINING, 3, SkillRules.BoostSource.DISH, 1000), 0);
-        assertEquals(21, p.effectiveLevel(Skill.MINING, 10));
-        assertEquals(18, p.effectiveLevel(Skill.MINING, 1000));
-        assertEquals(3, p.ringCap(Skill.MINING));
-        assertThrows(IllegalArgumentException.class, () -> new SkillRules.Boost(Skill.BLADES, 2, SkillRules.BoostSource.DISH, 1));
-        assertThrows(IllegalArgumentException.class, () -> new SkillRules.Boost(Skill.COOKING, 2, SkillRules.BoostSource.FLASK, 1));
-        assertFalse(p.boost(new SkillRules.Boost(Skill.MINING, 1, SkillRules.BoostSource.DISH, 2000), 10));
+        Perks.Constellation c = mining();
+        int[] levels = {15, 30, 50, 70, 90};
+        for (String b : List.of("p", "d", "h")) {
+            for (int i = 0; i < 5; i++) {
+                Perks.Node n = c.node("mining." + b + (i + 1)).orElseThrow();
+                assertEquals(levels[i], n.level());
+                assertEquals(1, n.cost());
+                assertEquals(i == 4, n.capstone());
+                assertEquals(i == 0 ? "mining.root" : "mining." + b + i, n.requires());
+            }
+        }
+        p.addXp(Skill.BLADES, XpCurve.xpForLevel(99)); // plenty of character XP
+        p.take(c.root().orElseThrow());
+        int free = p.perkPointsFree();
+        assertTrue(free >= 10);
+        Perks.Node p1 = c.node("mining.p1").orElseThrow();
+        Perks.Node p2 = c.node("mining.p2").orElseThrow();
+        assertEquals(Perks.TakeResult.SKILL_TOO_LOW, p.check(p1));
+        assertEquals(Perks.TakeResult.NEEDS_PREVIOUS, p.check(p2));
+        p.addXp(Skill.MINING, XpCurve.xpForLevel(15) - p.xp(Skill.MINING));
+        free = p.perkPointsFree();
+        assertEquals(Perks.TakeResult.OK, p.take(p1));
+        assertEquals(Perks.TakeResult.MAXED, p.check(p1));
+        assertEquals(Perks.TakeResult.SKILL_TOO_LOW, p.check(p2));
+        p.addXp(Skill.MINING, XpCurve.xpForLevel(90) - p.xp(Skill.MINING));
+        free = p.perkPointsFree();
+        for (int i = 2; i <= 5; i++) assertEquals(Perks.TakeResult.OK, p.take(c.node("mining.p" + i).orElseThrow()));
+        assertEquals(free - 4, p.perkPointsFree());
+    }
+
+    @Test
+    void branchNodesNeedPoints() {
+        Progress p = new Progress();
+        Perks.Constellation c = mining();
+        p.restoreXp(Skill.MINING, XpCurve.xpForLevel(15));
+        p.take(c.root().orElseThrow());
+        assertEquals(1, p.characterLevel());
+        assertEquals(Perks.TakeResult.NO_POINTS, p.check(c.node("mining.p1").orElseThrow()));
+    }
+
+    @Test
+    void everyCharacterLevelGivesAPerkPointAndAnAttributePick() {
+        Progress p = new Progress();
+        p.restoreCharacterXp(CharacterLevel.xpForLevel(5));
+        assertEquals(5, p.characterLevel());
+        assertEquals(4, p.perkPointsFree());
+        assertEquals(4, p.attributePicksFree());
+        assertTrue(p.pickAttribute(Attribute.VITALITY));
+        assertTrue(p.pickAttribute(Attribute.VITALITY));
+        assertTrue(p.pickAttribute(Attribute.STAMINA));
+        assertTrue(p.pickAttribute(Attribute.FOCUS));
+        assertFalse(p.pickAttribute(Attribute.FOCUS));
+        assertEquals(2, p.limbHealthBonus());
+        assertEquals(10, p.staminaBonus());
+        assertEquals(5, p.carryBonus());
+        assertEquals(10, p.manaBonus());
+        assertEquals(4, p.perkPointsFree(), "attribute picks and perk points are separate");
+    }
+
+    @Test
+    void everyTenthCharacterLevelGivesAFeat() {
+        assertEquals(0, Feats.earned(9));
+        assertEquals(1, Feats.earned(10));
+        assertEquals(1, Feats.earned(19));
+        assertEquals(10, Feats.earned(100));
+        Progress p = new Progress();
+        assertEquals(0, p.featsFree());
+        assertEquals(Feats.TakeResult.NONE_FREE, p.takeFeat("second_wind", FEAT_IDS));
+        p.restoreCharacterXp(CharacterLevel.xpForLevel(20));
+        assertEquals(2, p.featsFree());
+        assertEquals(Feats.TakeResult.UNKNOWN, p.takeFeat("flying", FEAT_IDS));
+        assertEquals(Feats.TakeResult.UNKNOWN, p.takeFeat(null, FEAT_IDS));
+        assertEquals(Feats.TakeResult.OK, p.takeFeat("second_wind", FEAT_IDS));
+        assertEquals(Feats.TakeResult.ALREADY_TAKEN, p.takeFeat("second_wind", FEAT_IDS));
+        assertEquals(Feats.TakeResult.OK, p.takeFeat("night_eyes", FEAT_IDS));
+        assertEquals(Feats.TakeResult.NONE_FREE, p.takeFeat("iron_stomach", FEAT_IDS));
+        assertTrue(p.hasFeat("night_eyes"));
+        assertEquals(Set.of("second_wind", "night_eyes"), p.feats());
+        assertEquals(19, p.perkPointsFree(), "feats cost no perk points");
+        assertEquals(19, p.attributePicksFree(), "nor attribute picks");
+    }
+
+    @Test
+    void featsArePermanent() {
+        Progress p = new Progress();
+        Perks.Constellation c = mining();
+        p.addXp(Skill.MINING, XpCurve.xpForLevel(99));
+        p.addXp(Skill.BLADES, XpCurve.xpForLevel(99));
+        assertTrue(p.featsFree() >= 1);
+        assertEquals(Feats.TakeResult.OK, p.takeFeat("iron_stomach", FEAT_IDS));
+        int featsFree = p.featsFree();
+        p.take(c.root().orElseThrow());
+        p.take(c.node("mining.h1").orElseThrow());
+        assertEquals(1, p.resetConstellation(c));
+        assertTrue(p.hasFeat("iron_stomach"));
+        assertEquals(featsFree, p.featsFree());
+        assertTrue(p.makeLegendary(Skill.MINING, c));
+        assertTrue(p.hasFeat("iron_stomach"));
+        assertEquals(featsFree, p.featsFree(), "Legendary keeps character XP, so feats earned stay earned");
     }
 
     @Test
@@ -93,13 +204,15 @@ class ProgressTest {
         Progress p = new Progress();
         Perks.Constellation c = mining();
         p.addXp(Skill.MINING, XpCurve.xpForLevel(99));
-        p.take(c.root().orElseThrow());
-        p.take(c.node("mining.keen_eye").orElseThrow());
+        assertEquals(Perks.TakeResult.OK, p.take(c.root().orElseThrow()));
+        assertEquals(Perks.TakeResult.OK, p.take(c.node("mining.p1").orElseThrow()));
+        assertEquals(Perks.TakeResult.OK, p.take(c.node("mining.p2").orElseThrow()));
         double charXp = p.characterXp();
         int free = p.perkPointsFree();
         assertTrue(p.makeLegendary(Skill.MINING, c));
         assertEquals(15, p.level(Skill.MINING));
-        assertEquals(free + 2, p.perkPointsFree());
+        assertEquals(free + 2, p.perkPointsFree(), "two branch nodes refunded; the root was free");
+        assertFalse(p.workingAt(Skill.MINING));
         assertEquals(charXp, p.characterXp());
         assertEquals(1, p.legendary(Skill.MINING));
         assertFalse(p.makeLegendary(Skill.MINING, c));
@@ -123,9 +236,11 @@ class ProgressTest {
         assertEquals(4, SkillRules.ringCap(20));
         assertEquals(5, SkillRules.ringCap(45));
         assertEquals(6, SkillRules.ringCap(70));
-        assertEquals(0.0, FlatBonus.scale(1, 0));
-        assertEquals(1.0, FlatBonus.scale(99, 0), 1e-9);
-        assertEquals(1.5, FlatBonus.scale(99, 5), 1e-9);
+        assertEquals(0.0, FlatBonus.scale(1));
+        assertEquals(0.5, FlatBonus.scale(50), 1e-9);
+        assertEquals(1.0, FlatBonus.scale(99), 1e-9);
+        assertEquals(1.0, FlatBonus.scale(150), 1e-9, "nothing lifts it past the 99 figure");
+        assertEquals(0.25, FlatBonus.at(0.5, 50), 1e-9);
         assertEquals(1.0, SkillRules.levelGapFactor(30, 30));
         assertTrue(SkillRules.levelGapFactor(5, 60) < 0.2);
         assertTrue(SkillRules.levelGapFactor(60, 40) > 1.5);
