@@ -22,6 +22,8 @@ import net.minecraft.world.phys.BlockHitResult;
  * Ascent gate in the Nether landing takes you back up to the Descent chamber.
  */
 public class DescentGateBlock extends Block {
+    /** Where the Nether landing goes: under the Foundry, inside the Nether's middle band. */
+    public static final BlockPos LANDING = new BlockPos(0, 64, 0);
     private final boolean down;
 
     public DescentGateBlock(boolean down, Properties properties) {
@@ -49,8 +51,7 @@ public class DescentGateBlock extends Block {
             }
             BlockPos landing = town.netherLanding();
             if (landing == null) {
-                // Same x/z as the Foundry, safely inside the Nether's middle band.
-                landing = FoundryBuilder.buildNetherLanding(nether, new BlockPos(0, 64, 0));
+                landing = FoundryBuilder.buildNetherLanding(nether, LANDING);
                 town.recordNetherLanding(landing);
             }
             travel(sp, nether, landing.offset(1, 0, 0));

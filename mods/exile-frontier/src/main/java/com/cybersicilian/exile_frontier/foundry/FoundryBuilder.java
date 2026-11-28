@@ -6,11 +6,13 @@ import java.util.ArrayList;
 import java.util.List;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.registries.Registries;
+import net.minecraft.tags.BlockTags;
 import net.minecraft.resources.ResourceKey;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.world.RandomizableContainer;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.Blocks;
+import net.minecraft.world.level.block.LanternBlock;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.levelgen.Heightmap;
 import net.minecraft.world.level.storage.loot.LootTable;
@@ -50,7 +52,7 @@ public final class FoundryBuilder {
     }
 
     public Layout build() {
-        int surface = Math.max(level.getHeight(Heightmap.Types.MOTION_BLOCKING_NO_LEAVES, 0, 0), level.getSeaLevel());
+        int surface = Math.max(groundAt(0, 0), level.getSeaLevel());
         int upperFloor = Math.min(24, surface - 14);
         int keeperFloor = upperFloor - 28;
         int descentFloor = Math.max(level.getMinBuildHeight() + 8, keeperFloor - 24);
@@ -68,6 +70,21 @@ public final class FoundryBuilder {
 
         return new Layout(new BlockPos(0, upperFloor + 1, -9), new BlockPos(0, keeperFloor + 1, -8),
                 new BlockPos(-6, descentFloor + 1, 0), gate);
+    }
+
+    /** The real ground at a column: the heightmap counts tree trunks and plants, so walk down past them. */
+    private int groundAt(int x, int z) {
+        int y = level.getHeight(Heightmap.Types.MOTION_BLOCKING_NO_LEAVES, x, z);
+        while (y > level.getMinBuildHeight()) {
+            BlockState below = level.getBlockState(new BlockPos(x, y - 1, z));
+            if (below.isAir() || below.is(BlockTags.LOGS) || below.is(BlockTags.LEAVES) || below.canBeReplaced()
+                    || below.is(BlockTags.FLOWERS) || below.is(BlockTags.SAPLINGS)) {
+                y--;
+            } else {
+                break;
+            }
+        }
+        return y - 1;
     }
 
     private void set(int x, int y, int z, BlockState state) {
@@ -89,6 +106,19 @@ public final class FoundryBuilder {
 
     /** A brick gatehouse over the shaft, door to the south. */
     private void gatehouse(int y) {
+        for (int x = -6; x <= 6; x++) {
+            for (int z = -6; z <= 6; z++) {
+                // Clear trees over the plot, and fill down to the ground so it never stands on stilts.
+                for (int dy = 1; dy <= 24; dy++) {
+                    set(x, y + dy, z, Blocks.AIR);
+                }
+                for (int fy = y - 1; fy > level.getMinBuildHeight()
+                        && level.getBlockState(new BlockPos(x, fy, z)).canBeReplaced(); fy--) {
+                    set(x, fy, z, Blocks.STONE_BRICKS);
+                }
+                set(x, y, z, Math.abs(x) == 6 || Math.abs(z) == 6 ? Blocks.STONE_BRICKS : Blocks.BRICKS);
+            }
+        }
         for (int x = -5; x <= 5; x++) {
             for (int z = -5; z <= 5; z++) {
                 set(x, y, z, Blocks.BRICKS);
@@ -128,6 +158,15 @@ public final class FoundryBuilder {
                 set(p[0], floorY + dy, p[1], trim);
             }
             set(p[0], floorY + h, p[1], Blocks.LANTERN.defaultBlockState());
+        }
+        // Hanging lanterns on a grid, so halls read clearly without night vision.
+        BlockState hanging = Blocks.LANTERN.defaultBlockState().setValue(LanternBlock.HANGING, true);
+        for (int x = -r + 2; x <= r - 2; x += 4) {
+            for (int z = -r + 2; z <= r - 2; z += 4) {
+                if (Math.abs(x) > SHAFT + 1 || Math.abs(z) > SHAFT + 1) {
+                    set(x, floorY + h, z, hanging);
+                }
+            }
         }
         Hall hall = new Hall(-r, floorY + 1, -r, r, floorY + h, r);
         halls.add(hall);

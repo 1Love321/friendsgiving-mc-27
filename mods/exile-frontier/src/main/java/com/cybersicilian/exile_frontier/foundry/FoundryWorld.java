@@ -10,6 +10,7 @@ import net.minecraft.core.BlockPos;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.world.entity.MobSpawnType;
+import net.minecraft.world.level.Level;
 import net.neoforged.bus.api.SubscribeEvent;
 import net.neoforged.neoforge.event.server.ServerStartedEvent;
 
@@ -31,6 +32,11 @@ public final class FoundryWorld {
         town.recordFoundry(layout.keeper(), layout.descent());
         seat(overworld, BoundCaptives.ARCHIVIST, layout.archivist());
         seat(overworld, BoundCaptives.MECHANIST, layout.mechanist());
+        // Build the Nether landing now too, so the first trip down doesn't stall and it's there to see.
+        ServerLevel nether = event.getServer().getLevel(Level.NETHER);
+        if (nether != null && town.netherLanding() == null) {
+            town.recordNetherLanding(FoundryBuilder.buildNetherLanding(nether, DescentGateBlock.LANDING));
+        }
     }
 
     private static void seat(ServerLevel level, String rawId, BlockPos at) {
