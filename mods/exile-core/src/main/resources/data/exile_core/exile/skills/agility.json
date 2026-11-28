@@ -1,0 +1,162 @@
+{
+  "skill": "agility",
+  "area": "fight",
+  "trained_by": "Moving well: rolls, climbs, wall runs, and rooftop courses in towns",
+  "stations": "None",
+  "root": {
+    "name": "Agility mastery",
+    "text": "Each rank adds 10% to Agility's flat bonus"
+  },
+  "bonuses": [
+    {
+      "stat": "agility.move_speed",
+      "at99": 0.2,
+      "text": "movement speed"
+    },
+    {
+      "stat": "agility.stamina_cost",
+      "at99": 0.3,
+      "text": "less stamina per move"
+    }
+  ],
+  "unlocks": [
+    {
+      "level": 1,
+      "text": "rolls and ledge climbs"
+    },
+    {
+      "level": 20,
+      "text": "wall runs"
+    },
+    {
+      "level": 30,
+      "text": "slides"
+    },
+    {
+      "level": 40,
+      "text": "chained wall jumps"
+    },
+    {
+      "level": 45,
+      "text": "air dash"
+    },
+    {
+      "level": 60,
+      "text": "moves cost less stamina"
+    },
+    {
+      "level": 99,
+      "text": "a roll cancels all fall damage"
+    }
+  ],
+  "branches": [
+    {
+      "id": "runner",
+      "name": "Runner",
+      "nodes": [
+        {
+          "id": "long_stride",
+          "name": "Long Stride",
+          "text": "sprinting costs less stamina",
+          "level": 15
+        },
+        {
+          "id": "second_wind",
+          "name": "Second Wind",
+          "text": "stamina returns faster after a stop",
+          "level": 30
+        },
+        {
+          "id": "sprinter",
+          "name": "Sprinter",
+          "text": "sprint 10% faster",
+          "level": 50
+        },
+        {
+          "id": "featherfall",
+          "name": "Featherfall",
+          "text": "half fall damage",
+          "level": 70
+        },
+        {
+          "id": "windrunner",
+          "name": "Windrunner",
+          "text": "air dashes cost no stamina while you sprint",
+          "level": 90
+        }
+      ]
+    },
+    {
+      "id": "climber",
+      "name": "Climber",
+      "nodes": [
+        {
+          "id": "grip",
+          "name": "Grip",
+          "text": "hang on ledges longer",
+          "level": 15
+        },
+        {
+          "id": "chimney",
+          "name": "Chimney",
+          "text": "climb between two walls",
+          "level": 30
+        },
+        {
+          "id": "ledge_hang",
+          "name": "Ledge Hang",
+          "text": "hang without stamina",
+          "level": 50
+        },
+        {
+          "id": "spider",
+          "name": "Spider",
+          "text": "climb vines and chains quickly",
+          "level": 70
+        },
+        {
+          "id": "mountaineer",
+          "name": "Mountaineer",
+          "text": "climb any natural stone face",
+          "level": 90
+        }
+      ]
+    },
+    {
+      "id": "acrobat",
+      "name": "Acrobat",
+      "nodes": [
+        {
+          "id": "tuck_roll",
+          "name": "Tuck Roll",
+          "text": "rolls cost less",
+          "level": 15
+        },
+        {
+          "id": "wall_kick",
+          "name": "Wall Kick",
+          "text": "one more wall jump in a chain",
+          "level": 30
+        },
+        {
+          "id": "air_dash",
+          "name": "Air Dash+",
+          "text": "one more air dash",
+          "level": 50
+        },
+        {
+          "id": "flip",
+          "name": "Flip",
+          "text": "a dodge with a brief window of no damage",
+          "level": 70
+        },
+        {
+          "id": "ghost_step",
+          "name": "Ghost Step",
+          "text": "dash through enemies",
+          "level": 90
+        }
+      ]
+    }
+  ]
+}

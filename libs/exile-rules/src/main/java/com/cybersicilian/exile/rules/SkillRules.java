@@ -18,7 +18,21 @@ public final class SkillRules {
     public static final double LEVEL_GAP_MIN = 0.1;
     public static final double LEVEL_GAP_MAX = 2.0;
 
+    /** Felling pays per tree, not per log: XP grows with the square root of its logs and stops at this many logs' worth. */
+    public static final int FELLING_XP_LOG_CAP = 400;
+
     private SkillRules() {}
+
+    /**
+     * Logging XP for felling one whole tree of {@code logs} logs, given the XP of a single log. A sapling-sized tree
+     * pays about one log's XP per log; a giant redwood of thousands of logs pays at most sqrt(cap) x 4 logs' worth, so
+     * one tree never levels the skill.
+     */
+    public static double fellingXp(int logs, double xpPerLog) {
+        if (logs <= 0 || xpPerLog <= 0) return 0;
+        int counted = Math.min(logs, FELLING_XP_LOG_CAP);
+        return xpPerLog * (counted <= 16 ? counted : 16 + 4 * (Math.sqrt(counted) - 4));
+    }
 
     /** The grid ring cap a skill's base level gives at its stations (3 to 6). Boosts never raise it. */
     public static int ringCap(int baseLevel) {

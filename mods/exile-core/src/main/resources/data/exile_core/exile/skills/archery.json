@@ -1,0 +1,138 @@
+{
+  "skill": "archery",
+  "area": "fight",
+  "trained_by": "Bows and crossbows",
+  "stations": "None",
+  "root": {
+    "name": "Archery mastery",
+    "text": "Each rank adds 10% to Archery's flat bonus"
+  },
+  "bonuses": [
+    {
+      "stat": "archery.damage",
+      "at99": 0.5,
+      "text": "bow damage"
+    },
+    {
+      "stat": "archery.draw_speed",
+      "at99": 0.3,
+      "text": "draw speed"
+    }
+  ],
+  "unlocks": [
+    {
+      "level": 1,
+      "text": "Draw speed, accuracy and multishot rise with level"
+    }
+  ],
+  "branches": [
+    {
+      "id": "marksman",
+      "name": "Marksman",
+      "nodes": [
+        {
+          "id": "steady_aim",
+          "name": "Steady Aim",
+          "text": "less sway",
+          "level": 15
+        },
+        {
+          "id": "weak_spot",
+          "name": "Weak Spot",
+          "text": "headshots crit",
+          "level": 30
+        },
+        {
+          "id": "long_shot",
+          "name": "Long Shot",
+          "text": "more range",
+          "level": 50
+        },
+        {
+          "id": "piercing",
+          "name": "Piercing",
+          "text": "arrows pierce one",
+          "level": 70
+        },
+        {
+          "id": "deadeye",
+          "name": "Deadeye",
+          "text": "time slows while fully drawn",
+          "level": 90
+        }
+      ]
+    },
+    {
+      "id": "volley",
+      "name": "Volley",
+      "nodes": [
+        {
+          "id": "quick_draw",
+          "name": "Quick Draw",
+          "text": "",
+          "level": 15
+        },
+        {
+          "id": "split_shot",
+          "name": "Split Shot",
+          "text": "one more arrow",
+          "level": 30
+        },
+        {
+          "id": "rain",
+          "name": "Rain",
+          "text": "arrows fired upward fall as a volley",
+          "level": 50
+        },
+        {
+          "id": "barrage",
+          "name": "Barrage",
+          "text": "hold to fire repeatedly",
+          "level": 70
+        },
+        {
+          "id": "stormfront",
+          "name": "Stormfront",
+          "text": "Rain covers twice the area",
+          "level": 90
+        }
+      ]
+    },
+    {
+      "id": "trapper",
+      "name": "Trapper",
+      "nodes": [
+        {
+          "id": "snare_arrows",
+          "name": "Snare Arrows",
+          "text": "slow on hit",
+          "level": 15
+        },
+        {
+          "id": "tripwire",
+          "name": "Tripwire",
+          "text": "craft tripwire traps",
+          "level": 30
+        },
+        {
+          "id": "smoke_arrow",
+          "name": "Smoke Arrow",
+          "text": "",
+          "level": 50
+        },
+        {
+          "id": "net_arrow",
+          "name": "Net Arrow",
+          "text": "grounds flyers",
+          "level": 70
+        },
+        {
+          "id": "hunter_s_mark",
+          "name": "Hunter's Mark",
+          "text": "marked targets take more from your whole group",
+          "level": 90
+        }
+      ]
+    }
+  ]
+}

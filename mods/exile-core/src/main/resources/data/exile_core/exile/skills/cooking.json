@@ -1,0 +1,162 @@
+{
+  "skill": "cooking",
+  "area": "make",
+  "trained_by": "Cooking dishes at any kitchen, by hand or on Create",
+  "stations": "Kitchen stations",
+  "root": {
+    "name": "Cooking mastery",
+    "text": "Each rank adds 10% to Cooking's flat bonus"
+  },
+  "bonuses": [
+    {
+      "stat": "cooking.quality",
+      "at99": 2,
+      "text": "quality grades on dishes"
+    },
+    {
+      "stat": "cooking.waste",
+      "at99": 0.3,
+      "text": "less waste"
+    }
+  ],
+  "unlocks": [
+    {
+      "level": 1,
+      "text": "campfire cooking"
+    },
+    {
+      "level": 10,
+      "text": "one quality grade better from the same ingredients"
+    },
+    {
+      "level": 20,
+      "text": "ring 4"
+    },
+    {
+      "level": 45,
+      "text": "ring 5"
+    },
+    {
+      "level": 60,
+      "text": "buffs from dishes last longer"
+    },
+    {
+      "level": 70,
+      "text": "ring 6"
+    },
+    {
+      "level": 99,
+      "text": "a chance of a perfect dish (full nutrients, no waste)"
+    }
+  ],
+  "branches": [
+    {
+      "id": "hearth",
+      "name": "Hearth",
+      "nodes": [
+        {
+          "id": "knife_work",
+          "name": "Knife Work",
+          "text": "20% less prep waste",
+          "level": 15
+        },
+        {
+          "id": "seasoning",
+          "name": "Seasoning",
+          "text": "spiced dishes score better on balance",
+          "level": 30
+        },
+        {
+          "id": "signature_dish",
+          "name": "Signature Dish",
+          "text": "pick one dish; it's always one grade better",
+          "level": 50
+        },
+        {
+          "id": "remedy_cook",
+          "name": "Remedy Cook",
+          "text": "healing dishes heal limbs faster",
+          "level": 70
+        },
+        {
+          "id": "master_chef",
+          "name": "Master Chef",
+          "text": "dish boosts go one level higher",
+          "level": 90
+        }
+      ]
+    },
+    {
+      "id": "cellar",
+      "name": "Cellar",
+      "nodes": [
+        {
+          "id": "salt_hand",
+          "name": "Salt Hand",
+          "text": "salting makes food last 4 times as long, not 3",
+          "level": 15
+        },
+        {
+          "id": "root_cellar",
+          "name": "Root Cellar",
+          "text": "food ages at 40% in a cellar, not 50%",
+          "level": 30
+        },
+        {
+          "id": "brewer",
+          "name": "Brewer",
+          "text": "fermenting runs twice as fast (vinegar, mead)",
+          "level": 50
+        },
+        {
+          "id": "canner",
+          "name": "Canner",
+          "text": "cans take less tin",
+          "level": 70
+        },
+        {
+          "id": "larder_lord",
+          "name": "Larder Lord",
+          "text": "food in your storehouse never passes Good",
+          "level": 90
+        }
+      ]
+    },
+    {
+      "id": "feast",
+      "name": "Feast",
+      "nodes": [
+        {
+          "id": "hearty",
+          "name": "Hearty",
+          "text": "dishes give 5% more calories",
+          "level": 15
+        },
+        {
+          "id": "big_pot",
+          "name": "Big Pot",
+          "text": "one pot serves four",
+          "level": 30
+        },
+        {
+          "id": "tavern_fare",
+          "name": "Tavern Fare",
+          "text": "meals sell to townsfolk for more",
+          "level": 50
+        },
+        {
+          "id": "banquet",
+          "name": "Banquet",
+          "text": "a shared meal counts as variety for everyone who eats",
+          "level": 70
+        },
+        {
+          "id": "feastmaker",
+          "name": "Feastmaker",
+          "text": "a feast raises everyone's home multiplier 10% for a day",
+          "level": 90
+        }
+      ]
+    }
+  ]
+}
