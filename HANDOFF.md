@@ -44,8 +44,7 @@ Prior work and decisions also sit in Ian's Engineering Journal (Composite), jour
 ## Current state — 2026-11-28
 
 The repo was restructured on `user/Ian` from the old Forge 26.3 starter into the layout above. The rules library
-(`libs/exile-rules`) is written and its tests pass (33). Exile Core's first slice (#5) is written but not yet compiled,
-because this cloud session cannot reach maven.neoforged.net (#2): player data as an attachment, vanilla XP removed,
+(`libs/exile-rules`) is written and its 28 tests pass. Exile Core's first slice (#5) compiles and a dev server reaches Done on Ian's Mac (3694b4f). It has not been played in a client yet: player data as an attachment, vanilla XP removed,
 block-break and combat XP through one award path (meals x home multiplier, no calories means no XP), calorie
 metabolism driving the hunger bar, food/furniture/skill-XP data tables with vanilla samples, the room scanner on a
 real level, GUI scale 3 on first launch, `/exile stats` and `/exile scanroom`, and the `api` package (RoomSummary, StockpileAccess, JudgeService).
@@ -59,7 +58,7 @@ Engineering Journal page "Friendsgiving 2027 design log" (a copy is in `docs/jou
 ## Triage
 
 Agents:
-- #5 large: Exile Core first slice (code written at e969801, awaiting its first compile on the Mac); done when skill XP rises with the meal x home multiplier in a dev world.
+- #5 large: Exile Core first slice (compiles and loads at 3694b4f; needs an in-game check); done when skill XP rises with the meal x home multiplier in a dev world.
 - #4 medium: first wave of mods in `pack/`; done when the exported .mrpack launches.
 - #6 large: Exile Tinkers first slice; done when the bridge maps an Apotheosis enchantment to a Tinkers modifier in game.
 - #7 medium: the ore data pack; done when vanilla and mod ores are placed only by it.
