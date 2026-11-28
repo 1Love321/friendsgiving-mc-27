@@ -103,6 +103,7 @@ the pack ships as a packwiz export (`cd pack && packwiz modrinth export`). Serve
 - #19 Exile Core: combat skills, Agility, bestiary, map, body parts, sickness, implants
 - #20 Exile Core: crafting overhaul
 - #24-#29 Exile Commons: server playtest, townsperson entity, market screen, Core wiring, Charter and data, links between towns
+- #60 Exile Commons: room pictures for Jev (client renders on close calls; glue uncompiled, Jev image support unconfirmed)
 - #30 Vehicles; #31 One-mod rule as pack tests; #32 UI kit and resource pack
 - #35 Units: one energy, power and fluid system
 - #36 Shaders and performance stack
@@ -140,6 +141,7 @@ the pack ships as a packwiz export (`cd pack && packwiz modrinth export`). Serve
 - 2026-11-28: no menus, every interface is an in-world surface (#38); Oritech forked into mods/oritech (#8); second wave of mods approved, Modonomicon dropped for no-menus (#39).
 - 2026-11-28: Exile Commons owns the one townsperson entity, settlement ledger, relationships, refusals, the four coins (exile_commons:copper_coin...platinum_coin) and chunk keeping; Frontier supplies specialist definitions as data. Jev is used only for close-call room typing, cached, about 50 calls a day.
 - 2026-11-28: redundancy audit (#49): one room scanner, RoomSummary, JudgeService and StockpileAccess (Core; the first two in exile-rules); townsfolk are one Commons entity (Frontier's specialists are data on it, one dawn arrival check, #25); trading over shop counters, no merchant screen (#26); Waystones folded into Commons' Transport as rideable coach stops, no teleport (#29); Commons dropped its own copies of the shared types; a second machine may run the same recipe faster, never a different recipe for the same output.
+- 2026-11-28: Jev's room judging also gets up to 3 pictures from a player's client standing in the room (#60); pictures can only choose among types the blocks support, are never kept, and players can turn it off.
 - Detailed design decisions are in the plan doc's "Open questions and decisions".
 
 ## Deltas
