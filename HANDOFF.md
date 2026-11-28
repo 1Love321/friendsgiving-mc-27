@@ -48,7 +48,7 @@ The repo was restructured on `user/Ian` from the old Forge 26.3 starter into the
 because this cloud session cannot reach maven.neoforged.net (#2): player data as an attachment, vanilla XP removed,
 block-break and combat XP through one award path (meals x home multiplier, no calories means no XP), calorie
 metabolism driving the hunger bar, food/furniture/skill-XP data tables with vanilla samples, the room scanner on a
-real level, `/exile stats` and `/exile scanroom`, and the `api` package (RoomSummary, StockpileAccess, JudgeService).
+real level, GUI scale 3 on first launch, `/exile stats` and `/exile scanroom`, and the `api` package (RoomSummary, StockpileAccess, JudgeService).
 Exile Tinkers is still the bare template. No dev instance exists yet (#3). The pack manifest and ore data pack are
 empty skeletons. The design lives in two Claude Docs: the pack plan (what is in the pack) and the design bible
 (https://claude.ai/artifact/Ujt8iJHEGp1DKJyh1uttep: the progression map in twelve acts, the numbers, the one-mod rule
@@ -94,6 +94,8 @@ the pack ships as a packwiz export (`cd pack && packwiz modrinth export`). Serve
 - #19 Exile Core: combat skills, Agility, bestiary, map, body parts, sickness, implants
 - #20 Exile Core: crafting overhaul
 - #30 Vehicles; #31 One-mod rule as pack tests; #32 UI kit and resource pack
+- #35 Units: one energy, power and fluid system
+- #36 Shaders and performance stack
 - #34 Chemistry: one periodic table under alchemy, ores, alloys, soil and pollution
 
 ## Known issues and gotchas
@@ -112,6 +114,7 @@ the pack ships as a packwiz export (`cd pack && packwiz modrinth export`). Serve
 - 2026-11-28: no vanilla XP, blocks only in stockpiles, finite world before Act 7, inventory grows by act (#16).
 - 2026-11-28: Oritech (open source, NeoForge 1.21.1) is forked privately and reshaped to the pack's rules rather than written from scratch (#8).
 - 2026-11-28: alchemy is chemistry on one periodic table (ChemLib, six fantasy elements); Alchemistry's machines cut (#34).
+- 2026-11-28: one unit system (J, W, mB, °C, Cal) with fixed conversions (#35); GUI scale 3 set once on first launch by Exile Core; Sodium plus Iris with a light shader pack and a measured fps budget (#36).
 - Detailed design decisions are in the plan doc's "Open questions and decisions".
 
 ## Deltas

@@ -1,5 +1,6 @@
 package com.cybersicilian.exile_core;
 
+import com.cybersicilian.exile_core.client.ExileClient;
 import com.cybersicilian.exile_core.command.ExileCommand;
 import com.cybersicilian.exile_core.data.ExileAttachments;
 import com.cybersicilian.exile_core.data.FoodTable;
@@ -11,7 +12,9 @@ import com.cybersicilian.exile_core.event.WorkEvents;
 import com.mojang.logging.LogUtils;
 import net.neoforged.bus.api.IEventBus;
 import net.neoforged.fml.ModContainer;
+import net.neoforged.api.distmarker.Dist;
 import net.neoforged.fml.common.Mod;
+import net.neoforged.fml.loading.FMLEnvironment;
 import net.neoforged.neoforge.common.NeoForge;
 import net.neoforged.neoforge.event.AddReloadListenerEvent;
 import net.neoforged.neoforge.event.RegisterCommandsEvent;
@@ -28,6 +31,7 @@ public final class ExileCore {
 
     public ExileCore(IEventBus modBus, ModContainer container) {
         ExileAttachments.TYPES.register(modBus);
+        if (FMLEnvironment.dist == Dist.CLIENT) ExileClient.init(modBus);
 
         IEventBus game = NeoForge.EVENT_BUS;
         game.register(new VanillaXpRemoval());
