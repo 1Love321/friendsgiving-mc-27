@@ -124,7 +124,7 @@ Climate is the band in which a species thrives, given as temperature (cold, cool
 | Species | Region | Act | Gives | Feeds |
 | --- | --- | --- | --- | --- |
 | Crimson and warped fungi | Nether forests | 5 | Caps, stems | Meals (broths); hyphae fibre |
-| Ember pepper (ours) | Crimson forest | 5 | Peppers | Spice; meals (vitamins); heat buff dishes |
+| Ember pepper (ours) | Crimson forest | 5 | Peppers | Spice; meals (vitamins); Warm Belly dishes |
 | Ash wheat (ours) | Basalt deltas, after the Nether rework | 5 | Grain | The Nether's staple; bread for long trips |
 | Hoglin | Nether forests | 5 | Meat, hide, tusk | Meals (protein, fat); a tusk serrated modifier |
 | Strider | Lava seas | 5 | String, meat | Saddles; lava fishing bait |
@@ -156,7 +156,7 @@ Food comes in four tiers (Ian, 28 Nov 2026): raw, campfire, cooked and complex. 
 
 Density multiplies a food's nutrients per calorie. Higher tiers also balance better, because they combine ingredients. Only campfire, cooked and complex foods count as dishes for the meals variety bonus and for variety hearts. A complex dish counts twice towards variety hearts.
 
-Dish buffs (the boosts on the Skills and perks tab) come only from complex dishes. Cooked dishes give a small one at Cooking 60.
+Table effects come from dishes. Every complex dish carries one, and a cooked dish can carry one from Cooking 60. A table effect is a work verb, never a bigger number: Steady Hands (no wobble in the forging game), Green Thumb (replant as you harvest), Taut Line (a fishing line that never snaps), Warm Belly (no chill from weather). The Skills and perks tab lists them.
 
 ### Intermediates
 
@@ -202,7 +202,7 @@ A kitchen is a set of appliances you place next to each other. Touching applianc
 | Spice rack, mortar | Spice mixes; spiced dishes | 5 |
 | Smokehouse | Smoked meats and fish (a small multiblock) | 5 |
 | Create appliances | The millstone, press, mixer and fryer join the kitchen when they touch it, so a Create kitchen can make intermediates automatically | 3 |
-| Resonance cookery | Infused dishes with lasting buffs | 7 |
+| Resonance cookery | Infused dishes whose table effect lasts a whole day | 7 |
 
 **What a complex dish asks of the kitchen.** A complex dish lists the appliances it needs. A meat pie needs a prep table and an oven, and the Cook's Table runs every step from what the kitchen holds: it makes the pastry, stews the filling, assembles the pie and bakes it. Each step takes time and calories, as all crafting does. Missing an appliance, you make each step by hand at its own station.
 
