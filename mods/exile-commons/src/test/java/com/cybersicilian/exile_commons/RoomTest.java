@@ -106,4 +106,16 @@ class RoomTest {
         off.type(mixed, 0);
         assertNotEquals(RoomJudge.Source.JUDGE, off.type(mixed, 0).source());
     }
+
+    @Test
+    void vanillaFurnitureInCoresVocabularyTypesTheWorkRooms() {
+        // What Core's scan reports for vanilla blocks: lectern -> "desk" plus a work block, bookshelf -> "shelf";
+        // anvils and composters have no block entity, so they arrive only as furniture.
+        assertEquals(RoomType.STUDY, RoomTypeRules.classify(
+                room(Map.of("desk", 1, "shelf", 3), Set.of("minecraft:lectern"))).best());
+        assertEquals(RoomType.WORKSHOP, RoomTypeRules.classify(
+                room(Map.of("anvil", 1, "workbench", 1, "tool_rack", 1), Set.of())).best());
+        assertEquals(RoomType.FARMHOUSE, RoomTypeRules.classify(
+                room(Map.of("composter", 1, "trough", 2), Set.of())).best());
+    }
 }

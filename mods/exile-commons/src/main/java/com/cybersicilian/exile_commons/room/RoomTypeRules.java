@@ -31,16 +31,18 @@ public final class RoomTypeRules {
         FURNITURE.put(RoomType.FARMHOUSE, Map.of("composter", 3.0, "trough", 3.0, "seed_storage", 1.0));
         FURNITURE.put(RoomType.STOREHOUSE, Map.of("storage", 1.0, "crate", 1.0));
         FURNITURE.put(RoomType.SHOP, Map.of("counter", 2.0, "display", 2.5, "register", 3.0));
-        FURNITURE.put(RoomType.STUDY, Map.of("lectern", 3.0, "bookshelf", 1.0, "desk", 2.0));
+        // Categories are Exile Core's furniture table vocabulary (data/<ns>/exile/furniture/*.json); Commons adds its
+        // own in data/exile_commons/exile/furniture/commons.json. Work blocks are only blocks with a block entity
+        // (Core's RoomSummaries), so anvils and composters count as furniture, not work blocks.
+        FURNITURE.put(RoomType.STUDY, Map.of("desk", 3.0, "shelf", 1.0));
         FURNITURE.put(RoomType.SHRINE, Map.of("altar", 4.0, "resonance_lamp", 3.0, "candle", 0.5));
         FURNITURE.put(RoomType.CLINIC, Map.of("basin", 3.0, "flask_shelf", 3.0, "bed", 0.75));
         FURNITURE.put(RoomType.GUARDHOUSE, Map.of("weapon_rack", 3.0, "armor_stand", 2.0, "bed", 0.5));
         FURNITURE.put(RoomType.TOWN_HALL, Map.of("meeting_table", 3.0, "banner", 0.5));
 
-        WORK.put(RoomType.WORKSHOP, Map.of("smeltery", 5.0, "anvil", 3.0, "create:mechanical_crafter", 4.0,
+        WORK.put(RoomType.WORKSHOP, Map.of("smeltery", 5.0, "minecraft:crafter", 3.0, "create:mechanical_crafter", 4.0,
                 "create:", 1.5, "tconstruct:", 2.0));
         WORK.put(RoomType.KITCHEN, Map.of("smoker", 4.0, "farmersdelight:stove", 4.0, "farmersdelight:cooking_pot", 3.0));
-        WORK.put(RoomType.FARMHOUSE, Map.of("composter", 3.0));
         WORK.put(RoomType.STOREHOUSE, Map.of("exile_core:stockpile", 4.0, "exile_core:storehouse", 4.0));
         WORK.put(RoomType.STUDY, Map.of("lectern", 3.0));
         WORK.put(RoomType.SHRINE, Map.of("resonance", 3.0));
