@@ -485,6 +485,15 @@ The track adds two biomes, one world event and one dungeon. They're placed with 
 
 The Sunken Foundry is the pack's great dungeon and the only door to the Nether (Ian, 28 Nov 2026). Normal Nether portals are disabled: portal frames won't light. The Foundry sits at the world's center, its upper halls open from day one, and the Keeper guards the way down. Past him the lower halls hold harder rooms, loot and the Mechanist, and at the bottom the Descent drops into the reworked Nether. In the story, the old order dug the Foundry to reach the Nether's heat, and the Descent is the shaft they cut. The Nether's own terrain rework belongs to "World and ore generation"; the Foundry, the Descent and the portal lockout are built in Exile Frontier.
 
+**The Foundry's shape (Ian, 28 Nov 2026).** The Sunken Foundry is also the pack's opening. From the top down:
+
+- **The Wake Hall** sits on the surface and is the world spawn. Every player first wakes in a sealed cryopod there, and the glass shatters as they come to. Eleven pods line the walls, and late arrivals share them.
+- **The upper halls** follow, down a spiral stair: the Archive (with the bound Archivist) and the Keeper's Hall.
+- **The Keeper's Seal** plugs the stair until the Keeper falls.
+- **The labyrinth** lies beneath. It is an irregular 3D maze of up to four overlapping layers, joined by level corridors, ladder shafts and long stair galleries that cross over and under other rooms. It holds dead-end vaults behind Cast Locks, and the Descent is in the room farthest from the way in.
+
+The dungeon is built of Foundry stone, the pack's answer to Terraria's dungeon brick. It is blast- and Wither-proof, no vanilla mob spawns on it, and without a strong enough tool it takes about an hour to mine one block. Only a tool from beyond the Foundry (a Nether-side Tinkers material, to be decided) cuts it at a normal rate. Its monsters come only from the Foundry's own spawner (issues #65, #66, #67, #56).
+
 Purifying is tech, not ritual. The Harmonizer is a Create nozzle fed tuned solution through pipes, and it turns Dissonance blocks back as it sprays. Spread is a slow block-tick conversion with a game rule to tune or stop it, so the group can control it on the server.
 
 ## Town folk and housing

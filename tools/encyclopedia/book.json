@@ -58,6 +58,14 @@
       "file": "alchemy.md",
       "title": "Alchemy",
       "subtitle": "Flasks, draughts and coatings, and the cauldron map they are steered on"
+    },
+    {
+      "id": "magic",
+      "tab": "Magic",
+      "tab_id": "b74b89c4-f0f0",
+      "file": "magic.md",
+      "title": "Magic",
+      "subtitle": "Wands, staves, tomes, constructs and the accessories that give magic its verbs"
     }
   ],
   "plates": [

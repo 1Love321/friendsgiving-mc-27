@@ -11,7 +11,7 @@ Terraria has one kind of potion for everything. We split the same effects across
 | Flasks (Exile Core, already planned) | Healing, mana, and combat boosts during a fight | Charges, refilled by kills, as in Path of Exile | Five flask slots on the belt |
 | Draughts | Utility, senses, movement and the environment, for minutes at a time | One drink, 3 to 8 minutes | Tolerance: up to 3 draughts at once, 4 at Alchemy 60 |
 | Coatings | A weapon effect for a number of hits | Rubbed on a blade, head or arrows | One coating per weapon |
-| Dishes (food, not alchemy) | Skill boosts, nutrition | Eaten | The stomach |
+| Dishes (food, not alchemy) | Table effects, nutrition | Eaten | The stomach |
 
 Effects that already belong to another system are merged there instead of added:
 
@@ -125,18 +125,18 @@ Each row is one Terraria effect and our counterpart. The counterpart column is f
 | Mana potions (four tiers) | Mana flask (four tiers) | Restores mana | Nightlace, chime lily | 2, 4, 6, 8 |
 | Restoration potion | Twin flask | Heals and restores mana, less of each | Sunwort, Nightlace | 4 |
 | Potion sickness | Flask charges | Flasks refill from kills, so healing can't be spammed |  | 0 |
-| Wrath | Fury property | +10% damage while active | Ember pepper | 2 |
-| Rage | Keen property | +10% crit chance | Coffee beans, Flickerroot | 2 |
-| Ironskin | Iron property | +armour | Quicklime, armadillo scutes | 1 |
-| Endurance | Steadfast property | 10% less damage taken | Frostspine, deer sinew | 4 |
+| Wrath | Fury property | Your attacks can't be interrupted | Ember pepper | 2 |
+| Rage | Keen property | Weak points glow on every foe you see | Coffee beans, Flickerroot | 2 |
+| Ironskin | Iron property | Absorbs the next hit that would break a limb | Quicklime, armadillo scutes | 1 |
+| Endurance | Steadfast property | No knockback or stagger | Frostspine, deer sinew | 4 |
 | Regeneration | Mending property | Health regenerates while active | Sunwort, honey | 1 |
-| Lifeforce | Vigor property | +20% max health while active | Truffle, Sunwort | 5 |
-| Magic Power | Arcane property | +spell power | Chime lily | 3 |
-| Mana Regeneration | Flow property | Faster mana regeneration | Nightlace, starmoss | 3 |
-| Archery | Fletch property | Faster arrows, more archery damage | Chicken feathers, Rainleaf | 1 |
-| Ammo Reservation | Thrift property | 20% chance not to use an arrow | Rainleaf, reed | 2 |
-| Summoning | Legion property | One more summon (Iron's Spells, Ars Nouveau) | Sculk bloom | 6 |
-| Titan | Heft property | More knockback | Goat horn, Frostspine | 3 |
+| Lifeforce | Vigor property | Fight on a broken limb without its penalty | Truffle, Sunwort | 5 |
+| Magic Power | Arcane property | Casts are instant | Chime lily | 3 |
+| Mana Regeneration | Flow property | Kills refund mana | Nightlace, starmoss | 3 |
+| Archery | Fletch property | Arrows fly flat, with no drop | Chicken feathers, Rainleaf | 1 |
+| Ammo Reservation | Thrift property | Arrows that hit return to the quiver | Rainleaf, reed | 2 |
+| Summoning | Legion property | Broken constructs fight on for a few seconds before they rewind | Sculk bloom | 6 |
+| Titan | Heft property | Knocks foes into walls, stunning them | Goat horn, Frostspine | 3 |
 | Thorns | Bramble property | Attackers take damage | Cactus, bramble berries | 1 |
 | Inferno | Smolder property | Nearby enemies catch fire | Cinderbloom, lava eel fire oil | 5 |
 
@@ -144,15 +144,15 @@ Each row is one Terraria effect and our counterpart. The counterpart column is f
 
 | Terraria effect | Ours | What it does | Key ingredients | Act |
 | --- | --- | --- | --- | --- |
-| Swiftness | Hare's draught | +25% movement speed | Sunwort, rabbit foot | 0 |
+| Swiftness | Hare's draught | Sprint without spending stamina | Sunwort, rabbit foot | 0 |
 | Featherfall | Thistledown draught | Slow fall | Sunwort, chicken feathers | 0 |
 | Night Owl | Owl-eye draught | Night vision | Nightlace, glow berries | 1 |
 | Shine | Lantern draught | You glow, lighting the way | Flickerroot, glow ink | 1 |
 | Spelunker | Prospector's draught | Mining's vein sense reaches 20 blocks and shows through stone | Flickerroot, crater beetle shell | 1 |
 | Hunter | Tracker's draught | Shows creatures nearby, with their bestiary stage | Nightlace, blind cave fish eye | 2 |
 | Dangersense | Wary draught | Traps, gas pockets and unstable ground glow | Gravebell, starmoss | 2 |
-| Mining | Quarry draught | +25% digging speed | Flickerroot, quicklime | 1 |
-| Builder | Mason's draught | Longer reach and faster block placement | Sunwort, bone ash | 1 |
+| Mining | Quarry draught | Break blocks one tier above your tool | Flickerroot, quicklime | 1 |
+| Builder | Mason's draught | Place blocks in mid-air, with nothing beside them | Sunwort, bone ash | 1 |
 | Gills | Kelp draught | Breathe underwater | Rainleaf, kelp | 0 |
 | Flipper | Otter draught | Swim fast | Rainleaf, salmon roe | 1 |
 | Water Walking | Strider's draught | Walk on water | Rainleaf, eel slime | 2 |
@@ -160,13 +160,13 @@ Each row is one Terraria effect and our counterpart. The counterpart column is f
 | Warmth | Hearthblood draught | Resistance to cold; adds to the cold-resistance stat | Frostspine, polar bear fat | 1 |
 | Gravitation | Tensile draught | Flip your gravity at will | Tensium reagent, cogvine | 10 |
 | Invisibility | Veil draught | Invisible to most creatures; armour still shows | Gravebell, glow ink | 3 |
-| Fishing | Angler's draught | +15 fishing power | Rainleaf, earthworm | 0 |
+| Fishing | Angler's draught | See fish shadows under the water | Rainleaf, earthworm | 0 |
 | Sonar | Sounding draught | See what's on the hook before you reel it in | Nightlace, salmon roe | 2 |
-| Crate | Wrecker's draught | More crates | Rainleaf, pearl | 3 |
+| Crate | Wrecker's draught | Crates glow when you're near a wreck | Rainleaf, pearl | 3 |
 | Battle | Lure draught | More creatures spawn near you; good for bestiary study | Gravebell, raw meat | 2 |
 | Calm | Hush draught | Fewer creatures spawn near you | Meadowsweet, Frostspine | 1 |
 | Heartreach | Magnet draught | Pick up items from farther away | Flickerroot, magnetite dust | 1 |
-| Luck potions (three) | Fortune draughts (three) | Raise luck: rarer loot rolls, better crates | Pearls, truffles, four-leaf clover (a Farming mutation) | 3, 5, 8 |
+| Luck potions (three) | Fortune draughts (three) | Reroll a loot drop or a crate: once, twice, then three times by tier | Pearls, truffles, four-leaf clover (a Farming mutation) | 3, 5, 8 |
 | Biome Sight | Survey draught | Shows biome borders, Dissonance spread and climate on the map | Gravebell, lichen | 2 |
 | Recall | Homing draught | Returns you to your claimed home's bed | Nullium trace, Sunwort | 9 |
 | Teleportation | Scatter draught | Teleports you to a random nearby surface | Nullium trace, Flickerroot | 9 |

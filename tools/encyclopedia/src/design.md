@@ -22,7 +22,13 @@ The pack should feel like one mod (Ian, 28 Nov 2026). Aesthetics, cohesion and n
 2. **One look and one voice.** Every screen, texture, name, tooltip and sound follows the style guide. Third-party content is retextured, renamed and re-skinned until it doesn't stand out.
 3. **Everything has a place.** Every item, block, machine and mob has an act, an input and an output. Orphans are cut.
 
-**Before any mod enters the pack**, it passes a cohesion check: it has an act; it doesn't overlap a row of the audit table below (or it replaces that row's choice); there's a plan to retexture and rename it; and its screens fit the UI kit. Pack tests enforce the parts a machine can check: no item without an act, no recipe without a station, no two items sharing a unified tag, no mob without a bestiary entry, no furniture without a value row, and no screen left on vanilla's default look.
+**4. Verbs, not numbers** (Ian, 28 Nov 2026). Content shouldn't be stat porn. Progression gives new verbs, mechanics, places and automation: something you can now do, build, see or reach. A new tier of anything (a material, a perk, a brew, a dish, a focus) brings a new trait or verb, never only bigger numbers. Numbers grow in exactly two places: each skill level's flat bonus, and the act scaling of monsters and on-band gear in the content spec. Perks, feats, flask and draught properties, table effects and magic accessories are all verbs, as the Skills and perks, Alchemy, Food and Magic tabs show.
+
+**5. Logical completion** (Ian, 28 Nov 2026). A variant we add exists in every family it belongs to. A new wood such as redwood gets every wood block (planks, stairs, slabs, fences, gates, doors, trapdoors, signs, hanging signs, buttons, plates, boats) and every other mod's wood set too: furniture, cabinets, windows and chisel variants. A metal gets every form, a stone its full set, and a food every dish form its family has. A variant we can't complete isn't added. The families are listed under Logical completion, below, and a pack test checks them.
+
+**6. Decor is welcome** (Ian, 28 Nov 2026). Decorative variety is a feature, not clutter. Each material gets a full decorative family (cut, polished, bricks, tiles, pillars, chiseled, mossy and cracked where they fit), because decor feeds room scoring and towns. The redundancy rule is about systems and jobs, not about looks: many ways to make a wall look different is good, two machines that do the same job is not.
+
+**Before any mod enters the pack**, it passes a cohesion check: it has an act; it doesn't overlap a row of the audit table below (or it replaces that row's choice); there's a plan to retexture and rename it; and its screens fit the UI kit. Pack tests enforce the parts a machine can check: no item without an act, no recipe without a station, no two items sharing a unified tag, no mob without a bestiary entry, no furniture without a value row, no screen left on vanilla's default look, and no variant missing a member of its family.
 
 ### Redundancy audit
 
@@ -34,11 +40,11 @@ The pack today, one job per row, with the single choice that stays:
 | Ore processing | Create crushing and washing, Oritech chains, Mekanism's ore multiplication | One chain: Create's steps first, Oritech's later steps extend it | Mekanism's processing is cut |
 | Item transport | Create belts, chutes and funnels; Oritech and Mekanism pipes; AE2 | Create belts, chutes and trains, then AE2 at Act 7 | Item pipes are cut |
 | Fluid transport | Create pipes, Oritech and Mekanism pipes | Create pipes and tanks | Other fluid pipes are cut |
-| Storage | Chests, barrels, vaults, backpacks, drawers, AE2 | Stockpiles and storehouses for blocks; crates and chests, then vaults, then AE2 for items | Drawers mods and separate backpacks are cut; the pack frames are the backpacks |
+| Storage | Chests, barrels, vaults, backpacks, drawers, AE2 | Stockpiles and storehouses for blocks; crates and chests, then vaults, then AE2 for items | Storage Drawers stays as a kind of stockpile, made with Resonium, with compacting drawers and the conversion and void upgrades; other drawer mods and separate backpacks are cut; the pack frames are the backpacks |
 | Crafting | The vanilla grid, crafting-table mods, stations | Skill stations | The grid and crafting-table mods are gone |
 | Automation | Mechanical crafters, Oritech assemblers, AE2 molecular assemblers | One pattern system that all three use | None are cut, but they share patterns and research |
 | Enchanting | Vanilla, Apothic Enchanting, Ars, Create: Enchantment Industry | Apothic Enchanting through the Tinkers bridge, automated by Enchantment Industry | Vanilla enchanting screens are replaced |
-| Magic | Ars Nouveau, Apotheosis, CelesTech, Oritech augments | One Arcana tier: Resonance worked by machines; one implant system | Overlapping spell mods are not added |
+| Magic | Ars Nouveau, Apotheosis, CelesTech, Oritech augments | One magic system: Iron's Spells as the spell engine, cast through Tinkers-built foci (the Magic tab); Resonance worked by machines; one implant system | Overlapping spell mods are not added |
 | Gear | Vanilla, Tinkers, Apotheosis, Oritech and Mekanism tools | Tinkers with Apotheosis | All other gear is removed |
 | Furniture | Handcrafted, Macaw's, Create: Interiors and decor addons | Handcrafted first; Macaw's and Create decor only for pieces Handcrafted lacks | Duplicate pieces are hidden; every piece left has one value row |
 | Block variety | Rechiseled, Chipped, Chisels and Bits | Rechiseled for variants, Chisels and Bits for bits | Chipped is not added |
@@ -55,6 +61,37 @@ The pack today, one job per row, with the single choice that stays:
 | Vehicles | Create contraptions and trains, vehicle mods | One vehicle family (below) | No second vehicle mod |
 
 The audit is redone whenever a mod is added. If a new mod overlaps a row, it either replaces that row's choice or stays out.
+
+### Logical completion: the families
+
+Every variant belongs to one or more families, and gets every member of each (rule 5). Decorative members are part of the family (rule 6).
+
+| Family | Every variant gets | Variants today |
+| --- | --- | --- |
+| Wood | Log, stripped log, wood, stripped wood, planks, stairs, slab, fence, gate, door, trapdoor, sign, hanging sign, button, pressure plate, boat, chest boat, leaves, sapling; Handcrafted and Macaw's furniture, a Farmer's Delight cabinet, Create windows, Rechiseled variants; a Tinkers handle material and a Dynamic Trees species | Vanilla woods; our rubber, date palm and mango; any new wood |
+| Stone | Raw, cobbled, polished, bricks, cracked and mossy bricks, tiles, pillar, chiseled, each with stairs, slab and wall; Rechiseled variants; Create's cut forms | Andesite, granite, diorite, tuff, calcite, deepslate, basalt, blackstone, Create's palette stones, any new stone |
+| Metal | Ore in stone and deepslate, raw, raw block, crushed ore, dust, nugget, ingot, block, sheet, rod, wire, gear, molten fluid, Tinkers material and casts; decor: cut, bricks, tiles, pillar, grate, bars, chain, door, trapdoor, lantern | Copper, tin, zinc, lead, silver, gold, iron, bronze, brass, steel, cast iron, every act alloy |
+| Gem and crystal | Ore, raw gem, cut gem (an Apotheosis socket gem), shard, block, crystal growth where it fits; decor | Quartz, amethyst, Resonium, the echo-bearing gems |
+| Glass and dye | Block and pane in all 16 colours; leaded and framed glass; wool, carpet, concrete, terracotta, candles, beds, banners and cloth in every colour | Every glass, every colourable block, any new dye |
+| Fruit | Raw, dried, jam, juice, pie filling, tart; sapling or bush; a gene line | Every fruit |
+| Meat and fish | Raw, cooked, cured, smoked, jerky or salted, stock; a bestiary drop | Every edible animal |
+| Grain | Grain, flour, dough, bread, porridge, straw | Wheat, rye, barley, rice, ash wheat, starbarley |
+| Milk | Milk, butter, cream, cheese | Cow, goat, sheep, buffalo |
+| Brew | Every finish (Sealed, Splash, Lingering and the rest) | Every flask and draught |
+| Magic school | A wand, a staff, a construct, a sentry and a set of pages | Each Iron's Spells school |
+| Fluid | Bucket, tank display, a finite source rule, an AE2 cell | Every fluid |
+
+**How it is checked.** Exile Core keeps one family manifest (`exile/families`) listing each family's members and every variant. A pack test fails on any variant that lacks a member. Where a third-party mod's set doesn't cover a variant (a Macaw's chair in rubber wood, say), Exile Core's data generation and the art pipeline fill the gap.
+
+**Gaps this audit found (28 Nov 2026):**
+
+- Our new woods (rubber, date palm, mango) have no wood sets yet, in any mod. Each needs art for every member and the furniture, cabinet and window sets.
+- Tin, zinc, lead and silver need the decorative metal family; most mods give only the ingot, nugget and block.
+- Create's palette stones, basalt and blackstone need Rechiseled and furniture counterparts.
+- Each act alloy needs the whole metal family before it is added.
+- Goat, sheep and buffalo milk need butter, cream and cheese.
+- Banana, mango and dates need dried, jam, juice and pie forms.
+- The holy and blood schools have no construct or sentry yet (Magic tab).
 
 ### Ideas from Abiotic Factor, 2026-11-28
 
@@ -213,7 +250,7 @@ As in Abiotic Factor, each kind of weapon has its own skill, so how you fight is
 | Archery | Bows and crossbows | Draw speed, accuracy, multishot |
 | Defense | Taking hits in armor and blocking | Block strength, armor efficiency, knockback resistance |
 
-Gear asks for skill: a weapon above your skill level for its class works but swings slower and misses its special effects, so a new Tinkers part is also a reason to train. Spells train Arcana, and flasks and draughts train Alchemy (Skills and perks and Alchemy tabs). Every combat skill feeds player level and talent points like the rest.
+Gear asks for skill: a weapon above your skill level for its class works but swings slower and misses its special effects, so a new Tinkers part is also a reason to train. Spells train Arcana, and flasks and draughts train Alchemy (Skills and perks and Alchemy tabs). Every combat skill feeds the character level like the rest.
 
 **The bestiary.** A physical book you carry, the Artificer's Bestiary. Its pages fill as you kill and study creatures (a sketching kit from Act 1 lets you study without killing). Each entry reveals more in stages: first the name and a sketch, then habitat and level, then drops, then weaknesses and resistances, then a lore line. How fast entries fill rises with your Exploration level. Every mob from every mod, and every boss from the Terraria-track thread, gets an entry; its data lives in one JSON file per mob, so new mobs only need an entry to join.
 
@@ -327,7 +364,7 @@ The numbers every mod, config and data pack follows. Exile Core reads most of th
 | The four Reach bosses | 5 to 8 minutes | 3 |
 | The Hollow Star | 12 to 15 minutes | 3 or more |
 
-**Player level and talents.** Your player level (1 to 100) rises from combat: kills, maps and bosses. Each level gives one talent point. Milestone skill levels (every tenth) give a perk point for that skill's own perk tree instead (Skills and perks tab, 28 Nov 2026), so fighting builds your character and skilling builds your trades.
+**Character level and perks.** Your character level (1 to 100) rises from every skill, as in Skyrim: each skill level-up gives character XP equal to the new skill level (Ian, 28 Nov 2026). Each character level gives one perk point for any skill's constellation and every tenth level gives a feat, a verb that belongs to no one skill. Skill levels also give flat bonuses to their own work. The Skills and perks tab has the detail and wins on skills.
 
 **Skill XP.** Skills use the RuneScape curve: level 99 takes 13,034,431 XP, and level 92 is about halfway there. Every action's base XP is multiplied by meals × home. Meals range from 0.5 (one food, raw, over and over) to 2.0 (a varied, cooked, balanced diet), and home ranges from 1.0 (no valid room) to 3.0 (a large, varied, well-lit home with top-tier furniture). The whole multiplier runs from 0.5× to 6×. Base XP is set so a focused player at about 3× reaches level 60 in a main skill around Act 6 and level 99 near the finale.
 
@@ -361,7 +398,7 @@ Placeable blocks take real space, as in Eco. Chests, barrels, shulker boxes, bac
 - **Stockpiles.** A marked floor area where blocks stack as real blocks, a few high. Small stockpiles come at Act 0, and bigger and taller ones come with Construction levels.
 - **Storehouses.** Multiblock warehouses from Act 3 that hold blocks densely, but still take up floor space in proportion to what they hold.
 
-AE2 and Create reach blocks only through a stockpile or storehouse: an AE2 storage bus or a Create funnel on one. AE2 still indexes and autocrafts blocks, but they always sit somewhere in the world. This is the villages thread's proposal, and we keep it.
+AE2 and Create reach blocks only through a stockpile or storehouse: an AE2 storage bus or a Create funnel on one. AE2 still indexes and autocrafts blocks, but they always sit somewhere in the world. This is the villages thread's proposal, and we keep it, with two additions from Ian (28 Nov 2026). Drawers count as stockpiles: Storage Drawers holds blocks densely, and every drawer needs Resonium to make, which gates the space it saves, so drawers arrive at Act 3 with refined Resonium. Compacting drawers, the conversion upgrade and the void upgrade are allowed. And from Act 7, Resonium-tuned AE2 cells can hold blocks too.
 
 **Storage grows with the acts.** Each step lets you hold more and reach it from further away. Blocks are always in the world somewhere.
 
@@ -371,7 +408,7 @@ AE2 and Create reach blocks only through a stockpile or storehouse: an AE2 stora
 | 1 | Bigger stockpiles, 3 high (Construction) | Iron-bound chests | 6 blocks |
 | 3 | Storehouse multiblocks; Create funnels and belts on stockpiles | Create vaults | 10 blocks, and anything on the same storehouse |
 | 4 to 5 | Create logistics (packagers, frogports) between storehouses | Create logistics | Any storehouse linked to the station |
-| 7 | AE2 storage buses on stockpiles and storehouses | AE2 drives and cells | The whole AE2 network, from a linked station |
+| 7 | AE2 storage buses on stockpiles and storehouses | AE2 drives and cells; Resonium cells hold blocks | The whole AE2 network, from a linked station |
 | 9 | Dimensional storehouses (space tier), still holding real blocks | AE2 quantum links | Across dimensions |
 
 ### Crafting
