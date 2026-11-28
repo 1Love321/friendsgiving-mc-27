@@ -230,6 +230,12 @@ Saplings follow GregTech-style squares: the largest filled square of 1, 3, 5 or 
 planting grows an elder. Squares of 5 or more grow slowly and ignore bone meal. Logging XP for a giant tree scales
 per tree, not per log (Exile Core). Textures are stand-ins until the art pass.
 
+**Logical completion (Ian, #88).** A new wood gets every wood block. Exile Wilderness registers the whole vanilla
+family for redwood, with its own wood type: logs, wood, stripped, planks, stairs, slab, fence, gate, door, trapdoor,
+pressure plate, button, signs, hanging signs, boat and chest boat. Every other mod's wood family (Quark,
+Supplementaries, Macaw's, Handcrafted, Farmer's Delight, Create and the rest) comes from Every Compat, which
+generates them from our planks and log. New stone families need a generator of our own (#88).
+
 ## How we look at it
 
 `mods/exile-lens` is a dev-only client mod (not in the pack). With the worldgen stack on its runtime classpath,

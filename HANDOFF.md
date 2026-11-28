@@ -129,6 +129,7 @@ the pack ships as a packwiz export (`cd pack && packwiz modrinth export`). Serve
 - #44 World gen: villages rebuilt for Exile Commons
 - #45 Lore books: logged in the Ledger, treatises raise skills
 - #71 Redwoods: compile, tune, textures, per-tree Logging XP
+- #88 Logical completion: full block families (Every Compat for wood, our generator for stone)
 - #34 Chemistry: one periodic table under alchemy, ores, alloys, soil and pollution
 - #52 Materials: one table, alloy recipes, heat ladder and processing chain
 - #54 Bees and genetics: one genome for bees, crops, trees and livestock
@@ -163,6 +164,7 @@ the pack ships as a packwiz export (`cd pack && packwiz modrinth export`). Serve
 - 2026-11-28: redundancy audit (#49): one room scanner, RoomSummary, JudgeService and StockpileAccess (Core; the first two in exile-rules); townsfolk are one Commons entity (Frontier's specialists are data on it, one dawn arrival check, #25); trading over shop counters, no merchant screen (#26); Waystones folded into Commons' Transport as rideable coach stops, no teleport (#29); Commons dropped its own copies of the shared types; a second machine may run the same recipe faster, never a different recipe for the same output.
 - 2026-11-28: Jev's room judging also gets up to 3 pictures from a player's client standing in the room (#60); capture is automatic and unseen (Ian): read from the game render after the world pass, before hand/HUD; never stored; only choose among types the blocks support; README has one privacy line. Jev accepts images (Ian).
 - 2026-11-28: world generation is judged by eye first (Ian: make it pretty before adding more); every worldgen change lands with an Exile Lens tour. Stack: Tectonic + Lithostitched, Terralith, TerraBlender, Incendium + Amplified Nether, Nullscape, YUNG's set, Create: Let The Adventure Begin. Out: When Dungeons Arise and village packs (second style, licences, room rules). Vanilla villages are replaced by Commons-ready pools, not reskinned. Lore books are logged in the Ledger; treatises raise a skill one level once (#45). Exile Core's jar carries the data packs as built-in, always-on packs instead of a loader mod (agreed with the plan thread, #7).
+- 2026-11-28: logical completion (Ian): a new material gets its full block family. Wood: the vanilla set in our mod, other mods' families via Every Compat (data-driven, no per-mod work). Stone: our own generator (#88).
 - Detailed design decisions are in the plan doc's "Open questions and decisions".
 
 ## Deltas

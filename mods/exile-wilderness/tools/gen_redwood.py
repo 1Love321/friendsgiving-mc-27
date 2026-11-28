@@ -27,7 +27,13 @@ TEX = {
     "trapdoor": "minecraft:block/mangrove_trapdoor",
     "heartwood": "minecraft:block/stripped_dark_oak_log",
     "heartwood_top": "minecraft:block/stripped_dark_oak_log_top",
+    "sign_item": "minecraft:item/mangrove_sign",
+    "hanging_sign_item": "minecraft:item/mangrove_hanging_sign",
+    "boat_item": "minecraft:item/mangrove_boat",
+    "chest_boat_item": "minecraft:item/mangrove_chest_boat",
 }
+# Entity textures (sign, hanging sign, hanging sign GUI, boat, chest boat) are not models: they are files at fixed
+# paths, so tools/stand_in_textures.py copies vanilla mangrove ones into place until the art batch replaces them.
 
 # Worldgen trees: name -> (trunk width, min height, max height, hollow chance, placement)
 TREES = {
@@ -50,7 +56,7 @@ def b(name):
 
 
 def model(name, parent, textures, extra=None):
-    m = {"parent": parent, "textures": textures}
+    m = {"parent": parent, "textures": textures} if parent else {"textures": textures}
     if extra:
         m.update(extra)
     w(f"assets/{NS}/models/block/{name}.json", m)
@@ -286,7 +292,13 @@ w(f"data/{NS}/loot_table/chests/elder_redwood_cellar.json", {"type": "minecraft:
 
 
 # Tags
+TAGS = {}
+
+
 def tag(kind, path, values):
+    # Several sections add to the same tag (mineable/axe), so values accumulate across calls.
+    values = TAGS.setdefault((kind, path), []) + [x for x in values if x not in TAGS.get((kind, path), [])]
+    TAGS[(kind, path)] = values
     w(f"data/{path.split(':')[0]}/tags/{kind}/{path.split(':')[1]}.json", {"replace": False, "values": values})
 
 
@@ -330,9 +342,80 @@ shaped(G, ["#W#", "#W#"], {"W": {"item": f"{NS}:{P}"}, "#": {"item": "minecraft:
 shaped(D, ["##", "##", "##"], pl, D, 3)
 shaped(T, ["###", "###"], pl, T, 2)
 
+# The rest of the vanilla wood family (logical completion: every wood block has a redwood variant).
+PP = f"{W}_pressure_plate"
+model(PP, "minecraft:block/pressure_plate_up", {"texture": TEX["planks"]})
+model(PP + "_down", "minecraft:block/pressure_plate_down", {"texture": TEX["planks"]})
+states(PP, {"variants": {"powered=false": v(PP), "powered=true": v(PP + "_down")}})
+item_from_block(PP)
+LANG[PP] = "Redwood pressure plate"
+
+BU = f"{W}_button"
+model(BU, "minecraft:block/button", {"texture": TEX["planks"]})
+model(BU + "_pressed", "minecraft:block/button_pressed", {"texture": TEX["planks"]})
+model(BU + "_inventory", "minecraft:block/button_inventory", {"texture": TEX["planks"]})
+bv = {}
+for face, fx in (("floor", 0), ("wall", 90), ("ceiling", 180)):
+    for facing, fy in (("north", 0), ("east", 90), ("south", 180), ("west", 270)):
+        for powered in ("false", "true"):
+            y = (fy + 180) % 360 if face == "ceiling" else fy
+            bv[f"face={face},facing={facing},powered={powered}"] = v(BU + ("_pressed" if powered == "true" else ""),
+                                                                     x=fx, y=y, uvlock=face == "wall")
+states(BU, {"variants": bv})
+item_from_block(BU, BU + "_inventory")
+LANG[BU] = "Redwood button"
+
+# Signs: the block models only carry the particle texture; the sign itself is drawn by the vanilla renderer.
+SG, WSG = f"{W}_sign", f"{W}_wall_sign"
+HS, WHS = f"{W}_hanging_sign", f"{W}_wall_hanging_sign"
+model(SG, None, {"particle": TEX["planks"]})
+model(HS, None, {"particle": TEX["stripped_log"]})
+for n, m in ((SG, SG), (WSG, SG), (HS, HS), (WHS, HS)):
+    states(n, {"variants": {"": v(m)}})
+item_generated(SG, TEX["sign_item"])
+item_generated(HS, TEX["hanging_sign_item"])
+LANG.update({SG: "Redwood sign", WSG: "Redwood wall sign", HS: "Redwood hanging sign", WHS: "Redwood wall hanging sign"})
+for n, item in ((SG, SG), (WSG, SG), (HS, HS), (WHS, HS)):
+    w(f"data/{NS}/loot_table/blocks/{n}.json", {
+        "type": "minecraft:block",
+        "pools": [{"rolls": 1, "bonus_rolls": 0, "entries": [{"type": "minecraft:item", "name": f"{NS}:{item}"}],
+                   "conditions": [{"condition": "minecraft:survives_explosion"}]}],
+        "random_sequence": f"{NS}:blocks/{n}"})
+drop_self(PP)
+drop_self(BU)
+
+BO, CBO = f"{W}_boat", f"{W}_chest_boat"
+item_generated(BO, TEX["boat_item"])
+item_generated(CBO, TEX["chest_boat_item"])
+ITEM_LANG = {BO: "Redwood boat", CBO: "Redwood boat with chest"}
+
+for kind in ("block", "item"):
+    tag(kind, "minecraft:wooden_pressure_plates", [f"{NS}:{PP}"])
+    tag(kind, "minecraft:wooden_buttons", [f"{NS}:{BU}"])
+tag("block", "minecraft:standing_signs", [f"{NS}:{SG}"])
+tag("block", "minecraft:wall_signs", [f"{NS}:{WSG}"])
+tag("block", "minecraft:ceiling_hanging_signs", [f"{NS}:{HS}"])
+tag("block", "minecraft:wall_hanging_signs", [f"{NS}:{WHS}"])
+tag("block", "minecraft:mineable/axe", [f"{NS}:{n}" for n in (PP, BU, SG, WSG, HS, WHS)])
+tag("item", "minecraft:signs", [f"{NS}:{SG}"])
+tag("item", "minecraft:hanging_signs", [f"{NS}:{HS}"])
+tag("item", "minecraft:boats", [f"{NS}:{BO}"])
+tag("item", "minecraft:chest_boats", [f"{NS}:{CBO}"])
+
+shaped(PP, ["##"], pl, PP, 1)
+w(f"data/{NS}/recipe/{BU}.json", {"type": "minecraft:crafting_shapeless", "category": "redstone", "group": "wooden_button",
+                                   "ingredients": [{"item": f"{NS}:{P}"}], "result": {"count": 1, "id": f"{NS}:{BU}"}})
+shaped(SG, ["###", "###", " X "], {"#": {"item": f"{NS}:{P}"}, "X": {"item": "minecraft:stick"}}, SG, 3)
+shaped(HS, ["X X", "###", "###"], {"#": {"item": f"{NS}:stripped_{W}_log"}, "X": {"item": "minecraft:chain"}}, HS, 6)
+shaped(BO, ["# #", "###"], pl, BO, 1)
+w(f"data/{NS}/recipe/{CBO}.json", {"type": "minecraft:crafting_shapeless", "category": "transportation", "group": "chest_boat",
+                                    "ingredients": [{"tag": "c:chests/wooden"}, {"item": f"{NS}:{BO}"}],
+                                    "result": {"count": 1, "id": f"{NS}:{CBO}"}})
+
 # Lang
 w(f"assets/{NS}/lang/en_us.json", {
     **{f"block.{NS}.{k}": val for k, val in LANG.items()},
+    **{f"item.{NS}.{k}": val for k, val in ITEM_LANG.items()},
     f"biome.{NS}.redwood_grove": "Redwood grove",
     f"itemGroup.{NS}": "Exile Wilderness"})
 

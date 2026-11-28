@@ -13,6 +13,14 @@
   "block.exile_wilderness.redwood_trapdoor": "Redwood trapdoor",
   "block.exile_wilderness.redwood_leaves": "Redwood leaves",
   "block.exile_wilderness.redwood_sapling": "Redwood sapling",
+  "block.exile_wilderness.redwood_pressure_plate": "Redwood pressure plate",
+  "block.exile_wilderness.redwood_button": "Redwood button",
+  "block.exile_wilderness.redwood_sign": "Redwood sign",
+  "block.exile_wilderness.redwood_wall_sign": "Redwood wall sign",
+  "block.exile_wilderness.redwood_hanging_sign": "Redwood hanging sign",
+  "block.exile_wilderness.redwood_wall_hanging_sign": "Redwood wall hanging sign",
+  "item.exile_wilderness.redwood_boat": "Redwood boat",
+  "item.exile_wilderness.redwood_chest_boat": "Redwood boat with chest",
   "biome.exile_wilderness.redwood_grove": "Redwood grove",
   "itemGroup.exile_wilderness": "Exile Wilderness"
 }
