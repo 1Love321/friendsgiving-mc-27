@@ -134,4 +134,12 @@ class ProgressTest {
         assertEquals(2, q.level(Skill.TRADE));
         assertEquals(2, q.characterXp());
     }
+
+    @Test
+    void fellingPaysPerTreeWithACap() {
+        assertEquals(5 * 4, SkillRules.fellingXp(5, 4));
+        assertTrue(SkillRules.fellingXp(100, 4) > SkillRules.fellingXp(16, 4));
+        assertEquals(SkillRules.fellingXp(400, 4), SkillRules.fellingXp(5000, 4));
+        assertTrue(SkillRules.fellingXp(5000, 4) < 4 * 100);
+    }
 }
