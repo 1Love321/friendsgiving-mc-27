@@ -375,5 +375,6 @@
   "exile_core.cmd.flaw_kept": "You need a background and 3 free perk points",
   "exile_core.alchemy.added": "%s goes in",
   "exile_core.alchemy.added_ground": "%s goes in, ground %s%%",
-  "exile_core.alchemy.bottled": "Bottled: %s"
+  "exile_core.alchemy.bottled": "Bottled: %s",
+  "exile_core.alchemy.scheme.sludge": "Spoiled: tip it out and start again"
 }

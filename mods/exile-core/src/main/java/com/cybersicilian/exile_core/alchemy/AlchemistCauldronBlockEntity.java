@@ -390,8 +390,10 @@ public class AlchemistCauldronBlockEntity extends BlockEntity {
         v.putInt("pumps", AlchemyEffects.CFG.heatPumps());
         if (AlchemySkill.previewsPath(viewerLevel)) v.put("path", points(c.pendingPath()));
         List<Integer> nodes = new ArrayList<>();
+        ListTag nodeIds = new ListTag();
         for (AlchemyMap.Node n : map.nodes()) {
             if (!AlchemyFog.visible(map, n.pos(), viewerLevel, viewerElements)) continue;
+            nodeIds.add(StringTag.valueOf(n.id()));
             nodes.add(c100(n.pos().x()));
             nodes.add(c100(n.pos().y()));
             nodes.add(c100(n.catchRadius() * c.brewer().catchMultiplier()));
@@ -399,6 +401,7 @@ public class AlchemistCauldronBlockEntity extends BlockEntity {
             nodes.add(c.brewed(n.id()) ? 1 : n.id().equals(c.heatingNode()) ? 2 : 0);
         }
         v.put("nodes", new IntArrayTag(nodes));
+        v.put("node_ids", nodeIds);
         List<Integer> curdles = new ArrayList<>();
         for (AlchemyMap.Curdle k : map.curdles()) {
             if (!AlchemyFog.visible(map, k.centre(), viewerLevel, viewerElements)) continue;
