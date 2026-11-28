@@ -9,6 +9,7 @@ import com.cybersicilian.exile_core.data.SkillXpTable;
 import com.cybersicilian.exile_core.event.CombatEvents;
 import com.cybersicilian.exile_core.event.VanillaXpRemoval;
 import com.cybersicilian.exile_core.event.WorkEvents;
+import com.cybersicilian.exile_core.jev.JevSetup;
 import com.mojang.logging.LogUtils;
 import net.neoforged.bus.api.IEventBus;
 import net.neoforged.fml.ModContainer;
@@ -32,6 +33,7 @@ public final class ExileCore {
     public ExileCore(IEventBus modBus, ModContainer container) {
         ExileAttachments.TYPES.register(modBus);
         if (FMLEnvironment.dist == Dist.CLIENT) ExileClient.init(modBus);
+        JevSetup.init(modBus, container);
 
         IEventBus game = NeoForge.EVENT_BUS;
         game.register(new VanillaXpRemoval());
