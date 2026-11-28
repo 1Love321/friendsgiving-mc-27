@@ -1,0 +1,38 @@
+# Roster wiring
+
+How each third-party mod on the roster (PR #64, NeoForge 1.21.1) feeds Exile Core, so every action trains exactly one
+skill and nothing is done two ways. Data lives in `mods/exile-core/src/main/resources/data/exile_core/`; event glue in
+`com.cybersicilian.exile_core.compat`, one class per mod, each loaded only when `ModList.get().isLoaded(id)`.
+
+Tables:
+- `exile/skill_xp/<mod>.json`: XP for breaking blocks. Ids beat tags; tags beat `"fallback": true` tags (`#c:ores`,
+  `#c:stones` in `common.json`). Blocks with an `age` property pay only when fully grown.
+- `tags/item/weapons/{blades,blunt,polearms}.json` and `tags/entity_type/projectiles/polearms.json`: combat class.
+  Modded entries are `required: false`, so a missing mod never breaks a tag.
+- `exile/furniture/<mod>.json` and `tags/block/work_blocks.json`: the room scanner. Mod rows use block ids, not tags,
+  so a value never depends on file load order.
+- `exile/machine_xp/<mod>.json`: Engineering. `build` pays a player for placing the machine (once per position, the
+  first of each kind x5); `first_run` pays its owner once per recipe, x5 (`SkillRules.FIRST_MULTIPLIER`). Rules in
+  `EngineeringLedger` (exile-rules, tested).
+
+| Mod (id) | Core system | How | Status |
+|---|---|---|---|
+| Create (`create`) | Mining (zinc), Engineering (machines), furniture (seats, toolboxes, schematic table) | data: `skill_xp/create.json`, `machine_xp/create.json`, `furniture/create.json`; event: `MachineBuilding` via `CreateCompat` | Building done. First runs TODO: Create has no recipe-finished event; needs mixins into its processing block entities calling `MachineBuilding.firstRun` |
+| Create deployers, AE2 planes (fake players) | none | `ExileXp.award` returns 0 for a `FakePlayer` | Done |
+| AE2 (`ae2`) | Engineering (network, CPU, spatial, quantum), Mining (certus clusters) | data: `machine_xp/ae2.json`, `skill_xp/ae2.json`; event: `Ae2Compat` | Building done. Inscriber/charger first runs TODO (mixin). Assemblers and autocrafting train nothing, by design |
+| Oritech fork (`oritech`) | Engineering (controllers, cores, addons, reactor, accelerator), Mining (nickel, uranium, platinum) | data: `machine_xp/oritech.json`, `skill_xp/oritech.json`; event: `OritechCompat` | Building done. First runs TODO in mods/oritech: `MachineBlockEntity` calls `MachineBuilding.firstRun` (Core as compileOnly) |
+| Neo Tinkers' (`tconstruct`) | Blades, Blunt, Polearms, Archery; workshop furniture | data: weapon tags, `projectiles/polearms` (thrown_tool), `furniture/tconstruct.json`; `TinkersCompat` is data only | Done. Smithing XP for forge and smeltery is Exile Tinkers' |
+| Apotheosis (`apotheosis`), Apothic Enchanting | Resonance (no skill) | `XpBridge` in Core lets the bridge move XP while open; `ApotheosisCompat` warns without Exile Tinkers | Core side done. Bridge TODO in Exile Tinkers |
+| Dynamic Trees (`dynamictrees`) | Logging | data: branches are in `#minecraft:logs` already; event: `DynamicTreesCompat` pays each further branch above the cut | Done |
+| Farmer's Delight (`farmersdelight`) | Farming (crops via `#minecraft:crops`, wild crops, colonies), Blades (knives via `#c:tools/knife`), kitchen furniture | data: `skill_xp/farmersdelight.json`, blades tag, `furniture/farmersdelight.json` | Done. Cooking XP for its stations is the food system's |
+| Handcrafted (`handcrafted`) | Furniture | data: `furniture/handcrafted.json` (ids from its 1.21.x source) | Done |
+| Macaw's Furniture (`mcwfurnitures`) | Furniture, only pieces Handcrafted lacks | data: `furniture/mcwfurnitures.json` | Done; ids from lang keys, not source (ARR) |
+| Create: Interiors (`interiors`) | Furniture | data: `furniture/interiors.json` | Done |
+| Supplementaries (`supplementaries`) | Furniture (shelves, lamps, decor) | data: `furniture/supplementaries.json` | Done |
+| Quark and other `c:` users | Furniture (`#c:bookshelves`, `#c:barrels/wooden`), work blocks (`#c:player_workstations/*`) | data: `furniture/common.json`, `work_blocks.json` | Done |
+| Create: New Age (`create_new_age`) | Mining (thorium) | data: `skill_xp/create_new_age.json` (`#c:ores/thorium`) | Tag unverified |
+| Iron's Spells (`irons_spellbooks`) | Mining (mithril); spells train Arcana | data: `skill_xp/irons_spellbooks.json` (`#c:ores/mithril`) | Tag unverified; Arcana for spells TODO |
+| TFMG, other metal ores | Mining | data: `skill_xp/common.json` (`#c:ores/lead`, `/tin`, `/silver`, `/aluminum`), `#c:ores` fallback | Done by tag |
+| Mowzie's, Cataclysm, Incendium weapons | none yet | gear rule: converted or cut | TODO with the gear pass |
+| Create Enchantment Industry, Create experience nuggets | Resonance | orbs never spawn and XP changes are cancelled | Recipes to Liquid Resonance TODO |
+| ParCool (`parcool`) | Agility | none yet | TODO with the Agility fork |

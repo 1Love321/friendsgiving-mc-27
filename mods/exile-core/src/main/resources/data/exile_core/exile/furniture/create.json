@@ -1,0 +1,200 @@
+{
+  "create:white_seat": {
+    "category": "seat",
+    "value": 3,
+    "room": "any",
+    "act": 1
+  },
+  "create:orange_seat": {
+    "category": "seat",
+    "value": 3,
+    "room": "any",
+    "act": 1
+  },
+  "create:magenta_seat": {
+    "category": "seat",
+    "value": 3,
+    "room": "any",
+    "act": 1
+  },
+  "create:light_blue_seat": {
+    "category": "seat",
+    "value": 3,
+    "room": "any",
+    "act": 1
+  },
+  "create:yellow_seat": {
+    "category": "seat",
+    "value": 3,
+    "room": "any",
+    "act": 1
+  },
+  "create:lime_seat": {
+    "category": "seat",
+    "value": 3,
+    "room": "any",
+    "act": 1
+  },
+  "create:pink_seat": {
+    "category": "seat",
+    "value": 3,
+    "room": "any",
+    "act": 1
+  },
+  "create:gray_seat": {
+    "category": "seat",
+    "value": 3,
+    "room": "any",
+    "act": 1
+  },
+  "create:light_gray_seat": {
+    "category": "seat",
+    "value": 3,
+    "room": "any",
+    "act": 1
+  },
+  "create:cyan_seat": {
+    "category": "seat",
+    "value": 3,
+    "room": "any",
+    "act": 1
+  },
+  "create:purple_seat": {
+    "category": "seat",
+    "value": 3,
+    "room": "any",
+    "act": 1
+  },
+  "create:blue_seat": {
+    "category": "seat",
+    "value": 3,
+    "room": "any",
+    "act": 1
+  },
+  "create:brown_seat": {
+    "category": "seat",
+    "value": 3,
+    "room": "any",
+    "act": 1
+  },
+  "create:green_seat": {
+    "category": "seat",
+    "value": 3,
+    "room": "any",
+    "act": 1
+  },
+  "create:red_seat": {
+    "category": "seat",
+    "value": 3,
+    "room": "any",
+    "act": 1
+  },
+  "create:black_seat": {
+    "category": "seat",
+    "value": 3,
+    "room": "any",
+    "act": 1
+  },
+  "create:white_toolbox": {
+    "category": "storage",
+    "value": 3,
+    "room": "workshop",
+    "act": 1
+  },
+  "create:orange_toolbox": {
+    "category": "storage",
+    "value": 3,
+    "room": "workshop",
+    "act": 1
+  },
+  "create:magenta_toolbox": {
+    "category": "storage",
+    "value": 3,
+    "room": "workshop",
+    "act": 1
+  },
+  "create:light_blue_toolbox": {
+    "category": "storage",
+    "value": 3,
+    "room": "workshop",
+    "act": 1
+  },
+  "create:yellow_toolbox": {
+    "category": "storage",
+    "value": 3,
+    "room": "workshop",
+    "act": 1
+  },
+  "create:lime_toolbox": {
+    "category": "storage",
+    "value": 3,
+    "room": "workshop",
+    "act": 1
+  },
+  "create:pink_toolbox": {
+    "category": "storage",
+    "value": 3,
+    "room": "workshop",
+    "act": 1
+  },
+  "create:gray_toolbox": {
+    "category": "storage",
+    "value": 3,
+    "room": "workshop",
+    "act": 1
+  },
+  "create:light_gray_toolbox": {
+    "category": "storage",
+    "value": 3,
+    "room": "workshop",
+    "act": 1
+  },
+  "create:cyan_toolbox": {
+    "category": "storage",
+    "value": 3,
+    "room": "workshop",
+    "act": 1
+  },
+  "create:purple_toolbox": {
+    "category": "storage",
+    "value": 3,
+    "room": "workshop",
+    "act": 1
+  },
+  "create:blue_toolbox": {
+    "category": "storage",
+    "value": 3,
+    "room": "workshop",
+    "act": 1
+  },
+  "create:brown_toolbox": {
+    "category": "storage",
+    "value": 3,
+    "room": "workshop",
+    "act": 1
+  },
+  "create:green_toolbox": {
+    "category": "storage",
+    "value": 3,
+    "room": "workshop",
+    "act": 1
+  },
+  "create:red_toolbox": {
+    "category": "storage",
+    "value": 3,
+    "room": "workshop",
+    "act": 1
+  },
+  "create:black_toolbox": {
+    "category": "storage",
+    "value": 3,
+    "room": "workshop",
+    "act": 1
+  },
+  "create:schematic_table": {
+    "category": "desk",
+    "value": 5,
+    "room": "workshop",
+    "act": 2
+  }
+}
