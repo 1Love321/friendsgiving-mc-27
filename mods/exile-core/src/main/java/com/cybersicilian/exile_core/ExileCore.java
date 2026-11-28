@@ -61,6 +61,7 @@ public final class ExileCore {
             e.addListener(FurnitureTable.INSTANCE);
             e.addListener(SkillTable.SKILLS);
             e.addListener(SkillTable.BACKGROUNDS);
+            e.addListener(SkillTable.FEATS);
         });
         game.addListener((RegisterCommandsEvent e) -> {
             ExileCommand.register(e.getDispatcher());

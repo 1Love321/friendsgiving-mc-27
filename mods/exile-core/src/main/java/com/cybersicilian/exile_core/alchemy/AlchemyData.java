@@ -1,7 +1,5 @@
 package com.cybersicilian.exile_core.alchemy;
 
-import com.cybersicilian.exile.rules.Skill;
-import com.cybersicilian.exile.rules.SkillRules;
 import java.util.ArrayList;
 import java.util.Iterator;
 import java.util.LinkedHashSet;
@@ -17,7 +15,7 @@ import net.neoforged.neoforge.common.util.INBTSerializable;
 /**
  * A player's alchemy (Alchemy tab): the Ledger of nodes brewed, the fantasy elements whose reagents they've used
  * (which clear far-region fog), the brews active on them (for tolerance, attribute expiry and custom effects other
- * systems read), flask skill boosts, healing still flowing from a life flask, and mana waiting for the spell system.
+ * systems read, flask combat verbs among them), healing still flowing from a life flask, and mana waiting for the spell system.
  */
 public final class AlchemyData implements INBTSerializable<CompoundTag> {
     /** One active brewed effect, until {@code untilTick} (game time). */

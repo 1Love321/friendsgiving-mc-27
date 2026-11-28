@@ -32,7 +32,7 @@ public final class PlayerData implements INBTSerializable<CompoundTag> {
     private final Map<Long, Double> rooms = new LinkedHashMap<>();
     private int frameTier;
 
-    /** Skills, character level, perks, attributes, background, firsts and boosts (exile-rules Progress). */
+    /** Skills, character level, perks, attributes, background, feats and firsts (exile-rules Progress). */
     public Progress progress() { return progress; }
 
     public long xp(Skill s) { return progress.xp(s); }
@@ -120,8 +120,8 @@ public final class PlayerData implements INBTSerializable<CompoundTag> {
         List<String> out = new ArrayList<>();
         out.add(String.format("Calories %.0f / %d", calories.calories(), calories.max()));
         out.add(String.format("Meals x%.2f  Home x%.2f  =  x%.2f", mealsMultiplier(), homeMultiplier(), multiplier()));
-        out.add(String.format("Character level %d  (%d perk points, %d attribute picks free)", progress.characterLevel(),
-                progress.perkPointsFree(), progress.attributePicksFree()));
+        out.add(String.format("Character level %d  (%d perk points, %d attribute picks, %d feats free)",
+                progress.characterLevel(), progress.perkPointsFree(), progress.attributePicksFree(), progress.featsFree()));
         for (Skill.Area a : Skill.Area.values()) {
             StringBuilder line = new StringBuilder(a.id()).append(":");
             for (Skill s : a.skills()) {

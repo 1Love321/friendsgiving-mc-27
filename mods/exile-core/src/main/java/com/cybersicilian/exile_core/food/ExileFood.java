@@ -32,7 +32,7 @@ import net.neoforged.neoforge.registries.NeoForgeRegistries;
 
 /**
  * The food system (Design tab: Calories and cuisine; Flora, fauna and food tab): calories in place of hunger, the
- * four food tiers, spoilage by batch day, variety hearts, dish boosts and the built kitchen around a Cook's Table.
+ * four food tiers, spoilage by batch day, variety hearts, table effects and the built kitchen around a Cook's Table.
  * {@link #init} is the one line ExileCore calls.
  */
 public final class ExileFood {

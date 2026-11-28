@@ -1,0 +1,12 @@
+{
+  "neoforge:conditions": [ { "type": "neoforge:mod_loaded", "modid": "create" } ],
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [ "C C", "CAC", " S " ],
+  "key": {
+    "C": { "item": "minecraft:copper_ingot" },
+    "A": { "item": "create:andesite_alloy" },
+    "S": { "item": "minecraft:amethyst_shard" }
+  },
+  "result": { "id": "exile_frontier:cracked_tuning_fork", "count": 1 }
+}

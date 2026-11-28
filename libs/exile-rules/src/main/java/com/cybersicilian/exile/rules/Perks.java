@@ -5,16 +5,19 @@ import java.util.LinkedHashMap;
 import java.util.List;
 import java.util.Map;
 import java.util.Optional;
+import java.util.Set;
 
 /**
- * Perk constellations (Skills and perks tab). Each skill has one: a five-rank root node (skill 0, 20, 40, 60, 80, each
- * rank +10% to the skill's flat bonus) and three branches whose nodes need the node before them and a skill level
- * (15, 30, 50, 70, 90; the 90s are capstones, all three takeable). Perks change how you work; they never unlock a
- * recipe or a grid ring. The node list comes from Exile Core's skills table; these are the rules over it.
+ * Perk constellations (Skills and perks tab, third draft). Each skill has one of 16 stars: a free root node, which
+ * names the skill as one you're working at and opens its three branches, and three branches of five nodes at skill
+ * 15, 30, 50, 70 and 90 (the 90s are capstones, all three takeable). Each branch node costs one point and needs the
+ * node before it in its branch; a branch's first node needs the root. Every perk is a verb: something new you can
+ * do. Perks never unlock a recipe or a grid ring. The node list comes from Exile Core's skills table; these are the
+ * rules over it.
  */
 public final class Perks {
-    public static final int[] ROOT_RANK_LEVELS = {0, 20, 40, 60, 80};
-    public static final double ROOT_BONUS_PER_RANK = 0.10;
+    /** The skill level each of a branch's five nodes needs, in order. */
+    public static final int[] BRANCH_LEVELS = {15, 30, 50, 70, 90};
     /** Buying off a background's flaw costs this many perk points. */
     public static final int FLAW_BUYOFF_POINTS = 3;
 
@@ -23,26 +26,16 @@ public final class Perks {
     /**
      * One star in a constellation.
      *
-     * @param id       globally unique, e.g. "mining.keen_eye"; the root is "mining.root"
-     * @param requires the node that must have at least one rank first, or null (root, or a branch's first node)
-     * @param levels   the skill level each rank needs (length = ranks)
+     * @param id       globally unique, e.g. "mining.tap_test"; the root is "mining.root"
+     * @param requires the node that must be taken first, or null (the root only)
+     * @param level    the skill level it needs (0 for the root)
      */
-    public record Node(String id, Skill skill, String name, String text, String branch, String requires, int[] levels,
+    public record Node(String id, Skill skill, String name, String text, String branch, String requires, int level,
                        boolean capstone) {
-        public Node {
-            if (levels.length == 0) throw new IllegalArgumentException(id + ": a node has at least one rank");
-            levels = levels.clone();
-        }
-
-        public int ranks() { return levels.length; }
-
         public boolean isRoot() { return branch == null; }
 
-        /** Skill level needed for rank {@code rank} (1-based). */
-        public int levelFor(int rank) { return levels[Math.max(1, Math.min(rank, levels.length)) - 1]; }
-
-        @Override
-        public int[] levels() { return levels.clone(); }
+        /** Perk points it costs: the root is free, every branch node costs one. */
+        public int cost() { return isRoot() ? 0 : 1; }
     }
 
     /** All of one skill's nodes, root first. */
@@ -73,29 +66,52 @@ public final class Perks {
             return out;
         }
 
-        /** Rank points the whole constellation can absorb. */
-        public int totalRanks() { return nodes.stream().mapToInt(Node::ranks).sum(); }
+        /** Perk points the whole constellation can absorb (its branch nodes; the root is free). */
+        public int totalCost() { return nodes.stream().mapToInt(Node::cost).sum(); }
 
-        /** A root node with the standard five ranks. */
-        public static Node standardRoot(Skill skill, String name, String text) {
-            return new Node(skill.id() + ".root", skill, name, text, null, null, ROOT_RANK_LEVELS, false);
+        /** The free root node, "<skill>.root". */
+        public static Node root(Skill skill, String name, String text) {
+            return new Node(rootId(skill), skill, name, text, null, null, 0, false);
+        }
+
+        /**
+         * A standard constellation: the root and branches of nodes at {@link #BRANCH_LEVELS}, each needing the one
+         * before it (the first needs the root). {@code branches} maps a branch id to its nodes' {id, name, text}.
+         */
+        public static Constellation standard(Skill skill, String rootName, String rootText,
+                                             Map<String, List<String[]>> branches) {
+            List<Node> out = new ArrayList<>();
+            Node root = root(skill, rootName, rootText);
+            out.add(root);
+            branches.forEach((branch, list) -> {
+                String previous = root.id();
+                for (int i = 0; i < list.size(); i++) {
+                    String[] n = list.get(i);
+                    int level = BRANCH_LEVELS[Math.min(i, BRANCH_LEVELS.length - 1)];
+                    String id = skill.id() + "." + n[0];
+                    out.add(new Node(id, skill, n[1], n[2], branch, previous, level, level >= 90));
+                    previous = id;
+                }
+            });
+            return new Constellation(skill, out);
         }
     }
+
+    public static String rootId(Skill skill) { return skill.id() + ".root"; }
 
     public enum TakeResult { OK, NO_POINTS, SKILL_TOO_LOW, NEEDS_PREVIOUS, MAXED, UNKNOWN }
 
     /**
-     * Whether one more rank of {@code node} can be taken.
+     * Whether {@code node} can be taken now.
      *
-     * @param skillLevel the skill's base level (boosts never count)
-     * @param ranks      the ranks already held, by node id
+     * @param skillLevel the skill's level
+     * @param taken      the node ids already taken
      */
-    public static TakeResult check(Node node, int skillLevel, Map<String, Integer> ranks, int freePoints) {
-        int have = ranks.getOrDefault(node.id(), 0);
-        if (have >= node.ranks()) return TakeResult.MAXED;
-        if (node.requires() != null && ranks.getOrDefault(node.requires(), 0) <= 0) return TakeResult.NEEDS_PREVIOUS;
-        if (skillLevel < node.levelFor(have + 1)) return TakeResult.SKILL_TOO_LOW;
-        if (freePoints <= 0) return TakeResult.NO_POINTS;
+    public static TakeResult check(Node node, int skillLevel, Set<String> taken, int freePoints) {
+        if (taken.contains(node.id())) return TakeResult.MAXED;
+        if (node.requires() != null && !taken.contains(node.requires())) return TakeResult.NEEDS_PREVIOUS;
+        if (skillLevel < node.level()) return TakeResult.SKILL_TOO_LOW;
+        if (freePoints < node.cost()) return TakeResult.NO_POINTS;
         return TakeResult.OK;
     }
 }

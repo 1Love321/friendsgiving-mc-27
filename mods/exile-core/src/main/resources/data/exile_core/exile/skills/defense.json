@@ -4,8 +4,8 @@
   "trained_by": "Taking hits in armour and blocking",
   "stations": "None",
   "root": {
-    "name": "Defense mastery",
-    "text": "Each rank adds 10% to Defense's flat bonus"
+    "name": "Defense",
+    "text": "Free: names Defense as a skill you're working at and opens its three branches"
   },
   "bonuses": [
     {
@@ -21,8 +21,16 @@
   ],
   "unlocks": [
     {
-      "level": 1,
-      "text": "Block strength, armour efficiency and knockback resistance rise with level"
+      "level": 20,
+      "text": "guard with any weapon"
+    },
+    {
+      "level": 45,
+      "text": "shield-edge parry"
+    },
+    {
+      "level": 70,
+      "text": "shield slide"
     }
   ],
   "branches": [
@@ -33,7 +41,7 @@
         {
           "id": "shield_up",
           "name": "Shield Up",
-          "text": "raise a shield faster",
+          "text": "raise a shield mid-roll",
           "level": 15
         },
         {
@@ -51,7 +59,7 @@
         {
           "id": "bulwark_stance",
           "name": "Bulwark Stance",
-          "text": "a stance blocks arrows from every side",
+          "text": "a stance that blocks arrows from every side",
           "level": 70
         },
         {
@@ -69,25 +77,25 @@
         {
           "id": "heavy_frame",
           "name": "Heavy Frame",
-          "text": "heavy armour slows you less",
+          "text": "heavy armour doesn't stop you sprinting",
           "level": 15
         },
         {
-          "id": "padding",
-          "name": "Padding",
-          "text": "limbs take less from blunt hits",
+          "id": "anchor",
+          "name": "Anchor",
+          "text": "lock your stance and take no knockback while still",
           "level": 30
         },
         {
-          "id": "thick_skin",
-          "name": "Thick Skin",
-          "text": "armour efficiency +10%",
+          "id": "field_maintenance",
+          "name": "Field Maintenance",
+          "text": "tighten straps to restore broken armour once a fight",
           "level": 50
         },
         {
           "id": "unbroken",
           "name": "Unbroken",
-          "text": "armour wears slower",
+          "text": "armour can be repaired with any metal of its tier",
           "level": 70
         },
         {
@@ -103,15 +111,15 @@
       "name": "Survivor",
       "nodes": [
         {
-          "id": "tough",
-          "name": "Tough",
-          "text": "more limb health",
+          "id": "tourniquet",
+          "name": "Tourniquet",
+          "text": "stop a limb's bleeding yourself",
           "level": 15
         },
         {
-          "id": "stabilise",
-          "name": "Stabilise",
-          "text": "bleeding stops faster",
+          "id": "splint_self",
+          "name": "Splint Self",
+          "text": "splint your own broken limb",
           "level": 30
         },
         {
@@ -121,9 +129,9 @@
           "level": 50
         },
         {
-          "id": "fieldcraft",
-          "name": "Fieldcraft",
-          "text": "bandages and splints work faster",
+          "id": "field_surgeon",
+          "name": "Field Surgeon",
+          "text": "treat allies' limbs",
           "level": 70
         },
         {

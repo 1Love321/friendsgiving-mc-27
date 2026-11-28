@@ -1,0 +1,199 @@
+package com.cybersicilian.exile_frontier.registry;
+
+import com.cybersicilian.exile_frontier.ExileFrontier;
+import com.cybersicilian.exile_frontier.boss.CastCopyProjectile;
+import com.cybersicilian.exile_frontier.boss.CrackedTuningForkItem;
+import com.cybersicilian.exile_frontier.boss.FoundryKeeperEntity;
+import com.cybersicilian.exile_frontier.boss.TollingBellEntity;
+import com.cybersicilian.exile_frontier.boss.TollingRingEntity;
+import com.cybersicilian.exile_frontier.foundry.CryopodBlockEntity;
+import com.cybersicilian.exile_frontier.foundry.DescentGateBlock;
+import com.cybersicilian.exile_frontier.foundry.FoundryBarrierBlock;
+import com.cybersicilian.exile_frontier.resident.HousingLedgerItem;
+import com.cybersicilian.exile_frontier.resident.ResidentEntity;
+import java.util.List;
+import java.util.function.Supplier;
+import net.minecraft.core.registries.Registries;
+import net.minecraft.network.chat.Component;
+import net.minecraft.sounds.SoundEvent;
+import net.minecraft.world.entity.EntityType;
+import net.minecraft.world.entity.MobCategory;
+import net.minecraft.world.item.CreativeModeTab;
+import net.minecraft.world.item.Item;
+import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.item.Rarity;
+import net.minecraft.world.level.block.Block;
+import net.minecraft.world.level.block.SoundType;
+import net.minecraft.world.level.block.entity.BlockEntityType;
+import net.minecraft.world.level.block.state.BlockBehaviour;
+import net.minecraft.world.level.material.MapColor;
+import net.neoforged.bus.api.IEventBus;
+import net.neoforged.neoforge.registries.DeferredBlock;
+import net.neoforged.neoforge.registries.DeferredHolder;
+import net.neoforged.neoforge.registries.DeferredItem;
+import net.neoforged.neoforge.registries.DeferredRegister;
+
+public final class FrontierRegistries {
+    public static final DeferredRegister<EntityType<?>> ENTITIES =
+            DeferredRegister.create(Registries.ENTITY_TYPE, ExileFrontier.MOD_ID);
+    public static final DeferredRegister.Blocks BLOCKS = DeferredRegister.createBlocks(ExileFrontier.MOD_ID);
+    public static final DeferredRegister.Items ITEMS = DeferredRegister.createItems(ExileFrontier.MOD_ID);
+    public static final DeferredRegister<CreativeModeTab> TABS =
+            DeferredRegister.create(Registries.CREATIVE_MODE_TAB, ExileFrontier.MOD_ID);
+
+    // Entities
+    public static final DeferredHolder<EntityType<?>, EntityType<ResidentEntity>> RESIDENT = ENTITIES.register("resident",
+            () -> EntityType.Builder.<ResidentEntity>of(ResidentEntity::new, MobCategory.MISC)
+                    .sized(0.6F, 1.95F).clientTrackingRange(10).build(ExileFrontier.MOD_ID + ":resident"));
+    public static final DeferredHolder<EntityType<?>, EntityType<TollingRingEntity>> TOLLING_RING = ENTITIES.register("tolling_ring",
+            () -> EntityType.Builder.<TollingRingEntity>of(TollingRingEntity::new, MobCategory.MONSTER)
+                    .sized(4.0F, 1.5F).fireImmune().clientTrackingRange(16).build(ExileFrontier.MOD_ID + ":tolling_ring"));
+    public static final DeferredHolder<EntityType<?>, EntityType<TollingBellEntity>> TOLLING_BELL = ENTITIES.register("tolling_bell",
+            () -> EntityType.Builder.<TollingBellEntity>of(TollingBellEntity::new, MobCategory.MONSTER)
+                    .sized(0.8F, 0.9F).fireImmune().clientTrackingRange(10).build(ExileFrontier.MOD_ID + ":tolling_bell"));
+
+    public static final DeferredHolder<EntityType<?>, EntityType<FoundryKeeperEntity>> FOUNDRY_KEEPER = ENTITIES.register("foundry_keeper",
+            () -> EntityType.Builder.<FoundryKeeperEntity>of(FoundryKeeperEntity::new, MobCategory.MONSTER)
+                    .sized(1.4F, 3.2F).fireImmune().clientTrackingRange(12).build(ExileFrontier.MOD_ID + ":foundry_keeper"));
+    public static final DeferredHolder<EntityType<?>, EntityType<CastCopyProjectile>> CAST_COPY = ENTITIES.register("cast_copy",
+            () -> EntityType.Builder.<CastCopyProjectile>of(CastCopyProjectile::new, MobCategory.MISC)
+                    .sized(0.4F, 0.4F).clientTrackingRange(8).updateInterval(10).build(ExileFrontier.MOD_ID + ":cast_copy"));
+
+    // Blocks: the Descent (Foundry floor, down to the Nether) and the Ascent (Nether landing, back up).
+    private static BlockBehaviour.Properties gateProperties() {
+        return BlockBehaviour.Properties.of().mapColor(MapColor.METAL).strength(-1.0F, 3600000.0F)
+                .sound(SoundType.NETHERITE_BLOCK).lightLevel(s -> 7).noLootTable();
+    }
+
+    public static final DeferredBlock<Block> DESCENT_GATE = BLOCKS.registerBlock("descent_gate",
+            p -> new DescentGateBlock(true, p), gateProperties());
+    public static final DeferredBlock<Block> ASCENT_GATE = BLOCKS.registerBlock("ascent_gate",
+            p -> new DescentGateBlock(false, p), gateProperties());
+
+    public static final DeferredBlock<Block> CAST_LOCK = BLOCKS.registerBlock("cast_lock",
+            p -> new FoundryBarrierBlock(FoundryBarrierBlock.Mode.CAST_LOCK, p), gateProperties().noOcclusion());
+    public static final DeferredBlock<Block> KEEPER_SEAL = BLOCKS.registerBlock("keeper_seal",
+            p -> new FoundryBarrierBlock(FoundryBarrierBlock.Mode.KEEPER_SEAL, p), gateProperties());
+
+    // Foundry stone: the Sunken Foundry's walls. Blast-proof, never a vanilla spawn floor, and next to unbreakable
+    // without a tool from #exile_frontier:foundry_breakers (see FoundryStone). Textures are the vanilla ones for now.
+    private static BlockBehaviour.Properties foundryStone(MapColor color, SoundType sound) {
+        return BlockBehaviour.Properties.of().mapColor(color).strength(50.0F, 1200.0F).sound(sound)
+                .pushReaction(net.minecraft.world.level.material.PushReaction.BLOCK)
+                .isValidSpawn((state, getter, pos, type) -> false);
+    }
+
+    private static DeferredBlock<Block> foundryStone(String name, MapColor color, SoundType sound) {
+        DeferredBlock<Block> block = BLOCKS.registerSimpleBlock(name, foundryStone(color, sound));
+        FOUNDRY_STONE.add(block);
+        return block;
+    }
+
+    public static final List<DeferredBlock<Block>> FOUNDRY_STONE = new java.util.ArrayList<>();
+    public static final DeferredBlock<Block> FOUNDRY_BRICKS =
+            foundryStone("foundry_bricks", MapColor.DEEPSLATE, SoundType.DEEPSLATE_BRICKS);
+    public static final DeferredBlock<Block> CRACKED_FOUNDRY_BRICKS =
+            foundryStone("cracked_foundry_bricks", MapColor.DEEPSLATE, SoundType.DEEPSLATE_BRICKS);
+    public static final DeferredBlock<Block> FOUNDRY_TILES =
+            foundryStone("foundry_tiles", MapColor.DEEPSLATE, SoundType.DEEPSLATE_TILES);
+    public static final DeferredBlock<Block> CRACKED_FOUNDRY_TILES =
+            foundryStone("cracked_foundry_tiles", MapColor.DEEPSLATE, SoundType.DEEPSLATE_TILES);
+    public static final DeferredBlock<Block> POLISHED_FOUNDRY_STONE =
+            foundryStone("polished_foundry_stone", MapColor.DEEPSLATE, SoundType.POLISHED_DEEPSLATE);
+    public static final DeferredBlock<Block> CHISELED_FOUNDRY_STONE =
+            foundryStone("chiseled_foundry_stone", MapColor.DEEPSLATE, SoundType.DEEPSLATE_BRICKS);
+    public static final DeferredBlock<Block> FORGE_BRICKS =
+            foundryStone("forge_bricks", MapColor.COLOR_BLACK, SoundType.POLISHED_DEEPSLATE);
+    public static final DeferredBlock<Block> CRACKED_FORGE_BRICKS =
+            foundryStone("cracked_forge_bricks", MapColor.COLOR_BLACK, SoundType.POLISHED_DEEPSLATE);
+    public static final DeferredBlock<Block> FORGE_STONE =
+            foundryStone("forge_stone", MapColor.COLOR_BLACK, SoundType.POLISHED_DEEPSLATE);
+    public static final DeferredBlock<Block> CHISELED_FORGE_STONE =
+            foundryStone("chiseled_forge_stone", MapColor.COLOR_BLACK, SoundType.POLISHED_DEEPSLATE);
+
+    /** A cryopod in the Wake Hall: where players first wake, and where they wake again after each death. */
+    public static final DeferredBlock<Block> CRYOPOD = BLOCKS.registerBlock("cryopod",
+            com.cybersicilian.exile_frontier.foundry.CryopodBlock::new,
+            BlockBehaviour.Properties.of().mapColor(MapColor.METAL).strength(-1.0F, 3600000.0F)
+                    .sound(SoundType.COPPER).noOcclusion().lightLevel(s -> 9).noLootTable()
+                    .isValidSpawn((state, getter, pos, type) -> false)
+                    .isRedstoneConductor((state, getter, pos) -> false)
+                    .isSuffocating((state, getter, pos) -> false)
+                    .isViewBlocking((state, getter, pos) -> false));
+
+    public static final DeferredRegister<BlockEntityType<?>> BLOCK_ENTITIES =
+            DeferredRegister.create(Registries.BLOCK_ENTITY_TYPE, ExileFrontier.MOD_ID);
+    public static final Supplier<BlockEntityType<CryopodBlockEntity>> CRYOPOD_ENTITY =
+            BLOCK_ENTITIES.register("cryopod",
+                    () -> BlockEntityType.Builder.of(CryopodBlockEntity::new, CRYOPOD.get()).build(null));
+
+    // Sounds: the cryopod's wake cycle. sounds.json points them at vanilla clips until the pack has its own.
+    public static final DeferredRegister<SoundEvent> SOUNDS =
+            DeferredRegister.create(Registries.SOUND_EVENT, ExileFrontier.MOD_ID);
+    public static final Supplier<SoundEvent> CRYOPOD_HISS = sound("block.cryopod.hiss");
+    public static final Supplier<SoundEvent> CRYOPOD_VENT = sound("block.cryopod.vent");
+    public static final Supplier<SoundEvent> CRYOPOD_UNSEAL = sound("block.cryopod.unseal");
+
+    private static Supplier<SoundEvent> sound(String name) {
+        return SOUNDS.register(name, () -> SoundEvent.createVariableRangeEvent(ExileFrontier.id(name)));
+    }
+
+    // Items
+    public static final List<DeferredItem<net.minecraft.world.item.BlockItem>> FOUNDRY_STONE_ITEMS =
+            FOUNDRY_STONE.stream().map(ITEMS::registerSimpleBlockItem).toList();
+    public static final DeferredItem<Item> HOUSING_LEDGER = ITEMS.registerItem("housing_ledger",
+            HousingLedgerItem::new, new Item.Properties().stacksTo(1));
+    public static final DeferredItem<Item> CRACKED_TUNING_FORK = ITEMS.registerItem("cracked_tuning_fork",
+            CrackedTuningForkItem::new, new Item.Properties().stacksTo(16).rarity(Rarity.UNCOMMON));
+    /** The Tolling Ring's boss core. It gates the Create brass tier and starts Starfall craters. */
+    public static final DeferredItem<Item> TUNED_CORE = ITEMS.registerSimpleItem("tuned_core",
+            new Item.Properties().rarity(Rarity.RARE).fireResistant());
+    /** Raw Bellbronze. Exile Tinkers turns it into a Tinkers head material; until then it is a plain ingot. */
+    public static final DeferredItem<Item> BELLBRONZE_INGOT = ITEMS.registerSimpleItem("bellbronze_ingot",
+            new Item.Properties());
+    public static final DeferredItem<Item> BELL_SHARD = ITEMS.registerSimpleItem("bell_shard", new Item.Properties());
+
+    /** The Foundry Keeper's boss core. It gates the Nether tier of Exile Tinkers casting (high-heat alloys). */
+    public static final DeferredItem<Item> KEEPERS_CRUCIBLE = ITEMS.registerSimpleItem("keepers_crucible",
+            new Item.Properties().rarity(Rarity.RARE).fireResistant());
+    /** Scorchsteel: the Keeper's metal. Exile Tinkers turns it into a fire-touched head material. */
+    public static final DeferredItem<Item> SCORCHSTEEL_INGOT = ITEMS.registerSimpleItem("scorchsteel_ingot",
+            new Item.Properties().fireResistant());
+
+    /** Opens one Cast Lock in the Sunken Foundry. Found in Foundry chests and on its guardians. */
+    public static final DeferredItem<Item> CAST_KEY = ITEMS.registerSimpleItem("cast_key",
+            new Item.Properties().stacksTo(16).rarity(Rarity.UNCOMMON));
+
+    public static final DeferredItem<Item> TOLLING_RING_SPAWN_EGG = ITEMS.registerItem("tolling_ring_spawn_egg",
+            p -> new net.neoforged.neoforge.common.DeferredSpawnEggItem(TOLLING_RING, 0x8a5a2b, 0xe8c67a, p),
+            new Item.Properties());
+    public static final DeferredItem<Item> FOUNDRY_KEEPER_SPAWN_EGG = ITEMS.registerItem("foundry_keeper_spawn_egg",
+            p -> new net.neoforged.neoforge.common.DeferredSpawnEggItem(FOUNDRY_KEEPER, 0x2b2b30, 0xd8641e, p),
+            new Item.Properties());
+    public static final DeferredItem<Item> RESIDENT_SPAWN_EGG = ITEMS.registerItem("resident_spawn_egg",
+            p -> new net.neoforged.neoforge.common.DeferredSpawnEggItem(RESIDENT, 0x6b4f2e, 0x4f9e7c, p),
+            new Item.Properties());
+
+    public static final Supplier<CreativeModeTab> TAB = TABS.register("main", () -> CreativeModeTab.builder()
+            .title(Component.translatable("itemGroup.exile_frontier"))
+            .icon(() -> new ItemStack(TUNED_CORE.get()))
+            .displayItems((params, out) -> {
+                List.of(HOUSING_LEDGER, CRACKED_TUNING_FORK, TUNED_CORE, BELLBRONZE_INGOT,
+                    BELL_SHARD, KEEPERS_CRUCIBLE, SCORCHSTEEL_INGOT, CAST_KEY, TOLLING_RING_SPAWN_EGG, FOUNDRY_KEEPER_SPAWN_EGG,
+                    RESIDENT_SPAWN_EGG).forEach(i -> out.accept(i.get()));
+                FOUNDRY_STONE_ITEMS.forEach(i -> out.accept(i.get()));
+            })
+            .build());
+
+    private FrontierRegistries() {
+    }
+
+    public static void register(IEventBus modBus) {
+        BLOCKS.register(modBus);
+        BLOCK_ENTITIES.register(modBus);
+        SOUNDS.register(modBus);
+        ENTITIES.register(modBus);
+        ITEMS.register(modBus);
+        TABS.register(modBus);
+    }
+}

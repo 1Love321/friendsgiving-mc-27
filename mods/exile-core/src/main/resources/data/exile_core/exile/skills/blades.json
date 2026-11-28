@@ -4,8 +4,8 @@
   "trained_by": "Swords, daggers, axes in combat",
   "stations": "None",
   "root": {
-    "name": "Blades mastery",
-    "text": "Each rank adds 10% to Blades's flat bonus"
+    "name": "Blades",
+    "text": "Free: names Blades as a skill you're working at and opens its three branches"
   },
   "bonuses": [
     {
@@ -21,8 +21,16 @@
   ],
   "unlocks": [
     {
-      "level": 1,
-      "text": "Attack speed, crit chance and parry window rise with level"
+      "level": 20,
+      "text": "lunge"
+    },
+    {
+      "level": 45,
+      "text": "guard stance"
+    },
+    {
+      "level": 70,
+      "text": "combo finisher"
     }
   ],
   "branches": [
@@ -39,7 +47,7 @@
         {
           "id": "footwork",
           "name": "Footwork",
-          "text": "faster sidesteps",
+          "text": "a sidestep leaves an afterimage foes swing at",
           "level": 30
         },
         {
@@ -79,15 +87,15 @@
           "level": 30
         },
         {
-          "id": "frenzy",
-          "name": "Frenzy",
-          "text": "kills raise attack speed",
+          "id": "chain",
+          "name": "Chain",
+          "text": "a kill carries you straight into the next target",
           "level": 50
         },
         {
-          "id": "executioner",
-          "name": "Executioner",
-          "text": "more damage to the wounded",
+          "id": "execution",
+          "name": "Execution",
+          "text": "finish a staggered foe with a takedown",
           "level": 70
         },
         {
@@ -105,7 +113,7 @@
         {
           "id": "backstab",
           "name": "Backstab",
-          "text": "more damage from behind",
+          "text": "a strike from behind always crits",
           "level": 15
         },
         {
@@ -123,7 +131,7 @@
         {
           "id": "poisoner",
           "name": "Poisoner",
-          "text": "daggers take a flask coat",
+          "text": "daggers take two coatings",
           "level": 70
         },
         {

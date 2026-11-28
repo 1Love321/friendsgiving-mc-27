@@ -137,7 +137,6 @@
       "kind": "flask",
       "seconds": 20,
       "charges": 3,
-      "boost": "defense",
       "custom": true,
       "act": 4,
       "ingredients": [
@@ -197,7 +196,7 @@
       "kind": "flask",
       "seconds": 20,
       "charges": 3,
-      "boost": "archery",
+      "custom": true,
       "act": 1,
       "ingredients": [
         "chicken_feather",
@@ -230,7 +229,7 @@
       "kind": "flask",
       "seconds": 20,
       "charges": 3,
-      "boost": "blunt",
+      "custom": true,
       "attribute": {
         "id": "minecraft:generic.attack_knockback",
         "amount": 0.5,

@@ -1,0 +1,124 @@
+plugins {
+    id 'java-library'
+    id 'net.neoforged.moddev' version '2.0.148'
+    id 'idea'
+}
+
+tasks.named('wrapper', Wrapper).configure {
+    gradleVersion = '9.2.1'
+    distributionType = Wrapper.DistributionType.BIN
+}
+
+version = mod_version
+group = mod_group_id
+
+base {
+    archivesName = mod_id
+}
+
+java.toolchain.languageVersion = JavaLanguageVersion.of(21)
+
+// Exile Core's pure rules (libs/exile-rules) come from exile_core's jar, at compile time (compileOnly) and at
+// runtime (localRuntime), so the pack has one copy of each rule (the one room rule, #49). Compiling them into
+// this mod's own classes made dev runs fail: exile_frontier and exile_core both exported
+// com.cybersicilian.exile.rules.
+
+sourceSets.main.resources {
+    srcDir('src/generated/resources')
+    exclude('src/generated/**/.cache')
+}
+
+neoForge {
+    version = project.neo_version
+
+    parchment {
+        mappingsVersion = project.parchment_mappings_version
+        minecraftVersion = project.parchment_minecraft_version
+    }
+
+    runs {
+        client {
+            client()
+            systemProperty 'neoforge.enabledGameTestNamespaces', project.mod_id
+        }
+        server {
+            server()
+            programArgument '--nogui'
+            systemProperty 'neoforge.enabledGameTestNamespaces', project.mod_id
+        }
+        gameTestServer {
+            type = 'gameTestServer'
+            systemProperty 'neoforge.enabledGameTestNamespaces', project.mod_id
+        }
+        data {
+            data()
+            programArguments.addAll '--mod', project.mod_id, '--all', '--output', file('src/generated/resources/').getAbsolutePath(), '--existing', file('src/main/resources/').getAbsolutePath()
+        }
+        configureEach {
+            logLevel = org.slf4j.event.Level.INFO
+        }
+    }
+
+    mods {
+        "${mod_id}" {
+            sourceSet(sourceSets.main)
+        }
+    }
+}
+
+configurations {
+    runtimeClasspath.extendsFrom localRuntime
+}
+
+repositories {
+    // TerraBlender (biome placement) is published on Glitchfiend's releases, hosted by the Forge maven.
+    maven {
+        name = 'Glitchfiend'
+        url = 'https://maven.minecraftforge.net/'
+        content { includeGroup 'com.github.glitchfiend' }
+    }
+}
+
+dependencies {
+    // TerraBlender places Frontier biomes. Optional at runtime: Frontier checks ModList before touching it.
+    // Exile Core: the room scanner on a real level (LevelBlockGrid, RoomSummaries). Resolved from the composite build.
+    compileOnly "com.cybersicilian.exile_core:exile_core:0.1.0"
+    localRuntime "com.cybersicilian.exile_core:exile_core:0.1.0"
+    compileOnly "com.github.glitchfiend:TerraBlender-neoforge:${terrablender_version}"
+    localRuntime "com.github.glitchfiend:TerraBlender-neoforge:${terrablender_version}"
+
+    // Plain JUnit for logic with no Minecraft types in it (the room scan).
+}
+
+
+var generateModMetadata = tasks.register('generateModMetadata', ProcessResources) {
+    var replaceProperties = [
+            minecraft_version      : minecraft_version,
+            minecraft_version_range: minecraft_version_range,
+            neo_version            : neo_version,
+            loader_version_range   : loader_version_range,
+            mod_id                 : mod_id,
+            mod_name               : mod_name,
+            mod_license            : mod_license,
+            mod_version            : mod_version,
+            mod_authors            : mod_authors,
+    ]
+    inputs.properties replaceProperties
+    expand replaceProperties
+    from 'src/main/templates'
+    into 'build/generated/sources/modMetadata'
+}
+sourceSets.main.resources.srcDir generateModMetadata
+neoForge.ideSyncTask generateModMetadata
+
+// Modlab installs dist/<mod_id>.jar (a stable name) into the instance's mods folder.
+var copyToDist = tasks.register('copyToDist', Copy) {
+    from tasks.named('jar')
+    into 'dist'
+    rename { "${mod_id}.jar" }
+}
+tasks.named('build') { finalizedBy copyToDist }
+
+tasks.withType(JavaCompile).configureEach {
+    options.encoding = 'UTF-8'
+}

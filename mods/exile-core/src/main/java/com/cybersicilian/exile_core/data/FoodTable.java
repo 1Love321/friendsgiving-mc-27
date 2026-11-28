@@ -4,7 +4,6 @@ import com.cybersicilian.exile.rules.Cuisine;
 import com.cybersicilian.exile.rules.Food;
 import com.cybersicilian.exile.rules.FoodTier;
 import com.cybersicilian.exile.rules.Nutrients;
-import com.cybersicilian.exile.rules.Skill;
 import com.cybersicilian.exile.rules.Spoilage;
 import com.cybersicilian.exile_core.ExileCore;
 import com.google.gson.Gson;
@@ -27,7 +26,9 @@ import net.minecraft.world.item.ItemStack;
  * The one food table (Design tab: Calories and cuisine; food tab: Dishes by tier, Preservation and storage), from
  * {@code data/<ns>/exile/foods/*.json}:
  * <pre>{ "minecraft:bread": { "calories": 500, "carbs": 16, "protein": 4, "fat": 1, "vitamins": 0,
- *   "tier": "cooked", "group": "bread", "poison": 0, "boost": { "skill": "mining", "amount": 2, "minutes": 10 } } }</pre>
+ *   "tier": "cooked", "group": "bread", "poison": 0, "table_effect": "steady_hands", "minutes": 10 } }</pre>
+ * {@code table_effect} names the work verb a dish carries (Skills and perks tab: dishes carry table effects; never a
+ * skill boost) for {@code minutes} (10 when absent).
  * {@code group} gives the food tab's shelf life; {@code fresh_days}/{@code rot_days} override it, and the old
  * {@code spoil_days} means rotten at that day. A food with no row falls back to its vanilla nutrition x
  * {@link #FALLBACK_CALORIES_PER_POINT}, all carbs, with its tier from the {@code exile_core:food/<tier>} item tags,
@@ -37,8 +38,8 @@ public final class FoodTable extends SimpleJsonResourceReloadListener {
     public static final FoodTable INSTANCE = new FoodTable();
     public static final int FALLBACK_CALORIES_PER_POINT = 120;
 
-    /** A row: the food, its dish boost if any, and its Cooking XP if it overrides the tier default. */
-    public record Entry(Food food, Cuisine.BoostSpec boost, Double xp) {}
+    /** A row: the food, its table effect if any, and its Cooking XP if it overrides the tier default. */
+    public record Entry(Food food, Cuisine.TableEffectSpec tableEffect, Double xp) {}
 
     private final Map<ResourceLocation, Entry> foods = new HashMap<>();
 
@@ -77,14 +78,12 @@ public final class FoodTable extends SimpleJsonResourceReloadListener {
                     !o.has("rots") || o.get("rots").getAsBoolean());
         }
         Food food = new Food(id, (int) JsonTables.num(o, "calories", 0), n, shelf, tier, JsonTables.num(o, "poison", 0));
-        Cuisine.BoostSpec boost = null;
-        if (o.has("boost")) {
-            JsonObject b = o.getAsJsonObject("boost");
-            Skill skill = Skill.byId(b.get("skill").getAsString()).orElseThrow(() -> new IllegalArgumentException("unknown skill"));
-            boost = new Cuisine.BoostSpec(skill, (int) JsonTables.num(b, "amount", 1), JsonTables.num(b, "minutes", 10));
+        Cuisine.TableEffectSpec effect = null;
+        if (o.has("table_effect")) {
+            effect = new Cuisine.TableEffectSpec(o.get("table_effect").getAsString(), JsonTables.num(o, "minutes", 10));
         }
         Double xp = o.has("xp") ? JsonTables.num(o, "xp", 0) : null;
-        return new Entry(food, boost, xp);
+        return new Entry(food, effect, xp);
     }
 
     /** The row for an item, or null when the table has none. */

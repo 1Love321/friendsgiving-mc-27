@@ -4,8 +4,8 @@
   "trained_by": "Breaking ore and stone by hand, by tier; prospecting",
   "stations": "None",
   "root": {
-    "name": "Mining mastery",
-    "text": "Each rank adds 10% to Mining's flat bonus"
+    "name": "Mining",
+    "text": "Free: names Mining as a skill you're working at and opens its three branches"
   },
   "bonuses": [
     {
@@ -46,7 +46,7 @@
     },
     {
       "level": 70,
-      "text": "hand mining gives one more ore per vein; Ultimine 32"
+      "text": "break a gem out of its matrix whole, as a raw gem; Ultimine 32"
     },
     {
       "level": 85,
@@ -63,9 +63,9 @@
       "name": "Prospector",
       "nodes": [
         {
-          "id": "keen_eye",
-          "name": "Keen Eye",
-          "text": "vein sense reaches 2 blocks farther",
+          "id": "tap_test",
+          "name": "Tap Test",
+          "text": "knock on stone to hear ore or a cave behind it",
           "level": 15
         },
         {
@@ -81,15 +81,15 @@
           "level": 50
         },
         {
-          "id": "rich_seams",
-          "name": "Rich Seams",
-          "text": "+10% ore from veins you surveyed first",
+          "id": "vein_map",
+          "name": "Vein Map",
+          "text": "veins you've surveyed appear on your map with their size",
           "level": 70
         },
         {
-          "id": "motherlode",
-          "name": "Motherlode",
-          "text": "once a day, one vein yields double",
+          "id": "heartstone",
+          "name": "Heartstone",
+          "text": "find a vein's heart, one block that drops a crystal of that ore, cut as a gem",
           "level": 90
         }
       ]
@@ -117,9 +117,9 @@
           "level": 50
         },
         {
-          "id": "deep_lungs",
-          "name": "Deep Lungs",
-          "text": "no lung sickness from mining dust",
+          "id": "dust_mask",
+          "name": "Dust Mask",
+          "text": "work in mining dust without lung sickness",
           "level": 70
         },
         {
@@ -135,15 +135,15 @@
       "name": "Hewer",
       "nodes": [
         {
-          "id": "strong_back",
-          "name": "Strong Back",
-          "text": "Ultimine costs 15% fewer calories",
+          "id": "tunneler",
+          "name": "Tunneler",
+          "text": "one swing cuts a 1x2 passage through soft stone",
           "level": 15
         },
         {
           "id": "clean_break",
           "name": "Clean Break",
-          "text": "20% less tool wear",
+          "text": "mined stone comes out as cut blocks, ready to build with",
           "level": 30
         },
         {
@@ -159,9 +159,9 @@
           "level": 70
         },
         {
-          "id": "mountainbreaker",
-          "name": "Mountainbreaker",
-          "text": "Ultimine reaches 96",
+          "id": "survey_stakes",
+          "name": "Survey Stakes",
+          "text": "stake out an area and Ultimine clears it as one long job while you do other things",
           "level": 90
         }
       ]

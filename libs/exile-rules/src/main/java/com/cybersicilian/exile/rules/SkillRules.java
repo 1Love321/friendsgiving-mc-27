@@ -1,7 +1,8 @@
 package com.cybersicilian.exile.rules;
 
 /**
- * Small skill rules from the Skills and perks tab: grid rings by tier level, firsts, combat level gaps and boosts.
+ * Small skill rules from the Skills and perks tab: grid rings by tier level, firsts and combat level gaps. Nothing
+ * temporarily boosts a skill level (third draft).
  */
 public final class SkillRules {
     /** Tier levels 20, 45 and 70 open grid rings 4, 5 and 6 at the skill's stations; below 20 the ring cap is 3. */
@@ -12,7 +13,6 @@ public final class SkillRules {
     public static final int LEGENDARY_RESET_LEVEL = 15;
     /** A background's head start: its two skills begin here instead of 1. */
     public static final int HEAD_START_LEVEL = 5;
-    public static final int MAX_BOOST = 5;
     /** Each level a monster sits above (or below) your weapon skill changes its XP by this share. */
     public static final double LEVEL_GAP_STEP = 0.05;
     public static final double LEVEL_GAP_MIN = 0.1;
@@ -34,7 +34,7 @@ public final class SkillRules {
         return xpPerLog * (counted <= 16 ? counted : 16 + 4 * (Math.sqrt(counted) - 4));
     }
 
-    /** The grid ring cap a skill's base level gives at its stations (3 to 6). Boosts never raise it. */
+    /** The grid ring cap a skill's base level gives at its stations (3 to 6). */
     public static int ringCap(int baseLevel) {
         int ring = 3;
         for (int tier : TIER_LEVELS) if (baseLevel >= tier) ring++;
@@ -48,22 +48,5 @@ public final class SkillRules {
     public static double levelGapFactor(int monsterLevel, int skillLevel) {
         double f = 1.0 + LEVEL_GAP_STEP * (monsterLevel - skillLevel);
         return Math.max(LEVEL_GAP_MIN, Math.min(LEVEL_GAP_MAX, f));
-    }
-
-    /** Where a temporary boost comes from. Dishes boost gathering and making; flasks boost Fight. Never the same skill. */
-    public enum BoostSource {
-        DISH, FLASK;
-
-        public boolean canBoost(Skill skill) {
-            return this == FLASK ? skill.area() == Skill.Area.FIGHT : skill.area() != Skill.Area.FIGHT;
-        }
-    }
-
-    /** A temporary lift of a few levels, until {@code untilTick} (game time). */
-    public record Boost(Skill skill, int amount, BoostSource source, long untilTick) {
-        public Boost {
-            if (amount < 1 || amount > MAX_BOOST) throw new IllegalArgumentException("boost is +1 to +" + MAX_BOOST);
-            if (!source.canBoost(skill)) throw new IllegalArgumentException(source + " cannot boost " + skill.id());
-        }
     }
 }

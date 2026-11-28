@@ -20,9 +20,7 @@ package com.cybersicilian.exile.rules;
  * @param nutrientsPerGrade     draft: each quality grade adds this share of the dish's nutrients
  * @param maxGrade              draft: the top grade (a perfect dish)
  * @param perfectChanceAt99     draft: Cooking 99's chance of a perfect dish
- * @param cookedBoostLevel      food tab: cooked dishes give a small boost once their cook has Cooking 60
- * @param longerBuffsLevel      Skills tab: Cooking 60 makes dish buffs last longer
- * @param longerBuffsFactor     draft: by this factor
+ * @param tableEffectLevel      Skills tab: a cooked dish can carry a table effect once its cook has Cooking 60
  * @param tierXp                draft: Cooking XP per dish by tier (raw, campfire, cooked, complex) when a recipe gives none
  * @param speedPerAppliance     draft: each appliance kind past the first cuts kitchen cook time by this share
  * @param minTimeFactor         draft: the shortest a kitchen makes a dish, as a share of its base time
@@ -43,9 +41,7 @@ public record FoodConfig(
         double nutrientsPerGrade,
         int maxGrade,
         double perfectChanceAt99,
-        int cookedBoostLevel,
-        int longerBuffsLevel,
-        double longerBuffsFactor,
+        int tableEffectLevel,
         double[] tierXp,
         double speedPerAppliance,
         double minTimeFactor,
@@ -59,7 +55,7 @@ public record FoodConfig(
             0.25,
             8, 10.0,
             10, 2.0, 0.10, 5, 0.10,
-            60, 60, 1.5,
+            60,
             new double[] {0, 4, 10, 25},
             0.08, 0.5, 64);
 
