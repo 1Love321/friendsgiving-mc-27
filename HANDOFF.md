@@ -23,7 +23,7 @@ skeuomorphic tech ladder (Create first), all gear from Tinkers plus Apotheosis (
 magic rooted in tech, Eco-style meals and homes multiplying RuneScape-style skill XP, and a boss ladder (with the
 Warden, Wither and Ender Dragon as rungs, then four pillar dimensions) ending at an original final boss, the Hollow Star.
 
-The design source of truth is the pack plan, a Claude Doc: https://claude.ai/artifact/7JJigxn1maUtEEhHH4Jtmo.
+The design source of truth is one Claude Doc, the design document: https://claude.ai/artifact/Ujt8iJHEGp1DKJyh1uttep. Its Design tab (formerly the design bible) holds order, numbers, rules and style; its What's in the pack tab (formerly the pack plan, https://claude.ai/artifact/7JJigxn1maUtEEhHH4Jtmo, now frozen) holds contents. Concept art: the Art Gallery, https://claude.ai/artifact/AeDEpHVCRMw4ndtsvEsoJ7.
 Prior work and decisions also sit in Ian's Engineering Journal (Composite), journal project `friendsgiving-mc-27`.
 
 ## Where things live
@@ -52,7 +52,7 @@ block-break and combat XP through one award path (meals x home multiplier, no ca
 metabolism driving the hunger bar, food/furniture/skill-XP data tables with vanilla samples, the room scanner on a
 real level, GUI scale 3 on first launch, `/exile stats` and `/exile scanroom`, and the `api` package (StockpileAccess, ExileServices; RoomSummary and JudgeService live in exile-rules).
 Exile Tinkers is still the bare template. No dev instance exists yet (#3). The pack manifest and ore data pack are
-empty skeletons. The design lives in two Claude Docs: the pack plan (what is in the pack) and the design bible
+empty skeletons. The design lives in one Claude Doc, the design document, with two tabs: What's in the pack and Design
 (https://claude.ai/artifact/Ujt8iJHEGp1DKJyh1uttep: the progression map in twelve acts, the numbers, the one-mod rule
 and redundancy audit, chemistry, what the pack removes, vehicles, multiblocks, the style guide and the integration pass).
 Exile Frontier's first slice is in PR #15 from the Terraria-track work. Every decision is recorded on the
@@ -68,7 +68,7 @@ Agents:
 - #16 large: Exile Core world systems (no vanilla XP, stockpiles, inventory growth, finite world, pollution, garbage).
 - #19 large: Exile Core combat skills, Agility, bestiary, map, body, implants.
 - #20 large: Exile Core crafting overhaul (stations, menu, craft from nearby).
-- #8 large: Oritech fork as the multiblock tier; done when the fork builds and fits the design bible.
+- #8 large: Oritech fork as the multiblock tier; done when the fork builds and fits the design document.
 - #24 medium: playtest Exile Commons' first slice in a server (build and 25 tests already green on the Mac); done when the checks in the issue pass.
 - #27 large: wire Commons to Core's room scanner, stockpiles and judge (after #5, #16).
 - #9-#15: Exile Frontier work, claimed by the Terraria-track thread.
@@ -119,7 +119,7 @@ the pack ships as a packwiz export (`cd pack && packwiz modrinth export`). Serve
 
 - 2026-11-28: NeoForge 1.21.1, not Forge 26.3 (the roster lives there). Write our own ARPG core rather than use Mine and Slash (Forge 1.20.1, ARR).
 - 2026-11-28: one repo for the pack: our mods as a Gradle composite, the pack as packwiz, ores as one data pack.
-- 2026-11-28: the design bible wins on order, numbers and style; the plan wins on what is in the pack.
+- 2026-11-28: the design document's Design tab wins on order, numbers and style; its What's in the pack tab wins on contents. The plan and the bible were merged into one doc (the old plan doc is frozen with a pointer).
 - 2026-11-28: no vanilla XP, blocks only in stockpiles, finite world before Act 7, inventory grows by act (#16).
 - 2026-11-28: Oritech (open source, NeoForge 1.21.1) is forked privately and reshaped to the pack's rules rather than written from scratch (#8).
 - 2026-11-28: alchemy is chemistry on one periodic table (ChemLib, six fantasy elements); Alchemistry's machines cut (#34).
