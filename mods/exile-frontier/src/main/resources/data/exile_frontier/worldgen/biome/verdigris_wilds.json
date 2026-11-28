@@ -80,6 +80,7 @@
     ],
     [
       "minecraft:glow_lichen",
+        "minecraft:patch_large_fern",
       "exile_frontier:moss_floor",
       "exile_frontier:azalea_grove",
       "minecraft:trees_sparse_jungle",
@@ -93,8 +94,7 @@
       "minecraft:patch_melon_sparse",
       "exile_frontier:verdigris_boulder",
       "exile_frontier:mossy_boulder",
-      "exile_frontier:flowering_azalea_patch",
-      "minecraft:patch_large_fern"
+      "exile_frontier:flowering_azalea_patch"
     ],
     [
       "minecraft:freeze_top_layer"

@@ -8,7 +8,10 @@
         "Name": "minecraft:moss_block"
       }
     },
-    "vegetation_feature": "minecraft:moss_vegetation",
+    "vegetation_feature": {
+      "feature": "minecraft:moss_vegetation",
+      "placement": []
+    },
     "surface": "floor",
     "depth": 1,
     "vertical_range": 5,

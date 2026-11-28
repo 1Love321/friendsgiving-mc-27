@@ -18,14 +18,10 @@ base {
 
 java.toolchain.languageVersion = JavaLanguageVersion.of(21)
 
-// Exile Core's pure rules (libs/exile-rules) compile with this mod but are left out of the jar: at runtime they
-// come from exile_core's jar, so the pack has one copy of each rule (the one room rule, #49).
-sourceSets.main.java {
-    srcDir('../../libs/exile-rules/src/main/java')
-}
-tasks.named('jar', Jar) {
-    exclude('com/cybersicilian/exile/rules/**')
-}
+// Exile Core's pure rules (libs/exile-rules) come from exile_core's jar, at compile time (compileOnly) and at
+// runtime (localRuntime), so the pack has one copy of each rule (the one room rule, #49). Compiling them into
+// this mod's own classes made dev runs fail: exile_frontier and exile_core both exported
+// com.cybersicilian.exile.rules.
 
 sourceSets.main.resources {
     srcDir('src/generated/resources')
