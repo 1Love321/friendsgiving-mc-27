@@ -14,6 +14,7 @@ import net.minecraft.resources.ResourceLocation;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.level.biome.Biome;
+import net.minecraft.world.level.levelgen.Heightmap;
 import net.minecraft.client.CloudStatus;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.Screenshot;
@@ -197,7 +198,9 @@ final class LensClient {
         // Clouds hide the land from any height worth shooting from, so tours turn them off unless asked.
         mc.options.cloudStatus().set(tour.has("clouds") && tour.get("clouds").getAsBoolean() ? CloudStatus.FANCY : CloudStatus.OFF);
         if (tour.has("render_distance")) {
-            mc.options.renderDistance().set(tour.get("render_distance").getAsInt());
+            int rd = tour.get("render_distance").getAsInt();
+            mc.options.renderDistance().set(rd);
+            mc.options.simulationDistance().set(Math.min(rd, 32));
         }
         List<String> setup = strings(tour.getAsJsonArray("setup"));
         stops.add(Stop.of(null, setup, 40));
@@ -245,8 +248,7 @@ final class LensClient {
                 // (Spreading straight into ungenerated chunks silently failed and left the camera where it was.)
                 stops.add(new Stop("survey-r" + radius + "-" + i, List.of(
                         new Phase(List.of("tp @s " + x + " 250 " + z), 160),
-                        new Phase(List.of("spreadplayers " + x + " " + z + " 0 32 false @s"), 30),
-                        new Phase(List.of("tp @s ~ ~" + lift + " ~ " + yaw + " " + pitch), 0))));
+                        new Phase(List.of("@ground " + lift + " " + yaw + " " + pitch), 0))));
             }
             ring++;
         }
@@ -289,11 +291,39 @@ final class LensClient {
 
     private static void send(Minecraft mc, String command) {
         String c = command.startsWith("/") ? command.substring(1) : command;
+        if (c.startsWith("@ground ")) {
+            String[] a = c.substring("@ground ".length()).trim().split("\\s+");
+            toGround(mc, Integer.parseInt(a[0]), Float.parseFloat(a[1]), Float.parseFloat(a[2]));
+            return;
+        }
         if (c.startsWith("@biome ")) {
             gotoBiome(mc, c.substring("@biome ".length()).trim());
             return;
         }
         mc.player.connection.sendCommand(c);
+    }
+
+    /**
+     * "@ground <lift> <yaw> <pitch>": put the camera lift blocks above the highest block (water counts) where it
+     * stands. Unlike spreadplayers it works over oceans, which spreadplayers refuses.
+     */
+    private static void toGround(Minecraft mc, int lift, float yaw, float pitch) {
+        IntegratedServer server = mc.getSingleplayerServer();
+        if (server == null || mc.player == null) {
+            return;
+        }
+        UUID uuid = mc.player.getUUID();
+        server.execute(() -> {
+            ServerPlayer p = server.getPlayerList().getPlayer(uuid);
+            if (p == null) {
+                return;
+            }
+            ServerLevel level = p.serverLevel();
+            int x = p.getBlockX();
+            int z = p.getBlockZ();
+            int y = level.getChunk(x >> 4, z >> 4).getHeight(Heightmap.Types.MOTION_BLOCKING, x & 15, z & 15) + 1;
+            p.teleportTo(level, x + 0.5, y + lift, z + 0.5, yaw, pitch);
+        });
     }
 
     /**
