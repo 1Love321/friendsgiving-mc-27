@@ -1,0 +1,89 @@
+package com.cybersicilian.exile_core.food;
+
+import com.cybersicilian.exile.rules.FoodConfig;
+import com.cybersicilian.exile_core.ExileCore;
+import com.cybersicilian.exile_core.food.client.FoodClient;
+import com.cybersicilian.exile_core.food.kitchen.CooksTableBlock;
+import com.cybersicilian.exile_core.food.kitchen.CooksTableBlockEntity;
+import com.cybersicilian.exile_core.food.kitchen.KitchenRecipes;
+import java.util.function.Supplier;
+import net.minecraft.core.component.DataComponentType;
+import net.minecraft.core.registries.Registries;
+import net.minecraft.world.item.BlockItem;
+import net.minecraft.world.item.CreativeModeTabs;
+import net.minecraft.world.item.Item;
+import net.minecraft.world.level.block.SoundType;
+import net.minecraft.world.level.block.entity.BlockEntityType;
+import net.minecraft.world.level.block.state.BlockBehaviour;
+import net.minecraft.world.level.material.MapColor;
+import net.neoforged.api.distmarker.Dist;
+import net.neoforged.bus.api.IEventBus;
+import net.neoforged.fml.loading.FMLEnvironment;
+import net.neoforged.neoforge.attachment.AttachmentType;
+import net.neoforged.neoforge.common.NeoForge;
+import net.neoforged.neoforge.event.AddReloadListenerEvent;
+import net.neoforged.neoforge.event.BuildCreativeModeTabContentsEvent;
+import net.neoforged.neoforge.event.RegisterCommandsEvent;
+import net.neoforged.neoforge.registries.DeferredBlock;
+import net.neoforged.neoforge.registries.DeferredHolder;
+import net.neoforged.neoforge.registries.DeferredItem;
+import net.neoforged.neoforge.registries.DeferredRegister;
+import net.neoforged.neoforge.registries.NeoForgeRegistries;
+
+/**
+ * The food system (Design tab: Calories and cuisine; Flora, fauna and food tab): calories in place of hunger, the
+ * four food tiers, spoilage by batch day, variety hearts, dish boosts and the built kitchen around a Cook's Table.
+ * {@link #init} is the one line ExileCore calls.
+ */
+public final class ExileFood {
+    public static final FoodConfig CFG = FoodConfig.DEFAULTS;
+
+    static final DeferredRegister.Blocks BLOCKS = DeferredRegister.createBlocks(ExileCore.MODID);
+    static final DeferredRegister.Items ITEMS = DeferredRegister.createItems(ExileCore.MODID);
+    static final DeferredRegister<BlockEntityType<?>> BLOCK_ENTITIES =
+            DeferredRegister.create(Registries.BLOCK_ENTITY_TYPE, ExileCore.MODID);
+    static final DeferredRegister.DataComponents COMPONENTS =
+            DeferredRegister.createDataComponents(Registries.DATA_COMPONENT_TYPE, ExileCore.MODID);
+    static final DeferredRegister<AttachmentType<?>> ATTACHMENTS =
+            DeferredRegister.create(NeoForgeRegistries.ATTACHMENT_TYPES, ExileCore.MODID);
+
+    /** A food stack's batch day, grade and cook level. */
+    public static final DeferredHolder<DataComponentType<?>, DataComponentType<FoodStamp>> STAMP =
+            COMPONENTS.registerComponentType("food_stamp",
+                    b -> b.persistent(FoodStamp.CODEC).networkSynchronized(FoodStamp.STREAM_CODEC));
+
+    /** The food system's player state; kept through death like PlayerData. */
+    public static final Supplier<AttachmentType<FoodState>> STATE =
+            ATTACHMENTS.register("food", () -> AttachmentType.serializable(FoodState::new).copyOnDeath().build());
+
+    /** What rotten food becomes; compost turns it back into soil (Design tab: food spoils). */
+    public static final DeferredItem<Item> ROT = ITEMS.registerSimpleItem("rot", new Item.Properties());
+
+    public static final DeferredBlock<CooksTableBlock> COOKS_TABLE = BLOCKS.registerBlock("cooks_table", CooksTableBlock::new,
+            BlockBehaviour.Properties.of().mapColor(MapColor.WOOD).strength(2.5f).sound(SoundType.WOOD));
+    public static final DeferredItem<BlockItem> COOKS_TABLE_ITEM = ITEMS.registerSimpleBlockItem(COOKS_TABLE);
+
+    @SuppressWarnings("DataFlowIssue")
+    public static final Supplier<BlockEntityType<CooksTableBlockEntity>> COOKS_TABLE_BE = BLOCK_ENTITIES.register("cooks_table",
+            () -> BlockEntityType.Builder.of(CooksTableBlockEntity::new, COOKS_TABLE.get()).build(null));
+
+    private ExileFood() {}
+
+    public static void init(IEventBus modBus) {
+        BLOCKS.register(modBus);
+        ITEMS.register(modBus);
+        BLOCK_ENTITIES.register(modBus);
+        COMPONENTS.register(modBus);
+        ATTACHMENTS.register(modBus);
+        modBus.addListener((BuildCreativeModeTabContentsEvent e) -> {
+            if (e.getTabKey() == CreativeModeTabs.FUNCTIONAL_BLOCKS) e.accept(COOKS_TABLE_ITEM.get());
+            if (e.getTabKey() == CreativeModeTabs.INGREDIENTS) e.accept(ROT.get());
+        });
+        if (FMLEnvironment.dist == Dist.CLIENT) FoodClient.init(modBus);
+
+        IEventBus game = NeoForge.EVENT_BUS;
+        game.register(new FoodEvents());
+        game.addListener((AddReloadListenerEvent e) -> e.addListener(KitchenRecipes.INSTANCE));
+        game.addListener((RegisterCommandsEvent e) -> FoodCommand.register(e.getDispatcher()));
+    }
+}

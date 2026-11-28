@@ -26,7 +26,7 @@ public record RulesConfig(
             6000,   // the stomach remembers about two days of eating
             0.5, 2.0,
             1.5,    // Eco's balanced-diet cap
-            60.0,   // average nutrient total (four nutrients) that counts as fully dense
+            100.0,  // average nutrient total, after tier density, that counts as fully dense (complex dishes reach it)
             0.04, 10, 200,
             3.0, 60.0,
             0.5, 6.0,
