@@ -95,6 +95,30 @@
       "trait_text": "Chooses where trees fall from level 1",
       "flaw": "heavy_footed",
       "flaw_text": "mobs and sculk hear you from farther"
+    },
+    {
+      "id": "hedge_mage",
+      "name": "Hedge mage",
+      "head_start": [
+        "channeling",
+        "arcana"
+      ],
+      "trait": "starts_with_a_spark_wand",
+      "trait_text": "Starts with a spark wand",
+      "flaw": "thin_blooded",
+      "flaw_text": "Resonance sickness sets in sooner"
+    },
+    {
+      "id": "drifter",
+      "name": "Drifter",
+      "head_start": [
+        "tailoring",
+        "agility"
+      ],
+      "trait": "starts_with_a_bedroll_and_a_patc",
+      "trait_text": "Starts with a bedroll and a patched pack",
+      "flaw": "rootless",
+      "flaw_text": "a home's multiplier builds up slower"
     }
   ]
 }

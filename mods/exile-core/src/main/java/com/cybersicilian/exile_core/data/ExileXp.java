@@ -1,5 +1,6 @@
 package com.cybersicilian.exile_core.data;
 
+import com.cybersicilian.exile.rules.Feats;
 import com.cybersicilian.exile.rules.Progress;
 import com.cybersicilian.exile.rules.Skill;
 import com.cybersicilian.exile.rules.XpCurve;
@@ -56,6 +57,10 @@ public final class ExileXp {
             Progress p = of(player).progress();
             player.sendSystemMessage(Component.translatable("exile_core.character_level_up", p.characterLevel(),
                     p.perkPointsFree(), p.attributePicksFree()));
+            int before = p.characterLevel() - gain.characterLevelsGained();
+            if (Feats.earned(p.characterLevel()) > Feats.earned(before)) {
+                player.sendSystemMessage(Component.translatable("exile_core.feat_earned", p.featsFree()));
+            }
             player.level().playSound(null, player.blockPosition(), SoundEvents.AMETHYST_BLOCK_RESONATE, SoundSource.PLAYERS, 1f, 1f);
         }
     }

@@ -4,8 +4,8 @@
   "trained_by": "Hammers and maces, including the fall-scaled smash",
   "stations": "None",
   "root": {
-    "name": "Blunt mastery",
-    "text": "Each rank adds 10% to Blunt's flat bonus"
+    "name": "Blunt",
+    "text": "Free: names Blunt as a skill you're working at and opens its three branches"
   },
   "bonuses": [
     {
@@ -21,8 +21,16 @@
   ],
   "unlocks": [
     {
-      "level": 1,
-      "text": "Stagger, armour break and smash radius rise with level"
+      "level": 20,
+      "text": "overhead slam"
+    },
+    {
+      "level": 45,
+      "text": "spin"
+    },
+    {
+      "level": 70,
+      "text": "ground pound"
     }
   ],
   "branches": [
@@ -33,13 +41,13 @@
         {
           "id": "heavy_hand",
           "name": "Heavy Hand",
-          "text": "more stagger",
+          "text": "charged swings stagger",
           "level": 15
         },
         {
           "id": "sunder",
           "name": "Sunder",
-          "text": "armour break lasts longer",
+          "text": "armour you break stays broken until it's repaired",
           "level": 30
         },
         {
@@ -69,19 +77,19 @@
         {
           "id": "momentum",
           "name": "Momentum",
-          "text": "charging attacks hit harder",
+          "text": "charging attacks knock foes back",
           "level": 15
         },
         {
           "id": "unstoppable",
           "name": "Unstoppable",
-          "text": "less knockback while swinging",
+          "text": "no knockback while swinging",
           "level": 30
         },
         {
           "id": "iron_grip",
           "name": "Iron Grip",
-          "text": "heavy weapons swing faster",
+          "text": "wield a two-handed hammer in one hand",
           "level": 50
         },
         {
@@ -105,7 +113,7 @@
         {
           "id": "drop_strike",
           "name": "Drop Strike",
-          "text": "the fall smash scales better",
+          "text": "smash from ledges and walls, not only falls",
           "level": 15
         },
         {
@@ -129,7 +137,7 @@
         {
           "id": "meteor",
           "name": "Meteor",
-          "text": "the smash radius doubles from great heights",
+          "text": "from a great height the smash becomes a crater that throws foes",
           "level": 90
         }
       ]

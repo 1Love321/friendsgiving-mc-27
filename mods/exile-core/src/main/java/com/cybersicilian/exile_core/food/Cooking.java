@@ -21,16 +21,12 @@ import net.minecraft.world.level.Level;
 public final class Cooking {
     private Cooking() {}
 
-    /** The cook's base Cooking level (sets the kitchen ring) and with dish boosts (sets quality). */
+    /** The cook's Cooking level: it sets both the kitchen ring and the quality. Nothing boosts it. */
     public static int baseLevel(ServerPlayer cook) { return ExileXp.of(cook).level(Skill.COOKING); }
 
-    public static int qualityLevel(ServerPlayer cook) {
-        return baseLevel(cook) + DishBoosts.boost(cook, Skill.COOKING);
-    }
-
-    /** Rolls a grade for this cook. Perks (Signature Dish, root ranks) join when the perk system lands. */
+    /** Rolls a grade for this cook. A signature dish (the Hearth perk) joins when the perk verbs land. */
     public static int rollGrade(ServerPlayer cook) {
-        return Cuisine.rollGrade(qualityLevel(cook), 0, false, cook.getRandom().nextDouble(), cook.getRandom().nextDouble(), ExileFood.CFG);
+        return Cuisine.rollGrade(baseLevel(cook), false, cook.getRandom().nextDouble(), cook.getRandom().nextDouble(), ExileFood.CFG);
     }
 
     /**

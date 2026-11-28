@@ -1,7 +1,6 @@
 package com.cybersicilian.exile_core.food;
 
 import com.cybersicilian.exile.rules.Food;
-import com.cybersicilian.exile.rules.SkillRules;
 import com.cybersicilian.exile.rules.Stomach;
 import com.cybersicilian.exile_core.data.ExileXp;
 import com.mojang.brigadier.CommandDispatcher;
@@ -13,7 +12,7 @@ import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.item.ItemStack;
 
 /**
- * {@code /exile food}: the stomach, variety hearts, dish boosts and the held food's stage, until the Ledger's food
+ * {@code /exile food}: the stomach, variety hearts, active table effects and the held food's stage, until the Ledger's food
  * page exists. {@code /exile food age <days>} (operators) ages the held stack, for testing spoilage.
  */
 final class FoodCommand {
@@ -30,9 +29,8 @@ final class FoodCommand {
                     say(ctx.getSource(), String.format("Meals x%.2f: density %.2f, balance %.2f, variety %.2f",
                             s.mealsMultiplier(), s.density(), s.balance(), s.variety()));
                     say(ctx.getSource(), String.format("Variety hearts %.1f from %d dishes ever eaten", st.varietyHearts(), st.eatenEver().size()));
-                    for (SkillRules.Boost b : ExileXp.of(p).progress().boosts().values()) {
-                        if (b.untilTick() > now) say(ctx.getSource(), String.format("Boost %s +%d, %d min left", b.skill().id(), b.amount(), (b.untilTick() - now) / 1200));
-                    }
+                    st.activeTableEffects(now).forEach((effect, until) ->
+                            say(ctx.getSource(), String.format("Table effect %s, %d min left", effect, (until - now) / 1200)));
                     ItemStack held = p.getMainHandItem();
                     Food f = FoodStacks.food(held);
                     if (f != null) {

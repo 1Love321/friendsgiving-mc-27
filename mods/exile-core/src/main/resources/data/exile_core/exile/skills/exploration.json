@@ -4,8 +4,8 @@
   "trained_by": "Surveying land, bestiary stages, clearing maps, dungeons and bosses",
   "stations": "Survey desk",
   "root": {
-    "name": "Exploration mastery",
-    "text": "Each rank adds 10% to Exploration's flat bonus"
+    "name": "Exploration",
+    "text": "Free: names Exploration as a skill you're working at and opens its three branches"
   },
   "bonuses": [
     {
@@ -59,9 +59,9 @@
       "name": "Surveyor",
       "nodes": [
         {
-          "id": "pace_count",
-          "name": "Pace Count",
-          "text": "the map fills 25% wider",
+          "id": "triangulate",
+          "name": "Triangulate",
+          "text": "sight a far landmark and pin it on the map without walking there",
           "level": 15
         },
         {
@@ -71,9 +71,9 @@
           "level": 30
         },
         {
-          "id": "ore_survey",
-          "name": "Ore Survey",
-          "text": "ore regions show from farther",
+          "id": "core_samples",
+          "name": "Core Samples",
+          "text": "drill a sample that shows the rock layers beneath you",
           "level": 50
         },
         {
@@ -95,9 +95,9 @@
       "name": "Scholar",
       "nodes": [
         {
-          "id": "sketcher",
-          "name": "Sketcher",
-          "text": "study creatures faster",
+          "id": "field_sketch",
+          "name": "Field Sketch",
+          "text": "sketch a creature from a distance without it noticing",
           "level": 15
         },
         {
@@ -115,13 +115,13 @@
         {
           "id": "monster_lore",
           "name": "Monster Lore",
-          "text": "+10% damage to fully studied creatures",
+          "text": "a studied creature's next attack is telegraphed",
           "level": 70
         },
         {
-          "id": "grand_bestiary",
-          "name": "Grand Bestiary",
-          "text": "fully studied creatures drop one more item",
+          "id": "calls_and_lures",
+          "name": "Calls and Lures",
+          "text": "craft a call that brings a studied creature to you",
           "level": 90
         }
       ]
@@ -131,9 +131,9 @@
       "name": "Pathfinder",
       "nodes": [
         {
-          "id": "trailblazer",
-          "name": "Trailblazer",
-          "text": "5% faster on paths you've mapped",
+          "id": "blaze_trail",
+          "name": "Blaze Trail",
+          "text": "mark trees and stones into a trail that shows on everyone's map",
           "level": 15
         },
         {
@@ -145,7 +145,7 @@
         {
           "id": "echo_runner",
           "name": "Echo Runner",
-          "text": "map runs give one more loot roll",
+          "text": "map runs reveal hidden side rooms",
           "level": 50
         },
         {

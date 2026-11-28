@@ -2,6 +2,7 @@ package com.cybersicilian.exile_core.skills;
 
 import com.cybersicilian.exile.rules.Attribute;
 import com.cybersicilian.exile.rules.Background;
+import com.cybersicilian.exile.rules.Feats;
 import com.cybersicilian.exile.rules.Perks;
 import com.cybersicilian.exile.rules.Progress;
 import com.cybersicilian.exile.rules.Skill;
@@ -23,7 +24,7 @@ import net.minecraft.server.level.ServerPlayer;
 /**
  * Typing is one of the pack's allowed interfaces, so until the Ledger's star pages exist the constellations are read
  * and spent by command: {@code /exile skill <skill>}, {@code /exile perk <node>}, {@code /exile attribute <pick>},
- * {@code /exile background [id]}, {@code /exile legendary <skill>} and {@code /exile flaw}.
+ * {@code /exile feat [id]}, {@code /exile background [id]}, {@code /exile legendary <skill>} and {@code /exile flaw}.
  */
 public final class SkillCommands {
     private SkillCommands() {}
@@ -32,6 +33,8 @@ public final class SkillCommands {
             SharedSuggestionProvider.suggest(Arrays.stream(Skill.values()).map(Skill::id), b);
     static final SuggestionProvider<CommandSourceStack> ATTRS = (c, b) ->
             SharedSuggestionProvider.suggest(Arrays.stream(Attribute.values()).map(Attribute::id), b);
+    static final SuggestionProvider<CommandSourceStack> FEATS = (c, b) ->
+            SharedSuggestionProvider.suggest(SkillTable.feats().keySet(), b);
     static final SuggestionProvider<CommandSourceStack> BACKGROUNDS = (c, b) ->
             SharedSuggestionProvider.suggest(SkillTable.backgrounds().keySet(), b);
     static final SuggestionProvider<CommandSourceStack> NODES = (c, b) -> {
@@ -53,6 +56,9 @@ public final class SkillCommands {
                         .executes(SkillCommands::takePerk)))
                 .then(Commands.literal("attribute").then(Commands.argument("pick", StringArgumentType.word()).suggests(ATTRS)
                         .executes(SkillCommands::pickAttribute)))
+                .then(Commands.literal("feat").executes(SkillCommands::listFeats)
+                        .then(Commands.argument("id", StringArgumentType.word()).suggests(FEATS)
+                                .executes(SkillCommands::takeFeat)))
                 .then(Commands.literal("background").executes(SkillCommands::listBackgrounds)
                         .then(Commands.argument("id", StringArgumentType.word()).suggests(BACKGROUNDS)
                                 .executes(SkillCommands::chooseBackground)))
@@ -81,9 +87,8 @@ public final class SkillCommands {
                     String.format(Locale.ROOT, "%+.1f%s", ExileSkills.bonus(p, stat) * (at99 >= 2 ? 1 : 100), at99 >= 2 ? "" : "%"),
                     def.bonusText().get(stat)));
             for (Perks.Node n : def.constellation().nodes()) {
-                int have = pr.ranks(n.id());
-                String mark = have >= n.ranks() ? "*" : pr.check(n) == Perks.TakeResult.OK ? "+" : " ";
-                say(c, "exile_core.cmd.node", mark, n.id(), n.name(), have, n.ranks(), n.levelFor(Math.min(n.ranks(), have + 1)), n.text());
+                String mark = pr.has(n.id()) ? "*" : pr.check(n) == Perks.TakeResult.OK ? "+" : " ";
+                say(c, "exile_core.cmd.node", mark, n.id(), n.name(), n.level(), n.text());
             }
         });
         return 1;
@@ -98,7 +103,7 @@ public final class SkillCommands {
             return 0;
         }
         Perks.TakeResult r = ExileXp.of(p).progress().take(node);
-        say(c, "exile_core.perk." + r.name().toLowerCase(Locale.ROOT), node.name(), node.levelFor(ExileXp.of(p).progress().ranks(node.id()) + 1));
+        say(c, "exile_core.perk." + r.name().toLowerCase(Locale.ROOT), node.name(), node.level());
         return r == Perks.TakeResult.OK ? 1 : 0;
     }
 
@@ -111,6 +116,25 @@ public final class SkillCommands {
         }
         say(c, "exile_core.cmd.picked", Component.translatable("exile_core.attribute." + a.id()), ExileXp.of(p).progress().attribute(a));
         return 1;
+    }
+
+    static int listFeats(CommandContext<CommandSourceStack> c) throws CommandSyntaxException {
+        ServerPlayer p = c.getSource().getPlayerOrException();
+        Progress pr = ExileXp.of(p).progress();
+        say(c, "exile_core.cmd.feats_header", pr.featsFree(), pr.featsEarned());
+        for (Feats.Feat f : SkillTable.feats().values()) {
+            say(c, "exile_core.cmd.feat", pr.hasFeat(f.id()) ? "*" : " ", f.id(), f.name(), f.text());
+        }
+        return 1;
+    }
+
+    static int takeFeat(CommandContext<CommandSourceStack> c) throws CommandSyntaxException {
+        ServerPlayer p = c.getSource().getPlayerOrException();
+        String id = StringArgumentType.getString(c, "id");
+        Feats.TakeResult r = ExileXp.of(p).progress().takeFeat(id, SkillTable.feats().keySet());
+        Feats.Feat f = SkillTable.feats().get(id);
+        say(c, "exile_core.feat." + r.name().toLowerCase(Locale.ROOT), f == null ? id : f.name());
+        return r == Feats.TakeResult.OK ? 1 : 0;
     }
 
     static int listBackgrounds(CommandContext<CommandSourceStack> c) {

@@ -4,8 +4,8 @@
   "trained_by": "Cooking dishes at any kitchen, by hand or on Create",
   "stations": "Kitchen stations",
   "root": {
-    "name": "Cooking mastery",
-    "text": "Each rank adds 10% to Cooking's flat bonus"
+    "name": "Cooking",
+    "text": "Free: names Cooking as a skill you're working at and opens its three branches"
   },
   "bonuses": [
     {
@@ -26,7 +26,7 @@
     },
     {
       "level": 10,
-      "text": "one quality grade better from the same ingredients"
+      "text": "taste a dish to learn what it lacks"
     },
     {
       "level": 20,
@@ -38,7 +38,7 @@
     },
     {
       "level": 60,
-      "text": "buffs from dishes last longer"
+      "text": "cooked dishes can carry a table effect"
     },
     {
       "level": 70,
@@ -55,33 +55,33 @@
       "name": "Hearth",
       "nodes": [
         {
-          "id": "knife_work",
-          "name": "Knife Work",
-          "text": "20% less prep waste",
+          "id": "butchery",
+          "name": "Butchery",
+          "text": "break a carcass into cuts, each its own ingredient",
           "level": 15
         },
         {
           "id": "seasoning",
           "name": "Seasoning",
-          "text": "spiced dishes score better on balance",
+          "text": "season a dish to suit one diner's favourite foods",
           "level": 30
         },
         {
           "id": "signature_dish",
           "name": "Signature Dish",
-          "text": "pick one dish; it's always one grade better",
+          "text": "invent a named dish of your own; you choose its table effect",
           "level": 50
         },
         {
           "id": "remedy_cook",
           "name": "Remedy Cook",
-          "text": "healing dishes heal limbs faster",
+          "text": "dishes that splint, settle or warm a hurt limb",
           "level": 70
         },
         {
           "id": "master_chef",
           "name": "Master Chef",
-          "text": "dish boosts go one level higher",
+          "text": "dishes carry two table effects",
           "level": 90
         }
       ]
@@ -91,27 +91,27 @@
       "name": "Cellar",
       "nodes": [
         {
-          "id": "salt_hand",
-          "name": "Salt Hand",
-          "text": "salting makes food last 4 times as long, not 3",
+          "id": "curing_chamber",
+          "name": "Curing Chamber",
+          "text": "cure hams and cheeses into aged goods that improve with time",
           "level": 15
         },
         {
-          "id": "root_cellar",
-          "name": "Root Cellar",
-          "text": "food ages at 40% in a cellar, not 50%",
+          "id": "clamp_storage",
+          "name": "Clamp Storage",
+          "text": "keep roots in field clamps outdoors",
           "level": 30
         },
         {
-          "id": "brewer",
-          "name": "Brewer",
-          "text": "fermenting runs twice as fast (vinegar, mead)",
+          "id": "live_cultures",
+          "name": "Live Cultures",
+          "text": "keep yeast, sourdough and vinegar mothers that make new ferments",
           "level": 50
         },
         {
           "id": "canner",
           "name": "Canner",
-          "text": "cans take less tin",
+          "text": "can whole meals, keeping their table effects",
           "level": 70
         },
         {
@@ -127,9 +127,9 @@
       "name": "Feast",
       "nodes": [
         {
-          "id": "hearty",
-          "name": "Hearty",
-          "text": "dishes give 5% more calories",
+          "id": "trail_rations",
+          "name": "Trail Rations",
+          "text": "pack meals into rations that keep in any bag",
           "level": 15
         },
         {
@@ -139,9 +139,9 @@
           "level": 30
         },
         {
-          "id": "tavern_fare",
-          "name": "Tavern Fare",
-          "text": "meals sell to townsfolk for more",
+          "id": "tavern_keeper",
+          "name": "Tavern Keeper",
+          "text": "run a tavern room where townsfolk eat and trade rumours (requests, prices)",
           "level": 50
         },
         {
@@ -153,7 +153,7 @@
         {
           "id": "feastmaker",
           "name": "Feastmaker",
-          "text": "a feast raises everyone's home multiplier 10% for a day",
+          "text": "everyone at a feast picks one table effect from the dishes served",
           "level": 90
         }
       ]

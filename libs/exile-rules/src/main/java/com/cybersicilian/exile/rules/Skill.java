@@ -6,15 +6,18 @@ import java.util.Locale;
 import java.util.Optional;
 
 /**
- * The pack's 18 skills, three areas of six as in Skyrim (design document, Skills and perks tab): Settle, Make, Fight.
- * Every action trains exactly one of them.
+ * The pack's 21 skills, three areas of seven as in Skyrim (design document, Skills and perks tab, third draft): Settle,
+ * Make, Fight. Every action trains exactly one of them.
  */
 public enum Skill {
-    MINING(Area.SETTLE), LOGGING(Area.SETTLE), FARMING(Area.SETTLE), FISHING(Area.SETTLE), EXPLORATION(Area.SETTLE), TRADE(Area.SETTLE),
-    SMITHING(Area.MAKE), ENGINEERING(Area.MAKE), ARCANA(Area.MAKE), ALCHEMY(Area.MAKE), COOKING(Area.MAKE), CONSTRUCTION(Area.MAKE),
-    BLADES(Area.FIGHT), BLUNT(Area.FIGHT), POLEARMS(Area.FIGHT), ARCHERY(Area.FIGHT), DEFENSE(Area.FIGHT), AGILITY(Area.FIGHT);
+    MINING(Area.SETTLE), LOGGING(Area.SETTLE), FARMING(Area.SETTLE), FISHING(Area.SETTLE), EXPLORATION(Area.SETTLE),
+    TRADE(Area.SETTLE), AGILITY(Area.SETTLE),
+    SMITHING(Area.MAKE), ENGINEERING(Area.MAKE), ARCANA(Area.MAKE), ALCHEMY(Area.MAKE), COOKING(Area.MAKE),
+    CONSTRUCTION(Area.MAKE), TAILORING(Area.MAKE),
+    BLADES(Area.FIGHT), BLUNT(Area.FIGHT), POLEARMS(Area.FIGHT), ARCHERY(Area.FIGHT), CHANNELING(Area.FIGHT),
+    SUMMONING(Area.FIGHT), DEFENSE(Area.FIGHT);
 
-    /** Settle: gathering, exploring, trading. Make: crafting, cooking, brewing, building. Fight: weapons, armour, movement. */
+    /** Settle: gathering, exploring, trading, moving. Make: crafting, cooking, brewing, building, sewing. Fight: weapons, spells, constructs, armour. */
     public enum Area {
         SETTLE, MAKE, FIGHT;
 
@@ -35,10 +38,8 @@ public enum Skill {
 
     public String id() { return name().toLowerCase(Locale.ROOT); }
 
-    /** Weapon and armour skills, the ones monster level gaps scale (Agility is Fight but not combat XP). */
-    public boolean isCombat() {
-        return this == BLADES || this == BLUNT || this == POLEARMS || this == ARCHERY || this == DEFENSE;
-    }
+    /** The seven Fight skills (weapons, spells, constructs, armour): the ones monster level gaps scale. */
+    public boolean isCombat() { return area == Area.FIGHT; }
 
     public static Optional<Skill> byId(String id) {
         try {

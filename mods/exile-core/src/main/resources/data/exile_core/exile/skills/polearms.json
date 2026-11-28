@@ -4,8 +4,8 @@
   "trained_by": "Spears and the thrown spear",
   "stations": "None",
   "root": {
-    "name": "Polearms mastery",
-    "text": "Each rank adds 10% to Polearms's flat bonus"
+    "name": "Polearms",
+    "text": "Free: names Polearms as a skill you're working at and opens its three branches"
   },
   "bonuses": [
     {
@@ -21,8 +21,16 @@
   ],
   "unlocks": [
     {
-      "level": 1,
-      "text": "Reach, throw range and return speed rise with level"
+      "level": 20,
+      "text": "haft strike"
+    },
+    {
+      "level": 45,
+      "text": "long thrust"
+    },
+    {
+      "level": 70,
+      "text": "spear plant: swing around a planted spear"
     }
   ],
   "branches": [
@@ -67,9 +75,9 @@
       "name": "Javelin",
       "nodes": [
         {
-          "id": "strong_arm",
-          "name": "Strong Arm",
-          "text": "longer throws",
+          "id": "ricochet",
+          "name": "Ricochet",
+          "text": "a thrown spear bounces to a second target",
           "level": 15
         },
         {
@@ -79,9 +87,9 @@
           "level": 30
         },
         {
-          "id": "recall",
-          "name": "Recall",
-          "text": "faster return",
+          "id": "tether",
+          "name": "Tether",
+          "text": "your thrown spear pulls you to it",
           "level": 50
         },
         {
@@ -105,13 +113,13 @@
         {
           "id": "mounted",
           "name": "Mounted",
-          "text": "more damage from a mount or vehicle",
+          "text": "fight from a mount or vehicle",
           "level": 15
         },
         {
-          "id": "lunge",
-          "name": "Lunge",
-          "text": "a gap-closing thrust",
+          "id": "charge",
+          "name": "Charge",
+          "text": "a running thrust that carries you through the line",
           "level": 30
         },
         {

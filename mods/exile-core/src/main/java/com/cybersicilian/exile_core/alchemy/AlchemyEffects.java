@@ -1,8 +1,5 @@
 package com.cybersicilian.exile_core.alchemy;
 
-import com.cybersicilian.exile_core.data.ExileXp;
-import com.cybersicilian.exile.rules.Skill;
-import com.cybersicilian.exile.rules.SkillRules;
 import com.cybersicilian.exile.rules.alchemy.AlchemyBrew;
 import com.cybersicilian.exile.rules.alchemy.AlchemyConfig;
 import com.cybersicilian.exile.rules.alchemy.AlchemyFinish;
@@ -34,9 +31,10 @@ import net.minecraft.world.level.Level;
 
 /**
  * What brewed effects do (Alchemy tab, the full roster). Each effect's JSON names its mechanisms: a vanilla status
- * effect, a temporary attribute modifier, a flask boost to a Fight skill, healing (life flasks heal over 2 seconds
- * unless Quick), mana, an instant action (homing, scatter, fondness), or a custom effect that is only recorded on the
- * player for its own system to read through {@link #level}.
+ * effect, a temporary attribute modifier, healing (life flasks heal over 2 seconds unless Quick), mana, an instant
+ * action (homing, scatter, fondness), or a custom effect that is only recorded on the player for its own system to
+ * read through {@link #level}. Flasks carry combat verbs (Fury: your attacks can't be interrupted) as custom effects;
+ * no brew raises a skill level (Skills and perks tab, third draft).
  */
 public final class AlchemyEffects {
     public static final AlchemyConfig CFG = AlchemyConfig.DEFAULTS;
@@ -51,13 +49,6 @@ public final class AlchemyEffects {
 
     /** The grade of an active brewed effect on a player, 0 when none. Other systems read custom effects here. */
     public static int level(Player p, String effectId) { return data(p).level(effectId, p.level().getGameTime()); }
-
-    /** The flask boost to a Fight skill now (0 when none). */
-    public static int boost(Player p, Skill skill) {
-        if (!(p instanceof net.minecraft.server.level.ServerPlayer sp)) return 0;
-        SkillRules.Boost b = ExileXp.of(sp).progress().boosts().get(skill);
-        return b == null || b.source() != SkillRules.BoostSource.FLASK || b.untilTick() <= p.level().getGameTime() ? 0 : b.amount();
-    }
 
     /** Applies a vial's effects to a target; {@code thrown} marks splash and lingering hits. */
     public static void apply(LivingEntity target, AlchemyComponents.Brew brew, boolean thrown) {
@@ -100,7 +91,7 @@ public final class AlchemyEffects {
             mobEffect(spec.mobEffect()).ifPresent(h -> target.addEffect(
                     new MobEffectInstance(h, ticks, AlchemyPotency.amplifier(grade, str) + spec.amplifierBonus())));
         }
-        if (player == null) return; // the rest are a player's: attributes, boosts, custom effects, instant actions
+        if (player == null) return; // the rest are a player's: attributes, custom effects, instant actions
 
         if (spec.attribute() != null && ticks > 0) {
             double amount = AlchemyPotency.magnitude(spec.attribute().amount(), grade, str, CFG);
@@ -108,17 +99,6 @@ public final class AlchemyEffects {
             data(player).activate(new AlchemyData.Active(spec.id(), spec.kind().id(), grade, amount, now + ticks,
                     countsTolerance(spec, stats, thrown), true));
             recorded = true;
-        }
-        if (spec.boost() != null && ticks > 0) {
-            Optional<Skill> skill = Skill.byId(spec.boost());
-            if (skill.isPresent()) {
-                try {
-                    ExileXp.of(player).progress().boost(new SkillRules.Boost(skill.get(), Mth.clamp(grade, 1, SkillRules.MAX_BOOST),
-                            SkillRules.BoostSource.FLASK, now + ticks), now);
-                } catch (IllegalArgumentException ex) {
-                    ExileCore.LOGGER.warn("Alchemy effect {}: {}", spec.id(), ex.getMessage());
-                }
-            }
         }
         if (spec.instant() != null) instant(player, spec.instant(), grade);
         if (!recorded && ticks > 0) {

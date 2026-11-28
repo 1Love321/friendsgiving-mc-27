@@ -4,8 +4,8 @@
   "trained_by": "Building machines and multiblocks, a machine's first run of each recipe, wiring, repairing breakdowns",
   "stations": "Workbench, engineering bench, grand assembly table",
   "root": {
-    "name": "Engineering mastery",
-    "text": "Each rank adds 10% to Engineering's flat bonus"
+    "name": "Engineering",
+    "text": "Free: names Engineering as a skill you're working at and opens its three branches"
   },
   "bonuses": [
     {
@@ -38,7 +38,7 @@
     },
     {
       "level": 60,
-      "text": "machines break down less often"
+      "text": "diagnose: see which part of a machine will fail next"
     },
     {
       "level": 70,
@@ -55,9 +55,9 @@
       "name": "Mechanic",
       "nodes": [
         {
-          "id": "greased",
-          "name": "Greased",
-          "text": "machines you build run 5% faster",
+          "id": "hand_crank",
+          "name": "Hand Crank",
+          "text": "run a small Create machine by hand when power fails",
           "level": 15
         },
         {
@@ -69,19 +69,19 @@
         {
           "id": "overclock",
           "name": "Overclock",
-          "text": "one machine runs 25% faster at more stress",
+          "text": "push one machine past its rating, at the cost of wear",
           "level": 50
         },
         {
-          "id": "precision",
-          "name": "Precision",
-          "text": "mechanical crafter output gains a quality grade",
+          "id": "tolerances",
+          "name": "Tolerances",
+          "text": "mechanical crafters can make Smithing-grade parts",
           "level": 70
         },
         {
           "id": "clockmaker",
           "name": "Clockmaker",
-          "text": "your Create machines need 10% less stress",
+          "text": "build clockwork automatons that each do one task",
           "level": 90
         }
       ]
@@ -91,9 +91,9 @@
       "name": "Electrician",
       "nodes": [
         {
-          "id": "clean_wiring",
-          "name": "Clean Wiring",
-          "text": "wire costs 20% less",
+          "id": "hot_work",
+          "name": "Hot Work",
+          "text": "rewire live lines without shutting them down",
           "level": 15
         },
         {
@@ -103,9 +103,9 @@
           "level": 30
         },
         {
-          "id": "grid_balance",
-          "name": "Grid Balance",
-          "text": "power networks lose less",
+          "id": "substations",
+          "name": "Substations",
+          "text": "link distant grids through one transformer",
           "level": 50
         },
         {
@@ -117,7 +117,7 @@
         {
           "id": "lightning_tamer",
           "name": "Lightning Tamer",
-          "text": "batteries you build store twice as much",
+          "text": "lightning rods that charge your batteries in storms",
           "level": 90
         }
       ]
@@ -145,9 +145,9 @@
           "level": 50
         },
         {
-          "id": "grand_plans",
-          "name": "Grand Plans",
-          "text": "multiblocks cost 10% less",
+          "id": "blueprints",
+          "name": "Blueprints",
+          "text": "copy a built machine room into a blueprint others can build from",
           "level": 70
         },
         {

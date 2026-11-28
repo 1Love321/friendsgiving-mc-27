@@ -3,14 +3,15 @@ package com.cybersicilian.exile_core.skills;
 import com.cybersicilian.exile.rules.Attribute;
 import com.cybersicilian.exile.rules.Progress;
 import com.cybersicilian.exile.rules.Skill;
-import com.cybersicilian.exile.rules.SkillRules;
-import java.util.Map;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.nbt.ListTag;
 import net.minecraft.nbt.StringTag;
 import net.minecraft.nbt.Tag;
 
-/** Saves and loads a player's {@link Progress}. */
+/**
+ * Saves and loads a player's {@link Progress}. Perks are saved as {@code perks: {id: 1}} (older saves held ranks;
+ * any rank counts as taken), feats as a string list. The old {@code boosts} tag is ignored on load.
+ */
 public final class ProgressNbt {
     private ProgressNbt() {}
 
@@ -29,21 +30,14 @@ public final class ProgressNbt {
         for (Attribute a : Attribute.values()) if (p.attribute(a) > 0) attrs.putInt(a.id(), p.attribute(a));
         t.put("attributes", attrs);
         CompoundTag perks = new CompoundTag();
-        p.perkRanks().forEach(perks::putInt);
+        for (String id : p.perks()) perks.putInt(id, 1);
         t.put("perks", perks);
+        ListTag feats = new ListTag();
+        for (String f : p.feats()) feats.add(StringTag.valueOf(f));
+        t.put("feats", feats);
         ListTag firsts = new ListTag();
         for (String f : p.firsts()) firsts.add(StringTag.valueOf(f));
         t.put("firsts", firsts);
-        ListTag boosts = new ListTag();
-        for (Map.Entry<Skill, SkillRules.Boost> e : p.boosts().entrySet()) {
-            CompoundTag b = new CompoundTag();
-            b.putString("skill", e.getKey().id());
-            b.putInt("amount", e.getValue().amount());
-            b.putString("source", e.getValue().source().name());
-            b.putLong("until", e.getValue().untilTick());
-            boosts.add(b);
-        }
-        t.put("boosts", boosts);
         if (p.background() != null) t.putString("background", p.background());
         t.putBoolean("flaw_off", p.flawBoughtOff());
         return t;
@@ -61,22 +55,25 @@ public final class ProgressNbt {
         CompoundTag attrs = t.getCompound("attributes");
         for (Attribute a : Attribute.values()) if (attrs.contains(a.id())) p.restoreAttribute(a, attrs.getInt(a.id()));
         CompoundTag perks = t.getCompound("perks");
-        for (String k : perks.getAllKeys()) p.restoreRanks(k, perks.getInt(k));
+        for (String k : perks.getAllKeys()) if (perks.getInt(k) > 0 && stillANode(k)) p.restorePerk(k);
+        ListTag feats = t.getList("feats", Tag.TAG_STRING);
+        for (int i = 0; i < feats.size(); i++) p.restoreFeat(feats.getString(i));
         ListTag firsts = t.getList("firsts", Tag.TAG_STRING);
         for (int i = 0; i < firsts.size(); i++) p.restoreFirst(firsts.getString(i));
-        ListTag boosts = t.getList("boosts", Tag.TAG_COMPOUND);
-        for (int i = 0; i < boosts.size(); i++) {
-            CompoundTag b = boosts.getCompound(i);
-            try {
-                Skill s = Skill.byId(b.getString("skill")).orElseThrow();
-                p.restoreBoost(new SkillRules.Boost(s, b.getInt("amount"),
-                        SkillRules.BoostSource.valueOf(b.getString("source")), b.getLong("until")));
-            } catch (RuntimeException ignored) {
-                // a boost that no longer fits the rules is dropped
-            }
-        }
         p.restoreBackground(t.contains("background") ? t.getString("background") : null, t.getBoolean("flaw_off"));
         return p;
+    }
+
+    /**
+     * Whether a saved perk id is still a node, so a perk renamed by a table change refunds its point. While the
+     * skill's table entry is not loaded the id is kept, so a failed table load never wipes perks.
+     */
+    private static boolean stillANode(String id) {
+        int dot = id.indexOf('.');
+        Skill s = dot < 0 ? null : Skill.byId(id.substring(0, dot)).orElse(null);
+        if (s == null) return false;
+        if (SkillTable.def(s).isEmpty()) return true;
+        return SkillTable.node(id).isPresent();
     }
 
     /** First-slice saves kept bare skill XP; character XP is rebuilt from the levels they reached. */

@@ -4,8 +4,8 @@
   "trained_by": "Felling, bucking and clearing stumps by hand; tapping rubber trees",
   "stations": "None",
   "root": {
-    "name": "Logging mastery",
-    "text": "Each rank adds 10% to Logging's flat bonus"
+    "name": "Logging",
+    "text": "Free: names Logging as a skill you're working at and opens its three branches"
   },
   "bonuses": [
     {
@@ -26,7 +26,7 @@
     },
     {
       "level": 20,
-      "text": "clean cuts: one more log per tree"
+      "text": "clean cuts: bucked logs come out debarked, ready as beams"
     },
     {
       "level": 45,
@@ -34,7 +34,7 @@
     },
     {
       "level": 70,
-      "text": "stumps clear in one pull; two more logs"
+      "text": "stumps clear in one pull"
     },
     {
       "level": 99,
@@ -47,15 +47,15 @@
       "name": "Feller",
       "nodes": [
         {
-          "id": "steady_swing",
-          "name": "Steady Swing",
-          "text": "fell 15% faster",
+          "id": "notch",
+          "name": "Notch",
+          "text": "cut a notch and the tree lands exactly on your mark",
           "level": 15
         },
         {
-          "id": "timber_call",
-          "name": "Timber Call",
-          "text": "a marker shows where the tree will fall",
+          "id": "crown_drop",
+          "name": "Crown Drop",
+          "text": "drop a tree's crown first for leaves, fruit and nests",
           "level": 30
         },
         {
@@ -67,7 +67,7 @@
         {
           "id": "stump_puller",
           "name": "Stump Puller",
-          "text": "stumps clear at once",
+          "text": "pull a stump whole, roots and all, for root wood",
           "level": 70
         },
         {
@@ -83,9 +83,9 @@
       "name": "Sawyer",
       "nodes": [
         {
-          "id": "true_cut",
-          "name": "True Cut",
-          "text": "bucking gives one more plank's worth",
+          "id": "quarter_sawing",
+          "name": "Quarter-Sawing",
+          "text": "choose the grain as you buck; quarter-sawn planks build a new furniture style",
           "level": 15
         },
         {
@@ -101,15 +101,15 @@
           "level": 50
         },
         {
-          "id": "resin_tap",
-          "name": "Resin Tap",
-          "text": "rubber trees give 50% more latex",
+          "id": "pitch_kiln",
+          "name": "Pitch Kiln",
+          "text": "turn resin and stumps into pitch and tar for boats and roofs",
           "level": 70
         },
         {
-          "id": "master_sawyer",
-          "name": "Master Sawyer",
-          "text": "no waste; every log gives full planks and sawdust",
+          "id": "curved_timber",
+          "name": "Curved Timber",
+          "text": "saw curved beams for hulls, arches and bridges",
           "level": 90
         }
       ]
@@ -121,7 +121,7 @@
         {
           "id": "seed_pocket",
           "name": "Seed Pocket",
-          "text": "one more sapling",
+          "text": "gather cones and nuts to raise trees from other climates in a nursery bed",
           "level": 15
         },
         {
@@ -139,13 +139,13 @@
         {
           "id": "old_growth",
           "name": "Old Growth",
-          "text": "wild forests in your claims regrow twice as fast",
+          "text": "protect a grove and it grows giant trees over the years",
           "level": 70
         },
         {
-          "id": "greenwood",
-          "name": "Greenwood",
-          "text": "trees you plant grow twice as fast",
+          "id": "living_timber",
+          "name": "Living Timber",
+          "text": "train a growing sapling into a beam, a bridge or a living wall",
           "level": 90
         }
       ]
