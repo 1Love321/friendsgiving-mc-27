@@ -29,3 +29,27 @@ v3-labyrinth/05-vault-cast-lock.png | Vault at Archive cell -10,20 seen from out
 v3-labyrinth/06-side-stairwell.png | Side stairwell at Archive cell 40,30: rail, core lantern and the opening | 2026-11-28 | 45cd7e6
 v3-labyrinth/07-keepers-seal-main-stair.png | Keeper's Seal on the main stair below the Keeper's Hall (seal blocks at x 1-2, y -7..-5, z -2), night vision | 2026-11-28 | 45cd7e6
 v3-labyrinth/08-spawn-check-room-30-25-0.png | The room at 30,25,0 used for the 30 s survival spawn check | 2026-11-28 | 45cd7e6
+v4-wake-labyrinth/01-pod-closed-iteration-1-t1s.png | New player Wren on a fresh world, ~1.3 s after joining: inside the sealed pod, title "Iteration 1". The camera was turned up and left of the pod's facing on this first wake (the respawn in 05 faced straight out) | 2026-11-28 | 80681d3
+v4-wake-labyrinth/02-pod-venting-frost-t2s.png | ~2.3 s: frost venting inside the pod, chat "The pod lets you go…" | 2026-11-28 | 80681d3
+v4-wake-labyrinth/03-pod-unsealing-t3s.png | ~3.3 s: the pod unsealing | 2026-11-28 | 80681d3
+v4-wake-labyrinth/04-pod-door-open-t4.5s.png | ~4.5 s: the glass door has swung open onto the hall | 2026-11-28 | 80681d3
+v4-wake-labyrinth/05-respawn-iteration-2-sealed.png | After /kill (doImmediateRespawn on, instead of clicking Respawn): Wren back in the same pod at -3.5 64 -8.5, sealed, title "Iteration 2 / Your body remembers the way out." | 2026-11-28 | 80681d3
+v4-wake-labyrinth/06-respawn-iteration-2-door-open.png | ~3.8 s after the respawn, the door is open and the view looks out across the Wake Hall | 2026-11-28 | 80681d3
+v4-wake-labyrinth/07-pod-panel-iteration-2.png | Wren's pod from the hall (spectator): the panel over the door reads ITERATION 2 | 2026-11-28 | 80681d3
+v4-wake-labyrinth/08-pod-panel-sealed.png | An unused pod next to it, with the panel reading SEALED | 2026-11-28 | 80681d3
+v4-wake-labyrinth/09-north-wall-pods.png | The north wall's three pods with Wren's open | 2026-11-28 | 80681d3
+v4-wake-labyrinth/10-wake-hall-exterior-se.png | Wake Hall from the SE: hipped roof, pod housings bulging from the walls, rubble foundation in the ocean | 2026-11-28 | 80681d3
+v4-wake-labyrinth/11-wake-hall-interior-wide.png | Wake Hall interior, wide: pods in every wall and the railed stair opening in the middle | 2026-11-28 | 80681d3
+v4-wake-labyrinth/12-keepers-seal.png | Keeper's Seal plugging the stairwell ring at y -8..-7 below the Keeper's Hall, looking down the stair | 2026-11-28 | 80681d3
+v4-wake-labyrinth/13-labyrinth-entry-room.png | Labyrinth entry room under the stair core (~y -20 at 0,0), soul-campfire brazier | 2026-11-28 | 80681d3
+v4-wake-labyrinth/14-maze-cutaway-layers-ladders.png | Cutaway with the camera inside the stone at -6 -27 -60 looking in: layers, ladders, galleries and bridges | 2026-11-28 | 80681d3
+v4-wake-labyrinth/15-maze-cutaway-galleries.png | Cutaway from 60 -33 10 looking west: stacked rooms, ladder shafts and webs | 2026-11-28 | 80681d3
+v4-wake-labyrinth/16-ladder-shaft.png | Ladder shafts climbing between layers near -12 -31 -10 | 2026-11-28 | 80681d3
+v4-wake-labyrinth/17-lava-room.png | Lava room at 36 -20 0 with its stone bridge path (camera partly in the wall) | 2026-11-28 | 80681d3
+v4-wake-labyrinth/18-cast-lock-vault.png | Cast Lock vault at -45 -19 -45 seen from its corridor: Cast Lock bars at z -41 with the chests behind them | 2026-11-28 | 80681d3
+v4-wake-labyrinth/18b-cast-lock-close.png | Close-up through the Cast Lock bars at the chests and gilded blackstone | 2026-11-28 | 80681d3
+v4-wake-labyrinth/19-descent-chamber.png | Descent chamber (logged 27 -50 -22): pillars, chests, amethyst and webs | 2026-11-28 | 80681d3
+v4-wake-labyrinth/19b-descent-gate.png | Descent gate at 32 -49 -22 between soul braziers, with a web right in front | 2026-11-28 | 80681d3
+v4-wake-labyrinth/20a-blast-before.png | Blast test, before: corridor at -44.5 -18 -36.5 by the vault | 2026-11-28 | 80681d3
+v4-wake-labyrinth/20b-blast-primed.png | 3 primed TNT summoned against the wall | 2026-11-28 | 80681d3
+v4-wake-labyrinth/20c-blast-after.png | After: the walls are unchanged (Foundry stone in the 7x7x8 region was 257 before and after); 3 non-Foundry blocks were destroyed, including the copper floor tile | 2026-11-28 | 80681d3
