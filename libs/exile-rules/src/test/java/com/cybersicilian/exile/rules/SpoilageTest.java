@@ -1,0 +1,38 @@
+package com.cybersicilian.exile.rules;
+
+import static org.junit.jupiter.api.Assertions.*;
+
+import org.junit.jupiter.api.Test;
+
+class SpoilageTest {
+    @Test
+    void stagesFollowAge() {
+        assertEquals(Spoilage.Stage.FRESH, Spoilage.stage(0, 8));
+        assertEquals(Spoilage.Stage.GOOD, Spoilage.stage(2, 8));
+        assertEquals(Spoilage.Stage.STALE, Spoilage.stage(4, 8));
+        assertEquals(Spoilage.Stage.SPOILING, Spoilage.stage(7, 8));
+        assertEquals(Spoilage.Stage.ROTTEN, Spoilage.stage(8, 8));
+        assertEquals(Spoilage.Stage.FRESH, Spoilage.stage(500, 0), "salt and grain never spoil");
+    }
+
+    @Test
+    void mergingKeepsTheOlderBatch() {
+        assertEquals(10, Spoilage.merge(10, 14));
+        assertEquals(10, Spoilage.merge(14, 10));
+    }
+
+    @Test
+    void coldStorageMovesTheBatchDayLater() {
+        assertEquals(103, Spoilage.leaveStorage(100, 4, Spoilage.Storage.ICEBOX));
+        assertEquals(100, Spoilage.leaveStorage(100, 4, Spoilage.Storage.WARM));
+        assertEquals(104, Spoilage.leaveStorage(100, 4, Spoilage.Storage.SEALED));
+        assertEquals(98, Spoilage.leaveStorage(100, 4, Spoilage.Storage.HOT));
+    }
+
+    @Test
+    void stacksThatWentInTogetherComeOutTogether() {
+        long a = Spoilage.leaveStorage(50, 7, Spoilage.Storage.CELLAR);
+        long b = Spoilage.leaveStorage(50, 7, Spoilage.Storage.CELLAR);
+        assertEquals(a, b);
+    }
+}

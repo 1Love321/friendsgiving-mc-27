@@ -9,9 +9,7 @@ Any repository you work in must stay in a state where another agent (Claude, Cod
 
 **When to update:** at the end of any session or turn that changed code, state, configuration, or plans, before the final commit or push. Refresh the current-state stamp, add or close issues, and record decisions made. If a repository has no `HANDOFF.md`, create it and the issues as your first act there. If it has no GitHub remote, say so in `HANDOFF.md` and keep an `## Open work` list there until one exists.
 
-**Fork and merge (the standard form, with Zed Delta's workflow):** Composite keeps hand-offs in one standard form (sections: Handoff policy, What this is, Where things live, Current state, Triage, Set up/run/test/deploy, Open work, Known issues and gotchas, Decisions, Deltas, Updating this document). When you start work in a repository, after `orient`, call the eng-journal MCP tool `fork_handoff` with the working directory, what you set out to do and, when you take a triage item, `claim=#N`: it records your base commit and shows what was merged lately and who else is working there. When you finish, rewrite Current state to what is true now, then call `merge_handoff` with the fork's id, a summary, next steps, decisions and the issues you opened and closed. It writes the `- 2026-11-28: Exile Commons owns the one townsperson entity, settlement ledger, relationships, refusals, the four coins (exile_commons:copper_coin...platinum_coin) and chunk keeping; Frontier supplies specialist definitions as data. Jev is used only for close-call room typing, cached, about 50 calls a day.
-
-## Deltas` block and a one-line stamp into `HANDOFF.md`, so do not prepend "Previous stamp:" chains or append history to Current state. If the fork left nothing to hand on, call `discard_handoff`. `get_handoff` says what a repository's file lacks against the form. Without those tools, the same commands are `uv run --project ~/Documents/Projects/composite ej handoff check|init|fork|merge|discard` (run from the repository).
+**Fork and merge (the standard form, with Zed Delta's workflow):** Composite keeps hand-offs in one standard form (sections: Handoff policy, What this is, Where things live, Current state, Triage, Set up/run/test/deploy, Open work, Known issues and gotchas, Decisions, Deltas, Updating this document). When you start work in a repository, after `orient`, call the eng-journal MCP tool `fork_handoff` with the working directory, what you set out to do and, when you take a triage item, `claim=#N`: it records your base commit and shows what was merged lately and who else is working there. When you finish, rewrite Current state to what is true now, then call `merge_handoff` with the fork's id, a summary, next steps, decisions and the issues you opened and closed. It writes the `## Deltas` block and a one-line stamp into `HANDOFF.md`, so do not prepend "Previous stamp:" chains or append history to Current state. If the fork left nothing to hand on, call `discard_handoff`. `get_handoff` says what a repository's file lacks against the form. Without those tools, the same commands are `uv run --project ~/Documents/Projects/composite ej handoff check|init|fork|merge|discard` (run from the repository).
 
 **Triage:** when you start, take the top unclaimed item in the agents' lane unless you were given a task, and claim it (`fork_handoff` with `claim=#N`, or `ej handoff fork --claim N`) so no other agent takes it. When you finish, re-rank: drop what you closed, add what you found, move items between lanes when that changed (a human is needed, something blocks it). Keep it short: the next handful, not the whole backlog; the rest stays in Open work.
 
@@ -33,11 +31,12 @@ Prior work and decisions also sit in Ian's Engineering Journal (Composite), jour
 - `mods/exile-core/`, `mods/exile-tinkers/`: our mods, each a standalone ModDevGradle 2 project (package
   `com.cybersicilian.<modid>`), rendered from Composite Modlab's `neoforge-mod` template
   (tenpointdata/composite, `src/ejournal/modlab/templates/neoforge-mod/`). `./gradlew build` copies the jar to `dist/<modid>.jar`.
-- `libs/exile-rules/`: the pack's pure rules in plain Java (XP curve, calories and stomach, room scan, home score,
+- `libs/exile-rules/`: the pack's pure rules in plain Java (XP curve, calories and stomach, spoilage, crafting grid cells, room scan, home score,
   multiplier, scaling, coins, inventory). No Minecraft classes; tested with `cd libs/exile-rules && ../../gradlew test`.
   Exile Core compiles these sources into its jar (`srcDir` in its `build.gradle`).
-- `mods/exile-commons/`: settlements, market, coins, townspeople, chunk keeping (see its README). First slice on branch
-  `claude/exile-commons-slice-1`: logic unit-tested in the cloud, NeoForge glue not yet compiled (#24).
+- `mods/exile-commons/`: settlements, market, coins, townspeople, chunk keeping (see its README). First slice merged
+  2026-11-28: builds and passes 25 tests on the Mac; not yet run in a server (#24).
+- `mods/oritech/`: our private Oritech fork (upstream 1.2.15, CC0), its own Gradle build: `cd mods/oritech && ./gradlew :neoforge:build`. See its FORK.md.
 - `mods/exile-frontier/`: reserved for the Terraria-track mod (bosses, biomes, town folk); see its README.
 - `settings.gradle` (root): Gradle composite, `includeBuild` per mod; `build.gradle` has `buildMods` and `cleanMods`.
 - `pack/`: packwiz manifest (`pack.toml`, `index.toml`); empty of mods so far.
@@ -48,22 +47,21 @@ Prior work and decisions also sit in Ian's Engineering Journal (Composite), jour
 ## Current state — 2026-11-28
 
 The repo was restructured on `user/Ian` from the old Forge 26.3 starter into the layout above. The rules library
-(`libs/exile-rules`) is written and its 19 tests pass. Exile Core's first slice (#5) is written but not yet compiled,
-because this cloud session cannot reach maven.neoforged.net (#2): player data as an attachment, vanilla XP removed,
+(`libs/exile-rules`) is written and its 28 tests pass. Exile Core's first slice (#5) compiles and a dev server reaches Done on Ian's Mac (3694b4f). It has not been played in a client yet: player data as an attachment, vanilla XP removed,
 block-break and combat XP through one award path (meals x home multiplier, no calories means no XP), calorie
 metabolism driving the hunger bar, food/furniture/skill-XP data tables with vanilla samples, the room scanner on a
-real level, `/exile stats` and `/exile scanroom`, and the `api` package (RoomSummary, StockpileAccess, JudgeService).
+real level, GUI scale 3 on first launch, `/exile stats` and `/exile scanroom`, and the `api` package (RoomSummary, StockpileAccess, JudgeService).
 Exile Tinkers is still the bare template. No dev instance exists yet (#3). The pack manifest and ore data pack are
 empty skeletons. The design lives in two Claude Docs: the pack plan (what is in the pack) and the design bible
 (https://claude.ai/artifact/Ujt8iJHEGp1DKJyh1uttep: the progression map in twelve acts, the numbers, the one-mod rule
-and redundancy audit, what the pack removes, vehicles, multiblocks, the style guide and the integration pass).
+and redundancy audit, chemistry, what the pack removes, vehicles, multiblocks, the style guide and the integration pass).
 Exile Frontier's first slice is in PR #15 from the Terraria-track work. Every decision is recorded on the
 Engineering Journal page "Friendsgiving 2027 design log" (a copy is in `docs/journal/`).
 
 ## Triage
 
 Agents:
-- #5 large: Exile Core first slice (code written at e969801, awaiting its first compile on the Mac); done when skill XP rises with the meal x home multiplier in a dev world.
+- #5 large: Exile Core first slice (compiles and loads at 3694b4f; needs an in-game check); done when skill XP rises with the meal x home multiplier in a dev world.
 - #4 medium: first wave of mods in `pack/`; done when the exported .mrpack launches.
 - #6 large: Exile Tinkers first slice; done when the bridge maps an Apotheosis enchantment to a Tinkers modifier in game.
 - #7 medium: the ore data pack; done when vanilla and mod ores are placed only by it.
@@ -71,7 +69,7 @@ Agents:
 - #19 large: Exile Core combat skills, Agility, bestiary, map, body, implants.
 - #20 large: Exile Core crafting overhaul (stations, menu, craft from nearby).
 - #8 large: Oritech fork as the multiblock tier; done when the fork builds and fits the design bible.
-- #24 medium: build and playtest Exile Commons' first slice on the Mac; done when the checks in the issue pass.
+- #24 medium: playtest Exile Commons' first slice in a server (build and 25 tests already green on the Mac); done when the checks in the issue pass.
 - #27 large: wire Commons to Core's room scanner, stockpiles and judge (after #5, #16).
 - #9-#15: Exile Frontier work, claimed by the Terraria-track thread.
 
@@ -99,7 +97,14 @@ the pack ships as a packwiz export (`cd pack && packwiz modrinth export`). Serve
 - #17 Later: dynamic content hooks for AI-generated content
 - #19 Exile Core: combat skills, Agility, bestiary, map, body parts, sickness, implants
 - #20 Exile Core: crafting overhaul
-- #24-#29 Exile Commons: build check, townsperson entity, market screen, Core wiring, Charter and data, links between towns
+- #24-#29 Exile Commons: server playtest, townsperson entity, market screen, Core wiring, Charter and data, links between towns
+- #30 Vehicles; #31 One-mod rule as pack tests; #32 UI kit and resource pack
+- #35 Units: one energy, power and fluid system
+- #36 Shaders and performance stack
+- #38 Surfaces: in-world interfaces instead of menus
+- #39 Second wave of mods
+- #37 Broken, not gone: repairable broken items
+- #34 Chemistry: one periodic table under alchemy, ores, alloys, soil and pollution
 
 ## Known issues and gotchas
 
@@ -116,6 +121,11 @@ the pack ships as a packwiz export (`cd pack && packwiz modrinth export`). Serve
 - 2026-11-28: the design bible wins on order, numbers and style; the plan wins on what is in the pack.
 - 2026-11-28: no vanilla XP, blocks only in stockpiles, finite world before Act 7, inventory grows by act (#16).
 - 2026-11-28: Oritech (open source, NeoForge 1.21.1) is forked privately and reshaped to the pack's rules rather than written from scratch (#8).
+- 2026-11-28: alchemy is chemistry on one periodic table (ChemLib, six fantasy elements); Alchemistry's machines cut (#34).
+- 2026-11-28: one unit system (J, W, mB, °C, Cal) with fixed conversions (#35); GUI scale 3 set once on first launch by Exile Core; Sodium plus Iris with a light shader pack and a measured fps budget (#36).
+- 2026-11-28: crafting grids are bought cell by cell (inventory 1x1, stations 2x2 up to 6x6 by multiblock), revising 'no vanilla grid' (#20); spoilage by batch day so food still stacks (#21); broken items stay and are repaired (#37).
+- 2026-11-28: no menus, every interface is an in-world surface (#38); Oritech forked into mods/oritech (#8); second wave of mods approved, Modonomicon dropped for no-menus (#39).
+- 2026-11-28: Exile Commons owns the one townsperson entity, settlement ledger, relationships, refusals, the four coins (exile_commons:copper_coin...platinum_coin) and chunk keeping; Frontier supplies specialist definitions as data. Jev is used only for close-call room typing, cached, about 50 calls a day.
 - Detailed design decisions are in the plan doc's "Open questions and decisions".
 
 ## Deltas
@@ -125,7 +135,7 @@ the pack ships as a packwiz export (`cd pack && packwiz modrinth export`). Serve
 - 2026-11-28: restructured from the Forge starter into mods/pack/datapacks; issues #2-#8 opened, #1 closed as superseded.
 - 2026-11-28: design bible written; #16 and #17 opened; journal backfill in docs/journal.
 
-- 2026-11-28: Exile Commons first slice (logic + untested glue); issues #24-#29 opened.
+- 2026-11-28: Exile Commons first slice merged (PR #33): builds and 25 tests green on the Mac; issues #24-#29 opened.
 
 ## Updating this document
 
