@@ -98,6 +98,13 @@ biomes, rows owed to this pack), cobalt and the Nether alloys (the Nether rework
 9). Vanilla's giant copper and iron veins come from the terrain noise rather than features; they stay, since they
 are Act 0 and 1 metals in big veins, which is what the table wants anyway.
 
+Later acts, from the pack plan's old ore table (kept here so there is one source): the Nether gives cobalt and the
+Nether alloys (Acts 4 to 7, #41); deepslate and the Deep Dark give echo-bearing ores (Act 6); the End and space give
+ores only the End and CelesTech's asteroid rockets return (Act 8); second-wave hangars drop engine bronze, gunmetal and
+drill carbide as boss and hangar loot only (Act 9); each Reach has one exotic found only there (spring steel, kiln
+glass, charged copper, starlit crystal; Act 10); and the maps and bosses give exotic materials that never generate in
+the world. Create: Ore Excavation's endless veins and the asteroid rockets mine only their own rung's metals.
+
 Mining tier still gates use: a Tinkers tool mines its own act's tier and below (design bible, content spec), so a
 deep diamond seen early is only a promise.
 
