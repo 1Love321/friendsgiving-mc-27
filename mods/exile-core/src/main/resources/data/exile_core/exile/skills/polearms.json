@@ -1,0 +1,138 @@
+{
+  "skill": "polearms",
+  "area": "fight",
+  "trained_by": "Spears and the thrown spear",
+  "stations": "None",
+  "root": {
+    "name": "Polearms mastery",
+    "text": "Each rank adds 10% to Polearms's flat bonus"
+  },
+  "bonuses": [
+    {
+      "stat": "polearms.damage",
+      "at99": 0.5,
+      "text": "damage with polearms"
+    },
+    {
+      "stat": "polearms.attack_speed",
+      "at99": 0.2,
+      "text": "attack speed"
+    }
+  ],
+  "unlocks": [
+    {
+      "level": 1,
+      "text": "Reach, throw range and return speed rise with level"
+    }
+  ],
+  "branches": [
+    {
+      "id": "phalanx",
+      "name": "Phalanx",
+      "nodes": [
+        {
+          "id": "brace",
+          "name": "Brace",
+          "text": "set a spear against a charge",
+          "level": 15
+        },
+        {
+          "id": "hold_the_line",
+          "name": "Hold the Line",
+          "text": "block with a polearm",
+          "level": 30
+        },
+        {
+          "id": "sweep",
+          "name": "Sweep",
+          "text": "wide arcs",
+          "level": 50
+        },
+        {
+          "id": "pin",
+          "name": "Pin",
+          "text": "a thrust pins a target",
+          "level": 70
+        },
+        {
+          "id": "wall_of_spears",
+          "name": "Wall of Spears",
+          "text": "braced spears stop bosses' charges",
+          "level": 90
+        }
+      ]
+    },
+    {
+      "id": "javelin",
+      "name": "Javelin",
+      "nodes": [
+        {
+          "id": "strong_arm",
+          "name": "Strong Arm",
+          "text": "longer throws",
+          "level": 15
+        },
+        {
+          "id": "impale",
+          "name": "Impale",
+          "text": "a thrown spear pins",
+          "level": 30
+        },
+        {
+          "id": "recall",
+          "name": "Recall",
+          "text": "faster return",
+          "level": 50
+        },
+        {
+          "id": "volley_throw",
+          "name": "Volley Throw",
+          "text": "throw two",
+          "level": 70
+        },
+        {
+          "id": "thunderspear",
+          "name": "Thunderspear",
+          "text": "the throw strikes lightning, in storms or at Stormwire",
+          "level": 90
+        }
+      ]
+    },
+    {
+      "id": "lancer",
+      "name": "Lancer",
+      "nodes": [
+        {
+          "id": "mounted",
+          "name": "Mounted",
+          "text": "more damage from a mount or vehicle",
+          "level": 15
+        },
+        {
+          "id": "lunge",
+          "name": "Lunge",
+          "text": "a gap-closing thrust",
+          "level": 30
+        },
+        {
+          "id": "vault",
+          "name": "Vault",
+          "text": "pole-vault over obstacles",
+          "level": 50
+        },
+        {
+          "id": "skewer",
+          "name": "Skewer",
+          "text": "thrusts pierce two",
+          "level": 70
+        },
+        {
+          "id": "dragoon",
+          "name": "Dragoon",
+          "text": "a leaping strike from above",
+          "level": 90
+        }
+      ]
+    }
+  ]
+}

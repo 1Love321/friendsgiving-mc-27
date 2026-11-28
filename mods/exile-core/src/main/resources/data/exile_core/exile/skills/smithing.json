@@ -1,0 +1,162 @@
+{
+  "skill": "smithing",
+  "area": "make",
+  "trained_by": "The forging step (heat, shape, quench, temper) and casting at the smeltery",
+  "stations": "Forge",
+  "root": {
+    "name": "Smithing mastery",
+    "text": "Each rank adds 10% to Smithing's flat bonus"
+  },
+  "bonuses": [
+    {
+      "stat": "smithing.quality",
+      "at99": 2,
+      "text": "quality grades on forged parts"
+    },
+    {
+      "stat": "smithing.heat_retention",
+      "at99": 0.25,
+      "text": "forge heat retention"
+    }
+  ],
+  "unlocks": [
+    {
+      "level": 1,
+      "text": "basic profiles"
+    },
+    {
+      "level": 20,
+      "text": "ring 4"
+    },
+    {
+      "level": 30,
+      "text": "folding"
+    },
+    {
+      "level": 45,
+      "text": "ring 5; tempering steels"
+    },
+    {
+      "level": 60,
+      "text": "quality cap one grade higher"
+    },
+    {
+      "level": 70,
+      "text": "ring 6"
+    },
+    {
+      "level": 99,
+      "text": "a chance of a masterwork"
+    }
+  ],
+  "branches": [
+    {
+      "id": "bladesmith",
+      "name": "Bladesmith",
+      "nodes": [
+        {
+          "id": "even_heat",
+          "name": "Even Heat",
+          "text": "the forge holds heat 20% longer",
+          "level": 15
+        },
+        {
+          "id": "edge_sense",
+          "name": "Edge Sense",
+          "text": "the shaping game shows its sweet spot",
+          "level": 30
+        },
+        {
+          "id": "damascus",
+          "name": "Damascus",
+          "text": "folding can add a trait",
+          "level": 50
+        },
+        {
+          "id": "hardened_edge",
+          "name": "Hardened Edge",
+          "text": "tempered tools keep one more quality grade",
+          "level": 70
+        },
+        {
+          "id": "masterwright",
+          "name": "Masterwright",
+          "text": "masterwork chance doubled",
+          "level": 90
+        }
+      ]
+    },
+    {
+      "id": "armourer",
+      "name": "Armourer",
+      "nodes": [
+        {
+          "id": "rivet_work",
+          "name": "Rivet Work",
+          "text": "+5% durability on armour parts",
+          "level": 15
+        },
+        {
+          "id": "fitted_plates",
+          "name": "Fitted Plates",
+          "text": "armour covers its limb better",
+          "level": 30
+        },
+        {
+          "id": "layering",
+          "name": "Layering",
+          "text": "mail under plate stacks protection",
+          "level": 50
+        },
+        {
+          "id": "tempered_shell",
+          "name": "Tempered Shell",
+          "text": "tempered armour resists armour break",
+          "level": 70
+        },
+        {
+          "id": "bulwark",
+          "name": "Bulwark",
+          "text": "armour you make gets one more modifier slot",
+          "level": 90
+        }
+      ]
+    },
+    {
+      "id": "founder",
+      "name": "Founder",
+      "nodes": [
+        {
+          "id": "clean_pour",
+          "name": "Clean Pour",
+          "text": "20% less casting waste",
+          "level": 15
+        },
+        {
+          "id": "alloy_lore",
+          "name": "Alloy Lore",
+          "text": "wider tolerance on alloy ratios",
+          "level": 30
+        },
+        {
+          "id": "twin_cast",
+          "name": "Twin Cast",
+          "text": "casts two parts at once",
+          "level": 50
+        },
+        {
+          "id": "slag_recovery",
+          "name": "Slag Recovery",
+          "text": "slag returns 10% of its metal",
+          "level": 70
+        },
+        {
+          "id": "foundry_heart",
+          "name": "Foundry Heart",
+          "text": "smeltery capacity doubled",
+          "level": 90
+        }
+      ]
+    }
+  ]
+}

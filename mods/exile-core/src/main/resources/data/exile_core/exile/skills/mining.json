@@ -1,0 +1,170 @@
+{
+  "skill": "mining",
+  "area": "settle",
+  "trained_by": "Breaking ore and stone by hand, by tier; prospecting",
+  "stations": "None",
+  "root": {
+    "name": "Mining mastery",
+    "text": "Each rank adds 10% to Mining's flat bonus"
+  },
+  "bonuses": [
+    {
+      "stat": "mining.dig_speed",
+      "at99": 0.5,
+      "text": "digging speed"
+    },
+    {
+      "stat": "mining.hand_ore",
+      "at99": 0.2,
+      "text": "ore from hand mining"
+    }
+  ],
+  "unlocks": [
+    {
+      "level": 1,
+      "text": "stone and copper, by tool tier"
+    },
+    {
+      "level": 10,
+      "text": "Ultimine 3 blocks"
+    },
+    {
+      "level": 20,
+      "text": "vein sense: ore glints within 4 blocks"
+    },
+    {
+      "level": 30,
+      "text": "Ultimine 8"
+    },
+    {
+      "level": 45,
+      "text": "the prospector's pick reads a vein's size; Ultimine 16"
+    },
+    {
+      "level": 60,
+      "text": "Ultimine 24"
+    },
+    {
+      "level": 70,
+      "text": "hand mining gives one more ore per vein; Ultimine 32"
+    },
+    {
+      "level": 85,
+      "text": "Ultimine 48"
+    },
+    {
+      "level": 99,
+      "text": "Ultimine 64, and ore never shatters"
+    }
+  ],
+  "branches": [
+    {
+      "id": "prospector",
+      "name": "Prospector",
+      "nodes": [
+        {
+          "id": "keen_eye",
+          "name": "Keen Eye",
+          "text": "vein sense reaches 2 blocks farther",
+          "level": 15
+        },
+        {
+          "id": "assayer",
+          "name": "Assayer",
+          "text": "ore tooltips show grade",
+          "level": 30
+        },
+        {
+          "id": "dowsing",
+          "name": "Dowsing",
+          "text": "shows fluid pockets in surveyed land",
+          "level": 50
+        },
+        {
+          "id": "rich_seams",
+          "name": "Rich Seams",
+          "text": "+10% ore from veins you surveyed first",
+          "level": 70
+        },
+        {
+          "id": "motherlode",
+          "name": "Motherlode",
+          "text": "once a day, one vein yields double",
+          "level": 90
+        }
+      ]
+    },
+    {
+      "id": "delver",
+      "name": "Delver",
+      "nodes": [
+        {
+          "id": "lamp_hook",
+          "name": "Lamp Hook",
+          "text": "a helmet lamp slot",
+          "level": 15
+        },
+        {
+          "id": "cave_sense",
+          "name": "Cave Sense",
+          "text": "pings caves and air pockets within 16 blocks",
+          "level": 30
+        },
+        {
+          "id": "gas_nose",
+          "name": "Gas Nose",
+          "text": "warns of firedamp and toxic pockets",
+          "level": 50
+        },
+        {
+          "id": "deep_lungs",
+          "name": "Deep Lungs",
+          "text": "no lung sickness from mining dust",
+          "level": 70
+        },
+        {
+          "id": "stoneheart",
+          "name": "Stoneheart",
+          "text": "see in the dark underground",
+          "level": 90
+        }
+      ]
+    },
+    {
+      "id": "hewer",
+      "name": "Hewer",
+      "nodes": [
+        {
+          "id": "strong_back",
+          "name": "Strong Back",
+          "text": "Ultimine costs 15% fewer calories",
+          "level": 15
+        },
+        {
+          "id": "clean_break",
+          "name": "Clean Break",
+          "text": "20% less tool wear",
+          "level": 30
+        },
+        {
+          "id": "vein_chaser",
+          "name": "Vein Chaser",
+          "text": "Ultimine follows a vein through stone",
+          "level": 50
+        },
+        {
+          "id": "blast_charges",
+          "name": "Blast Charges",
+          "text": "break a 3x3x3 at once, for calories and wear",
+          "level": 70
+        },
+        {
+          "id": "mountainbreaker",
+          "name": "Mountainbreaker",
+          "text": "Ultimine reaches 96",
+          "level": 90
+        }
+      ]
+    }
+  ]
+}

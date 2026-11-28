@@ -1,6 +1,7 @@
 package com.cybersicilian.exile_core.event;
 
 import com.cybersicilian.exile.rules.Skill;
+import com.cybersicilian.exile.rules.SkillRules;
 import com.cybersicilian.exile_core.ExileCore;
 import com.cybersicilian.exile_core.data.ExileXp;
 import net.minecraft.core.registries.Registries;
@@ -18,8 +19,8 @@ import net.neoforged.neoforge.event.entity.living.LivingDamageEvent;
 /**
  * Combat skills (design bible: Combat skills). Damage dealt trains the weapon's class, chosen by the item tags
  * {@code exile_core:weapons/blades|blunt|polearms}; a thrown spear trains Polearms and anything else shot trains
- * Archery; damage taken trains Defense.
- * Exile Tinkers adds its tools to those tags.
+ * Archery; damage taken trains Defense. Exile Tinkers adds its tools to those tags. XP follows the level gap:
+ * monsters below your skill give less, above give more.
  */
 public final class CombatEvents {
     static final double XP_PER_DAMAGE = 4.0;
@@ -42,17 +43,25 @@ public final class CombatEvents {
         if (dealt <= 0) return;
         DamageSource source = event.getSource();
         if (source.getEntity() instanceof ServerPlayer attacker && attacker != event.getEntity()) {
-            Skill skill = source.getDirectEntity() instanceof Projectile shot
-                    ? (shot.getType().is(THROWN_POLEARMS) ? Skill.POLEARMS : Skill.ARCHERY)
-                    : classOf(attacker.getMainHandItem());
-            if (skill != null) ExileXp.award(attacker, skill, dealt * XP_PER_DAMAGE);
+            Skill skill = skillFor(source, attacker);
+            if (skill != null) {
+                double gap = SkillRules.levelGapFactor(MobLevels.of(event.getEntity(), attacker, skill), ExileXp.of(attacker).level(skill));
+                ExileXp.award(attacker, skill, dealt * XP_PER_DAMAGE * gap);
+            }
         }
         if (event.getEntity() instanceof ServerPlayer victim && source.getEntity() != null) {
-            ExileXp.award(victim, Skill.DEFENSE, dealt * DEFENSE_XP_PER_DAMAGE);
+            double gap = SkillRules.levelGapFactor(MobLevels.of(source.getEntity(), victim, Skill.DEFENSE), ExileXp.of(victim).level(Skill.DEFENSE));
+            ExileXp.award(victim, Skill.DEFENSE, dealt * DEFENSE_XP_PER_DAMAGE * gap);
         }
     }
 
-    static Skill classOf(ItemStack weapon) {
+    /** The skill a hit trains: a thrown spear Polearms, anything else shot Archery, else the held weapon's class. */
+    public static Skill skillFor(DamageSource source, ServerPlayer attacker) {
+        if (source.getDirectEntity() instanceof Projectile shot) return shot.getType().is(THROWN_POLEARMS) ? Skill.POLEARMS : Skill.ARCHERY;
+        return classOf(attacker.getMainHandItem());
+    }
+
+    public static Skill classOf(ItemStack weapon) {
         if (weapon.is(BLADES)) return Skill.BLADES;
         if (weapon.is(BLUNT)) return Skill.BLUNT;
         if (weapon.is(POLEARMS)) return Skill.POLEARMS;
