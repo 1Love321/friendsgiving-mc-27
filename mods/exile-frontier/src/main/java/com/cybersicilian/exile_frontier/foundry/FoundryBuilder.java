@@ -6,18 +6,26 @@ import java.util.ArrayList;
 import java.util.List;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
+import net.minecraft.core.component.DataComponents;
 import net.minecraft.core.registries.Registries;
+import net.minecraft.network.chat.Component;
+import net.minecraft.server.network.Filterable;
 import net.minecraft.resources.ResourceKey;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.tags.BlockTags;
 import net.minecraft.world.RandomizableContainer;
+import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.item.Items;
+import net.minecraft.world.item.component.WrittenBookContent;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.block.CandleBlock;
 import net.minecraft.world.level.block.LanternBlock;
+import net.minecraft.world.level.block.LecternBlock;
 import net.minecraft.world.level.block.RotatedPillarBlock;
 import net.minecraft.world.level.block.SlabBlock;
 import net.minecraft.world.level.block.StairBlock;
+import net.minecraft.world.level.block.entity.LecternBlockEntity;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.block.state.properties.DoubleBlockHalf;
 import net.minecraft.world.level.block.state.properties.Half;
@@ -46,6 +54,11 @@ public final class FoundryBuilder {
             ResourceKey.create(Registries.LOOT_TABLE, ExileFrontier.id("chests/foundry_upper"));
     static final ResourceKey<LootTable> LOWER_LOOT =
             ResourceKey.create(Registries.LOOT_TABLE, ExileFrontier.id("chests/foundry_lower"));
+    /** The Wake Hall's barrels: a newcomer's first few days of food, light and bandages. */
+    static final ResourceKey<LootTable> WAKE_SUPPLIES =
+            ResourceKey.create(Registries.LOOT_TABLE, ExileFrontier.id("chests/wake_supplies"));
+    /** Pages of the wake log on the lectern by the door. */
+    static final int WAKE_LOG_PAGES = 4;
 
     /** An open box inside the dungeon: interior from min to max, inclusive. */
     record Hall(int minX, int minY, int minZ, int maxX, int maxY, int maxZ) {
@@ -157,7 +170,14 @@ public final class FoundryBuilder {
     }
 
     void set(int x, int y, int z, BlockState state) {
-        level.setBlock(new BlockPos(x, y, z), state, Block.UPDATE_CLIENTS);
+        BlockPos pos = new BlockPos(x, y, z);
+        if (level.getBlockState(pos).hasBlockEntity()) {
+            // A freshly generated chunk keeps its chests and spawners as pending NBT until something asks for
+            // them. Ask now, so the block entity exists and setBlock removes it; otherwise the stale tag outlives
+            // the block and the chunk logs a failed block entity load (#93).
+            level.getBlockEntity(pos);
+        }
+        level.setBlock(pos, state, Block.UPDATE_CLIENTS);
     }
 
     void set(int x, int y, int z, Block block) {
@@ -305,8 +325,12 @@ public final class FoundryBuilder {
             set(p[0], y + 6, p[1], Blocks.CHAIN);
             set(p[0], y + 5, p[1], hanging(Blocks.LANTERN));
         }
-        set(-r + 1, y + 1, r - 1, Blocks.BARREL);
-        set(r - 1, y + 1, r - 1, Blocks.BARREL);
+        for (int bx : new int[]{-r + 1, r - 1}) {
+            set(bx, y + 1, r - 1, Blocks.BARREL);
+            RandomizableContainer.setBlockEntityLootTable(level, level.random, new BlockPos(bx, y + 1, r - 1),
+                    WAKE_SUPPLIES);
+        }
+        wakeLog(new BlockPos(-2, y + 1, r - 2));
         set(r - 1, y + 2, r - 1, candles(3));
         for (CryoData.Pod pod : pods) {
             BlockPos front = pod.at().relative(pod.out(), 2);
@@ -316,6 +340,27 @@ public final class FoundryBuilder {
         }
         spawn = new BlockPos(0, y + 1, 5);
         return pods;
+    }
+
+    /**
+     * The wake log: a lectern just inside the door, facing the path from the pods to the door, holding the one
+     * short text that says who the sleepers are and where to go.
+     */
+    private void wakeLog(BlockPos at) {
+        List<Filterable<Component>> pages = new ArrayList<>();
+        for (int i = 1; i <= WAKE_LOG_PAGES; i++) {
+            pages.add(Filterable.passThrough(Component.translatable("exile_frontier.wake_log.page." + i)));
+        }
+        ItemStack book = new ItemStack(Items.WRITTEN_BOOK);
+        book.set(DataComponents.WRITTEN_BOOK_CONTENT, new WrittenBookContent(
+                Filterable.passThrough("Wake Log"), "The Foundry", 0, pages, true));
+        book.set(DataComponents.CUSTOM_NAME, Component.translatable("exile_frontier.wake_log.title"));
+        set(at.getX(), at.getY(), at.getZ(), Blocks.LECTERN.defaultBlockState()
+                .setValue(LecternBlock.FACING, Direction.EAST).setValue(LecternBlock.HAS_BOOK, true));
+        if (level.getBlockEntity(at) instanceof LecternBlockEntity lectern) {
+            lectern.setBook(book);
+            lectern.setChanged();
+        }
     }
 
     /** One cryopod in the wall on the given side, t blocks along it. Returns where its sleeper stands. */
