@@ -22,7 +22,7 @@ Friendsgiving 2027 is a Minecraft Java Forge mod and compatibility project inten
 `src/` contains the initial mod, `build.gradle` pins Forge; the private repository is https://github.com/cybersicilian/friendsgiving-mc-27. The local project is `~/Documents/Projects/friendsgiving-mc-27`.
 
 ## Current state — 2026-11-28
-A minimal starter was adapted from the Forge MDK for Minecraft 26.3 and Forge 66.1.9. This is not yet built or run in Minecraft. Modlab registration and a Minecraft installation were not verified.
+A minimal starter was adapted from the Forge MDK for Minecraft 26.3 and Forge 66.1.9. The starter built successfully with a temporary Temurin Java 25 runtime using `./gradlew build`; no tests were present. A development-client launch began downloading game assets but was not yet verified. Modlab registration and an installed Minecraft launcher were not verified.
 
 ## Triage
 - Agents, medium: [#1](https://github.com/cybersicilian/friendsgiving-mc-27/issues/1) — establish Java 25, locate or install Minecraft, register Modlab, build and run the client.
@@ -34,7 +34,7 @@ Install Java 25; use `./gradlew build` and `./gradlew runClient`. No publishing 
 - [#1](https://github.com/cybersicilian/friendsgiving-mc-27/issues/1): complete and verify setup.
 
 ## Known issues and gotchas
-Java 25 and a Minecraft installation have not been verified. Composite CLI access was hanging; Modlab does not list a Minecraft-specific template. Do not claim the project has been registered or launched without checking.
+A temporary Java 25 runtime at `/private/tmp/friendsgiving-jdk25/Contents/Home` was used for the build; this is not a durable installation. A Minecraft launcher installation has not been found. Composite CLI access was hanging; Modlab does not list a Minecraft-specific template. Do not claim the project has been registered or launched without checking.
 
 ## Decisions
 Target the latest stable Minecraft Java and matching latest Forge requested by Ian; use a neutral initial mod ID until features are chosen. Retain the MDK license file; the project mod metadata currently says All Rights Reserved.
