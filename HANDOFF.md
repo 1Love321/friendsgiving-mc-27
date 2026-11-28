@@ -31,6 +31,9 @@ Prior work and decisions also sit in Ian's Engineering Journal (Composite), jour
 - `mods/exile-core/`, `mods/exile-tinkers/`: our mods, each a standalone ModDevGradle 2 project (package
   `com.cybersicilian.<modid>`), rendered from Composite Modlab's `neoforge-mod` template
   (tenpointdata/composite, `src/ejournal/modlab/templates/neoforge-mod/`). `./gradlew build` copies the jar to `dist/<modid>.jar`.
+- `libs/exile-rules/`: the pack's pure rules in plain Java (XP curve, calories and stomach, room scan, home score,
+  multiplier, scaling, coins, inventory). No Minecraft classes; tested with `cd libs/exile-rules && ../../gradlew test`.
+  Exile Core compiles these sources into its jar (`srcDir` in its `build.gradle`).
 - `mods/exile-frontier/`: reserved for the Terraria-track mod (bosses, biomes, town folk); see its README.
 - `settings.gradle` (root): Gradle composite, `includeBuild` per mod; `build.gradle` has `buildMods` and `cleanMods`.
 - `pack/`: packwiz manifest (`pack.toml`, `index.toml`); empty of mods so far.
@@ -40,13 +43,18 @@ Prior work and decisions also sit in Ian's Engineering Journal (Composite), jour
 
 ## Current state — 2026-11-28
 
-The repo was restructured on `user/Ian` from the old Forge 26.3 starter into the layout above. Both mods are bare
-`@Mod` classes from the template. Nothing has been built: the cloud session that wrote this cannot reach
-maven.neoforged.net (#2). No dev instance exists yet (#3). The pack manifest and ore data pack are empty skeletons.
-The design lives in two Claude Docs: the pack plan (what is in the pack) and the design bible
-(https://claude.ai/artifact/Ujt8iJHEGp1DKJyh1uttep: the progression map in twelve acts, the numbers, what the pack removes,
-multiblocks, the style guide and the integration pass). Exile Frontier's first slice is in PR #15 from the Terraria-track work.
-Every decision is recorded on the Engineering Journal page "Friendsgiving 2027 design log" (a copy is in `docs/journal/`).
+The repo was restructured on `user/Ian` from the old Forge 26.3 starter into the layout above. The rules library
+(`libs/exile-rules`) is written and its 19 tests pass. Exile Core's first slice (#5) is written but not yet compiled,
+because this cloud session cannot reach maven.neoforged.net (#2): player data as an attachment, vanilla XP removed,
+block-break and combat XP through one award path (meals x home multiplier, no calories means no XP), calorie
+metabolism driving the hunger bar, food/furniture/skill-XP data tables with vanilla samples, the room scanner on a
+real level, `/exile stats` and `/exile scanroom`, and the `api` package (RoomSummary, StockpileAccess, JudgeService).
+Exile Tinkers is still the bare template. No dev instance exists yet (#3). The pack manifest and ore data pack are
+empty skeletons. The design lives in two Claude Docs: the pack plan (what is in the pack) and the design bible
+(https://claude.ai/artifact/Ujt8iJHEGp1DKJyh1uttep: the progression map in twelve acts, the numbers, the one-mod rule
+and redundancy audit, what the pack removes, vehicles, multiblocks, the style guide and the integration pass).
+Exile Frontier's first slice is in PR #15 from the Terraria-track work. Every decision is recorded on the
+Engineering Journal page "Friendsgiving 2027 design log" (a copy is in `docs/journal/`).
 
 ## Triage
 
@@ -70,7 +78,7 @@ Blocked: none.
 ## Set up/run/test/deploy
 
 Java 21. `./gradlew buildMods` from the root, or `./gradlew :exile_core:build`. A dev client: `cd mods/exile-core && ../../gradlew runClient`.
-No tests yet. Deploy: install jars into a launcher instance with Modlab (Install links `dist/<modid>.jar` into `mods/`);
+Rules tests: `cd libs/exile-rules && ../../gradlew test` (plain Java, runs anywhere). In game: `/exile stats`, `/exile scanroom`. Deploy: install jars into a launcher instance with Modlab (Install links `dist/<modid>.jar` into `mods/`);
 the pack ships as a packwiz export (`cd pack && packwiz modrinth export`). Server hosting is not chosen.
 
 ## Open work
@@ -106,6 +114,8 @@ the pack ships as a packwiz export (`cd pack && packwiz modrinth export`). Serve
 - Detailed design decisions are in the plan doc's "Open questions and decisions".
 
 ## Deltas
+
+- 2026-11-28: libs/exile-rules (tested) and Exile Core first slice code (uncompiled, #2, #5).
 
 - 2026-11-28: restructured from the Forge starter into mods/pack/datapacks; issues #2-#8 opened, #1 closed as superseded.
 - 2026-11-28: design bible written; #16 and #17 opened; journal backfill in docs/journal.

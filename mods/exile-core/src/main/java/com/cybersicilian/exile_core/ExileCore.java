@@ -1,17 +1,44 @@
 package com.cybersicilian.exile_core;
 
+import com.cybersicilian.exile_core.command.ExileCommand;
+import com.cybersicilian.exile_core.data.ExileAttachments;
+import com.cybersicilian.exile_core.data.FoodTable;
+import com.cybersicilian.exile_core.data.FurnitureTable;
+import com.cybersicilian.exile_core.data.SkillXpTable;
+import com.cybersicilian.exile_core.event.CombatEvents;
+import com.cybersicilian.exile_core.event.VanillaXpRemoval;
+import com.cybersicilian.exile_core.event.WorkEvents;
 import com.mojang.logging.LogUtils;
 import net.neoforged.bus.api.IEventBus;
 import net.neoforged.fml.ModContainer;
 import net.neoforged.fml.common.Mod;
+import net.neoforged.neoforge.common.NeoForge;
+import net.neoforged.neoforge.event.AddReloadListenerEvent;
+import net.neoforged.neoforge.event.RegisterCommandsEvent;
 import org.slf4j.Logger;
 
+/**
+ * Exile Core: the pack's ARPG heart. Skills and the XP curve, calories and the stomach, the meals x home
+ * multiplier, the room scanner, and the removal of vanilla XP (design bible, Friendsgiving 2027).
+ */
 @Mod(ExileCore.MODID)
 public final class ExileCore {
     public static final String MODID = "exile_core";
     public static final Logger LOGGER = LogUtils.getLogger();
 
     public ExileCore(IEventBus modBus, ModContainer container) {
+        ExileAttachments.TYPES.register(modBus);
+
+        IEventBus game = NeoForge.EVENT_BUS;
+        game.register(new VanillaXpRemoval());
+        game.register(new WorkEvents());
+        game.register(new CombatEvents());
+        game.addListener((AddReloadListenerEvent e) -> {
+            e.addListener(SkillXpTable.INSTANCE);
+            e.addListener(FoodTable.INSTANCE);
+            e.addListener(FurnitureTable.INSTANCE);
+        });
+        game.addListener((RegisterCommandsEvent e) -> ExileCommand.register(e.getDispatcher()));
         LOGGER.info("Exile Core loading");
     }
 }
