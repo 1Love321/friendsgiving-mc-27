@@ -1,5 +1,6 @@
 package com.cybersicilian.exile_core;
 
+import com.cybersicilian.exile_core.body.BodyInit;
 import com.cybersicilian.exile_core.client.ExileClient;
 import com.cybersicilian.exile_core.command.ExileCommand;
 import com.cybersicilian.exile_core.data.ExileAttachments;
@@ -32,6 +33,7 @@ public final class ExileCore {
     public ExileCore(IEventBus modBus, ModContainer container) {
         ExileAttachments.TYPES.register(modBus);
         if (FMLEnvironment.dist == Dist.CLIENT) ExileClient.init(modBus);
+        BodyInit.init(modBus);
 
         IEventBus game = NeoForge.EVENT_BUS;
         game.register(new VanillaXpRemoval());
