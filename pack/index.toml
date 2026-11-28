@@ -86,6 +86,21 @@ hash = "07f30551060d5eb77a36ad9eb26131751d790d8e43378faf4143c6f53f0da245"
 metafile = true
 
 [[files]]
+file = "mods/celestech.pw.toml"
+hash = "847573e09b13a0c08e539f75f9ba0ae6cc3518ee8ed1dbc1778c0d9174ba7cfd"
+metafile = true
+
+[[files]]
+file = "mods/chemlib.pw.toml"
+hash = "51558d30edf03bd03a74e072f78327308c9dd6de670172b15e872e60d2942ac7"
+metafile = true
+
+[[files]]
+file = "mods/chisels-bits.pw.toml"
+hash = "5f2998cf925a3b0366af0f5fff84bed6995fd8715b14b80f136f4607eba4af4d"
+metafile = true
+
+[[files]]
 file = "mods/chunky.pw.toml"
 hash = "1d5cc2b6dcfd1fc3adba4566b1c29b57ff1175316678c1f22e63cbc3e28a5ba0"
 metafile = true
@@ -108,6 +123,11 @@ metafile = true
 [[files]]
 file = "mods/copycats.pw.toml"
 hash = "b6b702e432d0a9089ab5ccbf0c83951f6afe1315822c668659b8b04e4f3b99f7"
+metafile = true
+
+[[files]]
+file = "mods/create-advanced-electricity-addon.pw.toml"
+hash = "dc75c5ba7f857c609b41ee0d384f3a4f79305f9f2da044d0f148fa76d051ed5c"
 metafile = true
 
 [[files]]
@@ -153,6 +173,11 @@ metafile = true
 [[files]]
 file = "mods/create-broken-bad-fabric.pw.toml"
 hash = "5117f179779ec5be73a5d36dc5055e1aaafe97672e9b39d39b46b0d433cc27aa"
+metafile = true
+
+[[files]]
+file = "mods/create-broken-bad.pw.toml"
+hash = "b18b484b7a60734512875062c377f86a86e8317e35b39ecdab99ca7b68946680"
 metafile = true
 
 [[files]]
@@ -273,6 +298,11 @@ metafile = true
 [[files]]
 file = "mods/create-let-the-adventure-begin.pw.toml"
 hash = "3335da2dab4b7ce03ed925ca3c4237bc2a6b2b410109c14b1b1b5a3fef1221b9"
+metafile = true
+
+[[files]]
+file = "mods/create-mad-lab.pw.toml"
+hash = "a476a3bb6e5f90347ca8d0dc6bc6645db3420f56c25522aa5fd5bf1b46f0f137"
 metafile = true
 
 [[files]]
@@ -446,6 +476,11 @@ hash = "2245e143a7f25789d22a1807aeb0b240aba3bf542fe280d5759de9c49c48c564"
 metafile = true
 
 [[files]]
+file = "mods/ex-pattern-provider.pw.toml"
+hash = "34060f845cd0e451231f2ca2f9d702b890f06cf98267275ff62324f20d85dd38"
+metafile = true
+
+[[files]]
 file = "mods/extended-wrenches.pw.toml"
 hash = "59cfcbd44968549b7dc2f6e13b691d50c9c65af6bad966b47e097c7c937e6cfc"
 metafile = true
@@ -471,6 +506,16 @@ hash = "6d937e4bbf525c3d446fb1fc37cc9909a5a5cbecbd4f4451872bf94dbc06d986"
 metafile = true
 
 [[files]]
+file = "mods/ftb-library-forge.pw.toml"
+hash = "1c653566b0cea97e9282c23458a28b7de879e5fd226f5bb3455502adabfc839d"
+metafile = true
+
+[[files]]
+file = "mods/ftb-ultimine-forge.pw.toml"
+hash = "3529bc9c3a7b54933869be1d1d84a948d091c3d6064bbb6b17874d7c153b4dca"
+metafile = true
+
+[[files]]
 file = "mods/fusion-connected-textures.pw.toml"
 hash = "eab79e969e91d4ab8e262f70e36fc67cab78fd42ade3cb181c01d18b14412eb8"
 metafile = true
@@ -488,6 +533,11 @@ metafile = true
 [[files]]
 file = "mods/glitchcore.pw.toml"
 hash = "e53646f88aeb6bd54c38db50da972abdac91e83c145a8f974107b0ca103b15bc"
+metafile = true
+
+[[files]]
+file = "mods/glodium.pw.toml"
+hash = "9aafdd83668c1b903caf0245b0bf2de3bb743befaa78d39e74a95c9933d624ac"
 metafile = true
 
 [[files]]
@@ -542,7 +592,7 @@ metafile = true
 
 [[files]]
 file = "mods/jade.pw.toml"
-hash = "1804036ece9138bc59d574e060880c2bf5d92edb31b4c867c404d0155a7b528a"
+hash = "ec5edbfa0d746a80dfc864b53a6ce5ba6ce3c233a6f0d0aeedba5cd57099ffd3"
 metafile = true
 
 [[files]]
@@ -603,6 +653,16 @@ metafile = true
 [[files]]
 file = "mods/mowzies-mobs.pw.toml"
 hash = "02aa4dcb8fa24cffcd2182c66683c2a476a95abf53002373f953a49737a587e3"
+metafile = true
+
+[[files]]
+file = "mods/neomantle.pw.toml"
+hash = "e3cfb5b61d2b9053606901b4c0f9c3143a9dae486bc5b8aa3b84056b37c30b5f"
+metafile = true
+
+[[files]]
+file = "mods/neotinkers.pw.toml"
+hash = "55d2bc688b1ef408b725539e752e12fc58961b46d41cc7d8a8472139512d3686"
 metafile = true
 
 [[files]]
@@ -743,6 +803,11 @@ metafile = true
 [[files]]
 file = "mods/terralith.pw.toml"
 hash = "81c5c05f9ed4c07b9f027ff6c421939bb04e476075091f135d34aaa05af1f950"
+metafile = true
+
+[[files]]
+file = "mods/the-twilight-forest.pw.toml"
+hash = "9088f93a00bc3242f0239a7115bdcbc4480e19c6120f5396fb3af27d77abda3e"
 metafile = true
 
 [[files]]

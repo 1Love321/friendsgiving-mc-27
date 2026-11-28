@@ -102,7 +102,7 @@ Dependencies pulled in automatically are listed under the mod that needs them. P
 | Create Chromatic Return | `create-chromatic-return` | 1.0.1 | LicenseRef-All-Rights-Reserved |  |
 | Create: Dreams & Desires | `create-dreams-and-desires` | 2.3a-BETA | LicenseRef-MIT-Code-AND-ARR-Art |  |
 | Create: Ultimate Factory | `create-ultimate-factory` | 2.2.4 | LicenseRef-All-Rights-Reserved |  |
-| Create Cobblestone | `create-cobblestone` | 1.5.1+neoforge-1.21.1-160 | CC0-1.0 | FLAG: infinite cobblestone breaks the finite world before Act 7; gate or cut |
+| Create Cobblestone | `create-cobblestone` | 1.5.1+neoforge-1.21.1-160 | CC0-1.0 | Kept as is (Ian, 2026-11-28): the cobblestone generator is fine |
 | Create Ore Excavation | `create-ore-excavation` | 1.21.1-1.6.8 | MIT | Limited to base metals (design doc) |
 | Create: Better Material | `create-better-material` | 1.0.0 | LicenseRef-All-Rights-Reserved |  |
 | Create: Enchantment Industry | `create-enchantment-industry` | 2.4.2 | LGPL-3.0-or-later |  |
@@ -116,10 +116,10 @@ Dependencies pulled in automatically are listed under the mod that needs them. P
 | Petrol's Parts | `petrols-parts` | 1.21.1-1.3.8 | LicenseRef-All-Rights-Reserved |  |
 | Create Encased | `create-encased` | 1.21.1-1.10.1-fix1 | MIT |  |
 | Create: Mixed Casing | `create-mixed-casing` | 1.1.1 | MIT |  |
-| Create: Power Loader | `create-power-loader` | 2.0.5-mc1.21.1 | MIT | FLAG: chunk loading belongs to Outpost Deeds; cut its loaders or gate them |
+| Create: Power Loader | `create-power-loader` | 2.0.5-mc1.21.1 | MIT | Kept; chunk loading belongs to Outpost Deeds, so mitigate access to its loaders if they are needed (Ian, 2026-11-28; #72) |
 | Create: Mobile Packages | `create-mobile-packages` | 1.21.1-0.7.8 | MIT |  |
 | Create: Frogport Reworked | `create-frogport-reworked` | 1.0.1 | LicenseRef-All-Rights-Reserved |  |
-| Create Contraption Terminals | `create-contraption-terminals` | 1.21.1-1.4.0 | MIT | Pulls in Tom's Simple Storage, a second storage system |
+| Create Contraption Terminals | `create-contraption-terminals` | 1.21.1-1.4.0 | MIT | Kept; to be retooled so it does not stand up Tom's Simple Storage as a second storage system (Ian, 2026-11-28; #73) |
 | Create: Pattern Schematics | `create-pattern-schematics` | 2.0.10 | MIT |  |
 | Create: SchematicChecker | `createschematicchecker` | 1.21.1-3.30.63-6.0-neoforge | GPL-3.0-only |  |
 | Create Smart Bounds | `create-smart-bounds` | 1.0.0 | MIT |  |
