@@ -37,7 +37,7 @@ Prior work and decisions also sit in Ian's Engineering Journal (Composite), jour
 - `mods/exile-commons/`: settlements, market, coins, townspeople, chunk keeping (see its README). First slice merged
   2026-11-28: builds and passes 25 tests on the Mac; not yet run in a server (#24).
 - `mods/oritech/`: our private Oritech fork (upstream 1.2.15, CC0), its own Gradle build: `cd mods/oritech && ./gradlew :neoforge:build`. See its FORK.md.
-- `mods/exile-frontier/`: reserved for the Terraria-track mod (bosses, biomes, town folk); see its README.
+- `mods/exile-frontier/`: the Terraria-track mod (bosses, biomes, the Sunken Foundry); see its README. Gradle project `:exile-frontier`.
 - `settings.gradle` (root): Gradle composite, `includeBuild` per mod; `build.gradle` has `buildMods` and `cleanMods`.
 - `pack/`: packwiz manifest (`pack.toml`, `index.toml`); empty of mods so far.
 - `datapacks/exile-ores/`: the one ore data pack (pack_format 48), generated from one act-keyed table by `datapacks/tools/gen_ores.py`.
@@ -46,6 +46,7 @@ Prior work and decisions also sit in Ian's Engineering Journal (Composite), jour
 - `mods/exile-wilderness/`: redwoods (wood set, 1x1 to 7x7 saplings, grove biome via TerraBlender, hollow elders), #71.
 - `mods/exile-lens/`: dev-only client mod that makes a world, flies a camera tour and saves screenshots (not in the pack).
 - Remote: https://github.com/cybersicilian/friendsgiving-mc-27 (private). Working branch `user/Ian`; `main` still holds the old Forge 26.3 starter.
+- `tools/encyclopedia/`: the Artificer's Compendium, the design document bound as a book-style encyclopaedia (published at https://claude.ai/artifact/FesyNqMGPSZNGhyqssWj8m). `python3 tools/encyclopedia/build.py`; to regenerate, see its README.
 - Ian's local checkout: `~/Documents/Projects/friendsgiving-mc-27`. Modlab workspace: `~/Documents/Projects/modlab`.
 
 ## Current state — 2026-11-28
@@ -55,21 +56,32 @@ The repo was restructured on `user/Ian` from the old Forge 26.3 starter into the
 block-break and combat XP through one award path (meals x home multiplier, no calories means no XP), calorie
 metabolism driving the hunger bar, food/furniture/skill-XP data tables with vanilla samples, the room scanner on a
 real level, GUI scale 3 on first launch, `/exile stats` and `/exile scanroom`, and the `api` package (StockpileAccess, ExileServices; RoomSummary and JudgeService live in exile-rules).
-Exile Tinkers is still the bare template. No dev instance exists yet (#3). The pack manifest and ore data pack are
+Skills (#57, 2026-11-28, branch claude/project-thread-t54dpi): 18 skills in three areas of six, the character level 1-100 (12.5L + 62.5, character XP = new skill level), perk constellations as data (data/exile_core/exile/skills/*.json, 288 nodes, generated from the Skills and perks tab), attribute picks, backgrounds, Legendary, firsts x5, dish/flask boosts, flat bonuses Core applies, combat XP by monster level gap (persistent int tag exile_core:level), the XP bar shows the last trained skill; typing commands `/exile skill|perk|attribute|background|legendary|flaw`. Compiles and its server reaches Done on the Mac (PR #77). Five more Core slices are draft PRs, each built on #77, compiled and server-started on the Mac with no exile_core errors, none yet played in a client: Jev client #78 (closes #62), body on First Aid New #82, roster wiring #83, food and the Cook's Table #85, alchemy cauldron #87. Merge #77 first. Exile Tinkers is still the bare template. No dev instance exists yet (#3). The pack manifest and ore data pack are
 empty skeletons. The design lives in one Claude Doc, the design document, with two tabs: What's in the pack and Design
 (https://claude.ai/artifact/Ujt8iJHEGp1DKJyh1uttep: the progression map in twelve acts, the numbers, the one-mod rule
 and redundancy audit, chemistry, what the pack removes, vehicles, multiblocks, the style guide and the integration pass).
-Exile Frontier's first slice is in PR #15 from the Terraria-track work. World generation (branch
-`claude/project-thread-5lv2ty`, PR into `user/Ian`): the worldgen stack is pinned in `pack/mods/` (19 mods), the ore
+Exile Frontier: slice 1 (PR #15) and slice 2, the Sunken Foundry, Foundry Keeper and the Descent (PR #23, stacked), both build and start a server cleanly on the Mac; the Foundry had a visual pass on 2026-11-28 after Ian found the first look too plain. Later that day Ian reshaped it:
+- The surface gatehouse is now the Wake Hall, the world spawn, where every player first wakes from a cryopod.
+- Below the Keeper's Hall is an irregular 3D labyrinth with the Descent at its far end.
+- The walls are Foundry stone, which is blast-proof and nearly unbreakable without a post-dungeon tool (tier still to be decided, #65).
+
+The flat four-level maze is gone. New Frontier content is paused until things look good. Per the redundancy audit (#49) Frontier is moving onto Core's room rule and Commons' townsperson.
+World generation (merged from PR #46): the worldgen stack is pinned in `pack/mods/` (19 mods), the ore
 data pack places eight ores from one table and passes `datapacks/tools/check_datapacks.py`, `exile-world` makes water
-and lava finite. Exile Lens ran once on the Mac. It needed fixes: the camera was falling, survey stops repeated,
-and onboarding blocked the run. Those are patched but not yet re-run. Exile Wilderness (redwoods, #71) is written and
-not yet compiled. Nothing in world generation has been judged yet. Every decision is recorded on the
+and lava finite. Exile Lens tours run on the Mac (survey and redwoods, seed 2027). Exile Wilderness (redwoods, #71, full wood family)
+compiles and generates groves; the boat enum extension loads but is untested in use. The shots are being judged now. Every decision is recorded on the
 Engineering Journal page "Friendsgiving 2027 design log" (a copy is in `docs/journal/`).
+The design document is also bound as the Artificer's Compendium (`tools/encyclopedia/`, published 2026-11-28 from that day's six tabs). It must be regenerated after the skill-tree rework and cryopod intro land (#68).
 
 ## Triage
 
 Agents:
+- #77 then #78, #82, #83, #85, #87 (review and merge, Ian): the Exile Core slices; done when merged and a dev client plays each system once.
+- #81 large: wiring follow-ups (Create/AE2/Oritech first-run mixins, Resonance bridge, placed-block XP); done when each item is wired or decided.
+- #84 medium: food follow-ups (stack merging in containers, storage aging, body links).
+- #86 large: alchemy follow-ups (effect consumers, chemistry fluids and salts, node tuning).
+- #80 medium: body follow-ups (First Aid pack config, callers).
+- #79 small: Jev follow-ups (one budget, contest re-asks, live endpoint check on the server host).
 - #5 large: Exile Core first slice (compiles and loads at 3694b4f; needs an in-game check); done when skill XP rises with the meal x home multiplier in a dev world.
 - #4 medium: first wave of mods in `pack/`; done when the exported .mrpack launches.
 - #6 large: Exile Tinkers first slice; done when the bridge maps an Apotheosis enchantment to a Tinkers modifier in game.
@@ -80,17 +92,23 @@ Agents:
 - #20 large: Exile Core crafting overhaul (stations, menu, craft from nearby).
 - #8 large: Oritech fork as the multiblock tier; the unchanged fork builds and its server reaches Done on the Mac (392e5a4, 22 min build). Next: the reshaping and the recipe changes in the #8 comments; done when it fits the design document.
 - #54 large: bees and genetics (one genome in exile-rules, Complicated Bees fork); done when two bee species cross with Ledger odds the tests verify.
+- #90 large: logical completion: the `exile/families` manifest, a pack test and gap fill (Design tab rules 5 and 6); done when the test is green.
 - #59 medium: split the Abiotic Factor verdicts into owner-mod work (bench attachments into #20, research into #22, hazards, raids).
 - #52 large: materials as data (one table, one alloy recipe set, heat ladder, processing chain); done when the pack test finds no material without a row and no alloy with two recipes.
 - #24 medium: playtest Exile Commons' first slice in a server (build and 25 tests already green on the Mac); done when the checks in the issue pass.
 - #27 large: wire Commons to Core's room scanner, stockpiles and judge (after #5, #16).
+- #68 small: regenerate the Compendium once the skill-tree rework and cryopod intro are in the doc; done when the published book matches the doc.
+- #69 medium: draw the 5 embedded diagrams as Compendium plates.
 - #9-#15: Exile Frontier work, claimed by the Terraria-track thread.
 
 Human (Ian):
+- #80 small: approve the sickness cures (restorative flask, good-home bed, medicinal dish, town healer).
+- #84 small: approve the food draft numbers.
 - #3 small: make the Prism instance and register it in Modlab.
-- #57 small: steer the skill and perk tree draft (Skills and perks tab); then it moves to the agents' lane as data files and exile-rules tests.
+- #57 small: review the third skills draft (21 skills in three areas of seven, verb perks, feats; Skills and perks tab); PR #77 encodes it.
+- #89 small: review the Magic tab (one magic system on Iron's Spells, foci, constructs, accessories).
 - #58 small: review the flora, fauna and food draft.
-- #63 small: review the Alchemy tab (roster, cauldron map, Alchemy as its own skill).
+- #63 small: review the Alchemy tab (roster, cauldron map, Alchemy as its own skill; flask and draught properties now verbs).
 
 Blocked: none.
 
@@ -138,6 +156,11 @@ the pack ships as a packwiz export (`cd pack && packwiz modrinth export`). Serve
 - #59 Abiotic Factor ideas: backgrounds, research by teardown, bench attachments, hazards, raids
 - #62 Exile Core: Jev client for JudgeService (text and room pictures)
 - #63 Alchemy: flasks, draughts and coatings brewed on a cauldron map (Alchemy tab)
+- #68 Regenerate the Artificer's Compendium after the skill-tree rework and cryopod intro
+- #69 Draw the five embedded diagrams as Compendium plates
+- #89 Magic items and weapons: one magic system on Iron's Spells, Channeling and Summoning (Magic tab)
+- #90 Logical completion: family manifest, pack test and gap fill
+- #79 Jev follow-ups; #80 body follow-ups; #81 wiring follow-ups; #84 food follow-ups; #86 alchemy follow-ups
 
 ## Known issues and gotchas
 
@@ -146,10 +169,12 @@ the pack ships as a packwiz export (`cd pack && packwiz modrinth export`). Serve
 - Third-party ARR mods (CelesTech, Ars Nouveau, Rechiseled, Macaw's) may be forked for this private pack only, never published.
 - `main` is stale (Forge 26.3); work merges into `user/Ian`. Main's last note: the dev client crashed headless with SDL "No available video device"; run clients in a graphical session.
 - A mod that compiles `libs/exile-rules` in and also loads exile_core at runtime fails runServer with "Modules exile_frontier and exile_core export package com.cybersicilian.exile.rules" (dev runs load build/classes, so jar excludes don't help). Take the rules through `compileOnly` plus `localRuntime` exile_core, as Frontier does; Commons needs the same once Core is on its runtime.
+- The root gradle.properties turns the configuration cache on; build scripts must not read project properties inside task actions (copyToDist did; fixed 2026-11-28).
 - Add later decisions to the journal page "Friendsgiving 2027 design log" (the journal is sometimes unreachable from cloud sessions; then append to `docs/journal/`).
 
 ## Decisions
 
+- 2026-11-28: The Sunken Foundry is the pack's intro and its dungeon. Players wake from cryopods in the Wake Hall (world spawn) on top of it. The labyrinth is an irregular 3D maze under the Keeper's Hall, sealed until the Keeper falls. Its walls are Foundry stone, Terraria-dungeon-brick style: blast-proof, no vanilla spawns, and about an hour a block without a breaker tool. Ian picked the breaker tier: the first Nether-side Tinkers metal, so Scorchsteel from the Keeper doesn't count (#65). The Foundry's own spawner is the only source of its monsters.
 - 2026-11-28: NeoForge 1.21.1, not Forge 26.3 (the roster lives there). Write our own ARPG core rather than use Mine and Slash (Forge 1.20.1, ARR).
 - 2026-11-28: one repo for the pack: our mods as a Gradle composite, the pack as packwiz, ores as one data pack.
 - 2026-11-28: the design document's Design tab wins on order, numbers and style; its What's in the pack tab wins on contents. The plan and the bible were merged into one doc (the old plan doc is frozen with a pointer).
@@ -163,12 +188,20 @@ the pack ships as a packwiz export (`cd pack && packwiz modrinth export`). Serve
 - 2026-11-28: Exile Commons owns the one townsperson entity, settlement ledger, relationships, refusals, the four coins (exile_commons:copper_coin...platinum_coin) and chunk keeping; Frontier supplies specialist definitions as data. Jev is used only for close-call room typing, cached, about 50 calls a day.
 - 2026-11-28: redundancy audit (#49): one room scanner, RoomSummary, JudgeService and StockpileAccess (Core; the first two in exile-rules); townsfolk are one Commons entity (Frontier's specialists are data on it, one dawn arrival check, #25); trading over shop counters, no merchant screen (#26); Waystones folded into Commons' Transport as rideable coach stops, no teleport (#29); Commons dropped its own copies of the shared types; a second machine may run the same recipe faster, never a different recipe for the same output.
 - 2026-11-28: Jev's room judging also gets up to 3 pictures from a player's client standing in the room (#60); capture is automatic and unseen (Ian): read from the game render after the world pass, before hand/HUD; never stored; only choose among types the blocks support; README has one privacy line. Jev accepts images (Ian).
+- 2026-11-28: the design document is also bound as a book-style encyclopaedia (the Artificer's Compendium), generated from the doc's Markdown exports by `tools/encyclopedia/build.py`. The doc stays the source of truth, and the book is regenerated from it, never edited by hand.
+- 2026-11-28: verbs, not numbers (Ian: "content shouldn't just be stat porn"): perks, feats, flask and draught properties, table effects and magic accessories are verbs; numbers grow only through skill-level flat bonuses and act scaling. Root nodes are free; feats every tenth level on top of the Skyrim attribute picks (Ian kept them); dish skill boosts replaced by table effects.
+- 2026-11-28: UI rule revised (Ian: "menus are ok for a reason. But I would favor skeuomorphism where possible"): skeuomorphic in-world surfaces first, menus where there is a reason (inventory, typing, EMI, deep AE2/Tinkers/Apotheosis screens, Chipped's workbenches). Chipped replaces Rechiseled as the decor-variant mod.
+- 2026-11-28: magic (Ian: Terraria-style magic items): one magic system with Iron's Spells as the engine, cast through Tinkers-built foci; Ars Nouveau out; Channeling and Summoning join Fight, Tailoring joins Make, Agility moves to Settle: 21 skills, three areas of seven (#89, #57).
+- 2026-11-28: logical completion (Ian) and decor welcome: every variant gets every member of its families, checked by a pack test (#90). Storage Drawers stays as stockpiles made with Resonium (Act 3), with compacting, conversion and void upgrades; Resonium AE2 cells hold blocks from Act 7 (#76).
+- 2026-11-28: roster wiring (docs/wiring.md, branch `claude/core-wiring`): mods feed Core by data first (skill XP, weapon tags, furniture, machine XP), with one guarded compat class per mod in `exile_core.compat`. Axes train Blades (design), not Blunt; a thrown trident or javelin trains Polearms; fake players train nothing; Engineering pays for building machines once per position and for each recipe's first run once (x5); Apotheosis XP costs pass only through Exile Tinkers' `XpBridge`.
+- 2026-11-28: skill progress lives in exile-rules `Progress`; Exile Core reads skills through `ExileSkills` and writes XP only through `ExileXp.award`/`awardFirst`/`grantLevel`. Felling pays per tree (sqrt, capped at 400 logs) so giant redwoods can't level Logging alone. Perk spending is by typing until the Ledger's star pages exist (#38).
 - 2026-11-28: world generation is judged by eye first (Ian: make it pretty before adding more); every worldgen change lands with an Exile Lens tour. Stack: Tectonic + Lithostitched, Terralith, TerraBlender, Incendium + Amplified Nether, Nullscape, YUNG's set, Create: Let The Adventure Begin. Out: When Dungeons Arise and village packs (second style, licences, room rules). Vanilla villages are replaced by Commons-ready pools, not reskinned. Lore books are logged in the Ledger; treatises raise a skill one level once (#45). Exile Core's jar carries the data packs as built-in, always-on packs instead of a loader mod (agreed with the plan thread, #7).
-- 2026-11-28: logical completion (Ian): a new material gets its full block family. Wood: the vanilla set in our mod, other mods' families via Every Compat (data-driven, no per-mod work). Stone: our own generator (#88).
+- 2026-11-28: logical completion (Ian): a new material gets its full block family. Wood: the vanilla set in our mod, other mods' families via Every Compat (data-driven, no per-mod work). Stone: our own generator (#88); Core's congruency audit checks the families (#90).
 - Detailed design decisions are in the plan doc's "Open questions and decisions".
 
 ## Deltas
 
+- 2026-11-28: tools/encyclopedia (the Artificer's Compendium generator) added and published; #68 and #69 opened.
 - 2026-11-28: libs/exile-rules (tested) and Exile Core first slice code (uncompiled, #2, #5).
 
 - 2026-11-28: restructured from the Forge starter into mods/pack/datapacks; issues #2-#8 opened, #1 closed as superseded.

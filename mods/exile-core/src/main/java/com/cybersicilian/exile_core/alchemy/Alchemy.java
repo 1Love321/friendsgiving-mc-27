@@ -1,0 +1,50 @@
+package com.cybersicilian.exile_core.alchemy;
+
+import com.cybersicilian.exile_core.alchemy.client.AlchemyClient;
+import net.minecraft.world.item.CreativeModeTabs;
+import net.neoforged.api.distmarker.Dist;
+import net.neoforged.bus.api.IEventBus;
+import net.neoforged.fml.loading.FMLEnvironment;
+import net.neoforged.neoforge.common.NeoForge;
+import net.neoforged.neoforge.event.AddReloadListenerEvent;
+import net.neoforged.neoforge.event.BuildCreativeModeTabContentsEvent;
+
+/**
+ * Alchemy (Alchemy tab; issue #63): flasks, draughts and coatings brewed by hand on the cauldron map, finished at the
+ * Alchemy bench, training the Alchemy skill. Registered from ExileCore's constructor with one call.
+ */
+public final class Alchemy {
+    private Alchemy() {}
+
+    public static void init(IEventBus modBus) {
+        AlchemyRegistry.register(modBus);
+        modBus.addListener(Alchemy::creativeTabs);
+        NeoForge.EVENT_BUS.register(new AlchemyEvents());
+        NeoForge.EVENT_BUS.addListener((AddReloadListenerEvent e) -> {
+            e.addListener(AlchemyTables.MAPS_LISTENER);
+            e.addListener(AlchemyTables.INGREDIENTS_LISTENER);
+            e.addListener(AlchemyTables.EFFECTS_LISTENER);
+            e.addListener(AlchemyTables.FINISHES_LISTENER);
+        });
+        if (FMLEnvironment.dist == Dist.CLIENT) AlchemyClient.init(modBus);
+    }
+
+    private static void creativeTabs(BuildCreativeModeTabContentsEvent e) {
+        if (e.getTabKey() == CreativeModeTabs.FUNCTIONAL_BLOCKS) {
+            e.accept(AlchemyRegistry.CAULDRON_ITEM);
+            e.accept(AlchemyRegistry.BENCH_ITEM);
+        } else if (e.getTabKey() == CreativeModeTabs.TOOLS_AND_UTILITIES) {
+            e.accept(AlchemyRegistry.PADDLE);
+            e.accept(AlchemyRegistry.LADLE);
+            e.accept(AlchemyRegistry.BELLOWS);
+            e.accept(AlchemyRegistry.MORTAR);
+            e.accept(AlchemyRegistry.RECIPE_CARD);
+        } else if (e.getTabKey() == CreativeModeTabs.INGREDIENTS) {
+            e.accept(AlchemyRegistry.FLASK_BODY);
+            e.accept(AlchemyRegistry.SEA_SALT);
+            e.accept(AlchemyRegistry.ROCK_SALT);
+            e.accept(AlchemyRegistry.SALTPETER);
+            e.accept(AlchemyRegistry.ALUM);
+        }
+    }
+}

@@ -1,0 +1,154 @@
+package com.cybersicilian.exile_core.food;
+
+import com.cybersicilian.exile.rules.Cuisine;
+import com.cybersicilian.exile.rules.Food;
+import com.cybersicilian.exile.rules.FoodTier;
+import com.cybersicilian.exile.rules.SkillRules;
+import com.cybersicilian.exile.rules.Spoilage;
+import com.cybersicilian.exile_core.ExileCore;
+import com.cybersicilian.exile_core.data.ExileXp;
+import com.cybersicilian.exile_core.data.FoodTable;
+import com.cybersicilian.exile_core.data.PlayerData;
+import net.minecraft.network.chat.Component;
+import net.minecraft.resources.ResourceLocation;
+import net.minecraft.server.level.ServerPlayer;
+import net.minecraft.world.effect.MobEffectInstance;
+import net.minecraft.world.effect.MobEffects;
+import net.minecraft.world.entity.ai.attributes.AttributeInstance;
+import net.minecraft.world.entity.ai.attributes.AttributeModifier;
+import net.minecraft.world.entity.ai.attributes.Attributes;
+import net.minecraft.world.food.FoodData;
+import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.level.block.entity.CampfireBlockEntity;
+import net.neoforged.bus.api.SubscribeEvent;
+import net.neoforged.neoforge.common.NeoForge;
+import net.neoforged.neoforge.event.entity.living.LivingEntityUseItemEvent;
+import net.neoforged.neoforge.event.entity.player.PlayerEvent;
+import net.neoforged.neoforge.event.entity.player.PlayerInteractEvent;
+import net.neoforged.neoforge.event.tick.PlayerTickEvent;
+
+/**
+ * Calories in place of hunger (Design tab: Calories and cuisine). Living burns calories; eating refills them and
+ * fills the stomach at freshness x dish quality; low calories slow you; at zero, starving hurts. The vanilla food
+ * level is kept as a coarse calorie gauge the client can read (never 0, so vanilla starvation never fires; ours
+ * does), and the HUD draws calories in place of the hunger bar.
+ */
+public final class FoodEvents {
+    /** Calories burned per second at rest: 1,200 over a 20-minute day, so a full reserve lasts about 2.5 days idle. */
+    static final double REST_PER_SECOND = 1.0;
+    /** Sprinting and swimming burn this many times the rest rate. */
+    static final double EXERTION = 4.0;
+    /** Inventory spoilage pass, in seconds. */
+    static final int STACK_PASS_SECONDS = 5;
+
+    static final ResourceLocation SLOW_ID = ResourceLocation.fromNamespaceAndPath(ExileCore.MODID, "low_calories");
+    static final ResourceLocation HEARTS_ID = ResourceLocation.fromNamespaceAndPath(ExileCore.MODID, "variety_hearts");
+
+    @SubscribeEvent
+    public void onEat(LivingEntityUseItemEvent.Finish event) {
+        if (!(event.getEntity() instanceof ServerPlayer player)) return;
+        ItemStack eaten = event.getItem();
+        Food food = FoodStacks.food(eaten);
+        if (food == null) return;
+        long now = player.level().getGameTime();
+        FoodStamp stamp = eaten.get(ExileFood.STAMP.get());
+        Spoilage.Stage stage = stamp == null ? Spoilage.Stage.FRESH : stamp.stage(FoodStacks.today(player.level()));
+        int grade = stamp == null ? 0 : stamp.grade();
+
+        PlayerData data = ExileXp.of(player);
+        data.calories().eat(food.calories());
+        data.stomach().eat(food, Cuisine.mealQuality(stage, grade, ExileFood.CFG));
+
+        FoodState state = player.getData(ExileFood.STATE);
+        double heartsBefore = state.varietyHearts();
+        if (state.recordEaten(food.id(), food.tier()) && state.varietyHearts() > heartsBefore) {
+            player.displayClientMessage(Component.translatable("exile_core.food.variety_heart", state.varietyHearts()), true);
+        }
+
+        FoodTable.Entry row = FoodTable.INSTANCE.entry(eaten.getItem());
+        if (row != null && row.boost() != null) {
+            int cookLevel = stamp == null ? 0 : stamp.cookLevel();
+            Cuisine.dishBoost(row.boost(), food.tier(), cookLevel, false, now, ExileFood.CFG).ifPresent(b -> {
+                ExileXp.of(player).progress().boost(b, now);
+                player.displayClientMessage(Component.translatable("exile_core.food.boost",
+                        Component.translatable("exile_core.skill." + b.skill().id()), b.amount(),
+                        (b.untilTick() - now) / 1200), true);
+            });
+        }
+
+        double poison = Cuisine.poisonChance(food, stage, ExileFood.CFG);
+        if (poison > 0 && player.getRandom().nextDouble() < poison
+                && !NeoForge.EVENT_BUS.post(new FoodPoisoningEvent(player, food, stage)).isCanceled()) {
+            player.addEffect(new MobEffectInstance(MobEffects.CONFUSION, 200));
+            player.addEffect(new MobEffectInstance(MobEffects.POISON, 100));
+        }
+    }
+
+    @SubscribeEvent
+    public void onTick(PlayerTickEvent.Post event) {
+        if (!(event.getEntity() instanceof ServerPlayer player) || player.isCreative() || player.isSpectator()) return;
+        if (player.tickCount % 20 != 0) return;
+        PlayerData data = ExileXp.of(player);
+        FoodState state = player.getData(ExileFood.STATE);
+        boolean exerting = player.isSprinting() || player.isSwimming();
+        data.calories().drain(REST_PER_SECOND * (exerting ? EXERTION : 1.0));
+
+        // The vanilla food level is a gauge only: 1..20, never 0, so vanilla's own starvation never runs.
+        FoodData vanilla = player.getFoodData();
+        vanilla.setFoodLevel(1 + (int) Math.floor(data.calories().fraction() * 19));
+        vanilla.setSaturation(0);
+
+        long starving = state.tickStarving(data.calories().empty());
+        if (Cuisine.starveHurtDue(data.calories().empty(), starving, ExileFood.CFG)) {
+            StarvingEvent e = NeoForge.EVENT_BUS.post(new StarvingEvent(player, ExileFood.CFG.starveDamage(), starving));
+            if (!e.isCanceled()) player.hurt(player.damageSources().starve(), e.getDamage());
+        }
+
+        setModifier(player.getAttribute(Attributes.MOVEMENT_SPEED), SLOW_ID,
+                -Cuisine.slowdown(data.calories().fraction(), ExileFood.CFG), AttributeModifier.Operation.ADD_MULTIPLIED_TOTAL);
+        setModifier(player.getAttribute(Attributes.MAX_HEALTH), HEARTS_ID,
+                state.varietyHearts() * 2.0, AttributeModifier.Operation.ADD_VALUE);
+        if (player.getHealth() > player.getMaxHealth()) player.setHealth(player.getMaxHealth());
+
+        if (player.tickCount % (20 * STACK_PASS_SECONDS) == 0) FoodStacks.maintain(player.getInventory(), player.level());
+    }
+
+    /** Keeps one transient modifier at {@code amount}, removing it at zero. */
+    static void setModifier(AttributeInstance attr, ResourceLocation id, double amount, AttributeModifier.Operation op) {
+        if (attr == null) return;
+        AttributeModifier old = attr.getModifier(id);
+        if (amount == 0) {
+            if (old != null) attr.removeModifier(id);
+            return;
+        }
+        if (old != null && old.amount() == amount) return;
+        attr.addOrUpdateTransientModifier(new AttributeModifier(id, amount, op));
+    }
+
+    /** Taking cooked food out of a furnace or smoker is cooking it. */
+    @SubscribeEvent
+    public void onSmelted(PlayerEvent.ItemSmeltedEvent event) {
+        if (!(event.getEntity() instanceof ServerPlayer player)) return;
+        ItemStack out = event.getSmelting();
+        Food food = FoodStacks.food(out);
+        if (food == null || !food.tier().isDish()) return;
+        Cooking.dishCooked(player, out, player.level(), null);
+    }
+
+    /** Putting raw food on a campfire is campfire cooking; the campfire drops it later with no cook to credit. */
+    @SubscribeEvent
+    public void onCampfire(PlayerInteractEvent.RightClickBlock event) {
+        if (!(event.getEntity() instanceof ServerPlayer player)) return;
+        if (!(player.level().getBlockEntity(event.getPos()) instanceof CampfireBlockEntity campfire)) return;
+        ItemStack held = event.getItemStack();
+        if (held.isEmpty() || campfire.getCookableRecipe(held).isEmpty()) return;
+        if (campfire.getItems().stream().noneMatch(ItemStack::isEmpty)) return;
+        ItemStack result = campfire.getCookableRecipe(held).get().value().getResultItem(player.level().registryAccess());
+        Food food = FoodStacks.food(result);
+        if (food == null || food.tier() == FoodTier.RAW) return;
+        if (ExileXp.of(player).calories().empty()) return;
+        boolean first = ExileXp.of(player).progress().first("cook:" + food.id()) > 1;
+        double xp = Cuisine.cookingXp(null, food.tier(), ExileFood.CFG);
+        ExileXp.award(player, com.cybersicilian.exile.rules.Skill.COOKING, xp * (first ? SkillRules.FIRST_MULTIPLIER : 1.0));
+    }
+}

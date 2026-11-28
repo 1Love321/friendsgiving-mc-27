@@ -30,7 +30,89 @@ public final class Spoilage {
         public double rate() { return rate; }
     }
 
+    /**
+     * A food's shelf life at a warm room's rate: Fresh until {@code freshDays}, Rotten at {@code rotDays}, the days
+     * between split evenly into Good, Stale and Spoiling. A food that never rots (bread) stops at Stale. A shelf with
+     * no fresh days never spoils (grain, salt, honey, canned goods).
+     */
+    public record Shelf(double freshDays, double rotDays, boolean rots) {
+        public static final Shelf NEVER = new Shelf(0, 0, false);
+
+        /** The old one-number form: rotten at {@code rotDays}, fresh for the first quarter of that. */
+        public static Shelf ofRotDays(double rotDays) {
+            return rotDays <= 0 ? NEVER : new Shelf(rotDays / 4.0, rotDays, true);
+        }
+
+        public boolean neverSpoils() { return freshDays <= 0 && rotDays <= 0; }
+
+        /** As {@link #leaveStorage(long, long, Storage)}, at an explicit rate (perks such as Root Cellar change it). */
+    public static long leaveStorage(long batchDay, long daysStored, double rate) {
+        if (rate > 1.0) return batchDay - (long) Math.floor(daysStored * (rate - 1.0));
+        return batchDay + (long) Math.floor(daysStored * (1.0 - Math.max(0, rate)));
+    }
+
+    /** Preserving multiplies the days a food lasts (salting x3, smoking or drying x4, pickling x6). */
+        public Shelf times(double factor) {
+            if (neverSpoils()) return this;
+            if (Double.isInfinite(factor)) return NEVER;
+            return new Shelf(freshDays * factor, rotDays * factor, rots);
+        }
+    }
+
+    /** Base shelf life by food group (food tab: Preservation and storage), at a warm room's rate. */
+    public enum FoodGroup {
+        RAW_FISH(1, 3, true), RAW_MEAT(2, 5, true), FRUIT(3, 8, true), COOKED(3, 8, true),
+        ROOT(6, 20, true), BREAD(4, 12, false), PRESERVED(15, 60, true), NEVER(0, 0, false);
+
+        private final Shelf shelf;
+
+        FoodGroup(double freshDays, double rotDays, boolean rots) { this.shelf = new Shelf(freshDays, rotDays, rots); }
+
+        public Shelf shelf() { return shelf; }
+
+        public static java.util.Optional<FoodGroup> byId(String id) {
+            try {
+                return java.util.Optional.of(valueOf(id.trim().toUpperCase(java.util.Locale.ROOT)));
+            } catch (IllegalArgumentException e) {
+                return java.util.Optional.empty();
+            }
+        }
+    }
+
+    /** Preserving (Design tab: salting x3, smoking or drying x4, pickling x6; canning stops spoilage). */
+    public enum Preservation {
+        NONE(1), SALTED(3), SMOKED(4), DRIED(4), PICKLED(6), CANNED(Double.POSITIVE_INFINITY);
+
+        private final double factor;
+
+        Preservation(double factor) { this.factor = factor; }
+
+        public double factor() { return factor; }
+
+        public Shelf apply(Shelf shelf) { return shelf.times(factor); }
+    }
+
     private Spoilage() {}
+
+    /** The stage of a food {@code ageDays} old on this shelf. */
+    public static Stage stage(double ageDays, Shelf shelf) {
+        if (shelf.neverSpoils() || ageDays < shelf.freshDays()) return Stage.FRESH;
+        Stage s;
+        if (ageDays >= shelf.rotDays()) {
+            s = Stage.ROTTEN;
+        } else {
+            double third = (shelf.rotDays() - shelf.freshDays()) / 3.0;
+            double past = ageDays - shelf.freshDays();
+            s = past < third ? Stage.GOOD : past < 2 * third ? Stage.STALE : Stage.SPOILING;
+        }
+        if (!shelf.rots() && s.ordinal() > Stage.STALE.ordinal()) return Stage.STALE;
+        return s;
+    }
+
+    /** The stage of a stack with batch day {@code batchDay} on day {@code today}. */
+    public static Stage stage(long batchDay, long today, Shelf shelf) {
+        return stage((double) Math.max(0, today - batchDay), shelf);
+    }
 
     /** The stage after {@code ageDays} for a food that is rotten at {@code spoilDays}; 0 means it never spoils. */
     public static Stage stage(long ageDays, double spoilDays) {
@@ -55,6 +137,12 @@ public final class Spoilage {
             return batchDay - (long) Math.floor(daysStored * (storage.rate() - 1.0)); // heat ages it faster
         }
         return batchDay + (long) Math.floor(daysStored * (1.0 - storage.rate()));
+    }
+
+    /** As {@link #leaveStorage(long, long, Storage)}, at an explicit rate (perks such as Root Cellar change it). */
+    public static long leaveStorage(long batchDay, long daysStored, double rate) {
+        if (rate > 1.0) return batchDay - (long) Math.floor(daysStored * (rate - 1.0));
+        return batchDay + (long) Math.floor(daysStored * (1.0 - Math.max(0, rate)));
     }
 
     /** Preserving multiplies the days a food lasts: salting x3, smoking or drying x4, pickling x6; canning seals. */

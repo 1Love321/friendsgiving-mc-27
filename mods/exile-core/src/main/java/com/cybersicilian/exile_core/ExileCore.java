@@ -1,7 +1,10 @@
 package com.cybersicilian.exile_core;
 
+import com.cybersicilian.exile_core.body.BodyInit;
+import com.cybersicilian.exile_core.alchemy.Alchemy;
 import com.cybersicilian.exile_core.client.ExileClient;
 import com.cybersicilian.exile_core.command.ExileCommand;
+import com.cybersicilian.exile_core.compat.ExileCompat;
 import com.cybersicilian.exile_core.data.ExileAttachments;
 import com.cybersicilian.exile_core.data.FoodTable;
 import com.cybersicilian.exile_core.data.FurnitureTable;
@@ -9,6 +12,10 @@ import com.cybersicilian.exile_core.data.SkillXpTable;
 import com.cybersicilian.exile_core.event.CombatEvents;
 import com.cybersicilian.exile_core.event.VanillaXpRemoval;
 import com.cybersicilian.exile_core.event.WorkEvents;
+import com.cybersicilian.exile_core.skills.SkillCommands;
+import com.cybersicilian.exile_core.skills.SkillEffects;
+import com.cybersicilian.exile_core.skills.SkillTable;
+import com.cybersicilian.exile_core.jev.JevSetup;
 import com.mojang.logging.LogUtils;
 import net.neoforged.bus.api.IEventBus;
 import net.neoforged.fml.ModContainer;
@@ -31,18 +38,32 @@ public final class ExileCore {
 
     public ExileCore(IEventBus modBus, ModContainer container) {
         ExileAttachments.TYPES.register(modBus);
+        Alchemy.init(modBus);
         if (FMLEnvironment.dist == Dist.CLIENT) ExileClient.init(modBus);
+        JevSetup.init(modBus, container);
+        BodyInit.init(modBus);
+        // Vitality picks (character level) give +1 health to every limb.
+        com.cybersicilian.exile_core.body.ExileBody.setVitalitySource(p -> p instanceof net.minecraft.server.level.ServerPlayer sp
+                ? com.cybersicilian.exile_core.data.ExileXp.of(sp).progress().attribute(com.cybersicilian.exile.rules.Attribute.VITALITY) : 0);
+        ExileCompat.init(modBus);
+        com.cybersicilian.exile_core.food.ExileFood.init(modBus);
 
         IEventBus game = NeoForge.EVENT_BUS;
         game.register(new VanillaXpRemoval());
         game.register(new WorkEvents());
         game.register(new CombatEvents());
+        game.register(new SkillEffects());
         game.addListener((AddReloadListenerEvent e) -> {
             e.addListener(SkillXpTable.INSTANCE);
             e.addListener(FoodTable.INSTANCE);
             e.addListener(FurnitureTable.INSTANCE);
+            e.addListener(SkillTable.SKILLS);
+            e.addListener(SkillTable.BACKGROUNDS);
         });
-        game.addListener((RegisterCommandsEvent e) -> ExileCommand.register(e.getDispatcher()));
+        game.addListener((RegisterCommandsEvent e) -> {
+            ExileCommand.register(e.getDispatcher());
+            SkillCommands.register(e.getDispatcher());
+        });
         LOGGER.info("Exile Core loading");
     }
 }

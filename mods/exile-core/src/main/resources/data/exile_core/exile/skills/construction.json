@@ -1,0 +1,158 @@
+{
+  "skill": "construction",
+  "area": "make",
+  "trained_by": "Building and furnishing rooms (first placement of each piece), repairing breaches in buildings",
+  "stations": "Carpentry, masonry, loom",
+  "root": {
+    "name": "Construction mastery",
+    "text": "Each rank adds 10% to Construction's flat bonus"
+  },
+  "bonuses": [
+    {
+      "stat": "construction.furniture_value",
+      "at99": 0.2,
+      "text": "furniture value"
+    },
+    {
+      "stat": "construction.material",
+      "at99": 0.3,
+      "text": "less material per piece"
+    }
+  ],
+  "unlocks": [
+    {
+      "level": 1,
+      "text": "crude furniture"
+    },
+    {
+      "level": 20,
+      "text": "ring 4"
+    },
+    {
+      "level": 30,
+      "text": "the room scanner shows each piece's value"
+    },
+    {
+      "level": 45,
+      "text": "ring 5"
+    },
+    {
+      "level": 70,
+      "text": "ring 6"
+    },
+    {
+      "level": 99,
+      "text": "furniture you make scores 10% higher"
+    }
+  ],
+  "branches": [
+    {
+      "id": "carpenter",
+      "name": "Carpenter",
+      "nodes": [
+        {
+          "id": "square_cuts",
+          "name": "Square Cuts",
+          "text": "10% less wood per piece",
+          "level": 15
+        },
+        {
+          "id": "joinery",
+          "name": "Joinery",
+          "text": "wooden furniture scores 5% more",
+          "level": 30
+        },
+        {
+          "id": "heirloom",
+          "name": "Heirloom",
+          "text": "one piece per room counts double",
+          "level": 50
+        },
+        {
+          "id": "fine_work",
+          "name": "Fine Work",
+          "text": "furniture keeps its value when moved",
+          "level": 70
+        },
+        {
+          "id": "master_builder",
+          "name": "Master Builder",
+          "text": "the room scanner accepts rooms 50% larger",
+          "level": 90
+        }
+      ]
+    },
+    {
+      "id": "mason",
+      "name": "Mason",
+      "nodes": [
+        {
+          "id": "mortar",
+          "name": "Mortar",
+          "text": "10% less stone per piece",
+          "level": 15
+        },
+        {
+          "id": "stonecutter",
+          "name": "Stonecutter",
+          "text": "one extra from each stonecutting",
+          "level": 30
+        },
+        {
+          "id": "fortify",
+          "name": "Fortify",
+          "text": "your walls and doors resist raids 25% better",
+          "level": 50
+        },
+        {
+          "id": "breach_mender",
+          "name": "Breach Mender",
+          "text": "repairs in your town are free",
+          "level": 70
+        },
+        {
+          "id": "bastion",
+          "name": "Bastion",
+          "text": "walls you laid repair themselves overnight",
+          "level": 90
+        }
+      ]
+    },
+    {
+      "id": "weaver",
+      "name": "Weaver",
+      "nodes": [
+        {
+          "id": "loom_tension",
+          "name": "Loom Tension",
+          "text": "more cloth per fibre",
+          "level": 15
+        },
+        {
+          "id": "upholstery",
+          "name": "Upholstery",
+          "text": "soft furniture scores 5% more",
+          "level": 30
+        },
+        {
+          "id": "tapestry",
+          "name": "Tapestry",
+          "text": "decor counts as one more variety category",
+          "level": 50
+        },
+        {
+          "id": "dyer",
+          "name": "Dyer",
+          "text": "dyes cost half",
+          "level": 70
+        },
+        {
+          "id": "grand_hall",
+          "name": "Grand Hall",
+          "text": "a hall counts toward every resident's home score",
+          "level": 90
+        }
+      ]
+    }
+  ]
+}

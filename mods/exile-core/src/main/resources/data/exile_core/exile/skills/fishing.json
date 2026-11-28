@@ -1,0 +1,162 @@
+{
+  "skill": "fishing",
+  "area": "settle",
+  "trained_by": "Catches, crates, the Netmender's quest fish",
+  "stations": "None",
+  "root": {
+    "name": "Fishing mastery",
+    "text": "Each rank adds 10% to Fishing's flat bonus"
+  },
+  "bonuses": [
+    {
+      "stat": "fishing.power",
+      "at99": 30,
+      "text": "fishing power"
+    },
+    {
+      "stat": "fishing.bite_speed",
+      "at99": 0.3,
+      "text": "faster bites"
+    }
+  ],
+  "unlocks": [
+    {
+      "level": 1,
+      "text": "river and lake fish"
+    },
+    {
+      "level": 15,
+      "text": "bait from Create mixers"
+    },
+    {
+      "level": 30,
+      "text": "sea and deep-water fish"
+    },
+    {
+      "level": 45,
+      "text": "better crates"
+    },
+    {
+      "level": 60,
+      "text": "lava fishing in the Nether, with that act's line"
+    },
+    {
+      "level": 75,
+      "text": "night and storm species"
+    },
+    {
+      "level": 99,
+      "text": "each biome's legendary fish"
+    }
+  ],
+  "branches": [
+    {
+      "id": "angler",
+      "name": "Angler",
+      "nodes": [
+        {
+          "id": "patient_cast",
+          "name": "Patient Cast",
+          "text": "bites come 15% sooner",
+          "level": 15
+        },
+        {
+          "id": "lure_lore",
+          "name": "Lure Lore",
+          "text": "bait lasts twice as long",
+          "level": 30
+        },
+        {
+          "id": "trophy_hunter",
+          "name": "Trophy Hunter",
+          "text": "+25% rare fish",
+          "level": 50
+        },
+        {
+          "id": "storm_caster",
+          "name": "Storm Caster",
+          "text": "double catches in storms",
+          "level": 70
+        },
+        {
+          "id": "legend_seeker",
+          "name": "Legend Seeker",
+          "text": "legendary fish twice as likely",
+          "level": 90
+        }
+      ]
+    },
+    {
+      "id": "netter",
+      "name": "Netter",
+      "nodes": [
+        {
+          "id": "mender",
+          "name": "Mender",
+          "text": "lines and nets wear 30% slower",
+          "level": 15
+        },
+        {
+          "id": "crate_sense",
+          "name": "Crate Sense",
+          "text": "+20% crates",
+          "level": 30
+        },
+        {
+          "id": "fish_traps",
+          "name": "Fish Traps",
+          "text": "passive traps, which thin the local stock before Act 7",
+          "level": 50
+        },
+        {
+          "id": "clean_gut",
+          "name": "Clean Gut",
+          "text": "every fish also gives fish meal and oil",
+          "level": 70
+        },
+        {
+          "id": "fleetmaster",
+          "name": "Fleetmaster",
+          "text": "your traps keep working at outposts you've deeded",
+          "level": 90
+        }
+      ]
+    },
+    {
+      "id": "deepwater",
+      "name": "Deepwater",
+      "nodes": [
+        {
+          "id": "sea_legs",
+          "name": "Sea Legs",
+          "text": "no stamina loss on boats",
+          "level": 15
+        },
+        {
+          "id": "tide_reader",
+          "name": "Tide Reader",
+          "text": "the Ledger shows the best hours to fish",
+          "level": 30
+        },
+        {
+          "id": "cold_water",
+          "name": "Cold Water",
+          "text": "fish through ice",
+          "level": 50
+        },
+        {
+          "id": "wreck_diver",
+          "name": "Wreck Diver",
+          "text": "crates from shipwreck tables",
+          "level": 70
+        },
+        {
+          "id": "abyssal",
+          "name": "Abyssal",
+          "text": "fish the Reaches' strange fluids",
+          "level": 90
+        }
+      ]
+    }
+  ]
+}
