@@ -1,0 +1,162 @@
+{
+  "skill": "farming",
+  "area": "settle",
+  "trained_by": "Planting in a crop's climate range, harvesting, breeding crops, bees, trees and livestock, foraging",
+  "stations": "None (the gene lab, Act 7, has no grid)",
+  "root": {
+    "name": "Farming mastery",
+    "text": "Each rank adds 10% to Farming's flat bonus"
+  },
+  "bonuses": [
+    {
+      "stat": "farming.yield",
+      "at99": 0.25,
+      "text": "crop and animal yield"
+    },
+    {
+      "stat": "farming.breeding",
+      "at99": 0.2,
+      "text": "breeding success"
+    }
+  ],
+  "unlocks": [
+    {
+      "level": 1,
+      "text": "crops and foraging"
+    },
+    {
+      "level": 10,
+      "text": "read soil nitrogen, phosphorus and potassium at a glance"
+    },
+    {
+      "level": 20,
+      "text": "breeding pens and skeps"
+    },
+    {
+      "level": 30,
+      "text": "the Breeder's Loupe shows carried alleles"
+    },
+    {
+      "level": 45,
+      "text": "grafting and orchards"
+    },
+    {
+      "level": 60,
+      "text": "the Loupe shows true-breeding lines"
+    },
+    {
+      "level": 99,
+      "text": "seed saving keeps a line's genes exactly"
+    }
+  ],
+  "branches": [
+    {
+      "id": "grower",
+      "name": "Grower",
+      "nodes": [
+        {
+          "id": "green_thumb",
+          "name": "Green Thumb",
+          "text": "+10% yield inside a crop's range",
+          "level": 15
+        },
+        {
+          "id": "rotation",
+          "name": "Rotation",
+          "text": "soil drains 20% slower when you rotate",
+          "level": 30
+        },
+        {
+          "id": "season_stretch",
+          "name": "Season Stretch",
+          "text": "crops grow a week past their season",
+          "level": 50
+        },
+        {
+          "id": "compost_master",
+          "name": "Compost Master",
+          "text": "compost restores 50% more",
+          "level": 70
+        },
+        {
+          "id": "breadbasket",
+          "name": "Breadbasket",
+          "text": "out-of-range crops never drop below half speed",
+          "level": 90
+        }
+      ]
+    },
+    {
+      "id": "breeder",
+      "name": "Breeder",
+      "nodes": [
+        {
+          "id": "steady_hand",
+          "name": "Steady Hand",
+          "text": "the bad-luck floor rises twice as fast",
+          "level": 15
+        },
+        {
+          "id": "pollen_lore",
+          "name": "Pollen Lore",
+          "text": "bees pollinate 50% farther",
+          "level": 30
+        },
+        {
+          "id": "mutation_sense",
+          "name": "Mutation Sense",
+          "text": "the Ledger shows one more mutation condition",
+          "level": 50
+        },
+        {
+          "id": "queen_whisperer",
+          "name": "Queen Whisperer",
+          "text": "queens live longer",
+          "level": 70
+        },
+        {
+          "id": "geneweaver",
+          "name": "Geneweaver",
+          "text": "one guaranteed mutation a week",
+          "level": 90
+        }
+      ]
+    },
+    {
+      "id": "herder",
+      "name": "Herder",
+      "nodes": [
+        {
+          "id": "gentle_touch",
+          "name": "Gentle Touch",
+          "text": "livestock stay calm",
+          "level": 15
+        },
+        {
+          "id": "shearer",
+          "name": "Shearer",
+          "text": "one more wool, hide or milk",
+          "level": 30
+        },
+        {
+          "id": "pasture_keeper",
+          "name": "Pasture Keeper",
+          "text": "livestock eat 20% less feed",
+          "level": 50
+        },
+        {
+          "id": "prize_stock",
+          "name": "Prize Stock",
+          "text": "bred animals gain one more trait point",
+          "level": 70
+        },
+        {
+          "id": "rancher",
+          "name": "Rancher",
+          "text": "double manure, and livestock never sicken",
+          "level": 90
+        }
+      ]
+    }
+  ]
+}
