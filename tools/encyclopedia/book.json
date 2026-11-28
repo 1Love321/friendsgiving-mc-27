@@ -1,0 +1,82 @@
+{
+  "title": "The Artificer's Compendium",
+  "subtitle": "An encyclopaedia of the Friendsgiving 2027 pack",
+  "byline": "Compiled from the design bible of the exiles",
+  "imprint": "Set and bound at the Sunken Foundry",
+  "source": {
+    "name": "Friendsgiving 2027 design document",
+    "url": "https://claude.ai/artifact/Ujt8iJHEGp1DKJyh1uttep",
+    "doc_id": "e0a37e74-cc2e-434a-adc2-bdc197926ef5"
+  },
+  "gallery_url": "https://claude.ai/artifact/AeDEpHVCRMw4ndtsvEsoJ7",
+  "src": "src",
+  "chapters": [
+    {
+      "id": "design",
+      "tab": "Design",
+      "tab_id": "aba3fa01-7c4a",
+      "file": "design.md",
+      "title": "Design",
+      "subtitle": "How the pack fits together: the order of things, the numbers every mod keeps, what is taken out, and the style"
+    },
+    {
+      "id": "pack",
+      "tab": "What's in the pack",
+      "tab_id": "46ff5776-cd56",
+      "file": "whats-in-the-pack.md",
+      "title": "What's in the pack",
+      "subtitle": "The mods, our own mods, the bosses, the towns and the glue between them"
+    },
+    {
+      "id": "materials",
+      "tab": "Materials",
+      "tab_id": "9525a04d-230e",
+      "file": "materials.md",
+      "title": "Materials",
+      "subtitle": "Every ore, metal, alloy and element, the fires that melt them and what is made of them"
+    },
+    {
+      "id": "skills",
+      "tab": "Skills and perks",
+      "tab_id": "11580b71-9318",
+      "file": "skills-and-perks.md",
+      "title": "Skills and perks",
+      "subtitle": "What trains each skill, what its levels open, and the trees a character grows"
+    },
+    {
+      "id": "living",
+      "tab": "Flora, fauna and food",
+      "tab_id": "94423bdd-813d",
+      "file": "flora-fauna-and-food.md",
+      "title": "Flora, fauna and food",
+      "subtitle": "The living world by region, and the kitchen that turns it into a meal"
+    },
+    {
+      "id": "alchemy",
+      "tab": "Alchemy",
+      "tab_id": "3da9805f-5109",
+      "file": "alchemy.md",
+      "title": "Alchemy",
+      "subtitle": "Flasks, draughts and coatings, and the cauldron map they are steered on"
+    }
+  ],
+  "plates": [
+    {
+      "id": "plate-coin",
+      "image": "plates/gold-coin.jpg",
+      "numeral": "I",
+      "title": "The gold coin",
+      "caption": "Concept for the gold coin of the towns: a gear-tooth rim and a fallen star with a short trail.",
+      "place": "frontispiece"
+    },
+    {
+      "id": "plate-scorchsteel",
+      "image": "plates/scorchsteel-ingot.jpg",
+      "numeral": "II",
+      "title": "A scorchsteel ingot",
+      "caption": "Concept for scorchsteel, the Foundry Keeper's alloy: blackened steel with branching molten cracks that glow in the dark.",
+      "place": "before:materials"
+    }
+  ],
+  "artifact_url": "https://claude.ai/artifact/FesyNqMGPSZNGhyqssWj8m"
+}

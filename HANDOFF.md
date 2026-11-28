@@ -42,6 +42,7 @@ Prior work and decisions also sit in Ian's Engineering Journal (Composite), jour
 - `pack/`: packwiz manifest (`pack.toml`, `index.toml`); empty of mods so far.
 - `datapacks/exile-ores/`: the one ore data pack (pack_format 48); empty so far.
 - Remote: https://github.com/cybersicilian/friendsgiving-mc-27 (private). Working branch `user/Ian`; `main` still holds the old Forge 26.3 starter.
+- `tools/encyclopedia/`: the Artificer's Compendium, the design document bound as a book-style encyclopaedia (published at https://claude.ai/artifact/FesyNqMGPSZNGhyqssWj8m). `python3 tools/encyclopedia/build.py`; to regenerate, see its README.
 - Ian's local checkout: `~/Documents/Projects/friendsgiving-mc-27`. Modlab workspace: `~/Documents/Projects/modlab`.
 
 ## Current state — 2026-11-28
@@ -57,6 +58,7 @@ empty skeletons. The design lives in one Claude Doc, the design document, with t
 and redundancy audit, chemistry, what the pack removes, vehicles, multiblocks, the style guide and the integration pass).
 Exile Frontier's first slice is in PR #15 from the Terraria-track work. Every decision is recorded on the
 Engineering Journal page "Friendsgiving 2027 design log" (a copy is in `docs/journal/`).
+The design document is also bound as the Artificer's Compendium (`tools/encyclopedia/`, published 2026-11-28 from that day's six tabs). It must be regenerated after the skill-tree rework and cryopod intro land (#68).
 
 ## Triage
 
@@ -74,6 +76,8 @@ Agents:
 - #52 large: materials as data (one table, one alloy recipe set, heat ladder, processing chain); done when the pack test finds no material without a row and no alloy with two recipes.
 - #24 medium: playtest Exile Commons' first slice in a server (build and 25 tests already green on the Mac); done when the checks in the issue pass.
 - #27 large: wire Commons to Core's room scanner, stockpiles and judge (after #5, #16).
+- #68 small: regenerate the Compendium once the skill-tree rework and cryopod intro are in the doc; done when the published book matches the doc.
+- #69 medium: draw the 5 embedded diagrams as Compendium plates.
 - #9-#15: Exile Frontier work, claimed by the Terraria-track thread.
 
 Human (Ian):
@@ -120,6 +124,8 @@ the pack ships as a packwiz export (`cd pack && packwiz modrinth export`). Serve
 - #59 Abiotic Factor ideas: backgrounds, research by teardown, bench attachments, hazards, raids
 - #62 Exile Core: Jev client for JudgeService (text and room pictures)
 - #63 Alchemy: flasks, draughts and coatings brewed on a cauldron map (Alchemy tab)
+- #68 Regenerate the Artificer's Compendium after the skill-tree rework and cryopod intro
+- #69 Draw the five embedded diagrams as Compendium plates
 
 ## Known issues and gotchas
 
@@ -145,10 +151,12 @@ the pack ships as a packwiz export (`cd pack && packwiz modrinth export`). Serve
 - 2026-11-28: Exile Commons owns the one townsperson entity, settlement ledger, relationships, refusals, the four coins (exile_commons:copper_coin...platinum_coin) and chunk keeping; Frontier supplies specialist definitions as data. Jev is used only for close-call room typing, cached, about 50 calls a day.
 - 2026-11-28: redundancy audit (#49): one room scanner, RoomSummary, JudgeService and StockpileAccess (Core; the first two in exile-rules); townsfolk are one Commons entity (Frontier's specialists are data on it, one dawn arrival check, #25); trading over shop counters, no merchant screen (#26); Waystones folded into Commons' Transport as rideable coach stops, no teleport (#29); Commons dropped its own copies of the shared types; a second machine may run the same recipe faster, never a different recipe for the same output.
 - 2026-11-28: Jev's room judging also gets up to 3 pictures from a player's client standing in the room (#60); capture is automatic and unseen (Ian): read from the game render after the world pass, before hand/HUD; never stored; only choose among types the blocks support; README has one privacy line. Jev accepts images (Ian).
+- 2026-11-28: the design document is also bound as a book-style encyclopaedia (the Artificer's Compendium), generated from the doc's Markdown exports by `tools/encyclopedia/build.py`. The doc stays the source of truth, and the book is regenerated from it, never edited by hand.
 - Detailed design decisions are in the plan doc's "Open questions and decisions".
 
 ## Deltas
 
+- 2026-11-28: tools/encyclopedia (the Artificer's Compendium generator) added and published; #68 and #69 opened.
 - 2026-11-28: libs/exile-rules (tested) and Exile Core first slice code (uncompiled, #2, #5).
 
 - 2026-11-28: restructured from the Forge starter into mods/pack/datapacks; issues #2-#8 opened, #1 closed as superseded.
