@@ -17,6 +17,7 @@ Dependencies pulled in automatically are listed under the mod that needs them. P
 | Almost Unified | `almostunified` | 1.21.1-1.4.2+neoforge | LicenseRef-All-Rights-Reserved |  |
 | EMI | `emi` | 1.1.24+1.21.1+neoforge | MIT |  |
 | Jade 🔍 | `jade` | 15.10.6+neoforge | CC-BY-NC-SA-4.0 |  |
+| Storage Drawers | `storagedrawers` | 1.21.1-13.11.4 | MIT | Bulk storage for blocks and items; counts as a stockpile (#76) |
 | Polymorph | `polymorph` | 1.1.0+1.21.1 | LGPL-3.0-or-later |  |
 
 ## Magic (rooted in tech)
