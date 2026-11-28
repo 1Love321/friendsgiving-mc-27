@@ -22,6 +22,14 @@ judged by features:
    wood, stone, rope and raw copper for survivors (Acts 0 to 1); brass, copper, riveted iron and leaded glass for the
    old artificer order, now weathered to verdigris (ruins); Resonance blue-white only where Resonance really is.
 
+**Blocks for built things** (agreed with the art thread, matching `art/palette.json`):
+
+| Builder | Blocks |
+|---|---|
+| Survivor villages and camps | Spruce and dark oak; cobblestone, stone bricks, mud bricks; wool and hay for rope and cloth; unwaxed copper and cut copper, fresh or exposed; Create brass casing and brass blocks used sparingly; Create framed glass as leaded glass until ours exists |
+| Artificer ruins | Weathered and oxidized copper (cut, chiseled, grates, unlit bulbs) with cracked stone bricks and moss; brass reads old and dull |
+| Resonance | Never on vanilla light sources (soul lanterns are a different blue). In ruins only as starfall shards (art batch 09) |
+
 ## The stack
 
 All pinned in `pack/mods/` (packwiz). Every one is NeoForge 1.21.1 and server-side (clients don't need them for
@@ -48,7 +56,8 @@ Commons' room rules), Biomes O' Plenty (new wood and blocks overlap Terralith's 
 **Terrain.** Tectonic's default preset: continents with real inland, mountain ranges you can see from far off, and
 river valleys. It keeps the world -64 to 320. The centre (0, 0) is where the Sunken Foundry goes; Frontier places it
 with its own structure and terrain adaptation, and this pack keeps other structures out of a 512-block radius there
-(#42, with Frontier).
+(#42). Frontier places the Foundry in code on first server start and owns the exclusion in code too: a hook skips
+structure starts within 32 chunks of the origin, with the tag `exile_frontier:allowed_near_foundry` for exceptions.
 
 **Biomes.** Terralith over Tectonic, plus Frontier's three. Biome colours (grass, foliage, water, fog, sky) stay
 Terralith's until the tour says otherwise; any tuning goes in `datapacks/exile-world` as overrides, one biome a file.
