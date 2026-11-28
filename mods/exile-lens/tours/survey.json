@@ -3,6 +3,7 @@
   "render_distance": 16,
   "wait_ticks": 240,
   "setup": [
+    "gamemode spectator",
     "gamerule doDaylightCycle false",
     "gamerule doWeatherCycle false",
     "gamerule doMobSpawning false",
@@ -10,8 +11,29 @@
     "weather clear"
   ],
   "stops": [
-    { "name": "centre-high", "commands": ["tp @s 0 220 0 -135 35"], "wait_ticks": 400 },
-    { "name": "centre-low", "commands": ["spreadplayers 0 0 0 16 false @s", "tp @s ~ ~12 ~ 45 10"] }
+    {
+      "name": "centre-high",
+      "commands": [
+        "tp @s 0 220 0 -135 35"
+      ],
+      "wait_ticks": 400
+    },
+    {
+      "name": "centre-low",
+      "commands": [
+        "spreadplayers 0 0 0 16 false @s",
+        "tp @s ~ ~12 ~ 45 10"
+      ]
+    }
   ],
-  "survey": { "radii": [700, 2000, 4500], "per_ring": 6, "height_above": 28, "pitch": 18 }
+  "survey": {
+    "radii": [
+      700,
+      2000,
+      4500
+    ],
+    "per_ring": 6,
+    "height_above": 48,
+    "pitch": 22
+  }
 }

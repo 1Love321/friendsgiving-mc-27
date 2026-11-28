@@ -1,0 +1,18 @@
+{
+  "block.exile_wilderness.redwood_log": "Redwood log",
+  "block.exile_wilderness.stripped_redwood_log": "Stripped redwood log",
+  "block.exile_wilderness.redwood_wood": "Redwood wood",
+  "block.exile_wilderness.stripped_redwood_wood": "Stripped redwood wood",
+  "block.exile_wilderness.redwood_heartwood": "Redwood heartwood",
+  "block.exile_wilderness.redwood_planks": "Redwood planks",
+  "block.exile_wilderness.redwood_stairs": "Redwood stairs",
+  "block.exile_wilderness.redwood_slab": "Redwood slab",
+  "block.exile_wilderness.redwood_fence": "Redwood fence",
+  "block.exile_wilderness.redwood_fence_gate": "Redwood fence gate",
+  "block.exile_wilderness.redwood_door": "Redwood door",
+  "block.exile_wilderness.redwood_trapdoor": "Redwood trapdoor",
+  "block.exile_wilderness.redwood_leaves": "Redwood leaves",
+  "block.exile_wilderness.redwood_sapling": "Redwood sapling",
+  "biome.exile_wilderness.redwood_grove": "Redwood grove",
+  "itemGroup.exile_wilderness": "Exile Wilderness"
+}

@@ -5,9 +5,18 @@ import com.google.gson.JsonElement;
 import com.google.gson.JsonObject;
 import com.google.gson.JsonParser;
 import com.mojang.brigadier.arguments.StringArgumentType;
+import com.mojang.datafixers.util.Pair;
 import net.minecraft.Util;
+import net.minecraft.client.server.IntegratedServer;
+import net.minecraft.core.BlockPos;
+import net.minecraft.core.Holder;
+import net.minecraft.resources.ResourceLocation;
+import net.minecraft.server.level.ServerLevel;
+import net.minecraft.server.level.ServerPlayer;
+import net.minecraft.world.level.biome.Biome;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.Screenshot;
+import net.minecraft.client.gui.screens.AccessibilityOnboardingScreen;
 import net.minecraft.client.gui.screens.TitleScreen;
 import net.minecraft.commands.Commands;
 import net.minecraft.network.chat.Component;
@@ -30,11 +39,15 @@ import java.util.ArrayDeque;
 import java.util.ArrayList;
 import java.util.Deque;
 import java.util.List;
+import java.util.UUID;
 
 /**
  * Runs camera tours. A tour is JSON in the tours folder (system property exile.lens.tours):
  * setup commands, then stops; each stop runs its commands, waits for chunks to load and render, and takes a
  * screenshot with the HUD hidden. A "survey" block expands into stops on rings around (0, 0).
+ *
+ * Tours run in spectator mode (set it in setup) so the camera never falls or stands in grass. A command
+ * "@biome <id>" flies to the nearest biome of that id. A stop may give "phases" instead of "commands".
  *
  * In game: /lens tour <name>. Unattended: -Dexile.lens.autotour=<name> makes a fresh world from the title screen,
  * runs the tour, writes screenshots/lens-<name>.txt (one line per shot: file, position, biome) and quits.
@@ -49,11 +62,20 @@ final class LensClient {
     private final Deque<Stop> stops = new ArrayDeque<>();
     private final List<String> report = new ArrayList<>();
     private Stop current;
+    private int phase;
     private int waitTicks;
     private int defaultWait = 200;
     private int shotIndex;
 
-    record Stop(String name, List<String> commands, int wait) {}
+    /** One step of a stop: commands, then a wait (0 = the tour's default). */
+    record Phase(List<String> commands, int waitTicks) {}
+
+    /** A stop: its phases run in order, then a screenshot named after it (no name = no shot). */
+    record Stop(String name, List<Phase> phases) {
+        static Stop of(String name, List<String> commands, int waitTicks) {
+            return new Stop(name, List.of(new Phase(commands, waitTicks)));
+        }
+    }
 
     @SubscribeEvent
     public void onRegisterCommands(RegisterClientCommandsEvent event) {
@@ -73,8 +95,11 @@ final class LensClient {
     public void onClientTick(ClientTickEvent.Post event) {
         Minecraft mc = Minecraft.getInstance();
         if (!autoTour.isEmpty()) {
-            if (!autoWorldRequested && mc.screen instanceof TitleScreen) {
+            // A fresh run dir opens the accessibility onboarding screen before the title screen.
+            if (!autoWorldRequested && (mc.screen instanceof TitleScreen || mc.screen instanceof AccessibilityOnboardingScreen)) {
                 autoWorldRequested = true;
+                mc.options.onboardAccessibility = false;
+                mc.options.save();
                 createWorld(mc);
                 return;
             }
@@ -91,6 +116,10 @@ final class LensClient {
             waitTicks--;
             return;
         }
+        if (current != null && phase < current.phases().size()) {
+            runPhase(mc);
+            return;
+        }
         if (current != null) {
             shoot(current.name());
             current = null;
@@ -100,10 +129,16 @@ final class LensClient {
             return;
         }
         current = stops.poll();
-        for (String c : current.commands()) {
+        phase = 0;
+        runPhase(mc);
+    }
+
+    private void runPhase(Minecraft mc) {
+        Phase p = current.phases().get(phase++);
+        for (String c : p.commands()) {
             send(mc, c);
         }
-        waitTicks = current.wait() > 0 ? current.wait() : defaultWait;
+        waitTicks = p.waitTicks() > 0 ? p.waitTicks() : defaultWait;
     }
 
     private void createWorld(Minecraft mc) {
@@ -137,12 +172,23 @@ final class LensClient {
             mc.options.renderDistance().set(tour.get("render_distance").getAsInt());
         }
         List<String> setup = strings(tour.getAsJsonArray("setup"));
-        stops.add(new Stop(null, setup, 40));
+        stops.add(Stop.of(null, setup, 40));
         if (tour.has("stops")) {
             for (JsonElement e : tour.getAsJsonArray("stops")) {
                 JsonObject s = e.getAsJsonObject();
-                stops.add(new Stop(s.get("name").getAsString(), strings(s.getAsJsonArray("commands")),
-                        s.has("wait_ticks") ? s.get("wait_ticks").getAsInt() : 0));
+                String stopName = s.get("name").getAsString();
+                if (s.has("phases")) {
+                    List<Phase> phases = new ArrayList<>();
+                    for (JsonElement pe : s.getAsJsonArray("phases")) {
+                        JsonObject po = pe.getAsJsonObject();
+                        phases.add(new Phase(strings(po.getAsJsonArray("commands")),
+                                po.has("wait_ticks") ? po.get("wait_ticks").getAsInt() : 0));
+                    }
+                    stops.add(new Stop(stopName, phases));
+                } else {
+                    stops.add(Stop.of(stopName, strings(s.getAsJsonArray("commands")),
+                            s.has("wait_ticks") ? s.get("wait_ticks").getAsInt() : 0));
+                }
             }
         }
         if (tour.has("survey")) {
@@ -167,9 +213,12 @@ final class LensClient {
                 int x = (int) Math.round(radius * Math.cos(a));
                 int z = (int) Math.round(radius * Math.sin(a));
                 int yaw = Math.floorMod((int) Math.toDegrees(a) + 90 * i, 360) - 180;
+                // Fly there high first so the chunks generate, then drop onto the surface, then lift the camera.
+                // (Spreading straight into ungenerated chunks silently failed and left the camera where it was.)
                 stops.add(new Stop("survey-r" + radius + "-" + i, List.of(
-                        "spreadplayers " + x + " " + z + " 0 48 false @s",
-                        "tp @s ~ ~" + lift + " ~ " + yaw + " " + pitch), 0));
+                        new Phase(List.of("tp @s " + x + " 250 " + z), 160),
+                        new Phase(List.of("spreadplayers " + x + " " + z + " 0 32 false @s"), 30),
+                        new Phase(List.of("tp @s ~ ~" + lift + " ~ " + yaw + " " + pitch), 0))));
             }
             ring++;
         }
@@ -212,7 +261,40 @@ final class LensClient {
 
     private static void send(Minecraft mc, String command) {
         String c = command.startsWith("/") ? command.substring(1) : command;
+        if (c.startsWith("@biome ")) {
+            gotoBiome(mc, c.substring("@biome ".length()).trim());
+            return;
+        }
         mc.player.connection.sendCommand(c);
+    }
+
+    /**
+     * "@biome <id>": fly to the nearest such biome, high up so its chunks generate. Vanilla /locate can't feed a
+     * teleport, so this asks the integrated server directly (single player only).
+     */
+    private static void gotoBiome(Minecraft mc, String id) {
+        IntegratedServer server = mc.getSingleplayerServer();
+        if (server == null || mc.player == null) {
+            ExileLens.LOGGER.warn("Exile Lens: @biome needs a single player world");
+            return;
+        }
+        UUID uuid = mc.player.getUUID();
+        ResourceLocation biome = ResourceLocation.parse(id);
+        server.execute(() -> {
+            ServerPlayer p = server.getPlayerList().getPlayer(uuid);
+            if (p == null) {
+                return;
+            }
+            ServerLevel level = p.serverLevel();
+            Pair<BlockPos, Holder<Biome>> found = level.findClosestBiome3d(h -> h.is(biome), p.blockPosition(), 6400, 32, 64);
+            if (found == null) {
+                ExileLens.LOGGER.warn("Exile Lens: no {} within 6400 blocks", id);
+                return;
+            }
+            BlockPos pos = found.getFirst();
+            ExileLens.LOGGER.info("Exile Lens: {} at {} {}", id, pos.getX(), pos.getZ());
+            p.teleportTo(level, pos.getX() + 0.5, 250, pos.getZ() + 0.5, p.getYRot(), p.getXRot());
+        });
     }
 
     private static List<String> strings(JsonArray a) {

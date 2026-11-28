@@ -1,0 +1,13 @@
+{
+  "replace": false,
+  "values": [
+    "#exile_wilderness:redwood_logs",
+    "exile_wilderness:redwood_planks",
+    "exile_wilderness:redwood_stairs",
+    "exile_wilderness:redwood_slab",
+    "exile_wilderness:redwood_fence",
+    "exile_wilderness:redwood_fence_gate",
+    "exile_wilderness:redwood_door",
+    "exile_wilderness:redwood_trapdoor"
+  ]
+}
