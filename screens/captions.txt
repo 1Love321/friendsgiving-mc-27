@@ -1,0 +1,22 @@
+v1-before/01-gatehouse-exterior.png | Gatehouse exterior (first pass) | 2026-11-28 | 7fb80ea
+v1-before/02-upper-hall-archivist.png | Upper Hall with the Archivist (first pass) | 2026-11-28 | 7fb80ea
+v1-before/03-spiral-stair.png | Spiral stair (first pass) | 2026-11-28 | 7fb80ea
+v1-before/04-keepers-hall.png | Keeper's Hall (first pass) | 2026-11-28 | 7fb80ea
+v1-before/05-descent-chamber-mechanist-gate.png | Descent chamber, Mechanist and gate (first pass) | 2026-11-28 | 7fb80ea
+v2/01-gatehouse-exterior-se.png | Gatehouse exterior from the south-east, eye height +4 | 2026-11-28 | fd9ee4e
+v2/02-spiral-from-gatehouse.png | Looking down the spiral stair from the gatehouse floor | 2026-11-28 | fd9ee4e
+v2/03-archive-wide.png | The Archive (upper hall), wide from the south-east corner | 2026-11-28 | fd9ee4e
+v2/04-archivist-alcove.png | The Archivist behind bars in his alcove, close | 2026-11-28 | fd9ee4e
+v2/05-keepers-hall-wide.png | The Keeper's Hall, wide from the south-east corner | 2026-11-28 | fd9ee4e
+v2/06-keepers-hall-lava-basins.png | Keeper's Hall lava channel under grates and casting basins | 2026-11-28 | fd9ee4e
+v2/07-descent-chamber-wide.png | Descent chamber: Mechanist's cell, gate on its crying-obsidian dais | 2026-11-28 | fd9ee4e
+v2/08-nether-landing.png | Nether landing interior at nether 0,64,0 with the Ascent gate | 2026-11-28 | fd9ee4e
+v2/09-foundry-keeper-night-bossbar.png | Foundry Keeper summoned at midnight, survival, boss bar (staged, NoAI) | 2026-11-28 | fd9ee4e
+v2/09b-foundry-keeper-charging.png | Foundry Keeper charging the player 1.5 s after summon, boss bar | 2026-11-28 | fd9ee4e
+v2/10-tolling-ring-night-bossbar.png | The Tolling Ring at midnight over the Foundry, boss bar (staged, NoAI) | 2026-11-28 | fd9ee4e
+v2/11-verdigris-wilds-wide.png | Verdigris Wilds at -1056,992, wide from above | 2026-11-28 | fd9ee4e
+v2/12-verdigris-wilds-close.png | Verdigris Wilds ground: teal grass, moss, azalea | 2026-11-28 | fd9ee4e
+art-S1/S1-item-scene-straight.png | Art S1 item frames: ingots, nugget, four shim coins, emerald, straight on | 2026-11-28 | fd9ee4e
+art-S1/S1-item-scene-close.png | Art S1 item frames, close for texture inspection | 2026-11-28 | fd9ee4e
+art-S1/S1-block-scene-straight.png | Art S1 block wall (foundry and cast iron via shim) and Descent gates | 2026-11-28 | fd9ee4e
+art-S1/S1-block-scene-high.png | Art S1 block wall and gate tops from above | 2026-11-28 | fd9ee4e
