@@ -21,19 +21,4 @@ public interface JudgeService {
 
     /** No judge: always empty. Used when Core or the key is missing. */
     JudgeService NONE = (q, s, schema) -> CompletableFuture.completedFuture(Optional.empty());
-
-    final class Active {
-        private static JudgeService service = NONE;
-
-        private Active() {
-        }
-
-        public static JudgeService get() {
-            return service;
-        }
-
-        public static void set(JudgeService s) {
-            service = s == null ? NONE : s;
-        }
-    }
 }
