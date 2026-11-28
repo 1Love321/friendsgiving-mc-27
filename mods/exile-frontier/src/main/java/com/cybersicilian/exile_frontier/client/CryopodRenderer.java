@@ -63,8 +63,8 @@ public class CryopodRenderer implements BlockEntityRenderer<CryopodBlockEntity> 
         float open = 0.0F;
         if (state.getValue(CryopodBlock.OPEN)) {
             open = 1.0F;
-            if (pod.getLevel() != null && pod.openedAt != Long.MIN_VALUE) {
-                float t = (pod.getLevel().getGameTime() - pod.openedAt + partialTick) / SWING_TICKS;
+            if (pod.getLevel() != null && pod.openedAt() != Long.MIN_VALUE) {
+                float t = (pod.getLevel().getGameTime() - pod.openedAt() + partialTick) / SWING_TICKS;
                 open = Mth.clamp(t, 0.0F, 1.0F);
                 open = 1.0F - (1.0F - open) * (1.0F - open); // eases out, like a heavy door
             }

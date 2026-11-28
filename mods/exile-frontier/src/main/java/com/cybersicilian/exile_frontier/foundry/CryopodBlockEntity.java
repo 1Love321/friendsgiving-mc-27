@@ -44,6 +44,11 @@ public class CryopodBlockEntity extends BlockEntity {
     /** Client only: the game time the door began to open, for the animation. */
     long openedAt = Long.MIN_VALUE;
 
+    /** Client only: the game time the door began to open, or Long.MIN_VALUE if it has not. */
+    public long openedAt() {
+        return openedAt;
+    }
+
     public CryopodBlockEntity(BlockPos pos, BlockState state) {
         super(FrontierRegistries.CRYOPOD_ENTITY.get(), pos, state);
     }
