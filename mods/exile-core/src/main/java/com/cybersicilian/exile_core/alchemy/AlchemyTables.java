@@ -53,7 +53,7 @@ public final class AlchemyTables {
 
     /** One effect of the roster. Exactly the mechanisms its JSON names apply. */
     public record EffectSpec(String id, BrewKind kind, int act, double seconds, int charges, int hits, String mobEffect,
-                             int amplifierBonus, AttributeSpec attribute, String boost, boolean custom, String instant,
+                             int amplifierBonus, AttributeSpec attribute, boolean custom, String instant,
                              double heal, double mana, OnHit onHit, boolean sludge, List<String> ingredients) {}
 
     private static final Map<String, MapEntry> MAPS = new LinkedHashMap<>();
@@ -232,7 +232,6 @@ public final class AlchemyTables {
                             GsonHelper.getAsInt(o, "charges", 3), GsonHelper.getAsInt(o, "hits", 20),
                             o.has("mob_effect") ? GsonHelper.getAsString(o, "mob_effect") : null,
                             GsonHelper.getAsInt(o, "amplifier_bonus", 0), attr,
-                            o.has("boost") ? GsonHelper.getAsString(o, "boost") : null,
                             GsonHelper.getAsBoolean(o, "custom", false),
                             o.has("instant") ? GsonHelper.getAsString(o, "instant") : null,
                             GsonHelper.getAsDouble(o, "heal", 0), GsonHelper.getAsDouble(o, "mana", 0), hit,

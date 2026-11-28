@@ -37,7 +37,7 @@
   "minecraft:beetroot_soup": {"calories": 450, "carbs": 8, "protein": 3, "fat": 1, "vitamins": 12, "tier": "cooked", "group": "cooked"},
   "minecraft:suspicious_stew": {"calories": 450, "carbs": 8, "protein": 4, "fat": 2, "vitamins": 10, "tier": "cooked", "group": "cooked"},
   "minecraft:golden_carrot": {"calories": 200, "carbs": 4, "protein": 0, "fat": 0, "vitamins": 12, "tier": "cooked", "group": "root"},
-  "minecraft:rabbit_stew": {"calories": 1000, "carbs": 10, "protein": 16, "fat": 8, "vitamins": 12, "tier": "complex", "group": "cooked", "boost": {"skill": "logging", "amount": 2, "minutes": 10}},
-  "minecraft:pumpkin_pie": {"calories": 900, "carbs": 14, "protein": 3, "fat": 8, "vitamins": 6, "tier": "complex", "group": "cooked", "boost": {"skill": "farming", "amount": 2, "minutes": 10}},
-  "minecraft:cake": {"calories": 1400, "carbs": 24, "protein": 4, "fat": 14, "vitamins": 2, "tier": "complex", "group": "cooked", "boost": {"skill": "construction", "amount": 2, "minutes": 10}}
+  "minecraft:rabbit_stew": {"calories": 1000, "carbs": 10, "protein": 16, "fat": 8, "vitamins": 12, "tier": "complex", "group": "cooked", "table_effect": "keen_nose", "minutes": 10},
+  "minecraft:pumpkin_pie": {"calories": 900, "carbs": 14, "protein": 3, "fat": 8, "vitamins": 6, "tier": "complex", "group": "cooked", "table_effect": "green_thumb", "minutes": 10},
+  "minecraft:cake": {"calories": 1400, "carbs": 24, "protein": 4, "fat": 14, "vitamins": 2, "tier": "complex", "group": "cooked", "table_effect": "sure_foot", "minutes": 10}
 }

@@ -66,13 +66,12 @@ public final class FoodEvents {
         }
 
         FoodTable.Entry row = FoodTable.INSTANCE.entry(eaten.getItem());
-        if (row != null && row.boost() != null) {
+        if (row != null && row.tableEffect() != null) {
             int cookLevel = stamp == null ? 0 : stamp.cookLevel();
-            Cuisine.dishBoost(row.boost(), food.tier(), cookLevel, false, now, ExileFood.CFG).ifPresent(b -> {
-                ExileXp.of(player).progress().boost(b, now);
-                player.displayClientMessage(Component.translatable("exile_core.food.boost",
-                        Component.translatable("exile_core.skill." + b.skill().id()), b.amount(),
-                        (b.untilTick() - now) / 1200), true);
+            Cuisine.tableEffect(row.tableEffect(), food.tier(), cookLevel, now, ExileFood.CFG).ifPresent(t -> {
+                state.addTableEffect(t);
+                player.displayClientMessage(Component.translatable("exile_core.food.table_effect",
+                        Component.translatable("exile_core.table_effect." + t.effect()), (t.untilTick() - now) / 1200), true);
             });
         }
 
