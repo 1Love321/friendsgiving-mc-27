@@ -95,7 +95,7 @@ Dependencies pulled in automatically are listed under the mod that needs them. P
 
 | Mod | Slug | Version | License | Notes |
 |---|---|---|---|---|
-| Create: The Factory Must Grow | `create-tfmg` | 1.2.0 | LicenseRef-MIT-NON-AI-License |  |
+| Create: TFMG Community Edition | `tfmg-community-edition` | 1.3.3a | LicenseRef-MIT-NON-AI | Replaces TFMG 1.2.0 (same mod id): Power Grid needs TFMG 1.3.x, Bits 'n' Bobs refuses TFMG <= 1.2.2 (BOOT-TEST.md) |
 | Create: Metallurgy | `create-metallurgy` | 1.0.3-1.21.1 | MIT |  |
 | Alloyed | `create-alloyed` | 3.0.7+1.21.1-neoforge | MIT |  |
 | Create Mechanical Extruder | `create-mechanical-extruder` | 1.21.1-2.2.2-6.0.10 | LGPL-3.0-only |  |
@@ -225,7 +225,7 @@ Dependencies pulled in automatically are listed under the mod that needs them. P
 | FerriteCore | `ferrite-core` | 7.0.3-neoforge | MIT |  |
 | Lithium | `lithium` | mc1.21.1-0.15.4-neoforge | LGPL-3.0-only |  |
 | spark | `spark` | 1.10.124-neoforge | GPL-3.0-only |  |
-| Distant Horizons | `distanthorizons` | 3.3.3-1.21.1 | LGPL-3.0-only | Optional, client |
+| Distant Horizons | `distanthorizons` | 3.3.3-1.21.1 | LGPL-3.0-only | Optional, client. Side set to client: on the server it crashed world creation through its Chunky hook (BOOT-TEST.md) |
 
 ## Libraries and dependencies
 
@@ -244,11 +244,12 @@ Dependencies pulled in automatically are listed under the mod that needs them. P
 | GuideME | `guideme` | 21.1.22 | LicenseRef-Multiple-OSS-Licenses | ae2 |
 | JamLib | `jamlib` | 1.3.6+1.21.1 | MIT | rightclickharvest |
 | Kotlin for Forge | `kotlin-for-forge` | 5.13.0 | LGPL-2.1-only | create-track-map-unofficial-fork, create-harmonics |
+| Iron's Lib | `irons-lib` | 1.21.1-2.4.0 | LicenseRef-All-Rights-Reserved | irons-spells-n-spellbooks (missing, added at boot test) |
 | Lionfish-API | `lionfish-api` | 3.1 | LGPL-3.0-only | l_enders-cataclysm |
 | Mechanicals Lib | `mechanicals-lib` | 1.21.1-1.1.6 | LGPL-3.0-only | create-mechanical-extruder |
 | Moonlight Lib | `moonlight` | 1.21.1-3.8.5 | LicenseRef-LGPL-with-additional-dependency-clause | supplementaries |
 | Patchouli | `patchouli` | 1.21.1-93-neoforge | CC-BY-NC-SA-3.0 | apotheosis; Pulled in by Apotheosis. Its book is a screen; keep hidden per no-menus (#38) |
-| Petrolpark's Library | `petrolpark` | 1.21.1-1.5.12 | LicenseRef-All-Rights-Reserved | petrols-parts |
+| Petrolpark's Library | `petrolpark` | 1.21.1-1.5.14 (beta) | LicenseRef-All-Rights-Reserved | petrols-parts (needs >= 1.5.13) |
 | Placebo | `placebo` | 1.21.1-9.9.4 | MIT | apothic-attributes, apothic-enchanting, apothic-spawners |
 | playerAnimator | `playeranimator` | 2.0.4+1.21.1-forge (beta) | MIT | better-combat |
 | Resourceful Lib | `resourceful-lib` | 3.0.12 | MIT | handcrafted |
@@ -258,22 +259,25 @@ Dependencies pulled in automatically are listed under the mod that needs them. P
 | YUNG's API | `yungs-api` | 1.21.1-NeoForge-5.1.9 | LGPL-3.0-only | yungs-better-witch-huts, yungs-better-end-island, yungs-extras, yungs-better-nether-fortresses, yungs-bridges |
 | Zeta | `zeta` | 1.1-41 | CC-BY-NC-SA-3.0 | quark |
 
-## CurseForge only (added with `packwiz curseforge add` on the Mac)
+## CurseForge only (added with `packwiz curseforge add` on the Mac, 2026-11-28)
 
-These have no NeoForge 1.21.1 build on Modrinth. `tools/add-curseforge.sh` adds them; the cloud cannot reach CurseForge.
+These have no NeoForge 1.21.1 build on Modrinth. `tools/add-curseforge.sh` adds them by their confirmed slugs.
 
-| Mod | CurseForge slug | Notes |
-|---|---|---|
-| Neo Tinkers' | to confirm | All gear (gear rule); with Neo Mantle |
-| Neo Mantle | to confirm | Library for Neo Tinkers' |
-| The Twilight Forest | `the-twilight-forest` | Ladder dimension beside the Act 5 bosses |
-| ChemLib | `chemlib` | Periodic table under chemistry (#34) |
-| ExtendedAE | `ex-pattern-provider` | Infinity and void cells cut by config |
-| FTB Ultimine | `ftb-ultimine-forge` | Block cap gated by Mining level; pulls FTB Library |
-| CelesTech | `celestech` (project 1797008) | ARR alpha; upstream jar for compat only, private fork later, never published |
-| Chisels & Bits | `chisels-bits` | Micro-blocks only; Chipped owns block variants (#91) |
-| Create: Advanced Electricity | to find | Not on Modrinth |
-| Create: Mad Lab | to find | Not on Modrinth |
+| Mod | CurseForge slug (project id) | Version | Notes |
+|---|---|---|---|
+| Neo Tinkers' | `neotinkers` (1809650, by vancevoj) | NeoTinkers-1.21.1-3.12.1-v1.33-dev | All gear (gear rule); newest file is a dev build |
+| Neo Mantle | `neomantle` (1809664, by vancevoj) | NeoMantle-1.21.1-1.21.0-v1.28 | Library for Neo Tinkers' |
+| The Twilight Forest | `the-twilight-forest` (227639) | 4.8.3345 | Ladder dimension beside the Act 5 bosses |
+| ChemLib | `chemlib` (340666) | 2.1.5 | Periodic table under chemistry (#34) |
+| ExtendedAE | `ex-pattern-provider` (892005) | 1.21-2.2.43-neoforge | Infinity and void cells cut by config; pulls Glodium |
+| Glodium | `glodium` (957920) | 1.21-2.2-neoforge | Library for ExtendedAE |
+| FTB Ultimine | `ftb-ultimine-forge` (386134) | 2101.1.15 | Block cap gated by Mining level |
+| FTB Library | `ftb-library-forge` (404465) | 2101.1.40 | Library for FTB Ultimine |
+| CelesTech | `celestech` (1797008) | 0.1.10-alpha | ARR alpha; upstream jar for compat only, private fork later, never published |
+| Chisels & Bits | `chisels-bits` (231095) | 21.1.40 | |
+| Create: Advanced Electricity | `create-advanced-electricity-addon` (1743391) | 1.0.10 | Author excludes it from the CurseForge API: packwiz-installer cannot fetch it, download by hand (see BOOT-TEST.md) |
+| Create: Mad Lab | `create-mad-lab` (1366352) | 3.2 | Needs Create: Broken Bad |
+| Create: Broken Bad | `create-broken-bad` (635620) | 4.1.0 | Pulled in by Mad Lab. Same mod id (`createbb`) as Broken Bad ReBroken from Modrinth: only 4.1.0 loads; pick one (BOOT-TEST.md) |
 
 ## No NeoForge 1.21.1 build found
 
