@@ -1,0 +1,162 @@
+{
+  "skill": "arcana",
+  "area": "make",
+  "trained_by": "Running Resonance machines, enchanting, casting spells",
+  "stations": "Arcana bench",
+  "root": {
+    "name": "Arcana mastery",
+    "text": "Each rank adds 10% to Arcana's flat bonus"
+  },
+  "bonuses": [
+    {
+      "stat": "arcana.spell_power",
+      "at99": 0.3,
+      "text": "spell power"
+    },
+    {
+      "stat": "arcana.resonance_output",
+      "at99": 0.3,
+      "text": "Resonance machine output"
+    }
+  ],
+  "unlocks": [
+    {
+      "level": 1,
+      "text": "first Resonance machines"
+    },
+    {
+      "level": 20,
+      "text": "ring 4"
+    },
+    {
+      "level": 30,
+      "text": "Resonance shielding halves Resonance sickness"
+    },
+    {
+      "level": 45,
+      "text": "ring 5; Apothic enchanting's higher tiers"
+    },
+    {
+      "level": 60,
+      "text": "higher spell tiers"
+    },
+    {
+      "level": 70,
+      "text": "ring 6"
+    },
+    {
+      "level": 99,
+      "text": "Resonance machines you build need no shielding"
+    }
+  ],
+  "branches": [
+    {
+      "id": "enchanter",
+      "name": "Enchanter",
+      "nodes": [
+        {
+          "id": "eterna_sense",
+          "name": "Eterna Sense",
+          "text": "see enchanting stats in the world",
+          "level": 15
+        },
+        {
+          "id": "bridgework",
+          "name": "Bridgework",
+          "text": "enchantments convert to modifiers with less loss",
+          "level": 30
+        },
+        {
+          "id": "socketwright",
+          "name": "Socketwright",
+          "text": "add one gem socket to an item, once",
+          "level": 50
+        },
+        {
+          "id": "arcane_mending",
+          "name": "Arcane Mending",
+          "text": "enchanted gear repairs itself slowly",
+          "level": 70
+        },
+        {
+          "id": "runesmith",
+          "name": "Runesmith",
+          "text": "one enchantment past its cap, +1",
+          "level": 90
+        }
+      ]
+    },
+    {
+      "id": "spellcaster",
+      "name": "Spellcaster",
+      "nodes": [
+        {
+          "id": "spark",
+          "name": "Spark",
+          "text": "the simplest spells cost no mana",
+          "level": 15
+        },
+        {
+          "id": "focus",
+          "name": "Focus",
+          "text": "spells cost 10% less",
+          "level": 30
+        },
+        {
+          "id": "echo",
+          "name": "Echo",
+          "text": "spells chain to one more target",
+          "level": 50
+        },
+        {
+          "id": "overtone",
+          "name": "Overtone",
+          "text": "spell hits wound two limbs",
+          "level": 70
+        },
+        {
+          "id": "archmage",
+          "name": "Archmage",
+          "text": "one more spell slot",
+          "level": 90
+        }
+      ]
+    },
+    {
+      "id": "attuner",
+      "name": "Attuner",
+      "nodes": [
+        {
+          "id": "hum",
+          "name": "Hum",
+          "text": "Resonance machines show their output",
+          "level": 15
+        },
+        {
+          "id": "steady_hands",
+          "name": "Steady Hands",
+          "text": "Resonance sickness builds 25% slower",
+          "level": 30
+        },
+        {
+          "id": "harmonics",
+          "name": "Harmonics",
+          "text": "Resonance machines run 10% faster",
+          "level": 50
+        },
+        {
+          "id": "overcharge",
+          "name": "Overcharge",
+          "text": "charged bases and cells hold more",
+          "level": 70
+        },
+        {
+          "id": "resonant_soul",
+          "name": "Resonant Soul",
+          "text": "standing near your Resonance machines restores mana",
+          "level": 90
+        }
+      ]
+    }
+  ]
+}

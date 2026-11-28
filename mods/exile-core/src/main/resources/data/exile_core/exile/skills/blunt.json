@@ -1,0 +1,138 @@
+{
+  "skill": "blunt",
+  "area": "fight",
+  "trained_by": "Hammers and maces, including the fall-scaled smash",
+  "stations": "None",
+  "root": {
+    "name": "Blunt mastery",
+    "text": "Each rank adds 10% to Blunt's flat bonus"
+  },
+  "bonuses": [
+    {
+      "stat": "blunt.damage",
+      "at99": 0.5,
+      "text": "damage with blunt weapons"
+    },
+    {
+      "stat": "blunt.attack_speed",
+      "at99": 0.2,
+      "text": "attack speed"
+    }
+  ],
+  "unlocks": [
+    {
+      "level": 1,
+      "text": "Stagger, armour break and smash radius rise with level"
+    }
+  ],
+  "branches": [
+    {
+      "id": "breaker",
+      "name": "Breaker",
+      "nodes": [
+        {
+          "id": "heavy_hand",
+          "name": "Heavy Hand",
+          "text": "more stagger",
+          "level": 15
+        },
+        {
+          "id": "sunder",
+          "name": "Sunder",
+          "text": "armour break lasts longer",
+          "level": 30
+        },
+        {
+          "id": "concuss",
+          "name": "Concuss",
+          "text": "head hits blur vision",
+          "level": 50
+        },
+        {
+          "id": "shatter",
+          "name": "Shatter",
+          "text": "shields break",
+          "level": 70
+        },
+        {
+          "id": "earthsplitter",
+          "name": "Earthsplitter",
+          "text": "the smash cracks the ground in a line",
+          "level": 90
+        }
+      ]
+    },
+    {
+      "id": "juggernaut",
+      "name": "Juggernaut",
+      "nodes": [
+        {
+          "id": "momentum",
+          "name": "Momentum",
+          "text": "charging attacks hit harder",
+          "level": 15
+        },
+        {
+          "id": "unstoppable",
+          "name": "Unstoppable",
+          "text": "less knockback while swinging",
+          "level": 30
+        },
+        {
+          "id": "iron_grip",
+          "name": "Iron Grip",
+          "text": "heavy weapons swing faster",
+          "level": 50
+        },
+        {
+          "id": "bulldoze",
+          "name": "Bulldoze",
+          "text": "a charge pushes through foes",
+          "level": 70
+        },
+        {
+          "id": "colossus",
+          "name": "Colossus",
+          "text": "immune to stagger while swinging",
+          "level": 90
+        }
+      ]
+    },
+    {
+      "id": "quake",
+      "name": "Quake",
+      "nodes": [
+        {
+          "id": "drop_strike",
+          "name": "Drop Strike",
+          "text": "the fall smash scales better",
+          "level": 15
+        },
+        {
+          "id": "shockwave",
+          "name": "Shockwave",
+          "text": "the smash knocks foes down",
+          "level": 30
+        },
+        {
+          "id": "aftershock",
+          "name": "Aftershock",
+          "text": "a second wave",
+          "level": 50
+        },
+        {
+          "id": "crater",
+          "name": "Crater",
+          "text": "the smash leaves slowing ground",
+          "level": 70
+        },
+        {
+          "id": "meteor",
+          "name": "Meteor",
+          "text": "the smash radius doubles from great heights",
+          "level": 90
+        }
+      ]
+    }
+  ]
+}

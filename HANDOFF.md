@@ -52,7 +52,7 @@ The repo was restructured on `user/Ian` from the old Forge 26.3 starter into the
 block-break and combat XP through one award path (meals x home multiplier, no calories means no XP), calorie
 metabolism driving the hunger bar, food/furniture/skill-XP data tables with vanilla samples, the room scanner on a
 real level, GUI scale 3 on first launch, `/exile stats` and `/exile scanroom`, and the `api` package (StockpileAccess, ExileServices; RoomSummary and JudgeService live in exile-rules).
-Exile Tinkers is still the bare template. No dev instance exists yet (#3). The pack manifest and ore data pack are
+Skills (#57, 2026-11-28, branch claude/project-thread-t54dpi): 18 skills in three areas of six, the character level 1-100 (12.5L + 62.5, character XP = new skill level), perk constellations as data (data/exile_core/exile/skills/*.json, 288 nodes, generated from the Skills and perks tab), attribute picks, backgrounds, Legendary, firsts x5, dish/flask boosts, flat bonuses Core applies, combat XP by monster level gap (persistent int tag exile_core:level), the XP bar shows the last trained skill; typing commands `/exile skill|perk|attribute|background|legendary|flaw`. Compiles and its server reaches Done on the Mac (PR #77). Five more Core slices are draft PRs, each built on #77, compiled and server-started on the Mac with no exile_core errors, none yet played in a client: Jev client #78 (closes #62), body on First Aid New #82, roster wiring #83, food and the Cook's Table #85, alchemy cauldron #87. Merge #77 first. Exile Tinkers is still the bare template. No dev instance exists yet (#3). The pack manifest and ore data pack are
 empty skeletons. The design lives in one Claude Doc, the design document, with two tabs: What's in the pack and Design
 (https://claude.ai/artifact/Ujt8iJHEGp1DKJyh1uttep: the progression map in twelve acts, the numbers, the one-mod rule
 and redundancy audit, chemistry, what the pack removes, vehicles, multiblocks, the style guide and the integration pass).
@@ -63,6 +63,12 @@ The design document is also bound as the Artificer's Compendium (`tools/encyclop
 ## Triage
 
 Agents:
+- #77 then #78, #82, #83, #85, #87 (review and merge, Ian): the Exile Core slices; done when merged and a dev client plays each system once.
+- #81 large: wiring follow-ups (Create/AE2/Oritech first-run mixins, Resonance bridge, placed-block XP); done when each item is wired or decided.
+- #84 medium: food follow-ups (stack merging in containers, storage aging, body links).
+- #86 large: alchemy follow-ups (effect consumers, chemistry fluids and salts, node tuning).
+- #80 medium: body follow-ups (First Aid pack config, callers).
+- #79 small: Jev follow-ups (one budget, contest re-asks, live endpoint check on the server host).
 - #5 large: Exile Core first slice (compiles and loads at 3694b4f; needs an in-game check); done when skill XP rises with the meal x home multiplier in a dev world.
 - #4 medium: first wave of mods in `pack/`; done when the exported .mrpack launches.
 - #6 large: Exile Tinkers first slice; done when the bridge maps an Apotheosis enchantment to a Tinkers modifier in game.
@@ -82,6 +88,8 @@ Agents:
 - #9-#15: Exile Frontier work, claimed by the Terraria-track thread.
 
 Human (Ian):
+- #80 small: approve the sickness cures (restorative flask, good-home bed, medicinal dish, town healer).
+- #84 small: approve the food draft numbers.
 - #3 small: make the Prism instance and register it in Modlab.
 - #57 small: review the third skills draft (21 skills in three areas of seven, verb perks, feats; Skills and perks tab); PR #77 encodes it.
 - #89 small: review the Magic tab (one magic system on Iron's Spells, foci, constructs, accessories).
@@ -130,6 +138,7 @@ the pack ships as a packwiz export (`cd pack && packwiz modrinth export`). Serve
 - #69 Draw the five embedded diagrams as Compendium plates
 - #89 Magic items and weapons: one magic system on Iron's Spells, Channeling and Summoning (Magic tab)
 - #90 Logical completion: family manifest, pack test and gap fill
+- #79 Jev follow-ups; #80 body follow-ups; #81 wiring follow-ups; #84 food follow-ups; #86 alchemy follow-ups
 
 ## Known issues and gotchas
 
@@ -138,6 +147,7 @@ the pack ships as a packwiz export (`cd pack && packwiz modrinth export`). Serve
 - Third-party ARR mods (CelesTech, Ars Nouveau, Rechiseled, Macaw's) may be forked for this private pack only, never published.
 - `main` is stale (Forge 26.3); work merges into `user/Ian`. Main's last note: the dev client crashed headless with SDL "No available video device"; run clients in a graphical session.
 - A mod that compiles `libs/exile-rules` in and also loads exile_core at runtime fails runServer with "Modules exile_frontier and exile_core export package com.cybersicilian.exile.rules" (dev runs load build/classes, so jar excludes don't help). Take the rules through `compileOnly` plus `localRuntime` exile_core, as Frontier does; Commons needs the same once Core is on its runtime.
+- The root gradle.properties turns the configuration cache on; build scripts must not read project properties inside task actions (copyToDist did; fixed 2026-11-28).
 - Add later decisions to the journal page "Friendsgiving 2027 design log" (the journal is sometimes unreachable from cloud sessions; then append to `docs/journal/`).
 
 ## Decisions
@@ -159,6 +169,7 @@ the pack ships as a packwiz export (`cd pack && packwiz modrinth export`). Serve
 - 2026-11-28: verbs, not numbers (Ian: "content shouldn't just be stat porn"): perks, feats, flask and draught properties, table effects and magic accessories are verbs; numbers grow only through skill-level flat bonuses and act scaling. Root nodes are free; attribute picks replaced by feats every tenth level; dish skill boosts replaced by table effects.
 - 2026-11-28: magic (Ian: Terraria-style magic items): one magic system with Iron's Spells as the engine, cast through Tinkers-built foci; Ars Nouveau out; Channeling and Summoning join Fight, Tailoring joins Make, Agility moves to Settle: 21 skills, three areas of seven (#89, #57).
 - 2026-11-28: logical completion (Ian) and decor welcome: every variant gets every member of its families, checked by a pack test (#90). Storage Drawers stays as stockpiles made with Resonium (Act 3), with compacting, conversion and void upgrades; Resonium AE2 cells hold blocks from Act 7 (#76).
+- 2026-11-28: skill progress lives in exile-rules `Progress`; Exile Core reads skills through `ExileSkills` and writes XP only through `ExileXp.award`/`awardFirst`/`grantLevel`. Felling pays per tree (sqrt, capped at 400 logs) so giant redwoods can't level Logging alone. Perk spending is by typing until the Ledger's star pages exist (#38).
 - Detailed design decisions are in the plan doc's "Open questions and decisions".
 
 ## Deltas
