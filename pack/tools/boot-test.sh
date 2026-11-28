@@ -40,7 +40,13 @@ mkfifo -m 600 console.fifo 2>/dev/null || true
 ( sleep 900; echo stop ) > console.fifo &
 TIMER=$!
 ./run.sh nogui < console.fifo 2>&1 | tee boot.log | while IFS= read -r line; do
-  case "$line" in *"Done ("*) kill "$TIMER" 2>/dev/null; echo stop > console.fifo & ;; esac
+  case "$line" in
+    *"Done ("*) kill "$TIMER" 2>/dev/null; echo stop > console.fifo & ;;
+    # A crashed server can hang on non-daemon threads; kill this server's JVM (matched by working directory).
+    *"This crash report has been saved to"*)
+      ( sleep 20; for pid in $(pgrep -f "unix_args.txt nogui"); do
+          lsof -a -p "$pid" -d cwd -Fn 2>/dev/null | grep -qx "n$RUN/server" && kill "$pid"; done ) & ;;
+  esac
 done || echo "Server exited with an error"
 kill "$TIMER" 2>/dev/null || true
 rm -f console.fifo
