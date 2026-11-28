@@ -69,6 +69,7 @@ Agents:
 - #19 large: Exile Core combat skills, Agility, bestiary, map, body, implants.
 - #20 large: Exile Core crafting overhaul (stations, menu, craft from nearby).
 - #8 large: Oritech fork as the multiblock tier; done when the fork builds and fits the design document.
+- #52 large: materials as data (one table, one alloy recipe set, heat ladder, processing chain); done when the pack test finds no material without a row and no alloy with two recipes.
 - #24 medium: playtest Exile Commons' first slice in a server (build and 25 tests already green on the Mac); done when the checks in the issue pass.
 - #27 large: wire Commons to Core's room scanner, stockpiles and judge (after #5, #16).
 - #9-#15: Exile Frontier work, claimed by the Terraria-track thread.
@@ -106,6 +107,7 @@ the pack ships as a packwiz export (`cd pack && packwiz modrinth export`). Serve
 - #39 Second wave of mods
 - #37 Broken, not gone: repairable broken items
 - #34 Chemistry: one periodic table under alchemy, ores, alloys, soil and pollution
+- #52 Materials: one table, alloy recipes, heat ladder and processing chain
 
 ## Known issues and gotchas
 
@@ -123,6 +125,7 @@ the pack ships as a packwiz export (`cd pack && packwiz modrinth export`). Serve
 - 2026-11-28: no vanilla XP, blocks only in stockpiles, finite world before Act 7, inventory grows by act (#16).
 - 2026-11-28: Oritech (open source, NeoForge 1.21.1) is forked privately and reshaped to the pack's rules rather than written from scratch (#8).
 - 2026-11-28: alchemy is chemistry on one periodic table (ChemLib, six fantasy elements); Alchemistry's machines cut (#34).
+- 2026-11-28: materials map (Materials tab of the design document, #52): one heat ladder (Fire, Hot, Blazing, Starfire), one processing chain with three tiers, one alloy recipe each, one anvil; electrum Au+Ag, steel Fe+C at Act 4, fluxite merged into fluix, pig iron becomes cast iron, Tinkers slime metals cut, flasks owned by Exile Core.
 - 2026-11-28: one unit system (J, W, mB, °C, Cal) with fixed conversions (#35); GUI scale 3 set once on first launch by Exile Core; Sodium plus Iris with a light shader pack and a measured fps budget (#36).
 - 2026-11-28: crafting grids are bought cell by cell (inventory 1x1, stations 2x2 up to 6x6 by multiblock), revising 'no vanilla grid' (#20); spoilage by batch day so food still stacks (#21); broken items stay and are repaired (#37).
 - 2026-11-28: no menus, every interface is an in-world surface (#38); Oritech forked into mods/oritech (#8); second wave of mods approved, Modonomicon dropped for no-menus (#39).
