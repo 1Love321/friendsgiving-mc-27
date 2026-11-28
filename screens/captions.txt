@@ -20,3 +20,12 @@ art-S1/S1-item-scene-straight.png | Art S1 item frames: ingots, nugget, four shi
 art-S1/S1-item-scene-close.png | Art S1 item frames, close for texture inspection | 2026-11-28 | fd9ee4e
 art-S1/S1-block-scene-straight.png | Art S1 block wall (foundry and cast iron via shim) and Descent gates | 2026-11-28 | fd9ee4e
 art-S1/S1-block-scene-high.png | Art S1 block wall and gate tops from above | 2026-11-28 | fd9ee4e
+v3-labyrinth/01-topdown-y40-cross-section.png | Straight down from y 40 over 0,0 into the Archive hall, everything above y 29 cleared (cross-section) | 2026-11-28 | 45cd7e6
+v3-labyrinth/01b-topdown-y110-cross-section.png | Straight down from y 110: the whole Archive-level maze, plot cleared above y 29 inside glass walls | 2026-11-28 | 45cd7e6
+v3-labyrinth/02-archive-maze-corridor-x50.png | Archive level maze at y 25, looking south down the corridor along x=50 | 2026-11-28 | 45cd7e6
+v3-labyrinth/03-archive-maze-corridor-xm50.png | Archive level maze at y 25, looking south down the corridor along x=-50 | 2026-11-28 | 45cd7e6
+v3-labyrinth/04-lava-room.png | Lava room at Archive cell 50,0 with its blackstone bridges | 2026-11-28 | 45cd7e6
+v3-labyrinth/05-vault-cast-lock.png | Vault at Archive cell -10,20 seen from outside: Cast Lock bars across its east exit | 2026-11-28 | 45cd7e6
+v3-labyrinth/06-side-stairwell.png | Side stairwell at Archive cell 40,30: rail, core lantern and the opening | 2026-11-28 | 45cd7e6
+v3-labyrinth/07-keepers-seal-main-stair.png | Keeper's Seal on the main stair below the Keeper's Hall (seal blocks at x 1-2, y -7..-5, z -2), night vision | 2026-11-28 | 45cd7e6
+v3-labyrinth/08-spawn-check-room-30-25-0.png | The room at 30,25,0 used for the 30 s survival spawn check | 2026-11-28 | 45cd7e6
