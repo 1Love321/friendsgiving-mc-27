@@ -1,0 +1,705 @@
+{
+  "_comment": "Alchemy tab roster: what each brewed effect does. mob_effect and attribute effects work now; custom effects are recorded on the player for their own system to read (see AlchemyEffects.level).",
+  "effects": {
+    "life_flask_1": {
+      "kind": "flask",
+      "heal": 6,
+      "charges": 3,
+      "act": 0,
+      "ingredients": [
+        "sunwort",
+        "yarrow"
+      ]
+    },
+    "life_flask_2": {
+      "kind": "flask",
+      "heal": 10,
+      "charges": 3,
+      "act": 2,
+      "ingredients": [
+        "sunwort",
+        "yarrow"
+      ]
+    },
+    "life_flask_3": {
+      "kind": "flask",
+      "heal": 16,
+      "charges": 3,
+      "act": 5,
+      "ingredients": [
+        "sunwort",
+        "yarrow"
+      ]
+    },
+    "life_flask_4": {
+      "kind": "flask",
+      "heal": 24,
+      "charges": 3,
+      "act": 8,
+      "ingredients": [
+        "sunwort",
+        "yarrow"
+      ]
+    },
+    "mana_flask_1": {
+      "kind": "flask",
+      "mana": 20,
+      "charges": 3,
+      "act": 2,
+      "ingredients": [
+        "nightlace",
+        "chime_lily"
+      ]
+    },
+    "mana_flask_2": {
+      "kind": "flask",
+      "mana": 35,
+      "charges": 3,
+      "act": 4,
+      "ingredients": [
+        "nightlace",
+        "chime_lily"
+      ]
+    },
+    "mana_flask_3": {
+      "kind": "flask",
+      "mana": 55,
+      "charges": 3,
+      "act": 6,
+      "ingredients": [
+        "nightlace",
+        "chime_lily"
+      ]
+    },
+    "mana_flask_4": {
+      "kind": "flask",
+      "mana": 80,
+      "charges": 3,
+      "act": 8,
+      "ingredients": [
+        "nightlace",
+        "chime_lily"
+      ]
+    },
+    "twin_flask": {
+      "kind": "flask",
+      "heal": 5,
+      "mana": 15,
+      "charges": 3,
+      "act": 4,
+      "ingredients": [
+        "sunwort",
+        "nightlace"
+      ]
+    },
+    "fury": {
+      "kind": "flask",
+      "seconds": 20,
+      "charges": 3,
+      "attribute": {
+        "id": "minecraft:generic.attack_damage",
+        "amount": 0.1,
+        "operation": "add_multiplied_total"
+      },
+      "act": 2,
+      "ingredients": [
+        "ember_pepper",
+        "sunwort"
+      ]
+    },
+    "keen": {
+      "kind": "flask",
+      "seconds": 20,
+      "charges": 3,
+      "custom": true,
+      "act": 2,
+      "ingredients": [
+        "coffee_beans",
+        "flickerroot"
+      ]
+    },
+    "iron": {
+      "kind": "flask",
+      "seconds": 20,
+      "charges": 3,
+      "attribute": {
+        "id": "minecraft:generic.armor",
+        "amount": 2,
+        "operation": "add_value"
+      },
+      "act": 1,
+      "ingredients": [
+        "quicklime",
+        "armadillo_scute"
+      ]
+    },
+    "steadfast": {
+      "kind": "flask",
+      "seconds": 20,
+      "charges": 3,
+      "boost": "defense",
+      "custom": true,
+      "act": 4,
+      "ingredients": [
+        "frostspine",
+        "deer_sinew"
+      ]
+    },
+    "mending": {
+      "kind": "flask",
+      "seconds": 10,
+      "charges": 3,
+      "mob_effect": "minecraft:regeneration",
+      "act": 1,
+      "ingredients": [
+        "sunwort",
+        "honey"
+      ]
+    },
+    "vigor": {
+      "kind": "flask",
+      "seconds": 30,
+      "charges": 3,
+      "attribute": {
+        "id": "minecraft:generic.max_health",
+        "amount": 0.2,
+        "operation": "add_multiplied_total"
+      },
+      "act": 5,
+      "ingredients": [
+        "truffle",
+        "sunwort"
+      ]
+    },
+    "arcane": {
+      "kind": "flask",
+      "seconds": 20,
+      "charges": 3,
+      "custom": true,
+      "act": 3,
+      "ingredients": [
+        "chime_lily",
+        "starmoss"
+      ]
+    },
+    "flow": {
+      "kind": "flask",
+      "seconds": 20,
+      "charges": 3,
+      "custom": true,
+      "act": 3,
+      "ingredients": [
+        "nightlace",
+        "starmoss"
+      ]
+    },
+    "fletch": {
+      "kind": "flask",
+      "seconds": 20,
+      "charges": 3,
+      "boost": "archery",
+      "act": 1,
+      "ingredients": [
+        "chicken_feather",
+        "rainleaf"
+      ]
+    },
+    "thrift": {
+      "kind": "flask",
+      "seconds": 30,
+      "charges": 3,
+      "custom": true,
+      "act": 2,
+      "ingredients": [
+        "rainleaf",
+        "reed"
+      ]
+    },
+    "legion": {
+      "kind": "flask",
+      "seconds": 60,
+      "charges": 3,
+      "custom": true,
+      "act": 6,
+      "ingredients": [
+        "sculk_bloom",
+        "chime_lily"
+      ]
+    },
+    "heft": {
+      "kind": "flask",
+      "seconds": 20,
+      "charges": 3,
+      "boost": "blunt",
+      "attribute": {
+        "id": "minecraft:generic.attack_knockback",
+        "amount": 0.5,
+        "operation": "add_value"
+      },
+      "act": 3,
+      "ingredients": [
+        "goat_horn",
+        "frostspine"
+      ]
+    },
+    "bramble": {
+      "kind": "flask",
+      "seconds": 20,
+      "charges": 3,
+      "custom": true,
+      "act": 1,
+      "ingredients": [
+        "cactus",
+        "bramble_berries"
+      ]
+    },
+    "smolder": {
+      "kind": "flask",
+      "seconds": 15,
+      "charges": 3,
+      "custom": true,
+      "act": 5,
+      "ingredients": [
+        "cinderbloom",
+        "lava_eel_fire_oil"
+      ]
+    },
+    "hares_draught": {
+      "kind": "draught",
+      "seconds": 240,
+      "attribute": {
+        "id": "minecraft:generic.movement_speed",
+        "amount": 0.25,
+        "operation": "add_multiplied_base"
+      },
+      "act": 0,
+      "ingredients": [
+        "sunwort",
+        "rabbit_foot"
+      ]
+    },
+    "thistledown_draught": {
+      "kind": "draught",
+      "seconds": 300,
+      "mob_effect": "minecraft:slow_falling",
+      "act": 0,
+      "ingredients": [
+        "sunwort",
+        "chicken_feather"
+      ]
+    },
+    "owl_eye_draught": {
+      "kind": "draught",
+      "seconds": 480,
+      "mob_effect": "minecraft:night_vision",
+      "act": 1,
+      "ingredients": [
+        "nightlace",
+        "glow_berries"
+      ]
+    },
+    "lantern_draught": {
+      "kind": "draught",
+      "seconds": 480,
+      "custom": true,
+      "act": 1,
+      "ingredients": [
+        "flickerroot",
+        "glow_ink"
+      ]
+    },
+    "prospectors_draught": {
+      "kind": "draught",
+      "seconds": 240,
+      "custom": true,
+      "act": 1,
+      "ingredients": [
+        "flickerroot",
+        "crater_beetle_shell"
+      ]
+    },
+    "trackers_draught": {
+      "kind": "draught",
+      "seconds": 240,
+      "custom": true,
+      "act": 2,
+      "ingredients": [
+        "nightlace",
+        "blind_cave_fish_eye"
+      ]
+    },
+    "wary_draught": {
+      "kind": "draught",
+      "seconds": 300,
+      "custom": true,
+      "act": 2,
+      "ingredients": [
+        "gravebell",
+        "starmoss"
+      ]
+    },
+    "quarry_draught": {
+      "kind": "draught",
+      "seconds": 300,
+      "attribute": {
+        "id": "minecraft:player.block_break_speed",
+        "amount": 0.25,
+        "operation": "add_multiplied_base"
+      },
+      "act": 1,
+      "ingredients": [
+        "flickerroot",
+        "quicklime"
+      ]
+    },
+    "masons_draught": {
+      "kind": "draught",
+      "seconds": 300,
+      "attribute": {
+        "id": "minecraft:player.block_interaction_range",
+        "amount": 1.0,
+        "operation": "add_value"
+      },
+      "act": 1,
+      "ingredients": [
+        "sunwort",
+        "bone_ash"
+      ]
+    },
+    "kelp_draught": {
+      "kind": "draught",
+      "seconds": 300,
+      "mob_effect": "minecraft:water_breathing",
+      "act": 0,
+      "ingredients": [
+        "rainleaf",
+        "kelp"
+      ]
+    },
+    "otter_draught": {
+      "kind": "draught",
+      "seconds": 300,
+      "mob_effect": "minecraft:dolphins_grace",
+      "act": 1,
+      "ingredients": [
+        "rainleaf",
+        "salmon_roe"
+      ]
+    },
+    "striders_draught": {
+      "kind": "draught",
+      "seconds": 240,
+      "custom": true,
+      "act": 2,
+      "ingredients": [
+        "rainleaf",
+        "eel_slime"
+      ]
+    },
+    "ember_hide_draught": {
+      "kind": "draught",
+      "seconds": 240,
+      "mob_effect": "minecraft:fire_resistance",
+      "act": 4,
+      "ingredients": [
+        "cinderbloom",
+        "steam_toad_oil"
+      ]
+    },
+    "hearthblood_draught": {
+      "kind": "draught",
+      "seconds": 480,
+      "custom": true,
+      "act": 1,
+      "ingredients": [
+        "frostspine",
+        "polar_bear_fat"
+      ]
+    },
+    "tensile_draught": {
+      "kind": "draught",
+      "seconds": 180,
+      "custom": true,
+      "act": 10,
+      "ingredients": [
+        "tensium_reagent",
+        "cogvine"
+      ]
+    },
+    "veil_draught": {
+      "kind": "draught",
+      "seconds": 180,
+      "mob_effect": "minecraft:invisibility",
+      "act": 3,
+      "ingredients": [
+        "gravebell",
+        "glow_ink"
+      ]
+    },
+    "anglers_draught": {
+      "kind": "draught",
+      "seconds": 480,
+      "custom": true,
+      "act": 0,
+      "ingredients": [
+        "rainleaf",
+        "earthworm"
+      ]
+    },
+    "sounding_draught": {
+      "kind": "draught",
+      "seconds": 480,
+      "custom": true,
+      "act": 2,
+      "ingredients": [
+        "nightlace",
+        "salmon_roe"
+      ]
+    },
+    "wreckers_draught": {
+      "kind": "draught",
+      "seconds": 480,
+      "custom": true,
+      "act": 3,
+      "ingredients": [
+        "rainleaf",
+        "pearl"
+      ]
+    },
+    "lure_draught": {
+      "kind": "draught",
+      "seconds": 240,
+      "custom": true,
+      "act": 2,
+      "ingredients": [
+        "gravebell",
+        "raw_meat"
+      ]
+    },
+    "hush_draught": {
+      "kind": "draught",
+      "seconds": 480,
+      "custom": true,
+      "act": 1,
+      "ingredients": [
+        "meadowsweet",
+        "frostspine"
+      ]
+    },
+    "magnet_draught": {
+      "kind": "draught",
+      "seconds": 300,
+      "custom": true,
+      "act": 1,
+      "ingredients": [
+        "flickerroot",
+        "magnetite_dust"
+      ]
+    },
+    "fortune_draught_1": {
+      "kind": "draught",
+      "seconds": 300,
+      "mob_effect": "minecraft:luck",
+      "act": 3,
+      "ingredients": [
+        "pearl",
+        "truffle"
+      ]
+    },
+    "fortune_draught_2": {
+      "kind": "draught",
+      "seconds": 300,
+      "mob_effect": "minecraft:luck",
+      "amplifier_bonus": 1,
+      "act": 5,
+      "ingredients": [
+        "pearl",
+        "truffle"
+      ]
+    },
+    "fortune_draught_3": {
+      "kind": "draught",
+      "seconds": 300,
+      "mob_effect": "minecraft:luck",
+      "amplifier_bonus": 2,
+      "act": 8,
+      "ingredients": [
+        "pearl",
+        "four_leaf_clover"
+      ]
+    },
+    "survey_draught": {
+      "kind": "draught",
+      "seconds": 300,
+      "custom": true,
+      "act": 2,
+      "ingredients": [
+        "gravebell",
+        "lichen"
+      ]
+    },
+    "homing_draught": {
+      "kind": "draught",
+      "instant": "homing",
+      "act": 9,
+      "ingredients": [
+        "nullium_reagent",
+        "sunwort"
+      ]
+    },
+    "scatter_draught": {
+      "kind": "draught",
+      "instant": "scatter",
+      "act": 9,
+      "ingredients": [
+        "nullium_reagent",
+        "flickerroot"
+      ]
+    },
+    "tether_draught": {
+      "kind": "draught",
+      "instant": "tether",
+      "act": 9,
+      "ingredients": [
+        "nullium_reagent",
+        "chime_lily"
+      ]
+    },
+    "round_trip_draught": {
+      "kind": "draught",
+      "instant": "round_trip",
+      "act": 10,
+      "ingredients": [
+        "nullium_reagent",
+        "resonium_reagent"
+      ]
+    },
+    "fondness_draught": {
+      "kind": "draught",
+      "instant": "fondness",
+      "act": 1,
+      "ingredients": [
+        "meadowsweet",
+        "honey"
+      ]
+    },
+    "musk_draught": {
+      "kind": "draught",
+      "seconds": 180,
+      "custom": true,
+      "act": 2,
+      "ingredients": [
+        "pitcher_plant_fluid",
+        "goat_milk"
+      ]
+    },
+    "fire_oil": {
+      "kind": "coating",
+      "hits": 20,
+      "on_hit": {
+        "ignite": 4
+      },
+      "act": 4,
+      "ingredients": [
+        "lava_eel_fire_oil",
+        "cinderbloom"
+      ]
+    },
+    "bane_oil": {
+      "kind": "coating",
+      "hits": 20,
+      "on_hit": {
+        "mob_effect": "minecraft:poison",
+        "seconds": 5
+      },
+      "act": 1,
+      "ingredients": [
+        "scorpion_venom",
+        "copperleaf"
+      ]
+    },
+    "black_bane": {
+      "kind": "coating",
+      "hits": 20,
+      "on_hit": {
+        "mob_effect": "minecraft:wither",
+        "seconds": 5
+      },
+      "act": 6,
+      "ingredients": [
+        "scorpion_venom",
+        "mercury"
+      ]
+    },
+    "dissonant_pitch": {
+      "kind": "coating",
+      "hits": 20,
+      "on_hit": {
+        "mob_effect": "minecraft:wither",
+        "seconds": 3,
+        "ignite": 2
+      },
+      "act": 5,
+      "ingredients": [
+        "gravebell",
+        "shardglass_dust"
+      ]
+    },
+    "rot_oil": {
+      "kind": "coating",
+      "hits": 20,
+      "on_hit": {
+        "mob_effect": "minecraft:weakness",
+        "seconds": 6
+      },
+      "act": 5,
+      "ingredients": [
+        "pitcher_plant_fluid",
+        "arsenic"
+      ]
+    },
+    "gilt_oil": {
+      "kind": "coating",
+      "hits": 30,
+      "on_hit": {
+        "custom": true
+      },
+      "act": 3,
+      "ingredients": [
+        "gold_dust",
+        "pearl"
+      ]
+    },
+    "static_oil": {
+      "kind": "coating",
+      "hits": 15,
+      "on_hit": {
+        "mob_effect": "minecraft:slowness",
+        "seconds": 3
+      },
+      "act": 10,
+      "ingredients": [
+        "fulgurium_reagent",
+        "copperleaf"
+      ]
+    },
+    "festival_oil": {
+      "kind": "coating",
+      "hits": 40,
+      "on_hit": {
+        "confetti": true
+      },
+      "act": 1,
+      "ingredients": [
+        "dyes",
+        "sugar"
+      ]
+    },
+    "sludge": {
+      "kind": "draught",
+      "act": 0,
+      "sludge": true,
+      "ingredients": []
+    }
+  }
+}

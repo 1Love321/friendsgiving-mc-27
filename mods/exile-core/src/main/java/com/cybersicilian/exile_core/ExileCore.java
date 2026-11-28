@@ -1,7 +1,10 @@
 package com.cybersicilian.exile_core;
 
+import com.cybersicilian.exile_core.body.BodyInit;
+import com.cybersicilian.exile_core.alchemy.Alchemy;
 import com.cybersicilian.exile_core.client.ExileClient;
 import com.cybersicilian.exile_core.command.ExileCommand;
+import com.cybersicilian.exile_core.compat.ExileCompat;
 import com.cybersicilian.exile_core.data.ExileAttachments;
 import com.cybersicilian.exile_core.data.FoodTable;
 import com.cybersicilian.exile_core.data.FurnitureTable;
@@ -12,6 +15,7 @@ import com.cybersicilian.exile_core.event.WorkEvents;
 import com.cybersicilian.exile_core.skills.SkillCommands;
 import com.cybersicilian.exile_core.skills.SkillEffects;
 import com.cybersicilian.exile_core.skills.SkillTable;
+import com.cybersicilian.exile_core.jev.JevSetup;
 import com.mojang.logging.LogUtils;
 import net.neoforged.bus.api.IEventBus;
 import net.neoforged.fml.ModContainer;
@@ -34,7 +38,15 @@ public final class ExileCore {
 
     public ExileCore(IEventBus modBus, ModContainer container) {
         ExileAttachments.TYPES.register(modBus);
+        Alchemy.init(modBus);
         if (FMLEnvironment.dist == Dist.CLIENT) ExileClient.init(modBus);
+        JevSetup.init(modBus, container);
+        BodyInit.init(modBus);
+        // Vitality picks (character level) give +1 health to every limb.
+        com.cybersicilian.exile_core.body.ExileBody.setVitalitySource(p -> p instanceof net.minecraft.server.level.ServerPlayer sp
+                ? com.cybersicilian.exile_core.data.ExileXp.of(sp).progress().attribute(com.cybersicilian.exile.rules.Attribute.VITALITY) : 0);
+        ExileCompat.init(modBus);
+        com.cybersicilian.exile_core.food.ExileFood.init(modBus);
 
         com.cybersicilian.exile_core.congruency.CongruencyInit.init(modBus);
 

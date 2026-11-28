@@ -1,0 +1,27 @@
+# The Artificer's Compendium
+
+The Friendsgiving 2027 design document, bound as a skeuomorphic leather encyclopaedia: cover, marbled endpapers, frontispiece, contents, chapters with thumb tabs, page turns, a ribbon bookmark, find, and an index.
+
+- Published: https://claude.ai/artifact/FesyNqMGPSZNGhyqssWj8m
+- Source: the design document https://claude.ai/artifact/Ujt8iJHEGp1DKJyh1uttep (Claude Docs id `e0a37e74-cc2e-434a-adc2-bdc197926ef5`)
+
+## Files
+
+- `book.json`: title, imprint, chapters (each with a doc tab id and a `src/` file), and plates (art from the Art Gallery).
+- `src/*.md`: Markdown exports of each doc tab. A `.md` file that `book.json` does not list is still bound, as an extra chapter.
+- `plates/`: approved concept art, embedded as data URIs.
+- `build.py`: Markdown to HTML, builds the index (headings, table first cells, perk names), and injects everything into `template.html`. Python 3, with no dependencies.
+- `template.html`: the book. It paginates in the browser: two-page spreads on wide screens and single pages on phones, repaginating when the window is resized.
+- `dist/encyclopedia.html`: the build output (gitignored).
+
+## Regenerate
+
+1. Export each tab as Markdown with the Claude Docs `export` tool, using the doc id and the `tab_id` values from `book.json`. Save each one over its `src/` file. For a new tab, add a chapter entry.
+2. Run `python3 tools/encyclopedia/build.py`. `--check` builds without writing.
+3. Republish `dist/encyclopedia.html` with the Artifact tool, passing `url: https://claude.ai/artifact/FesyNqMGPSZNGhyqssWj8m` so the link stays the same.
+
+## Gotchas
+
+- Embedded diagrams export as `[embedded content: …]` and show up as a figure note (issue #69).
+- Phrases like "the Materials tab" become cross-references to that chapter.
+- Measuring and display share the same page classes. If you change page padding in the CSS, change it for both verso and recto, or the text will clip.

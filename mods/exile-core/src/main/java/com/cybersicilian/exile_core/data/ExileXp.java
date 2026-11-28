@@ -7,6 +7,7 @@ import com.cybersicilian.exile.rules.XpMultiplier;
 import net.minecraft.network.chat.Component;
 import net.minecraft.network.protocol.game.ClientboundSetExperiencePacket;
 import net.minecraft.server.level.ServerPlayer;
+import net.neoforged.neoforge.common.util.FakePlayer;
 import net.minecraft.sounds.SoundEvents;
 import net.minecraft.sounds.SoundSource;
 
@@ -21,6 +22,7 @@ public final class ExileXp {
 
     /** Awards {@code baseXp} to {@code skill}; returns the XP actually given. */
     public static long award(ServerPlayer player, Skill skill, double baseXp) {
+        if (player instanceof FakePlayer) return 0; // machines (deployers, planes) running on their own train nothing
         PlayerData data = of(player);
         long given = XpMultiplier.award(baseXp, data.multiplier(), !data.calories().empty());
         if (given <= 0) return 0;
