@@ -2,7 +2,11 @@ package com.cybersicilian.exile_frontier.resident;
 
 import com.cybersicilian.exile_frontier.ExileFrontier;
 import com.cybersicilian.exile_frontier.registry.FrontierRegistries;
-import com.cybersicilian.exile_frontier.room.RoomSource;
+import com.cybersicilian.exile.rules.HomeScore;
+import com.cybersicilian.exile.rules.Pos;
+import com.cybersicilian.exile.rules.RoomScan;
+import com.cybersicilian.exile_core.world.LevelBlockGrid;
+import com.cybersicilian.exile_core.world.RoomSummaries;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.Map;
@@ -46,14 +50,14 @@ public final class ArrivalScheduler {
             return;
         }
         List<BlockPos> freeRooms = new ArrayList<>();
-        List<RoomSource.RoomCheck> checks = new ArrayList<>();
+        List<RoomScan.Room> checks = new ArrayList<>();
         for (Map.Entry<Long, String> room : town.rooms.entrySet()) {
             if (!room.getValue().isEmpty()) {
                 continue;
             }
             BlockPos anchor = BlockPos.of(room.getKey());
-            RoomSource.RoomCheck check = RoomSource.Active.get().check(level, anchor);
-            if (check.valid()) {
+            RoomScan.Room check = scan(level, anchor);
+            if (HomeScore.bedroomProblems(check).isEmpty()) {
                 freeRooms.add(anchor);
                 checks.add(check);
             }
@@ -68,7 +72,7 @@ public final class ArrivalScheduler {
                 continue;
             }
             for (int i = 0; i < freeRooms.size(); i++) {
-                if (hasWorkBlock(def, checks.get(i))) {
+                if (hasWorkBlock(level, def, checks.get(i))) {
                     spawn(level, town, entry.getKey(), def, freeRooms.get(i));
                     town.lastArrivalDay = day;
                     return;
@@ -97,9 +101,15 @@ public final class ArrivalScheduler {
         };
     }
 
-    static boolean hasWorkBlock(ResidentDefinition def, RoomSource.RoomCheck room) {
-        return def.workBlock().map(block -> room.states().stream()
-                .anyMatch(state -> BuiltInRegistries.BLOCK.getKey(state.getBlock()).equals(block))).orElse(true);
+    /** Scans the room around a position with Exile Core's one room scanner (#49). */
+    static RoomScan.Room scan(ServerLevel level, BlockPos inside) {
+        return RoomScan.scan(new LevelBlockGrid(level), new Pos(inside.getX(), inside.getY(), inside.getZ()),
+                RoomScan.DEFAULT_MAX_VOLUME);
+    }
+
+    /** A specialist's work block counts when Core's room summary lists it (blocks with a block entity). */
+    static boolean hasWorkBlock(ServerLevel level, ResidentDefinition def, RoomScan.Room room) {
+        return def.workBlock().map(block -> RoomSummaries.of(level, room).has(block.toString())).orElse(true);
     }
 
     private static void spawn(ServerLevel level, TownData town, ResourceLocation id, ResidentDefinition def, BlockPos anchor) {

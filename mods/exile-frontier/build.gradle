@@ -18,6 +18,15 @@ base {
 
 java.toolchain.languageVersion = JavaLanguageVersion.of(21)
 
+// Exile Core's pure rules (libs/exile-rules) compile with this mod but are left out of the jar: at runtime they
+// come from exile_core's jar, so the pack has one copy of each rule (the one room rule, #49).
+sourceSets.main.java {
+    srcDir('../../libs/exile-rules/src/main/java')
+}
+tasks.named('jar', Jar) {
+    exclude('com/cybersicilian/exile/rules/**')
+}
+
 sourceSets.main.resources {
     srcDir('src/generated/resources')
     exclude('src/generated/**/.cache')
@@ -76,17 +85,15 @@ repositories {
 
 dependencies {
     // TerraBlender places Frontier biomes. Optional at runtime: Frontier checks ModList before touching it.
+    // Exile Core: the room scanner on a real level (LevelBlockGrid, RoomSummaries). Resolved from the composite build.
+    compileOnly "com.cybersicilian.exile_core:exile_core:0.1.0"
+    localRuntime "com.cybersicilian.exile_core:exile_core:0.1.0"
     compileOnly "com.github.glitchfiend:TerraBlender-neoforge:${terrablender_version}"
     localRuntime "com.github.glitchfiend:TerraBlender-neoforge:${terrablender_version}"
 
     // Plain JUnit for logic with no Minecraft types in it (the room scan).
-    testImplementation 'org.junit.jupiter:junit-jupiter:5.11.3'
-    testRuntimeOnly 'org.junit.platform:junit-platform-launcher'
 }
 
-tasks.named('test', Test) {
-    useJUnitPlatform()
-}
 
 var generateModMetadata = tasks.register('generateModMetadata', ProcessResources) {
     var replaceProperties = [

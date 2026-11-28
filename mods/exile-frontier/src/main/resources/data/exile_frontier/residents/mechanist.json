@@ -5,7 +5,7 @@
     "type": "flag",
     "flag": "rescued/mechanist"
   },
-  "work_block": "minecraft:smithing_table",
+  "work_block": "minecraft:crafter",
   "trades": [
     {
       "cost": {

@@ -9,7 +9,7 @@ Frontier biomes, Town folk and housing, Accessories, Fishing, Frontier build pla
 
 | Piece | Where | Status |
 | --- | --- | --- |
-| Room check (enclosed, door, light, bed, 24-750 blocks) | `room/` | Unit tested. A stand-in for Exile Core's scanner (#10) |
+| Room check | Exile Core's one room rule (`RoomScan`, `HomeScore.bedroomProblems`, `LevelBlockGrid`, `RoomSummaries`) | Frontier has no room code of its own (#10, #49) |
 | Ledger: Housing item: checks a room, says what's missing, registers it | `resident/HousingLedgerItem` | Stand-in for the Ledger page |
 | Town folk: Wayfinder, Peddler, Mender as data, dawn arrival check, trades, lines | `resident/`, `data/exile_frontier/residents/` | Stand-in until Exile Commons hosts townspeople (#11) |
 | The Tolling Ring: Cracked Tuning Fork summon, two phases, boss bar, drops, `boss/tolling_ring` flag | `boss/` | Placeholder look (#14) |

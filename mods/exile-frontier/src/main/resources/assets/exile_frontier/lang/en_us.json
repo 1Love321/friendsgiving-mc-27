@@ -43,5 +43,6 @@
   "exile_frontier.captive.mechanist.freed": "<Mechanist> Finally. Build me a room with a smithing table and I'll be there.",
   "exile_frontier.boss.foundry_keeper.awakens": "The Foundry Keeper stirs beneath the world's center.",
   "exile_frontier.boss.foundry_keeper.defeated": "The Foundry Keeper has gone cold. The Descent is open.",
-  "exile_frontier.descent.sealed": "The Descent is sealed. Something below still keeps the keys."
+  "exile_frontier.descent.sealed": "The Descent is sealed. Something below still keeps the keys.",
+  "exile_frontier.room.problem.too_big": "It's too big to be one room."
 }
