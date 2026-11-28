@@ -57,8 +57,8 @@ Agents:
 - #6 large: Exile Tinkers first slice; done when the bridge maps an Apotheosis enchantment to a Tinkers modifier in game.
 - #7 medium: the ore data pack; done when vanilla and mod ores are placed only by it.
 - #16 large: Exile Core world systems (no vanilla XP, stockpiles, inventory growth, finite world, pollution, garbage).
-- #18 large: Exile Core combat skills, Agility, bestiary, map, body, implants.
-- #19 large: Exile Core crafting overhaul (stations, menu, craft from nearby).
+- #19 large: Exile Core combat skills, Agility, bestiary, map, body, implants.
+- #20 large: Exile Core crafting overhaul (stations, menu, craft from nearby).
 - #8 large: Oritech fork as the multiblock tier; done when the fork builds and fits the design bible.
 - #9-#15: Exile Frontier work, claimed by the Terraria-track thread.
 
@@ -85,8 +85,8 @@ the pack ships as a packwiz export (`cd pack && packwiz modrinth export`). Serve
 - #9-#15 Exile Frontier (first slice in PR #15, art, Sunken Foundry, town folk into Exile Commons)
 - #16 Exile Core: world systems
 - #17 Later: dynamic content hooks for AI-generated content
-- #18 Exile Core: combat skills, Agility, bestiary, map, body parts, sickness, implants
-- #19 Exile Core: crafting overhaul
+- #19 Exile Core: combat skills, Agility, bestiary, map, body parts, sickness, implants
+- #20 Exile Core: crafting overhaul
 
 ## Known issues and gotchas
 
