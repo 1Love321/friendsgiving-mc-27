@@ -1,4 +1,4 @@
-package com.cybersicilian.exile_commons.room;
+package com.cybersicilian.exile.rules;
 
 import java.util.Map;
 import java.util.Set;
@@ -6,8 +6,8 @@ import java.util.TreeMap;
 import java.util.TreeSet;
 
 /**
- * The compact room description Exile Core's scanner produces. Commons types rooms from it; the judge gets it
- * as JSON. Furniture categories and room-type hints come from Core's furniture table.
+ * The compact room description the one room scanner produces (Exile Core builds it from {@link RoomScan}). Homes,
+ * Commons' room types and Frontier's housing all read this; the judge gets it as JSON. Furniture categories and room-type hints come from Core's furniture table.
  *
  * @param volume     open blocks inside
  * @param furniture  furniture count by category, e.g. "bed", "seat", "table", "stove", "storage", "lectern"

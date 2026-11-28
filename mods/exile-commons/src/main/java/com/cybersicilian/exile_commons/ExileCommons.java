@@ -5,11 +5,14 @@ import com.cybersicilian.exile_commons.world.CoinDrops;
 import com.cybersicilian.exile_commons.world.CommonsCommands;
 import com.cybersicilian.exile_commons.world.DailyTick;
 import com.cybersicilian.exile_commons.world.Keeping;
+import com.cybersicilian.exile_commons.world.RoomViewNetwork;
 import com.mojang.logging.LogUtils;
 import net.minecraft.resources.ResourceLocation;
+import net.neoforged.api.distmarker.Dist;
 import net.neoforged.bus.api.IEventBus;
 import net.neoforged.fml.ModContainer;
 import net.neoforged.fml.common.Mod;
+import net.neoforged.fml.loading.FMLEnvironment;
 import net.neoforged.neoforge.common.NeoForge;
 import org.slf4j.Logger;
 
@@ -26,10 +29,15 @@ public final class ExileCommons {
         CommonsRegistries.register(modBus);
         modBus.addListener(Keeping::registerController);
         modBus.addListener(CommonsRegistries::creativeTab);
+        modBus.addListener(RoomViewNetwork::register);
 
         NeoForge.EVENT_BUS.register(DailyTick.class);
         NeoForge.EVENT_BUS.register(CoinDrops.class);
         NeoForge.EVENT_BUS.addListener(CommonsCommands::register);
+
+        if (FMLEnvironment.dist == Dist.CLIENT) {
+            NeoForge.EVENT_BUS.register(com.cybersicilian.exile_commons.client.RoomViewCapture.class);
+        }
     }
 
     public static ResourceLocation id(String path) {
