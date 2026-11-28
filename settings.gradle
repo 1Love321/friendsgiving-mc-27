@@ -16,3 +16,5 @@ includeBuild 'mods/exile-core'
 includeBuild 'mods/exile-tinkers'
 includeBuild 'mods/exile-commons'
 includeBuild 'mods/exile-frontier'
+includeBuild 'mods/exile-wilderness'  // redwoods and wild biomes (docs/worldgen.md)
+includeBuild 'mods/exile-lens'      // dev only: camera tours for judging world generation

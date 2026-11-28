@@ -1,0 +1,64 @@
+{
+  "_comment": "Redwood groves (Exile Wilderness): fly to the nearest grove, look over the canopy, then stand on the floor and look up.",
+  "render_distance": 16,
+  "wait_ticks": 240,
+  "setup": [
+    "gamemode spectator",
+    "gamerule doDaylightCycle false",
+    "gamerule doWeatherCycle false",
+    "gamerule doMobSpawning false",
+    "time set 6000",
+    "weather clear"
+  ],
+  "stops": [
+    {
+      "name": "grove-canopy",
+      "phases": [
+        {
+          "commands": [
+            "@biome exile_wilderness:redwood_grove"
+          ],
+          "wait_ticks": 240
+        },
+        {
+          "commands": [
+            "spreadplayers ~ ~ 0 16 false @s"
+          ],
+          "wait_ticks": 40
+        },
+        {
+          "commands": [
+            "tp @s ~ ~45 ~ 30 22"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "grove-floor",
+      "phases": [
+        {
+          "commands": [
+            "spreadplayers ~ ~ 0 24 false @s"
+          ],
+          "wait_ticks": 40
+        },
+        {
+          "commands": [
+            "tp @s ~ ~2 ~ 120 -35"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "grove-golden",
+      "phases": [
+        {
+          "commands": [
+            "time set 12600",
+            "tp @s ~40 ~40 ~25 250 12"
+          ]
+        }
+      ]
+    }
+  ]
+}
