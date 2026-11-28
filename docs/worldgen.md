@@ -63,8 +63,10 @@ structure starts within 32 chunks of the origin, with the tag `exile_frontier:al
 Terralith's until the tour says otherwise; any tuning goes in `datapacks/exile-world` as overrides, one biome a file.
 
 **Fluids are finite.** `datapacks/exile-world` turns off `waterSourceConversion` and `lavaSourceConversion` on load,
-so no infinite water or lava sources before Act 7. Create pumps' infinite-water setting is turned off in Create's
-config (#4). Wells, rain collectors and draining rivers are Exile Core's (#16).
+so no infinite water or lava sources before Act 7, and `pack/defaultconfigs/create-server.toml` sets Create's
+`hosePulleyBlockThreshold` to -1, so a hose pulley never treats a lake as infinite. This thread is the one owner of
+every infinite-fluid setting (agreed in the redundancy audit, #49). Wells, rain collectors and draining rivers are
+Exile Core's (#16).
 
 **Climate and soil.** Exile Core owns them (#21): temperature and rainfall from biome, altitude, season (Serene
 Seasons) and pollution. World generation's part is that every biome Terralith adds gets a climate row; the ore and
@@ -72,6 +74,7 @@ climate tables share one biome list so nothing is missing (#21 carries the list)
 
 ## Ores: one table, keyed to the acts
 
+This table and `datapacks/exile-ores` are the one source for ore placement (the pack plan points here, #49).
 `datapacks/exile-ores` is the only thing that places ore. It removes vanilla's ore features from every Overworld
 biome and adds its own, one per row below. Mods' own ore generation is switched off (Create's by data-pack override,
 the rest by config as each mod joins in #4). `datapacks/tools/check_ores.py` fails if any ore block is placed twice

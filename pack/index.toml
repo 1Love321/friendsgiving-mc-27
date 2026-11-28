@@ -1,6 +1,10 @@
 hash-format = "sha256"
 
 [[files]]
+file = "defaultconfigs/create-server.toml"
+hash = "4ba17af1756c2176bc0758734a1de1e1c9fe8dfae0c729eb44070b2a6c0d2fb6"
+
+[[files]]
 file = "mods/amplified-nether.pw.toml"
 hash = "9efd2467725934e660f256346950d4e10ca44f034475ce8909a29fe0790dd5cc"
 metafile = true
