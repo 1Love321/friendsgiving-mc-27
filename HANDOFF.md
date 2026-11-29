@@ -55,6 +55,8 @@ Prior work and decisions also sit in Ian's Engineering Journal (Composite), jour
 
 ## Current state — 2026-11-29
 
+Living world (2026-11-29): the design document has a new Living world tab, a Dwarf Fortress-inspired proposal of 13 ranked simulation ideas mapped onto Core, Commons, Frontier and worldgen. Nothing is built; Ian picks the set in #153.
+
 Progression ledger (PR #113, 2026-11-29): 8,430 rows across 16 families cover all 27,535 item and block ids in the pack's jars, after three waves (placement, cross-family rulings, consolidation plus the shared frameworks). `build.py --check` reports 0 errors, `check_holes.py` finds no real holes (known false positives: fluid, material and modifier ids read as items), and `check_datapacks.py` passes (about 9,755 files). Consolidation took look-alikes from 549 to 137, dead ends to 8 and single-use chains from 95 to 83; the rest are listed per family in `docs/progression/consolidate/`. Boot test 2 on the Mac reached Done with the data pack on; its 47 pack errors (outside the 154 coin errors that wait on the Exile mods) are fixed by `fixup_datapack.py` and direct edits, and boot test 3 checks that. Code hooks are filed as one checklist issue per family, #114-#128. Design calls with their applied defaults are in `docs/progression/DESIGN-CALLS.md`. Fission (Ian, 2026-11-29): Oritech's uranium reactor is the one fission reactor, and New Age's thorium reactor is cut.
 
 The repo was restructured on `user/Ian` from the old Forge 26.3 starter into the layout above. The rules library
@@ -121,6 +123,7 @@ Human (Ian):
 - #84 small: approve the food draft numbers.
 - #3 small: make the Prism instance and register it in Modlab.
 - #57 small: review the third skills draft (21 skills in three areas of seven, verb perks, feats; Skills and perks tab); PR #77 encodes it.
+- #153 small: pick which Living world ideas go in (design document's Living world tab: the Chronicle, storied items, townsfolk memories and ties, graves, travelers, named raid leaders, the Founding Record, the Calling and more, ranked). Implementation starts after.
 - #89 small: review the Magic tab (one magic system on Iron's Spells, foci, constructs, accessories).
 - #58 small: review the flora, fauna and food draft.
 - #63 small: review the Alchemy tab (roster, cauldron map, Alchemy as its own skill; flask and draught properties now verbs).
@@ -185,6 +188,7 @@ the pack ships as a packwiz export (`cd pack && packwiz modrinth export`). Serve
 - #89 Magic items and weapons: one magic system on Iron's Spells, Channeling and Summoning (Magic tab)
 - #90 Logical completion: family manifest, pack test and gap fill
 - #79 Jev follow-ups; #80 body follow-ups; #81 wiring follow-ups; #84 food follow-ups; #86 alchemy follow-ups
+- #153 Living world: Dwarf Fortress-style simulation, 13 ranked ideas awaiting Ian's pick (design document, Living world tab)
 - #114-#128 Progression hooks by family: bosses, create-core, create-power, decor, food, gear, late-tech, magic, materials, nature, quark, storage, twilight, vanilla, vehicles; #139 frameworks (fluid units, gas venting, in-place dye routes, hidden results)
 
 ## Known issues and gotchas
@@ -202,6 +206,8 @@ the pack ships as a packwiz export (`cd pack && packwiz modrinth export`). Serve
 - Add later decisions to the journal page "Friendsgiving 2027 design log" (the journal is sometimes unreachable from cloud sessions; then append to `docs/journal/`).
 
 ## Decisions
+
+- 2026-11-29: Dwarf Fortress is a source of rules, not content. The Living world tab borrows the rules that make stories (event record, memories, travelers, moods) in the Starfall's own voice, and none of DF's races, creatures or names. All new simulation rides Commons' daily step, event hooks or a one-time world-creation job; no per-block temperature, no pressure fluids (#153).
 
 - 2026-11-29: progression ledger (PR #113). Every mod's content sits on the twelve acts. Changes ship as the `exile-progression` data pack plus configs, with no KubeJS. Nothing is cut without a working replacement; it is a `hook` until the replacement lands. Cross-family rulings (`docs/progression/WAVE2.md`):
   - R1: Oritech's refinery is the one oil chain, and Diesel's engine is the one combustion engine.
