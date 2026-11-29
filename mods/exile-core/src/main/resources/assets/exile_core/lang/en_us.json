@@ -700,5 +700,22 @@
   "exile_core.stockpile.view.hint": "Click: take one. Shift: a stack.",
   "exile_core.stockpile.view.count": "%s here",
   "exile_core.stockpile.view.on_top": "On top: click to take",
-  "exile_core.stockpile.view.buried": "Buried under other blocks"
+  "exile_core.stockpile.view.buried": "Buried under other blocks",
+  "item.exile_core.optic_lens": "Optic Lens",
+  "item.exile_core.core_regulator": "Core Regulator",
+  "item.exile_core.servo": "Servo",
+  "item.exile_core.implant_frame": "Implant Frame",
+  "exile_core.implant.installed": "%s fitted in your %s",
+  "exile_core.implant.no_room": "Every part that takes %s is full",
+  "exile_core.implant.no_part": "%s fits no part of your body",
+  "exile_core.implant.frame_fitted": "Implant frame fitted: one more slot in every part",
+  "exile_core.implant.frame_already": "Your implant frame is already fitted",
+  "exile_core.implant.removed": "%s taken out of your %s",
+  "exile_core.implant.nothing_there": "Nothing installed in your %s",
+  "exile_core.implant.unknown_part": "Unknown body part",
+  "exile_core.implant.list.header": "Implants: %s per part, %s",
+  "exile_core.implant.list.frame": "frame fitted",
+  "exile_core.implant.list.no_frame": "no frame",
+  "exile_core.implant.list.entry": "%s, slot %s: %s (%s%% strength)",
+  "exile_core.implant.list.none": "No implants installed"
 }
