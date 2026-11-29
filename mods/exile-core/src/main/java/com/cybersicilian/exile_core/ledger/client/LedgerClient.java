@@ -61,6 +61,9 @@ public final class LedgerClient {
     /** Called when the Ledger shows its Leads page. */
     static void leadsRead() { LedgerHud.leadsRead(); }
 
+    /** Called when the Ledger shows its Places page. */
+    static void placesRead() { LedgerHud.placesRead(); }
+
     // ---- The ribbon on the inventory --------------------------------------------------------------------------
 
     static final int RIBBON_W = 18, RIBBON_H = 16;
@@ -81,7 +84,7 @@ public final class LedgerClient {
         g.fill(x, y - (hover ? 2 : 0), x + RIBBON_W, y + RIBBON_H, hover ? 0xFF9A3428 : 0xFF8A2A22);
         g.fill(x + 3, y + 3 - (hover ? 2 : 0), x + RIBBON_W - 3, y + 11, 0xFFEADCB8);   // a tiny open book
         g.fill(x + RIBBON_W / 2, y + 3 - (hover ? 2 : 0), x + RIBBON_W / 2 + 1, y + 11, 0xFFB8913E);
-        if (LedgerHud.notesUnread || LedgerHud.leadsUnread) {   // a new note or lead: a pale quill dot at the ribbon's foot
+        if (LedgerHud.notesUnread || LedgerHud.leadsUnread || LedgerHud.placesUnread) {   // a new note, lead or place: a pale quill dot at the ribbon's foot
             g.fill(x + 1, y + RIBBON_H - 5, x + 5, y + RIBBON_H - 1, 0xFF8C785A);
             g.fill(x + 2, y + RIBBON_H - 4, x + 4, y + RIBBON_H - 2, 0xFFF4E8C8);
         }
