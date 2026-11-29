@@ -69,6 +69,7 @@ Exile Frontier: slice 1 (PR #15) and slice 2, the Sunken Foundry, Foundry Keeper
 - The Foundry's guardian roster is data (`exile/foundry_spawns/{upper,deep}.json`), still vanilla stand-ins until #56's own mobs land. The see-through Descent doorway (#48) waits on the Immersive Portals jar and a Mac test.
 
 The flat four-level maze is gone. New Frontier content is paused until things look good. Per the redundancy audit (#49) Frontier is moving onto Core's room rule and Commons' townsperson.
+Frontier audit (2026-11-28, branch claude/frontier-audit): #10 (rooms through Core's scanner) and #12 (Foundry, Keeper, Descent) were already done in code and are closed. The bestiary format is pinned in `libs/exile-rules` (`bestiary/BestiaryEntry`, 7 tests) and written up in `docs/bestiary.md`; Frontier ships a page for each of its four living entity types (`data/exile_frontier/exile/bestiary/`) and `BestiaryCheck` validates every namespace's pages on reload and errors on a Frontier mob without one (#18). Core's book (#19) is still to be written and should read the pages through the same record. #9 is Frontier's one client playtest issue (seven checks); #13, #14, #53, #55 stay open.
 Pack manifest (PR #64): the whole roster is pinned, about 166 Modrinth mods with dependencies resolved, plus Storage Drawers, Every Compat, Chipped (Rechiseled removed), Sophisticated Backpacks and RightClickHarvest added on Ian's calls. CurseForge-only mods (Neo Tinkers', Twilight Forest, ChemLib, ExtendedAE, FTB Ultimine, CelesTech, Chisels & Bits) are added on the Mac. The server boot test reaches Done on the Mac with every mod except Immersive Portals, which clashes with Sable (Create Aeronautics, #107); see `pack/BOOT-TEST.md` and #108 for the leftovers. No client boot yet.
 
 World generation (merged from PR #46): the worldgen stack is pinned in `pack/mods/` (19 mods), the ore
@@ -105,12 +106,13 @@ Agents:
 - #27 large: wire Commons to Core's room scanner, stockpiles and judge (after #5, #16).
 - #68 small: regenerate the Compendium once the skill-tree rework and cryopod intro are in the doc; done when the published book matches the doc.
 - #69 medium: draw the 5 embedded diagrams as Compendium plates.
-- #9-#15: Exile Frontier work, claimed by the Terraria-track thread.
+- #13 large, #53 large, #55 large: the rest of Frontier's first wave and the two new boss pairs (Thrummother; Ooze Regent and Gleam Consort); each new mob needs a bestiary page (`docs/bestiary.md`). #14 medium: art for the Ring, Keeper and town folk, plus bestiary sketches. Sequenced after the visual pass.
 
 Human (Ian):
 - #80 small: approve the sickness cures (restorative flask, good-home bed, medicinal dish, town healer).
 - #84 small: approve the food draft numbers.
 - #3 small: make the Prism instance and register it in Modlab.
+- #9 medium: Frontier's client playtest (seven checks listed on the issue; needs the Mac's client).
 - #57 small: review the third skills draft (21 skills in three areas of seven, verb perks, feats; Skills and perks tab); PR #77 encodes it.
 - #89 small: review the Magic tab (one magic system on Iron's Spells, foci, constructs, accessories).
 - #58 small: review the flora, fauna and food draft.
@@ -140,10 +142,10 @@ the pack ships as a packwiz export (`cd pack && packwiz modrinth export`). Serve
 - #6 Exile Tinkers: first slice (bridge, spear, hammer, wings, rod)
 - #7 The one ore data pack
 - #8 Oritech: fork and fit it as the multiblock tier
-- #9-#15 Exile Frontier (first slice in PR #15, art, Sunken Foundry, town folk into Exile Commons)
+- #9, #11, #13, #14 Exile Frontier (client playtest, town folk into Exile Commons, rest of the first wave, art); #53, #55 its new bosses
 - #16 Exile Core: world systems
 - #17 Later: dynamic content hooks for AI-generated content
-- #19 Exile Core: combat skills, Agility, bestiary, map, body parts, sickness, implants
+- #19 Exile Core: combat skills, Agility, bestiary (format and Frontier's pages done, see `docs/bestiary.md`; the book itself open), map, body parts, sickness, implants
 - #20 Exile Core: crafting overhaul
 - #24-#29 Exile Commons: server playtest, townsperson entity, market screen, Core wiring, Charter and data, links between towns
 - #60 Exile Commons: room pictures for Jev (client renders on close calls; glue uncompiled; Core's Jev client must send them as images)
@@ -191,6 +193,7 @@ the pack ships as a packwiz export (`cd pack && packwiz modrinth export`). Serve
 
 ## Decisions
 
+- 2026-11-28 (Frontier audit): the bestiary format is pinned in `libs/exile-rules` (`BestiaryEntry`) before Core's book exists, so Frontier's pages are Core's data from day one and no second format appears; the Frontier-side `BestiaryCheck` only validates and goes once Core loads the pages (#19). Townsfolk get pages too (kind `townsfolk`); projectiles don't. Fill speed is the Exploration flat bonus, and the 99 unlock fills a page in one study.
 - 2026-11-28: The Sunken Foundry is the pack's intro and its dungeon. Players wake from cryopods in the Wake Hall (world spawn) on top of it. The labyrinth is an irregular 3D maze under the Keeper's Hall, sealed until the Keeper falls. Its walls are Foundry stone, Terraria-dungeon-brick style: blast-proof, no vanilla spawns, and about an hour a block without a breaker tool. Ian picked the breaker tier: the first Nether-side Tinkers metal, so Scorchsteel from the Keeper doesn't count (#65). The Foundry's own spawner is the only source of its monsters.
 - 2026-11-28: NeoForge 1.21.1, not Forge 26.3 (the roster lives there). Write our own ARPG core rather than use Mine and Slash (Forge 1.20.1, ARR).
 - 2026-11-28 (Ian, pack manifest): Create Cobblestone stays; Power Loader only if needed and limited; Contraption Terminals retooled; Storage Drawers in with all upgrades but creative/vending, gated by Resonium; AE2 cells may hold blocks at higher tiers; Chipped replaces Rechiseled and its bench screens are an allowed menu; Sophisticated Backpacks in as accessories and the inventory-growth path (crafting upgrade 2x2 to 4x4, smelting on the one fuels table, feeding picks varied meals); RightClickHarvest must work with every crop.
