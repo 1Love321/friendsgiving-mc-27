@@ -78,7 +78,7 @@ Implants and augments write stats, never skill levels.
 
 **Health, stamina and mana don't grow with levels.** They grow from gear (Tinkers armour and traveller's gear traits) and CelesTech implants, so a stronger body is something you make, not something a level hands out. This replaces the Vitality, Stamina and Focus picks of the second draft.
 
-**The numbers.** With every skill at 99 you would pass level 100, so the cap is reached first. That gives about 100 perk points for 315 branch nodes across 21 skills, about a third, as in Skyrim. Every character is a real specialist, and a group of four covers each other.
+**The numbers.** The character level has no cap (Ian, 29 Nov 2026). Every skill at 99 is character level 124, which gives 123 perk points for 315 branch nodes across 21 skills, a little over a third, as in Skyrim. Past that, Legendary resets level skills again, so the character keeps gaining a perk point and an attribute pick each level, and a feat every tenth. Every character is still a real specialist, and a group of four covers each other.
 
 **Legendary skills.** At 99, you can make a skill Legendary, as in Skyrim. It drops back to 15, refunds its perk points, and keeps a gold star in the Ledger. It levels again from there, so it feeds character XP again and leaves room to try another build.
 
