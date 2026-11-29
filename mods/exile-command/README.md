@@ -11,10 +11,17 @@ player opens a tactical view and directs their townspeople anywhere the post can
   doesn't count; `minElevation` in `serverconfig/exile_command-server.toml`). With Exile Commons it must also be in a
   town, in a closed room Commons types as a **command post** (the post is that room's furniture). A failed rule says
   which on the action bar.
-- **The view** is a screen over the world, per player; it claims no key binding and doesn't pause. The camera stays
-  at the player's eyes by the post and turns freely: Q/E, the arrow keys, the screen edges and right-drag turn, W/S
-  tilt, scroll zooms like a spyglass. The HUD, hand and block outline are hidden while it is open; a compass strip
-  runs along the top and hovering a unit shows its name, role, task and order.
+- **The view** is a screen over the world, per player; it claims no key binding and doesn't pause. It is a
+  bird's-eye view: the camera leaves the player (who stays drawn at the post) and hangs over a point on the ground,
+  32 blocks up at 60 degrees to start (`client/TacticalView`, moved by `mixin/CameraMixin`; geometry in
+  `logic/BirdsEye`). Arrows, the screen edges or a middle drag pan it within the post's range; Q/E or a right drag
+  turn; W/S tilt (35 to 90 degrees); scroll raises or lowers it (8 to 96 blocks). The HUD, hand and block outline
+  are hidden while it is open; a compass strip runs along the top and hovering a unit shows its name, role, task and
+  order.
+- **Fog over what the post can't see** (`client/FogOfWar`, `logic/SightGrid`): the land round the post is a grid of
+  2-block cells, 600 tested a tick nearest first with the server's own sight ray from the commander's eye to just
+  above each cell's top. Hidden cells get a dark cap and skirts down to lower neighbours (one vertex buffer, rebuilt
+  at most twice a second); mobs standing in them aren't drawn (`mixin/EntityRenderDispatcherMixin`).
 
   | Input | Does |
   |---|---|
@@ -24,8 +31,8 @@ player opens a tactical view and directs their townspeople anywhere the post can
   | P, then left click | Patrol between where the unit stands and there, fighting what it meets |
   | V | Step the selection's stance: aggressive (chases within 16), defensive (6, the old hold), passive (never fights) |
   | H / R | Hold where it stands / release to its own routine |
-  | Ctrl+1-9 / 1-9 | Store the selection as a group / select the group (press twice quickly to turn to it) |
-  | . / Ctrl+A | Select the next idle unit and turn to it / select every unit in sight |
+  | Ctrl+1-9 / 1-9 | Store the selection as a group / select the group (press twice quickly to look at it) |
+  | . / Ctrl+A | Select the next idle unit and look at it / select every unit in sight |
   | Tab | The roster |
   | Esc | Cancel an armed A or P, else leave |
 
@@ -33,13 +40,13 @@ player opens a tactical view and directs their townspeople anywhere the post can
   orange ring. A unit in sight that is hurt shows a pulsing red ring, or a red arrow at the screen's edge pointing
   round to it, with a soft bell at most every 1.5 s (the server sends one alert per unit per 3 s).
 - **The roster (Tab)** is the post's use out of combat: a table of every unit in sight (name, role, task, health,
-  distance). Click a header to sort (again reverses); click a row to select the unit and turn to it (shift adds rows);
+  distance). Click a header to sort (again reverses); click a row to select the unit and look at it (shift adds rows);
   click a role to step it (right click steps back), for every selected row when the clicked one is selected. Above
   it, the town line: idle, working and sheltering counts, repairs waiting around the post, and what the stores lack
   to make them. Role changes are checked on the server like orders (a session at a post, sight, ownership).
 - **Sight is range.** A unit can be selected and ordered, and a move target chosen, only if a block ray reaches it, up
-  to 160 blocks (`sightRange`). The ray starts at the commander's own eyes (the camera) while they stand by the post,
-  so what is drawn is exactly what can be ordered; the post's eye is the fallback for a commander away from it. Glass,
+  to 160 blocks (`sightRange`). The ray starts at the commander's own eyes while they stand by the post, the same
+  point the fog is drawn from, so what is uncovered is exactly what can be ordered; the post's eye is the fallback for a commander away from it. Glass,
   panes and bars (`#exile_command:see_through`) don't block it, so a post room can have windows. The server decides;
   every 10 ticks it sends each open view the units it sees (role, task, health, order, waypoints, who gave it) and
   every 40 ticks the town line.
@@ -87,8 +94,9 @@ place, `compat/CommonsPosts`, behind `ModList.isLoaded("exile_commons")`.
 The design follows SoLegendary's [Reign of Nether](https://github.com/SoLegendary/reignofnether) (GPL-3.0), which turns
 Minecraft into an RTS: the feel of its camera controls, drag-box selection, and spreading a group's move into a square
 formation with units matched to slots in order. No Reign of Nether code is carried over; this mod is our own code.
-Left out: its orthographic camera (Sodium and Iris cull and shade from the projection), factions, buildings,
-resources, fog of war, the minimap, production and the match flow.
+Ours, not theirs: the fog is the post's line of sight, not a match's explored map. Left out: its orthographic
+camera (ours is perspective, since Sodium and Iris cull and shade from the projection), factions, buildings,
+resources, the minimap, production and the match flow.
 
 ## Build and test
 

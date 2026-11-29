@@ -16,6 +16,7 @@ import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.network.chat.Component;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.entity.PathfinderMob;
+import net.minecraft.world.phys.Vec3;
 import net.neoforged.neoforge.network.PacketDistributor;
 
 /**
@@ -67,11 +68,11 @@ final class RosterPanel {
     private List<PathfinderMob> rows() {
         List<PathfinderMob> rows = new ArrayList<>(screen.inSight);
         Comparator<PathfinderMob> by = switch (sort) {
-            case NAME -> Comparator.comparing(e -> e.getDisplayName().getString());
+            case NAME -> Comparator.comparing(e -> Draw.name(e).getString());
             case ROLE -> Comparator.comparing(e -> role(e).ordinal());
             case TASK -> Comparator.comparing(e -> task(e).ordinal());
             case HEALTH -> Comparator.comparingDouble(e -> e.getHealth() / Math.max(1F, e.getMaxHealth()));
-            case DISTANCE -> Comparator.comparingDouble(e -> e.distanceToSqr(TacticalView.camera()));
+            case DISTANCE -> Comparator.comparingDouble(e -> e.distanceToSqr(Vec3.atCenterOf(screen.post)));
         };
         rows.sort(descending ? by.reversed() : by);
         return rows;
@@ -124,11 +125,11 @@ final class RosterPanel {
 
     private String cell(Column c, PathfinderMob e) {
         return switch (c) {
-            case NAME -> e.getDisplayName().getString();
+            case NAME -> Draw.name(e).getString();
             case ROLE -> Component.translatable(role(e).langKey()).getString();
             case TASK -> UnitBook.state(e.getId()).map(s -> Component.translatable(s.task().langKey()).getString()).orElse("-");
             case HEALTH -> Math.round(e.getHealth()) + "/" + Math.round(e.getMaxHealth());
-            case DISTANCE -> Math.round(Math.sqrt(e.distanceToSqr(TacticalView.camera()))) + "m";
+            case DISTANCE -> Math.round(Math.sqrt(e.distanceToSqr(Vec3.atCenterOf(screen.post)))) + "m";
         };
     }
 

@@ -25,6 +25,12 @@ public final class ExileCompat {
     public static final String CURIOS = "curios";
     public static final String SOPHISTICATED_BACKPACKS = "sophisticatedbackpacks";
     public static final String CARRY_ON = "carryon";
+    /** Weather, Storms &amp; Tornadoes: the weather engine behind Core's {@code Sky} (compat/weather2). */
+    public static final String WEATHER2 = "weather2";
+    /** Serene Seasons: the season, for the weather rules (compat/sereneseasons). */
+    public static final String SERENE_SEASONS = "sereneseasons";
+    /** Botania: mana pools get a Liquid Resonance face (compat/botania, #384). */
+    public static final String BOTANIA = "botania";
 
     private ExileCompat() {}
 
@@ -51,6 +57,11 @@ public final class ExileCompat {
         }
         if (mods.isLoaded(SOPHISTICATED_BACKPACKS)) SophisticatedPacks.init(modBus);
         if (mods.isLoaded(CARRY_ON)) CarryOnCompat.init(game);
+        if (mods.isLoaded(WEATHER2)) com.cybersicilian.exile_core.compat.weather2.Weather2Compat.init(modBus, game);
+        if (mods.isLoaded(SERENE_SEASONS)) com.cybersicilian.exile_core.compat.sereneseasons.Seasons.init();
+        // Liquid Resonance is CEI's fluid, so the faces need it too (compat/resonance).
+        boolean resonance = mods.isLoaded(com.cybersicilian.exile_core.compat.resonance.LiquidResonance.MOD);
+        if (resonance && mods.isLoaded(BOTANIA)) com.cybersicilian.exile_core.compat.botania.ManaPools.init(modBus);
         ExileCore.LOGGER.info("Exile Core compat: machine namespaces {}", MachineBuilding.watched());
     }
 }

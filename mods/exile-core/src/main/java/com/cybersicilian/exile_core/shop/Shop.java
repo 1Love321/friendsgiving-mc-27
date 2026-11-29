@@ -61,6 +61,9 @@ public final class Shop {
     }
 
     public static void init(IEventBus modBus) {
+        if (net.neoforged.fml.loading.FMLEnvironment.dist == net.neoforged.api.distmarker.Dist.CLIENT) {
+            com.cybersicilian.exile_core.shop.client.ShopClient.initMod(modBus);
+        }
         modBus.addListener((RegisterPayloadHandlersEvent e) -> e.registrar("1")
                 .playToServer(Trade.TYPE, Trade.CODEC, (msg, ctx) -> ctx.enqueueWork(() -> {
                     if (ctx.player() instanceof ServerPlayer p) trade(p, msg.offer, msg.batch);
@@ -69,6 +72,7 @@ public final class Shop {
                     if (ctx.player().containerMenu instanceof MerchantMenu m && m.containerId == msg.containerId)
                         applyUses(m, msg);
                 })));
+        CounterTrade.init(modBus);
     }
 
     /** Makes the trade at {@code index} once, or up to {@link #BATCH} times; returns how many trades were made. */
@@ -77,6 +81,10 @@ public final class Shop {
         MerchantOffers offers = m.getOffers();
         if (index < 0 || index >= offers.size()) return 0;
         MerchantOffer offer = offers.get(index);
+        if (!CounterTrade.barter(player, m, offer)) {
+            CounterTrade.after(player, m, 0);
+            return 0;
+        }
         m.setSelectionHint(index);
         Slot out = m.getSlot(RESULT);
         int made = 0;
@@ -96,12 +104,19 @@ public final class Shop {
         returnPayment(player, m);
         if (made > 0) {
             player.playNotifySound(SoundEvents.CHAIN_STEP, SoundSource.PLAYERS, 0.6F, 1.5F + player.getRandom().nextFloat() * 0.3F);
-            int[] uses = new int[offers.size()];
-            for (int i = 0; i < uses.length; i++) uses[i] = offers.get(i).getUses();
-            PacketDistributor.sendToPlayer(player, new Uses(m.containerId, uses, m.getTraderXp()));
+            sendUses(player, m);
         }
         m.broadcastChanges();
+        CounterTrade.sendQuotes(player, m);
         return made;
+    }
+
+    /** Each offer's uses and the trader's XP to the client. */
+    static void sendUses(ServerPlayer player, MerchantMenu m) {
+        MerchantOffers offers = m.getOffers();
+        int[] uses = new int[offers.size()];
+        for (int i = 0; i < uses.length; i++) uses[i] = offers.get(i).getUses();
+        PacketDistributor.sendToPlayer(player, new Uses(m.containerId, uses, m.getTraderXp()));
     }
 
     /**

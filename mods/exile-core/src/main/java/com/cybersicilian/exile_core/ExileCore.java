@@ -87,6 +87,7 @@ public final class ExileCore {
         com.cybersicilian.exile_core.viewer.ViewerTables.shareCore();
         com.cybersicilian.exile_core.hunt.HuntTrophies.init(modBus);
         modBus.addListener((net.neoforged.neoforge.event.RegisterGameTestsEvent e) -> e.register(com.cybersicilian.exile_core.hunt.HuntTrophyGameTest.class));
+        com.cybersicilian.exile_core.world.weather.WeatherHazards.init(modBus);
 
         IEventBus game = NeoForge.EVENT_BUS;
         game.register(new com.cybersicilian.exile_core.gear.GearEvents());

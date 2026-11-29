@@ -1,5 +1,6 @@
 package com.cybersicilian.exile_core.food.campfire;
 
+import com.cybersicilian.exile_core.world.weather.Sky;
 import com.cybersicilian.exile_core.cue.Cue;
 import com.cybersicilian.exile.rules.CampRules;
 import com.cybersicilian.exile_core.data.ExileXp;
@@ -107,7 +108,7 @@ public final class BowDrillItem extends Item {
             ExileXp.of(player).calories().drain(DRAW_CALORIES);
             stack.hurtAndBreak(1, player, LivingEntity.getSlotForHand(player.getUsedItemHand()));
         }
-        boolean wet = level.isRaining() && level.getBiome(pos).value().hasPrecipitation();
+        boolean wet = Sky.precipitating(level, pos);
         boolean open = CampWeather.openSky(level, pos);
         double chance = player.isCreative() ? 1.0 : CampRules.bowDrillChance(Cooking.baseLevel(player), wet, open);
         if (player.getRandom().nextDouble() < chance) {

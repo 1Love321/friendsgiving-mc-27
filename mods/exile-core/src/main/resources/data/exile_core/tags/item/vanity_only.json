@@ -1,15 +1,8 @@
 {
+  "_comment": "Fauna family: cosmetics worn only in vanity slots (tools/progression/generators/fauna).",
   "values": [
     {
       "id": "alexsmobs:fedora",
-      "required": false
-    },
-    {
-      "id": "alexsmobs:sombrero",
-      "required": false
-    },
-    {
-      "id": "alexsmobs:novelty_hat",
       "required": false
     },
     {
@@ -17,23 +10,31 @@
       "required": false
     },
     {
-      "id": "alexsmobs:unsettling_kimono",
-      "required": false
-    },
-    {
       "id": "alexsmobs:moose_headgear",
       "required": false
     },
     {
-      "id": "enderman_overhaul:badlands_hood",
+      "id": "alexsmobs:novelty_hat",
       "required": false
     },
     {
-      "id": "enderman_overhaul:savanna_hood",
+      "id": "alexsmobs:sombrero",
       "required": false
     },
     {
-      "id": "enderman_overhaul:snowy_hood",
+      "id": "alexsmobs:unsettling_kimono",
+      "required": false
+    },
+    {
+      "id": "endermanoverhaul:badlands_hood",
+      "required": false
+    },
+    {
+      "id": "endermanoverhaul:savanna_hood",
+      "required": false
+    },
+    {
+      "id": "endermanoverhaul:snowy_hood",
       "required": false
     },
     {

@@ -5,6 +5,7 @@ import com.cybersicilian.exile_core.shop.Shop;
 import com.cybersicilian.exile_core.shop.ShopPrice;
 import java.util.ArrayList;
 import java.util.List;
+import com.mojang.datafixers.util.Either;
 import net.minecraft.ChatFormatting;
 import net.minecraft.client.gui.GuiGraphics;
 import net.minecraft.client.gui.screens.Screen;
@@ -12,6 +13,7 @@ import net.minecraft.client.gui.screens.inventory.AbstractContainerScreen;
 import net.minecraft.client.resources.sounds.SimpleSoundInstance;
 import net.minecraft.locale.Language;
 import net.minecraft.network.chat.Component;
+import net.minecraft.network.chat.FormattedText;
 import net.minecraft.sounds.SoundEvents;
 import net.minecraft.util.Mth;
 import net.minecraft.world.entity.npc.VillagerData;
@@ -19,6 +21,7 @@ import net.minecraft.world.entity.player.Inventory;
 import net.minecraft.world.inventory.ClickType;
 import net.minecraft.world.inventory.MerchantMenu;
 import net.minecraft.world.inventory.Slot;
+import net.minecraft.world.inventory.tooltip.TooltipComponent;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.trading.MerchantOffer;
 import net.minecraft.world.item.trading.MerchantOffers;
@@ -37,9 +40,9 @@ import net.neoforged.neoforge.network.PacketDistributor;
  * left edge as on every container screen.
  */
 public final class ShopScreen extends AbstractContainerScreen<MerchantMenu> {
-    static final int W = 176, PAD = 7, TOP = 18, TILE_W = 26, TILE_H = 30, COLS = 6, LABEL_H = 12;
-    static final int GRID_W = COLS * TILE_W, BAR_X = PAD + GRID_W + 2, BAR_W = 4, XP_W = 52;
-    static final int INV_SLOTS = 36, FIRST_INV = 3;
+    static final int W = 176, PAD = 7, TOP = 18, TILE_W = 30, TILE_H = 30, COLS = 5, LABEL_H = 12;
+    static final int GRID_W = COLS * TILE_W, BAR_X = W - PAD - 4, BAR_W = 4, XP_W = 52;
+    static final int INV_SLOTS = 36, FIRST_INV = 3, GRAY = 0xFFAAAAAA, RED = 0xFFFF5555;
 
     record Tile(int offer, int x, int y) {}
 
@@ -48,6 +51,7 @@ public final class ShopScreen extends AbstractContainerScreen<MerchantMenu> {
     record Layout(List<Tile> tiles, List<Label> labels, int height) {}
 
     private final Slot[] originals;
+    private int rows;
     private int viewH;
     private int scroll;
     private boolean dragging;
@@ -59,15 +63,32 @@ public final class ShopScreen extends AbstractContainerScreen<MerchantMenu> {
         this.imageWidth = W;
     }
 
+    /**
+     * Tile rows to show: enough for every offer (the window shrinks for a small shop), at most five and at most what
+     * fits the screen; the rest scrolls.
+     */
+    int rowsWanted() {
+        int fit = Mth.clamp((height - 131) / TILE_H, 2, 5);
+        int need = Math.max(2, (layout().height - LABEL_H + TILE_H - 1) / TILE_H);
+        return Math.min(fit, need);
+    }
+
     @Override
     protected void init() {
-        int rows = Mth.clamp((height - 131) / TILE_H, 2, 5);
+        rows = rowsWanted();
         viewH = LABEL_H + rows * TILE_H;
         imageHeight = TOP + viewH + 14 + 76 + 7;
         super.init();
         inventoryLabelX = 8;
         inventoryLabelY = TOP + viewH + 3;
         placeSlots();
+    }
+
+    /** The offers arrive just after the window opens, and a restock or level-up can add more: resize to fit. */
+    @Override
+    protected void containerTick() {
+        super.containerTick();
+        if (rowsWanted() != rows) rebuildWidgets();
     }
 
     /** Hides the payment and result slots and lays the inventory out under the grid. */
@@ -160,7 +181,7 @@ public final class ShopScreen extends AbstractContainerScreen<MerchantMenu> {
         super.render(g, mouseX, mouseY, partialTick);
         if (hovered >= 0 && hovered < menu.getOffers().size() && menu.getCarried().isEmpty()) {
             MerchantOffer o = menu.getOffers().get(hovered);
-            g.renderTooltip(font, tooltip(o), ShopPrice.shown(o).getTooltipImage(), mouseX, mouseY);
+            g.renderComponentTooltipFromElements(font, tooltip(o), mouseX, mouseY, ShopPrice.shown(o));
         } else {
             renderTooltip(g, mouseX, mouseY);
         }
@@ -261,22 +282,27 @@ public final class ShopScreen extends AbstractContainerScreen<MerchantMenu> {
         g.fill(x + now, y, x + now + extra, y + 5, 0xFFC8FFA0);
     }
 
-    private List<Component> tooltip(MerchantOffer o) {
+    /** The item's own tooltip, then the price in coin icons, what you have, stock, XP and the click hints. */
+    private List<Either<FormattedText, TooltipComponent>> tooltip(MerchantOffer o) {
         Inventory inv = minecraft.player.getInventory();
         long purse = Purse.ClientState.copper();
         boolean buys = ShopPrice.buysFromPlayer(o);
-        List<Component> lines = new ArrayList<>(Screen.getTooltipFromItem(minecraft, ShopPrice.shown(o)));
-        List<ShopPrice.Good> goods = ShopPrice.goods(o);
+        ItemStack shown = ShopPrice.shown(o);
+        List<Either<FormattedText, TooltipComponent>> out = new ArrayList<>();
+        Screen.getTooltipFromItem(minecraft, shown).forEach(c -> out.add(Either.left(c)));
+        shown.getTooltipImage().ifPresent(img -> out.add(Either.right(img)));
         if (buys) {
-            lines.add(Component.translatable("exile_core.shop.pays", ShopDraw.coinText(ShopPrice.payout(o)), o.getCostA().getCount())
-                    .withStyle(ChatFormatting.GRAY));
+            out.add(Either.right(new CoinLine(Component.translatable("exile_core.shop.pays", o.getCostA().getCount()),
+                    ShopPrice.payout(o), GRAY)));
         } else if (ShopPrice.coins(o) > 0) {
-            lines.add(Component.translatable("exile_core.shop.price", ShopDraw.coinText(ShopPrice.coins(o))).withStyle(ChatFormatting.GRAY));
+            out.add(Either.right(new CoinLine(Component.translatable("exile_core.shop.price"), ShopPrice.coins(o), GRAY)));
             long spend = ShopPrice.spendable(inv, purse);
             if (spend < ShopPrice.coins(o)) {
-                lines.add(Component.translatable("exile_core.shop.purse", ShopDraw.coinText(spend)).withStyle(ChatFormatting.RED));
+                out.add(Either.right(new CoinLine(Component.translatable("exile_core.shop.purse"), spend, RED)));
             }
         }
+        List<Component> lines = new ArrayList<>();
+        List<ShopPrice.Good> goods = ShopPrice.goods(o);
         for (ShopPrice.Good good : goods) {
             int have = ShopPrice.have(inv, good.cost());
             boolean enough = have >= good.shown().getCount();
@@ -296,7 +322,8 @@ public final class ShopScreen extends AbstractContainerScreen<MerchantMenu> {
         }
         lines.add(Component.translatable(buys ? "exile_core.shop.sell_hint" : "exile_core.shop.buy_hint")
                 .withStyle(ChatFormatting.DARK_GRAY));
-        return lines;
+        lines.forEach(c -> out.add(Either.left(c)));
+        return out;
     }
 
     // ---- Input ---------------------------------------------------------------------------------------------

@@ -34,7 +34,7 @@ handler.
 Each is one row of nine, all open: ammo is the reason to keep it, so it is not rationed like the basket.
 
 **Refill (fewer clicks).** Opening an arrow rack or ammo crate tops up your worn slots of its kind from it before the
-screen opens, so a refill costs the one click you would spend opening it anyway. Exile-rules `Ammo.refill` decides
+screen opens, so a refill costs the one click you would spend opening it anyway. Exile-rules `AmmoRefill` decides
 what moves: a slot holding ammo takes more of the same; an empty slot takes the ammo the rack holds most of.
 
 ## Turrets: one targeting core, launchers per ammo kind
@@ -46,15 +46,39 @@ neighbours) is general; what it fires is a `Launcher` per `Ammo.Kind`:
 | Turret | Kind | Act | Mod | State |
 |---|---|---|---|---|
 | Arrow turret | ARROWS | 1 | Exile Core | Built: fires the arrow item it draws (tipped and spectral arrows keep their effects) |
-| Gun turret | BULLETS | 1 | Exile Core with Iron's Arms | Issue: after `claude/gunsmithing` merges, a launcher over Iron's Arms' bullet entity |
-| CBC fire control | munitions | 3 | Exile Core compat with CBC | Issue: a spike first, aiming a cannon mount at a target and firing it by redstone |
+| CBC fire control | munitions | 3 | Exile Core, CBC by reflection | Built: aims the mount, powers its firing side, loads it from munitions racks; pack-run check [#477](https://github.com/cybersicilian/friendsgiving-mc-27/issues/477) |
+| Gun turret | BULLETS | 1 | Exile Core with Iron's Arms | [#478](https://github.com/cybersicilian/friendsgiving-mc-27/issues/478): after `claude/gunsmithing` merges, a launcher over Iron's Arms' bullet entity |
 
 Exile-rules `Turrets` keeps the rules: target choice, the ballistic aim for an arrow's arc, and the fire interval.
 Turret kills train nothing (a machine; the ledger's Guardian Beam row says the same).
 
+## Decisions (Ian, 2026-11-29)
+
+- Build both turrets now: the arrow turret and CBC fire control.
+- Opening an ammo store refills the worn slots (no separate click or panel button).
+- A refill fills an empty slot with the ammo the store holds most of.
+
+## How fire control drives a CBC mount (spike, CBC 5.11.7)
+
+Read from the jar with `javap`: `CannonMountBlockEntity.setYaw(float)` and `setPitch(float)` only set the aim fields
+(the yaw and pitch shafts add their rotation each tick, so with no shaft turning the aim holds); the mount clamps pitch
+to the cannon's elevation and depression. It fires on a redstone signal from the block on its `horizontal_facing` side
+and assembles on one from the opposite side. It exposes an item handler that loads the cannon. So fire control sits
+on the firing side, sets the aim by reflection (`compat/cbc/CbcMounts`: no Create or CBC on Exile Core's compile
+classpath), holds its signal while it has a target, and pushes munitions into that handler. Not yet seen in a pack
+run: the pitch sign per mount facing, and the muzzle speed `Turrets.CANNON` assumes (#477).
+
+## Known limits
+
+- Turrets fire at any `Enemy` mob in range and sight. They never target players, but an arrow can hit a player who
+  walks into its path.
+- A turret sees from just above its top face, so a block on top blinds it (fire control sees from the cannon).
+- Turrets draw from any container touching them (a chest works too); the ammo stores are simply the containers made for it.
+- The blocks are static cubes with first-pass art (#479).
+
 ## Which mod owns what
 
-- **Exile Core**: the ammo stores (`storage/`), the turret core and the arrow turret (`defense/`), refill.
-- **exile-rules**: `Ammo.refill`, `Turrets`.
+- **Exile Core**: the ammo stores (`storage/`), refill (`gear/AmmoRefills`), the turret core, the arrow turret and fire control (`defense/`, `compat/cbc`).
+- **exile-rules**: `AmmoRefill`, `Turrets`.
 - **Create Big Cannons**: cannons and munitions; the munitions rack only stores them.
 - **Exile Legends invasions**: unchanged; turrets are the base defence the doc already expects the pack to supply.

@@ -1,5 +1,6 @@
 package com.cybersicilian.exile_core.food.campfire;
 
+import com.cybersicilian.exile_core.world.weather.Sky;
 import com.cybersicilian.exile.rules.CampRules;
 import com.cybersicilian.exile_core.alchemy.AlchemistCauldronBlock;
 import net.minecraft.core.BlockPos;
@@ -13,8 +14,8 @@ import net.minecraft.world.level.levelgen.Heightmap;
 
 /**
  * Reads the weather around a camp station for {@link CampRules}: open sky, daylight, rain or snow, open sides (wind),
- * a lit fire below and the biome's temperature. Core has no climate model yet, so this reads the vanilla weather and
- * biome; when the climate lands, only this class changes.
+ * a lit fire below and the biome's temperature. Rain comes from {@link Sky}, which asks the weather engine (its storms
+ * are local, so vanilla's world-wide rain flag would be wrong here).
  */
 public final class CampWeather {
     private CampWeather() {}
@@ -23,7 +24,7 @@ public final class CampWeather {
     public static CampRules.Weather at(Level level, BlockPos pos, int fireDepth) {
         Biome biome = level.getBiome(pos).value();
         boolean sky = openSky(level, pos);
-        boolean wet = level.isRaining() && biome.hasPrecipitation();
+        boolean wet = Sky.precipitating(level, pos);
         int open = 0;
         for (Direction d : Direction.Plane.HORIZONTAL) {
             if (level.getBlockState(pos.relative(d)).isAir()) open++;
@@ -33,7 +34,7 @@ public final class CampWeather {
 
     /** True when rain or snow is falling on this spot from an open sky. */
     public static boolean wetFromSky(Level level, BlockPos pos) {
-        return level.isRaining() && openSky(level, pos) && level.getBiome(pos).value().hasPrecipitation();
+        return openSky(level, pos) && Sky.precipitating(level, pos);
     }
 
     /**

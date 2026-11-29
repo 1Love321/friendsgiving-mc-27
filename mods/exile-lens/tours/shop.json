@@ -43,7 +43,7 @@
     {
       "name": "hover-barter",
       "commands": [
-        "@cursor 45 44"
+        "@cursor 52 44"
       ],
       "wait_ticks": 10,
       "settle": false
@@ -51,7 +51,7 @@
     {
       "name": "hover-will-buy",
       "commands": [
-        "@cursor 19 98"
+        "@cursor 22 116"
       ],
       "wait_ticks": 10,
       "settle": false

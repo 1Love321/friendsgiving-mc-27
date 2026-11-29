@@ -16,7 +16,6 @@ import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
 import net.minecraft.world.item.trading.ItemCost;
 import net.minecraft.world.item.trading.MerchantOffer;
-import net.minecraft.world.item.trading.MerchantOffers;
 import net.minecraft.world.level.GameType;
 import net.minecraft.world.phys.Vec3;
 import net.neoforged.neoforge.common.util.FakePlayerFactory;
@@ -41,7 +40,7 @@ public final class ShopGameTest {
     private static ServerPlayer open(GameTestHelper helper, MerchantOffer... offers) {
         WanderingTrader trader = helper.spawn(EntityType.WANDERING_TRADER, TRADER);
         trader.setNoAi(true);
-        trader.overrideOffers(new MerchantOffers());
+        trader.getOffers().clear(); // a server-side trader ignores overrideOffers and rolls its own
         for (MerchantOffer o : offers) trader.getOffers().add(o);
         ServerPlayer p = FakePlayerFactory.get(helper.getLevel(), BUYER);
         p.gameMode.changeGameModeForPlayer(GameType.SURVIVAL);

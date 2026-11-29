@@ -29,14 +29,18 @@ and every file below from it, and `--check` reports anything stale. DIR is a con
 
 ## Calls left to Ian (DESIGN-CALLS, issue #426)
 
-- **Cosmetic hats** (fedora, sombrero, novelty hat, frontiersman's cap, kimono): cut under the gear rule because they
-  sit in the armour slot. They could come back as Curios cosmetics.
+- **Cosmetic hats** (decided 2026-11-29, Ian): the fedora, sombrero, novelty hat, frontiersman's cap, kimono, antler
+  headdress, the three Enderman Overhaul hoods and the Wildfire's crown are **vanity only**. They are in
+  `#exile_core:vanity_only` (written by `gen_fauna.py` from the `VANITY` rows): putting one on as armour moves it to
+  its vanity slot, where it is drawn over the armour and gives nothing. A hood worn for looks does not calm endermen;
+  a carved pumpkin still does. The vanity slots and banner cloaks are Exile Core's (`vanity/`, README "Vanity").
 - **Locators** (echolocator, endolocator, strange fish finder): kept for now. They overlap the Exploration skill's
   job of finding places.
 - **Totems** of freezing and illusion: kept as the Iceologer's and Illusioner's drops (one verb each, a cousin of
   the totem of undying).
-- **Bosses:** the Void Worm and the Wildfire keep their loot minus cut gear; whether they become mid-bosses or are
-  switched off is #426's call.
+- **Bosses** (decided 2026-11-29, Ian): the Void Worm and the Wildfire stay as mid-bosses (`MIDBOSSES` in the table:
+  ledger kind `miniboss`, no core and no ladder rung). The Wildfire keeps its crown fragments, and the crown they make
+  is a vanity trophy.
 - **Which duplicate stays:** the dedupe list above is a default; swapping one is a one-line change in the table.
 
 ## Gotchas
@@ -44,10 +48,16 @@ and every file below from it, and `--check` reports anything stale. DIR is a con
 - `build.py --index` expands every family's globs against the index it is given. Run against an index of only these
   seven jars, it rewrites every other family's `exile/progression/<family>.json`, the hidden tag, `cuts.md` and
   `coverage.md` from almost nothing. Without the full content index, run it with `--check` only after a backup, or
-  merge just the `fauna` rows (what this pass did).
+  merge just the `fauna` rows (what this pass did). The clean way: build twice in a scratch copy, once with the
+  committed `fauna.csv` and once with the new one, and apply only the difference.
+- `gen_fauna.py` removes recipe and loot files it wrote before but no longer calls for, using its own manifest
+  `written.txt`. Other sessions write into the same mod folders (the leather pass's hide recipes), so it never sweeps
+  a folder.
 - The pages carry no lore or behaviour lines yet; the book shows what the data gives.
-- Naturalist's hide still smelts to leather and Alex's kangaroo hides still craft to it. When Tailoring's tanning pits
-  land, those shortcuts move there.
+- Hides are tanned on the drying rack (2026-11-29): Naturalist's hide and Alex's kangaroo hide are in
+  `#exile_core:raw_hides`, their leather shortcuts (smelting, the 2x2) are cut, and any mob's leather drop becomes
+  `exile_core:raw_hide`. Tailoring's Tanning Pits (leather grades) are still to come. The two recipe-cut rows are
+  hand-added to `fauna.csv`; `gen_fauna.py` must carry them (#484).
 - Mob spawns were not checked in a world: the dedupe relies on the remove phase running after the mods' own adds.
 
 ## Wave 1 (PR #346): Fauna family: Naturalist, Critters and Companions, Hybrid Birds

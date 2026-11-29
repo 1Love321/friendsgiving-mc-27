@@ -110,9 +110,9 @@ public final class LandmarkCommands {
                 // A spread set: the nearest start of its first structure, as /locate finds it.
                 Holder<Structure> structure = set.value().structures().get(0).structure();
                 Pair<BlockPos, Holder<Structure>> found = level.getChunkSource().getGenerator()
-                        .findNearestMapStructure(level, HolderSet.direct(structure), player.blockPosition(), 100, false);
+                        .findNearestMapStructure(level, HolderSet.direct(structure), player.blockPosition(), 64, false);
                 if (found == null) {
-                    src.sendFailure(Component.literal("None of " + parts[0] + " within 1,600 blocks"));
+                    src.sendFailure(Component.literal("None of " + parts[0] + " within 1,000 blocks"));
                     return 0;
                 }
                 BlockPos p = found.getFirst();

@@ -1,5 +1,6 @@
 package com.cybersicilian.exile_frontier.boss;
 
+import com.cybersicilian.exile_core.world.weather.Sky;
 import com.cybersicilian.exile_frontier.foundry.CryoWake;
 import com.cybersicilian.exile_frontier.registry.FrontierRegistries;
 import com.mojang.brigadier.CommandDispatcher;
@@ -111,7 +112,7 @@ public final class Recurrence extends SavedData {
         pause = PAUSE;
         away = 0;
         setDirty();
-        holdTheStorm(level);
+        holdTheStorm(level, arena);
         level.playSound(null, arena, SoundEvents.BEACON_ACTIVATE, SoundSource.HOSTILE, 4.0F, 0.4F);
         broadcast(level.getServer(), Component.translatable("exile_frontier.recurrence.start", LADDER.size()));
         return true;
@@ -123,7 +124,7 @@ public final class Recurrence extends SavedData {
         }
         ServerLevel level = server.overworld();
         if (server.getTickCount() % 20 == 0) {
-            holdTheStorm(level);
+            holdTheStorm(level, arena);
         }
         if (anyoneNear(level)) {
             away = 0;
@@ -211,18 +212,19 @@ public final class Recurrence extends SavedData {
         boss = null;
         group.clear();
         setDirty();
-        level.setWeatherParameters(6000, 0, false, false);
+        Sky.clearStorms(level, arena);
         broadcast(server, message);
     }
 
     /** The night and the storm hold while a run lasts. */
-    private static void holdTheStorm(ServerLevel level) {
+    private static void holdTheStorm(ServerLevel level, BlockPos arena) {
         long time = level.getDayTime() % 24000L;
         if (time < 13000L || time > 22500L) {
             level.setDayTime(level.getDayTime() - time + 14000L);
         }
-        if (!level.isThundering()) {
-            level.setWeatherParameters(0, 6000, true, true);
+        // Over the arena, not the world: under Weather, Storms & Tornadoes storms are local (Core's Sky).
+        if (!Sky.thunderingAt(level, arena)) {
+            Sky.summonThunder(level, arena);
         }
     }
 

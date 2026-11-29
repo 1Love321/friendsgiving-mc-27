@@ -1,14 +1,25 @@
 package com.cybersicilian.exile_command.client;
 
+import com.cybersicilian.exile_command.role.Roles;
 import net.minecraft.client.gui.Font;
 import net.minecraft.client.gui.GuiGraphics;
+import net.minecraft.network.chat.Component;
 import net.minecraft.util.Mth;
 import net.minecraft.world.entity.LivingEntity;
+import net.minecraft.world.entity.PathfinderMob;
 import net.minecraft.world.phys.Vec3;
 
 /** The view's 2D marks over the world: rings on the ground, dotted paths, health bars, alert arrows, the compass. */
 final class Draw {
     private Draw() {
+    }
+
+    /** A unit's name for the view: its own name, else its trade ("Builder"), else its kind. */
+    static Component name(PathfinderMob e) {
+        if (e.hasCustomName()) return e.getDisplayName();
+        return Roles.profession(e).filter(p -> !p.isEmpty())
+                .<Component>map(p -> Component.literal(Character.toUpperCase(p.charAt(0)) + p.substring(1).replace('_', ' ')))
+                .orElse(e.getType().getDescription());
     }
 
     /** A ring of dots on the ground round {@code center}. */
@@ -64,17 +75,17 @@ final class Draw {
         return (float) (Mth.atan2(to.z - from.z, to.x - from.x) * Mth.RAD_TO_DEG) - 90F;
     }
 
-    /** The compass strip along the top: the eight points and ticks every 15 degrees round the view's yaw. */
+    /** The compass strip along the top: the eight points and ticks every 15 degrees of heading round the view's yaw. */
     static void compass(GuiGraphics g, Font font, int w, float yaw) {
         String[] names = {"S", "SW", "W", "NW", "N", "NE", "E", "SE"};
         int cx = w / 2, half = 120, y = 4;
         g.fill(cx - half, y, cx + half, y + 12, 0x66000000);
-        for (int deg = -90; deg <= 90; deg += 15) {
-            float at = Mth.wrapDegrees(yaw + deg);
-            int heading = Math.round(at < 0 ? at + 360 : at) % 360;
-            int x = cx + deg * half / 90;
-            if (heading % 45 == 0) {
-                String n = names[heading / 45];
+        int first = Mth.ceil((yaw - 90) / 15F) * 15;
+        for (int heading = first; heading <= yaw + 90; heading += 15) {
+            int x = cx + Math.round((heading - yaw) * half / 90F);
+            int h = Math.floorMod(heading, 360);
+            if (h % 45 == 0) {
+                String n = names[h / 45];
                 g.drawString(font, n, x - font.width(n) / 2, y + 2, n.length() == 1 ? 0xFFFFD27F : 0xFFDDDDDD);
             } else {
                 g.fill(x, y + 4, x + 1, y + 8, 0xFFAAAAAA);

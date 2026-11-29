@@ -1,5 +1,5 @@
 {
-  "_comment": "The wayside (Exile Wilderness): from a point in the Settling, fly to the nearest copy of each small structure and frame it from close by. Uses /exile_wilderness goto, which finds the nearest copy of a spread-placed set. See docs/worldgen.md, \"The wayside\".",
+  "_comment": "The wayside (Exile Wilderness): from a point in the Settling, fly to the nearest copy of each small structure and frame it from close by. Uses /exile_wilderness goto, which finds the nearest copy of a spread-placed set. See docs/worldgen.md, \"The wayside\". The nearest-copy search blocks the server for a while on a fresh world, so each stop waits up to two minutes for it.",
   "render_distance": 12,
   "wait_ticks": 240,
   "setup": [
@@ -19,7 +19,7 @@
             "tp @s 900 200 900",
             "exile_wilderness goto exile_wilderness:cold_camp"
           ],
-          "wait_ticks": 240
+          "wait_ticks": 2400
         },
         {
           "commands": [
@@ -42,7 +42,7 @@
             "tp @s 900 200 900",
             "exile_wilderness goto exile_wilderness:wayside_shrine"
           ],
-          "wait_ticks": 240
+          "wait_ticks": 2400
         },
         {
           "commands": [
@@ -65,7 +65,7 @@
             "tp @s 900 200 900",
             "exile_wilderness goto exile_wilderness:old_well"
           ],
-          "wait_ticks": 240
+          "wait_ticks": 2400
         },
         {
           "commands": [
@@ -88,7 +88,7 @@
             "tp @s 900 200 900",
             "exile_wilderness goto exile_wilderness:hunters_stand"
           ],
-          "wait_ticks": 240
+          "wait_ticks": 2400
         },
         {
           "commands": [
@@ -111,7 +111,7 @@
             "tp @s 900 200 900",
             "exile_wilderness goto exile_wilderness:apiary"
           ],
-          "wait_ticks": 240
+          "wait_ticks": 2400
         },
         {
           "commands": [
@@ -134,7 +134,7 @@
             "tp @s 900 200 900",
             "exile_wilderness goto exile_wilderness:sheepfold"
           ],
-          "wait_ticks": 240
+          "wait_ticks": 2400
         },
         {
           "commands": [
@@ -157,7 +157,7 @@
             "tp @s 900 200 900",
             "exile_wilderness goto exile_wilderness:relay_pylon"
           ],
-          "wait_ticks": 240
+          "wait_ticks": 2400
         },
         {
           "commands": [
@@ -180,7 +180,7 @@
             "tp @s 900 200 900",
             "exile_wilderness goto exile_wilderness:survey_post"
           ],
-          "wait_ticks": 240
+          "wait_ticks": 2400
         },
         {
           "commands": [

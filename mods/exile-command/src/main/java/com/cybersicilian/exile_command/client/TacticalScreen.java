@@ -17,6 +17,7 @@ import net.minecraft.client.gui.GuiGraphics;
 import net.minecraft.client.gui.screens.Screen;
 import net.minecraft.core.BlockPos;
 import net.minecraft.network.chat.Component;
+import net.minecraft.util.FormattedCharSequence;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.PathfinderMob;
 import net.minecraft.world.phys.AABB;
@@ -27,9 +28,13 @@ import org.lwjgl.glfw.GLFW;
 /**
  * The tactical view at a command post. A screen, so it owns the mouse and keys while open and claims no key
  * binding: {@link TacticalInput} handles them, {@link RosterPanel} is the Tab table. Only units the commander can
- * see from where they stand are drawn or selectable. Q/E or the screen edges turn, W/S tilt, scroll zooms.
+ * see from the post are drawn or selectable, and the land it can't see is covered ({@link FogOfWar}). The camera
+ * hangs over the town ({@link TacticalView}): arrows, the screen edges or a middle drag pan, Q/E or a right drag
+ * turn, W/S tilt, scroll zooms.
  */
 public final class TacticalScreen extends Screen {
+    /** Pan speed: the camera's height in blocks per second. */
+    private static final double PAN = 1.2;
     private static final int SELECTED = 0xFF55FF55, OTHERS = 0xFFFFA040, PATH = 0xC07FD4FF, ALERT = 0xFFFF4040;
 
     final BlockPos post;
@@ -59,7 +64,8 @@ public final class TacticalScreen extends Screen {
     public static void open(BlockPos post, int range) {
         Minecraft mc = Minecraft.getInstance();
         if (mc.player == null) return;
-        TacticalView.begin(mc.player.getYRot(), Math.max(mc.player.getXRot(), 30F));
+        TacticalView.begin(post, range, mc.player.getYRot());
+        FogOfWar.begin(post, range);
         mc.setScreen(new TacticalScreen(post, range));
     }
 
@@ -83,6 +89,7 @@ public final class TacticalScreen extends Screen {
     @Override
     public void removed() {
         TacticalView.end();
+        FogOfWar.end();
         if (!fromServer && Minecraft.getInstance().getConnection() != null) {
             PacketDistributor.sendToServer(CommandNetwork.LeaveView.INSTANCE);
         }
@@ -90,6 +97,8 @@ public final class TacticalScreen extends Screen {
 
     @Override
     public void tick() {
+        Minecraft mc = Minecraft.getInstance();
+        if (mc.level != null && mc.player != null) FogOfWar.tick(mc.level, Sight.viewpoint(mc.player, post));
         if (ticks++ % 5 == 0) refresh();
     }
 
@@ -119,7 +128,7 @@ public final class TacticalScreen extends Screen {
 
     @Override
     public void render(GuiGraphics g, int mouseX, int mouseY, float partialTick) {
-        turnByKeys(mouseX);
+        moveByKeys(mouseX, mouseY);
         Minecraft mc = Minecraft.getInstance();
         for (PathfinderMob e : inSight) {
             Vec3 at = e.getPosition(partialTick);
@@ -154,8 +163,13 @@ public final class TacticalScreen extends Screen {
         if (toast != null && Util.getMillis() - toastAt < 2000) g.drawCenteredString(font, toast, width / 2, 22, 0xFFFFFFFF);
         roster.render(g, font, mouseX, mouseY);
         if (!roster.contains(mouseX, mouseY)) hover(g, mouseX, mouseY);
-        g.drawCenteredString(font, Component.translatable("screen.exile_command.help"), width / 2, height - 24, 0xFFDDDDDD);
-        g.drawCenteredString(font, Component.translatable("screen.exile_command.help2"), width / 2, height - 12, 0xFFDDDDDD);
+        List<FormattedCharSequence> help = new ArrayList<>(font.split(Component.translatable("screen.exile_command.help"), width - 16));
+        help.addAll(font.split(Component.translatable("screen.exile_command.help2"), width - 16));
+        int hy = height - 2 - help.size() * 11;
+        for (FormattedCharSequence line : help) {
+            g.drawCenteredString(font, line, width / 2, hy, 0xFFDDDDDD);
+            hy += 11;
+        }
     }
 
     /** The unit's walk: from where it stands through each waypoint (a patrol runs between its two ends). */
@@ -191,7 +205,7 @@ public final class TacticalScreen extends Screen {
         Entity e = input.entityAt(mouseX, mouseY, inSight);
         if (e == null) return;
         List<Component> lines = new ArrayList<>();
-        lines.add(e.getDisplayName());
+        lines.add(e instanceof PathfinderMob m ? Draw.name(m) : e.getDisplayName());
         UnitBook.state(e.getId()).ifPresent(s -> {
             lines.add(Component.translatable("screen.exile_command.hover_role", Component.translatable(s.role().langKey()),
                     Component.translatable(s.task().langKey())));
@@ -201,17 +215,24 @@ public final class TacticalScreen extends Screen {
         g.renderComponentTooltip(font, lines, mouseX, mouseY);
     }
 
-    private void turnByKeys(int mouseX) {
+    /** Held keys and the screen's edges: arrows or edges pan, Q/E turn, W/S tilt; speeds are per second. */
+    private void moveByKeys(int mouseX, int mouseY) {
         long now = Util.getMillis();
         float dt = Math.min((now - lastFrame) / 1000F, 0.1F);
         lastFrame = now;
         long w = Minecraft.getInstance().getWindow().getWindow();
         float yaw = 0, pitch = 0;
-        if (down(w, GLFW.GLFW_KEY_Q) || down(w, GLFW.GLFW_KEY_LEFT) || mouseX <= 1) yaw -= 90;
-        if (down(w, GLFW.GLFW_KEY_E) || down(w, GLFW.GLFW_KEY_RIGHT) || mouseX >= width - 2) yaw += 90;
-        if (down(w, GLFW.GLFW_KEY_W) || down(w, GLFW.GLFW_KEY_UP)) pitch -= 60;
-        if (down(w, GLFW.GLFW_KEY_S) || down(w, GLFW.GLFW_KEY_DOWN)) pitch += 60;
-        if (yaw != 0 || pitch != 0) TacticalView.turn(yaw * dt / (float) TacticalView.zoom, pitch * dt / (float) TacticalView.zoom);
+        double right = 0, forward = 0;
+        if (down(w, GLFW.GLFW_KEY_Q)) yaw -= 90;
+        if (down(w, GLFW.GLFW_KEY_E)) yaw += 90;
+        if (down(w, GLFW.GLFW_KEY_W)) pitch += 45;
+        if (down(w, GLFW.GLFW_KEY_S)) pitch -= 45;
+        if (down(w, GLFW.GLFW_KEY_LEFT) || mouseX <= 1) right -= PAN;
+        if (down(w, GLFW.GLFW_KEY_RIGHT) || mouseX >= width - 2) right += PAN;
+        if (down(w, GLFW.GLFW_KEY_UP) || mouseY <= 1) forward += PAN;
+        if (down(w, GLFW.GLFW_KEY_DOWN) || mouseY >= height - 2) forward -= PAN;
+        if (yaw != 0 || pitch != 0) TacticalView.turn(yaw * dt, pitch * dt);
+        if (right != 0 || forward != 0) TacticalView.pan(right * dt, forward * dt);
     }
 
     private static boolean down(long window, int key) {

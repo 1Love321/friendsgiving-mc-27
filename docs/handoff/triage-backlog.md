@@ -2,6 +2,11 @@
 
 Moved out of HANDOFF.md's Triage on 2026-11-29 (size limit); HANDOFF.md keeps the next handful. Each line is also in Open work.
 
+- Agents: #297 medium — check the new Foundry, forge and redwood art in a client beside vanilla (and Chipped bench conversion), then draw the remaining blocks (Act 0, coin piles, #250) with `tools/textures/designs.py`; done when every block texture is a design and passes in game.
+- Agents: #228 medium — compile and playtest roped stockpiles (posts, rope cost, piles of 8, live height, slate/floor, the view, old stakes converting); done when it passes or each gap has an issue.
+- Agents: #226 medium — ghost icons for third-party filtered slots (Tinkers' stations; Oritech after #8) through `GhostIcons.register`.
+- Agents: [#131](https://github.com/cybersicilian/friendsgiving-mc-27/issues/131) large: settlements rework, now steadings, hamlets and hubs (Ian 2026-11-29: primitive, post-collapse holdouts with a few naturally growing hubs; `docs/worldgen.md` "Settlement pattern"); done when a fresh world has all three sizes per ring, named, pathed to hubs, registered by Commons. Then [#469](https://github.com/cybersicilian/friendsgiving-mc-27/issues/469) medium: hubs grow by the builder repairing derelicts, then building on plots; done when its game test passes.
+- Agents: [#449](https://github.com/cybersicilian/friendsgiving-mc-27/issues/449) medium: start the industrial weave ([#447](https://github.com/cybersicilian/friendsgiving-mc-27/issues/447)) with its shell rule in `libs/exile-rules` (ports by role, heat rung) and port cores on the Oritech foundry; done when an item-out port feeds only products to a Create belt and the rule has tests.
 - #81 large: wiring follow-ups (Create/AE2/Oritech first-run mixins, Resonance bridge, placed-block XP); done when each item is wired or decided.
 - #84 medium: food follow-ups (stack merging in containers, storage aging, body links).
 - #86 large: alchemy follow-ups (effect consumers, chemistry fluids and salts, node tuning).

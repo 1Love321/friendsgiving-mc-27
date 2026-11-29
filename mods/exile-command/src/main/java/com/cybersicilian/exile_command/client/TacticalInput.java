@@ -34,7 +34,7 @@ import org.lwjgl.glfw.GLFW;
  */
 final class TacticalInput {
     static final int MOVE_MARK = 0xFF7FD4FF, ATTACK_MARK = 0xFFFF5555, PATROL_MARK = 0xFFFFD27F;
-    private static final double CLICK_SLOP = 4, TURN_PER_PIXEL = 0.3;
+    private static final double CLICK_SLOP = 4, TURN_PER_PIXEL = 0.3, GRAB_PER_PIXEL = 0.004;
     private static final long DOUBLE_CLICK_MS = 300;
 
     private final TacticalScreen screen;
@@ -57,10 +57,14 @@ final class TacticalInput {
         if (button == 1) rightTravel = 0;
     }
 
+    /** Right drag turns and tilts; middle drag grabs the ground and pulls it along. */
     void dragged(int button, double dx, double dy) {
-        if (button != 1) return;
-        rightTravel += Math.abs(dx) + Math.abs(dy);
-        TacticalView.turn((float) (dx * TURN_PER_PIXEL / TacticalView.zoom), (float) (dy * TURN_PER_PIXEL / TacticalView.zoom));
+        if (button == 1) {
+            rightTravel += Math.abs(dx) + Math.abs(dy);
+            TacticalView.turn((float) (dx * TURN_PER_PIXEL), (float) (dy * TURN_PER_PIXEL));
+        } else if (button == 2) {
+            TacticalView.pan(-dx * GRAB_PER_PIXEL, dy * GRAB_PER_PIXEL);
+        }
     }
 
     void released(double x, double y, int button) {

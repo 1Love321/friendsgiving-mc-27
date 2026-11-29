@@ -2,7 +2,7 @@ package com.cybersicilian.exile_commons.world;
 
 import com.cybersicilian.exile_commons.ExileCommons;
 import com.cybersicilian.exile_commons.registry.CommonsRegistries;
-import com.cybersicilian.exile_commons.town.TownNames;
+import com.cybersicilian.exile_commons.town.PlaceNamer;
 import com.cybersicilian.exile_commons.town.Townsperson;
 import java.util.ArrayDeque;
 import java.util.ArrayList;
@@ -29,7 +29,7 @@ import net.neoforged.neoforge.event.tick.ServerTickEvent;
  * Vanilla villagers become Commons townspeople (#25), so villages are peopled towns: a villager that joins a level,
  * from worldgen, a chunk load, a cure or a spawn egg, is refused and a townsperson takes its place next tick. It
  * joins the town within {@link SettlementData#TOWN_RADIUS}, or founds one at the village's meeting bell, named by
- * {@link TownNames}, with a bedroom for every bed nearby. Its villager trade maps to a Commons profession through
+ * the place's own name ({@link PlaceNamer}, else TownNames), with a bedroom for every bed nearby. Its villager trade maps to a Commons profession through
  * {@link Workplaces} ("villagers" lists); a village's own iron golem becomes its first guard. Vanilla trading goes
  * with them.
  */
@@ -104,7 +104,7 @@ public final class VillagerConversion {
                 PoiManager.Occupancy.ANY).orElse(near);
         List<String> taken = new ArrayList<>();
         data.towns().forEach(t -> taken.add(t.settlement.name));
-        String name = TownNames.pick(level.getSeed() ^ center.asLong(), taken);
+        String name = PlaceNamer.name(level, center, taken); // the place's own name when the world has one
         ExileCommons.LOG.info("Villagers at {} became the town of {}", center.toShortString(), name);
         return data.found(level, center, name);
     }

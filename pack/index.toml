@@ -5,6 +5,34 @@ file = "config/DistantHorizons.toml"
 hash = "148f9a7ec7df7c040d29ce928f9fb96b34f7fa9881b73ab21d63f0d116fc0919"
 
 [[files]]
+file = "config/Weather2/Misc.toml"
+hash = "77050defce166a13edd0cbd6dd7a24d71708f61bb76d952c105f2c075dc0e21e"
+
+[[files]]
+file = "config/Weather2/Particle.toml"
+hash = "28adcb7237924f9f6124d7bd29d4a925028845e21d9bcaa1e7f63c8500284af0"
+
+[[files]]
+file = "config/Weather2/Sand.toml"
+hash = "c4ca4fd6417fe781dabfc31376ec5c45b8e6e772da02ec5b99cad35f63cf0c35"
+
+[[files]]
+file = "config/Weather2/Snow.toml"
+hash = "6e9d0ed2bad3e2014d72d27e93c4dcf72bf8125b5dfaeea128e2607279a12cbf"
+
+[[files]]
+file = "config/Weather2/Storm.toml"
+hash = "4693a086edcf5a126361b900a38329f9eb62391b22b0d7295d90d34d06c27a38"
+
+[[files]]
+file = "config/Weather2/Tornado.toml"
+hash = "5acfddaeea2429786823909b309a4412bf9b8d63635acc39f225975bf997af20"
+
+[[files]]
+file = "config/Weather2/Wind.toml"
+hash = "d1408bc6718126bf2a794c25520c87152e781987da8a12af4703a88c305dce51"
+
+[[files]]
 file = "config/almostunified/placeholders.json"
 hash = "0fccb71450eb5b0394eff881b2f920d78937f28854c85c387190c5b4b06834f4"
 
@@ -644,6 +672,11 @@ metafile = true
 [[files]]
 file = "mods/copycats.pw.toml"
 hash = "b6b702e432d0a9089ab5ccbf0c83951f6afe1315822c668659b8b04e4f3b99f7"
+metafile = true
+
+[[files]]
+file = "mods/coroutil.pw.toml"
+hash = "d901f874a1e09747b8d0d072c38c426eceead1f29c8ba36680f8f0082996b152"
 metafile = true
 
 [[files]]
@@ -1554,6 +1587,11 @@ metafile = true
 [[files]]
 file = "mods/variants-and-ventures.pw.toml"
 hash = "43617b75841f752c123f45701c7f3d6f99275815f13e821c4fe14dd62ce8154e"
+metafile = true
+
+[[files]]
+file = "mods/weather-storms-tornadoes.pw.toml"
+hash = "54d07601a6be738af7115e07b29d75de786b5ffdc98681a383d6c66f1bd6a6c9"
 metafile = true
 
 [[files]]

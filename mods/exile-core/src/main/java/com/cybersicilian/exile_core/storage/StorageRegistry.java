@@ -79,7 +79,7 @@ public final class StorageRegistry {
     /** Arrows and rockets ({@code #curios:ammo}); opening it refills the worn arrow slots. Act 0. */
     public static final DeferredBlock<StorageBoxBlock> ARROW_RACK = BLOCKS.registerBlock("arrow_rack",
             p -> new StorageBoxBlock(1, 9, false, ammoTag("arrows"), Ammo.Kind.ARROWS, p), BlockBehaviour.Properties.of()
-                    .mapColor(MapColor.WOOD).strength(1.5f).sound(SoundType.WOOD).noOcclusion().ignitedByLava());
+                    .mapColor(MapColor.WOOD).strength(1.5f).sound(SoundType.WOOD).ignitedByLava());
     public static final DeferredItem<BlockItem> ARROW_RACK_ITEM = ITEMS.registerSimpleBlockItem(ARROW_RACK);
     /** Bullets, rounds, nails and gun rockets ({@code #curios:bullets}); opening it refills the worn bullet slots. Act 1. */
     public static final DeferredBlock<StorageBoxBlock> AMMO_CRATE = BLOCKS.registerBlock("ammo_crate",
@@ -89,7 +89,7 @@ public final class StorageRegistry {
     /** Create Big Cannons' shells, charges and cartridges; a cannon's fire control loads from it. Act 3. */
     public static final DeferredBlock<StorageBoxBlock> MUNITIONS_RACK = BLOCKS.registerBlock("munitions_rack",
             p -> new StorageBoxBlock(1, 9, false, ammoTag("munitions"), null, p), BlockBehaviour.Properties.of()
-                    .mapColor(MapColor.METAL).strength(3.0f).sound(SoundType.METAL).noOcclusion().requiresCorrectToolForDrops());
+                    .mapColor(MapColor.METAL).strength(3.0f).sound(SoundType.METAL).requiresCorrectToolForDrops());
     public static final DeferredItem<BlockItem> MUNITIONS_RACK_ITEM = ITEMS.registerSimpleBlockItem(MUNITIONS_RACK);
 
     /** {@code #exile_core:ammo/<kind>}: what an ammo store holds. */

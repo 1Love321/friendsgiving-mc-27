@@ -124,7 +124,7 @@
         "alloy": {"name": "Titanium alloy and resilient casing", "pillar": "make", "act": 9,
           "role": "The rocket hull metal: three titanium and netherite scrap in a heated mixer, pressed to sheet and cased; the Act 9 space metal.",
           "takes": [
-            {"from": "celestech:refining", "via": "material", "what": "titanium ingots (#c:ingots/titanium) from the arc furnace"},
+            {"from": "celestech:refining", "via": "part", "what": "CelesTech's arc-furnace titanium ingots (#c:ingots/titanium) (weave)", "items": ["celestech:titanium_ingot", "rocketnautics:titanium_alloy"]},
             {"from": "minecraft:nether", "via": "material", "what": "netherite scrap"},
             {"from": "create:processing", "via": "part", "what": "heated mixing, pressing and copper casing", "items": ["create:copper_casing", "rocketnautics:titanium_casing"]},
             {"from": "exile_core:skills", "via": "gate", "what": "Engineering 65"}

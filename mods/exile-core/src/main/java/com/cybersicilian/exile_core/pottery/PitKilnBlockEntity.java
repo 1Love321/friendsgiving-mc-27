@@ -1,5 +1,6 @@
 package com.cybersicilian.exile_core.pottery;
 
+import com.cybersicilian.exile_core.world.weather.Sky;
 import com.cybersicilian.exile_core.cue.Cue;
 import com.cybersicilian.exile.rules.FireRules;
 import com.cybersicilian.exile_core.fire.FuelTable;
@@ -195,7 +196,7 @@ public class PitKilnBlockEntity extends BlockEntity {
             Cue.no(player, worldPosition);
             return false;
         }
-        if (level.isRainingAt(worldPosition.above())) {
+        if (Sky.wetFromSky(level, worldPosition)) {
             level.playSound(null, worldPosition, SoundEvents.FIRE_EXTINGUISH, SoundSource.BLOCKS, 0.4f, 1.6f);
             Cue.no(player, worldPosition);   // the spark hisses out in the rain
             return false;
@@ -259,7 +260,7 @@ public class PitKilnBlockEntity extends BlockEntity {
     public static void serverTick(Level level, BlockPos pos, BlockState state, PitKilnBlockEntity kiln) {
         if (state.getValue(STAGE) != BURNING) return;
         long t = level.getGameTime();
-        if (t % 20 == 0 && level.isRainingAt(pos.above())) {
+        if (t % 20 == 0 && Sky.wetFromSky(level, pos)) {
             kiln.douse();
             return;
         }
