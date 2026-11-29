@@ -25,7 +25,7 @@ import org.lwjgl.glfw.GLFW;
 public final class AdrenalineClient {
     static final ResourceLocation LAYER = ResourceLocation.fromNamespaceAndPath(ExileCore.MODID, "adrenaline");
     static final KeyMapping DODGE = new KeyMapping("key.exile_core.adrenaline_dodge", InputConstants.Type.KEYSYM,
-            GLFW.GLFW_KEY_V, "key.categories.exile_core");
+            GLFW.GLFW_KEY_X, "key.categories.exile_core"); // V is Iron's spell cast
     private static final int WIDTH = 81;
 
     private AdrenalineClient() {}
