@@ -1324,6 +1324,8 @@ def read_ledger():
                 if fnmatch.fnmatchcase(gid, pat):
                     p.setdefault("members", []).append(gid)
                     break
+    global HAVE_LEDGER
+    HAVE_LEDGER = used > 0
     for ns, name in LEDGER_MODS.items():
         if ns not in MODS:
             MODS[ns] = {"name": name, "short": name}
@@ -1418,6 +1420,9 @@ REMOVED: list[dict] = []
 REMOVE_CHANGES = {"cut", "hide", "merge"}
 
 
+HAVE_LEDGER = False
+
+
 def drop_removed():
     """Cut, hidden and merged entries (ledger change words, or c:hidden_from_recipe_viewers) are not content:
     they leave the wiki and are listed on the "Removed content" page with what replaced them."""
@@ -1425,6 +1430,14 @@ def drop_removed():
     gone = set()
     for key, p in list(W.pages.items()):
         ch = (p.get("led") or {}).get("change", "").lower()
+        ns = (p.get("id") or p.get("pattern") or p.get("m") or "").split(":")[0]
+        ours = ns.startswith("exile") or (p.get("m") or "").startswith("exile")
+        if HAVE_LEDGER and not ours and not p.get("ledger") and p["k"] in ("item", "block", "mob", "boss", "food", "chest") and (p.get("id") or p["k"] == "chest"):
+            gone.add(key)  # not on the progression ladder: no page
+            if p.get("id"):
+                gone.add(p["id"])
+            del W.pages[key]
+            continue
         if p.get("cut") or ch in REMOVE_CHANGES or (p.get("id") in hidden and p["k"] not in ("mod",)):
             if p["k"] in ("mod", "act", "skill", "perk"):
                 continue
@@ -1465,9 +1478,177 @@ def removed_html() -> str:
             f"<div class='tw'><table class='wt'><thead><tr><th>Entry</th><th>Mod</th><th>Change</th><th>Replaced by</th><th>Notes</th></tr></thead><tbody>{''.join(rows)}</tbody></table></div>")
 
 
+VARIANT_WORDS = set("""
+white orange magenta light blue yellow lime pink gray grey cyan purple brown green red black
+oak spruce birch jungle acacia dark mangrove cherry bamboo crimson warped redwood pale
+andesite diorite granite deepslate tuff calcite blackstone basalt limestone scoria scorchia asurine crimsite ochrum
+veridium dripstone sandstone
+up down left right north south east west top bottom diagonal orthogonal horizontal vertical side sides corner inner
+outer center centre middle end edge flipped mirrored inverted reversed rotated alt alternate alternative
+small medium large tiny huge big short tall long wide thin thick double single triple half full
+on off lit unlit active inactive powered unpowered open closed empty filled
+""".split())
+
+
+def cluster_key(pth: str) -> str:
+    if "/" in pth:
+        return pth.split("/", 1)[0]  # nested ids (bevel_cogwheel/diagonal/dual) are forms of their first segment
+    toks = [t for t in re.split(r"[_/]+", pth) if t]
+    keep = [t for t in toks if t not in VARIANT_WORDS and not t.isdigit() and not re.fullmatch(r"(mk|tier|t|v)\d+", t)]
+    return "_".join(keep)
+
+
+MATERIAL_FORMS = set("""
+ingot nugget dust raw ore block plate gear rod wire gem crushed sheet storage chunk clump shard crystal_shard tiny pile
+small_dust bucket molten
+""".split())
+MATERIALS = set("""
+coal copper iron gold diamond emerald lapis redstone quartz netherite amethyst zinc tin lead silver nickel platinum
+aluminum aluminium osmium uranium uraninite tungsten titanium cobalt bronze brass steel electrum invar constantan
+ruby sapphire topaz peridot monazite fluorite certus black allthemodium vibranium unobtainium ancient debris
+lapis_lazuli glowstone obsidian prismarine sculk echo resonium starglass shardglass verdigris bellbronze scorchsteel
+energite fluxite adamant duratium biosteel plutonium cinnabar sulfur saltpeter apatite niter graphite carbon
+""".split())
+
+
+def common_name(names: list[str]) -> str:
+    """The words every member's name shares at its start, or else at its end ("Oak Sail", "Birch Sail" -> "Sail")."""
+    ws = [re.sub(r"\s*\([^)]*\)", "", n).replace(":", "").split() for n in names if n]
+    ws = [[w for w in x if not w.isdigit()] for x in ws]
+    if not ws:
+        return ""
+    def common(lists):
+        out = []
+        for col in zip(*lists):
+            if len({c.lower() for c in col}) != 1:
+                break
+            out.append(col[0])
+        return out
+    pre = common(ws)
+    while pre and pre[-1].lower() in ("of", "the", "a", "with", "and"):
+        pre.pop()
+    suf = list(reversed(common([list(reversed(x)) for x in ws])))
+    while suf and suf[0].lower() in ("of", "the", "a", "with", "and"):
+        suf.pop(0)
+    if pre and suf and len(pre) == 1:
+        t = " ".join(suf)
+    else:
+        t = " ".join(pre or suf)
+    return t[:1].upper() + t[1:] if t else ""
+
+
+def _merge_cluster(ns: str, ck: str, members: list, title: str | None = None) -> None:
+    members.sort(key=lambda p: (path_of(p["id"]) != ck, len(p["id"]), p["id"]))
+    head = members[0]
+    exact = path_of(head["id"]) == ck
+    if not exact:
+        head = dict(head)
+        nm = W.name(f"{ns}:{ck}") if (f"item.{ns}.{ck}" in W.lang or f"block.{ns}.{ck}" in W.lang) else (common_name([p["t"] for p in members]) or pretty(ck))
+        head.update({"key": f"cluster:{ns}:{ck}", "t": title or nm, "cat": set(head["cat"]),
+                     "ib": list(head["ib"]), "sec": list(head["sec"])})
+        head.pop("auto_t", None)
+        head.pop("id", None)
+        W.pages[head["key"]] = head
+    var = []
+    for p in members:
+        var.append([p["id"], p["t"], p.get("a")])
+        if p is head:
+            continue
+        for k in ("from", "drops", "rc", "ru"):
+            if p.get(k):
+                head.setdefault(k, []).extend(x for x in p[k] if x not in head.get(k, []))
+        head["cat"] |= p["cat"]
+        if p.get("a") is not None and (head.get("a") is None or p["a"] < head["a"]):
+            head["a"] = p["a"]
+        if not head.get("led") and p.get("led"):
+            head["led"] = p["led"]
+        if not head.get("s") and p.get("s"):
+            head["s"] = p["s"]
+        if p["key"] in W.pages and p["key"] != head["key"]:
+            del W.pages[p["key"]]
+    for p in members:
+        W.by_id[p["id"]] = head["key"]
+    if not exact and not head.get("s"):
+        head["s"] = sprite_for(members[0]["id"])
+    head["var"] = var
+    W.by_norm[norm(head["t"])] = head["key"]
+
+
+# Words that name siblings of one family without being materials (Tinkers' slime types).
+KIN_WORDS = {"earth", "sky", "ichor", "blood", "ender", "magma", "slime"}
+
+
+def cluster_variants() -> int:
+    """Fold variants of one thing into a single page, in three passes:
+    1. ids that differ only by variant words (colours, woods, stones, orientations, sizes, states): wool, bevel cogwheels;
+    2. ids that differ by one word across four or more siblings (budding_<ore>, <metal>_reinforced_plating),
+       except plain material forms (ingots, dusts, ores...), which keep their own pages;
+    3. four or more ids that share their first two words."""
+    cands = [p for p in W.pages.values() if p["k"] in ("item", "block") and p.get("id") and not p.get("var")]
+    done: set[str] = set()
+    n = 0
+    # 1. variant words
+    g1: dict[tuple, list] = defaultdict(list)
+    for p in cands:
+        ck = cluster_key(path_of(p["id"]))
+        if ck and ck != path_of(p["id"]):
+            g1[(ns_of(p["id"]), ck)].append(p)
+    for p in cands:  # the plain base id joins its variants
+        k = (ns_of(p["id"]), path_of(p["id"]))
+        if k in g1 and p not in g1[k]:
+            g1[k].append(p)
+    for (ns, ck), mem in g1.items():
+        if len(mem) >= 3 and not any(p["id"] in done for p in mem):
+            _merge_cluster(ns, ck, mem)
+            done.update(p["id"] for p in mem)
+            n += 1
+    # 2. one varying word
+    g2: dict[tuple, list] = defaultdict(list)
+    rest = [p for p in cands if p["id"] not in done]
+    for p in rest:
+        toks = path_of(p["id"]).split("_")
+        for i in range(len(toks)):
+            fixed = toks[:i] + toks[i + 1:]
+            if not fixed or all(t in MATERIAL_FORMS or t.isdigit() for t in fixed):
+                continue
+            g2[(ns_of(p["id"]), "_".join(toks[:i] + ["*"] + toks[i + 1:]))].append(p)
+    for (ns, pat), mem in sorted(g2.items(), key=lambda kv: -len(kv[1])):
+        mem = [p for p in mem if p["id"] not in done]
+        if len(mem) < 4:
+            continue
+        i = pat.split("_").index("*")
+        vals = [path_of(p["id"]).split("_")[i] for p in mem]
+        fixed = [t for t in pat.split("_") if t != "*"]
+        if all(t in MATERIALS or t in MATERIAL_FORMS for t in fixed):
+            continue  # a material's own forms (tin dust, tin ingot...) keep their pages
+        if sum(v in MATERIALS or v in VARIANT_WORDS or v in KIN_WORDS for v in vals) * 10 < len(vals) * 6:
+            continue  # the varying word must be a material or a variant word, or these are different things
+        base = pat.replace("_*", "").replace("*_", "")
+        title = pretty(base)
+        if sum(v in MATERIALS for v in vals) * 2 >= len(vals) and "ore" not in base.split("_"):
+            title += " Ore" if i == len(pat.split("_")) - 1 else ""
+            if not title.endswith(" Ore") and pat.endswith("_*"):
+                title += " Ore"
+        _merge_cluster(ns, base, mem, title)
+        done.update(p["id"] for p in mem)
+        n += 1
+    # 3. shared first two words
+    g3: dict[tuple, list] = defaultdict(list)
+    for p in cands:
+        if p["id"] in done:
+            continue
+        toks = path_of(p["id"]).split("_")
+        if len(toks) >= 3:
+            g3[(ns_of(p["id"]), "_".join(toks[:2]))].append(p)
+    for (ns, pre), mem in g3.items():
+        if len(mem) >= 4 and not any(t in MATERIALS or t in MATERIAL_FORMS for t in pre.split("_")):
+            _merge_cluster(ns, pre, mem)
+            n += 1
+    return n
+
+
 def finalize(doc: Doc, vanilla_ok: bool):
-    drop_removed()
-    # Recipes -> crafted-from / used-in.
+    # Recipes -> crafted-from / used-in (before filtering and clustering, so pages recipes create are filtered and clustered too).
     for i, r in enumerate(W.recipes):
         for s in r["out"]:
             for o in s.get("o", [])[:1]:
@@ -1478,6 +1659,8 @@ def finalize(doc: Doc, vanilla_ok: bool):
                     W.item_page(o).setdefault("ru", []).append(i)
                 elif ns_of(o) == "minecraft":
                     W.item_page(o).setdefault("ru", []).append(i)
+    drop_removed()
+    cluster_variants()
     # Every page gets a mod, a sprite, categories and an infobox header.
     for p in W.pages.values():
         if p.get("id") and not p.get("s"):
@@ -1688,6 +1871,8 @@ def export() -> dict:
             rec["memn"] = len(p["members"])
         if p.get("pattern"):
             rec["pat"] = p["pattern"]
+        if p.get("var"):
+            rec["var"] = p["var"]
         out_pages.append(rec)
     # Items referenced by recipes, drops and links need names and sprites even without pages.
     items = {}
@@ -1708,6 +1893,8 @@ def export() -> dict:
             need(e["id"])
         for m in p.get("members", [])[:400]:
             need(m)
+        for v in p.get("var", []):
+            need(v[0])
         if p.get("id"):
             need(p["id"])
     for rec in out_pages:
