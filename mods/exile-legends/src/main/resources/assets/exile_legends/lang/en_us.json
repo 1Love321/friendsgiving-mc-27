@@ -71,11 +71,6 @@
   "exile_legends.folk.died": "%s is dead.",
   "exile_legends.coffin.empty": "An empty coffin.",
   "exile_legends.coffin.rests": "Here rests %s.",
-  "exile_legends.grave.buried": "%s is laid to rest.",
-  "exile_legends.grave.not_in_town": "A grave belongs in a town, among their own.",
-  "exile_legends.headstone.reads": "Here lies %s.",
-  "exile_legends.headstone.blank": "A blank stone. Set it by a coffin to carve a name.",
-  "exile_legends.headstone.carved": "You carve the name of %s into the stone.",
   "exile_legends.reeve.head": "By order of the reeve of %s, %s:",
   "exile_legends.reeve.bare": "The board is bare: %s wants for nothing just now, says %s.",
   "exile_legends.reeve.ask": "%s %s, %s",
@@ -143,6 +138,5 @@
   "item.exile_legends.rat_spawn_egg": "Rat Spawn Egg",
   "block.exile_legends.rat_trap": "Rat Trap",
   "block.exile_legends.wet_stone": "Wet Stone",
-  "block.exile_legends.seep": "Seep",
-  "exile_legends.wanderer.ringing": "Your ears ring; the ground won't hold still."
+  "block.exile_legends.seep": "Seep"
 }
