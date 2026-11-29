@@ -278,6 +278,38 @@ Added 2026-11-29 from Part 8 of `docs/inspiration/2026-11-29-games-and-mods.md` 
 | Carry On | `carry-on` | 2.2.6 | LGPL-3.0-only | Blocks only (entity whitelist empty), Lootr containers forbidden; Construction gates the weight (#298) |
 | Just Mob Heads | `just-mob-heads` | 1.21.1-9.7 | ARR | Random drops off (chance 0); heads drop every 50 kills as hunt trophies that ward towns (#299) |
 
+## Let's Do (satisfyu), 2026-11-29
+
+Ian: "Let's pull in all the Let's Do mods." Every first-party Let's Do mod with a NeoForge 1.21.1 build, added as
+upstream ships them; Vinery's row stays under food. Each still needs its fit pass against the pack's rules (one
+fermenter, one fishing engine, one animal per mod, the furniture catalogue, worldgen rings), tracked by area: kitchen #579, drinks #580,
+worldgen #581, fauna #582, decor #583, gear #584. Bakery, Brewery and Candlelight are the "Farm & Charm compat" lines, the only 1.21.1 builds
+(the plain ones are Legacy, 1.20.1). NetherVinery has no 1.21.1 build. The community addons (Ninjdai's and others)
+are not part of this set; Let's Do EMI Compat is in, under the EMI addons.
+
+| Mod | Slug | Version | License | Notes |
+|---|---|---|---|---|
+| [Let's Do] Foundation | `lets-do-foundation` | 1.1.0-neoforge | ARR | The shared library (HUD panels, seats, storage, food, tooltips); needed by most of the set |
+| [Let's Do] Farm & Charm | `lets-do-farm-charm` | 1.1.30 | Custom | Husbandry: feeding troughs, mincer, grains and fruit (planned in `docs/inspiration/2026-11-29-games-and-mods.md`). Its cooking pot and dishes against Farmer's Delight (#579) |
+| [Let's Do] Bakery | `lets-do-bakery-farmcharm-compat` | 2.1.12 | Custom | Breads, cupcakes, cakes; placeable food. Food ledger and Cooking XP (#579) |
+| [Let's Do] Brewery | `lets-do-brewery-farmcharm-compat` | 2.1.14 | Custom | Beer and pub food. Its brewing against the one fermenter (Brewin' and Chewin's keg) (#580) |
+| [Let's Do] Candlelight | `lets-do-candlelight-farmcharm-compat` | 2.1.16 | Custom | Fine dining, cooking and table decor (#579) |
+| [Let's Do] HerbalBrews | `lets-do-herbalbrews` | 1.1.4 | Custom | Tea, coffee, flasks. Against the keg and the beverage table (#580) |
+| [Let's Do] Smoker | `lets-do-smoker` | 1.0.3 | Custom | Smoking station: wood kinds add saturation or effects to food (#579) |
+| [Let's Do] Wok & Bowl | `lets-do-wok-bowl` | 1.0.1 | Custom | East Asian cooking: woks, steamers, sticky rice (#579) |
+| [Let's Do] Meadow | `lets-do-meadow` | 1.4.11 | Custom | Meadow sub-biomes, water buffalo and other stock, cheese making (the fauna wave's second wave). Cheese against Brewin' and Chewin's (#580, #581, #582) |
+| [Let's Do] BloomingNature | `lets-do-bloomingnature` | 1.1.13 | Custom | Overworld sub-biomes and plants through Biolith. Worldgen against the rings (#581) |
+| [Let's Do] Alpine Whispers | `lets-do-alpine-whispers` | 1.0.4 | Custom | Alpine biomes, wildlife, trees, flowers and stone. Worldgen against the rings (#581, #582) |
+| [Let's Do] WilderNature | `lets-do-wildernature` | 1.1.9 (beta, the only 1.21.1 build) | Custom | Wildlife, hunting, bounties and trophies. One animal, one mod (Naturalist) and Just Mob Heads' trophies (#582) |
+| [Let's Do] Beachparty | `lets-do-beachparty` | 2.1.5 | Custom | Beach decor, drinks and wear (uses Curios) (#584, #583) |
+| [Let's Do] Camping | `lets-do-camping` | 2.1.7 | ARR | Backpacks, tents, grill, sleeping bag (uses Curios). Backpack against the back slot (#584, #583) |
+| [Let's Do] Lili's Lucky Lures | `lets-do-lilis-lucky-lures` | 1.1.6 | ARR | Fishing gear, fish and rubble pools, decor. Against Tide, the one fishing engine (#584) |
+| [Let's Do] Furniture | `lets-do-furniture` | 1.1.11 | Custom | Furniture in the Let's Do style. Into the furniture catalogue and its act tiers (#583) |
+| [Let's Do] Hearth & Timber | `lets-do-hearth-timber` | 1.0.5 | Custom | Timber-frame building: beams, frames, wooden details (#583) |
+| [Let's Do] Lili's Pottery | `lets-do-lilis-pottery` | 1.0.3 | Custom | Glazed ceramics from clay (#583) |
+| [Let's Do] Legacy | `lets-do-legacy` | 1.0.3 | Custom | Cosmetic titles over the name and a journal of firsts and server milestones (#584) |
+| Biolith | `biolith` | 3.0.14 | LGPL-3.0-only | Dependency: biome placement for BloomingNature |
+
 ## Dimensions and portals
 
 | Mod | Slug | Version | License | Notes |
