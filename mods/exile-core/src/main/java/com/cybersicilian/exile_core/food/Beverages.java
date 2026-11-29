@@ -103,8 +103,7 @@ public final class Beverages extends SimpleJsonResourceReloadListener {
         return new DrinkFluid(name, tint, type, source, flowing);
     }
 
-    private static ResourceLocation id(String path) { return ResourceLocation.fromNamespaceAndPath(ExileCore.MODID, path);
-    }
+    private static ResourceLocation id(String path) { return ResourceLocation.fromNamespaceAndPath(ExileCore.MODID, path); }
 
     static void init(IEventBus modBus) {
         TYPES.register(modBus);
