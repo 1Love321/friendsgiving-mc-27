@@ -22,6 +22,8 @@ public final class FrontierClient {
         event.registerEntityRenderer(FrontierRegistries.CAST_COPY.get(), c -> new ThrownItemRenderer<>(c, 1.25F, true));
         event.registerEntityRenderer(FrontierRegistries.SLAG_REGENT.get(), SlagRegentRenderer::new);
         event.registerEntityRenderer(FrontierRegistries.MOLTEN_GLOB.get(), c -> new ThrownItemRenderer<>(c, 1.5F, true));
+        event.registerEntityRenderer(FrontierRegistries.GALE_ORRERY.get(), OrreryRenderer::orrery);
+        event.registerEntityRenderer(FrontierRegistries.ORRERY_PLANET.get(), OrreryRenderer::planet);
         event.registerBlockEntityRenderer(FrontierRegistries.CRYOPOD_ENTITY.get(), CryopodRenderer::new);
     }
 

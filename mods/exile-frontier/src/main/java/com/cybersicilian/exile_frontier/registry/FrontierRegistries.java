@@ -7,6 +7,9 @@ import com.cybersicilian.exile_frontier.boss.FoundryKeeperEntity;
 import com.cybersicilian.exile_frontier.boss.KindledCrucibleItem;
 import com.cybersicilian.exile_frontier.boss.MoltenGlobProjectile;
 import com.cybersicilian.exile_frontier.boss.SlagRegentEntity;
+import com.cybersicilian.exile_frontier.boss.GaleOrreryEntity;
+import com.cybersicilian.exile_frontier.boss.OrreryPlanetEntity;
+import com.cybersicilian.exile_frontier.boss.StormLensItem;
 import com.cybersicilian.exile_frontier.boss.TollingBellEntity;
 import com.cybersicilian.exile_frontier.boss.TollingRingEntity;
 import com.cybersicilian.exile_frontier.foundry.CryopodBlockEntity;
@@ -64,6 +67,13 @@ public final class FrontierRegistries {
     public static final DeferredHolder<EntityType<?>, EntityType<MoltenGlobProjectile>> MOLTEN_GLOB = ENTITIES.register("molten_glob",
             () -> EntityType.Builder.<MoltenGlobProjectile>of(MoltenGlobProjectile::new, MobCategory.MISC)
                     .sized(0.5F, 0.5F).fireImmune().clientTrackingRange(8).updateInterval(10).build(ExileFrontier.MOD_ID + ":molten_glob"));
+    // The Gale Orrery (#181), rung 5 sky boss, and the planets it sets spinning in its second phase.
+    public static final DeferredHolder<EntityType<?>, EntityType<GaleOrreryEntity>> GALE_ORRERY = ENTITIES.register("gale_orrery",
+            () -> EntityType.Builder.<GaleOrreryEntity>of(GaleOrreryEntity::new, MobCategory.MONSTER)
+                    .sized(3.5F, 3.0F).fireImmune().clientTrackingRange(16).build(ExileFrontier.MOD_ID + ":gale_orrery"));
+    public static final DeferredHolder<EntityType<?>, EntityType<OrreryPlanetEntity>> ORRERY_PLANET = ENTITIES.register("orrery_planet",
+            () -> EntityType.Builder.<OrreryPlanetEntity>of(OrreryPlanetEntity::new, MobCategory.MONSTER)
+                    .sized(0.9F, 0.9F).fireImmune().clientTrackingRange(10).build(ExileFrontier.MOD_ID + ":orrery_planet"));
 
     // Blocks: the Descent (Foundry floor, down to the Nether) and the Ascent (Nether landing, back up).
     private static BlockBehaviour.Properties gateProperties() {
@@ -186,6 +196,19 @@ public final class FrontierRegistries {
     public static final DeferredItem<Item> CAST_KEY = ITEMS.registerSimpleItem("cast_key",
             new Item.Properties().stacksTo(16).rarity(Rarity.UNCOMMON));
 
+    // The Gale Orrery (#181): its summon item, its boss core and its spawn egg.
+    public static final DeferredItem<Item> STORM_LENS = ITEMS.registerItem("storm_lens",
+            StormLensItem::new, new Item.Properties().stacksTo(16).rarity(Rarity.UNCOMMON));
+    /**
+     * The Gale Orrery's boss core. It is meant to open Exile Tinkers' first wings; that hook lands with Exile
+     * Tinkers, so for now it is a plain item.
+     */
+    public static final DeferredItem<Item> ORRERY_GIMBAL = ITEMS.registerSimpleItem("orrery_gimbal",
+            new Item.Properties().rarity(Rarity.RARE).fireResistant());
+    public static final DeferredItem<Item> GALE_ORRERY_SPAWN_EGG = ITEMS.registerItem("gale_orrery_spawn_egg",
+            p -> new net.neoforged.neoforge.common.DeferredSpawnEggItem(GALE_ORRERY, 0xb5893a, 0x9fd3e6, p),
+            new Item.Properties());
+
     public static final DeferredItem<Item> TOLLING_RING_SPAWN_EGG = ITEMS.registerItem("tolling_ring_spawn_egg",
             p -> new net.neoforged.neoforge.common.DeferredSpawnEggItem(TOLLING_RING, 0x8a5a2b, 0xe8c67a, p),
             new Item.Properties());
@@ -204,6 +227,7 @@ public final class FrontierRegistries {
                 // The Slag Regent's items.
                 List.of(KINDLED_CRUCIBLE, REGENTS_EMBER, CINDERITE_INGOT, SLAG_REGENT_SPAWN_EGG)
                         .forEach(i -> out.accept(i.get()));
+                List.of(STORM_LENS, ORRERY_GIMBAL, GALE_ORRERY_SPAWN_EGG).forEach(i -> out.accept(i.get()));
                 FOUNDRY_STONE_ITEMS.forEach(i -> out.accept(i.get()));
             })
             .build());
