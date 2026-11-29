@@ -197,3 +197,25 @@ Consolidation against `consolidate/vehicles.md` (re-run after the changes: 3 loo
 
 - create-core: merge `create_things_and_misc:train_stop` into `railways:buffer`. They do the same job (a track-end stop). Steam 'n' Rails has the fuller family: narrow, wide and mono buffers, and headstocks. Disable train_stop's recipe and add a `merge` row with `replaced_by` `railways:buffer`.
 - decor: merge `bits_n_bobs:throttle_lever` into `simulated:throttle_lever`, if the Bits 'n' Bobs lever only sets a redstone or kinetic level. Simulated's lever is the one that drives vehicle engines, and vehicles owns vehicle controls. If the Bits 'n' Bobs lever does something Simulated's cannot, keep both with a note.
+
+## Wave 3b
+
+Colour framework (frameworks.md, "Requests to families", vehicles 1). `gen_dp.py` writes 304 `garnished:<colour>_dye_blowing` recipes and 18 `create:splashing` recipes, plus 19 item tags:
+- `<ns>:dyed/<set>`, the coloured members of each set, used as the splashing input so that a base never washes into itself;
+- `simulated:dyeable_handles`.
+
+Every recipe sits under `data/<ns>/recipe/dye_blowing/<colour>/<set>.json` or `splashing/<set>.json`. One ledger row covers them: `mechanic:vehicles:fan_dyeing`.
+
+The 19 sets are:
+- Steam 'n' Rails' 14 locometal shapes and boilers. The input is the mod's own `railways:palettes/dye_groups/*` tag, and splashing returns the undyed locometal. Stonecut cycling within a colour needs nothing.
+- Conductor caps. They wash to white, because no undyed cap is craftable.
+- Aeronautics envelopes. These get dye blowing only, because Aeronautics already ships `envelope_washing`.
+- Simulated handles, which wash to the iron handle.
+- Nameplates, which wash to white.
+- Ornithopter wing meshes, which wash to the plain mesh.
+
+These sets are left out:
+- Ornithopter gliders: a fan makes a fresh stack, which would repair a worn glider. A glider takes its colour from the wing mesh it is crafted with.
+- Simulated portable engines keep their grid recipe, as frameworks asked.
+- Symmetric sails have one item, and their colour follows Create's sails, which are create-core's request.
+- Pantograph insulators come in two colours only, so they are not a colour set.

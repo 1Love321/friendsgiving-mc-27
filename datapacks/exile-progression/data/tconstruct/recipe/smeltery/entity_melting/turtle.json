@@ -1,0 +1,14 @@
+{
+  "damage": 3,
+  "entity": {
+    "tag": "c:turtles"
+  },
+  "result": {
+    "amount": 25,
+    "nbt": {
+      "Potion": "minecraft:turtle_master"
+    },
+    "fluid": "create:potion"
+  },
+  "type": "tconstruct:entity_melting"
+}

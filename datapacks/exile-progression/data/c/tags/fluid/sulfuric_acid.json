@@ -2,7 +2,7 @@
   "replace": false,
   "values": [
     {
-      "id": "chemlib:sulfuric_acid",
+      "id": "chemlib:sulfuric_acid_fluid",
       "required": false
     },
     {

@@ -1040,6 +1040,62 @@ for fpath, obj in WRITES.items():
 print("wave 3:", dict(W3))
 
 # ---------------------------------------------------------------------------------------------------------------
+# Wave 3b: colour framework (families/frameworks.md "Requests to families", decor 1). Every 16-colour set gets fan
+# dyeing (Garnished dye blowing through Dragons Plus dye fluid) and fan splashing back to its base.
+W3B = collections.Counter()
+VCOL = ["white", "orange", "magenta", "light_blue", "yellow", "lime", "pink", "gray", "light_gray", "cyan", "purple",
+        "blue", "brown", "green", "red", "black"]
+DYE_SETS = [("handcrafted", "{c}_cushion", None), ("handcrafted", "{c}_sheet", None),
+            ("interiors", "{c}_chair", None), ("interiors", "{c}_floor_chair", None),
+            ("createdeco", "{c}_placard", "create:placard"), ("createdeco", "{c}_shipping_container", None),
+            ("dndecor", "{c}_container", "dndecor:container"), ("dndecor", "solid_{c}_container", None),
+            ("dndecor", "{c}_cogwheel", "create:cogwheel"), ("dndecor", "{c}_large_cogwheel", "create:large_cogwheel"),
+            ("dndecor", "{c}_industrial_cogwheel", "dndecor:industrial_cogwheel"),
+            ("dndecor", "{c}_large_industrial_cogwheel", "dndecor:large_industrial_cogwheel"),
+            ("dndecor", "{c}_flywheel", "create:flywheel"), ("dndecor", "{c}_large_fan", "dndecor:large_fan"),
+            ("dndecor", "{c}_dark_metal_block", "dndecor:dark_metal_block"),
+            ("dndecor", "{c}_dark_metal_plating", "dndecor:dark_metal_plating"),
+            ("dndecor", "{c}_display_board", "create:display_board"),
+            ("dndecor", "{c}_large_metal_girder", "dndecor:large_metal_girder"), ("dndecor", "{c}_sheet_metal", None),
+            ("dndecor", "{c}_small_deepslate_tiles", "dndecor:small_deepslate_tiles"),
+            ("dndecor", "{c}_stone_metal", "dndecor:stone_metal"), ("dndecor", "{c}_velvet_block", None),
+            ("dndesires", "{c}_asphalt", "dndesires:asphalt"),
+            ("bits_n_bobs", "{c}_large_nixie_tube", "bits_n_bobs:large_nixie_tube"),
+            ("bits_n_bobs", "{c}_nixie_board", "bits_n_bobs:nixie_board"), ("createframed", "{c}_package", None)]
+
+
+def final_change(i):
+    ch = None
+    for r_ in ROWS:
+        if r_["item"] == i or fnmatch.fnmatchcase(i, r_["item"]):
+            ch = r_["change"]
+    return ch
+
+
+for ns, pat_, base in DYE_SETS:
+    members = {c: f"{ns}:{pat_.format(c=c)}" for c in VCOL}
+    members = {c: i for c, i in members.items() if i in IDS[ns] and final_change(i) not in ("cut", "hide", "merge")}
+    if len(members) < 2:
+        continue
+    setname = pat_.replace("{c}_", "").replace("_{c}", "")
+    if base is None:
+        base = members.get("white")
+    anyof = [{"item": i} for i in sorted(members.values())] + ([{"item": base}] if base not in members.values() else [])
+    for c, i in members.items():
+        put(ns, "recipe", f"dye_blowing/{c}/{setname}", {"type": f"garnished:{c}_dye_blowing", "ingredients": [anyof],
+                                                         "results": [{"id": i}]})
+        W3B["dye_blowing"] += 1
+    put(ns, "recipe", f"splashing/undye/{setname}", {"type": "create:splashing",
+                                                     "ingredients": [[x for x in anyof if x["item"] != base]],
+                                                     "results": [{"id": base}]})
+    W3B["splashing"] += 1
+    W3B["sets"] += 1
+    row(ns, f"recipe:{ns}:dye_blowing/*/{setname}", 1, "Encased fan through a Dragons Plus dye fluid source (Garnished dye blowing)",
+        "recipe", "create:encased_fan", "engineering", kind="recipe",
+        notes=f"Wave 3b colour framework: bulk dyeing for the {len(members)}-colour {setname} set; splashing/undye/{setname} washes it back to {base}")
+print("wave 3b:", dict(W3B))
+
+# ---------------------------------------------------------------------------------------------------------------
 # Write everything
 os.makedirs(REPO + "/docs/progression/ledger", exist_ok=True)
 cols = ["mod", "item", "name", "kind", "act", "gate", "station", "skill", "level", "change", "mechanism", "replaced_by", "notes"]

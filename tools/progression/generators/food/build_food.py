@@ -219,7 +219,7 @@ L(G, "garnished:sepia_fungus_colony", 4, "Nether forage", skill="farming", level
 for s, act in [("dusk_alloy", 3), ("dusk_sheet", 3), ("mortar_and_pestle", 3), ("ice_bucket", 3), ("venerable_delicacy", 3), ("nut_plant", 0)]:
     L(G, f"garnished:{s}", act, "Legacy item without a recipe", "hide", notes="No recipe or source in 2.1.9.2; hidden")
 L(G, "mechanic:garnished_dye_blowing", 3, "Encased fan through dye fluid recolours blocks", "keep", station="create:encased_fan", skill="construction", level=15,
-  kind="mechanic", nm="Dye blowing", notes="The pack's bulk dyeing (one dyeing system); Dragons Plus dye-fluid contact colouring should be switched off (request to create-core)")
+  kind="mechanic", nm="Dye blowing", notes="The one bulk dyer for every colour set (frameworks: one colour framework, hand, cauldron, fan). Dragons Plus dye-fluid contact colouring is off (create-core)")
 L(G, "mechanic:garnished_freezing", 3, "Fan freezing", "merge", mech="datapack", repl="create_dragons_plus:freezing", kind="mechanic", nm="Garnished fan freezing",
   notes="One fan freezing: Garnished's 35 freezing recipes are replaced at the same paths by Create: Dragons Plus freezing recipes (garnished-unique ones) or removed (duplicates, dye and sugar loops, end stone)")
 L(G, "mechanic:garnished_extruding", 3, "Mastic resin + lava in a Create extruder makes zultanite", "keep", station="create_mechanical_extruder:mechanical_extruder",
@@ -523,8 +523,9 @@ W3.append(("garnished:dragon_breath_bucket", 8, "merge", "create_dragons_plus:dr
 for rid, r in GR.items():
     if '"item": "garnished:crushed_ender_pearl"' in json.dumps(cur_r(rid)):
         rw(rid, [('{"item": "garnished:crushed_ender_pearl"}', '{"tag": "c:dusts/ender_pearl"}')])
-rw("garnished:milling/crushed_ender_pearl", [('"id": "garnished:crushed_ender_pearl"', '"id": "ae2:ender_dust"')])
-W3.append(("garnished:crushed_ender_pearl", 5, "merge", "ae2:ender_dust", "Milling ender pearls now gives AE2 ender dust; Garnished recipes take #c:dusts/ender_pearl"))
+# (integration, wave 3 merge cycle: Garnished's crushed ender pearl is the survivor; storage merges AE2's ender dust into it)
+L(G, "garnished:crushed_ender_pearl", 5, "Wave 3 consolidation", "keep",
+  notes="Integration (wave 3 merge cycle): survivor of #c:dusts/ender_pearl; AE2's ender dust merges into it (storage). Milled from ender pearls on a Create millstone")
 # 6 one route per Garnished dish: the kitchen pot, unless Create is the point
 def rtype(r): return r.get("type", "").split(":")[-1]
 n_pot = n_craft = 0
@@ -548,6 +549,33 @@ L(G, "mechanic:garnished_one_route_per_dish", 3, "Each Garnished dish has one ro
   mech="datapack", kind="mechanic", nm="One route per Garnished dish",
   notes=f"Wave 3: {n_craft} crafting-table duplicates of cooking-pot dishes removed (the pot is the kitchen); {n_pot} pot duplicates of Create-built dishes "
         "(mechanical crafting, sequenced assembly) removed (Create is the point). The pot recipe for illuminating cocktail made grim stew (mod bug): fixed")
+# integration (wave 3, quark's request): Quark framed glass is merged into Create Framed's, so its dye blowing goes
+for rid in GR:
+    if rid.startswith("garnished:dye_blowing/quark/"): remove(rid)
+L(G, "recipe:garnished:dye_blowing/quark/*", 3, "Fan dyeing of Quark glass", "cut", mech="datapack", repl="createframed dye blowing", kind="recipe",
+  nm="Quark dye blowing", notes="Integration (wave 3, quark's request): Quark's framed glass is merged into Create Framed's")
+# wave 3b (frameworks): one plant oil, one dye-fluid catalyst
+for rid in ["garnished:emptying/peanut_oil", "garnished:filling/peanut_oil", "garnished:integration/createaddition/liquid_burning/peanut_oil",
+            "garnished:integration/mechanicalextruder/extruding/from_peanut_oil"]:
+    remove(rid)
+rw("garnished:mixing/peanut_oil", [('"id": "garnished:peanut_oil"', '"id": "createdieselgenerators:plant_oil"')])
+rw("garnished:sequenced_assembly/peanut_oil_and_cinder_sandwich",
+   [('{"amount": 250, "fluid": "garnished:peanut_oil", "type": "fluid_stack"}', '{"amount": 250, "fluid_tag": "c:plantoil", "type": "fluid_tag"}')])
+W3.append(("garnished:peanut_oil", 3, "merge", "createdieselgenerators:plant_oil",
+           "Wave 3b (frameworks): one plant oil. Pressing peanuts makes Diesel's plant oil; the sandwich takes #c:plantoil; Garnished's bottle, its fill/empty, "
+           "its Crafts and Additions burning (fuels come from the fuel table) and its extruder dripstone recipe removed"))
+W3.append(("garnished:peanut_oil_bucket", 3, "merge", "createdieselgenerators:plant_oil_bucket", "Wave 3b: one plant oil"))
+COLS16 = ["black", "blue", "brown", "cyan", "gray", "green", "light_blue", "light_gray", "lime", "magenta", "orange", "pink", "purple", "red", "white", "yellow"]
+for c_ in COLS16:
+    wj(DP + f"garnished/tags/fluid/fan_processing_catalysts/dye/{c_}.json", {"replace": True, "values": [{"id": f"#c:dyes/{c_}", "required": False}]})
+    wj(DP + f"garnished/tags/block/fan_processing_catalysts/dye/{c_}.json", {"replace": True, "values": []})
+    add(f"garnished:dye_blowing/garnished/{c_}/zultanite", {
+        "type": f"garnished:{c_}_dye_blowing",
+        "ingredients": [[{"item": f"garnished:{x}_zultanite"} for x in COLS16 if x != c_] + [{"item": "garnished:zultanite"}]],
+        "results": [{"count": 1, "item": {"id": f"garnished:{c_}_zultanite"}}]})
+L(G, "mechanic:garnished_dye_catalysts", 3, "Fan through dye fluid", "retag", mech="datapack", kind="mechanic", nm="Dye catalysts",
+  notes="Wave 3b (frameworks): the dye catalyst tags hold only #c:dyes/<colour> fluid (mastic resin no longer a second dye fluid); the block catalyst tags are empty "
+        "(Create Connected's catalyst blocks dropped). Base zultanite dyes by fan (16 new recipes); cut and polished forms follow by stonecutting")
 W3_COUNTS = dict(pot=n_pot, craft=n_craft, melted_sugar=n_ms)
 for item, act, ch, repl, nt in W3:
     mod = item.split(":")[0]

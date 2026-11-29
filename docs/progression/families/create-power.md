@@ -205,3 +205,19 @@ Wave 3 requests:
 
 Design calls: none new. Fission was settled by Ian's ruling.
 
+
+## Wave 3b: frameworks (one fluid framework: Create, `c:` fluid tags)
+
+- **Diesel's fuel types and `#c:ethanol` / `#c:plantoil`**: not verified, and no data written. The content index lists
+  `createdieselgenerators:fuel_type/{ethanol,plantoil,diesel,biodiesel,gasoline}` by path only, no jar is on disk, and
+  Modrinth is blocked from this session, so the files can't be read. Overriding them blind with a guessed schema could
+  stop the engines burning. The risk is small. Diesel's jar already tags its own fluids into `c:ethanol`,
+  `c:plantoil`, `c:diesel` and `c:biodiesel`. The merged fluids are re-pointed at Diesel's ids: ChemLib's ethanol
+  bucket is merged, and Garnished's peanut-oil recipes make Diesel's plant oil. So the fluids that are actually made
+  burn whether a fuel type names an id or a tag. The one case that depends on it is `oritech:still_diesel` (the one
+  diesel, R1), which burns only if `fuel_type/diesel` reads `#c:diesel`. Added to hook 1: open the jar's
+  `data/createdieselgenerators/createdieselgenerators/fuel_type/*.json`. If any names an id, override it in this
+  data pack with the tag (`#c:ethanol`, `#c:plantoil`, `#c:diesel`, `#c:biodiesel`). Done when an engine runs on
+  Oritech diesel.
+- **Industrial lamp is electric** (answer to decor): the addon's config has `industrialLampConsumption = 10` FE/t
+  (20 kW), and its recipe takes the addon's light bulb and CA copper wire. Kept; not merged into D&D's.

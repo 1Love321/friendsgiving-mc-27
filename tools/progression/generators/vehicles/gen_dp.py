@@ -110,5 +110,39 @@ replace('bellsandwhistles:metro/metro_window', swaptag('c:glass','c:glass_blocks
 write(f"{DP}/createornithopterglider/tags/item/ropes.json", {"replace":False,"values":[{"id":"#c:ropes","required":False}]})
 write(f"{DP}/createbigcannons/tags/item/nitro_acidifiers.json", {"replace":True,"values":[{"id":"#c:dusts/saltpeter","required":False},{"id":"#c:dusts/niter","required":False}]})
 write(f"{DP}/aeronautics/tags/item/burner_fire.json", {"replace":False,"values":[{"id":"#c:storage_blocks/coal_coke","required":False}]})
-print(len(written)); 
+
+# --- wave 3b: colour framework (frameworks.md, "Requests to families", vehicles 1) ---
+# Bulk dyeing is Garnished's fan dye blowing through Dragons Plus dye fluid; Create's fan splashing clears colour.
+# One dye_blowing recipe per set and colour (input: any colour of the set), one splashing recipe per set back to its base.
+COL=['white','orange','magenta','light_blue','yellow','lime','pink','gray','light_gray','cyan','purple','blue','brown','green','red','black']
+def blow(ns, setname, col, ing, out):
+    write(f"{DP}/{ns}/recipe/dye_blowing/{col}/{setname}.json",
+          {"type":f"garnished:{col}_dye_blowing","ingredients":[ing],"results":[{"id":out,"count":1}]})
+def splash(ns, setname, members, base):
+    write(f"{DP}/{ns}/tags/item/dyed/{setname}.json", {"replace":False,"values":members})
+    write(f"{DP}/{ns}/recipe/splashing/{setname}.json",
+          {"type":"create:splashing","ingredients":[{"tag":f"{ns}:dyed/{setname}"}],"results":[{"id":base}]})
+SETS=[]  # (ns, setname, input ingredient, colour -> id, base or None)
+# Steam 'n' Rails locometal: the set input is the mod's own dye group tag, read from its grid dyeing recipe
+LOCO=['brass_wrapped_locometal','brass_wrapped_locometal_boiler','copper_wrapped_locometal','copper_wrapped_locometal_boiler',
+      'iron_wrapped_locometal','iron_wrapped_locometal_boiler','flat_riveted_locometal','flat_slashed_locometal','locometal_boiler',
+      'locometal_pillar','locometal_smokebox','plated_locometal','riveted_locometal','slashed_locometal']
+for st in LOCO:
+    ing=[i for i in R[f'railways:crafting/palettes/dyeing_1x/red_{st}']['ingredients'] if 'dye_groups' in i.get('tag','')][0]
+    SETS.append(('railways',st,ing,lambda c,st=st:f'railways:{c}_{st}',f'railways:{st}'))
+SETS.append(('railways','conductor_cap',{"tag":"railways:conductor_caps"},lambda c:f'railways:{c}_conductor_cap','railways:white_conductor_cap'))
+SETS.append(('aeronautics','envelope',{"tag":"aeronautics:shaftless_envelope"},lambda c:f'aeronautics:{c}_envelope',None))  # Aeronautics ships envelope_washing
+SETS.append(('simulated','handle',None,lambda c:f'simulated:{c}_handle','simulated:iron_handle'))
+SETS.append(('simulated','nameplate',{"tag":"simulated:nameplate_items"},lambda c:f'simulated:{c}_nameplate','simulated:white_nameplate'))
+SETS.append(('createornithopterglider','wing_mesh',{"tag":"createornithopterglider:wing_meshes"},
+             lambda c:'createornithopterglider:wing_mesh' if c=='white' else f'createornithopterglider:wing_mesh_{c}','createornithopterglider:wing_mesh'))
+for ns,st,ing,idf,base in SETS:
+    if ing is None:  # handles: the undyed iron handle or any dyed one
+        write(f"{DP}/simulated/tags/item/dyeable_handles.json", {"replace":False,"values":["simulated:iron_handle","#simulated:handle_variants"]})
+        ing={"tag":"simulated:dyeable_handles"}
+    for c in COL:
+        blow(ns, st, c, ing, idf(c))
+    if base:
+        splash(ns, st, [idf(c) for c in COL if idf(c)!=base], base)
+print(len(written))
 

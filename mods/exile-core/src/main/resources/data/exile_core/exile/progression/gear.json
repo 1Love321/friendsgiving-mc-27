@@ -5518,7 +5518,7 @@
     {
       "id": "tconstruct:potion_bucket",
       "act": 3,
-      "change": "keep"
+      "change": "merge"
     },
     {
       "id": "tconstruct:potted_blood_slime_fern",

@@ -4101,8 +4101,8 @@
     },
     {
       "id": "oritech:biomass_block",
-      "act": -1,
-      "change": "cut"
+      "act": 7,
+      "change": "merge"
     },
     {
       "id": "oritech:biosteel_block",
@@ -4158,11 +4158,8 @@
     },
     {
       "id": "oritech:camo_paint",
-      "act": 7,
-      "change": "gate",
-      "skill": "engineering",
-      "level": 46,
-      "station": "exile:engineering_bench"
+      "act": -1,
+      "change": "cut"
     },
     {
       "id": "oritech:capacitor_addon_extender",
@@ -4352,11 +4349,8 @@
     },
     {
       "id": "oritech:diamond_paint",
-      "act": 7,
-      "change": "gate",
-      "skill": "engineering",
-      "level": 46,
-      "station": "exile:engineering_bench"
+      "act": -1,
+      "change": "cut"
     },
     {
       "id": "oritech:drone_port_block",
@@ -4564,11 +4558,8 @@
     },
     {
       "id": "oritech:fluxite_paint",
-      "act": 7,
-      "change": "gate",
-      "skill": "engineering",
-      "level": 46,
-      "station": "exile:engineering_bench"
+      "act": -1,
+      "change": "cut"
     },
     {
       "id": "oritech:foundry_block",
@@ -4697,11 +4688,8 @@
     },
     {
       "id": "oritech:industrial_paint",
-      "act": 7,
-      "change": "gate",
-      "skill": "engineering",
-      "level": 46,
-      "station": "exile:engineering_bench"
+      "act": -1,
+      "change": "cut"
     },
     {
       "id": "oritech:ion_thruster",
@@ -5082,11 +5070,8 @@
     },
     {
       "id": "oritech:netherite_paint",
-      "act": 7,
-      "change": "gate",
-      "skill": "engineering",
-      "level": 46,
-      "station": "exile:engineering_bench"
+      "act": -1,
+      "change": "cut"
     },
     {
       "id": "oritech:nickel_block",
@@ -5170,11 +5155,8 @@
     },
     {
       "id": "oritech:orange_paint",
-      "act": 7,
-      "change": "gate",
-      "skill": "engineering",
-      "level": 46,
-      "station": "exile:engineering_bench"
+      "act": -1,
+      "change": "cut"
     },
     {
       "id": "oritech:overcharged_crystal",
@@ -5545,11 +5527,8 @@
     },
     {
       "id": "oritech:redstone_paint",
-      "act": 7,
-      "change": "gate",
-      "skill": "engineering",
-      "level": 46,
-      "station": "exile:engineering_bench"
+      "act": -1,
+      "change": "cut"
     },
     {
       "id": "oritech:refinery_block",
@@ -5658,11 +5637,8 @@
     },
     {
       "id": "oritech:sculk_paint",
-      "act": 7,
-      "change": "gate",
-      "skill": "engineering",
-      "level": 46,
-      "station": "exile:engineering_bench"
+      "act": -1,
+      "change": "cut"
     },
     {
       "id": "oritech:shrinker_block",
@@ -5795,11 +5771,8 @@
     },
     {
       "id": "oritech:small_tank_block",
-      "act": 7,
-      "change": "gate",
-      "skill": "engineering",
-      "level": 46,
-      "station": "exile:engineering_bench"
+      "act": -1,
+      "change": "cut"
     },
     {
       "id": "oritech:small_uranium_dust",
@@ -6092,7 +6065,7 @@
     {
       "id": "oritech:still_sulfuric_acid_block",
       "act": 7,
-      "change": "hook",
+      "change": "keep",
       "skill": "engineering",
       "level": 46,
       "station": "oritech:refinery_block"
@@ -6100,7 +6073,7 @@
     {
       "id": "oritech:still_sulfuric_acid_bucket",
       "act": 7,
-      "change": "hook",
+      "change": "keep",
       "skill": "engineering",
       "level": 46,
       "station": "oritech:refinery_block"
@@ -6259,11 +6232,8 @@
     },
     {
       "id": "oritech:white_paint",
-      "act": 7,
-      "change": "gate",
-      "skill": "engineering",
-      "level": 46,
-      "station": "exile:engineering_bench"
+      "act": -1,
+      "change": "cut"
     },
     {
       "id": "oritech:wither_crop_block",

@@ -1,0 +1,21 @@
+{
+  "energia": 20,
+  "fluidos_entrada": [
+    {
+      "amount": 100,
+      "fluid": "minecraft:water"
+    }
+  ],
+  "fluidos_salida": [
+    {
+      "amount": 100,
+      "id": "chemlib:hydrogen"
+    },
+    {
+      "amount": 50,
+      "id": "chemlib:oxygen"
+    }
+  ],
+  "ticks": 20,
+  "type": "celestech:pem_electrolyzer"
+}

@@ -2,8 +2,8 @@
 
 Neo Tinkers' (`tconstruct`) and Mantle, Apotheosis, Apothic Enchanting, Apothic Attributes, Apothic Spawners, Create
 Stuff 'N Additions (`create_sa`), Create Goggles, Better Combat, First Aid, ParCool, GraveStone, FTB Ultimine, and
-vanilla's tools, weapons and armor. Ledger: `ledger/gear.csv` (597 rows). Audited 29 Nov 2026; wave 2 the same day. Generators:
-`tools/progression/generators/gear/` (`ids.py`, `gen_gear.py`, `gen_ledger.py`, then `wave2_datapack.py`, `wave2_ledger.py`, `wave3_datapack.py`, `wave3_ledger.py`).
+vanilla's tools, weapons and armor. Ledger: `ledger/gear.csv` (598 rows). Audited 29 Nov 2026; wave 2 the same day. Generators:
+`tools/progression/generators/gear/` (`ids.py`, `gen_gear.py`, `gen_ledger.py`, then `wave2_datapack.py`, `wave2_ledger.py`, `wave3_datapack.py`, `wave3_ledger.py`, `wave3b.py`).
 
 ## What was checked
 
@@ -286,3 +286,21 @@ Requests (wave 3):
    Applied: cut.
 10. **Cobalt survivor (wave 3).** Options: Tinkers' (the smeltery family) or ChemLib's (materials' earlier canonical
     form). Applied on gear's side: Tinkers', with the request above.
+
+## Wave 3b (frameworks)
+
+- Potion: `tconstruct:potion` and `tconstruct:potion_bucket` merge into `create:potion`. The bottle, splash, lingering,
+  tipped-arrow and tipping casts already take `#c:potion`, and Tinkers' 10 entity-melting recipes now pour
+  `create:potion`. Unverified: that Create's potion fluid takes the potion from the recipe's `nbt` field. If it doesn't,
+  those melts give an empty potion and should go back to `tconstruct:potion`.
+- Cast iron follows the pig iron rename: the `tconstruct:molten_pig_iron_*` row records that once hook 2 renames pig
+  iron to cast iron, that fluid becomes the one molten cast iron. Frameworks then adds it to `c:molten_cast_iron`,
+  Big Cannons' fluid merges into it, and gear's cast iron recipes switch to it. Until then they pour
+  `createbigcannons:molten_cast_iron`.
+- The four yeti armor recycling recipes (alpha yeti fur is cut) are now off in `generators/gear/wave3b.py` as well.
+- Not done: the frameworks request for fan dyeing and splashing of Tinkers clear stained glass. Those recipes are Create
+  recipe types, so they need a namespace gear owns or create-core.
+- `check_holes.py --family gear` now reports 22 lines, all false positives:
+  - 18 come from the 10 entity-melting files: entity-type tags such as `#c:frogs` read as item tags, and the fluid id
+    `create:potion` and potion id `tconstruct:_levitation` read as items.
+  - The other 4 are the lines explained in Wave 3.

@@ -82,5 +82,5 @@ t(I, "flours/nut", ["garnished:nut_flour"])
 t(I, "dusts/ilmenite", ["celestech:ilmenite_dust"])
 t(I, "dusts/salt", ["chemlib:sodium_chloride_dust"])
 # wave 3 (late-tech): ChemLib's sulfuric acid joins the fluid tag Oritech and TFMG already fill
-t("fluid", "sulfuric_acid", ["chemlib:sulfuric_acid", "chemlib:sulfuric_acid_flowing"])
+t("fluid", "sulfuric_acid", ["chemlib:sulfuric_acid_fluid", "chemlib:sulfuric_acid_flowing"])
 print("ok2")

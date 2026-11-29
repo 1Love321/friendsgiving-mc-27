@@ -33,6 +33,10 @@
 			naval_raid_when_no_land = false
 			naval_raid_chance = 0.0
 
+	[functional.soap]
+		# Colour framework (docs/progression/families/frameworks.md): soap clears colour in the grid only; no in-world block cleaning.
+		block_cleaning_enabled = false
+
 	[functional.present]
 		# Presents stay (decor, gifts at the Friendsgiving table); the trapped one is a redstone trap.
 		trapped_present = false

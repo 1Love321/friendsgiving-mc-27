@@ -5,3 +5,6 @@
 	dyeFluidBlockContactColorsLivingEntities = false
 	dyeFluidOpenPipeColorsItems = false
 	dyeFluidOpenPipeColorsLivingEntities = false
+[recipes]
+	# Garnished's dye blowing (the same dye fluid in front of a fan) is the one fan dyer (frameworks).
+	enableBulkColoring = false

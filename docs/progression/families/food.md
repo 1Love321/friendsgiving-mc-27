@@ -204,8 +204,8 @@ Merges and cuts:
 - **Colour variants:** 5 venerable delicacy colours merged into one (`_red`, the sequence takes any coloured mastic
   paste); 6 mastic-coated slime drops merged into the plain slime drop.
 - **Lookalikes:** `garnished:dragon_breath` (+ bucket) merged into Create: Dragons Plus' fluid (Garnished's own bottle
-  filling and emptying removed; its recipes read `#c:dragon_breath`). `garnished:crushed_ender_pearl` merged into
-  `ae2:ender_dust` (`#c:dusts/ender_pearl`): Garnished's pearl milling now gives ender dust, its recipes take the tag.
+  filling and emptying removed; its recipes read `#c:dragon_breath`). Ender dust: see Wave 3b (the merge
+  went the other way).
 
 Kept, with reasons (every remaining consolidate line):
 - Pumpkin Pie: `farmersdelight:pumpkin_pie` is the placed block of vanilla's item (different job: a pie on a table).
@@ -226,13 +226,29 @@ Checks: `build.py --check --coverage food` 0 food errors, 0 uncovered (other fam
 fluid-tag ingredients (`neoforge:tag` fluid, filled by NeoForge's `c:milk` fluid tag; the checker reads them as item
 tags), and the lavender tea recipe names `biomesoplenty:lavender` under a `mod_loaded` condition (it never loads).
 
-Requests: **storage (AE2):** `ae2:ender_dust` now also comes from Create milling of ender pearls (Act 5), beside the
-inscriber. **create-core:** Dragons Plus' dragon's breath fluid is the one; tag `variety: chocolate_bar` on
+Requests: **create-core:** Dragons Plus' dragon's breath fluid is the one; tag `variety: chocolate_bar` on
 `create:bar_of_chocolate` and `variety: glazed_berries` on `create:chocolate_glazed_berries` in `foods/create.json`.
 
 Design call: **Garnished dishes in the pot or by hand.** Options: keep both routes; keep the crafting table; keep the pot.
 Recommend the pot (the kitchen station, Cooking skill, skeuomorphic), except where Create assembly is the dish's point.
 Default applied: pot.
+
+## Wave 3b: frameworks (29 Nov 2026)
+
+- **One plant oil:** `garnished:peanut_oil` (bottle and fluid) and its bucket merged into `createdieselgenerators:plant_oil`.
+  Garnished's peanut mixing makes Diesel's plant oil; the peanut cinder sandwich takes `#c:plantoil`; the peanut oil
+  bottle fill/empty, its Crafts and Additions burning recipe (fuels come from the fuel table) and its extruder dripstone
+  recipe are removed.
+- **One dye catalyst:** the 16 `garnished:fan_processing_catalysts/dye/<colour>` fluid tags are replaced by
+  `#c:dyes/<colour>` alone (mastic resin is no longer a second dye fluid); the 16 block tags are emptied (Create
+  Connected's catalyst blocks dropped). Base zultanite now dyes by fan (16 new `garnished:dye_blowing/garnished/<colour>/zultanite`
+  recipes); its cut and polished forms follow by stonecutting. Dye blowing is the one bulk dyer for every set.
+- **Integration carried into the generator:** Garnished's crushed ender pearl is the survivor of `#c:dusts/ender_pearl`
+  (storage merges AE2's ender dust into it); food's milling rewrite to `ae2:ender_dust` is gone and the row is `keep`
+  (Garnished recipes still read the tag). `garnished:dye_blowing/quark/*` (80) are off: Quark's framed glass is
+  merged into Create Framed's.
+- Checks: `build.py --check --coverage food` 0 errors, 0 uncovered; `check_datapacks.py` OK; `check_holes.py` unchanged
+  (the same 7 explained lines: fluid-tag `#c:milk` and the never-loading lavender tea).
 
 ## Food family gaps (logical completion)
 

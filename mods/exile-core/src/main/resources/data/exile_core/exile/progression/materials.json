@@ -7502,17 +7502,16 @@
     },
     {
       "id": "tfmg:concrete_hose",
-      "act": 1,
-      "change": "keep",
-      "skill": "construction",
-      "level": 5
+      "act": -1,
+      "change": "cut"
     },
     {
       "id": "tfmg:concrete_mixture",
       "act": 1,
       "change": "keep",
       "skill": "construction",
-      "level": 5
+      "level": 5,
+      "station": "create:mechanical_mixer"
     },
     {
       "id": "tfmg:concrete_slab",
@@ -7526,7 +7525,8 @@
       "act": 1,
       "change": "keep",
       "skill": "construction",
-      "level": 5
+      "level": 5,
+      "station": "exile:masonry_table"
     },
     {
       "id": "tfmg:concrete_stairs",

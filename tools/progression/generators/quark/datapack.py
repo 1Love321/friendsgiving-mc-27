@@ -77,3 +77,23 @@ for rid in ('quark:building/stonecutting/vertslabs/polished_tuff_vertical_slab_s
             'quark:building/stonecutting/stonevariants/tuff_brick_vertical_slab_polished_stonecutting'):
     r=copy.deepcopy(QR[rid]); r['ingredient']={"item":"minecraft:polished_tuff"}
     w('quark/recipe/'+rid.split(':',1)[1]+'.json', r)
+# --- wave 3b: colour framework (frameworks.md, quark item 3) ---
+# Bulk dyeing: Garnished's fan through dye fluid, input any colour of the set; Create's fan splashing back to the base.
+COLS=['white','orange','magenta','light_blue','yellow','lime','pink','gray','light_gray','cyan','purple','blue','brown','green','red','black']
+SETS={  # set: (flag, dye-blow input, id pattern, splash result)
+  'awning':        ('awning',        {"tag":"supplementaries:awnings"},  'supplementaries:awning_{}',        'supplementaries:awning'),
+  'bunting':       ('bunting',       {"tag":"supplementaries:buntings"}, 'supplementaries:bunting_{}',       'supplementaries:bunting_white'),
+  'flag':          ('flag',          {"tag":"supplementaries:flags"},    'supplementaries:flag_{}',          'supplementaries:flag_white'),
+  'present':       ('present',       {"tag":"supplementaries:presents"}, 'supplementaries:present_{}',       'supplementaries:present'),
+  # the candle-holder tag also holds soul, ender and cupric holders, which are not dye colours: list the dyed set
+  'candle_holder': ('candle_holder', [{"item":"supplementaries:candle_holder"}]+[{"item":f"supplementaries:candle_holder_{c}"} for c in COLS],
+                    'supplementaries:candle_holder_{}', 'supplementaries:candle_holder'),
+}
+for st,(flag,inp,pat,base) in SETS.items():
+    cond=[{"type":"supplementaries:flag","flag":flag}]
+    for c in COLS:
+        w(f'supplementaries/recipe/dye_blowing/{c}/{st}.json', {"type":f"garnished:{c}_dye_blowing","neoforge:conditions":cond,
+          "ingredients":[inp],"results":[{"count":1,"item":{"id":pat.format(c)}}]})
+    src=[{"item":pat.format(c)} for c in COLS if pat.format(c)!=base]
+    w(f'supplementaries/recipe/splashing/{st}.json', {"type":"create:splashing","neoforge:conditions":cond,
+      "ingredients":[src],"results":[{"id":base}]})

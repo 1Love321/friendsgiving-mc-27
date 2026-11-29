@@ -557,6 +557,33 @@ cut, folded or kept with a reason. A re-run leaves 19 look-alikes and 6 chains, 
   - Merge `createaddition:zinc_sheet` and `powergrid:zinc_sheet` → `chemlib:zinc_plate`.
   - Merge the light bulb addon's `steel_door` → `alloyed:steel_door`.
 
+## Wave 3b: frameworks
+
+1. **`tfmg:concrete_hose`** was kept by the later `tfmg:*concrete*` glob. The generator now moves any exact-id row that
+   a later glob would override to after that glob. The concrete hose is the only id whose outcome changed: it is now
+   cut.
+2. **Argon: declined.** Nothing in the pack makes `chemlib:argon`. CelesTech's air intake and gas centrifuge make
+   `celestech:argon` in code, so CelesTech's argon is the one argon. ChemLib's argon stays hidden, and I removed it
+   from `c:argon` and `c:gaseous`.
+3. **ChemLib's fluid ids.** ChemLib's `FluidRegistry` (on GitHub, branch 1.21.1) registers:
+   - the source fluid as `chemlib:<name>_fluid`;
+   - the flowing fluid as `chemlib:<name>_flowing`;
+   - the liquid block as `chemlib:<name>`;
+   - the bucket as `chemlib:<name>_bucket`.
+
+   So every `chemlib:<name>` entry in `data/c/tags/fluid/` named the block, not the fluid. I corrected 26 entries in
+   16 files to `_fluid`, including sulfuric acid. Late-tech's hook 13 should use `chemlib:sulfuric_acid_fluid`.
+4. **Fan dyeing.** Added the bulk route of the colour framework for TFMG's 9 colour sets:
+   - The sets: concrete, rebar concrete and their slabs, stairs and walls, plus caution blocks.
+   - 144 `garnished:<colour>_dye_blowing` recipes. Each takes any colour of its set, through the tags
+     `tfmg:dyeable/<set>`.
+   - 8 `create:splashing` recipes from `tfmg:dyed/<set>` back to the undyed base. The caution blocks have no base, so
+     they get none.
+   - Ledger rows: `recipe:tfmg:dye_blowing/*` and `recipe:tfmg:splashing/undye/*`.
+5. **Merge requests from wave 3.** Late-tech, create-power, decor and create-core have done all of them except one.
+   Still open for late-tech: `celestech:iridium_plate` (kept) should merge into `chemlib:iridium_plate`. It is already
+   out of `c:plates/iridium`.
+
 ## Unverified
 
 - The AU configs were written by hand against the 1.4.2 defaults. No game run has confirmed them. The AU log, with

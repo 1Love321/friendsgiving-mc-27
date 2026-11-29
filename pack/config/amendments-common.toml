@@ -11,3 +11,7 @@
 	# Mixing potions in a cauldron would be a second alchemy system: alchemy is brewed on Exile Core's cauldron maps (#63).
 	# Dyeing water and in-world cauldron crafting stay.
 	potions_mixing = "OFF"
+
+[misc]
+	# Colour framework (docs/progression/families/frameworks.md): no in-world painting of placed blocks. Already the default.
+	dye_blocks = false

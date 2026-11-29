@@ -348,7 +348,6 @@ tfmg,tfmg:centrifuge,TFMG centrifuge,block,-,TFMG centrifuge,,,,cut,datapack,"or
 tfmg,tfmg:compressor,gas compressor,block,-,gas compressor,,,,cut,datapack,Create pumps and sealed tanks (gases are fluids),rule 1
 tfmg,tfmg:freezer,vat freezer,block,-,vat freezer,,,,cut,datapack,Create pumps and sealed tanks,rule 1
 tfmg,tfmg:flarestack,gas flare,block,-,gas flare,,,,cut,datapack,pollution model (Exile Core),rule 1
-tfmg,tfmg:concrete_hose,concrete pump,block,-,concrete pump,,,,cut,datapack,pour liquid concrete with a bucket or create:spout,rule 1
 tfmg,tfmg:oil_can,lubrication can,block,-,lubrication can,,,,cut,datapack,nothing needs lubrication once engines are cut,rule 1
 tfmg,tfmg:fire_extinguisher,CO2 extinguisher,block,-,CO2 extinguisher,,,,cut,datapack,water bucket,rule 1
 tfmg,tfmg:*_axe,"TFMG tools, weapons and explosives",item,-,gear,,,,cut,datapack,Tinkers tools and weapons; createbigcannons for artillery,rule 6 (gear family owns the Tinkers side)
@@ -359,8 +358,6 @@ tfmg,tfmg:*_sword,"TFMG tools, weapons and explosives",item,-,gear,,,,cut,datapa
 tfmg,tfmg:*potato_cannon*,"TFMG tools, weapons and explosives",item,-,gear,,,,cut,datapack,Tinkers tools and weapons; createbigcannons for artillery,rule 6 (gear family owns the Tinkers side)
 tfmg,tfmg:flamethrower*,"TFMG tools, weapons and explosives",item,-,gear,,,,cut,datapack,Tinkers tools and weapons; createbigcannons for artillery,rule 6 (gear family owns the Tinkers side)
 tfmg,tfmg:*grenade,"TFMG tools, weapons and explosives",item,-,gear,,,,cut,datapack,Tinkers tools and weapons; createbigcannons for artillery,rule 6 (gear family owns the Tinkers side)
-tfmg,tfmg:napalm_bomb,"TFMG tools, weapons and explosives",item,-,gear,,,,cut,datapack,Tinkers tools and weapons; createbigcannons for artillery,rule 6 (gear family owns the Tinkers side)
-tfmg,tfmg:napalm_potato,"TFMG tools, weapons and explosives",item,-,gear,,,,cut,datapack,Tinkers tools and weapons; createbigcannons for artillery,rule 6 (gear family owns the Tinkers side)
 tfmg,tfmg:pipe_bomb,"TFMG tools, weapons and explosives",item,-,gear,,,,cut,datapack,Tinkers tools and weapons; createbigcannons for artillery,rule 6 (gear family owns the Tinkers side)
 tfmg,tfmg:lithium_blade*,"TFMG tools, weapons and explosives",item,-,gear,,,,cut,datapack,Tinkers tools and weapons; createbigcannons for artillery,rule 6 (gear family owns the Tinkers side)
 tfmg,tfmg:lithium_charge,"TFMG tools, weapons and explosives",item,-,gear,,,,cut,datapack,Tinkers tools and weapons; createbigcannons for artillery,rule 6 (gear family owns the Tinkers side)
@@ -389,7 +386,8 @@ tfmg,tfmg:butane_bucket,TFMG fluids and their tanks,fluid,-,oil and gas chemistr
 tfmg,tfmg:propane_bucket,TFMG fluids and their tanks,fluid,-,oil and gas chemistry,,,,cut,datapack,"oritech refinery fluids (Act 7), createdieselgenerators fuels, chemlib fluids (sulfuric acid, hydrogen, ethylene)","one chemistry: ChemLib compounds, Oritech's cracking column"
 tfmg,tfmg:propylene_bucket,TFMG fluids and their tanks,fluid,-,oil and gas chemistry,,,,cut,datapack,"oritech refinery fluids (Act 7), createdieselgenerators fuels, chemlib fluids (sulfuric acid, hydrogen, ethylene)","one chemistry: ChemLib compounds, Oritech's cracking column"
 tfmg,tfmg:ethylene_bucket,TFMG fluids and their tanks,fluid,-,oil and gas chemistry,,,,cut,datapack,"oritech refinery fluids (Act 7), createdieselgenerators fuels, chemlib fluids (sulfuric acid, hydrogen, ethylene)","one chemistry: ChemLib compounds, Oritech's cracking column"
-tfmg,tfmg:napalm*,TFMG fluids and their tanks,fluid,-,oil and gas chemistry,,,,cut,datapack,"oritech refinery fluids (Act 7), createdieselgenerators fuels, chemlib fluids (sulfuric acid, hydrogen, ethylene)","one chemistry: ChemLib compounds, Oritech's cracking column"
+tfmg,tfmg:napalm,TFMG fluids and their tanks,fluid,-,oil and gas chemistry,,,,cut,datapack,"oritech refinery fluids (Act 7), createdieselgenerators fuels, chemlib fluids (sulfuric acid, hydrogen, ethylene)","one chemistry: ChemLib compounds, Oritech's cracking column"
+tfmg,tfmg:napalm_bucket,TFMG fluids and their tanks,fluid,-,oil and gas chemistry,,,,cut,datapack,"oritech refinery fluids (Act 7), createdieselgenerators fuels, chemlib fluids (sulfuric acid, hydrogen, ethylene)","one chemistry: ChemLib compounds, Oritech's cracking column"
 tfmg,tfmg:bitumen,TFMG fluids and their tanks,fluid,-,oil and gas chemistry,,,,cut,datapack,"oritech refinery fluids (Act 7), createdieselgenerators fuels, chemlib fluids (sulfuric acid, hydrogen, ethylene)","one chemistry: ChemLib compounds, Oritech's cracking column"
 tfmg,tfmg:cooling_fluid*,TFMG fluids and their tanks,fluid,-,oil and gas chemistry,,,,cut,datapack,"oritech refinery fluids (Act 7), createdieselgenerators fuels, chemlib fluids (sulfuric acid, hydrogen, ethylene)","one chemistry: ChemLib compounds, Oritech's cracking column"
 tfmg,tfmg:molten_*,TFMG fluids and their tanks,fluid,-,oil and gas chemistry,,,,cut,datapack,"oritech refinery fluids (Act 7), createdieselgenerators fuels, chemlib fluids (sulfuric acid, hydrogen, ethylene)","one chemistry: ChemLib compounds, Oritech's cracking column"
@@ -475,11 +473,9 @@ tfmg,tfmg:fireproof_bricks,,block,1,fired fireclay,minecraft:furnace,,,keep,none
 tfmg,tfmg:fireproof_brick_reinforcement,,block,1,fired fireclay,minecraft:furnace,,,keep,none,,the pack's refractory brick (kiln and foundry linings)
 tfmg,tfmg:reinforced_fireproof_bricks,,block,1,fired fireclay,minecraft:furnace,,,keep,none,,the pack's refractory brick (kiln and foundry linings)
 tfmg,tfmg:brick_smokestack,,block,1,industrial pipe,exile:masonry_table,construction,5,keep,none,,
-tfmg,tfmg:concrete_smokestack,,block,1,industrial pipe,exile:masonry_table,construction,5,keep,none,,
 tfmg,tfmg:metal_smokestack,,block,1,industrial pipe,exile:masonry_table,construction,5,keep,none,,
 tfmg,tfmg:limesand,Limesand,item,1,crushed limestone,create:crushing_wheel,,,keep,none,,
 tfmg,tfmg:cement,Cement,item,1,"clay with limesand, mixed",create:mechanical_mixer,construction,5,keep,none,,
-tfmg,tfmg:concrete_mixture,Concrete Mixture,item,1,"sand, cement and gravel",create:mechanical_mixer,construction,5,keep,none,,
 tfmg,tfmg:liquid_concrete*,Liquid Concrete,fluid,1,concrete mixture with water,create:mechanical_mixer,,,keep,none,,"poured, it sets into concrete"
 tfmg,tfmg:*concrete*,"Concrete blocks (16 colours, slabs, stairs, walls)",block,1,set liquid concrete,,construction,5,keep,none,,"structural concrete, poured and reinforced; vanilla keeps its powder concrete as decor (different job)"
 tfmg,tfmg:liquid_white_concrete*,Liquid white Concrete,fluid,-,second dyeing route,,,,cut,datapack,tfmg:white_concrete (dye 8 set concrete),wave 3: second dyeing route
@@ -984,3 +980,10 @@ chemlib,recipe:chemlib:crushing/spodumene,Crushed spodumene,recipe,8,create:crus
 chemlib,mechanic:resonium_standin,Resonium salts stand-in,hook,3,exile_core:resonium_salts,,,,hook,core-hook,,tags hold the planned Core id plus minecraft:amethyst_shard; remove minecraft:amethyst_shard from the tags when Core registers it
 chemlib,mechanic:starglass_standin,Starglass stand-in,hook,1,exile_core:starglass,,,,hook,core-hook,,tags hold the planned Core id plus minecraft:glass; remove minecraft:glass from the tags when Core registers it
 chemlib,mechanic:shardglass_standin,Shardglass stand-in,hook,2,exile_core:shardglass,,,,hook,core-hook,,tags hold the planned Core id plus minecraft:tinted_glass; remove minecraft:tinted_glass from the tags when Core registers it
+tfmg,recipe:tfmg:dye_blowing/*,"Fan dyeing of TFMG concrete, rebar concrete and caution blocks",recipe,1,encased fan through dye fluid,create:encased_fan,construction,5,recipe,datapack,,frameworks' one colour framework: 9 sets x 16 colours; any colour of a set to any other
+tfmg,recipe:tfmg:splashing/undye/*,Fan splashing clears TFMG concrete colour,recipe,1,encased fan through water,create:encased_fan,,,recipe,datapack,,8 sets with an undyed base
+tfmg,tfmg:concrete_hose,concrete pump,block,-,concrete pump,,,,cut,datapack,pour liquid concrete with a bucket or create:spout,rule 1
+tfmg,tfmg:napalm_bomb,"TFMG tools, weapons and explosives",item,-,gear,,,,cut,datapack,Tinkers tools and weapons; createbigcannons for artillery,rule 6 (gear family owns the Tinkers side)
+tfmg,tfmg:napalm_potato,"TFMG tools, weapons and explosives",item,-,gear,,,,cut,datapack,Tinkers tools and weapons; createbigcannons for artillery,rule 6 (gear family owns the Tinkers side)
+tfmg,tfmg:concrete_smokestack,,block,1,industrial pipe,exile:masonry_table,construction,5,keep,none,,
+tfmg,tfmg:concrete_mixture,Concrete Mixture,item,1,"sand, cement and gravel",create:mechanical_mixer,construction,5,keep,none,,

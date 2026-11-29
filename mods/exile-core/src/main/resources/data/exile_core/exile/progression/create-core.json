@@ -6312,19 +6312,13 @@
     },
     {
       "id": "create_connected:black_fan_dyeing_catalyst",
-      "act": 1,
-      "change": "keep",
-      "skill": "engineering",
-      "level": 5,
-      "station": "exile:engineering_bench"
+      "act": -1,
+      "change": "cut"
     },
     {
       "id": "create_connected:blue_fan_dyeing_catalyst",
-      "act": 1,
-      "change": "keep",
-      "skill": "engineering",
-      "level": 5,
-      "station": "exile:engineering_bench"
+      "act": -1,
+      "change": "cut"
     },
     {
       "id": "create_connected:brake",
@@ -6357,11 +6351,8 @@
     },
     {
       "id": "create_connected:brown_fan_dyeing_catalyst",
-      "act": 1,
-      "change": "keep",
-      "skill": "engineering",
-      "level": 5,
-      "station": "exile:engineering_bench"
+      "act": -1,
+      "change": "cut"
     },
     {
       "id": "create_connected:centrifugal_clutch",
@@ -6465,11 +6456,8 @@
     },
     {
       "id": "create_connected:cyan_fan_dyeing_catalyst",
-      "act": 1,
-      "change": "keep",
-      "skill": "engineering",
-      "level": 5,
-      "station": "exile:engineering_bench"
+      "act": -1,
+      "change": "cut"
     },
     {
       "id": "create_connected:dashboard",
@@ -6481,131 +6469,83 @@
     },
     {
       "id": "create_connected:dye_depot_amber_fan_dyeing_catalyst",
-      "act": 1,
-      "change": "keep",
-      "skill": "engineering",
-      "level": 5,
-      "station": "exile:engineering_bench"
+      "act": -1,
+      "change": "cut"
     },
     {
       "id": "create_connected:dye_depot_aqua_fan_dyeing_catalyst",
-      "act": 1,
-      "change": "keep",
-      "skill": "engineering",
-      "level": 5,
-      "station": "exile:engineering_bench"
+      "act": -1,
+      "change": "cut"
     },
     {
       "id": "create_connected:dye_depot_beige_fan_dyeing_catalyst",
-      "act": 1,
-      "change": "keep",
-      "skill": "engineering",
-      "level": 5,
-      "station": "exile:engineering_bench"
+      "act": -1,
+      "change": "cut"
     },
     {
       "id": "create_connected:dye_depot_coral_fan_dyeing_catalyst",
-      "act": 1,
-      "change": "keep",
-      "skill": "engineering",
-      "level": 5,
-      "station": "exile:engineering_bench"
+      "act": -1,
+      "change": "cut"
     },
     {
       "id": "create_connected:dye_depot_forest_fan_dyeing_catalyst",
-      "act": 1,
-      "change": "keep",
-      "skill": "engineering",
-      "level": 5,
-      "station": "exile:engineering_bench"
+      "act": -1,
+      "change": "cut"
     },
     {
       "id": "create_connected:dye_depot_ginger_fan_dyeing_catalyst",
-      "act": 1,
-      "change": "keep",
-      "skill": "engineering",
-      "level": 5,
-      "station": "exile:engineering_bench"
+      "act": -1,
+      "change": "cut"
     },
     {
       "id": "create_connected:dye_depot_indigo_fan_dyeing_catalyst",
-      "act": 1,
-      "change": "keep",
-      "skill": "engineering",
-      "level": 5,
-      "station": "exile:engineering_bench"
+      "act": -1,
+      "change": "cut"
     },
     {
       "id": "create_connected:dye_depot_maroon_fan_dyeing_catalyst",
-      "act": 1,
-      "change": "keep",
-      "skill": "engineering",
-      "level": 5,
-      "station": "exile:engineering_bench"
+      "act": -1,
+      "change": "cut"
     },
     {
       "id": "create_connected:dye_depot_mint_fan_dyeing_catalyst",
-      "act": 1,
-      "change": "keep",
-      "skill": "engineering",
-      "level": 5,
-      "station": "exile:engineering_bench"
+      "act": -1,
+      "change": "cut"
     },
     {
       "id": "create_connected:dye_depot_navy_fan_dyeing_catalyst",
-      "act": 1,
-      "change": "keep",
-      "skill": "engineering",
-      "level": 5,
-      "station": "exile:engineering_bench"
+      "act": -1,
+      "change": "cut"
     },
     {
       "id": "create_connected:dye_depot_olive_fan_dyeing_catalyst",
-      "act": 1,
-      "change": "keep",
-      "skill": "engineering",
-      "level": 5,
-      "station": "exile:engineering_bench"
+      "act": -1,
+      "change": "cut"
     },
     {
       "id": "create_connected:dye_depot_rose_fan_dyeing_catalyst",
-      "act": 1,
-      "change": "keep",
-      "skill": "engineering",
-      "level": 5,
-      "station": "exile:engineering_bench"
+      "act": -1,
+      "change": "cut"
     },
     {
       "id": "create_connected:dye_depot_slate_fan_dyeing_catalyst",
-      "act": 1,
-      "change": "keep",
-      "skill": "engineering",
-      "level": 5,
-      "station": "exile:engineering_bench"
+      "act": -1,
+      "change": "cut"
     },
     {
       "id": "create_connected:dye_depot_tan_fan_dyeing_catalyst",
-      "act": 1,
-      "change": "keep",
-      "skill": "engineering",
-      "level": 5,
-      "station": "exile:engineering_bench"
+      "act": -1,
+      "change": "cut"
     },
     {
       "id": "create_connected:dye_depot_teal_fan_dyeing_catalyst",
-      "act": 1,
-      "change": "keep",
-      "skill": "engineering",
-      "level": 5,
-      "station": "exile:engineering_bench"
+      "act": -1,
+      "change": "cut"
     },
     {
       "id": "create_connected:dye_depot_verdant_fan_dyeing_catalyst",
-      "act": 1,
-      "change": "keep",
-      "skill": "engineering",
-      "level": 5,
-      "station": "exile:engineering_bench"
+      "act": -1,
+      "change": "cut"
     },
     {
       "id": "create_connected:empty_fan_catalyst",
@@ -6801,19 +6741,13 @@
     },
     {
       "id": "create_connected:gray_fan_dyeing_catalyst",
-      "act": 1,
-      "change": "keep",
-      "skill": "engineering",
-      "level": 5,
-      "station": "exile:engineering_bench"
+      "act": -1,
+      "change": "cut"
     },
     {
       "id": "create_connected:green_fan_dyeing_catalyst",
-      "act": 1,
-      "change": "keep",
-      "skill": "engineering",
-      "level": 5,
-      "station": "exile:engineering_bench"
+      "act": -1,
+      "change": "cut"
     },
     {
       "id": "create_connected:incomplete_control_chip",
@@ -6945,27 +6879,18 @@
     },
     {
       "id": "create_connected:light_blue_fan_dyeing_catalyst",
-      "act": 1,
-      "change": "keep",
-      "skill": "engineering",
-      "level": 5,
-      "station": "exile:engineering_bench"
+      "act": -1,
+      "change": "cut"
     },
     {
       "id": "create_connected:light_gray_fan_dyeing_catalyst",
-      "act": 1,
-      "change": "keep",
-      "skill": "engineering",
-      "level": 5,
-      "station": "exile:engineering_bench"
+      "act": -1,
+      "change": "cut"
     },
     {
       "id": "create_connected:lime_fan_dyeing_catalyst",
-      "act": 1,
-      "change": "keep",
-      "skill": "engineering",
-      "level": 5,
-      "station": "exile:engineering_bench"
+      "act": -1,
+      "change": "cut"
     },
     {
       "id": "create_connected:linked_acacia_button",
@@ -7105,11 +7030,8 @@
     },
     {
       "id": "create_connected:magenta_fan_dyeing_catalyst",
-      "act": 1,
-      "change": "keep",
-      "skill": "engineering",
-      "level": 5,
-      "station": "exile:engineering_bench"
+      "act": -1,
+      "change": "cut"
     },
     {
       "id": "create_connected:music_disc_elevator",
@@ -7123,11 +7045,8 @@
     },
     {
       "id": "create_connected:orange_fan_dyeing_catalyst",
-      "act": 1,
-      "change": "keep",
-      "skill": "engineering",
-      "level": 5,
-      "station": "exile:engineering_bench"
+      "act": -1,
+      "change": "cut"
     },
     {
       "id": "create_connected:overstress_clutch",
@@ -7147,27 +7066,18 @@
     },
     {
       "id": "create_connected:pink_fan_dyeing_catalyst",
-      "act": 1,
-      "change": "keep",
-      "skill": "engineering",
-      "level": 5,
-      "station": "exile:engineering_bench"
+      "act": -1,
+      "change": "cut"
     },
     {
       "id": "create_connected:purple_fan_dyeing_catalyst",
-      "act": 1,
-      "change": "keep",
-      "skill": "engineering",
-      "level": 5,
-      "station": "exile:engineering_bench"
+      "act": -1,
+      "change": "cut"
     },
     {
       "id": "create_connected:red_fan_dyeing_catalyst",
-      "act": 1,
-      "change": "keep",
-      "skill": "engineering",
-      "level": 5,
-      "station": "exile:engineering_bench"
+      "act": -1,
+      "change": "cut"
     },
     {
       "id": "create_connected:redstone_link_wildcard",
@@ -7224,11 +7134,8 @@
     },
     {
       "id": "create_connected:white_fan_dyeing_catalyst",
-      "act": 1,
-      "change": "keep",
-      "skill": "engineering",
-      "level": 5,
-      "station": "exile:engineering_bench"
+      "act": -1,
+      "change": "cut"
     },
     {
       "id": "create_connected:wrapped_copycat_fence",
@@ -7252,27 +7159,18 @@
     },
     {
       "id": "create_connected:yellow_fan_dyeing_catalyst",
-      "act": 1,
-      "change": "keep",
-      "skill": "engineering",
-      "level": 5,
-      "station": "exile:engineering_bench"
+      "act": -1,
+      "change": "cut"
     },
     {
       "id": "create_dragons_plus:arts_and_crafts_bleached_dye",
-      "act": 0,
-      "change": "keep",
-      "skill": "engineering",
-      "level": 1,
-      "station": "exile:engineering_bench"
+      "act": 1,
+      "change": "hide"
     },
     {
       "id": "create_dragons_plus:arts_and_crafts_bleached_dye_bucket",
-      "act": 0,
-      "change": "keep",
-      "skill": "engineering",
-      "level": 1,
-      "station": "exile:engineering_bench"
+      "act": 1,
+      "change": "hide"
     },
     {
       "id": "create_dragons_plus:black_dye",
@@ -7368,547 +7266,343 @@
     },
     {
       "id": "create_dragons_plus:dye_depot_amber_dye",
-      "act": 0,
-      "change": "keep",
-      "skill": "engineering",
-      "level": 1,
-      "station": "exile:engineering_bench"
+      "act": 1,
+      "change": "hide"
     },
     {
       "id": "create_dragons_plus:dye_depot_amber_dye_bucket",
-      "act": 0,
-      "change": "keep",
-      "skill": "engineering",
-      "level": 1,
-      "station": "exile:engineering_bench"
+      "act": 1,
+      "change": "hide"
     },
     {
       "id": "create_dragons_plus:dye_depot_aqua_dye",
-      "act": 0,
-      "change": "keep",
-      "skill": "engineering",
-      "level": 1,
-      "station": "exile:engineering_bench"
+      "act": 1,
+      "change": "hide"
     },
     {
       "id": "create_dragons_plus:dye_depot_aqua_dye_bucket",
-      "act": 0,
-      "change": "keep",
-      "skill": "engineering",
-      "level": 1,
-      "station": "exile:engineering_bench"
+      "act": 1,
+      "change": "hide"
     },
     {
       "id": "create_dragons_plus:dye_depot_beige_dye",
-      "act": 0,
-      "change": "keep",
-      "skill": "engineering",
-      "level": 1,
-      "station": "exile:engineering_bench"
+      "act": 1,
+      "change": "hide"
     },
     {
       "id": "create_dragons_plus:dye_depot_beige_dye_bucket",
-      "act": 0,
-      "change": "keep",
-      "skill": "engineering",
-      "level": 1,
-      "station": "exile:engineering_bench"
+      "act": 1,
+      "change": "hide"
     },
     {
       "id": "create_dragons_plus:dye_depot_coral_dye",
-      "act": 0,
-      "change": "keep",
-      "skill": "engineering",
-      "level": 1,
-      "station": "exile:engineering_bench"
+      "act": 1,
+      "change": "hide"
     },
     {
       "id": "create_dragons_plus:dye_depot_coral_dye_bucket",
-      "act": 0,
-      "change": "keep",
-      "skill": "engineering",
-      "level": 1,
-      "station": "exile:engineering_bench"
+      "act": 1,
+      "change": "hide"
     },
     {
       "id": "create_dragons_plus:dye_depot_forest_dye",
-      "act": 0,
-      "change": "keep",
-      "skill": "engineering",
-      "level": 1,
-      "station": "exile:engineering_bench"
+      "act": 1,
+      "change": "hide"
     },
     {
       "id": "create_dragons_plus:dye_depot_forest_dye_bucket",
-      "act": 0,
-      "change": "keep",
-      "skill": "engineering",
-      "level": 1,
-      "station": "exile:engineering_bench"
+      "act": 1,
+      "change": "hide"
     },
     {
       "id": "create_dragons_plus:dye_depot_ginger_dye",
-      "act": 0,
-      "change": "keep",
-      "skill": "engineering",
-      "level": 1,
-      "station": "exile:engineering_bench"
+      "act": 1,
+      "change": "hide"
     },
     {
       "id": "create_dragons_plus:dye_depot_ginger_dye_bucket",
-      "act": 0,
-      "change": "keep",
-      "skill": "engineering",
-      "level": 1,
-      "station": "exile:engineering_bench"
+      "act": 1,
+      "change": "hide"
     },
     {
       "id": "create_dragons_plus:dye_depot_indigo_dye",
-      "act": 0,
-      "change": "keep",
-      "skill": "engineering",
-      "level": 1,
-      "station": "exile:engineering_bench"
+      "act": 1,
+      "change": "hide"
     },
     {
       "id": "create_dragons_plus:dye_depot_indigo_dye_bucket",
-      "act": 0,
-      "change": "keep",
-      "skill": "engineering",
-      "level": 1,
-      "station": "exile:engineering_bench"
+      "act": 1,
+      "change": "hide"
     },
     {
       "id": "create_dragons_plus:dye_depot_maroon_dye",
-      "act": 0,
-      "change": "keep",
-      "skill": "engineering",
-      "level": 1,
-      "station": "exile:engineering_bench"
+      "act": 1,
+      "change": "hide"
     },
     {
       "id": "create_dragons_plus:dye_depot_maroon_dye_bucket",
-      "act": 0,
-      "change": "keep",
-      "skill": "engineering",
-      "level": 1,
-      "station": "exile:engineering_bench"
+      "act": 1,
+      "change": "hide"
     },
     {
       "id": "create_dragons_plus:dye_depot_mint_dye",
-      "act": 0,
-      "change": "keep",
-      "skill": "engineering",
-      "level": 1,
-      "station": "exile:engineering_bench"
+      "act": 1,
+      "change": "hide"
     },
     {
       "id": "create_dragons_plus:dye_depot_mint_dye_bucket",
-      "act": 0,
-      "change": "keep",
-      "skill": "engineering",
-      "level": 1,
-      "station": "exile:engineering_bench"
+      "act": 1,
+      "change": "hide"
     },
     {
       "id": "create_dragons_plus:dye_depot_navy_dye",
-      "act": 0,
-      "change": "keep",
-      "skill": "engineering",
-      "level": 1,
-      "station": "exile:engineering_bench"
+      "act": 1,
+      "change": "hide"
     },
     {
       "id": "create_dragons_plus:dye_depot_navy_dye_bucket",
-      "act": 0,
-      "change": "keep",
-      "skill": "engineering",
-      "level": 1,
-      "station": "exile:engineering_bench"
+      "act": 1,
+      "change": "hide"
     },
     {
       "id": "create_dragons_plus:dye_depot_olive_dye",
-      "act": 0,
-      "change": "keep",
-      "skill": "engineering",
-      "level": 1,
-      "station": "exile:engineering_bench"
+      "act": 1,
+      "change": "hide"
     },
     {
       "id": "create_dragons_plus:dye_depot_olive_dye_bucket",
-      "act": 0,
-      "change": "keep",
-      "skill": "engineering",
-      "level": 1,
-      "station": "exile:engineering_bench"
+      "act": 1,
+      "change": "hide"
     },
     {
       "id": "create_dragons_plus:dye_depot_rose_dye",
-      "act": 0,
-      "change": "keep",
-      "skill": "engineering",
-      "level": 1,
-      "station": "exile:engineering_bench"
+      "act": 1,
+      "change": "hide"
     },
     {
       "id": "create_dragons_plus:dye_depot_rose_dye_bucket",
-      "act": 0,
-      "change": "keep",
-      "skill": "engineering",
-      "level": 1,
-      "station": "exile:engineering_bench"
+      "act": 1,
+      "change": "hide"
     },
     {
       "id": "create_dragons_plus:dye_depot_slate_dye",
-      "act": 0,
-      "change": "keep",
-      "skill": "engineering",
-      "level": 1,
-      "station": "exile:engineering_bench"
+      "act": 1,
+      "change": "hide"
     },
     {
       "id": "create_dragons_plus:dye_depot_slate_dye_bucket",
-      "act": 0,
-      "change": "keep",
-      "skill": "engineering",
-      "level": 1,
-      "station": "exile:engineering_bench"
+      "act": 1,
+      "change": "hide"
     },
     {
       "id": "create_dragons_plus:dye_depot_tan_dye",
-      "act": 0,
-      "change": "keep",
-      "skill": "engineering",
-      "level": 1,
-      "station": "exile:engineering_bench"
+      "act": 1,
+      "change": "hide"
     },
     {
       "id": "create_dragons_plus:dye_depot_tan_dye_bucket",
-      "act": 0,
-      "change": "keep",
-      "skill": "engineering",
-      "level": 1,
-      "station": "exile:engineering_bench"
+      "act": 1,
+      "change": "hide"
     },
     {
       "id": "create_dragons_plus:dye_depot_teal_dye",
-      "act": 0,
-      "change": "keep",
-      "skill": "engineering",
-      "level": 1,
-      "station": "exile:engineering_bench"
+      "act": 1,
+      "change": "hide"
     },
     {
       "id": "create_dragons_plus:dye_depot_teal_dye_bucket",
-      "act": 0,
-      "change": "keep",
-      "skill": "engineering",
-      "level": 1,
-      "station": "exile:engineering_bench"
+      "act": 1,
+      "change": "hide"
     },
     {
       "id": "create_dragons_plus:dye_depot_verdant_dye",
-      "act": 0,
-      "change": "keep",
-      "skill": "engineering",
-      "level": 1,
-      "station": "exile:engineering_bench"
+      "act": 1,
+      "change": "hide"
     },
     {
       "id": "create_dragons_plus:dye_depot_verdant_dye_bucket",
-      "act": 0,
-      "change": "keep",
-      "skill": "engineering",
-      "level": 1,
-      "station": "exile:engineering_bench"
+      "act": 1,
+      "change": "hide"
     },
     {
       "id": "create_dragons_plus:dyenamics_amber_dye",
-      "act": 0,
-      "change": "keep",
-      "skill": "engineering",
-      "level": 1,
-      "station": "exile:engineering_bench"
+      "act": 1,
+      "change": "hide"
     },
     {
       "id": "create_dragons_plus:dyenamics_amber_dye_bucket",
-      "act": 0,
-      "change": "keep",
-      "skill": "engineering",
-      "level": 1,
-      "station": "exile:engineering_bench"
+      "act": 1,
+      "change": "hide"
     },
     {
       "id": "create_dragons_plus:dyenamics_aquamarine_dye",
-      "act": 0,
-      "change": "keep",
-      "skill": "engineering",
-      "level": 1,
-      "station": "exile:engineering_bench"
+      "act": 1,
+      "change": "hide"
     },
     {
       "id": "create_dragons_plus:dyenamics_aquamarine_dye_bucket",
-      "act": 0,
-      "change": "keep",
-      "skill": "engineering",
-      "level": 1,
-      "station": "exile:engineering_bench"
+      "act": 1,
+      "change": "hide"
     },
     {
       "id": "create_dragons_plus:dyenamics_bubblegum_dye",
-      "act": 0,
-      "change": "keep",
-      "skill": "engineering",
-      "level": 1,
-      "station": "exile:engineering_bench"
+      "act": 1,
+      "change": "hide"
     },
     {
       "id": "create_dragons_plus:dyenamics_bubblegum_dye_bucket",
-      "act": 0,
-      "change": "keep",
-      "skill": "engineering",
-      "level": 1,
-      "station": "exile:engineering_bench"
+      "act": 1,
+      "change": "hide"
     },
     {
       "id": "create_dragons_plus:dyenamics_cherenkov_dye",
-      "act": 0,
-      "change": "keep",
-      "skill": "engineering",
-      "level": 1,
-      "station": "exile:engineering_bench"
+      "act": 1,
+      "change": "hide"
     },
     {
       "id": "create_dragons_plus:dyenamics_cherenkov_dye_bucket",
-      "act": 0,
-      "change": "keep",
-      "skill": "engineering",
-      "level": 1,
-      "station": "exile:engineering_bench"
+      "act": 1,
+      "change": "hide"
     },
     {
       "id": "create_dragons_plus:dyenamics_conifer_dye",
-      "act": 0,
-      "change": "keep",
-      "skill": "engineering",
-      "level": 1,
-      "station": "exile:engineering_bench"
+      "act": 1,
+      "change": "hide"
     },
     {
       "id": "create_dragons_plus:dyenamics_conifer_dye_bucket",
-      "act": 0,
-      "change": "keep",
-      "skill": "engineering",
-      "level": 1,
-      "station": "exile:engineering_bench"
+      "act": 1,
+      "change": "hide"
     },
     {
       "id": "create_dragons_plus:dyenamics_fluorescent_dye",
-      "act": 0,
-      "change": "keep",
-      "skill": "engineering",
-      "level": 1,
-      "station": "exile:engineering_bench"
+      "act": 1,
+      "change": "hide"
     },
     {
       "id": "create_dragons_plus:dyenamics_fluorescent_dye_bucket",
-      "act": 0,
-      "change": "keep",
-      "skill": "engineering",
-      "level": 1,
-      "station": "exile:engineering_bench"
+      "act": 1,
+      "change": "hide"
     },
     {
       "id": "create_dragons_plus:dyenamics_honey_dye",
-      "act": 0,
-      "change": "keep",
-      "skill": "engineering",
-      "level": 1,
-      "station": "exile:engineering_bench"
+      "act": 1,
+      "change": "hide"
     },
     {
       "id": "create_dragons_plus:dyenamics_honey_dye_bucket",
-      "act": 0,
-      "change": "keep",
-      "skill": "engineering",
-      "level": 1,
-      "station": "exile:engineering_bench"
+      "act": 1,
+      "change": "hide"
     },
     {
       "id": "create_dragons_plus:dyenamics_icy_blue_dye",
-      "act": 0,
-      "change": "keep",
-      "skill": "engineering",
-      "level": 1,
-      "station": "exile:engineering_bench"
+      "act": 1,
+      "change": "hide"
     },
     {
       "id": "create_dragons_plus:dyenamics_icy_blue_dye_bucket",
-      "act": 0,
-      "change": "keep",
-      "skill": "engineering",
-      "level": 1,
-      "station": "exile:engineering_bench"
+      "act": 1,
+      "change": "hide"
     },
     {
       "id": "create_dragons_plus:dyenamics_lavender_dye",
-      "act": 0,
-      "change": "keep",
-      "skill": "engineering",
-      "level": 1,
-      "station": "exile:engineering_bench"
+      "act": 1,
+      "change": "hide"
     },
     {
       "id": "create_dragons_plus:dyenamics_lavender_dye_bucket",
-      "act": 0,
-      "change": "keep",
-      "skill": "engineering",
-      "level": 1,
-      "station": "exile:engineering_bench"
+      "act": 1,
+      "change": "hide"
     },
     {
       "id": "create_dragons_plus:dyenamics_maroon_dye",
-      "act": 0,
-      "change": "keep",
-      "skill": "engineering",
-      "level": 1,
-      "station": "exile:engineering_bench"
+      "act": 1,
+      "change": "hide"
     },
     {
       "id": "create_dragons_plus:dyenamics_maroon_dye_bucket",
-      "act": 0,
-      "change": "keep",
-      "skill": "engineering",
-      "level": 1,
-      "station": "exile:engineering_bench"
+      "act": 1,
+      "change": "hide"
     },
     {
       "id": "create_dragons_plus:dyenamics_mint_dye",
-      "act": 0,
-      "change": "keep",
-      "skill": "engineering",
-      "level": 1,
-      "station": "exile:engineering_bench"
+      "act": 1,
+      "change": "hide"
     },
     {
       "id": "create_dragons_plus:dyenamics_mint_dye_bucket",
-      "act": 0,
-      "change": "keep",
-      "skill": "engineering",
-      "level": 1,
-      "station": "exile:engineering_bench"
+      "act": 1,
+      "change": "hide"
     },
     {
       "id": "create_dragons_plus:dyenamics_navy_dye",
-      "act": 0,
-      "change": "keep",
-      "skill": "engineering",
-      "level": 1,
-      "station": "exile:engineering_bench"
+      "act": 1,
+      "change": "hide"
     },
     {
       "id": "create_dragons_plus:dyenamics_navy_dye_bucket",
-      "act": 0,
-      "change": "keep",
-      "skill": "engineering",
-      "level": 1,
-      "station": "exile:engineering_bench"
+      "act": 1,
+      "change": "hide"
     },
     {
       "id": "create_dragons_plus:dyenamics_peach_dye",
-      "act": 0,
-      "change": "keep",
-      "skill": "engineering",
-      "level": 1,
-      "station": "exile:engineering_bench"
+      "act": 1,
+      "change": "hide"
     },
     {
       "id": "create_dragons_plus:dyenamics_peach_dye_bucket",
-      "act": 0,
-      "change": "keep",
-      "skill": "engineering",
-      "level": 1,
-      "station": "exile:engineering_bench"
+      "act": 1,
+      "change": "hide"
     },
     {
       "id": "create_dragons_plus:dyenamics_persimmon_dye",
-      "act": 0,
-      "change": "keep",
-      "skill": "engineering",
-      "level": 1,
-      "station": "exile:engineering_bench"
+      "act": 1,
+      "change": "hide"
     },
     {
       "id": "create_dragons_plus:dyenamics_persimmon_dye_bucket",
-      "act": 0,
-      "change": "keep",
-      "skill": "engineering",
-      "level": 1,
-      "station": "exile:engineering_bench"
+      "act": 1,
+      "change": "hide"
     },
     {
       "id": "create_dragons_plus:dyenamics_rose_dye",
-      "act": 0,
-      "change": "keep",
-      "skill": "engineering",
-      "level": 1,
-      "station": "exile:engineering_bench"
+      "act": 1,
+      "change": "hide"
     },
     {
       "id": "create_dragons_plus:dyenamics_rose_dye_bucket",
-      "act": 0,
-      "change": "keep",
-      "skill": "engineering",
-      "level": 1,
-      "station": "exile:engineering_bench"
+      "act": 1,
+      "change": "hide"
     },
     {
       "id": "create_dragons_plus:dyenamics_spring_green_dye",
-      "act": 0,
-      "change": "keep",
-      "skill": "engineering",
-      "level": 1,
-      "station": "exile:engineering_bench"
+      "act": 1,
+      "change": "hide"
     },
     {
       "id": "create_dragons_plus:dyenamics_spring_green_dye_bucket",
-      "act": 0,
-      "change": "keep",
-      "skill": "engineering",
-      "level": 1,
-      "station": "exile:engineering_bench"
+      "act": 1,
+      "change": "hide"
     },
     {
       "id": "create_dragons_plus:dyenamics_ultramarine_dye",
-      "act": 0,
-      "change": "keep",
-      "skill": "engineering",
-      "level": 1,
-      "station": "exile:engineering_bench"
+      "act": 1,
+      "change": "hide"
     },
     {
       "id": "create_dragons_plus:dyenamics_ultramarine_dye_bucket",
-      "act": 0,
-      "change": "keep",
-      "skill": "engineering",
-      "level": 1,
-      "station": "exile:engineering_bench"
+      "act": 1,
+      "change": "hide"
     },
     {
       "id": "create_dragons_plus:dyenamics_wine_dye",
-      "act": 0,
-      "change": "keep",
-      "skill": "engineering",
-      "level": 1,
-      "station": "exile:engineering_bench"
+      "act": 1,
+      "change": "hide"
     },
     {
       "id": "create_dragons_plus:dyenamics_wine_dye_bucket",
-      "act": 0,
-      "change": "keep",
-      "skill": "engineering",
-      "level": 1,
-      "station": "exile:engineering_bench"
+      "act": 1,
+      "change": "hide"
     },
     {
       "id": "create_dragons_plus:fluid_hatch",
@@ -9440,18 +9134,12 @@
     {
       "id": "create_things_and_misc:slime",
       "act": 0,
-      "change": "keep",
-      "skill": "engineering",
-      "level": 1,
-      "station": "exile:engineering_bench"
+      "change": "merge"
     },
     {
       "id": "create_things_and_misc:slime_bucket",
-      "act": 1,
-      "change": "keep",
-      "skill": "engineering",
-      "level": 5,
-      "station": "exile:engineering_bench"
+      "act": 0,
+      "change": "merge"
     },
     {
       "id": "create_things_and_misc:slime_cake",

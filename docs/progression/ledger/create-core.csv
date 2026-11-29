@@ -515,7 +515,7 @@ create_connected,create_connected:kinetic_bridge_destination,,item,1,Engineering
 create_connected,create_connected:sequenced_pulse_generator,,item,2,Engineering 10; precision mechanism,exile:engineering_bench,engineering,10,hook,core-hook,Exile Core wiring timers (#22),
 create_connected,create_connected:creative_fluid_vessel,,item,0,Creative only,,,,hide,datapack,,
 create_connected,create_connected:music_disc_*,,item,1,Music discs (loot),,,,keep,none,,Keep as collectibles; the bosses family may place them in loot
-create_connected,mechanic:fan_catalysts,,mechanic,1,Fan catalysts per processing type and dye,,,,keep,none,,"Each catalyst is reachable at the act of its source block (dyes 1, soul fire 4, sculk 6, the End 8)"
+create_connected,mechanic:fan_catalysts,,mechanic,1,Fan catalysts per processing type and dye,,,,keep,none,,"Each catalyst is reachable at the act of its source block (soul fire 4, sculk 6, the End 8). Dyeing catalysts are cut: a Dragons Plus dye fluid source in front of the fan does it"
 gnkinetics,gnkinetics:andesite_cogwheel,Andesite Cogwheel,item,1,Engineering 5; its recipe's materials (Act 1),exile:engineering_bench,engineering,5,keep,none,,
 gnkinetics,gnkinetics:brass_gear,Brass Gear,item,1,Engineering 5; its recipe's materials (Act 1),exile:engineering_bench,engineering,5,keep,none,,
 gnkinetics,gnkinetics:chainable_cogwheel,Chainable Cogwheel,item,1,Engineering 5; its recipe's materials (Act 1),exile:engineering_bench,engineering,5,keep,none,,
@@ -821,13 +821,13 @@ create_things_and_misc,mechanic:things_recipe_format,,mechanic,0,Recipe removed:
 create_dragons_plus,create_dragons_plus:*,Dye fluids and buckets,item,0,Engineering 1; dye fluid from dye in a mixer,exile:engineering_bench,engineering,1,keep,none,,Bulk colouring by fan
 create_dragons_plus,create_dragons_plus:*dragon_breath*,,item,8,"Dragon's breath (the End, Act 8)",,,,config,config,,Dripstone duplication off
 create_dragons_plus,create_dragons_plus:fluid_hatch,,item,1,Engineering 5; item drain,exile:engineering_bench,engineering,5,keep,none,,
-create_dragons_plus,create_dragons_plus:fragile_fluid_tank,,item,2,Engineering 10; gold,exile:engineering_bench,engineering,10,keep,none,,
-create_dragons_plus,create_dragons_plus:levitite_fragile_fluid_tank,,item,2,Engineering 10; levitite (Aeronautics),exile:engineering_bench,engineering,10,keep,none,,
+create_dragons_plus,create_dragons_plus:fragile_fluid_tank,,item,2,Engineering 10; gold,exile:engineering_bench,engineering,10,keep,none,,"Wave 3b: kept. A ship tank for Simulated/Aeronautics (needs the simulated mod, tagged sable:fragile): it shatters on impact; the levitite one floats. Not a carried canister"
+create_dragons_plus,create_dragons_plus:levitite_fragile_fluid_tank,,item,2,Engineering 10; levitite (Aeronautics),exile:engineering_bench,engineering,10,keep,none,,"Wave 3b: kept. A ship tank for Simulated/Aeronautics (needs the simulated mod, tagged sable:fragile): it shatters on impact; the levitite one floats. Not a carried canister"
 create_dragons_plus,create_dragons_plus:blaze_upgrade_smithing_template,,item,4,Switched off by the mod's own config,,,,hide,config,,
 create_dragons_plus,create_dragons_plus:rare_*,,item,4,Cosmetic package skins,,,,hide,datapack,,
 create_dragons_plus,mechanic:fan_freezing,,mechanic,1,Fan through powder snow,,,,keep,none,,
 create_dragons_plus,mechanic:fan_sanding,,mechanic,1,Fan through sand,,,,keep,none,,
-create_dragons_plus,mechanic:fan_coloring,,mechanic,0,Fan through dye fluid,,,,keep,none,,
+create_dragons_plus,mechanic:fan_coloring,,mechanic,-,Not offered: see replaced_by,,,,cut,config,mechanic:garnished_dye_blowing,Wave 3b: enableBulkColoring = false; Garnished's dye blowing takes the same Dragons Plus dye fluid
 create_dragons_plus,mechanic:fan_ending,,mechanic,8,Fan through dragon's breath,,,,keep,none,,Gated to Act 8 by its input: dragon's breath only comes from the End (dripstone duplication off). Covers cobblestone to end stone
 create_dragons_plus,recipe:create_dragons_plus:freezing/breeze_rod_from_blaze_rod,,recipe,-,Not offered: see replaced_by,,,,cut,datapack,The vanilla recipe or mob drop,One way to make each thing
 create_dragons_plus,recipe:create_dragons_plus:freezing/slime_ball_from_magma_cream,,recipe,-,Not offered: see replaced_by,,,,cut,datapack,The vanilla recipe or mob drop,One way to make each thing
@@ -903,3 +903,11 @@ petrolsparts,petrolsparts:large_shaftless_cogwheel,,,0,Not offered: see replaced
 petrolsparts,petrolsparts:brass_depot,,,1,Not offered: see replaced_by,,,,merge,datapack,createcasing:brass_depot,Wave 3: Create Encased has a depot per casing
 createcasing,createcasing:zinc_sheet,,,1,Not offered: see replaced_by,,,,merge,config,chemlib:zinc_plate,"Wave 3: #c:plates/zinc, Almost Unified's priority picks ChemLib"
 createcasing,createcasing:andesite_sheet,,,1,Not offered: see replaced_by,,,,merge,config,createdeco:andesite_sheet,"Wave 3: #c:plates/andesite_alloy, Almost Unified's priority picks Create Deco"
+create_connected,create_connected:*_fan_dyeing_catalyst,,,-,Not offered: see replaced_by,,,,cut,datapack,A Dragons Plus dye fluid source in front of the fan (Garnished's dye blowing),Wave 3b: 16 vanilla and 16 dye_depot catalysts; filling and emptying recipes removed
+create_dragons_plus,create_dragons_plus:dye_depot_*,,,1,Not offered: see replaced_by,,,,hide,datapack,create_dragons_plus:<colour>_dye (the 16 vanilla dye fluids),Wave 3b: buckets and fluid blocks of non-vanilla colours; mixing recipes removed
+create_dragons_plus,create_dragons_plus:dyenamics_*,,,1,Not offered: see replaced_by,,,,hide,datapack,create_dragons_plus:<colour>_dye (the 16 vanilla dye fluids),Wave 3b: buckets and fluid blocks of non-vanilla colours; mixing recipes removed
+create_dragons_plus,create_dragons_plus:arts_and_crafts_bleached_*,,,1,Not offered: see replaced_by,,,,hide,datapack,create_dragons_plus:<colour>_dye (the 16 vanilla dye fluids),Wave 3b: buckets and fluid blocks of non-vanilla colours; mixing recipes removed
+create_things_and_misc,create_things_and_misc:slime_bucket,,,0,Not offered: see replaced_by,,,,merge,datapack,tconstruct:earth_slime_bucket,Wave 3b: the mixer now makes Tinkers' earth slime from #c:slime_balls; the slime cake takes #c:slime
+create_things_and_misc,create_things_and_misc:slime,,fluid,0,Not offered: see replaced_by,,,,merge,datapack,#c:slime (tconstruct:earth_slime fluid),Wave 3b: same fluid (#c:slime)
+create,mechanic:create_dye_blowing_sets,,mechanic,1,Fan through a dye fluid source (Garnished dye blowing),create:encased_fan,,,keep,datapack,,"Wave 3b: Garnished dye blowing for valve handles, postboxes, dyed table cloths and Tinkers' clear stained glass and panes (16 colours); washing returns the plain form. Toolboxes keep create:toolbox_dyeing (contents kept)"
+create,mechanic:sail_nixie_world_dyeing,,mechanic,0,Dye used on the placed block,,,,hook,core-hook,,"Wave 3b: Create's sails and nixie tubes are dyed by using a dye on the placed block (no dyed items exist, so no fan recipe can be written). Needs a Core hook to block in-world painting, or a ruling that keeps it"

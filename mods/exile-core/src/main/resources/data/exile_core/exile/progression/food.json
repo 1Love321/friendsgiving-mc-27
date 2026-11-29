@@ -7800,15 +7800,12 @@
     {
       "id": "garnished:peanut_oil",
       "act": 3,
-      "change": "keep",
-      "skill": "cooking",
-      "level": 15,
-      "station": "exile:kitchen"
+      "change": "merge"
     },
     {
       "id": "garnished:peanut_oil_bucket",
       "act": 3,
-      "change": "keep"
+      "change": "merge"
     },
     {
       "id": "garnished:peanut_sack",

@@ -114,10 +114,13 @@ CelesTech). Cosmonautics: jetpack and leg thrusters (wings).
    What: implants write Exile Core stats, sit in body parts and weaken with a hurt limb; tiers II-III merge into one
    upgradable implant; the learning implant boosts skill XP (no vanilla XP). Why: the body-part and skill rules. Where:
    CelesTech's implant classes. Done when one implant per kind remains and its effect is a Core stat.
-6. **CelesTech plumbing and chips** (CelesTech fork).
-   What: confirm its gases are fluid stacks Create pipes move, make its recipes stop asking for its pipes and tanks,
-   then cut the pipes, gas pipes and tanks I-V; merge stat chips II-III. Why: one pipe system (Create). Where:
-   CelesTech's fluid handlers and recipes. Done when CelesTech needs no pipe of its own.
+6. **CelesTech plumbing, gases and chips** (CelesTech fork).
+   What: confirm its gases are fluid stacks Create pipes move, then stop its recipes asking for its own pipes and tanks
+   and cut the pipes, gas pipes and tanks I-V. Make its code-made helium, argon and nitrogen ChemLib's, and have its
+   recipes (`fluidos_entrada`) accept `#c:helium`, `#c:argon` and `#c:nitrogen`. Merge stat chips II-III. Why: one pipe
+   system (Create) and one set of gases (ChemLib's; frameworks). Where: CelesTech's fluid handlers, gas machines and
+   recipe parser. Done when CelesTech needs no pipe of its own and makes no gas of its own. The liquid gases,
+   nebula gas, enriched gas and deuterium stay CelesTech's.
 7. **Asteroid loot and multiblock costs** (CelesTech fork).
    What: mission returns become loot tables returning only what maps don't drop; multiblock build costs use Act 8-9
    materials; the Stellar Cannon fires the four keys (Act 11). Why: missions must not short-cut the acts. Where:
@@ -142,11 +145,8 @@ CelesTech). Cosmonautics: jetpack and leg thrusters (wings).
     Age generators). Why: one electric network after Act 7. Where: the cable network code in `mods/oritech`. Done when a
     CA alternator powers an Oritech machine through Oritech cables.
 
-13. **One sulfuric acid, ChemLib's** (data, after a jar check).
-    What: confirm ChemLib's sulfuric-acid fluid id, then change Oritech's refinery outputs (`refinery/oilbase`,
-    `oilalt`, `heavyoil`, `lava`, `lavaalt`) from `oritech:still_sulfuric_acid` to it and cut Oritech's acid. Why: one
-    acid. Oritech's leach already takes `#c:sulfuric_acid`. Where: late-tech's generator (`FLUID_SUBS`, plus the
-    output side). Done when no recipe makes Oritech's acid and the leach runs on ChemLib's.
+13. **Sulfuric acid (closed in wave 3b).** Materials merged ChemLib's acid bucket into Oritech's acid (AU), so Oritech's
+    acid is the survivor. The leach takes `#c:sulfuric_acid`, which holds both. Merging the other way would make a cycle.
 14. **Create's wrench works on CelesTech machines** (CelesTech fork).
     What: `celestech:wrench` is merged into `create:wrench` and its recipe is off. Check whether CelesTech's code reads
     its own wrench (to rotate or dismantle machines), and if so make it accept `#c:tools/wrench`. Why: Create's wrench
@@ -278,3 +278,29 @@ hook** (acid), with 34 more recipes removed and 6 more rewritten.
     - Tag ChemLib's sulfuric-acid fluid into the fluid tag `c:sulfuric_acid`.
     - Take `oritech:biosteel_ingot` out of `#c:ingots/steel`.
   - create-power: put `createbiomass:biomass_powder` in `#c:fuels/bio` for other mods' recipes.
+
+## Wave 3b (frameworks and materials)
+
+- **Cut**:
+  - `oritech:small_tank_block`, replaced by `create:fluid_tank` or Diesel's canister. The refinery module takes a
+    Create fluid tank.
+  - The nine machine paints, replaced by `mechanic:dye_framework`. Their recipes are off.
+- **Refinery**: `refinery/oilbase` and `oilalt` read `#c:crude_oil`, since `#c:oil` also holds Petrolpark's sunflower
+  oil.
+- **Gases**:
+  - CelesTech's hydrogen and oxygen merge into ChemLib's. The PEM electrolyzer makes ChemLib's, and the six star-core
+    condensers take ChemLib's hydrogen.
+  - Helium, argon and nitrogen are hooks (hook 6), because CelesTech's code makes them.
+  - Fluid ids follow ChemLib's blocks (`chemlib:hydrogen`, `chemlib:oxygen`). They are not checked in a jar.
+- **Materials' list**:
+  - Already done before wave 3b:
+    - Oritech's steel ingot, block and dust, its metal dusts, and its biomass.
+    - CelesTech's steel, nickel and titanium plates, and its dusts.
+  - `oritech:biomass_block` is now a merge into CA's pallet.
+  - Oritech's small dusts stay: they are pulverizer and centrifuge byproducts, packed nine to one.
+  - **Declined**: `celestech:iridium_plate`. It is rolled from CelesTech's iridium alloy, not the element, so it does
+    a different job from ChemLib's plate.
+- **Sulfuric acid**: Oritech's acid survives, following materials' merge; hook 13 is closed. This contradicts
+  frameworks' table, which names ChemLib's acid, so the coordinator should confirm.
+- **check_merges**: nothing from late-tech. create-power's three Diesel rows name `oritech:still_oil` and
+  `still_diesel`, which are fluid ids. The item ids are `oritech:still_oil_bucket` and `still_diesel_bucket`.

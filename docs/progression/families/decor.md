@@ -183,6 +183,26 @@ Kept, different job:
 - **`dndecor:text_plate` (deadend):** a placeable label plate. Being placed is its use.
 - **Harmonics record chains:** deployer then press is Create's sequenced verb, which is the point of the step.
 
+## Wave 3b
+
+This is the colour framework (frameworks.md, request decor 1). Every 16-colour set in decor's mods now gets bulk
+dyeing and bulk washing on Create's encased fan:
+- **Fan dyeing:** one Garnished `dye_blowing` recipe per colour, through a Dragons Plus dye fluid source. The input is
+  any colour of the set, or its base.
+- **Fan washing:** one `create:splashing` recipe per set, back to its base. The base is the undyed block where one
+  exists (Create's cogwheel, flywheel, display board and placard; D&D's container, industrial cogwheels, fan, dark
+  metal, girder, deepslate tiles and stone metal; D&D's asphalt; the Bits 'n' Bobs nixies). Otherwise the base is the
+  white variant.
+
+That makes 26 sets, 415 dye-blowing recipes and 26 splashing recipes, under `data/<ns>/recipe/dye_blowing/<colour>/`
+and `splashing/undye/`. Interiors' cushions are left out because they merged into Handcrafted's. Create Deco has 15
+placard colours. Chipped needs none, and FramedBlocks is unchanged (camo is look-copying, not colouring).
+
+Unverified:
+- Create: Framed's `*_package` has no recipe of its own, so it washes to white. If its undyed form is Create's
+  logistics package, which holds items, it should stay out of splashing.
+- The recipes put the item list inline as the ingredient instead of a tag. Check one in EMI.
+
 ## Wave 2
 
 - Requests done: Every Compat's Create window module stays on (create-core); Create Wooden Sails cut for Things and
@@ -238,3 +258,4 @@ Kept, different job:
    trains). Zinc and industrial iron doors stay (no twin). Option: keep all of Create Deco's doors as a look.
 5. **Macaw's oak templates stay live (wave 3).** Every Compat needs them, so the hidden oak pieces stay craftable
    blind until hook 7 lands. Option: un-hide Macaw's oak pieces only (one wood), which is worse for rule 1.
+- Integration (wave 3b): createframed's package washing recipe is removed until it is checked in game whether a package holds items, because washing one could lose its contents. Remove it from the generator too.

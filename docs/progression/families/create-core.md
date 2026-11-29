@@ -289,3 +289,34 @@ Design call 9: **Create: Mixed Casing goes.** Options were to keep it as decor o
 because the same jobs are done by Encased's full wood set, and its two-material looks do not justify 153 blocks without
 logical completion. Applied: cut.
 - Integration (wave 3, materials' request): Create's chromatic compound, refined radiance, shadow steel and their casings (including Create Casing's) are kept as the survivors, made by Chromatic Return's mixer recipes. Carry this into the create-core generator.
+
+## Wave 3b: frameworks (29 Nov 2026)
+
+Script: `tools/progression/generators/create-core/wave3b.py` (idempotent; run after `wave3.py`).
+
+- **One fan dyer.** Dragons Plus `enableBulkColoring = false` (`pack/defaultconfigs/create_dragons_plus-server.toml`).
+  `mechanic:fan_coloring` is cut, replaced_by Garnished's dye blowing through the same Dragons Plus dye fluid.
+- **Create: Connected's 32 dyeing catalysts are cut,** with every recipe that makes or uses them. A dye fluid source in
+  front of the fan does the job. `mechanic:fan_catalysts` is corrected to match.
+- **Non-vanilla dye fluids hidden:** Dragons Plus's dye_depot, dyenamics and bleached buckets and fluids (36 colours)
+  and their mixing recipes, replaced_by the 16 vanilla dye fluids.
+- **Slime:** Things and Misc's slime bucket merges into `tconstruct:earth_slime_bucket`, and its slime fluid into
+  `#c:slime`. The mixer makes `tconstruct:earth_slime` from `#c:slime_balls`, the slime cake takes `#c:slime`, and the
+  bucket-emptying recipe is off.
+- **Fragile tanks are kept,** each with a different job. Both need the Simulated mod and carry the `sable:fragile`
+  tag: they are ship tanks that shatter on impact, and the levitite one floats. They are not a carried canister.
+  Not checked in game.
+- **Fan dyeing and washing (16 colours each):**
+  - Garnished dye-blowing recipes, in `create:dye_blowing/<colour>/...`, for Create's valve handles, postboxes and dyed
+    table cloths.
+  - The same for Tinkers' clear stained glass and panes (gear declined them as Create recipes).
+  - Washing gives back the plain form: copper valve handle, white postbox, white table cloth, clear glass.
+  - Toolboxes keep `create:toolbox_dyeing`, which keeps their contents.
+- **Hook: sail and nixie dyeing.** What: Create's sails and nixie tubes are dyed by using a dye on the placed block.
+  Why: the colour framework allows no in-world painting, and no dyed items exist to give them a fan recipe. Where: an
+  Exile Core hook on Create's dye interaction, or a ruling that keeps it (row `mechanic:sail_nixie_world_dyeing`).
+  Done when using a dye on a placed sail or nixie tube does nothing, or the ruling is recorded.
+- **Checks:**
+  - `build.py` and `check_datapacks.py` are clean; `check_merges.py` shows no create-core problems.
+  - `check_holes.py` reports 2 false positives. `#c:slime` is a fluid tag (Tinkers' `c:fluid/slime`), and
+    `tconstruct:earth_slime` is a fluid; the checker reads both as items.

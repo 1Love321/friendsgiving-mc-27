@@ -1,0 +1,14 @@
+{
+  "damage": 4,
+  "entity": {
+    "tag": "c:phantoms"
+  },
+  "result": {
+    "amount": 50,
+    "nbt": {
+      "Potion": "minecraft:slow_falling"
+    },
+    "fluid": "create:potion"
+  },
+  "type": "tconstruct:entity_melting"
+}

@@ -155,6 +155,15 @@ speedometer and its 9 model ids). Hides: 4 placed-item blocks. Folds: 0.
 - Checks: `build.py --check --coverage quark` 0 errors, coverage 1052/392/52 complete; `check_holes.py --family quark`
   zero; `check_datapacks.py` OK.
 
+### Wave 3b (frameworks)
+
+- Colour framework items 1 and 2 are done. Supplementaries' `[functional.soap] block_cleaning_enabled = false`: soap clears colour in the grid
+  only. Amendments' `[misc] dye_blocks = false` is now written out (it was already the default).
+- Item 3 is done: there are 80 `garnished:<colour>_dye_blowing` recipes, one for each of the 16 colours in each of five sets (awning, bunting, candle holder, flag,
+  present). They are filed under `data/supplementaries/recipe/dye_blowing/<colour>/` and take any colour of the set. There are also five
+  `create:splashing` recipes back to the base (the undyed awning, candle holder and present; white for buntings and flags). Each recipe is gated by the set's
+  Supplementaries flag. The candle holder input is the base plus its 16 dyed holders; the soul, ender and cupric holders are left out.
+
 ### Wave 3 requests to other families
 
 - **decor**: hide Chipped's single-block copies of Quark's brick families with the Quark id as replaced_by. These are

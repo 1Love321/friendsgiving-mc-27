@@ -782,11 +782,45 @@ for key, name, act, std in [("resonium", "Resonium salts", 3, "minecraft:amethys
     R("chemlib", f"mechanic:{key}_standin", f"{name} stand-in", "hook", act, f"exile_core:{key if key != 'resonium' else 'resonium_salts'}",
       "hook", mech="core-hook", notes=f"tags hold the planned Core id plus {std}; remove {std} from the tags when Core registers it")
 
+# ---------------------------------------------------------------- Wave 3b: fan dyeing and splashing (frameworks)
+# One colour framework: grid, cauldron, and in bulk the encased fan through dye fluid (Garnished's dye_blowing).
+# Fan splashing clears the colour back to the base block.
+TAGS = {}
+for shape, base in [("concrete", True), ("concrete_slab", True), ("concrete_stairs", True), ("concrete_wall", True),
+                    ("rebar_concrete", True), ("rebar_concrete_slab", True), ("rebar_concrete_stairs", True),
+                    ("rebar_concrete_wall", True), ("caution_block", False)]:
+    dyed = [f"tfmg:{c}_{shape}" for c in COLORS]
+    TAGS[f"tfmg/tags/item/dyed/{shape}.json"] = {"replace": False, "values": [{"id": i, "required": False} for i in dyed]}
+    TAGS[f"tfmg/tags/item/dyeable/{shape}.json"] = {"replace": False, "values":
+        [{"id": i, "required": False} for i in dyed + ([f"tfmg:{shape}"] if base else [])]}
+    for c in COLORS:
+        put(f"tfmg/recipe/dye_blowing/{c}/{shape}.json", {"type": f"garnished:{c}_dye_blowing",
+            "ingredients": [{"tag": f"tfmg:dyeable/{shape}"}], "results": [{"count": 1, "item": {"id": f"tfmg:{c}_{shape}"}}]})
+    if base:
+        put(f"tfmg/recipe/splashing/undye/{shape}.json", {"type": "create:splashing",
+            "ingredients": [{"tag": f"tfmg:dyed/{shape}"}], "results": [{"id": f"tfmg:{shape}"}]})
+FILES.update(TAGS)
+R(T, "recipe:tfmg:dye_blowing/*", "Fan dyeing of TFMG concrete, rebar concrete and caution blocks", "recipe", 1,
+  "encased fan through dye fluid", "recipe", station="create:encased_fan", skill="construction",
+  notes="frameworks' one colour framework: 9 sets x 16 colours; any colour of a set to any other")
+R(T, "recipe:tfmg:splashing/undye/*", "Fan splashing clears TFMG concrete colour", "recipe", 1,
+  "encased fan through water", "recipe", station="create:encased_fan", notes="8 sets with an undyed base")
+
 if __name__ == "__main__":
     # cut globs that later rows override are expanded to the ids they still win, so no checker reads a kept id as cut
     sys.path.insert(0, REPO + "/tools/progression")
     import build
     bidx = build.load_index(IDX)
+    # an exact-id row must not be overridden by a later glob (tfmg:concrete_hose under tfmg:*concrete*): move it after
+    isglob = lambda r: any(c in r["item"] for c in "*?[")
+    moved, kept_rows = [], []
+    for n, r in enumerate(ROWS):
+        if not isglob(r) and ":" in r["item"] and not r["item"].startswith(build.PREFIXES) and any(
+                isglob(q) and fnmatch.fnmatchcase(r["item"], q["item"]) for q in ROWS[n + 1:]):
+            moved.append(r)
+        else:
+            kept_rows.append(r)
+    ROWS[:] = kept_rows + moved
     exp = [set(build.expand(r["item"], bidx)) if ":" in r["item"] and not r["item"].startswith(("mob:", "recipe:", "mechanic:", "structure:", "loot:", "fluid:", "config:")) else None for r in ROWS]
     win = {}
     for n, e in enumerate(exp):

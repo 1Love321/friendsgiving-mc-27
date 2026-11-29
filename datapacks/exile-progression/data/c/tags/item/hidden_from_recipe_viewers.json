@@ -6342,7 +6342,19 @@
       "required": false
     },
     {
+      "id": "create_connected:black_fan_dyeing_catalyst",
+      "required": false
+    },
+    {
+      "id": "create_connected:blue_fan_dyeing_catalyst",
+      "required": false
+    },
+    {
       "id": "create_connected:brass_gearbox",
+      "required": false
+    },
+    {
+      "id": "create_connected:brown_fan_dyeing_catalyst",
       "required": false
     },
     {
@@ -6394,7 +6406,119 @@
       "required": false
     },
     {
+      "id": "create_connected:cyan_fan_dyeing_catalyst",
+      "required": false
+    },
+    {
+      "id": "create_connected:dye_depot_amber_fan_dyeing_catalyst",
+      "required": false
+    },
+    {
+      "id": "create_connected:dye_depot_aqua_fan_dyeing_catalyst",
+      "required": false
+    },
+    {
+      "id": "create_connected:dye_depot_beige_fan_dyeing_catalyst",
+      "required": false
+    },
+    {
+      "id": "create_connected:dye_depot_coral_fan_dyeing_catalyst",
+      "required": false
+    },
+    {
+      "id": "create_connected:dye_depot_forest_fan_dyeing_catalyst",
+      "required": false
+    },
+    {
+      "id": "create_connected:dye_depot_ginger_fan_dyeing_catalyst",
+      "required": false
+    },
+    {
+      "id": "create_connected:dye_depot_indigo_fan_dyeing_catalyst",
+      "required": false
+    },
+    {
+      "id": "create_connected:dye_depot_maroon_fan_dyeing_catalyst",
+      "required": false
+    },
+    {
+      "id": "create_connected:dye_depot_mint_fan_dyeing_catalyst",
+      "required": false
+    },
+    {
+      "id": "create_connected:dye_depot_navy_fan_dyeing_catalyst",
+      "required": false
+    },
+    {
+      "id": "create_connected:dye_depot_olive_fan_dyeing_catalyst",
+      "required": false
+    },
+    {
+      "id": "create_connected:dye_depot_rose_fan_dyeing_catalyst",
+      "required": false
+    },
+    {
+      "id": "create_connected:dye_depot_slate_fan_dyeing_catalyst",
+      "required": false
+    },
+    {
+      "id": "create_connected:dye_depot_tan_fan_dyeing_catalyst",
+      "required": false
+    },
+    {
+      "id": "create_connected:dye_depot_teal_fan_dyeing_catalyst",
+      "required": false
+    },
+    {
+      "id": "create_connected:dye_depot_verdant_fan_dyeing_catalyst",
+      "required": false
+    },
+    {
+      "id": "create_connected:gray_fan_dyeing_catalyst",
+      "required": false
+    },
+    {
+      "id": "create_connected:green_fan_dyeing_catalyst",
+      "required": false
+    },
+    {
+      "id": "create_connected:light_blue_fan_dyeing_catalyst",
+      "required": false
+    },
+    {
+      "id": "create_connected:light_gray_fan_dyeing_catalyst",
+      "required": false
+    },
+    {
+      "id": "create_connected:lime_fan_dyeing_catalyst",
+      "required": false
+    },
+    {
+      "id": "create_connected:magenta_fan_dyeing_catalyst",
+      "required": false
+    },
+    {
+      "id": "create_connected:orange_fan_dyeing_catalyst",
+      "required": false
+    },
+    {
+      "id": "create_connected:pink_fan_dyeing_catalyst",
+      "required": false
+    },
+    {
+      "id": "create_connected:purple_fan_dyeing_catalyst",
+      "required": false
+    },
+    {
+      "id": "create_connected:red_fan_dyeing_catalyst",
+      "required": false
+    },
+    {
       "id": "create_connected:vertical_brass_gearbox",
+      "required": false
+    },
+    {
+      "id": "create_connected:white_fan_dyeing_catalyst",
       "required": false
     },
     {
@@ -6414,7 +6538,291 @@
       "required": false
     },
     {
+      "id": "create_connected:yellow_fan_dyeing_catalyst",
+      "required": false
+    },
+    {
+      "id": "create_dragons_plus:arts_and_crafts_bleached_dye",
+      "required": false
+    },
+    {
+      "id": "create_dragons_plus:arts_and_crafts_bleached_dye_bucket",
+      "required": false
+    },
+    {
       "id": "create_dragons_plus:blaze_upgrade_smithing_template",
+      "required": false
+    },
+    {
+      "id": "create_dragons_plus:dye_depot_amber_dye",
+      "required": false
+    },
+    {
+      "id": "create_dragons_plus:dye_depot_amber_dye_bucket",
+      "required": false
+    },
+    {
+      "id": "create_dragons_plus:dye_depot_aqua_dye",
+      "required": false
+    },
+    {
+      "id": "create_dragons_plus:dye_depot_aqua_dye_bucket",
+      "required": false
+    },
+    {
+      "id": "create_dragons_plus:dye_depot_beige_dye",
+      "required": false
+    },
+    {
+      "id": "create_dragons_plus:dye_depot_beige_dye_bucket",
+      "required": false
+    },
+    {
+      "id": "create_dragons_plus:dye_depot_coral_dye",
+      "required": false
+    },
+    {
+      "id": "create_dragons_plus:dye_depot_coral_dye_bucket",
+      "required": false
+    },
+    {
+      "id": "create_dragons_plus:dye_depot_forest_dye",
+      "required": false
+    },
+    {
+      "id": "create_dragons_plus:dye_depot_forest_dye_bucket",
+      "required": false
+    },
+    {
+      "id": "create_dragons_plus:dye_depot_ginger_dye",
+      "required": false
+    },
+    {
+      "id": "create_dragons_plus:dye_depot_ginger_dye_bucket",
+      "required": false
+    },
+    {
+      "id": "create_dragons_plus:dye_depot_indigo_dye",
+      "required": false
+    },
+    {
+      "id": "create_dragons_plus:dye_depot_indigo_dye_bucket",
+      "required": false
+    },
+    {
+      "id": "create_dragons_plus:dye_depot_maroon_dye",
+      "required": false
+    },
+    {
+      "id": "create_dragons_plus:dye_depot_maroon_dye_bucket",
+      "required": false
+    },
+    {
+      "id": "create_dragons_plus:dye_depot_mint_dye",
+      "required": false
+    },
+    {
+      "id": "create_dragons_plus:dye_depot_mint_dye_bucket",
+      "required": false
+    },
+    {
+      "id": "create_dragons_plus:dye_depot_navy_dye",
+      "required": false
+    },
+    {
+      "id": "create_dragons_plus:dye_depot_navy_dye_bucket",
+      "required": false
+    },
+    {
+      "id": "create_dragons_plus:dye_depot_olive_dye",
+      "required": false
+    },
+    {
+      "id": "create_dragons_plus:dye_depot_olive_dye_bucket",
+      "required": false
+    },
+    {
+      "id": "create_dragons_plus:dye_depot_rose_dye",
+      "required": false
+    },
+    {
+      "id": "create_dragons_plus:dye_depot_rose_dye_bucket",
+      "required": false
+    },
+    {
+      "id": "create_dragons_plus:dye_depot_slate_dye",
+      "required": false
+    },
+    {
+      "id": "create_dragons_plus:dye_depot_slate_dye_bucket",
+      "required": false
+    },
+    {
+      "id": "create_dragons_plus:dye_depot_tan_dye",
+      "required": false
+    },
+    {
+      "id": "create_dragons_plus:dye_depot_tan_dye_bucket",
+      "required": false
+    },
+    {
+      "id": "create_dragons_plus:dye_depot_teal_dye",
+      "required": false
+    },
+    {
+      "id": "create_dragons_plus:dye_depot_teal_dye_bucket",
+      "required": false
+    },
+    {
+      "id": "create_dragons_plus:dye_depot_verdant_dye",
+      "required": false
+    },
+    {
+      "id": "create_dragons_plus:dye_depot_verdant_dye_bucket",
+      "required": false
+    },
+    {
+      "id": "create_dragons_plus:dyenamics_amber_dye",
+      "required": false
+    },
+    {
+      "id": "create_dragons_plus:dyenamics_amber_dye_bucket",
+      "required": false
+    },
+    {
+      "id": "create_dragons_plus:dyenamics_aquamarine_dye",
+      "required": false
+    },
+    {
+      "id": "create_dragons_plus:dyenamics_aquamarine_dye_bucket",
+      "required": false
+    },
+    {
+      "id": "create_dragons_plus:dyenamics_bubblegum_dye",
+      "required": false
+    },
+    {
+      "id": "create_dragons_plus:dyenamics_bubblegum_dye_bucket",
+      "required": false
+    },
+    {
+      "id": "create_dragons_plus:dyenamics_cherenkov_dye",
+      "required": false
+    },
+    {
+      "id": "create_dragons_plus:dyenamics_cherenkov_dye_bucket",
+      "required": false
+    },
+    {
+      "id": "create_dragons_plus:dyenamics_conifer_dye",
+      "required": false
+    },
+    {
+      "id": "create_dragons_plus:dyenamics_conifer_dye_bucket",
+      "required": false
+    },
+    {
+      "id": "create_dragons_plus:dyenamics_fluorescent_dye",
+      "required": false
+    },
+    {
+      "id": "create_dragons_plus:dyenamics_fluorescent_dye_bucket",
+      "required": false
+    },
+    {
+      "id": "create_dragons_plus:dyenamics_honey_dye",
+      "required": false
+    },
+    {
+      "id": "create_dragons_plus:dyenamics_honey_dye_bucket",
+      "required": false
+    },
+    {
+      "id": "create_dragons_plus:dyenamics_icy_blue_dye",
+      "required": false
+    },
+    {
+      "id": "create_dragons_plus:dyenamics_icy_blue_dye_bucket",
+      "required": false
+    },
+    {
+      "id": "create_dragons_plus:dyenamics_lavender_dye",
+      "required": false
+    },
+    {
+      "id": "create_dragons_plus:dyenamics_lavender_dye_bucket",
+      "required": false
+    },
+    {
+      "id": "create_dragons_plus:dyenamics_maroon_dye",
+      "required": false
+    },
+    {
+      "id": "create_dragons_plus:dyenamics_maroon_dye_bucket",
+      "required": false
+    },
+    {
+      "id": "create_dragons_plus:dyenamics_mint_dye",
+      "required": false
+    },
+    {
+      "id": "create_dragons_plus:dyenamics_mint_dye_bucket",
+      "required": false
+    },
+    {
+      "id": "create_dragons_plus:dyenamics_navy_dye",
+      "required": false
+    },
+    {
+      "id": "create_dragons_plus:dyenamics_navy_dye_bucket",
+      "required": false
+    },
+    {
+      "id": "create_dragons_plus:dyenamics_peach_dye",
+      "required": false
+    },
+    {
+      "id": "create_dragons_plus:dyenamics_peach_dye_bucket",
+      "required": false
+    },
+    {
+      "id": "create_dragons_plus:dyenamics_persimmon_dye",
+      "required": false
+    },
+    {
+      "id": "create_dragons_plus:dyenamics_persimmon_dye_bucket",
+      "required": false
+    },
+    {
+      "id": "create_dragons_plus:dyenamics_rose_dye",
+      "required": false
+    },
+    {
+      "id": "create_dragons_plus:dyenamics_rose_dye_bucket",
+      "required": false
+    },
+    {
+      "id": "create_dragons_plus:dyenamics_spring_green_dye",
+      "required": false
+    },
+    {
+      "id": "create_dragons_plus:dyenamics_spring_green_dye_bucket",
+      "required": false
+    },
+    {
+      "id": "create_dragons_plus:dyenamics_ultramarine_dye",
+      "required": false
+    },
+    {
+      "id": "create_dragons_plus:dyenamics_ultramarine_dye_bucket",
+      "required": false
+    },
+    {
+      "id": "create_dragons_plus:dyenamics_wine_dye",
+      "required": false
+    },
+    {
+      "id": "create_dragons_plus:dyenamics_wine_dye_bucket",
       "required": false
     },
     {
@@ -8803,6 +9211,14 @@
     },
     {
       "id": "create_things_and_misc:ramboutan_sail",
+      "required": false
+    },
+    {
+      "id": "create_things_and_misc:slime",
+      "required": false
+    },
+    {
+      "id": "create_things_and_misc:slime_bucket",
       "required": false
     },
     {
@@ -15634,6 +16050,10 @@
       "required": false
     },
     {
+      "id": "ftblibrary:fluid_container",
+      "required": false
+    },
+    {
       "id": "ftbultimine:ultiminer",
       "required": false
     },
@@ -15819,6 +16239,14 @@
     },
     {
       "id": "garnished:nut_plant",
+      "required": false
+    },
+    {
+      "id": "garnished:peanut_oil",
+      "required": false
+    },
+    {
+      "id": "garnished:peanut_oil_bucket",
       "required": false
     },
     {
@@ -20678,6 +21106,10 @@
       "required": false
     },
     {
+      "id": "oritech:camo_paint",
+      "required": false
+    },
+    {
       "id": "oritech:ceiling_light",
       "required": false
     },
@@ -20711,6 +21143,10 @@
     },
     {
       "id": "oritech:creative_tank_item_model",
+      "required": false
+    },
+    {
+      "id": "oritech:diamond_paint",
       "required": false
     },
     {
@@ -20786,6 +21222,10 @@
       "required": false
     },
     {
+      "id": "oritech:fluxite_paint",
+      "required": false
+    },
+    {
       "id": "oritech:frame_gantry_arm",
       "required": false
     },
@@ -20827,6 +21267,10 @@
     },
     {
       "id": "oritech:hangar_door_helper",
+      "required": false
+    },
+    {
+      "id": "oritech:industrial_paint",
       "required": false
     },
     {
@@ -20874,6 +21318,10 @@
       "required": false
     },
     {
+      "id": "oritech:netherite_paint",
+      "required": false
+    },
+    {
       "id": "oritech:nickel_block",
       "required": false
     },
@@ -20891,6 +21339,10 @@
     },
     {
       "id": "oritech:nuke",
+      "required": false
+    },
+    {
+      "id": "oritech:orange_paint",
       "required": false
     },
     {
@@ -20974,11 +21426,19 @@
       "required": false
     },
     {
+      "id": "oritech:redstone_paint",
+      "required": false
+    },
+    {
       "id": "oritech:resource_node_emerald",
       "required": false
     },
     {
       "id": "oritech:resource_node_platinum",
+      "required": false
+    },
+    {
+      "id": "oritech:sculk_paint",
       "required": false
     },
     {
@@ -20991,6 +21451,10 @@
     },
     {
       "id": "oritech:simple_augment_station",
+      "required": false
+    },
+    {
+      "id": "oritech:small_tank_block",
       "required": false
     },
     {
@@ -21087,6 +21551,10 @@
     },
     {
       "id": "oritech:uranium_dust",
+      "required": false
+    },
+    {
+      "id": "oritech:white_paint",
       "required": false
     },
     {
@@ -25970,6 +26438,10 @@
       "required": false
     },
     {
+      "id": "tconstruct:potion_bucket",
+      "required": false
+    },
+    {
       "id": "tconstruct:puny_smelting",
       "required": false
     },
@@ -26303,6 +26775,10 @@
     },
     {
       "id": "tfmg:concrete_encased_industrial_pipe",
+      "required": false
+    },
+    {
+      "id": "tfmg:concrete_hose",
       "required": false
     },
     {

@@ -155,7 +155,7 @@ W3 = {
     "still_molten_biosteel_block": ("cut", "#c:ingots/steel", "Wave 3: molten biosteel only fed the cut Productive Metalworks compat."),
     "still_molten_biosteel_bucket": ("cut", "#c:ingots/steel", "Wave 3."),
     "biomass": ("merge", "createbiomass:biomass_powder", "Wave 3: one biomass (create-power: Create: Biomass). Oritech's grinder and pulverizer biomass recipes are off; its recipes that took #c:fuels/bio take biomass powder."),
-    "biomass_block": ("cut", "createaddition:biomass_pellet_block", "Wave 3: one biomass storage block (create-power keeps CA's pallet for bio-pellets)."),
+    "biomass_block": ("merge", "createaddition:biomass_pellet_block", "Wave 3: one biomass storage block (create-power keeps CA's pallet for bio-pellets)."),
     "solid_biofuel": ("merge", "createbiomass:bio_pellet", "Wave 3: one solid biofuel (create-power: THE solid biofuel is the bio-pellet). The bio generator and the biopolymer centrifuge take the pellet."),
     "packed_wheat": ("cut", "minecraft:hay_block", "Wave 3: a second wheat bale; it only fed the cut biomass routes."),
     "steam_engine_block": ("cut", "create:steam_engine", "Wave 3: one steam engine. Create's boiler and steam engine with the Crafts & Additions alternator turn steam into power from Act 2."),
@@ -163,6 +163,17 @@ W3 = {
     "wrench": ("cut", "create:wrench", "Wave 3: one wrench. Oritech's is a pipe wrench and its pipes are cut."),
     "ceiling_light": ("merge", "light_bulb_addon_create_crafts_and__addions:ceiling_light", "Wave 3 (create-power's request): plain decor (steel and glowstone, no power, no function); Advanced Electricity's ceiling light is the pack's industrial ceiling light."),
     "ceiling_light_hanging": ("merge", "light_bulb_addon_create_crafts_and__addions:ceiling_light", "Wave 3: the hanging form of the merged ceiling light (chain plus light)."),
+    # wave 3b (frameworks)
+    "small_tank_block": ("cut", "create:fluid_tank (placed) and createdieselgenerators:canister (carried)", "Wave 3b (frameworks): one fluid-storage framework, Create's tanks. The refinery module takes a Create fluid tank."),
+    "camo_paint": ("cut", "mechanic:dye_framework", "Wave 3b (frameworks): one colour framework (the 16 vanilla dyes); Oritech's machine paints only recoloured its own machines."),
+    "diamond_paint": ("cut", "mechanic:dye_framework", "Wave 3b (frameworks): one colour framework (the 16 vanilla dyes); Oritech's machine paints only recoloured its own machines."),
+    "fluxite_paint": ("cut", "mechanic:dye_framework", "Wave 3b (frameworks): one colour framework (the 16 vanilla dyes); Oritech's machine paints only recoloured its own machines."),
+    "industrial_paint": ("cut", "mechanic:dye_framework", "Wave 3b (frameworks): one colour framework (the 16 vanilla dyes); Oritech's machine paints only recoloured its own machines."),
+    "netherite_paint": ("cut", "mechanic:dye_framework", "Wave 3b (frameworks): one colour framework (the 16 vanilla dyes); Oritech's machine paints only recoloured its own machines."),
+    "orange_paint": ("cut", "mechanic:dye_framework", "Wave 3b (frameworks): one colour framework (the 16 vanilla dyes); Oritech's machine paints only recoloured its own machines."),
+    "redstone_paint": ("cut", "mechanic:dye_framework", "Wave 3b (frameworks): one colour framework (the 16 vanilla dyes); Oritech's machine paints only recoloured its own machines."),
+    "sculk_paint": ("cut", "mechanic:dye_framework", "Wave 3b (frameworks): one colour framework (the 16 vanilla dyes); Oritech's machine paints only recoloured its own machines."),
+    "white_paint": ("cut", "mechanic:dye_framework", "Wave 3b (frameworks): one colour framework (the 16 vanilla dyes); Oritech's machine paints only recoloured its own machines."),
     "small_uranium_dust": ("cut", "#c:dusts/uranium (ChemLib)", "Wave 3: after the redstone-to-uranium recipes were cut it only round-tripped with uranium dust (nine to one and back)."),
 }
 for i in oids:
@@ -245,9 +256,9 @@ for i in oids:
         row(O, i, "-", "none", "cut", nm, "fluid", mechanism="datapack", replaced_by="createdieselgenerators:biodiesel",
             notes="Wave 2, create-power: Oritech's centrifuge biofuel line is cut (centrifuge/fluid/biofuel, refinery/biodiesel); biodiesel is Diesel's. Solid biofuel stays (bio generator, biopolymer).")
     elif p.startswith("still_sulfuric_acid"):
-        row(O, i, 7, "Made by its Oritech machine", "hook", nm, "fluid", station="oritech:refinery_block", skill="engineering", level=46,
-            mechanism="datapack", replaced_by="chemlib:sulfuric_acid_bucket (ChemLib's acid, hook 13)",
-            notes="Wave 3: one sulfuric acid, ChemLib's. Oritech's leach already takes #c:sulfuric_acid; the refinery's outputs move to ChemLib's fluid once its id is verified, then this is cut.")
+        row(O, i, 7, "Made by its Oritech machine", "keep", nm, "fluid", station="oritech:refinery_block", skill="engineering", level=46,
+            mechanism="none",
+            notes="Wave 3b: the one sulfuric acid. Materials merged chemlib:sulfuric_acid_bucket into this (AU), so merging this way too would make a cycle. The leach takes #c:sulfuric_acid, which holds both.")
     elif p.startswith("still_oil") or p == "still_oil_bucket":
         row(O, i, 7, "Oil springs; pumped with Oritech's pump", "keep", nm, "fluid", station="oritech:pump_block",
             mechanism="none", notes="Crude oil, Act 7: finite wells (materials). Oil springs keep generating.")
@@ -312,7 +323,12 @@ row(O, "recipe:oritech:centrifuge/fluid/biopolymer_biomass", 7, "Engineering 46"
     notes="Wave 3: takes createbiomass:bio_pellet; the bio generator burns pellets, biomass powder and biopolymer. Biopolymer keeps the weed killer.")
 row(O, "recipe:oritech:centrifuge/fluid/clumpacid/*", 7, "Engineering 46", "recipe", "Acid leach", "recipe", station="oritech:centrifuge_block",
     skill="engineering", level=46, mechanism="datapack",
-    notes="Wave 3: takes #c:sulfuric_acid instead of Oritech's own acid, so ChemLib's acid (Act 3) works once materials tags its fluid. Hook 13 retargets the outputs.")
+    notes="Wave 3: takes #c:sulfuric_acid (Oritech's acid, the survivor, and ChemLib's, which materials tagged).")
+row(O, "recipe:oritech:refinery/oil*", 7, "Engineering 46", "recipe", "Crude oil refining", "recipe", station="oritech:refinery_block",
+    skill="engineering", level=46, mechanism="datapack",
+    notes="Wave 3b (frameworks): oilbase and oilalt take #c:crude_oil; #c:oil also holds Petrolpark's sunflower cooking oil.")
+row(O, "recipe:oritech:crafting/refinerymodule*", 7, "Engineering 46", "recipe", "Refinery module", "recipe", mechanism="datapack",
+    notes="Wave 3b: takes create:fluid_tank in place of the cut portable tank.")
 row(O, "recipe:oritech:centrifuge/compat/ae2/endericcompound", 7, "Engineering 46", "recipe", "Enderic compound from ender dust", "recipe",
     station="oritech:centrifuge_block", mechanism="datapack", notes="Wave 3 (storage): takes #c:dusts/ender_pearl; AE2's ender dust merges into Garnished's crushed ender pearl.")
 row(O, "loot:minecraft:blocks/jungle_leaves", 0, "none", "keep", "Jungle leaves (bananas)", "loot", mechanism="none",
@@ -382,9 +398,13 @@ SUBS = {"oritech:fluxite": {"tag": "c:gems/fluix"}, "oritech:fluxite_block": {"t
         "minecraft:iron_axe": {"tag": "c:ingots/steel"}, "minecraft:diamond_pickaxe": {"tag": "c:gems/diamond"},
         # wave 3: one steel, one solid biofuel; storage merged AE2's ender dust into Garnished's crushed ender pearl
         "oritech:biosteel_ingot": {"tag": "c:ingots/steel"}, "oritech:solid_biofuel": {"item": "createbiomass:bio_pellet"},
-        "ae2:ender_dust": {"tag": "c:dusts/ender_pearl"}}
+        "ae2:ender_dust": {"tag": "c:dusts/ender_pearl"},
+        # wave 3b: Create's tank is the one fluid store
+        "oritech:small_tank_block": {"item": "create:fluid_tank"}}
 TAG_SUBS = {"c:fuels/bio": {"item": "createbiomass:biomass_powder"}}
-FLUID_SUBS = {"oritech:still_sulfuric_acid": "#c:sulfuric_acid"}
+FLUID_SUBS = {"oritech:still_sulfuric_acid": "#c:sulfuric_acid",
+              # wave 3b (frameworks): #c:oil also holds Petrolpark's sunflower oil; crude is #c:crude_oil
+              "#c:oil": "#c:crude_oil"}
 
 def sub_ings(o):
     if isinstance(o, dict):
@@ -707,6 +727,30 @@ for rid in ("celestech:mesa/ensamblador_fabricador", "celestech:mesa/nucleo_carg
             "celestech:mesa/banco_chips"):
     if rid in CEL["recipes"]:
         add_platinum(rid)
+# wave 3b (frameworks): CelesTech's hydrogen merges into ChemLib's. The electrolyzer makes it and the condensers burn it,
+# all in recipes, so both sides move together; so does its oxygen. Helium, argon and nitrogen come from CelesTech code (hook 6).
+GAS_MERGE = {"celestech:hydrogen": "chemlib:hydrogen", "celestech:oxygen": "chemlib:oxygen"}
+def _gas(o):
+    if isinstance(o, dict):
+        return {k: (GAS_MERGE.get(v, v) if k in ("fluid", "id") and isinstance(v, str) else _gas(v)) for k, v in o.items()}
+    if isinstance(o, list):
+        return [_gas(v) for v in o]
+    return o
+for k, r in sorted(CEL["recipes"].items()):
+    if k in C_OFF:
+        continue
+    seg = {x: r.get(x) for x in ("fluidos_entrada", "fluidos_salida") if x in r}
+    if seg and _gas(seg) != seg:
+        nr = copy.deepcopy(r)
+        nr.update(_gas(seg))
+        put(k, nr)
+row(C, "fluid:celestech:hydrogen", 8, "Engineering 55; the PEM electrolyzer", "merge", "Hydrogen", "fluid", mechanism="datapack",
+    replaced_by="chemlib:hydrogen", notes="Wave 3b (frameworks): one hydrogen, ChemLib's. The electrolyzer makes ChemLib's and the star-core condensers take it.")
+row(C, "fluid:celestech:oxygen", 8, "Engineering 55; the PEM electrolyzer", "merge", "Oxygen", "fluid", mechanism="datapack",
+    replaced_by="chemlib:oxygen", notes="Wave 3b: the electrolyzer makes ChemLib's oxygen; no CelesTech recipe takes oxygen.")
+for _g, _a in (("helium", 9), ("argon", 8), ("nitrogen", 8)):
+    row(C, "fluid:celestech:" + _g, _a, "CelesTech machines (code)", "hook", _g.title(), "fluid", mechanism="fork",
+        replaced_by="chemlib:" + _g, notes="Wave 3b: merges into ChemLib's once the fork makes CelesTech's code-made gases ChemLib's and its recipes accept #c:" + _g + " (hook 6). The fluid tag already holds both.")
 _sc = copy.deepcopy(CEL["recipes"]["celestech:mesa/consola_seguridad"])
 _sc["key"]["N"] = {"item": "celestech:basic_circuit"}
 put("celestech:mesa/consola_seguridad", _sc)
