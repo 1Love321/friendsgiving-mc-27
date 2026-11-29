@@ -114,6 +114,8 @@ public final class PotteryRegistry {
     public static final DeferredItem<Item> UNFIRED_STORAGE_JAR = unfired("unfired_storage_jar");
     public static final DeferredItem<Item> UNFIRED_CRUCIBLE = unfired("unfired_crucible");
     public static final DeferredItem<Item> UNFIRED_FLOWER_POT = unfired("unfired_flower_pot");
+    /** Fires into the clay cauldron, the first alchemy vessel (its block lives in alchemy). */
+    public static final DeferredItem<Item> UNFIRED_CLAY_CAULDRON = ITEMS.registerSimpleItem("unfired_clay_cauldron", new Item.Properties().stacksTo(1));
     public static final DeferredItem<Item> UNFIRED_ROOF_SHINGLES = ITEMS.registerSimpleItem("unfired_roof_shingles");
     /** Four bricks formed as one tray; the pit kiln fires them into vanilla bricks (the furnace no longer does). */
     public static final DeferredItem<Item> UNFIRED_BRICKS = ITEMS.registerSimpleItem("unfired_bricks");
@@ -169,7 +171,7 @@ public final class PotteryRegistry {
     private static void creativeTabs(BuildCreativeModeTabContentsEvent e) {
         if (e.getTabKey() == CreativeModeTabs.INGREDIENTS) {
             for (DeferredItem<Item> i : List.of(UNFIRED_BOWL, UNFIRED_COOKING_POT, UNFIRED_CROCK, UNFIRED_STORAGE_JAR,
-                    UNFIRED_CRUCIBLE, UNFIRED_FLOWER_POT, UNFIRED_ROOF_SHINGLES, UNFIRED_PICK_HEAD_MOULD,
+                    UNFIRED_CRUCIBLE, UNFIRED_CLAY_CAULDRON, UNFIRED_FLOWER_POT, UNFIRED_ROOF_SHINGLES, UNFIRED_PICK_HEAD_MOULD,
                     UNFIRED_AXE_HEAD_MOULD, UNFIRED_BLADE_MOULD, UNFIRED_INGOT_MOULD, ROOF_SHINGLES)) e.accept(i);
             e.accept(CHARCOAL_PILE_ITEM);
         } else if (e.getTabKey() == CreativeModeTabs.FUNCTIONAL_BLOCKS) {

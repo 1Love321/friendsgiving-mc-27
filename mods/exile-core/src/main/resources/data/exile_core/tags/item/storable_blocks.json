@@ -3,6 +3,9 @@
   "values": [
     "#minecraft:saplings",
     "#minecraft:small_flowers",
+    "#minecraft:tall_flowers",
+    "minecraft:pink_petals",
+    "minecraft:spore_blossom",
     "#minecraft:candles",
     "#minecraft:signs",
     "#minecraft:hanging_signs",
