@@ -1,6 +1,10 @@
 hash-format = "sha256"
 
 [[files]]
+file = "config/DistantHorizons.toml"
+hash = "148f9a7ec7df7c040d29ce928f9fb96b34f7fa9881b73ab21d63f0d116fc0919"
+
+[[files]]
 file = "config/almostunified/placeholders.json"
 hash = "0fccb71450eb5b0394eff881b2f920d78937f28854c85c387190c5b4b06834f4"
 
