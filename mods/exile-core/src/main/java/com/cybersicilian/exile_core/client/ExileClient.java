@@ -9,14 +9,11 @@ import net.minecraft.client.Options;
 import net.neoforged.bus.api.IEventBus;
 import net.neoforged.fml.event.lifecycle.FMLClientSetupEvent;
 import net.neoforged.fml.loading.FMLPaths;
-import net.neoforged.neoforge.client.event.RenderGuiLayerEvent;
-import net.neoforged.neoforge.client.gui.VanillaGuiLayers;
-import net.neoforged.neoforge.common.NeoForge;
 
 /**
  * Client-only setup. The pack's screens are drawn for GUI scale 3 (design bible: UI kit), so the first launch sets
- * it once. A marker file means a player's own later choice is never overwritten. The pack has no vanilla XP
- * ({@code event/VanillaXpRemoval}), so the XP bar and level number are never drawn.
+ * it once. A marker file means a player's own later choice is never overwritten. The HUD is
+ * {@code hud/client/HudPlate}, which also hides the vanilla bars it replaces.
  */
 public final class ExileClient {
     public static final int DEFAULT_GUI_SCALE = 3;
@@ -27,10 +24,7 @@ public final class ExileClient {
         modBus.addListener((FMLClientSetupEvent e) -> e.enqueueWork(ExileClient::applyFirstLaunchDefaults));
         com.cybersicilian.exile_core.ui.client.GhostIcons.init();
         com.cybersicilian.exile_core.cue.client.CueRenderer.init();
-        NeoForge.EVENT_BUS.addListener((RenderGuiLayerEvent.Pre e) -> {
-            if (e.getName().equals(VanillaGuiLayers.EXPERIENCE_BAR) || e.getName().equals(VanillaGuiLayers.EXPERIENCE_LEVEL))
-                e.setCanceled(true);
-        });
+        com.cybersicilian.exile_core.hud.client.HudPlate.init(modBus);
     }
 
     static void applyFirstLaunchDefaults() {
