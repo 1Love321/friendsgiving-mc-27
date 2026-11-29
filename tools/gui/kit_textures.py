@@ -10,7 +10,7 @@ brass and outline colours are Exile Core's Bezel constants (hud/client/Bezel.jav
 plate are one material; the parchment grain is the same function as storage/client/StorageClient.grain.
 
 Also writes Exile Core's own inventory in the same style: the six-row panel with the accessory column's pieces, and
-the blocked-slot sprite (ui/client/BlockedSlot.java).
+the blocked-slot sprite (ui/client/BlockedSlot.java), and engraves the pack's own slot icons from tools/gui/icons/.
 
 Usage: python3 tools/gui/kit_textures.py [client.jar [curios.jar [sophisticatedcore.jar]]]
 (defaults: the jars NeoForge's Gradle cache keeps). Writes under mods/exile-core/src/main/resources/assets/, which
@@ -307,10 +307,22 @@ def inventory(client):
     return 2
 
 
+# The pack's own slot icons: silhouettes kept in tools/gui/icons/ (engraving is not idempotent, so the source stays
+# apart from the output), engraved like vanilla's and Curios'.
+OWN_ICONS = ROOT / "tools/gui/icons"
+OWN_ICON_DIR = "assets/exile_core/textures/slot/"
+
+
+def own_icons():
+    for src in sorted(OWN_ICONS.glob("*.png")):
+        write(OWN_ICON_DIR + src.name, engrave(Image.open(src)))
+    return len(list(OWN_ICONS.glob("*.png")))
+
+
 def main(client=CLIENT_JAR, curios=None, sophisticated=None):
     curios = curios or next(iter(sorted(CACHE.glob(CURIOS_GLOB))), None)
     sophisticated = sophisticated or next(iter(sorted(CACHE.glob(SOPHISTICATED_GLOB))), None)
-    count = recolour(client, VANILLA) + inventory(client)
+    count = recolour(client, VANILLA) + inventory(client) + own_icons()
     for jar, rules, name in ((curios, CURIOS, "Curios"), (sophisticated, SOPHISTICATED, "Sophisticated Core")):
         if jar:
             count += recolour(jar, rules)

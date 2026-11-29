@@ -53,3 +53,12 @@ changes what data cannot:
    mode switches click at a pitch per mode; the spawner's souls, the solar panel's output and the reactor's cooldown
    show the glance dial; the pump's state is a glance, a knock or a chime. The `message.oritech.*` lang keys stay so
    upstream merges stay clean.
+7. **Material blocks redrawn (aesthetic cohesion pass, 2026-11-29).** Upstream's storage, raw, dust and gem blocks,
+   its ores and the eleven `resource_node_*` textures were smooth HD gradients (40-255 colours) that clashed with
+   every other block in the pack. All 33 are redrawn as one family by `tools/textures/oritech_blocks.py` (run from
+   the repository root; `--check` fails if any is stale, `--sheet` writes a vanilla / before / after review): metals
+   as plated faces each with its own plate layout, raw blocks as clumped nuggets, dust as heaped grain, adamant,
+   energite and fluxite faceted, ores as our clusters on vanilla's own stone, deepslate, end stone or (calmed)
+   bedrock. Shades come from the shared ramps in `tools/textures/palette.json`. The originals were partly CC BY /
+   CC BY-NC (README, Credits); the new textures are ours, and this fork stays private. Only the `common/` copies
+   exist and ship; machine atlases, items, fluids and animated textures are untouched.
