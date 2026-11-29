@@ -12,6 +12,7 @@ public final class ExileServices {
     private static volatile com.cybersicilian.exile.rules.RoomTyper roomTyper = com.cybersicilian.exile.rules.RoomTyper.HINTS;
     private static volatile TrophyWards trophyWards = TrophyWards.NONE;
     private static volatile MultiblockAccess multiblocks = MultiblockAccess.NONE;
+    private static volatile PollutionAccess pollution = PollutionAccess.NONE;
 
     private ExileServices() {}
 
@@ -39,6 +40,13 @@ public final class ExileServices {
     /** Set by Exile Core's multiblock framework when the mod loads (#16). */
     public static void installMultiblocks(MultiblockAccess m) {
         multiblocks = m == null ? MultiblockAccess.NONE : m;
+    }
+
+    public static PollutionAccess pollution() { return pollution; }
+
+    /** Set by Exile Core's pollution system (#16); null turns it back to {@link PollutionAccess#NONE}. */
+    public static void installPollution(PollutionAccess p) {
+        pollution = p == null ? PollutionAccess.NONE : p;
     }
 
     /** Sets the judge; null or {@link JudgeService#NONE} turns it off. Exile Core's JevSetup calls it on server start and stop (#62). */

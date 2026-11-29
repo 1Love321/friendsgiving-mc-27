@@ -99,6 +99,7 @@ public final class ExileCore {
         com.cybersicilian.exile_core.bestiary.BestiaryInit.init(modBus, container);
 
         com.cybersicilian.exile_core.combat.CombatInit.init(modBus, container);
+        com.cybersicilian.exile_core.pollution.PollutionRegistry.init(modBus, container);
 
         IEventBus game = NeoForge.EVENT_BUS;
         game.register(new com.cybersicilian.exile_core.gear.GearEvents());

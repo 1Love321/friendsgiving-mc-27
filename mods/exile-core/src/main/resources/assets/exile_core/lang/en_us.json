@@ -1997,5 +1997,15 @@
   "block.exile_core.storehouse_controller": "Storehouse Controller",
   "block.exile_core.storehouse_rack": "Storehouse Rack",
   "exile_core.multiblock.formed": "The structure is complete.",
-  "exile_core.multiblock.unformed": "The structure is not complete."
+  "exile_core.multiblock.unformed": "The structure is not complete.",
+  "block.exile_core.garbage": "Garbage",
+  "block.exile_core.tailings": "Tailings",
+  "block.exile_core.landfill": "Landfill",
+  "block.exile_core.lined_landfill": "Lined Landfill",
+  "block.exile_core.scrubber": "Air Scrubber",
+  "exile_core.landfill.buried": "Buried %s (%s of %s)",
+  "exile_core.landfill.full": "The landfill is full",
+  "exile_core.landfill.needs_lining": "Tailings need a lined landfill",
+  "exile_core.landfill.status": "Landfill: %s of %s used (%s garbage, %s tailings)",
+  "exile_core.pollution.air_here": "Air here: %s (pressure %s%%)"
 }
