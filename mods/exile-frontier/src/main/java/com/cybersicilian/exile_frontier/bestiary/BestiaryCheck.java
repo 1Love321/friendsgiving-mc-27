@@ -31,7 +31,7 @@ public final class BestiaryCheck extends SimpleJsonResourceReloadListener {
      * startup error instead of a forgotten page.
      */
     public static final List<DeferredHolder<EntityType<?>, ? extends EntityType<?>>> LIVING = List.of(
-            FrontierRegistries.RESIDENT, FrontierRegistries.TOLLING_RING, FrontierRegistries.TOLLING_BELL,
+            FrontierRegistries.TOLLING_RING, FrontierRegistries.TOLLING_BELL,
             FrontierRegistries.FOUNDRY_KEEPER);
 
     private static final Gson GSON = new GsonBuilder().create();

@@ -1,11 +1,11 @@
 package com.cybersicilian.exile_frontier.foundry;
 
 import com.cybersicilian.exile_frontier.ExileFrontier;
-import com.cybersicilian.exile_frontier.registry.FrontierRegistries;
-import com.cybersicilian.exile_frontier.resident.ResidentDefinition;
-import com.cybersicilian.exile_frontier.resident.ResidentDefinitions;
-import com.cybersicilian.exile_frontier.resident.ResidentEntity;
-import com.cybersicilian.exile_frontier.resident.TownData;
+import com.cybersicilian.exile_commons.registry.CommonsRegistries;
+import com.cybersicilian.exile_commons.resident.ResidentDefinition;
+import com.cybersicilian.exile_commons.resident.ResidentDefinitions;
+import com.cybersicilian.exile_commons.world.TownspersonEntity;
+import com.cybersicilian.exile_frontier.foundry.FoundryData;
 import net.minecraft.core.BlockPos;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.server.level.ServerLevel;
@@ -26,7 +26,7 @@ public final class FoundryWorld {
     @SubscribeEvent
     public static void serverStarted(ServerStartedEvent event) {
         ServerLevel overworld = event.getServer().overworld();
-        TownData town = TownData.get(event.getServer());
+        FoundryData town = FoundryData.get(event.getServer());
         if (town.foundryBuilt()) {
             return;
         }
@@ -55,7 +55,7 @@ public final class FoundryWorld {
             ExileFrontier.LOG.warn("No resident definition for {}, so the Foundry has no captive there", id);
             return;
         }
-        ResidentEntity captive = FrontierRegistries.RESIDENT.get().spawn(level, at, MobSpawnType.STRUCTURE);
+        TownspersonEntity captive = CommonsRegistries.TOWNSPERSON.get().spawn(level, at, MobSpawnType.STRUCTURE);
         if (captive != null) {
             captive.bind(id, def);
             captive.setPersistenceRequired();
