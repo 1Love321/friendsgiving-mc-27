@@ -19,6 +19,8 @@
     "CraftingMenuStationMixin",
     "MerchantPurseMixin",
     "AmmoPickupMixin",
+    "guns.IronsArmsBulletSlotMixin",
+    "guns.NtglBulletSlotMixin",
     "power.PoweredBlockMixin",
     "power.SignalNeedsPowerMixin",
     "vanity.InventoryMenuVanityMixin",
