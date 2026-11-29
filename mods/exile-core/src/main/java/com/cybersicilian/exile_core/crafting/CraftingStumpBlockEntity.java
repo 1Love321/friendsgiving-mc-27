@@ -55,6 +55,9 @@ public final class CraftingStumpBlockEntity extends BlockEntity {
 
     public CraftGrid grid() { return new CraftGrid(SIZE, cells); }
 
+    /** Whether any cell beyond the starting 2x2 has been inlaid. */
+    public boolean upgraded() { return cells != START; }
+
     public boolean owns(int row, int col) { return grid().owns(row, col); }
 
     public ItemStack item(int row, int col) { return items.get(row * SIZE + col); }

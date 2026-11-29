@@ -519,6 +519,7 @@
   "gamerule.exileAdrenaline": "Adrenaline meter in boss fights",
   "exile_core.crafting.batch_done": "Worked %s in one sitting.",
   "exile_core.crafting.batch_none": "Nothing in reach for another batch.",
+  "block.exile_core.crafting_stump.cells": "Inlaid: %s of %s cells",
   "block.exile_core.crafting_stump.tip": "Lay items on the top. Use a side to craft once; sneak-use a side to work a whole batch from everything in reach (on a bare grid, the last recipe again).",
   "exile_core.hint.first_tool_head": "A head wants a handle (two sticks stacked) and a binding (two string or vines). Two patterns over two planks make a Tinker Station; join the three there."
 }

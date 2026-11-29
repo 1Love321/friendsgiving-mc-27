@@ -8,6 +8,9 @@ import java.util.List;
 import net.minecraft.ChatFormatting;
 import net.minecraft.network.chat.Component;
 import net.minecraft.world.Containers;
+import net.minecraft.world.entity.item.ItemEntity;
+import net.minecraft.world.entity.player.Player;
+import com.cybersicilian.exile.rules.CraftGrid;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.TooltipFlag;
@@ -76,6 +79,20 @@ public final class CraftingStumpBlock extends BaseEntityBlock {
         super.onRemove(state, level, pos, newState, moved);
     }
 
+    // Creative breaking skips the loot table, so an inlaid stump would vanish with its cells; drop it with them anyway.
+    @Override
+    public BlockState playerWillDestroy(Level level, BlockPos pos, BlockState state, Player player) {
+        if (!level.isClientSide && player.isCreative() && level.getBlockEntity(pos) instanceof CraftingStumpBlockEntity be
+                && be.upgraded()) {
+            ItemStack stack = new ItemStack(this);
+            stack.applyComponents(be.collectComponents());
+            ItemEntity drop = new ItemEntity(level, pos.getX() + 0.5, pos.getY() + 0.5, pos.getZ() + 0.5, stack);
+            drop.setDefaultPickUpDelay();
+            level.addFreshEntity(drop);
+        }
+        return super.playerWillDestroy(level, pos, state, player);
+    }
+
     /** The grid cell {row, col} under a point on the top face, or null on the rim. */
     @Nullable
     public static int[] cellAt(BlockState state, BlockPos pos, Vec3 hit) {
@@ -101,6 +118,12 @@ public final class CraftingStumpBlock extends BaseEntityBlock {
     @Override
     public void appendHoverText(ItemStack stack, Item.TooltipContext context, List<Component> lines, TooltipFlag flag) {
         super.appendHoverText(stack, context, lines, flag);
+        Long cells = stack.get(CraftingRegistry.CELLS.get());
+        if (cells != null) {
+            int owned = new CraftGrid(CraftingStumpBlockEntity.SIZE, cells).size();
+            int total = CraftingStumpBlockEntity.SIZE * CraftingStumpBlockEntity.SIZE;
+            lines.add(Component.translatable("block.exile_core.crafting_stump.cells", owned, total).withStyle(ChatFormatting.GOLD));
+        }
         lines.add(Component.translatable("block.exile_core.crafting_stump.tip").withStyle(ChatFormatting.GRAY));
     }
 }
