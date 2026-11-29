@@ -54,6 +54,8 @@ for k in V:
     p = k.split(":", 1)[1]
     if p.startswith("entities/"):
         ACT[p] = MOB_ACT[p.split("/")[1]]
+# A husk is a desert zombie: its rare drops follow the zombie's (copper, not iron), though it spawns in Act 3 (#438).
+ACT["entities/husk"] = MOB_ACT["zombie"]
 
 GEAR_RE = re.compile(r"minecraft:(.*_(sword|pickaxe|axe|shovel|hoe|helmet|chestplate|leggings|boots)|bow|crossbow|"
                      r"shield|trident|mace|elytra|fishing_rod|shears|flint_and_steel)$")
