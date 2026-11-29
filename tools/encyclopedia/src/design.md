@@ -195,7 +195,7 @@ Ian's rule: no menus. Every interface is a surface in the world: a screen, dial,
 | Accessories and implants | Curios slots | Worn items show on your body and are equipped by using them. A mirror block shows your slots to take things off |
 | The Ledger, skill book and bestiary | Book screens | Books held open in first person: turn pages with the scroll wheel, and point at an entry to open it. A lectern shows any of them to the room |
 | The map | Already an item | A paper map held in both hands, drawn more finely as Exploration rises |
-| The Chemist's Chart | ChemLib's screen | A wall chart that fills in as you isolate elements; look at a square for its card |
+| The Chemist's Chart | ChemLib's screen | A round star chart, acts as rings and families as sectors, that fills in as you isolate elements; look at a square for its card |
 | Factory planner | A planning screen | A drafting table with blueprint sheets |
 | Enchanting and modifiers (Apotheosis, Tinkers) | Large screens | Items laid on the Arcana bench's focus, with Resonium poured in; parts assembled on the anvil and struck |
 | AE2 terminals | Large screens | A big wall screen in the electric style, with a scrolling grid |
@@ -651,9 +651,9 @@ Turned down:
 
 Alchemy is applied chemistry. Every material in the pack is made of elements on one periodic table, and every process that changes a material is a reaction you can read. That covers ore, metal, flask, fertilizer and smoke. There is no separate magic substance, no second ore list and no potion system beside it.
 
-**The table.** [ChemLib](https://www.curseforge.com/minecraft/mc-mods/chemlib) (1.21.1-2.1.4 on NeoForge; its code is LGPL-2.1) supplies the elements, compounds, metals, gases and fluids as shared items, plus a periodic table screen. The UI kit reskins that screen as the Chemist's Chart. The pack shows only the elements its world uses, about 35 real ones. The rest are hidden in EMI and cannot be obtained, so the chart never shows a dead square. Alchemistry's machines are cut. Its dissolver turns anything into elements, which breaks the finite world and duplicates Create's processing.
+**The table.** [ChemLib](https://www.curseforge.com/minecraft/mc-mods/chemlib) (1.21.1-2.1.4 on NeoForge; its code is LGPL-2.1) supplies the elements, compounds, metals, gases and fluids as shared items, plus a periodic table screen. The UI kit reskins that screen as the Chemist's Chart. The pack shows only the elements its world uses: every element some item's makeup holds (below), about 40 real ones. The rest are hidden in EMI and cannot be obtained, so the chart never shows a dead square. Alchemistry's machines are cut. Its dissolver turns anything into elements, which breaks the finite world and duplicates Create's processing.
 
-**Fantasy elements.** Row 8 of the chart holds six elements that the real table lacks. Each comes from one place in the story and has one job.
+**Fantasy elements.** Six elements that the real table lacks, the Starfall elements, sit at the chart's centre. Each comes from one place in the story and has one job.
 
 | Element | Symbol | Where it comes from | What it does |
 | --- | --- | --- | --- |
@@ -665,6 +665,25 @@ Alchemy is applied chemistry. Every material in the pack is made of elements on 
 | Nullium | Nl | The Dark Realm | The last element. It unmakes other matter, and the Hollow Star is made of it |
 
 The ore table's Reach materials (spring steel, kiln glass, charged copper, starlit crystal) become the alloys and compounds of these elements.
+
+**The chart is a star chart** (Ian, 29 Nov 2026). The fallen star sits at the centre. Rings going outward are acts, the act in which you can first isolate an element. Sectors are families: life (C H N O P S), earth and salts (the light metals, metalloids and halogens), working metals, precious and heavy metals, and the Starfall elements. Reading outward is progress, and the act you are in is the edge of what you know.
+
+**Every item has a makeup** (Ian, 29 Nov 2026). Every item in the pack, from a stick to a reactor, is made of elements on the chart, and its tooltip lists them. Raw materials get theirs from what they are (the ore table's minerals, wood, stone, flesh), and everything made gets the elements of what it is made from, following its recipe. Minecraft's own fantasy substances fold into the six Starfall elements, by each element's job, so no seventh element is needed:
+
+| Substance | Its makeup | Why |
+| --- | --- | --- |
+| Redstone | Cinnabar HgS carrying Fulgurium | Fulgurium is signal |
+| Glowstone, glow ink, glow berries, glow lichen | Phosphor (Ca, P) with Prismium | Prismium is light |
+| Prismarine, sea lanterns, the heart of the sea | Silica with Prismium | Light under water |
+| Blaze rods and powder, magma cream, fire charges | Sulfur with Pyrrhium | Pyrrhium is heat |
+| Ancient debris, netherite scrap | Tungsten with Pyrrhium; netherite adds gold | Fire-proof, as tungsten is heat-proof |
+| Soul sand and soil, sculk, echo shards, the Wither and its star | Resonium | Echo ore is already Resonium in sculk |
+| Enchanting, spells, scrolls, ghast tears, phantom membranes | Resonium | Resonium is the root of Arcana |
+| Slime and gels | Protein with Tensium | Tensium is elasticity |
+| Ender pearls, chorus, purpur, shulkers, end stone, the dragon | Nullium | The void; teleport draughts already take a Nullium trace |
+| Nether wart and fungi | Organic matter with sulfur | Real chemistry |
+
+An item can hold a trace of an element long before you can isolate it, as Starglass holds Resonium from Act 1 and only gives it up at Act 3. Redstone carries Fulgurium from Act 1, and an ender pearl carries Nullium from Act 8; refining them out waits for the element's act. The new squares this adds to the chart are real elements only (beryllium from emerald, magnesium and manganese from rock, chromium, titanium, tungsten, osmium and others that makeups need).
 
 **Ores are minerals.** Each ore block is a mineral, and its tooltip shows the formula. Examples are hematite Fe₂O₃, chalcopyrite CuFeS₂, cassiterite SnO₂, galena PbS, sphalerite ZnS and bauxite. The ore data pack places them. Processing is chemistry done on Create: crush, wash, roast, reduce and refine. Each step frees elements and byproducts:
 

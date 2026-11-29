@@ -25,6 +25,7 @@
     "vanity.SlotAccessor"
   ],
   "client": [
+    "ActionBarMixin",
     "CampfireFlamesMixin",
     "CampfireSmokeMixin",
     "SwingStartMixin",

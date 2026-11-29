@@ -19,6 +19,7 @@ import net.minecraft.client.CloudStatus;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.Screenshot;
 import net.minecraft.client.gui.screens.AccessibilityOnboardingScreen;
+import net.minecraft.client.gui.screens.PauseScreen;
 import net.minecraft.client.gui.screens.TitleScreen;
 import net.minecraft.commands.Commands;
 import net.minecraft.network.chat.Component;
@@ -30,6 +31,7 @@ import net.minecraft.world.level.WorldDataConfiguration;
 import net.minecraft.world.level.levelgen.WorldOptions;
 import net.minecraft.world.level.levelgen.presets.WorldPresets;
 import net.neoforged.bus.api.SubscribeEvent;
+import net.neoforged.fml.ModList;
 import net.neoforged.neoforge.client.event.ClientTickEvent;
 import net.neoforged.neoforge.client.event.RegisterClientCommandsEvent;
 
@@ -48,9 +50,13 @@ import java.util.UUID;
  * setup commands, then stops; each stop runs its commands, waits for chunks to load and render, and takes a
  * screenshot with the HUD hidden. A "survey" block expands into stops on rings around (0, 0).
  *
+ * A tour may set "hud": true to keep the HUD; a stop may set "settle": false to shoot right after its last wait.
+ * "@key <mapping name>" presses a key binding; "@close" closes any open screen.
+ *
  * Tours run in spectator mode (set it in setup) so the camera never falls or stands in grass. A command
- * "@biome <id>" flies to the nearest biome of that id. A stop may give "phases" instead of "commands". "@use"
- * right-clicks the nearest entity and "@cursor <x> <y>" moves the mouse, for shooting screens.
+ * "@biome <id>" flies to the nearest biome of that id; "@emi category|recipe <id>" opens an EMI recipe page
+ * (LensEmi) and "@close" closes it. A stop may give "phases" instead of "commands". "@use" right-clicks the nearest
+ * entity and "@cursor <x> <y>" moves the mouse, for shooting screens.
  *
  * In game: /lens tour <name>. Unattended: -Dexile.lens.autotour=<name> makes a fresh world from the title screen,
  * runs the tour, writes screenshots/lens-<name>.txt (one line per shot: file, position, biome) and quits.
@@ -74,10 +80,13 @@ final class LensClient {
     record Phase(List<String> commands, int waitTicks) {}
 
     /**
-     * A stop: its phases run in order, then a screenshot named after it (no name = no shot). With {@code settle} the
-     * shot waits for the rendered terrain to hold still first; a timed shot (something mid-motion) turns it off.
+     * A stop: its phases run in order, then a screenshot named after it (no name = no shot). {@code settle} false
+     * shoots as soon as the last wait ends instead of waiting for the terrain to hold still (for short-lived
+     * effects such as a cue that is gone in two seconds).
      */
     record Stop(String name, List<Phase> phases, boolean settle) {
+        Stop(String name, List<Phase> phases) { this(name, phases, true); }
+
         static Stop of(String name, List<String> commands, int waitTicks) {
             return of(name, commands, waitTicks, true);
         }
@@ -122,6 +131,10 @@ final class LensClient {
         if (tourName == null || mc.player == null) {
             return;
         }
+        // Another window taking focus pauses a client (and freezes the tour behind the game menu): a tour never pauses.
+        if (mc.screen instanceof PauseScreen) {
+            mc.setScreen(null);
+        }
         if (waitTicks > 0) {
             waitTicks--;
             return;
@@ -148,6 +161,7 @@ final class LensClient {
         runPhase(mc);
     }
 
+    private boolean pausedOnLostFocus = true;
     private int lastSections = -1;
     private int stableTicks;
     private int settleTicks;
@@ -226,25 +240,28 @@ final class LensClient {
             for (JsonElement e : tour.getAsJsonArray("stops")) {
                 JsonObject s = e.getAsJsonObject();
                 String stopName = s.get("name").getAsString();
-                boolean settle = !s.has("settle") || s.get("settle").getAsBoolean();
+                List<Phase> phases;
                 if (s.has("phases")) {
-                    List<Phase> phases = new ArrayList<>();
+                    phases = new ArrayList<>();
                     for (JsonElement pe : s.getAsJsonArray("phases")) {
                         JsonObject po = pe.getAsJsonObject();
                         phases.add(new Phase(strings(po.getAsJsonArray("commands")),
                                 po.has("wait_ticks") ? po.get("wait_ticks").getAsInt() : 0));
                     }
-                    stops.add(new Stop(stopName, phases, settle));
                 } else {
-                    stops.add(Stop.of(stopName, strings(s.getAsJsonArray("commands")),
-                            s.has("wait_ticks") ? s.get("wait_ticks").getAsInt() : 0, settle));
+                    phases = List.of(new Phase(strings(s.getAsJsonArray("commands")),
+                            s.has("wait_ticks") ? s.get("wait_ticks").getAsInt() : 0));
                 }
+                stops.add(new Stop(stopName, phases, !s.has("settle") || s.get("settle").getAsBoolean()));
             }
         }
         if (tour.has("survey")) {
             addSurvey(tour.getAsJsonObject("survey"));
         }
-        mc.options.hideGui = true;
+        // "hud": true keeps the HUD and in-world overlays (cues hide with the HUD) in the shots.
+        mc.options.hideGui = !(tour.has("hud") && tour.get("hud").getAsBoolean());
+        pausedOnLostFocus = mc.options.pauseOnLostFocus;
+        mc.options.pauseOnLostFocus = false;
         mc.player.getAbilities().flying = true;
         mc.player.onUpdateAbilities();
         ExileLens.LOGGER.info("Exile Lens: tour {} with {} stops", name, stops.size() - 1);
@@ -297,6 +314,7 @@ final class LensClient {
         ExileLens.LOGGER.info("Exile Lens: tour {} done, {} shots, report {}", tourName, report.size(), out);
         tourName = null;
         mc.options.hideGui = false;
+        mc.options.pauseOnLostFocus = pausedOnLostFocus;
         if (!autoTour.isEmpty()) {
             // Give the last screenshot's writer thread a moment, then quit so an unattended run ends.
             Util.backgroundExecutor().execute(() -> {
@@ -317,6 +335,18 @@ final class LensClient {
             toGround(mc, Integer.parseInt(a[0]), Float.parseFloat(a[1]), Float.parseFloat(a[2]));
             return;
         }
+        if (c.startsWith("@key ")) {
+            // "@key <mapping>": press a key binding by its name (key.exile_core.ledger), as if its key were hit.
+            String name = c.substring("@key ".length()).trim();
+            for (net.minecraft.client.KeyMapping k : mc.options.keyMappings) {
+                if (k.getName().equals(name)) net.minecraft.client.KeyMapping.click(k.getKey());
+            }
+            return;
+        }
+        if (c.startsWith("@close")) {
+            mc.setScreen(null);
+            return;
+        }
         if (c.startsWith("@biome ")) {
             gotoBiome(mc, c.substring("@biome ".length()).trim());
             return;
@@ -328,6 +358,13 @@ final class LensClient {
         if (c.startsWith("@cursor ")) {
             String[] a = c.substring("@cursor ".length()).trim().split("\\s+");
             cursor(mc, Double.parseDouble(a[0]), Double.parseDouble(a[1]));
+            return;
+        }
+        if (c.startsWith("@emi ")) {
+            // "@emi category <id>" / "@emi recipe <id>": a recipe page instead of a view (LensEmi)
+            String[] a = c.substring("@emi ".length()).trim().split("\\s+");
+            if (a.length == 2 && ModList.get().isLoaded("emi")) LensEmi.open(a[0], a[1]);
+            else ExileLens.LOGGER.warn("Exile Lens: can't run '{}' (EMI missing or bad step)", c);
             return;
         }
         mc.player.connection.sendCommand(c);
