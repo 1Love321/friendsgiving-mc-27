@@ -26,6 +26,8 @@ Warden, Wither and Ender Dragon as rungs, then four pillar dimensions) ending at
 The design source of truth is one Claude Doc, the design document: https://claude.ai/artifact/Ujt8iJHEGp1DKJyh1uttep. Its Design tab (formerly the design bible) holds order, numbers, rules and style; its What's in the pack tab (formerly the pack plan, https://claude.ai/artifact/7JJigxn1maUtEEhHH4Jtmo, now frozen) holds contents. Concept art: the Art Gallery, https://claude.ai/artifact/AeDEpHVCRMw4ndtsvEsoJ7.
 Prior work and decisions also sit in Ian's Engineering Journal (Composite), journal project `friendsgiving-mc-27`.
 
+**Moving to another Claude account?** [`docs/HANDOFF-REBUILD.md`](docs/HANDOFF-REBUILD.md) (2026-11-29) has the setup steps, all links, every rule and decision, the thread states, paste-ready project instructions and memory, and a starter prompt per workstream. The design document's 9 tabs and the project memory are archived in [`docs/handoff/`](docs/handoff/), since claude.ai artifacts don't move between accounts.
+
 ## Where things live
 
 - `mods/exile-core/`, `mods/exile-tinkers/`: our mods, each a standalone ModDevGradle 2 project (package
@@ -108,6 +110,8 @@ and lava finite. Exile Lens tours run on the Mac (survey and redwoods, seed 2027
 compiles and generates groves; the boat enum extension loads but is untested in use. The shots are being judged now. Every decision is recorded on the
 Engineering Journal page "Friendsgiving 2027 design log" (a copy is in `docs/journal/`).
 The design document is also bound as the Artificer's Compendium (`tools/encyclopedia/`, published 2026-11-28 from that day's six tabs). It must be regenerated after the skill-tree rework and cryopod intro land (#68). The Starfall Wiki (`tools/wiki/`, first published 2026-11-29) reads the same exports plus the repo's data: about 1,700 pages and 820 recipes. Vanilla sprites (#109), the ledger (#110, not merged yet) and boss portraits (#111) are still to come.
+
+Own textures for the Foundry and redwood (2026-11-29, branch `claude/project-thread-fv1hee`): until now the Foundry, forge, cryopod and Descent Gate models and the whole redwood set pointed at vanilla stand-ins (deepslate bricks, mangrove). Exile Frontier and Exile Wilderness now ship their own 16x16 textures plus LabPBR 1.3 `_n`/`_s` maps beside each block texture (normal DirectX, AO, height; smoothness, F0, porosity, emission), agreed with the shader thread. Redwood leaves stay greyscale for the existing tint. The repo's `render_type` keys were kept. Not yet seen in game. The remaining Frontier placeholders and the Keeper skin are #250; the source art lives in the art workspace on the Mac (`fg27-art/out`).
 
 ## Triage
 
