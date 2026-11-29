@@ -20,7 +20,7 @@ No third-party packages. See README.md.
 """
 from __future__ import annotations
 
-import argparse
+import argparse, io
 import base64
 import csv
 import datetime as dt
@@ -33,6 +33,7 @@ import zlib
 
 sys.path.insert(0, str(__import__('pathlib').Path(__file__).resolve().parent))
 import models as M  # noqa: E402
+import elements as E  # noqa: E402
 import zipfile
 from collections import defaultdict
 from pathlib import Path
@@ -285,6 +286,9 @@ class Wiki:
         self.quads: dict[str, list] = {}
         self.used_quads: set[str] = set()
         self.art: dict[str, str] = {}
+        self.portraits: dict[str, Path] = {}             # entity id -> picture (tools/wiki/portraits)
+        self.jar_ns: set[str] = set()                     # namespaces with assets or data in a mod jar
+        self.elements: list[dict] = []                    # chemical elements (ChemLib's data/chemlib/elements.json)
 
     # -- pages
     def page(self, key: str, **kw) -> dict:
@@ -407,15 +411,37 @@ def read_assets(roots):
                     W.tex[f"{ns}:{f.relative_to(tx).with_suffix('').as_posix()}"] = f
 
 
-def read_jar(p: Path, override: bool = False) -> None:
-    """Assets from a mod or client jar: lang, item/block models, blockstates and textures.
-    Read after the repository's own assets, so the pack's art (which replaces mods' models) wins."""
+def read_jar(p: Path | io.BytesIO, override: bool = False, name: str = "") -> None:
+    """Assets from a mod or client jar: lang, item/block models, blockstates and textures, and the jars it
+    bundles (META-INF/jarjar). Read after the repository's own assets, so the pack's art (which replaces
+    mods' models) wins."""
     try:
         z = zipfile.ZipFile(p)
     except (zipfile.BadZipFile, OSError) as e:
-        WARN.append(f"{p.name}: {e}")
+        WARN.append(f"{name or getattr(p, 'name', p)}: {e}")
         return
     for n in z.namelist():
+        ns_hit = re.match(r"(?:assets|data)/([a-z0-9_.-]+)/", n)
+        if ns_hit:
+            W.jar_ns.add(ns_hit.group(1))
+        if n.startswith("META-INF/jarjar/") and n.endswith(".jar"):
+            read_jar(io.BytesIO(z.read(n)), override, n)
+            continue
+        if re.fullmatch(r"data/[a-z0-9_.-]+/elements\.json", n) and not W.elements:  # for the periodic table
+            try:
+                W.elements = json.loads(z.read(n)).get("elements", [])
+            except (ValueError, AttributeError):
+                pass
+            continue
+        t = re.match(r"data/([a-z0-9_.-]+)/tags/fluids?/(.+)\.json$", n)
+        if t:  # fluid tags (c:crude_oil) live in the mods that add the fluids
+            try:
+                vals = json.loads(z.read(n)).get("values", [])
+            except ValueError:
+                vals = []
+            ids = (v.get("id") if isinstance(v, dict) else v for v in vals)
+            W.tags[f"fluid:{t.group(1)}:{t.group(2)}"].update(i for i in ids if isinstance(i, str))
+            continue
         g = re.match(r"assets/([a-z0-9_.-]+)/(?:geo|geckolib/models)/(.+?)(?:\.geo)?\.json$", n)
         if g:
             try:
@@ -478,6 +504,32 @@ def read_art_packs() -> int:
         else:
             WARN.append(f"art pack {rel} missing")
     return n
+
+
+def read_portraits() -> int:
+    """tools/wiki/portraits/<ns>/<entity>.png: a picture of a mob or boss drawn by code (a render, an in-game
+    shot), used as its icon ahead of anything guessed. Dropping a file in is enough; no code or config."""
+    for f in sorted((HERE / "portraits").glob("*/*.png")):
+        W.portraits[f"{f.parent.name}:{f.stem}"] = f
+    return len(W.portraits)
+
+
+def look_sprite(rid: str):
+    """wiki.json -> looks: how a code-drawn entity appears in game, for entities with no model or portrait.
+    {"like": "blaze"} draws a vanilla mob's model (its own texture, or "texture"); {"item": id} an item's sprite;
+    {"texture": key} one texture as a flat icon; {"face": key} the face of a player-style skin."""
+    lk = CONF.get("looks", {}).get(rid)
+    if not lk:
+        return None
+    if lk.get("like"):
+        return bedrock_sprite(lk["like"], lk.get("texture") or f"minecraft:entity/{lk['like']}")
+    if lk.get("item"):
+        return sprite_for(lk["item"])
+    if lk.get("texture"):
+        return {"i": lk["texture"]} if lk["texture"] in W.tex else None
+    if lk.get("face"):
+        return {"f": lk["face"]} if lk["face"] in W.tex else None
+    return None
 
 
 def read_jars(path: str | None) -> int:
@@ -576,19 +628,25 @@ MOB_ALIAS = {"wandering_trader": "villager", "illusioner": "evoker", "mule": "ho
              "mooshroom": "cow", "magma_cube": "slime", "elder_guardian": "guardian", "zoglin": "hoglin"}
 
 
+def bedrock_sprite(model: str, tex: str):
+    """A vanilla mob's Bedrock geometry (read_bedrock) drawn with a texture; None when either is missing."""
+    geo = f"minecraft:bedrock/{model}"
+    if geo not in W.geo or tex not in W.tex:
+        return None
+    key = f"geo:{geo}@{tex}"
+    if key not in W.quads:
+        W.quads[key] = M.geo_quads(W.geo[geo], tex, png_size(W.tex[tex]))
+    return {"q": key} if W.quads[key] else None
+
+
 def geo_sprite(ns: str, pth: str, kind: str = "block"):
     """A GeckoLib model (code-drawn machines, mobs): the geo file named like the id, with its texture."""
     names = {pth, re.sub(r"_block$", "", pth), pth + "_block"}
     if ns == "minecraft" and pth in MOB_ALIAS:
-        alias = MOB_ALIAS[pth]
-        geo = f"minecraft:bedrock/{alias}"
         tex = next((k for k in sorted(W.tex, key=len) if k.startswith("minecraft:entity/") and k.rsplit("/", 1)[-1] == pth), None)
-        if geo in W.geo and tex:
-            key = f"geo:{geo}@{pth}"
-            if key not in W.quads:
-                W.quads[key] = M.geo_quads(W.geo[geo], tex, png_size(W.tex[tex]))
-            if W.quads[key]:
-                return {"q": key}
+        sp = tex and bedrock_sprite(MOB_ALIAS[pth], tex)
+        if sp:
+            return sp
     geo = next((k for k in sorted(W.geo, key=len) if ns_of(k) == ns and path_of(k).rsplit("/", 1)[-1] in names), None)
     if not geo:
         return None
@@ -655,7 +713,15 @@ def sprite_for(rid: str):
             return {"i": cand} if ":item/" in cand else {"b": [cand, cand]}
     if ns == "minecraft" and f"minecraft:item/{pth}" in W.tex:
         return {"i": f"minecraft:item/{pth}"}
-    return blockstate_sprite(rid) or geo_sprite(ns, pth) or fluid_sprite(rid) or guess_sprite(ns, pth)
+    return (blockstate_sprite(rid) or geo_sprite(ns, pth) or fluid_sprite(rid) or effect_sprite(rid)
+            or guess_sprite(ns, pth))
+
+
+def effect_sprite(rid: str):
+    """A status effect (effect:<ns>:<name>, or a bare id that names one): its icon from textures/mob_effect."""
+    rid = rid[7:] if rid.startswith("effect:") else rid
+    t = f"{ns_of(rid)}:mob_effect/{path_of(rid)}"
+    return {"i": t} if t in W.tex else None
 
 
 def blockstate_sprite(rid: str):
@@ -696,6 +762,10 @@ def fluid_sprite(rid: str):
     """Fluids (fluid:<ns>:<name>, <ns>:still_<name>_block, <ns>:<name>): the bucket, else the still texture."""
     if rid.startswith("fluid:"):
         rid = rid[6:]
+    for m in tag_members(rid, "fluid"):  # a fluid tag (c:crude_oil): the first member that has a sprite
+        sp = m != rid and fluid_sprite(m)
+        if sp:
+            return sp
     ns, pth = ns_of(rid), path_of(rid)
     name = re.sub(r"^(still_|flowing_)|(_block|_still|_flowing|_fluid)$", "", pth)
     name = re.sub(r"_block$", "", name)
@@ -786,7 +856,7 @@ def read_tags(roots):
         if not d.is_dir():
             continue
         for nsd in d.iterdir():
-            for reg in ("item", "block", "entity_type", "items", "blocks"):
+            for reg in ("item", "block", "entity_type", "fluid", "items", "blocks"):
                 td = nsd / "tags" / reg
                 if not td.is_dir():
                     continue
@@ -796,6 +866,10 @@ def read_tags(roots):
                     tag = f"{nsd.name}:{f.relative_to(td).with_suffix('').as_posix()}"
                     for v in j.get("values", []):
                         if isinstance(v, dict):
+                            # an optional entry holds a place for an item that may not exist (yet): skip it unless it does
+                            oid = full(str(v.get("id", "")))
+                            if v.get("required") is False and kind in ("item", "block") and not oid.startswith("#") and (W.jar_ns or ns_of(oid).startswith("exile")) and not registered(oid):
+                                continue
                             v = v.get("id")
                         if isinstance(v, str):
                             W.tags[f"{kind}:{tag}"].add(v)
@@ -1694,9 +1768,19 @@ def read_lang_entries():
 
 REMOVED: list[dict] = []
 REMOVE_CHANGES = {"cut", "hide", "merge"}
+# id prefixes that name no mod: tags, fluid and effect pseudo-ids, the loaders' shared namespaces
+PSEUDO_NS = {"minecraft", "c", "fluid", "effect", "neoforge", "forge", "tag", ""}
 
 
 HAVE_LEDGER = False
+
+
+def registered(rid: str) -> bool:
+    """Whether an id is a real item or block: every registered one ships an item model or a blockstate.
+    Status effects named by a bare id count too (their icon is textures/mob_effect)."""
+    ns, pth = ns_of(rid), path_of(rid)
+    return (f"{ns}:item/{pth}" in W.models or f"{ns}:block/{pth}" in W.models or f"{ns}:{pth}" in W.blockstates
+            or f"{ns}:item/{pth}" in W.tex or f"{ns}:mob_effect/{pth}" in W.tex)
 
 
 def drop_removed():
@@ -1714,7 +1798,17 @@ def drop_removed():
                 gone.add(p["id"])
             del W.pages[key]
             continue
-        if p.get("cut") or ch in REMOVE_CHANGES or (p.get("id") in hidden and p["k"] not in ("mod",)):
+        # its mod left the manifest (or never joined) and the ledger row outlived it; only plain ns:path ids
+        # name a mod (enchantment:, dimension:, fluid: ... are the wiki's own prefixes)
+        absent = (W.jar_ns and not ours and p["k"] in ("item", "block", "mob", "boss", "food") and re.fullmatch(r"[a-z0-9_.-]+:[a-z0-9_/.-]+", p.get("id") or "")
+                  and ns not in W.jar_ns and ns not in PSEUDO_NS)
+        if absent and ch not in REMOVE_CHANGES:
+            ch = "not in pack"
+        phantom = (W.jar_ns and not ours and not absent and ns != "minecraft" and p["k"] in ("item", "block") and ch not in REMOVE_CHANGES
+                   and re.fullmatch(r"[a-z0-9_.-]+:[a-z0-9_/.-]+", p.get("id") or "") and not registered(p["id"]))
+        if phantom:
+            ch, absent = "not an item", True  # a ledger row for a lang string, loot table or structure name
+        if absent or p.get("cut") or ch in REMOVE_CHANGES or (p.get("id") in hidden and p["k"] not in ("mod",)):
             if p["k"] in ("mod", "act", "skill", "perk"):
                 continue
             led = p.get("led") or {}
@@ -1756,7 +1850,8 @@ def removed_html() -> str:
         rows.append(f"<tr><td>{esc(r['t'])}<div class='sub'><code>{esc(r['id'])}</code></div></td><td>{esc(mod_name(r['m']))}</td><td>{esc(r['ch'])}</td><td>{byh}</td><td>{esc(r['notes'])}</td></tr>")
     return (f"<p>{len(REMOVED)} entries from the pack's mods are cut, hidden or merged by the progression ledger, so they have no page. "
             "Each row says what does the job instead. <b>cut</b>: removed from play. <b>hide</b>: still exists for another mod or a structure, but has no recipe and is hidden. "
-            "<b>merge</b>: unified into another item.</p>"
+            "<b>merge</b>: unified into another item. <b>not in pack</b>: the ledger still lists it, but its mod is not installed. "
+            "<b>not an item</b>: the ledger row names a lang string, loot table or structure, not something you can hold.</p>"
             f"<div class='tw'><table class='wt'><thead><tr><th>Entry</th><th>Mod</th><th>Change</th><th>Replaced by</th><th>Notes</th></tr></thead><tbody>{''.join(rows)}</tbody></table></div>")
 
 
@@ -2123,6 +2218,10 @@ def finalize(doc: Doc, vanilla_ok: bool):
     add_lang_sections()
     # Every page gets a mod, a sprite, categories and an infobox header.
     for p in W.pages.values():
+        if p.get("id") and full(p["id"]) in W.portraits:
+            p["s"] = {"p": full(p["id"])}
+        if p.get("id") and not p.get("s"):
+            p["s"] = look_sprite(full(p["id"]))
         if p.get("id") and not p.get("s") and p["k"] not in ("mob", "boss"):
             p["s"] = sprite_for(p["id"])
         if p["k"] in ("mob", "boss") and p.get("id") and not p.get("s"):
@@ -2142,6 +2241,8 @@ def finalize(doc: Doc, vanilla_ok: bool):
                                and not re.search(r"(_eyes|_glow|emissive|overlay|_saddle|_armor|_collar|_e$|spawn_egg|_icon)", k)), key=lambda k: ("entity/" not in k, len(k), k))
                 if hits:
                     p["s"] = {"e": hits[0]}
+        if p["k"] in ("mob", "boss") and p.get("id") and not p.get("s"):
+            p["s"] = sprite_for(full(p["id"]) + "_spawn_egg")  # drawn by code alone: the egg, as the inventory shows it
         if p["k"] == "biome" and not p.get("s"):
             n = (p.get("id") or p["t"]).lower()
             ground = next((t for k, t in (("nether", "netherrack"), ("end", "end_stone"), ("twilight", "podzol_top"),
@@ -2465,6 +2566,9 @@ def guides(doc: Doc) -> list[dict]:
             body.append(f"<h2>{esc(heading)}</h2>" + md_block(sec))
         out.append({"s": g["slug"], "t": g["title"], "k": "guide", "blurb": g.get("blurb", ""), "gen": g.get("generated"),
                     "html": "\n".join(body)})
+    if W.elements:
+        out.append({"s": "periodic-table", "t": "Periodic table", "k": "guide", "gen": "elements", "html": "",
+                    "blurb": "Every element: which the pack uses, from which act, and its page"})
     out.append({"s": "removed-content", "t": "Removed content", "k": "guide", "blurb": "What the pack cuts, hides or merges, and what replaces each",
                 "html": resolve_tokens(removed_html())})
     fam_dir = LEDGER_ROOT / "docs/progression/families"
@@ -2498,6 +2602,32 @@ def git_rev() -> str:
         return ""
 
 
+def element_table(pages: list[dict]) -> list[dict]:
+    """The periodic table's cells: each element links to its material page (every form of it), else its own
+    item (chemlib:<name>), else a page of that name that is an item, block or fluid."""
+    by_title: dict[str, list[dict]] = defaultdict(list)
+    for p in pages:
+        by_title[p["t"].lower()].append(p)
+    by_id = {p["id"]: p for p in pages if p.get("id")}
+
+    def find(name: str):
+        cands = by_title.get(name.lower(), [])
+        p = (next((q for q in cands if q["k"] == "material"), None) or by_id.get("chemlib:" + name.lower().replace(" ", "_"))
+             or next((q for q in cands if q["k"] in ("item", "block", "ingredient")), None))
+        return (p["s"], p.get("a")) if p else ("", None)
+    return E.table(W.elements, find)
+
+
+def page_shell() -> str:
+    """dist/index.html: template.html with web/*.css inlined and web/*.js (in name order) joined inside one
+    strict IIFE, so the site stays one page plus its data files."""
+    web = HERE / "web"
+    css = "\n".join(f.read_text(encoding="utf-8") for f in sorted(web.glob("*.css")))
+    js = "\n".join(f.read_text(encoding="utf-8") for f in sorted(web.glob("*.js")))
+    shell = (HERE / "template.html").read_text(encoding="utf-8")
+    return shell.replace("/*__CSS__*/", css).replace("/*__JS__*/", f'(() => {{\n"use strict";\n{js}}})();')
+
+
 def main() -> int:
     ap = argparse.ArgumentParser()
     ap.add_argument("--check", action="store_true")
@@ -2516,6 +2646,7 @@ def main() -> int:
         ALL_ROOTS.append(("exile-progression", extra))
     read_assets(ALL_ROOTS)
     read_art_packs()
+    read_portraits()
     read_vanilla(a.vanilla)
     read_jars(a.jars or (str(HERE / '.jars') if (HERE / '.jars').is_dir() else None))
     read_bedrock(Path(a.jars or HERE / '.jars') / 'bedrock')
@@ -2538,6 +2669,7 @@ def main() -> int:
     finalize(doc, bool(a.vanilla))
     data = export()
     data["guides"] = guides(doc)
+    data["elements"] = element_table(data["pages"])
     data["meta"] = {"title": CONF["title"], "tagline": CONF["tagline"], "built": dt.datetime.now(dt.timezone.utc).strftime("%Y-%m-%d %H:%M UTC"),
                     "rev": git_rev(), "ledger_rows": n_ledger, "design_doc": CONF["design_doc"], "compendium": CONF["compendium"],
                     "gallery": CONF["gallery"], "vanilla": bool(a.vanilla)}
@@ -2546,6 +2678,7 @@ def main() -> int:
         if W.quads.get(k):
             sprites["q:" + k] = W.quads[k]
     sprites.update({"art:" + k: v for k, v in W.art.items()})
+    sprites.update({"portrait:" + k: data_uri(f) for k, f in W.portraits.items()})
     data["meta"]["sprites"] = len(sprites)
 
     counts = defaultdict(int)
@@ -2567,7 +2700,7 @@ def main() -> int:
     (dist / "data" / "wiki.json").write_text(wj, encoding="utf-8")
     (dist / "data" / "sprites.json").write_text(json.dumps(tex_part, separators=(",", ":")), encoding="utf-8")
     (dist / "data" / "models.json").write_text(json.dumps({k: v for k, v in sprites.items() if k.startswith("q:")}, separators=(",", ":")), encoding="utf-8")
-    shell = (HERE / "template.html").read_text(encoding="utf-8")
+    shell = page_shell()
     (dist / "index.html").write_text(shell.replace("/*__INLINE__*/", ""), encoding="utf-8")
     if a.inline:
         inline = f"window.__WIKI__={wj.replace('</', '<\\/')};window.__SPRITES__={sj};"

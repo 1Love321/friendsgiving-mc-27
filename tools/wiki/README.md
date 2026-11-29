@@ -21,7 +21,13 @@ A Terraria-wiki-style site for the Friendsgiving 2027 pack: a page per item, blo
 | `pack/mods/*.pw.toml` | A page per third-party mod in the manifest |
 | `wiki.json` → `art` | Approved concept art from the Art Gallery, shown in infoboxes |
 | `wiki.json` → `art_packs` (`tools/wiki/art/pixellab-art.zip`) | The art pipeline's finished PixelLab art (fg27-art `out/S5`, `out/S4/*/assets`, resource-pack layout). It replaces placeholder models and textures, the repo's own included. Refresh with `python3 tools/wiki/sync_art.py` on the Mac (reads `~/Documents/Projects/fg27-art/out`, writes the zip only when the art changed), then commit |
-| Minecraft 1.21.1 client jar and the pack's mod jars (`fetch_jars.py` → `tools/wiki/.jars`, gitignored) | Vanilla and third-party names, models and textures, so every item, block and mob shows its real sprite |
+| Minecraft 1.21.1 client jar and the pack's mod jars (`fetch_jars.py` → `tools/wiki/.jars`, gitignored), and the jars they bundle (`META-INF/jarjar`) | Vanilla and third-party names, models and textures, so every item, block and mob shows its real sprite; fluid tags (`c:crude_oil` draws a member fluid); which mods are installed; ChemLib's `data/chemlib/elements.json` for the periodic table |
+| `tools/wiki/portraits/<ns>/<entity>.png` | A picture of a mob or boss drawn by code (a render, an in-game shot): its icon, ahead of anything guessed. Dropping a file in is enough. The Foundry Keeper, Tolling Ring and Loose Bell come from the art pipeline's previews (fg27-art `out/05b/preview/*_three_quarter.png`, cut to 128 px on a clear background) |
+| `wiki.json` → `looks` | How a code-drawn entity looks in game when it has no model or portrait: `{like: <vanilla mob>, texture?}` draws a vanilla Bedrock model with a texture (Twilight Forest's boar is a pig with `wildboar.png`), `{item: id}` an item's sprite (projectiles, the Gale Orrery's clock), `{texture: key}` a flat texture, `{face: key}` a skin's face. Also fixes ledger ids that name a vanilla thing loosely (`minecraft:scute`). Keep it in step with the mods' renderers |
+
+Mobs with no model, portrait or look show their spawn egg, as the inventory does.
+
+With the mod jars read, two more kinds of ledger row get no page and are listed on "Removed content": **not in pack** (a third-party namespace no installed jar has, e.g. Create Aeronautics after #203) and **not an item** (a third-party id with no item model, block model or blockstate: a lang string, loot table or misspelt id). Optional tag entries (`"required": false`) that name an unregistered item are skipped, so placeholder ids such as `exile_core:cordage` make no page.
 
 With the ledger present, only progression content gets a page: a third-party item, block, mob or food needs a ledger row (Exile mods and design content always count). Variants of one thing share a page with a Variants table: ids that differ by variant words (colours, woods, orientations, states), by one material or family word across four or more siblings (`budding_<ore>`), or that share their first two words across four or more ids. Material forms (ingots, dusts, ores) keep their own pages.
 
@@ -41,6 +47,8 @@ python3 tools/wiki/build.py --ledger-root ../other-checkout   # read the ledger 
 ```
 
 Python 3.12+, no packages. `dist/` is gitignored.
+
+The page is `template.html` (markup) plus `web/*.css` and `web/*.js`; `build.py` inlines them into `dist/index.html`, joining the scripts in name order inside one strict IIFE, so each file is a plain script body and the site stays one page plus its data. `elements.py` lays out the periodic table from atomic numbers (`python3 tools/wiki/elements.py` self-checks it).
 
 ## Publish
 
