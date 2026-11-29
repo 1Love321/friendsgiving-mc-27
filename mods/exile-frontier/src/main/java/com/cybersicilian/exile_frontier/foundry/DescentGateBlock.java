@@ -42,10 +42,8 @@ public class DescentGateBlock extends Block {
         FoundryData town = FoundryData.get(here.getServer());
         if (down) {
             if (!town.hasFlag(FoundryKeeperEntity.FLAG)) {
-                if (player instanceof net.minecraft.server.level.ServerPlayer sp) {
-                    Cue.no(sp, pos);
-                    com.cybersicilian.exile_core.hints.ExileHints.fire(sp, "exile_frontier:sealed", "descent");
-                }
+                Cue.no(sp, pos);
+                com.cybersicilian.exile_core.hints.ExileHints.fire(sp, "exile_frontier:sealed", "descent");
                 level.playSound(null, pos, SoundEvents.IRON_TRAPDOOR_CLOSE, SoundSource.BLOCKS, 1.0F, 0.6F);
                 return InteractionResult.CONSUME;
             }
