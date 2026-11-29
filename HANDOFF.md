@@ -57,7 +57,7 @@ Prior work and decisions also sit in Ian's Engineering Journal (Composite), jour
 
 ## Current state
 
-Crucible copper verification ([#288](https://github.com/cybersicilian/friendsgiving-mc-27/issues/288)): the pinned Neo Tinkers jar includes `tconstruct:molten_copper` in `#c:molten_copper` via its nested tag. `CrucibleGameTest` exercises melting two raw copper, pouring and opening a copper pick head with `-PwithTinkers`; the first integration run passed this test with Tinkers loaded; the overall suite failed two existing family-validation tests. A hands-on client check remains in #288.
+Crucible copper verification ([#288](https://github.com/cybersicilian/friendsgiving-mc-27/issues/288)): the pinned Neo Tinkers jar includes `tconstruct:molten_copper` in `#c:molten_copper` via its nested tag. `CrucibleGameTest` exercises melting two raw copper, pouring and opening a copper pick head with `-PwithTinkers`; two integration runs passed this test with Tinkers loaded; the overall suite failed two existing family-validation tests, plus an arrow-turret test on the rerun. A hands-on client check remains in #288.
 
 Weather, disasters and relief (2026-11-29, `main` via `claude/weather` and `claude/weather-relief`; #480, #510, #511): Weather, Storms & Tornadoes drives Core's `world/weather/Sky`; vanilla's per-block rain asks it (#481). Fire, flood and funnels hurt towns, post relief asks, and relief raises regard (#482, Legends `relief/`). Nothing seen in a client. Detail: [docs/weather.md](docs/weather.md).
 
@@ -116,7 +116,6 @@ Industry weave (2026-11-29, `main`, uncommitted at writing): detail moved to [do
 
 Magic (2026-11-29, `main`, uncommitted at writing): the pack's magic is now *The Resonant Art*, one system across Iron's Spells, Ars Nouveau 5.13.5, Botania (1.21.1-457-SNAPSHOT, upstream's beta port) and Neo Vitae 1.1.54 (Blood Magic's 1.21.1 rewrite). Mana pools, Source jars and the altar have Liquid Resonance faces for Create pipes (2026-11-29, #384 closed); Ars' Source costs return in [#509](https://github.com/cybersicilian/friendsgiving-mc-27/issues/509). Detail: [docs/handoff/pack-state.md](docs/handoff/pack-state.md).
 
-
 Exile Core world systems (#16, 2026-11-29): Detail: [docs/handoff/pack-state.md](docs/handoff/pack-state.md).
 
 Materials (#52, partial, branch `claude/materials-table`): the design metal/ore rows, heat and process descriptions are recorded in `datapacks/exile-progression/data/exile_core/exile/materials/materials.json`. Detail: [docs/handoff/pack-state.md](docs/handoff/pack-state.md).
@@ -138,7 +137,6 @@ Progression ledger (PR #113, 2026-11-29): Detail: [docs/handoff/pack-state.md](d
 #37 partial on `claude/broken-not-gone`: Detail: [docs/handoff/pack-state.md](docs/handoff/pack-state.md).
 
 The Tinkers slice is recorded in the 2026-11-28 delta below.
-
 
 Block art in vanilla style (2026-11-29, branch `claude/block-art-style`, #297): Detail: [docs/handoff/pack-state.md](docs/handoff/pack-state.md).
 
@@ -173,11 +171,11 @@ Exile Frontier (2026-11-29; detail in [docs/handoff/frontier.md](docs/handoff/fr
 - Agents: [#460](https://github.com/cybersicilian/friendsgiving-mc-27/issues/460) small (client): ammo and bullet slot checks (slots and icons, Tinkers bow and crossbow, Iron's Arms and Gunsmithing reloads once the guns merge, pickups with a full bag, growth after a relog); Ian has two calls on it. Done when every box is ticked.
 - Agents: [#405](https://github.com/cybersicilian/friendsgiving-mc-27/issues/405) small: boot the pack server, tag any `unsorted` row in `logs/exile-power.tsv`, then the client checks on the issue; done when every box is ticked or split off.
 
-- The rest of the ranked list (in flight, client checks, Ian's calls): [docs/handoff/triage-backlog.md](docs/handoff/triage-backlog.md).
+The rest of the ranked list (in flight, client checks, Ian's calls): [docs/handoff/triage-backlog.md](docs/handoff/triage-backlog.md).
 
 Agents:
 - #77 then #78, #82, #83, #85, #87 (review and merge, Ian): the Exile Core slices; done when merged and a dev client plays each system once.
-- The rest of the agents' backlog: [docs/handoff/triage-backlog.md](docs/handoff/triage-backlog.md).
+The rest of the agents' backlog: [docs/handoff/triage-backlog.md](docs/handoff/triage-backlog.md).
 
 Human (Ian):
 - #3 small: make the Prism instance and register it in Modlab.
@@ -210,7 +208,7 @@ the pack ships as a packwiz export (`cd pack && packwiz modrinth export`). Serve
 - [#485](https://github.com/cybersicilian/friendsgiving-mc-27/issues/485) Named geography: in-game check, Tectonic trace cost, map drawing, one naming table, fords for #131.
 - [#452](https://github.com/cybersicilian/friendsgiving-mc-27/issues/452): townsfolk and merchants, first look in a client. [#453](https://github.com/cybersicilian/friendsgiving-mc-27/issues/453): village biome accents on outfits. [#454](https://github.com/cybersicilian/friendsgiving-mc-27/issues/454): specialists' personal names.
 - [#131](https://github.com/cybersicilian/friendsgiving-mc-27/issues/131): settlements rework (steadings, hamlets, hubs; siting, paths to hubs). [#469](https://github.com/cybersicilian/friendsgiving-mc-27/issues/469): hubs grow on their own (repair derelicts, then build on plots).
-- Leads (quests): issues and detail in [docs/handoff/open-issues.md](docs/handoff/open-issues.md).
+Leads (quests): issues and detail in [docs/handoff/open-issues.md](docs/handoff/open-issues.md).
 - [#451](https://github.com/cybersicilian/friendsgiving-mc-27/issues/451): Ian's verdicts on the late-game holes wave (docs/inspiration/2026-11-29-late-game-holes.md).
 
 - [#447](https://github.com/cybersicilian/friendsgiving-mc-27/issues/447) Industrial weave (detail in [docs/handoff/open-issues.md](docs/handoff/open-issues.md)).
@@ -333,7 +331,6 @@ the pack ships as a packwiz export (`cd pack && packwiz modrinth export`). Serve
 - [#236](https://github.com/cybersicilian/friendsgiving-mc-27/issues/236): bestiary pages for the Legends shade, peddler and wayfarer.
 - [#17](https://github.com/cybersicilian/friendsgiving-mc-27/issues/17): keep future registries, value tables and Ledger objectives data-driven; later implement and validate drop-in generated content against the design bible.
 
-
 - The toolchain builds on Ian's Mac (#2 closed). The cloud cannot reach maven.neoforged.net, so compile through the Mac session. The template's versions come from the official MDK-1.21.1-ModDevGradle; Gradle wrapper is 9.2.1.
 - Included builds share the root Gradle and root `gradle.properties`; each mod's own `gradle.properties` sets its versions and mod metadata.
 - The cloud container and the device VM cannot reach Modrinth or CurseForge. Resolve Modrinth versions through the Mac's built-in browser (API fetch) or on the Mac; CurseForge only through packwiz on the Mac.
@@ -375,7 +372,6 @@ More GameTest gotchas, from #9:
 ## Deltas
 
 <!-- composite:deltas · newest first; Composite rewrites this block on every merge (ej handoff merge / merge_handoff) -->
-- _Older hand-offs, a line each; `ej handoff log` has them whole:_
 - **2026-11-29 12:49 MST** · codex-mcp-client · `h-9b2092` — Verified pinned Neo Tinkers tags include molten copper and added an opt-in crucible-to-pick-head GameTest. **Next:** #288: exercise the interaction by hand in a Tinkers-loaded dev client; integration suite has unrelated family validation failures.
 <!-- /composite:deltas -->
 
