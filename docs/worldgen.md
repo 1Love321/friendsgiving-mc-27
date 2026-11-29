@@ -60,7 +60,11 @@ with its own structure and terrain adaptation, and this pack keeps other structu
 (#42). Frontier places the Foundry in code on first server start and owns the exclusion in code too: a hook skips
 structure starts within 32 chunks of the origin, with the tag `exile_frontier:allowed_near_foundry` for exceptions. The Foundry itself is a labyrinth about 115 by 115
 blocks (x and z from -57 to 57, y 24 down to the Descent chamber at -28) that Frontier overwrites solid and carves, so
-ores and caves inside that box are simply replaced; the ore pack places nothing special there.
+ores and caves inside that box are simply replaced; the ore pack places nothing special there. The Wake Hall's door
+must open onto grass and trees (the first binding is plant fibre): when fewer than 12 fibre plants or 3 trunks stand
+within 32 blocks, Frontier raises a turf pad with grass, ferns and four young trees in front of it (`WakeGrove`, #213).
+The Nether landing under the Foundry is built a few seconds after first start, once its chunks have generated under
+a ticket, never on the start-up tick (#424).
 
 **Biomes.** Terralith over Tectonic, plus Frontier's three, the redwood grove, and Wilderness's three Wake biomes
 (Sedgemere, Chalk Downs, Hazel Coppice; built 2026-11-29, `tools/gen_wake.py`). The other ten candidates of our own are

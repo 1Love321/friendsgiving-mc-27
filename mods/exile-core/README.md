@@ -151,6 +151,25 @@ watering a field costs water. Only crops on farmland count; cactus, cane and sap
 - `FieldWaterGameTest` (batch `field_water`) paints its plot desert or plains with `FillBiomeCommand.fill` and paints
   the old biome back before it ends.
 
+## Clean room ([#450](https://github.com/cybersicilian/friendsgiving-mc-27/issues/450), part of #447)
+
+`world/CleanRooms`, rule `libs/exile-rules` `CleanRoom` (`CleanRoomTest`). Precision parts
+(`#exile_core:clean_room_products`: AE2's logic, calculation and engineering processors; CelesTech's implants) are
+made only in a room the one room scanner judges clean. Three tests, in build order, named by `/exile scanroom`:
+
+- **Sealed:** enclosed, with at most 2 doors (an airlock).
+- **Filtered:** one air filter per 64 open blocks, at least one. A filter is Create's encased fan built into the
+  shell, or furniture with the `cleanroom` room hint inside (none yet). A fan is not a furniture row because the
+  scanner walks through furniture, so a fan in a wall would open the room.
+- **Surfaces:** no crops, and 80% of the shell (filters aside) concrete, glass, plastic, sheet metal or iron and
+  steel blocks (block path globs).
+
+Numbers, materials and the ghost each failed test shows are data: `exile/clean_room/clean_room.json`. AE2's inscriber
+(`mixin/compat/ae2/InscriberCleanRoomMixin`, by class name, applied only with AE2) gets no task for a product outside
+a clean room; the players within 8 blocks get `Cue.want` with the ghost of what the room lacks (an iron door, a fan,
+white concrete), at most once per 100 ticks, the verdict's cache life. An inscriber that went idle wakes on its next
+inventory change. CelesTech's implant table is not hooked yet. No judge call: the tests are exact.
+
 ## Vanity (2026-11-29)
 
 Cosmetic slots in the survival inventory. Four vanity places (head, chest, legs, feet) mirror the armour column to
@@ -173,6 +192,34 @@ What sits in a vanity place is drawn instead of the armour under it and gives no
   and only cloaks go on the back, and a banner plus cordage makes a cloak of its design.
 - Not checked in a client yet: the slot frames, the cloak's look (pattern side and mirroring), and how other players
   see it.
+
+## See-through portals ([#48](https://github.com/cybersicilian/friendsgiving-mc-27/issues/48))
+
+Every way into another dimension is a seamless, see-through Immersive Portals doorway: you see the far side and walk
+or fall through with no loading screen. Without Immersive Portals each keeps its old teleport.
+
+| Way in | Where | How |
+|---|---|---|
+| The Descent (Overworld to Nether) | Exile Frontier `foundry/DescentDrop` | Opening the gate after the Keeper falls breaks the dais into a 3x3 floor portal; you drop out of the Nether sky onto the landing, unhurt. The Ascent gate is still a teleport. |
+| The Twilight Forest pool | `compat/twilight/TwilightPools` (`mixin/TwilightPortalLitMixin`) | When Twilight Forest lights a pool, its own teleporter places (or finds) the far pool, then both become holes under a floor portal at the water line, turned over: look in and see the far side's sky, drop in and come up out of the far pool, and `/exile hop` lands you on the grass rim. The far pool takes the near one's outline (mirrored north-south). Twilight Forest's per-player lock (`portalUnlockedByAdvancement`, the Keeper's in this pack) is a `PortalGates` gate. |
+| The End portal | `pack/config/immersive_portals.json` | Immersive Portals' own `endPortalMode: normal`: the lit frame looks down on the End; you fall from above the main island with slow falling. |
+| Nether portals | Exile Frontier `world/NetherPortalLockout` | Never light (`netherPortalMode` stays `vanilla` so the lockout's event still fires). |
+
+- API: `compat/portals/SeeThroughPortals` (`get()` is empty without a portal mod; `open(Link)` returns the portal ids,
+  `close` removes one and its way back). A `Link` is a `Face` (a rectangle, or a set of floor cells), a destination, a
+  `Turn` (`NONE`, or `FLIP` to come up out of a floor), both ways or one, a tag and commands run on each arrival. Only
+  `ImmersivePortalsBridge` names Immersive Portals' classes.
+- `PortalGates.gate(tag, player -> ...)`: who may cross a tagged portal, checked on the server through
+  `mixin/PortalGateMixin` (a refused player is sent back; creative and spectators always pass).
+- `PortalHop` (`/exile hop`, permission 2): throws the executing entity up and onto the nearest ground with two clear
+  blocks above, within 6 blocks.
+- Builds against Immersive Portals 6.0.7 from Modrinth; the pack ships the Sodium/Iris/DH compat fork of 6.0.7 (#425),
+  whose portal classes are identical.
+- Checks: Frontier's `DescentDropGameTest` (`./gradlew :exile-frontier:runGameTestServer -PwithImmersivePortals`); the
+  Lens tour `mods/exile-lens/tours/portals.json` lights a Twilight pool in the full pack and drops through it.
+- Limits: a converted pool is permanent (breaking its rim doesn't close it); a refused player briefly sees the far
+  side before the server sends them back; two pools lit near each other share Twilight Forest's placement and may meet
+  at nearby far pools.
 
 ## Broken gear (issue #37, partial)
 
@@ -237,3 +284,18 @@ spreaders), so a pump loop can never make or lose Resonance.
   Modonomicon, Create, Create Dragons Plus and CEI); without it these pass as skipped, and the congruency audit fails
   on the magic mods' blocks by design with it. The transfers use `FluidUtil.tryFluidTransfer` between the tank's and
   the vessel's capabilities, the capability a Create pump uses; a powered pipe run is checked in the pack.
+
+## EMI pages for hands-on verbs ([#253](https://github.com/cybersicilian/friendsgiving-mc-27/issues/253))
+
+Every hands-on process gets an EMI page in `compat/emi`, so a player can look up a verb the way they look up a
+recipe. The pattern for a new system:
+
+- Extend `ExileEmi.Page` (it draws the paper; you draw the rest with `ExileEmi`'s ink, slot and block-top helpers).
+- Read the numbers from the system's own data table, never copies of them, so the page follows a datapack change.
+- Add the page from the matching section of `ExileEmiPlugin` (or a new `category`), with the block or tool as the
+  workstation or catalyst, and its text under `exile_core.emi.*` in `en_us.json`.
+- Return `false` from `supportsRecipeTree` when the page is a verb rather than a recipe.
+
+Pages so far: stations and the crafting stump (`StationPages`, including `Inlay`, buying the outer ring),
+pottery, the camp (fire lighting, salt pan, stockpiles), kitchen, guides, and alchemy (`AlchemyPages`: brews,
+finishes and `Salt`, a salt's turn of the map).

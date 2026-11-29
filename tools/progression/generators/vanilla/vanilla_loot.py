@@ -6,8 +6,16 @@ import copy, json, os, re, sys
 
 ROOT = sys.argv[1] if len(sys.argv) > 1 else "."
 IDX = "/home/user/content-index/"
-V = json.load(open(IDX + "server-1.21.1-20240808.144430-extra.json"))["loot_tables"]
-LTAB = json.load(open(IDX + "create_ltab-4.1.1.json"))["loot_tables"]
+
+
+def _index(name):
+    """A content-index table set; empty when the index is absent, so the rules below import anywhere (tide_loot.py)."""
+    path = IDX + name
+    return json.load(open(path))["loot_tables"] if os.path.exists(path) else {}
+
+
+V = _index("server-1.21.1-20240808.144430-extra.json")
+LTAB = _index("create_ltab-4.1.1.json")
 OUT = os.path.join(ROOT, "datapacks/exile-progression/data/minecraft/loot_table")
 
 ACT = {
@@ -54,25 +62,25 @@ for k in V:
     p = k.split(":", 1)[1]
     if p.startswith("entities/"):
         ACT[p] = MOB_ACT[p.split("/")[1]]
-# Loot that follows a mob's family rather than its own act: the husk (act 3, deserts) drops as the zombie it is, copper
-# for iron, so the zombie family drops the same wherever it walks (#438).
-LOOT_FAMILY = {"entities/husk": "entities/zombie"}
-for p, family in LOOT_FAMILY.items():
-    ACT[p] = ACT[family]
+# A husk is a desert zombie: its rare drops follow the zombie's (copper, not iron), though it spawns in Act 3 (#438).
+ACT["entities/husk"] = MOB_ACT["zombie"]
 
 
-def job_pool(item, lo, hi):
-    """A mob's pack job as a drop (#439): lo to hi of item, one more per Looting level."""
+def _drop(item, lo, hi):
+    """One pool: lo-hi of item, one more per Looting level (vanilla's leather and pork shape)."""
     return {"bonus_rolls": 0.0, "rolls": 1.0, "entries": [{"type": "minecraft:item", "name": item, "functions": [
-        {"function": "minecraft:set_count", "add": False, "count": {"type": "minecraft:uniform", "min": float(lo), "max": float(hi)}},
+        {"function": "minecraft:set_count", "add": False,
+         "count": {"type": "minecraft:uniform", "min": float(lo), "max": float(hi)}},
         {"function": "minecraft:enchanted_count_increase", "enchantment": "minecraft:looting",
          "count": {"type": "minecraft:uniform", "min": 0.0, "max": 1.0}}]}]}
 
 
-# The jobs the bestiary pages give mobs, from items the pack already has (docs/progression/vanilla-rework.md 5).
-JOB_POOLS = {
-    "entities/pig": [job_pool("naturalist:fat", 0, 1)],  # lard for the kitchen
-    "entities/polar_bear": [job_pool("naturalist:fat", 1, 2), job_pool("naturalist:fur", 0, 2)],  # Hearthblood, linings
+# Pack jobs the bestiary pages promise (#439): Naturalist's fat is the one lard and blubber, its fur the one fur
+# lining. Manure is not a drop: fed livestock leave night soil (Exile Core body/continence/LivestockNightSoil).
+JOBS = {
+    "entities/pig": [_drop("naturalist:fat", 0, 1)],
+    "entities/polar_bear": [_drop("naturalist:fat", 1, 2), _drop("naturalist:fur", 0, 2)],
+    "entities/wolf": [_drop("naturalist:fur", 0, 1)],
 }
 
 GEAR_RE = re.compile(r"minecraft:(.*_(sword|pickaxe|axe|shovel|hoe|helmet|chestplate|leggings|boots)|bow|crossbow|"
@@ -257,13 +265,24 @@ def fix_entry(e, act):
     return e
 
 
+def strip_enchants(o):
+    """Pool- and table-level enchant functions (Tide's crates enchant a whole pool) would enchant the plain books."""
+    fs = [f for f in o.get("functions", []) if f.get("function") not in ENCHANT_FUNCS]
+    if fs:
+        o["functions"] = fs
+    else:
+        o.pop("functions", None)
+
+
 def fix_table(t, act):
     t = copy.deepcopy(t)
+    strip_enchants(t)
     pools = []
     for p in t.get("pools", []):
         ents = [x for x in (fix_entry(e, act) for e in p.get("entries", [])) if x]
         if ents:
             p["entries"] = ents
+            strip_enchants(p)
             pools.append(p)
     if "pools" in t:
         t["pools"] = pools
@@ -323,8 +342,8 @@ def main():
         act = ACT[path]
         base = LTAB.get(key, table)  # keep Create: Let The Adventure Begin's additions
         new = fix_table(base, act)
-        if path in JOB_POOLS:
-            new["pools"] = new.get("pools", []) + JOB_POOLS[path]
+        if path in JOBS:
+            new["pools"] = new.get("pools", []) + copy.deepcopy(JOBS[path])
         if path.startswith("equipment/"):
             new = {"type": "minecraft:equipment", "pools": []}
         if path.startswith("chests/") and "dispenser" not in path and "intersection_barrel" not in path and "supply" not in path:
