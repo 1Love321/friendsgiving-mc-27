@@ -64,6 +64,7 @@ public final class ScrollWashGameTest {
         BlockPos rel = new BlockPos(1, 2, 1), at = helper.absolutePos(rel);
         helper.setBlock(rel, AlchemyRegistry.CAULDRON.get());
         ServerPlayer p = FakePlayerFactory.get(helper.getLevel(), new GameProfile(UUID.nameUUIDFromBytes("exile_scroll_wash".getBytes()), "exile_scroll_wash"));
+        p.gameMode.changeGameModeForPlayer(net.minecraft.world.level.GameType.SURVIVAL);   // creative keeps the scroll
         p.getInventory().clearContent();
         AlchemistCauldronBlockEntity be = (AlchemistCauldronBlockEntity) helper.getLevel().getBlockEntity(at);
         AlchemyTables.MapEntry water = AlchemyTables.map("water");
