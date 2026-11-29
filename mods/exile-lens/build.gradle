@@ -127,6 +127,15 @@ dependencies {
     (project.findProperty('lensMods') ?: '').toString().split(',').findAll { it.trim() }.each { m ->
         localRuntime fileTree(dir: "../${m.trim()}/build/libs", include: '*.jar', exclude: '*-sources.jar')
     }
+    // -PlensWithFoundry adds the Sunken Foundry (Exile Frontier, with Core and Commons from this composite) and
+    // Immersive Portals with its Cloth Config, for tours of the Foundry and the Descent drop (tours/descent.json).
+    if (project.hasProperty('lensWithFoundry')) {
+        localRuntime 'com.cybersicilian.exile_core:exile_core:0.1.0'
+        localRuntime 'com.cybersicilian.exile_commons:exile_commons:0.1.0'
+        localRuntime 'com.cybersicilian.exile_frontier:exile_frontier:0.1.0'
+        localRuntime 'maven.modrinth:immersive-portals-neoforge:HbBv6YVB'
+        localRuntime 'maven.modrinth:cloth-config:izKINKFg'
+    }
 }
 
 var generateModMetadata = tasks.register('generateModMetadata', ProcessResources) {

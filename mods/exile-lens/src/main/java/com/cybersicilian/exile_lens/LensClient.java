@@ -56,7 +56,8 @@ import java.util.UUID;
  * Tours run in spectator mode (set it in setup) so the camera never falls or stands in grass. A command
  * "@biome <id>" flies to the nearest biome of that id; "@emi category|recipe <id>" opens an EMI recipe page
  * (LensEmi) and "@close" closes it. A stop may give "phases" instead of "commands". "@use" right-clicks the nearest
- * entity and "@cursor <x> <y>" moves the mouse, for shooting screens.
+ * entity, "@use <dx> <dy> <dz>" right-clicks a block near the player, and "@cursor <x> <y>" moves the mouse, for
+ * shooting screens.
  *
  * In game: /lens tour <name>. Unattended: -Dexile.lens.autotour=<name> makes a fresh world from the title screen,
  * runs the tour, writes screenshots/lens-<name>.txt (one line per shot: file, position, biome) and quits.
@@ -367,7 +368,26 @@ final class LensClient {
             else ExileLens.LOGGER.warn("Exile Lens: can't run '{}' (EMI missing or bad step)", c);
             return;
         }
+        if (c.startsWith("@use ")) {
+            use(mc, c.substring("@use ".length()).trim().split("\\s+"));
+            return;
+        }
         mc.player.connection.sendCommand(c);
+    }
+
+    /**
+     * "@use <dx> <dy> <dz>": use (right-click) the block that far from the player's feet with the main hand, as the
+     * player would, so a tour can open doors, gates and hatches. The player must be within reach of it.
+     */
+    private static void use(Minecraft mc, String[] a) {
+        if (mc.gameMode == null || mc.player == null || a.length < 3) {
+            return;
+        }
+        BlockPos pos = mc.player.blockPosition().offset(Integer.parseInt(a[0]), Integer.parseInt(a[1]),
+                Integer.parseInt(a[2]));
+        mc.gameMode.useItemOn(mc.player, net.minecraft.world.InteractionHand.MAIN_HAND,
+                new net.minecraft.world.phys.BlockHitResult(net.minecraft.world.phys.Vec3.atCenterOf(pos),
+                        net.minecraft.core.Direction.UP, pos, false));
     }
 
     /**
