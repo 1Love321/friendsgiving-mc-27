@@ -58,6 +58,12 @@ public final class ExileCommand {
                             now.tempC(), now.warmth().id(), now.humidity(), now.wetness().id(),
                             now.storage().name().toLowerCase(), fx.heat(), fx.cold(), fx.water(), fx.skyGlass(),
                             fx.cover(), fx.insulation())), false);
+                    com.cybersicilian.exile.rules.CleanRoom.Verdict clean = com.cybersicilian.exile.rules.CleanRoom.judge(
+                            summary, com.cybersicilian.exile_core.world.CleanRooms.INSTANCE.spec());
+                    ctx.getSource().sendSuccess(() -> Component.literal(String.format(
+                            "Clean room: %s (filters %d of %d, clean surfaces %.0f%%)",
+                            clean.failed().map(t -> "fails " + t.id()).orElse("clean"), clean.filters(),
+                            clean.filtersNeeded(), clean.share() * 100)), false);
                     ctx.getSource().sendSuccess(() -> Component.literal(String.format(
                             "Home x%.2f, total XP multiplier x%.2f", data.homeMultiplier(), data.multiplier())), false);
                     return 1;

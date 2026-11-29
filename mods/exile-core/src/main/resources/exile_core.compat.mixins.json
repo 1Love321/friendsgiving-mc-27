@@ -7,7 +7,8 @@
   "mixins": [
     "pack.BackpackOpenPayloadMixin",
     "pack.BackpackContextItemAccess",
-    "pack.TransferLockedRowsMixin"
+    "pack.TransferLockedRowsMixin",
+    "ae2.InscriberCleanRoomMixin"
   ],
   "client": [
     "pack.client.StorageScreenBandMixin",
