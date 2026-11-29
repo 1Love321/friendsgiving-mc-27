@@ -177,6 +177,7 @@ the pack ships as a packwiz export (`cd pack && packwiz modrinth export`). Serve
 - #76 Storage Drawers: Resonium-gated, drawers count as stockpiles
 - #91 Chipped: variants for our woods and stones
 - #95 Sophisticated Backpacks: accessory slot, act-gated tiers, upgrade rulings
+- #190 Regenerate progression outputs from a full jar index after the Cataclysm removal (#186)
 - #101 RightClickHarvest: works with every crop, Farming XP, soil
 - #107 Immersive Portals vs Sable: fixed server side by `mods/exile-compat` (close on merge)
 - #149 boot-test.sh BOOT_HOLD stop does not reach the console
