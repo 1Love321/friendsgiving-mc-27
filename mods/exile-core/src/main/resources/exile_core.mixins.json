@@ -41,7 +41,9 @@
     "elytra.ArmorSlotElytraMixin",
     "elytra.ElytraItemBackWearMixin",
     "SlotPositionAccess",
-    "RetiredFurnaceMixin"
+    "RetiredFurnaceMixin",
+    "PortalGateMixin",
+    "TwilightPortalLitMixin"
   ],
   "client": [
     "ActionBarMixin",

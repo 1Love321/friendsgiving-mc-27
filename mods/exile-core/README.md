@@ -174,6 +174,34 @@ What sits in a vanity place is drawn instead of the armour under it and gives no
 - Not checked in a client yet: the slot frames, the cloak's look (pattern side and mirroring), and how other players
   see it.
 
+## See-through portals ([#48](https://github.com/cybersicilian/friendsgiving-mc-27/issues/48))
+
+Every way into another dimension is a seamless, see-through Immersive Portals doorway: you see the far side and walk
+or fall through with no loading screen. Without Immersive Portals each keeps its old teleport.
+
+| Way in | Where | How |
+|---|---|---|
+| The Descent (Overworld to Nether) | Exile Frontier `foundry/DescentDrop` | Opening the gate after the Keeper falls breaks the dais into a 3x3 floor portal; you drop out of the Nether sky onto the landing, unhurt. The Ascent gate is still a teleport. |
+| The Twilight Forest pool | `compat/twilight/TwilightPools` (`mixin/TwilightPortalLitMixin`) | When Twilight Forest lights a pool, its own teleporter places (or finds) the far pool, then both become holes under a floor portal at the water line, turned over: look in and see the far side's sky, drop in and come up out of the far pool, and `/exile hop` lands you on the grass rim. The far pool takes the near one's outline (mirrored north-south). Twilight Forest's per-player lock (`portalUnlockedByAdvancement`, the Keeper's in this pack) is a `PortalGates` gate. |
+| The End portal | `pack/config/immersive_portals.json` | Immersive Portals' own `endPortalMode: normal`: the lit frame looks down on the End; you fall from above the main island with slow falling. |
+| Nether portals | Exile Frontier `world/NetherPortalLockout` | Never light (`netherPortalMode` stays `vanilla` so the lockout's event still fires). |
+
+- API: `compat/portals/SeeThroughPortals` (`get()` is empty without a portal mod; `open(Link)` returns the portal ids,
+  `close` removes one and its way back). A `Link` is a `Face` (a rectangle, or a set of floor cells), a destination, a
+  `Turn` (`NONE`, or `FLIP` to come up out of a floor), both ways or one, a tag and commands run on each arrival. Only
+  `ImmersivePortalsBridge` names Immersive Portals' classes.
+- `PortalGates.gate(tag, player -> ...)`: who may cross a tagged portal, checked on the server through
+  `mixin/PortalGateMixin` (a refused player is sent back; creative and spectators always pass).
+- `PortalHop` (`/exile hop`, permission 2): throws the executing entity up and onto the nearest ground with two clear
+  blocks above, within 6 blocks.
+- Builds against Immersive Portals 6.0.7 from Modrinth; the pack ships the Sodium/Iris/DH compat fork of 6.0.7 (#425),
+  whose portal classes are identical.
+- Checks: Frontier's `DescentDropGameTest` (`./gradlew :exile-frontier:runGameTestServer -PwithImmersivePortals`); the
+  Lens tour `mods/exile-lens/tours/portals.json` lights a Twilight pool in the full pack and drops through it.
+- Limits: a converted pool is permanent (breaking its rim doesn't close it); a refused player briefly sees the far
+  side before the server sends them back; two pools lit near each other share Twilight Forest's placement and may meet
+  at nearby far pools.
+
 ## Broken gear (issue #37, partial)
 
 Ordinary items using `ItemStack.hurtAndBreak` retain their stack and a persistent broken marker at the break point;

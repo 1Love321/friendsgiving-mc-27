@@ -241,7 +241,7 @@ Added 2026-11-29 from the hostile-mobs wave (`docs/inspiration/2026-11-29-hostil
 
 | Mod | Slug | Version | License | Notes |
 |---|---|---|---|---|
-| Immersive Portals for (Neo)Forge | `immersive-portals-neoforge` | 6.0.7 | Apache-2.0 | Needs our `exile_compat` alongside Sable (#107); boots with Create; in-play checks #150 |
+| Immersive Portals - Sodium/Iris/DH Compat Fork (CurseForge 1611989) | `immersive-portals-sodium-iris-dh-compat-fork` | 6.0.7 | Apache-2.0 | The fork, not upstream 6.0.7: upstream's Sodium mixin crashes the client on joining a world with Sodium 0.8.13 (#425). Only its Sodium, Iris and Distant Horizons compat classes differ. Every way into another dimension uses it (Exile Core `compat/portals`); needs our `exile_compat` alongside Sable (#107); in-play checks #150 |
 | Deeper and Darker | `deeperdarker` | 1.4.1-neoforge-1.21.1 | AGPL-3.0-only | The Otherside, the Warden's realm at Act 6 (#328): its Ancient City portal opens with the Heart of the Deep, the Warden's drop (rung 6's Echo Heart). Resonarium and Warden gear, Sonorous Staff and Soul Elytra cut; sculk transmitters cut for Create's redstone link. Ledger: depths family |
 
 ## Multiplayer and server
