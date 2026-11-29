@@ -3,7 +3,8 @@
   "kind": "creature",
   "act": 0,
   "habitat": [
-    "#minecraft:is_river"
+    "#c:is_river"
   ],
-  "drops": "crittersandcompanions:entities/otter"
+  "lore": "exile_core.bestiary.crittersandcompanions.otter.lore",
+  "behaviour": "exile_core.bestiary.crittersandcompanions.otter.behaviour"
 }

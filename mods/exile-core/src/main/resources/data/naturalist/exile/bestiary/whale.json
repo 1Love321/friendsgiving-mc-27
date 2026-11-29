@@ -5,5 +5,7 @@
   "habitat": [
     "#minecraft:is_ocean"
   ],
-  "drops": "naturalist:entities/whale"
+  "drops": "naturalist:entities/whale",
+  "lore": "exile_core.bestiary.naturalist.whale.lore",
+  "behaviour": "exile_core.bestiary.naturalist.whale.behaviour"
 }

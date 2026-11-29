@@ -5,5 +5,7 @@
   "habitat": [
     "#minecraft:is_jungle"
   ],
-  "drops": "hybrid_birds:entities/peacock"
+  "drops": "hybrid_birds:entities/peacock",
+  "lore": "exile_core.bestiary.hybrid_birds.peacock.lore",
+  "behaviour": "exile_core.bestiary.hybrid_birds.peacock.behaviour"
 }

@@ -5,5 +5,7 @@
   "habitat": [
     "#minecraft:is_ocean"
   ],
-  "drops": "naturalist:entities/clam"
+  "drops": "naturalist:entities/clam",
+  "lore": "exile_core.bestiary.naturalist.clam.lore",
+  "behaviour": "exile_core.bestiary.naturalist.clam.behaviour"
 }

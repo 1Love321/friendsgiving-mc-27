@@ -3,8 +3,9 @@
   "kind": "creature",
   "act": 0,
   "habitat": [
-    "minecraft:plains",
-    "#minecraft:is_forest"
+    "#c:is_forest",
+    "#c:is_plains"
   ],
-  "drops": "crittersandcompanions:entities/ferret"
+  "lore": "exile_core.bestiary.crittersandcompanions.ferret.lore",
+  "behaviour": "exile_core.bestiary.crittersandcompanions.ferret.behaviour"
 }

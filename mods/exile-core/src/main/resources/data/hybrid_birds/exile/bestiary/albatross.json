@@ -5,5 +5,7 @@
   "habitat": [
     "#minecraft:is_deep_ocean"
   ],
-  "drops": "hybrid_birds:entities/albatross"
+  "drops": "hybrid_birds:entities/albatross",
+  "lore": "exile_core.bestiary.hybrid_birds.albatross.lore",
+  "behaviour": "exile_core.bestiary.hybrid_birds.albatross.behaviour"
 }

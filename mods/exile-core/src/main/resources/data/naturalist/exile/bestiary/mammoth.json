@@ -3,9 +3,12 @@
   "kind": "creature",
   "act": 1,
   "habitat": [
-    "minecraft:snowy_plains",
+    "minecraft:frozen_peaks",
     "minecraft:ice_spikes",
+    "minecraft:snowy_plains",
     "minecraft:snowy_slopes"
   ],
-  "drops": "naturalist:entities/mammoth"
+  "drops": "naturalist:entities/mammoth",
+  "lore": "exile_core.bestiary.naturalist.mammoth.lore",
+  "behaviour": "exile_core.bestiary.naturalist.mammoth.behaviour"
 }

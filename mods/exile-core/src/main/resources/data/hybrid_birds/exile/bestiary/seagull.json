@@ -3,8 +3,13 @@
   "kind": "creature",
   "act": 0,
   "habitat": [
-    "minecraft:beach",
-    "minecraft:ocean"
+    "#minecraft:is_beach",
+    "minecraft:cold_ocean",
+    "minecraft:lukewarm_ocean",
+    "minecraft:ocean",
+    "minecraft:warm_ocean"
   ],
-  "drops": "hybrid_birds:entities/seagull"
+  "drops": "hybrid_birds:entities/seagull",
+  "lore": "exile_core.bestiary.hybrid_birds.seagull.lore",
+  "behaviour": "exile_core.bestiary.hybrid_birds.seagull.behaviour"
 }

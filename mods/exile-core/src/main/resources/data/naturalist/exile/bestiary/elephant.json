@@ -5,5 +5,7 @@
   "habitat": [
     "#minecraft:is_savanna"
   ],
-  "drops": "naturalist:entities/elephant"
+  "drops": "naturalist:entities/elephant",
+  "lore": "exile_core.bestiary.naturalist.elephant.lore",
+  "behaviour": "exile_core.bestiary.naturalist.elephant.behaviour"
 }

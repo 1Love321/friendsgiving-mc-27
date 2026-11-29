@@ -5,5 +5,7 @@
   "habitat": [
     "#minecraft:is_ocean"
   ],
-  "drops": "naturalist:entities/anglerfish"
+  "drops": "naturalist:entities/anglerfish",
+  "lore": "exile_core.bestiary.naturalist.anglerfish.lore",
+  "behaviour": "exile_core.bestiary.naturalist.anglerfish.behaviour"
 }

@@ -3,9 +3,12 @@
   "kind": "creature",
   "act": 1,
   "habitat": [
-    "#minecraft:is_savanna",
+    "#c:is_desert",
     "#minecraft:is_badlands",
+    "#minecraft:is_savanna",
     "minecraft:desert"
   ],
-  "drops": "naturalist:entities/vulture"
+  "drops": "naturalist:entities/vulture",
+  "lore": "exile_core.bestiary.naturalist.vulture.lore",
+  "behaviour": "exile_core.bestiary.naturalist.vulture.behaviour"
 }

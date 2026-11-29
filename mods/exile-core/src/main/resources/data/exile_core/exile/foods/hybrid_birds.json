@@ -64,7 +64,7 @@
     "vitamins": 0,
     "tier": "raw",
     "group": "raw_meat",
-    "poison": 0.2
+    "poison": 0.3
   },
   "hybrid_birds:cooked_puffin": {
     "calories": 260,

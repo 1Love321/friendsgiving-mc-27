@@ -4,6 +4,14 @@ Added 29 Nov 2026 (Ian: "More passive mobs, please, to really flesh out the cont
 by `tools/progression/generators/fauna/gen.py` from `species.py`. Edit `species.py` and rerun the generator. Don't edit
 the CSV by hand, because the generator overwrites it.
 
+The generator's other inputs:
+- `spawns.json`: where each species really spawns and whether it has a loot table. `spawns.py` reads these from the
+  mods' own data: Naturalist's `has_<mob>` biome tags, Hybrid Birds' biome modifiers, and the pack's Critters and
+  Companions spawn config. Rerun it after a boot-test install whenever one of the mods is updated, then rerun `gen.py`.
+- `book.py`: each page's lore and behaviour lines. They go into Exile Core's `en_us.json` as
+  `exile_core.bestiary.<namespace>.<path>.lore` and `.behaviour`. A behaviour line must say only what the mod does.
+  `gen.py` stops if a species that spawns has no habitat or no lines.
+
 ## Why these three
 
 The What's in the pack tab named Naturalist, Critters and Companions, Friends & Foes and Alex's Mobs for passive animals.
@@ -27,6 +35,7 @@ The inspiration wave (`docs/inspiration/2026-11-29-games-and-mods.md`) confirmed
 | Duck, turkey | Hybrid Birds (its duck and goose lay eggs, its turkey fattens, and the turducken) | Naturalist | Naturalist's own `blacklist/blacklist_<mob>` biome tags take `#minecraft:is_overworld` |
 | Dragonfly | Critters and Companions (its wings tame the jumping spider; it wears armour) | Naturalist | as above. This loses Naturalist's froglass, which only its dragonfly drops |
 | Crab | Quark (already ledgered) | Naturalist | as above |
+| Rat | Exile Legends (the vermin `VerminSpawner` sends to food stores) | Naturalist | as above, with its caught rat |
 | Butterfly, caterpillar | Bok's Banging Butterflies (#314: species, life cycle, bottles, the lepidopterist) | Naturalist | as above. Its caterpillar only hatches from its butterfly, so both go, with the caught items and the chrysalis (hidden) |
 | Snail | Naturalist (shell block, snail eggs) | Critters and Companions | its YACL spawn config (`pack/config/`, from the boot test) |
 | Cooked egg | Hybrid Birds (`hybrid_birds:eggs` now takes `#c:eggs`) | Naturalist's three egg recipes | `neoforge:false` recipe overrides |
@@ -50,8 +59,14 @@ The inspiration wave (`docs/inspiration/2026-11-29-games-and-mods.md`) confirmed
   family's materials and modifiers.
 - Legends: the hoofed animals plus capybara and ostrich join `#exile_legends:herd_animals`, so hunting them out draws
   wolves.
-- Bestiary: one page per species that spawns (67), in `mods/exile-core/src/main/resources/data/<ns>/exile/bestiary/`.
-  Each page has kind, act, habitat and drops. The lore and behaviour lines are still to be written.
+- Bestiary: one page per species that spawns (66), in `mods/exile-core/src/main/resources/data/<ns>/exile/bestiary/`.
+  Each page has kind, act, habitat, lore and behaviour, and drops where the mod has a loot table. Twelve species
+  have no loot table, so their pages list no drops: the starfish and eleven of Critters and Companions' animals.
+- Jars and cages: every small species is a row in `tools/guides/critters.json`. That is the one critter table, so
+  the capture tags and the Bug Collector's Bible agree. The fauna wave adds 38 rows: insects in jars; small animals
+  and poultry in cages; and the young of deer, boar, capybara, zebra, ostrich, turkey, peacock and swan in baby
+  cages.
+- Food: there is no row for Naturalist's `cooked_fish_fillet`. 2.0.7 has a name for it but registers no item.
 
 ## Open (#339)
 

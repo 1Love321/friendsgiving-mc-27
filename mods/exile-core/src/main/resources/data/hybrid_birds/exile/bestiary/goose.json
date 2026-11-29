@@ -6,5 +6,7 @@
     "minecraft:river",
     "minecraft:taiga"
   ],
-  "drops": "hybrid_birds:entities/goose"
+  "drops": "hybrid_birds:entities/goose",
+  "lore": "exile_core.bestiary.hybrid_birds.goose.lore",
+  "behaviour": "exile_core.bestiary.hybrid_birds.goose.behaviour"
 }

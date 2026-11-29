@@ -33,6 +33,38 @@
     {
       "id": "twilightforest:deer",
       "required": false
+    },
+    {
+      "id": "naturalist:deer",
+      "required": false
+    },
+    {
+      "id": "naturalist:boar",
+      "required": false
+    },
+    {
+      "id": "naturalist:capybara",
+      "required": false
+    },
+    {
+      "id": "naturalist:zebra",
+      "required": false
+    },
+    {
+      "id": "naturalist:ostrich",
+      "required": false
+    },
+    {
+      "id": "hybrid_birds:turkey",
+      "required": false
+    },
+    {
+      "id": "hybrid_birds:peacock",
+      "required": false
+    },
+    {
+      "id": "hybrid_birds:swan",
+      "required": false
     }
   ]
 }

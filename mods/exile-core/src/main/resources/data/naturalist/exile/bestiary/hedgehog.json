@@ -3,9 +3,14 @@
   "kind": "creature",
   "act": 0,
   "habitat": [
+    "minecraft:flower_forest",
     "minecraft:forest",
+    "minecraft:meadow",
     "minecraft:plains",
-    "minecraft:meadow"
+    "minecraft:sunflower_plains",
+    "minecraft:taiga"
   ],
-  "drops": "naturalist:entities/hedgehog"
+  "drops": "naturalist:entities/hedgehog",
+  "lore": "exile_core.bestiary.naturalist.hedgehog.lore",
+  "behaviour": "exile_core.bestiary.naturalist.hedgehog.behaviour"
 }

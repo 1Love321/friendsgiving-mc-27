@@ -3,8 +3,10 @@
   "kind": "creature",
   "act": 0,
   "habitat": [
-    "#minecraft:is_forest",
-    "minecraft:plains"
+    "#c:is_floral",
+    "#c:is_forest",
+    "#c:is_lush"
   ],
-  "drops": "crittersandcompanions:entities/ladybug"
+  "lore": "exile_core.bestiary.crittersandcompanions.ladybug.lore",
+  "behaviour": "exile_core.bestiary.crittersandcompanions.ladybug.behaviour"
 }

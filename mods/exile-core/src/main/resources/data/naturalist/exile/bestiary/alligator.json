@@ -3,9 +3,12 @@
   "kind": "monster",
   "act": 1,
   "habitat": [
-    "minecraft:swamp",
+    "#c:is_swamp",
     "minecraft:mangrove_swamp",
-    "minecraft:river"
+    "minecraft:river",
+    "minecraft:swamp"
   ],
-  "drops": "naturalist:entities/alligator"
+  "drops": "naturalist:entities/alligator",
+  "lore": "exile_core.bestiary.naturalist.alligator.lore",
+  "behaviour": "exile_core.bestiary.naturalist.alligator.behaviour"
 }

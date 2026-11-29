@@ -3,7 +3,9 @@
   "kind": "creature",
   "act": 0,
   "habitat": [
-    "#minecraft:is_forest"
+    "#c:is_forest",
+    "#c:is_lush"
   ],
-  "drops": "crittersandcompanions:entities/stick_bug"
+  "lore": "exile_core.bestiary.crittersandcompanions.stick_bug.lore",
+  "behaviour": "exile_core.bestiary.crittersandcompanions.stick_bug.behaviour"
 }

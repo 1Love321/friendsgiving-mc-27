@@ -3,8 +3,11 @@
   "kind": "creature",
   "act": 1,
   "habitat": [
-    "minecraft:swamp",
-    "minecraft:mangrove_swamp"
+    "#c:is_swamp",
+    "minecraft:mangrove_swamp",
+    "minecraft:swamp"
   ],
-  "drops": "naturalist:entities/catfish"
+  "drops": "naturalist:entities/catfish",
+  "lore": "exile_core.bestiary.naturalist.catfish.lore",
+  "behaviour": "exile_core.bestiary.naturalist.catfish.behaviour"
 }

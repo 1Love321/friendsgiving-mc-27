@@ -30296,6 +30296,10 @@
     {
       "id": "naturalist:chrysalis",
       "required": false
+    },
+    {
+      "id": "naturalist:rat",
+      "required": false
     }
   ]
 }

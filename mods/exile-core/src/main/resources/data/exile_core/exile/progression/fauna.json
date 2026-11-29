@@ -924,7 +924,7 @@
     {
       "id": "naturalist:rat",
       "act": 0,
-      "change": "keep"
+      "change": "cut"
     },
     {
       "id": "naturalist:rat_spawn_egg",

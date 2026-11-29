@@ -3,7 +3,12 @@
   "kind": "creature",
   "act": 0,
   "habitat": [
-    "#minecraft:is_ocean"
+    "minecraft:deep_lukewarm_ocean",
+    "minecraft:deep_ocean",
+    "minecraft:lukewarm_ocean",
+    "minecraft:ocean",
+    "minecraft:warm_ocean"
   ],
-  "drops": "crittersandcompanions:entities/sea_bunny"
+  "lore": "exile_core.bestiary.crittersandcompanions.sea_bunny.lore",
+  "behaviour": "exile_core.bestiary.crittersandcompanions.sea_bunny.behaviour"
 }

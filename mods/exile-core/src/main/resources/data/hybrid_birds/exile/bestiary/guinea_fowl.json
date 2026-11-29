@@ -5,5 +5,7 @@
   "habitat": [
     "#minecraft:is_savanna"
   ],
-  "drops": "hybrid_birds:entities/guinea_fowl"
+  "drops": "hybrid_birds:entities/guinea_fowl",
+  "lore": "exile_core.bestiary.hybrid_birds.guinea_fowl.lore",
+  "behaviour": "exile_core.bestiary.hybrid_birds.guinea_fowl.behaviour"
 }

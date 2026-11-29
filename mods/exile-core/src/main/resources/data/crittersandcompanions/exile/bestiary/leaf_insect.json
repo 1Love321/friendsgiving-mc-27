@@ -3,7 +3,9 @@
   "kind": "creature",
   "act": 0,
   "habitat": [
-    "#minecraft:is_forest"
+    "#c:is_forest",
+    "#c:is_jungle"
   ],
-  "drops": "crittersandcompanions:entities/leaf_insect"
+  "lore": "exile_core.bestiary.crittersandcompanions.leaf_insect.lore",
+  "behaviour": "exile_core.bestiary.crittersandcompanions.leaf_insect.behaviour"
 }

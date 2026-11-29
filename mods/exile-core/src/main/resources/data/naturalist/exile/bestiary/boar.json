@@ -6,5 +6,7 @@
     "#minecraft:is_forest",
     "#minecraft:is_savanna"
   ],
-  "drops": "naturalist:entities/boar"
+  "drops": "naturalist:entities/boar",
+  "lore": "exile_core.bestiary.naturalist.boar.lore",
+  "behaviour": "exile_core.bestiary.naturalist.boar.behaviour"
 }

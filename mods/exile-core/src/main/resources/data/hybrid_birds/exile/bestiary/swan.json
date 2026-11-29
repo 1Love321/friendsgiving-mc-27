@@ -5,5 +5,7 @@
   "habitat": [
     "minecraft:river"
   ],
-  "drops": "hybrid_birds:entities/swan"
+  "drops": "hybrid_birds:entities/swan",
+  "lore": "exile_core.bestiary.hybrid_birds.swan.lore",
+  "behaviour": "exile_core.bestiary.hybrid_birds.swan.behaviour"
 }

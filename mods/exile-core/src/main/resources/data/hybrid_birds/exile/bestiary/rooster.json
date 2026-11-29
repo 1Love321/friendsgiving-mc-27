@@ -3,9 +3,13 @@
   "kind": "creature",
   "act": 0,
   "habitat": [
-    "minecraft:plains",
+    "minecraft:birch_forest",
+    "minecraft:flower_forest",
     "minecraft:forest",
-    "minecraft:birch_forest"
+    "minecraft:plains",
+    "minecraft:sunflower_plains"
   ],
-  "drops": "hybrid_birds:entities/rooster"
+  "drops": "hybrid_birds:entities/rooster",
+  "lore": "exile_core.bestiary.hybrid_birds.rooster.lore",
+  "behaviour": "exile_core.bestiary.hybrid_birds.rooster.behaviour"
 }

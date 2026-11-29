@@ -5,5 +5,7 @@
   "habitat": [
     "#minecraft:is_savanna"
   ],
-  "drops": "naturalist:entities/giraffe"
+  "drops": "naturalist:entities/giraffe",
+  "lore": "exile_core.bestiary.naturalist.giraffe.lore",
+  "behaviour": "exile_core.bestiary.naturalist.giraffe.behaviour"
 }

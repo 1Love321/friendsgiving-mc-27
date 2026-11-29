@@ -5,5 +5,7 @@
   "habitat": [
     "#minecraft:is_ocean"
   ],
-  "drops": "naturalist:entities/jellyfish"
+  "drops": "naturalist:entities/jellyfish",
+  "lore": "exile_core.bestiary.naturalist.jellyfish.lore",
+  "behaviour": "exile_core.bestiary.naturalist.jellyfish.behaviour"
 }

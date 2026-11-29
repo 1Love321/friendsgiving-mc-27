@@ -3,8 +3,10 @@
   "kind": "monster",
   "act": 1,
   "habitat": [
-    "#minecraft:is_savanna",
-    "#minecraft:is_jungle"
+    "#minecraft:is_jungle",
+    "#minecraft:is_savanna"
   ],
-  "drops": "naturalist:entities/hippo"
+  "drops": "naturalist:entities/hippo",
+  "lore": "exile_core.bestiary.naturalist.hippo.lore",
+  "behaviour": "exile_core.bestiary.naturalist.hippo.behaviour"
 }

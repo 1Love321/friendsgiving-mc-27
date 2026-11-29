@@ -6,7 +6,10 @@
     "#minecraft:is_badlands",
     "#minecraft:is_savanna",
     "minecraft:desert",
-    "minecraft:jungle"
+    "minecraft:jungle",
+    "minecraft:sparse_jungle"
   ],
-  "drops": "naturalist:entities/komodo_dragon"
+  "drops": "naturalist:entities/komodo_dragon",
+  "lore": "exile_core.bestiary.naturalist.komodo_dragon.lore",
+  "behaviour": "exile_core.bestiary.naturalist.komodo_dragon.behaviour"
 }

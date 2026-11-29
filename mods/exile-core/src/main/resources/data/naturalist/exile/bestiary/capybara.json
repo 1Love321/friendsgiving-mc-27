@@ -3,9 +3,13 @@
   "kind": "creature",
   "act": 1,
   "habitat": [
+    "minecraft:bamboo_jungle",
     "minecraft:jungle",
-    "minecraft:swamp",
-    "minecraft:mangrove_swamp"
+    "minecraft:mangrove_swamp",
+    "minecraft:sparse_jungle",
+    "minecraft:swamp"
   ],
-  "drops": "naturalist:entities/capybara"
+  "drops": "naturalist:entities/capybara",
+  "lore": "exile_core.bestiary.naturalist.capybara.lore",
+  "behaviour": "exile_core.bestiary.naturalist.capybara.behaviour"
 }

@@ -3,36 +3,36 @@ naturalist,mob:naturalist:deer,Deer,mob,0,Spawns: forests,,,,keep,none,,"The des
 naturalist,mob:naturalist:boar,Boar,mob,0,"Spawns: forests, savanna",,,,keep,none,,"Wild pig: pork, fat (lard, soap), hide; rawhide strips; herd animal. Charges when hit"
 naturalist,mob:naturalist:bear,Brown Bear,mob,0,"Spawns: forests, taiga",,,,keep,none,,"Fur (cold lining). Neutral, mauls when provoked; eats honey and berries"
 naturalist,mob:naturalist:black_bear,Black Bear,mob,0,"Spawns: forests, taiga",,,,keep,none,,Fur. Shy; raids beehives
-naturalist,mob:naturalist:bird,Songbird,mob,0,"Spawns: forests, plains, hills (bluejay, canary, cardinal, finch, robin, sparrow)",,,,keep,none,,Feathers (fletching)
+naturalist,mob:naturalist:bird,Songbird,mob,0,"Spawns: most overworld land, from swamps and deserts to snowy peaks (bluejay, canary, cardinal, finch, robin, sparrow)",,,,keep,none,,Feathers (fletching)
 naturalist,mob:naturalist:butterfly,Butterfly,mob,-,Off: Bok's Banging Butterflies is the one butterfly (#314),,,,cut,datapack,butterflies:*,"Its blacklist tag takes the overworld; Bok's species, life cycle and bottles replace it"
 naturalist,mob:naturalist:caterpillar,Caterpillar,mob,-,"Hatched only from Naturalist's butterflies, which are off",,,,cut,datapack,butterflies:*,Bok's caterpillars replace it (#314)
-naturalist,mob:naturalist:firefly,Firefly,mob,0,Spawns: forests and swamps at night,,,,keep,none,,"Glow goop (light, alchemy); caught with the capture net"
-naturalist,mob:naturalist:hedgehog,Hedgehog,mob,0,"Spawns: forests, plains, meadows",,,,keep,none,,Eats garden pests; morsel
+naturalist,mob:naturalist:firefly,Firefly,mob,0,"Spawns: forests, plains, swamps and mushroom fields, at night",,,,keep,none,,"Glow goop (light, alchemy); caught with the capture net"
+naturalist,mob:naturalist:hedgehog,Hedgehog,mob,0,"Spawns: forests, plains, meadows, taiga",,,,keep,none,,Eats garden pests; morsel
 naturalist,mob:naturalist:mole,Mole,mob,0,"Spawns: forests, plains",,,,keep,none,,Digs up dirt and fur; the farm pest that shows where soil is loose
-naturalist,mob:naturalist:rat,Rat,mob,0,"Spawns: forests, plains; drawn to food stores",,,,keep,none,,"Fur, morsel; vermin for Legends (VerminSpawner)"
-naturalist,mob:naturalist:snail,Snail,mob,0,"Spawns: damp forests, rivers, caves",,,,keep,none,,"Snail shell (dyeable block; shell lime), slime; owns snails over C&C's"
-naturalist,mob:naturalist:snake,Snake,mob,0,"Spawns: forests, swamps, deserts (grass, rattle and coral snakes)",,,,keep,none,,"Tooth, morsel; venom bites"
+naturalist,mob:naturalist:rat,Rat (Naturalist),mob,-,Never spawns,,,,cut,datapack,exile_legends:rat,Exile Legends' rat is the pack's one rat: the vermin that VerminSpawner sends to food stores
+naturalist,mob:naturalist:snail,Snail,mob,0,"Spawns: forests, plains, hills, swamps, rivers and caves",,,,keep,none,,"Snail shell (dyeable block; shell lime), slime; owns snails over C&C's"
+naturalist,mob:naturalist:snake,Snake,mob,0,"Spawns: most warm and temperate land, rivers and beaches (grass, rattle and coral snakes)",,,,keep,none,,"Tooth, morsel; venom bites"
 naturalist,mob:naturalist:lizard,Lizard,mob,0,Spawns: warm biomes,,,,keep,none,,Drops its tail when hit (lizard tail: meals); bone meal
 naturalist,mob:naturalist:tortoise,Tortoise,mob,1,"Spawns: swamps, deserts, jungles",,,,keep,none,,Scutes (the armour plating modifier the design gives armadillos); lays eggs
 naturalist,mob:naturalist:alligator,Alligator,mob,1,Spawns: swamps,,,,keep,none,,Tooth; nests guarded; swamp predator
 naturalist,mob:naturalist:capybara,Capybara,mob,1,"Spawns: jungles, swamps",,,,keep,none,,"Bushmeat, fur; other animals ride on it"
 naturalist,mob:naturalist:jungle_scorpion,Jungle Scorpion,mob,1,Spawns: jungles,,,,keep,none,,Poison gland (alchemy: toxic; the poison modifier ingredient)
 naturalist,mob:naturalist:desert_scorpion,Desert Scorpion,mob,1,"Spawns: deserts, badlands",,,,keep,none,,The design's scorpion: poison gland (alchemy: toxic; poison modifier)
-naturalist,mob:naturalist:komodo_dragon,Komodo Dragon,mob,1,"Spawns: badlands, savanna",,,,keep,none,,"Bushmeat, hide; venomous"
+naturalist,mob:naturalist:komodo_dragon,Komodo Dragon,mob,1,"Spawns: badlands, savanna, deserts, jungles",,,,keep,none,,"Bushmeat, hide; venomous"
 naturalist,mob:naturalist:elephant,Elephant,mob,1,Spawns: savanna,,,,keep,none,,"Bushmeat, hide; rawhide strips; herd animal. Candidate draught animal for vehicles (#30)"
 naturalist,mob:naturalist:giraffe,Giraffe,mob,1,Spawns: savanna,,,,keep,none,,Bushmeat; eats from treetops; rawhide strips; herd animal
 naturalist,mob:naturalist:zebra,Zebra,mob,1,Spawns: savanna,,,,keep,none,,"Leather, bushmeat; rawhide; herd animal"
 naturalist,mob:naturalist:rhino,Rhino,mob,1,Spawns: savanna,,,,keep,none,,"Bushmeat, hide; charges; rawhide; herd"
 naturalist,mob:naturalist:hippo,Hippo,mob,1,Spawns: savanna and jungle rivers,,,,keep,none,,Territorial in water; rawhide; herd
 naturalist,mob:naturalist:lion,Lion,mob,1,Spawns: savanna prides,,,,keep,none,,"Fur, tooth; hunts the herds"
-naturalist,mob:naturalist:tiger,Tiger,mob,1,"Spawns: jungles, dark forests, snowy slopes",,,,keep,none,,"Fur, tooth; stalks"
+naturalist,mob:naturalist:tiger,Tiger,mob,1,"Spawns: jungles, dark forests, swamps, badlands, deserts and mountains (tiger and its variants)",,,,keep,none,,"Fur, tooth; stalks"
 naturalist,mob:naturalist:ostrich,Ostrich,mob,1,Spawns: savanna,,,,keep,none,,"Drumstick, feathers, ostrich egg"
 naturalist,mob:naturalist:vulture,Vulture,mob,1,"Spawns: savanna, badlands",,,,keep,none,,Circles where something died: a Chronicle/bestiary cue. Feathers
-naturalist,mob:naturalist:mammoth,Mammoth,mob,1,Spawns: snowy plains and slopes,,,,keep,none,,"The design's elk-sized cold game: mammoth meat, fat, fur; rawhide; herd"
+naturalist,mob:naturalist:mammoth,Mammoth,mob,1,"Spawns: snowy plains, slopes and peaks",,,,keep,none,,"The design's elk-sized cold game: mammoth meat, fat, fur; rawhide; herd"
 naturalist,mob:naturalist:ant,Ant,mob,1,"Lives in ant hills (jungle, savanna)",,,,keep,none,,Carries food to the hill; the queen ant is an alchemy reagent
 naturalist,mob:naturalist:bass,Bass,mob,0,"Spawns: rivers, swamps",,,,keep,none,,Fish (meals); bait
 naturalist,mob:naturalist:catfish,Catfish,mob,1,Spawns: swamps,,,,keep,none,,The design's catfish: fish oil
-naturalist,mob:naturalist:piranha,Piranha,mob,1,Spawns: jungle waters,,,,keep,none,,Fish; bites in schools
+naturalist,mob:naturalist:piranha,Piranha,mob,1,"Spawns: jungle waters, lush caves",,,,keep,none,,Fish; bites in schools
 naturalist,mob:naturalist:clam,Clam,mob,0,Ocean floor,,,,keep,none,,Clam meat (meals); shell lime
 naturalist,mob:naturalist:starfish,Starfish,mob,0,Ocean floor,,,,keep,none,,Decor block; bucketable
 naturalist,mob:naturalist:jellyfish,Jellyfish,mob,0,Oceans,,,,keep,none,,Slime; stings
@@ -49,18 +49,18 @@ naturalist,mob:naturalist:crab,Crab (Naturalist),mob,-,Never spawns,,,,cut,datap
 crittersandcompanions,mob:crittersandcompanions:otter,Otter,mob,0,Spawns: rivers,,,,keep,none,,"Opens fished clams for pearls (the design's oyster pearls: trade, Apotheosis gem bases)"
 crittersandcompanions,mob:crittersandcompanions:ferret,Ferret,mob,0,"Spawns: plains, forests; tamed with rabbit",,,,keep,none,,Hunts chickens and rabbits; digs up loot when fed
 crittersandcompanions,mob:crittersandcompanions:koi_fish,Koi,mob,0,Spawns: rivers,,,,keep,none,,Fish; a school gives luck (Fishing)
-crittersandcompanions,mob:crittersandcompanions:dragonfly,Dragonfly,mob,0,Spawns: over rivers; tamed with spider eyes,,,,keep,none,,Wings (jumping spider taming); a pet that wears armour
-crittersandcompanions,mob:crittersandcompanions:leaf_insect,Leaf Insect,mob,0,Spawns: forests,,,,keep,none,,Ambient; dances to music
-crittersandcompanions,mob:crittersandcompanions:stick_bug,Stick Bug,mob,0,Spawns: forests,,,,keep,none,,Ambient
+crittersandcompanions,mob:crittersandcompanions:dragonfly,Dragonfly,mob,0,"Spawns: rivers, swamps, lush caves; tamed with spider eyes",,,,keep,none,,Wings (jumping spider taming); a pet that wears armour
+crittersandcompanions,mob:crittersandcompanions:leaf_insect,Leaf Insect,mob,0,"Spawns: forests, jungles",,,,keep,none,,Ambient; dances to music
+crittersandcompanions,mob:crittersandcompanions:stick_bug,Stick Bug,mob,0,"Spawns: forests, lush caves",,,,keep,none,,Ambient
 crittersandcompanions,mob:crittersandcompanions:ladybug,Ladybug,mob,0,Spawns: flowers,,,,keep,none,,Garden helper
-crittersandcompanions,mob:crittersandcompanions:roly_poly,Roly-Poly,mob,0,Spawns: forest floor,,,,keep,none,,Ambient; bait
-crittersandcompanions,mob:crittersandcompanions:weevil,Acorn Weevil,mob,0,Spawns: oak forests; tamed with acorns,,,,keep,none,,Companion that throws dirt
-crittersandcompanions,mob:crittersandcompanions:stag_beetle,Stag Beetle,mob,0,Spawns: forests; tamed with berries,,,,keep,none,,Hard-hitting companion
-crittersandcompanions,mob:crittersandcompanions:jumping_spider,Jumping Spider,mob,1,Spawns: lush caves and jungles; tamed with dragonfly wings,,,,keep,none,,"Silk: the design's spider silk bowstrings, silk lead"
+crittersandcompanions,mob:crittersandcompanions:roly_poly,Roly-Poly,mob,0,"Spawns: forests, swamps, lush caves",,,,keep,none,,Ambient; bait
+crittersandcompanions,mob:crittersandcompanions:weevil,Acorn Weevil,mob,0,"Spawns: forests, lush caves; tamed with acorns",,,,keep,none,,Companion that throws dirt
+crittersandcompanions,mob:crittersandcompanions:stag_beetle,Stag Beetle,mob,0,"Spawns: forests, lush caves; tamed with berries",,,,keep,none,,Hard-hitting companion
+crittersandcompanions,mob:crittersandcompanions:jumping_spider,Jumping Spider,mob,1,"Spawns: forests, jungles, lush caves; tamed with dragonfly wings",,,,keep,none,,"Silk: the design's spider silk bowstrings, silk lead"
 crittersandcompanions,mob:crittersandcompanions:red_panda,Red Panda,mob,1,Spawns: jungles; tamed with sweet berries,,,,keep,none,,Scares off neutral predators
 crittersandcompanions,mob:crittersandcompanions:shima_enaga,Shima Enaga,mob,0,Spawns: snowy biomes; tamed with seeds,,,,keep,none,,Feathers
 crittersandcompanions,mob:crittersandcompanions:sea_bunny,Sea Bunny,mob,0,Spawns: oceans,,,,keep,none,,Slime (a bottle of it)
-crittersandcompanions,mob:crittersandcompanions:dumbo_octopus,Dumbo Octopus,mob,1,Spawns: deep oceans,,,,keep,none,,Gives a drowning player an air bubble
+crittersandcompanions,mob:crittersandcompanions:dumbo_octopus,Dumbo Octopus,mob,1,Spawns: temperate and warm oceans,,,,keep,none,,Gives a drowning player an air bubble
 crittersandcompanions,mob:crittersandcompanions:snail,Snail (Critters),mob,-,Never spawns,,,,cut,config,naturalist:snail,Naturalist's snail stays
 hybrid_birds,mob:hybrid_birds:duck,Duck,mob,0,"Spawns: rivers, swamps",,,,keep,none,,"Livestock: duck, eggs, feathers; owns ducks over Naturalist's"
 hybrid_birds,mob:hybrid_birds:goose,Goose,mob,0,"Spawns: rivers, taiga",,,,keep,none,,"Livestock: goose, eggs, feathers (down for bedding)"
@@ -71,7 +71,7 @@ hybrid_birds,mob:hybrid_birds:peacock,Peacock,mob,1,Spawns: jungles,,,,keep,none
 hybrid_birds,mob:hybrid_birds:swan,Swan,mob,0,Spawns: rivers,,,,keep,none,,"Ambient; eggs, feathers"
 hybrid_birds,mob:hybrid_birds:puffin,Puffin,mob,0,Spawns: cold shores,,,,keep,none,,Puffin meat: food on cold coasts
 hybrid_birds,mob:hybrid_birds:seagull,Seagull,mob,0,"Spawns: beaches, oceans",,,,keep,none,,Follows anyone holding fish; drops fish
-hybrid_birds,mob:hybrid_birds:pelican,Pelican,mob,0,Spawns: warm beaches,,,,keep,none,,Follows anyone holding fish
+hybrid_birds,mob:hybrid_birds:pelican,Pelican,mob,0,"Spawns: beaches, temperate and warm oceans",,,,keep,none,,Follows anyone holding fish
 hybrid_birds,mob:hybrid_birds:albatross,Albatross,mob,1,Spawns: deep oceans,,,,keep,none,,Ambient over open sea
 naturalist,naturalist:duck,Raw Duck (Naturalist),item,-,Its duck never spawns,,,,cut,datapack,hybrid_birds:duck,
 naturalist,naturalist:cooked_duck,Cooked Duck (Naturalist),item,-,Its duck never spawns,,,,cut,datapack,hybrid_birds:cooked_duck,
@@ -122,10 +122,11 @@ naturalist,naturalist:bee,Bee (caught),item,0,Capture net,,,,keep,none,,Complica
 naturalist,naturalist:silverfish,Silverfish (caught),item,0,Capture net,,,,keep,none,,
 naturalist,naturalist:endermite,Endermite (caught),item,8,"Capture net, in the End",,,,keep,none,,
 naturalist,naturalist:hedgehog,Hedgehog (caught),item,0,Capture net,,,,keep,none,,
-naturalist,naturalist:rat,Rat (caught),item,0,Capture net,,,,keep,none,,
+naturalist,naturalist:rat,Rat (caught),item,0,No source: Naturalist's rat is off,,,,cut,datapack,exile_legends:rat,Hidden
 naturalist,naturalist:scorpion,Scorpion (caught),item,1,Capture net,,,,keep,none,,
 naturalist,naturalist:cattail*,Cattail and its fluff,item,0,Swamps and rivers,,,,keep,none,,"The design's reed: thatch, paper, bedding"
 naturalist,naturalist:duckweed,Duckweed,item,0,Still water,,,,keep,none,,Duck feed; compost
+naturalist,naturalist:cooked_fish_fillet,Cooked Fish Fillet,item,0,None: 2.0.7 has its name but registers no item,,,,keep,none,,"No food row, because there is no item"
 naturalist,naturalist:music_disc_*,Music discs,item,1,Loot,,,,keep,none,,
 naturalist,naturalist:plush_bear,Bear plush,item,0,Workbench: fur,,,,keep,none,,Furniture value row owed
 naturalist,naturalist:knapsack_filled,Knapsack (filled),item,-,Recipe removed,,,,cut,datapack,sophisticatedbackpacks:backpack,
@@ -163,7 +164,6 @@ naturalist,naturalist:blobfish,Blobfish,item,0,"Hunting, fishing or livestock; c
 naturalist,naturalist:cooked_blobfish,Cooked Blobfish,item,0,"Hunting, fishing or livestock; cooked at a campfire",,,,keep,none,,Food row in foods/naturalist.json (200 kcal)
 naturalist,naturalist:clam_meat,Clam Meat,item,0,"Hunting, fishing or livestock; cooked at a campfire",,,,keep,none,,Food row in foods/naturalist.json (80 kcal)
 naturalist,naturalist:cooked_clam_meat,Cooked Clam Meat,item,0,"Hunting, fishing or livestock; cooked at a campfire",,,,keep,none,,Food row in foods/naturalist.json (140 kcal)
-naturalist,naturalist:cooked_fish_fillet,Cooked Fish Fillet,item,0,"Hunting, fishing or livestock; cooked at a campfire",,,,keep,none,,Food row in foods/naturalist.json (250 kcal)
 naturalist,naturalist:crab_meat,Crab Meat,item,0,"Hunting, fishing or livestock; cooked at a campfire",,,,keep,none,,Food row in foods/naturalist.json (120 kcal)
 naturalist,naturalist:cooked_crab_meat,Cooked Crab Meat,item,0,"Hunting, fishing or livestock; cooked at a campfire",,,,keep,none,,Food row in foods/naturalist.json (200 kcal)
 hybrid_birds,hybrid_birds:duck,Duck,item,0,"Hunting, fishing or livestock; cooked at a campfire",,,,keep,none,,Food row in foods/hybrid_birds.json (240 kcal)

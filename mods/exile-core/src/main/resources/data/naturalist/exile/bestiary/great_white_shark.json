@@ -3,8 +3,11 @@
   "kind": "monster",
   "act": 1,
   "habitat": [
-    "minecraft:warm_ocean",
-    "minecraft:lukewarm_ocean"
+    "minecraft:deep_lukewarm_ocean",
+    "minecraft:lukewarm_ocean",
+    "minecraft:warm_ocean"
   ],
-  "drops": "naturalist:entities/great_white_shark"
+  "drops": "naturalist:entities/great_white_shark",
+  "lore": "exile_core.bestiary.naturalist.great_white_shark.lore",
+  "behaviour": "exile_core.bestiary.naturalist.great_white_shark.behaviour"
 }

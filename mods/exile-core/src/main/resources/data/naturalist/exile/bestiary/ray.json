@@ -5,5 +5,7 @@
   "habitat": [
     "#minecraft:is_ocean"
   ],
-  "drops": "naturalist:entities/ray"
+  "drops": "naturalist:entities/ray",
+  "lore": "exile_core.bestiary.naturalist.ray.lore",
+  "behaviour": "exile_core.bestiary.naturalist.ray.behaviour"
 }

@@ -3,8 +3,8 @@
   "kind": "creature",
   "act": 1,
   "habitat": [
-    "minecraft:bamboo_jungle",
-    "#minecraft:is_jungle"
+    "#c:is_jungle"
   ],
-  "drops": "crittersandcompanions:entities/red_panda"
+  "lore": "exile_core.bestiary.crittersandcompanions.red_panda.lore",
+  "behaviour": "exile_core.bestiary.crittersandcompanions.red_panda.behaviour"
 }

@@ -3,7 +3,10 @@
   "kind": "creature",
   "act": 0,
   "habitat": [
-    "#minecraft:is_forest"
+    "#c:is_forest",
+    "#c:is_lush",
+    "#c:is_swamp"
   ],
-  "drops": "crittersandcompanions:entities/roly_poly"
+  "lore": "exile_core.bestiary.crittersandcompanions.roly_poly.lore",
+  "behaviour": "exile_core.bestiary.crittersandcompanions.roly_poly.behaviour"
 }

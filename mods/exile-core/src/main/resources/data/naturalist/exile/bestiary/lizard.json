@@ -3,11 +3,16 @@
   "kind": "creature",
   "act": 0,
   "habitat": [
-    "minecraft:swamp",
-    "minecraft:desert",
-    "#minecraft:is_jungle",
+    "#c:is_desert",
+    "#c:is_swamp",
     "#minecraft:is_forest",
-    "#minecraft:is_savanna"
+    "#minecraft:is_jungle",
+    "#minecraft:is_savanna",
+    "minecraft:desert",
+    "minecraft:mangrove_swamp",
+    "minecraft:swamp"
   ],
-  "drops": "naturalist:entities/lizard"
+  "drops": "naturalist:entities/lizard",
+  "lore": "exile_core.bestiary.naturalist.lizard.lore",
+  "behaviour": "exile_core.bestiary.naturalist.lizard.behaviour"
 }

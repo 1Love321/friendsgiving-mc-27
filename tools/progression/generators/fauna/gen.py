@@ -5,34 +5,39 @@
 - datapacks/exile-progression/data/...: Naturalist's duplicate species switched off, clashing recipes removed,
   Hybrid Birds' egg tag widened to #c:eggs
 - mods/exile-core/.../exile/foods/<ns>.json: food rows for every new meat and fish
-- mods/exile-core/.../data/<ns>/exile/bestiary/<mob>.json: a bestiary page per species that spawns
+- mods/exile-core/.../data/<ns>/exile/bestiary/<mob>.json: a bestiary page per species that spawns; habitat and
+  drops come from spawns.json (spawns.py reads them from the mods), lore and behaviour from book.py
+- mods/exile-core/.../lang/en_us.json: the pages' lore and behaviour lines
 - the rawhide (Exile Tinkers) and herd (Exile Legends) entity tags gain the new hoofed and herd animals
 """
 import csv, json, os, sys
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from species import SPECIES, ITEMS, FOODS, HOOFED, HERDS, NATURALIST_OFF, REMOVED_RECIPES  # noqa: E402
+from book import BOOK  # noqa: E402
 
 ROOT = os.path.abspath(os.path.join(os.path.dirname(__file__), "../../../.."))
 DP = os.path.join(ROOT, "datapacks/exile-progression/data")
 CORE = os.path.join(ROOT, "mods/exile-core/src/main/resources/data")
+LANG = os.path.join(ROOT, "mods/exile-core/src/main/resources/assets/exile_core/lang/en_us.json")
+SPAWNS = os.path.join(os.path.dirname(os.path.abspath(__file__)), "spawns.json")
 COLUMNS = ["mod", "item", "name", "kind", "act", "gate", "station", "skill", "level", "change", "mechanism",
            "replaced_by", "notes"]
 OWNER = {"duck": "hybrid_birds:duck", "turkey": "hybrid_birds:turkey",
          "dragonfly": "crittersandcompanions:dragonfly", "crab": "quark:crab", "snail": "naturalist:snail",
-         "butterfly": "butterflies:*", "caterpillar": "butterflies:*"}
+         "butterfly": "butterflies:*", "caterpillar": "butterflies:*", "rat": "exile_legends:rat"}
 
 
 def write_json(path, data):
     os.makedirs(os.path.dirname(path), exist_ok=True)
     with open(path, "w", encoding="utf-8") as f:
-        json.dump(data, f, indent=2)
+        json.dump(data, f, indent=2, ensure_ascii=False)
         f.write("\n")
 
 
 def ledger():
     rows = []
-    for ns, path, name, act, kind, _hab, change, gate, notes in SPECIES:
+    for ns, path, name, act, kind, change, gate, notes in SPECIES:
         mech = {"keep": "none", "cut": "datapack" if ns == "naturalist" else "config"}[change]
         rows.append({"mod": ns, "item": f"mob:{ns}:{path}", "name": name, "kind": "mob", "act": act, "gate": gate,
                      "change": change, "mechanism": mech,
@@ -83,14 +88,38 @@ def foods():
 
 
 def bestiary():
-    n = 0
-    for ns, path, _name, act, kind, habitat, change, _gate, _notes in SPECIES:
+    """One page per species that spawns, and its lore and behaviour lines in Core's lang file."""
+    with open(SPAWNS, encoding="utf-8") as f:
+        spawns = json.load(f)
+    with open(LANG, encoding="utf-8") as f:
+        lang = json.load(f)
+    n, errors = 0, []
+    for ns, path, _name, act, kind, change, _gate, _notes in SPECIES:
+        page_file = f"{CORE}/{ns}/exile/bestiary/{path}.json"
+        mob, key = f"{ns}:{path}", f"exile_core.bestiary.{ns}.{path}"
         if change == "cut":
+            if os.path.exists(page_file):
+                os.remove(page_file)
+            lang.pop(f"{key}.lore", None)
+            lang.pop(f"{key}.behaviour", None)
             continue
-        page = {"entity": f"{ns}:{path}", "kind": kind, "act": act, "habitat": habitat,
-                "drops": f"{ns}:entities/{path}"}
-        write_json(f"{CORE}/{ns}/exile/bestiary/{path}.json", page)
+        spawn, lines = spawns.get(mob), BOOK.get(mob)
+        if not spawn or not spawn["habitat"]:
+            errors.append(f"{mob}: no habitat in spawns.json (rerun spawns.py)")
+            continue
+        if not lines:
+            errors.append(f"{mob}: no lore and behaviour in book.py")
+            continue
+        page = {"entity": mob, "kind": kind, "act": act, "habitat": spawn["habitat"]}
+        if spawn["loot"]:
+            page["drops"] = f"{ns}:entities/{path}"
+        page["lore"], page["behaviour"] = f"{key}.lore", f"{key}.behaviour"
+        lang[page["lore"]], lang[page["behaviour"]] = lines
+        write_json(page_file, page)
         n += 1
+    if errors:
+        sys.exit("fauna: " + "; ".join(errors))
+    write_json(LANG, lang)
     return n
 
 

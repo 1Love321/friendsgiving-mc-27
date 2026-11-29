@@ -3,7 +3,9 @@
   "kind": "creature",
   "act": 0,
   "habitat": [
-    "#minecraft:is_forest"
+    "#c:is_forest",
+    "#c:is_lush"
   ],
-  "drops": "crittersandcompanions:entities/stag_beetle"
+  "lore": "exile_core.bestiary.crittersandcompanions.stag_beetle.lore",
+  "behaviour": "exile_core.bestiary.crittersandcompanions.stag_beetle.behaviour"
 }

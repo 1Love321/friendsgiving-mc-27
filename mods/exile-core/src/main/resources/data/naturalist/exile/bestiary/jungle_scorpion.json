@@ -5,5 +5,7 @@
   "habitat": [
     "#minecraft:is_jungle"
   ],
-  "drops": "naturalist:entities/jungle_scorpion"
+  "drops": "naturalist:entities/jungle_scorpion",
+  "lore": "exile_core.bestiary.naturalist.jungle_scorpion.lore",
+  "behaviour": "exile_core.bestiary.naturalist.jungle_scorpion.behaviour"
 }

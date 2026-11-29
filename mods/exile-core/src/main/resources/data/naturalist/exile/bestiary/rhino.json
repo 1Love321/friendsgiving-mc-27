@@ -5,5 +5,7 @@
   "habitat": [
     "#minecraft:is_savanna"
   ],
-  "drops": "naturalist:entities/rhino"
+  "drops": "naturalist:entities/rhino",
+  "lore": "exile_core.bestiary.naturalist.rhino.lore",
+  "behaviour": "exile_core.bestiary.naturalist.rhino.behaviour"
 }

@@ -3,8 +3,11 @@
   "kind": "creature",
   "act": 1,
   "habitat": [
-    "minecraft:lush_caves",
-    "#minecraft:is_jungle"
+    "#c:is_forest",
+    "#c:is_jungle",
+    "#c:is_lush"
   ],
-  "drops": "crittersandcompanions:entities/jumping_spider"
+  "drops": "crittersandcompanions:entities/jumping_spider",
+  "lore": "exile_core.bestiary.crittersandcompanions.jumping_spider.lore",
+  "behaviour": "exile_core.bestiary.crittersandcompanions.jumping_spider.behaviour"
 }

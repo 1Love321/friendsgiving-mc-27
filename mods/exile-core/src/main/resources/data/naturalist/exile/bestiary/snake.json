@@ -3,11 +3,24 @@
   "kind": "monster",
   "act": 0,
   "habitat": [
+    "#c:is_beach",
+    "#c:is_desert",
+    "#c:is_plains",
+    "#c:is_sandy",
+    "#c:is_swamp",
+    "#minecraft:is_badlands",
     "#minecraft:is_forest",
-    "minecraft:plains",
-    "minecraft:swamp",
+    "#minecraft:is_jungle",
+    "#minecraft:is_river",
+    "#minecraft:is_savanna",
+    "minecraft:beach",
     "minecraft:desert",
-    "#minecraft:is_jungle"
+    "minecraft:mangrove_swamp",
+    "minecraft:plains",
+    "minecraft:stony_shore",
+    "minecraft:swamp"
   ],
-  "drops": "naturalist:entities/snake"
+  "drops": "naturalist:entities/snake",
+  "lore": "exile_core.bestiary.naturalist.snake.lore",
+  "behaviour": "exile_core.bestiary.naturalist.snake.behaviour"
 }

@@ -6,5 +6,7 @@
     "#minecraft:is_jungle",
     "minecraft:lush_caves"
   ],
-  "drops": "naturalist:entities/piranha"
+  "drops": "naturalist:entities/piranha",
+  "lore": "exile_core.bestiary.naturalist.piranha.lore",
+  "behaviour": "exile_core.bestiary.naturalist.piranha.behaviour"
 }

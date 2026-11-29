@@ -3,9 +3,14 @@
   "kind": "creature",
   "act": 1,
   "habitat": [
-    "minecraft:swamp",
+    "#c:is_desert",
+    "#c:is_swamp",
+    "#minecraft:is_jungle",
     "minecraft:desert",
-    "#minecraft:is_jungle"
+    "minecraft:mangrove_swamp",
+    "minecraft:swamp"
   ],
-  "drops": "naturalist:entities/tortoise"
+  "drops": "naturalist:entities/tortoise",
+  "lore": "exile_core.bestiary.naturalist.tortoise.lore",
+  "behaviour": "exile_core.bestiary.naturalist.tortoise.behaviour"
 }

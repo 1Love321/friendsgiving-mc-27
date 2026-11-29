@@ -3,8 +3,11 @@
   "kind": "creature",
   "act": 0,
   "habitat": [
-    "#minecraft:is_river",
-    "minecraft:swamp"
+    "#c:is_lush",
+    "#c:is_river",
+    "#c:is_swamp"
   ],
-  "drops": "crittersandcompanions:entities/dragonfly"
+  "drops": "crittersandcompanions:entities/dragonfly",
+  "lore": "exile_core.bestiary.crittersandcompanions.dragonfly.lore",
+  "behaviour": "exile_core.bestiary.crittersandcompanions.dragonfly.behaviour"
 }
