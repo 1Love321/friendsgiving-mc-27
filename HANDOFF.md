@@ -260,6 +260,8 @@ the pack ships as a packwiz export (`cd pack && packwiz modrinth export`). Serve
 
 ## Decisions
 
+- 2026-11-29: Create Aeronautics, Sable and Create Cosmonautics are out of the manifest for now (Ian). Sable's physics step dominated the Server thread in the first-look client and made block break/place lag. Cleanup, titanium source and the vehicles route are #203. Feature order cycle in redwood_grove is #199.
+
 - 2026-11-29 (Ian): L_Ender's Cataclysm is out. Ian's "Cataclysm and Thorium" meant the Terraria Calamity and Thorium mods. The jar, Lionfish API (its only dependent), its 226 bosses.csv rows, the `exile-progression` cataclysm overrides, its c: tag entries (black steel as steel, ancient metal as bronze) and its furniture and food rows are gone. Chipped's obsidian bricks, polished obsidian and polished end stone are back in their bench groups. The Withering modifier now takes a wither skeleton skull. Rung 5 keeps Mowzie's; the boss-ladder rework adds our own Frontier bosses there. `tools/progression/generators/bosses/` still emits Cataclysm rows, so don't rerun it until that rework replaces it.
 - 2026-11-29 (Ian): everything from the Living world tab lives in one mod, Exile Legends, on top of Core, Commons and Frontier (#153). By hand (knapping, clay forming, pit kiln) goes to the Act 0 thread, and Tinkers' part builder is removed at Act 0 (#156).
 - 2026-11-29: Dwarf Fortress is a source of rules, not content. The Living world tab borrows the rules that make stories (event record, memories, travelers, moods) in the Starfall's own voice, and none of DF's races, creatures or names. All new simulation rides Commons' daily step, event hooks or a one-time world-creation job; no per-block temperature, no pressure fluids (#153).
