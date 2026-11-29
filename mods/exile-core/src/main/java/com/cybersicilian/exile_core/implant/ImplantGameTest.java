@@ -70,7 +70,7 @@ public final class ImplantGameTest {
             return;
         }
         // A hurt arm weakens its implants down to the floor; a null body (no First Aid) means full strength.
-        BodyHealth body = BodyHealth.full(0, ExileBody.CFG);
+        BodyHealth body = BodyHealth.full(0, ExileBody.cfg());
         body.damage(BodyPart.RIGHT_ARM, 1000);
         Implants.apply(p, body);
         if (Math.abs(grip(p) - 2 * one * ImplantConfig.DEFAULTS.strengthFloor()) > 1e-9) {
