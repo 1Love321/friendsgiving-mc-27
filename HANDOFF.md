@@ -112,8 +112,6 @@ Agents:
 - #27 large: wire Commons to Core's room scanner, stockpiles and judge (after #5, #16).
 - #68 small: regenerate the Compendium once the skill-tree rework and cryopod intro are in the doc; done when the published book matches the doc.
 - #69 medium: draw the 5 embedded diagrams as Compendium plates.
-- #110 small: once the progression ledger merges, rebuild and republish the Starfall Wiki and check acts, gates and cut rows; done when the ledger categories fill.
-- #109 small: build the wiki with the 1.21.1 client jar on the Mac for vanilla sprites; done when only entities and planned content lack sprites.
 - #111 medium: boss and mob portraits for the wiki (Exile Lens renders).
 - #9-#15: Exile Frontier work, claimed by the Terraria-track thread.
 
@@ -183,8 +181,6 @@ the pack ships as a packwiz export (`cd pack && packwiz modrinth export`). Serve
 - #63 Alchemy: flasks, draughts and coatings brewed on a cauldron map (Alchemy tab)
 - #68 Regenerate the Artificer's Compendium after the skill-tree rework and cryopod intro
 - #69 Draw the five embedded diagrams as Compendium plates
-- #109 Wiki: vanilla sprites and names from a Minecraft client jar
-- #110 Wiki: verify the progression ledger feeds acts, gates and stub pages
 - #111 Wiki: render boss and mob portraits
 - #89 Magic items and weapons: one magic system on Iron's Spells, Channeling and Summoning (Magic tab)
 - #90 Logical completion: family manifest, pack test and gap fill
@@ -253,6 +249,7 @@ the pack ships as a packwiz export (`cd pack && packwiz modrinth export`). Serve
 
 ## Deltas
 
+- 2026-11-29: wiki groups every material's forms on one page; sprites from the client jar, all mod jars (CI fetches them) and the PixelLab art packs; reads the merged ledger (last row per id wins); served from GitHub Pages (custom domain optional). Closes #109, #110.
 - 2026-11-29: wiki clusters variants onto one page and drops content the ledger does not place (5,700 pages, 617 recipes).
 - 2026-11-29: wiki wired to the progression ledger (PR #113 branch; 6,900 pages, cut/hidden/merged rows on "Removed content"), shaped recipes drawn as crafting grids, GitHub Pages workflow for starfall.iancaltabiano.com.
 - 2026-11-29: tools/wiki (the Starfall Wiki generator) added and published; #109, #110, #111 opened.
