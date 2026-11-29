@@ -77,6 +77,9 @@ public final class LandmarkDiscovery {
     }
 
     static void discover(ServerPlayer player, LandmarkPiece lp) {
+        if (!lp.kind().announce) {
+            return; // the wayside: found, not mapped
+        }
         CompoundTag all = player.getPersistentData().getCompound(KEY);
         String id = Long.toString(lp.origin().asLong());
         if (all.contains(id)) {

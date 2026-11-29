@@ -9,7 +9,9 @@
     "oritech": "Oritech",
     "ae2": "AE2",
     "celestech": "CelesTech",
-    "rocketnautics": "Cosmonautics"
+    "rocketnautics": "Cosmonautics",
+    "simulated": "Create Simulated",
+    "aeronautics": "Create Aeronautics"
   },
   "roots": ["create"],
   "handoffs": [
@@ -29,6 +31,11 @@
     {"kind": "part", "from": "oritech:motor", "to": "celestech:structure_assembler", "why": "Every CelesTech multiblock is raised by the structure assembler, which runs on an Oritech motor."},
     {"kind": "part", "from": "ae2:engineering_processor", "to": "celestech:structure_assembler", "why": "And is driven by an AE2 engineering processor, so the space tier needs both Act 7 mods."},
     {"kind": "part", "from": "rocketnautics:raw_titanium", "to": "celestech:ilmenite_dust", "why": "Cosmonautics' titanium crushes to CelesTech's ilmenite (late-tech wave 2)."},
+    {"kind": "part", "from": "create:brass_casing", "to": "simulated:analog_transmission", "why": "Simulated's drivetrain is Create brass: the Act 3 vehicle grows out of a Create build."},
+    {"kind": "part", "from": "create:propeller", "to": "aeronautics:andesite_propeller", "why": "Aeronautics' first thrust is Create's own propeller."},
+    {"kind": "part", "from": "simulated:gyroscopic_mechanism", "to": "aeronautics:gyroscopic_propeller_bearing", "why": "The Act 5 autopilot is Simulated's gyroscope inside an Aeronautics bearing."},
+    {"kind": "part", "from": "create:copper_casing", "to": "rocketnautics:titanium_casing", "why": "The rocket's resilient casing is Create copper casing clad in titanium alloy."},
+    {"kind": "part", "from": "create:electron_tube", "to": "rocketnautics:magnetic_stabilizer", "why": "Rocket guidance grows from Create's valve electronics."},
     {"kind": "flow", "carrier": "rotation", "from": "create", "to": "createaddition", "how": "A Create shaft turns a Crafts & Additions alternator (Act 3, 88% efficient).", "issue": "#120"},
     {"kind": "flow", "carrier": "FE", "from": "createaddition", "to": "oritech", "how": "Oritech's cables pull from Crafts & Additions accumulators and alternators (fork change), so the Act 3 grid powers the Act 7 machines.", "issue": "#120"},
     {"kind": "flow", "carrier": "FE", "from": "oritech", "to": "ae2", "how": "AE2's energy acceptor takes FE from the Oritech cable network.", "issue": "#120"},

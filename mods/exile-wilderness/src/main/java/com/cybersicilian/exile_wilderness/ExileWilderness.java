@@ -1,5 +1,6 @@
 package com.cybersicilian.exile_wilderness;
 
+import com.cybersicilian.exile_wilderness.block.WakeBlocks;
 import com.cybersicilian.exile_wilderness.block.WildBlocks;
 import com.cybersicilian.exile_wilderness.world.WildFeatures;
 import com.cybersicilian.exile_wilderness.world.landmark.LandmarkCommands;
@@ -29,6 +30,7 @@ public final class ExileWilderness {
     public static final Logger LOGGER = LogUtils.getLogger();
 
     public ExileWilderness(IEventBus modBus, ModContainer container) {
+        WakeBlocks.bootstrap();
         WildBlocks.BLOCKS.register(modBus);
         WildBlocks.ITEMS.register(modBus);
         WildFeatures.FEATURES.register(modBus);

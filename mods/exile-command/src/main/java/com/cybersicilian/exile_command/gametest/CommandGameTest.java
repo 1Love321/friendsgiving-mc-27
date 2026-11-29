@@ -56,7 +56,7 @@ public final class CommandGameTest {
     public static void noOrdersThroughAWall(GameTestHelper h) {
         floor(h);
         for (int x = 0; x < 12; x++) for (int y = 1; y < 7; y++) h.setBlock(x, y, 5, Blocks.STONE);
-        IronGolem golem = h.spawn(EntityType.IRON_GOLEM, new BlockPos(5, 1, 9));
+        IronGolem golem = RtsGameTest.golem(h, new BlockPos(5, 1, 9));
         Player p = h.makeMockPlayer(GameType.SURVIVAL);
         int n = order(h, new BlockPos(5, 1, 1), p, golem.getId(), OrderKind.MOVE, new BlockPos(5, 1, 10), -1);
         if (n != 0 || golem.hasData(CommandRegistries.ORDER)) h.fail("A unit behind a wall took an order");
@@ -66,7 +66,7 @@ public final class CommandGameTest {
     @GameTest(template = "field", timeoutTicks = 200)
     public static void moveReachesThePoint(GameTestHelper h) {
         floor(h);
-        IronGolem golem = h.spawn(EntityType.IRON_GOLEM, new BlockPos(2, 1, 6));
+        IronGolem golem = RtsGameTest.golem(h, new BlockPos(2, 1, 6));
         Player p = h.makeMockPlayer(GameType.SURVIVAL);
         BlockPos to = new BlockPos(9, 1, 6);
         if (order(h, new BlockPos(1, 1, 1), p, golem.getId(), OrderKind.MOVE, to, -1) != 1) {
@@ -83,7 +83,7 @@ public final class CommandGameTest {
     @GameTest(template = "field", timeoutTicks = 200)
     public static void attackHurtsTheTarget(GameTestHelper h) {
         floor(h);
-        IronGolem golem = h.spawn(EntityType.IRON_GOLEM, new BlockPos(3, 1, 6));
+        IronGolem golem = RtsGameTest.golem(h, new BlockPos(3, 1, 6));
         Husk husk = h.spawnWithNoFreeWill(EntityType.HUSK, new BlockPos(7, 1, 6));
         Player p = h.makeMockPlayer(GameType.SURVIVAL);
         if (order(h, new BlockPos(1, 1, 1), p, golem.getId(), OrderKind.ATTACK, new BlockPos(7, 1, 6), husk.getId()) != 1) {
@@ -97,7 +97,7 @@ public final class CommandGameTest {
     @GameTest(template = "field", timeoutTicks = 200)
     public static void ordersOutlastTheSession(GameTestHelper h) {
         floor(h);
-        IronGolem golem = h.spawn(EntityType.IRON_GOLEM, new BlockPos(2, 1, 6));
+        IronGolem golem = RtsGameTest.golem(h, new BlockPos(2, 1, 6));
         Player p = h.makeMockPlayer(GameType.SURVIVAL);
         BlockPos to = new BlockPos(9, 1, 6);
         order(h, new BlockPos(1, 1, 1), p, golem.getId(), OrderKind.MOVE, to, -1);
@@ -120,8 +120,8 @@ public final class CommandGameTest {
     @GameTest(template = "field")
     public static void twoCommandersShareAPost(GameTestHelper h) {
         floor(h);
-        IronGolem a = h.spawn(EntityType.IRON_GOLEM, new BlockPos(3, 1, 6));
-        IronGolem b = h.spawn(EntityType.IRON_GOLEM, new BlockPos(7, 1, 6));
+        IronGolem a = RtsGameTest.golem(h, new BlockPos(3, 1, 6));
+        IronGolem b = RtsGameTest.golem(h, new BlockPos(7, 1, 6));
         Player one = h.makeMockPlayer(GameType.SURVIVAL), two = h.makeMockPlayer(GameType.SURVIVAL);
         BlockPos post = h.absolutePos(new BlockPos(1, 1, 1));
         Sessions.track(one.getUUID(), h.getLevel().dimension(), post, RANGE);
@@ -149,7 +149,7 @@ public final class CommandGameTest {
     @GameTest(template = "field")
     public static void releaseClearsTheOrder(GameTestHelper h) {
         floor(h);
-        IronGolem golem = h.spawn(EntityType.IRON_GOLEM, new BlockPos(3, 1, 6));
+        IronGolem golem = RtsGameTest.golem(h, new BlockPos(3, 1, 6));
         Player p = h.makeMockPlayer(GameType.SURVIVAL);
         order(h, new BlockPos(1, 1, 1), p, golem.getId(), OrderKind.HOLD, BlockPos.ZERO, -1);
         if (!golem.hasData(CommandRegistries.ORDER)) {

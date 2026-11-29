@@ -17,7 +17,7 @@ job at world creation.
 | `storied/` | 2 | Maker's marks, deeds, earned names; the display case |
 | `folk/` | 3 | Townsfolk traits, likes, memories and ties; the Census Board; black moods (`/legends folk`) |
 | `dead/` | 4 | Coffins, graves and tombs, headstones, shades of the unburied |
-| `roads/` | 5 | Peddlers, refugees and pilgrims between linked towns |
+| `roads/` | 5 | Travelling merchants who work circuits between linked towns (named, with a purse, goodwill and a half-day stay at each square; they replace the wandering trader), refugees and pilgrims; all drawn by Commons' folk renderer. Design: `docs/townsfolk-and-merchants.md` |
 | `raids/` | 6 | Raid bands with named leaders that learn a trick and return; lairs; trophies (`/legends raid`) |
 | `raids/invasion/` | 6+ | Terraria-style invasions: unlocked by a world flag, heralded the night before, waves from different sides under a boss bar, breachers that break doors and planks, victory sets `invasion/<id>`; data in `data/*/legends/invasions/*.json`, design in `docs/invasions-and-command.md` (`/legends invasion start\|herald <id> <town>`, `stop`) |
 | `record/` | 7 | The Founding Record: the sixty years before the Wake, bound to real sites; authored lore books (`/legends record`) |

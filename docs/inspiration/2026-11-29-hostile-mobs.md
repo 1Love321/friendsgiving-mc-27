@@ -2,7 +2,7 @@
 
 Ian asked for more hostile mobs that feel like Minecraft and like this pack.
 
-**Verdict (Ian, 2026-11-29):** all five proposed mods are in, plus Alex's Mobs (through its 1.21.1 continuation).
+**Verdict (Ian, 2026-11-29):** all five proposed mods are in, plus Alex's Mobs (through its 1.21.1 continuation) and Naturalist.
 Every mob in the pack also gets a scientific name for the bestiary (the Systema, `docs/bestiary.md`). A mod with no
 NeoForge 1.21.1 build is not ruled out; it can be ported. The six mods are pinned and in `pack/ROSTER.md` under
 "Hostile and wild". The rules are the same as the [games and mods wave](2026-11-29-games-and-mods.md): one system per job,
@@ -34,7 +34,7 @@ Every mod below was checked on Modrinth on 2026-11-29 for a NeoForge 1.21.1 buil
 | [Friends&Foes](https://modrinth.com/mod/friends-and-foes-forge) | neoforge-5.0.5, 2026-11-16 (5.3M) | CC-BY-NC-ND-4.0 | In | Mob-vote mobs. Hostile ones: the Iceologer in a spruce cabin in the snow, the Illusioner in a taiga shack, and the Wildfire (master of blazes, four shields) in its own Nether citadel. Also brings critters for the collecting rows: crab, glare, moobloom, rascal, mauler, tuff golem and a copper golem that presses copper buttons | 1 to 5 | Lone illagers in their own huts aren't raiders, so Frontier still owns raids. The Wildfire becomes an Act 5 mid-boss with no core, or is switched off. Needs Resourceful Lib, already pinned |
 | [Ender Zoology](https://modrinth.com/mod/ender-zoology) | v21.1.4, 2025-09-22 (330k) | CC0-1.0 | In | Ender Zoo's remake (EnderIO's old companion, and EnderIO is in the pack): Concussion Creeper (teleports you, no block damage), Enderminy, Fallen Knight on a Fallen Mount, Wither Witch with Wither Cats, Infested Zombie, Dire Wolf, Owl. CC0, so it can be forked like Oritech | 1 to 4 | Cut its Hunting Bow and its Soulbound and Repellent enchantments. Needs Puzzles Lib, already pinned |
 
-| [Alex's Mobs Continued](https://modrinth.com/mod/alexs-mobs-continued) | 2.3.0, 2026-11-07 (390k) | GPL-3.0 | In | The unofficial 1.21.1 continuation of Alex's Mobs, with the same 89 mobs: wild animals for husbandry and the critter rows, and hostiles (Bone Serpent, Crimson Mosquito, Soul Vulture, Skelewag, Guster, Farseer, Underminer, Murmur, Mimicube). Source is public (Codx-org/AlexsMobsContinued), so it can be forked | 0 to 8 | The Void Worm boss becomes a mid-boss or is switched off. Naturalist's row in husbandry overlaps it: pick one for wild species. Needs CodxLib (new) |
+| [Alex's Mobs Continued](https://modrinth.com/mod/alexs-mobs-continued) | 2.3.0, 2026-11-07 (390k) | GPL-3.0 | In | The unofficial 1.21.1 continuation of Alex's Mobs, with the same 89 mobs: wild animals for husbandry and the critter rows, and hostiles (Bone Serpent, Crimson Mosquito, Soul Vulture, Skelewag, Guster, Farseer, Underminer, Murmur, Mimicube). Source is public (Codx-org/AlexsMobsContinued), so it can be forked | 0 to 8 | The Void Worm boss becomes a mid-boss or is switched off. Naturalist overlaps it on ten animals: Ian took both (2026-11-29) and one spawn of each pair is removed. Needs CodxLib (new) |
 
 ## Maybe
 
@@ -62,6 +62,8 @@ Deeper and Darker (Frontier, Act 6), The Undergarden (the deep layer) and Spawn 
 1. Done: pinned with `packwiz modrinth add` (with Resourceful Config and CodxLib), rows in `pack/ROSTER.md`, and a
    name for every mob in the Systema.
 2. Boot test: see `pack/BOOT-TEST.md`.
-3. Write a bestiary page per mob (`data/<namespace>/exile/bestiary/<path>.json`) with act, habitat and climate weaknesses.
-4. Audit their items into the progression ledger: cut gear, and route drops into brewing, Alchemy and modifiers.
+3. Done: the fauna family (`docs/progression/families/fauna.md`) wires all seven mods into the pack's systems: a
+   bestiary page per mob with weaknesses from its scientific name, ledger rows, gear cuts, Tinkers modifiers from the
+   drops, foods, hides, Alchemy reagents, jars and cages, and one spawn per duplicate animal.
+4. Still open (#426): lore lines for the pages, the Void Worm and Wildfire boss calls, hunt banners, a client check.
 5. Retexture the outliers to the style guide through Entity Texture Features where needed.

@@ -29,7 +29,9 @@
             {"from": "exile_core:stations", "via": "gate", "what": "the kitchen station"},
             {"from": "mowziesmobs:creatures", "via": "drop", "what": "glowing jelly (foods/mowziesmobs.json)"},
             {"from": "twilightforest:drying", "via": "material", "what": "jerky from the drying rack (foods/twilightforest.json)"},
-            {"from": "twilightforest:dimension", "via": "drop", "what": "Twilight berries, venison and dishes (foods/twilightforest.json)"}
+            {"from": "twilightforest:dimension", "via": "drop", "what": "Twilight berries, venison and dishes (foods/twilightforest.json)"},
+            {"from": "naturalist:animals", "via": "drop", "what": "wild meats with calories and food poisoning"},
+            {"from": "alexsmobs:creatures", "via": "drop", "what": "wild meats and fish"}
           ]},
         "fire": {"name": "Fire and heat levels", "pillar": "make", "act": 0,
           "role": "One heat ladder (Fire, Hot, Blazing, Starfire) and one fuel table that every furnace, kiln, burner and boiler reads.",
@@ -46,7 +48,9 @@
           "role": "The pack's one potion system: ingredients mapped on a cauldron, finishes and flasks; replaces vanilla brewing.",
           "takes": [
             {"from": "exile_core:skills", "via": "gate", "what": "Alchemy"},
-            {"from": "chemlib:elements", "via": "material", "what": "elements and compounds as reagents"}
+            {"from": "chemlib:elements", "via": "material", "what": "elements and compounds as reagents"},
+            {"from": "naturalist:animals", "via": "drop", "what": "fat and elastic tendon in the roster"},
+            {"from": "alexsmobs:creatures", "via": "drop", "what": "the scorpion's poison gland"}
           ]},
         "stockpiles": {"name": "Stockpiles", "pillar": "store", "act": 0,
           "role": "Act 0-1 storage: marked piles in the world that settlements and recipes can read, before any chest network.",
@@ -173,7 +177,16 @@
           "takes": [
             {"from": "exile_frontier:bosses", "via": "hook", "what": "boss pages"},
             {"from": "twilightforest:bosses", "via": "hook", "what": "a page per boss (docs/bestiary.md: every mob of every mod)"},
-            {"from": "mowziesmobs:bosses", "via": "hook", "what": "a page per boss (docs/bestiary.md: every mob of every mod)"}
+            {"from": "mowziesmobs:bosses", "via": "hook", "what": "a page per boss (docs/bestiary.md: every mob of every mod)"},
+            {"from": "alexsmobs:creatures", "via": "host", "what": "a bestiary page per mob, weaknesses from the Systema"},
+            {"from": "alexsmobs:void_worm", "via": "host", "what": "a bestiary page per mob, weaknesses from the Systema"},
+            {"from": "naturalist:animals", "via": "host", "what": "a bestiary page per mob, weaknesses from the Systema"},
+            {"from": "friendsandfoes:mobs", "via": "host", "what": "a bestiary page per mob, weaknesses from the Systema"},
+            {"from": "friendsandfoes:wildfire", "via": "host", "what": "a bestiary page per mob, weaknesses from the Systema"},
+            {"from": "enderzoology:mobs", "via": "host", "what": "a bestiary page per mob, weaknesses from the Systema"},
+            {"from": "endermanoverhaul:endermen", "via": "host", "what": "a bestiary page per mob, weaknesses from the Systema"},
+            {"from": "creeperoverhaul:creepers", "via": "host", "what": "a bestiary page per mob, weaknesses from the Systema"},
+            {"from": "variantsandventures:undead", "via": "host", "what": "a bestiary page per mob, weaknesses from the Systema"}
           ]}
       }
     },

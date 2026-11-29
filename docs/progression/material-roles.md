@@ -203,7 +203,6 @@ material rows (#6 hook 2) or another family's data. Tracked in #404.
     electrical contacts and electrodes (pantographs, brushes, electrolysis). Electrum carries Resonance only.
   - (b) Fluix keeps the Oritech power parts and energite is merged into it.
 - Recommend (a). Oritech's power recipes that read fluxite or fluix move to energite.
-- Coil heat ([#448](https://github.com/cybersicilian/friendsgiving-mc-27/issues/448)) proposes graphite's electrode role extend to the electric heating coil that reaches Blazing from Act 7, which fits option (a).
 
 **C7. Top tiers that are only numbers: netherite, adamant and Prometheum.**
 - Options:
@@ -220,7 +219,6 @@ Engine bronze is an aluminium bronze.
     alloy, or is cut.
   - (b) Keep all three as loot-only Tinkers rows.
 - Recommend (a): one material less, and no new verbs needed.
-- Coil heat ([#448](https://github.com/cybersicilian/friendsgiving-mc-27/issues/448)) proposes tungsten's signature be the Starfire coil (the filament metal); carbide stays its form for drill bits.
 
 **C9. Materials that still need a verb.**
 - Ironwood: proposed "rooted", so it can't be knocked back while you hold or wear it.

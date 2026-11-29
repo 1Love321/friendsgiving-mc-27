@@ -20,6 +20,7 @@ import net.minecraft.world.entity.monster.Husk;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.level.GameType;
 import net.minecraft.world.level.block.Blocks;
+import net.minecraft.world.phys.Vec3;
 import net.neoforged.neoforge.gametest.GameTestHolder;
 import net.neoforged.neoforge.gametest.PrefixGameTestTemplate;
 
@@ -37,6 +38,20 @@ public final class RtsGameTest {
         for (int x = 0; x < 12; x++) for (int z = 0; z < 12; z++) h.setBlock(x, 0, z, Blocks.STONE);
     }
 
+    /**
+     * A player-built iron golem: with Exile Commons loaded a village's own golem is turned into a town guard as it
+     * joins, so a plain {@code spawn} leaves no golem in the world.
+     */
+    static IronGolem golem(GameTestHelper h, BlockPos rel) {
+        IronGolem g = EntityType.IRON_GOLEM.create(h.getLevel());
+        if (g == null) throw new IllegalStateException("no iron golem");
+        g.setPlayerCreated(true);
+        Vec3 at = h.absoluteVec(rel.getBottomCenter());
+        g.moveTo(at.x, at.y, at.z, 0, 0);
+        h.getLevel().addFreshEntity(g);
+        return g;
+    }
+
     private static int order(GameTestHelper h, Player p, int unit, OrderKind kind, BlockPos targetRel, boolean queue, @Nullable Stance stance) {
         return Orders.issue(h.getLevel(), h.absolutePos(POST), RANGE, p, List.of(unit), kind, h.absolutePos(targetRel), -1, queue, stance);
     }
@@ -45,7 +60,7 @@ public final class RtsGameTest {
     @GameTest(template = "field", timeoutTicks = 400)
     public static void queuedMoveVisitsWaypointsInOrder(GameTestHelper h) {
         floor(h);
-        IronGolem golem = h.spawn(EntityType.IRON_GOLEM, new BlockPos(1, 1, 6));
+        IronGolem golem = golem(h, new BlockPos(1, 1, 6));
         Player p = h.makeMockPlayer(GameType.SURVIVAL);
         List<BlockPos> points = List.of(new BlockPos(5, 1, 3), new BlockPos(9, 1, 4), new BlockPos(9, 1, 9));
         int n = order(h, p, golem.getId(), OrderKind.MOVE, points.get(0), false, null)
@@ -72,7 +87,7 @@ public final class RtsGameTest {
     @GameTest(template = "field", timeoutTicks = 400)
     public static void attackMoveFightsOnTheWay(GameTestHelper h) {
         floor(h);
-        IronGolem golem = h.spawn(EntityType.IRON_GOLEM, new BlockPos(1, 1, 6));
+        IronGolem golem = golem(h, new BlockPos(1, 1, 6));
         Husk husk = h.spawnWithNoFreeWill(EntityType.HUSK, new BlockPos(6, 1, 7));
         Player p = h.makeMockPlayer(GameType.SURVIVAL);
         BlockPos to = new BlockPos(10, 1, 6);
@@ -95,7 +110,7 @@ public final class RtsGameTest {
     @GameTest(template = "field", timeoutTicks = 120)
     public static void passiveNeverAttacks(GameTestHelper h) {
         floor(h);
-        IronGolem golem = h.spawn(EntityType.IRON_GOLEM, new BlockPos(5, 1, 6));
+        IronGolem golem = golem(h, new BlockPos(5, 1, 6));
         Husk husk = h.spawnWithNoFreeWill(EntityType.HUSK, new BlockPos(6, 1, 6));
         Player p = h.makeMockPlayer(GameType.SURVIVAL);
         if (order(h, p, golem.getId(), OrderKind.STANCE, BlockPos.ZERO, false, Stance.PASSIVE) != 1
@@ -113,7 +128,7 @@ public final class RtsGameTest {
     @GameTest(template = "field")
     public static void setRoleNeedsASession(GameTestHelper h) {
         floor(h);
-        IronGolem golem = h.spawn(EntityType.IRON_GOLEM, new BlockPos(5, 1, 6));
+        IronGolem golem = golem(h, new BlockPos(5, 1, 6));
         Player p = h.makeMockPlayer(GameType.SURVIVAL);
         RoleKind before = Roles.role(golem);
         RoleKind want = before == RoleKind.MEDIC ? RoleKind.HAULER : RoleKind.MEDIC;

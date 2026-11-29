@@ -61,8 +61,9 @@ Added 2026-11-29 from the hostile-mobs wave (`docs/inspiration/2026-11-29-hostil
 | Creeper Overhaul | `creeper-overhaul` | 4.0.6 | ARR | 16 biome creepers; last release 2025-01 |
 | Enderman Overhaul | `enderman-overhaul` | 2.0.3 | ARR | 18 biome endermen, the scarab and the spirit; 8 pearl variants to check against the Descent gate |
 | Friends&Foes | `friends-and-foes-forge` | neoforge-5.0.5+mc1.21.1 | CC-BY-NC-ND-4.0 | Iceologer and Illusioner huts, the Wildfire (mid-boss, no core), and critters |
-| Ender Zoology | `ender-zoology` | v21.1.4-1.21.1-NeoForge | CC0-1.0 | Fallen Knights, Wither Witches, Dire Wolves; Hunting Bow and its two enchantments to be cut |
+| Ender Zoology | `ender-zoology` | v21.1.4-1.21.1-NeoForge | CC0-1.0 | Fallen Knights, Wither Witches, Dire Wolves; Hunting Bow and its enchantments cut (fauna family) |
 | Alex's Mobs Continued | `alexs-mobs-continued` | 2.3.0+1.21.1-neoforge | GPL-3.0-only | The unofficial 1.21.1 continuation of Alex's Mobs (89 mobs). The Void Worm is a mid-boss or switched off |
+| Naturalist | `naturalist` | 2.0.7 (neoforge-1.21.1) | Custom (Starfish Studios) | 47 wild animals (Ian, 2026-11-29: take both it and Alex's). Ten duplicate spawns are removed and the capture net is cut (`docs/progression/families/fauna.md`) |
 
 ## World generation
 

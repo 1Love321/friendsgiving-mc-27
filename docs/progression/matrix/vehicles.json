@@ -162,19 +162,114 @@
       "name": "Create: Ballast",
       "subsystems": {
         "ballast": {"name": "Ballast stones", "pillar": "move", "act": 3,
-          "role": "A dense block that trims a physics vehicle's weight and centre of mass; with Aeronautics and Sable set aside it has no vehicle to trim.",
-          "gap": "#431",
+          "role": "A dense block that trims a physics vehicle's weight and centre of mass: the one way to balance a Sable build without changing its shape.",
           "takes": [
             {"from": "minecraft:terrain", "via": "material", "what": "cobblestone"}
+          ]}
+      }
+    },
+    "sable": {
+      "name": "Sable",
+      "subsystems": {
+        "physics": {"name": "Physics sub-levels", "pillar": "move", "act": 3,
+          "root": "A physics library, present from the start; nothing moves on it until a physics assembler is built.",
+          "role": "Any assembled build becomes a rigid body whose mass comes from its blocks, so an engine's size decides what it can move: the ground under every vehicle, boat, balloon, airship and rocket."}
+      }
+    },
+    "simulated": {
+      "name": "Create Simulated",
+      "subsystems": {
+        "vehicles": {"name": "Physics assembler, engine, steering and running gear", "pillar": "move", "act": 3,
+          "role": "Every built vehicle starts here, from the Act 3 steam tractor: the physics assembler turns a Create build into a Sable body, the portable engine burns from the one fuel table, and steering, throttle, gearshift, springs, ropes and glue make it drive.",
+          "takes": [
+            {"from": "sable:physics", "via": "hook", "what": "the assembled build is a Sable sub-level"},
+            {"from": "create:processing", "via": "part", "what": "brass and andesite casing, iron sheet and the engine's sequenced assembly", "items": ["create:brass_casing", "simulated:analog_transmission"]},
+            {"from": "alloyed", "via": "material", "what": "bronze sheet in the physics assembler (#c:plates/bronze)"},
+            {"from": "exile_core:fire", "via": "power", "what": "the portable engine burns from the one fuel table"},
+            {"from": "exile_core:skills", "via": "gate", "what": "Engineering 15"},
+            {"from": "exile_core:stations", "via": "gate", "what": "made at the engineering bench"},
+            {"from": "ballastmod:ballast", "via": "place", "what": "ballast stones placed into a build set its mass and balance"}
+          ]},
+        "sensors": {"name": "Vehicle sensors and linked receivers", "pillar": "move", "act": 4,
+          "role": "Altitude, velocity, laser and optical sensors and directional linked receivers read and steer a vehicle: they are wiring triggers on a moving build.",
+          "leaf": "Controls on a vehicle; nothing is made from them.",
+          "takes": [
+            {"from": "exile_core:wiring", "via": "hook", "what": "sensors are wiring triggers"},
+            {"from": "simulated:vehicles", "via": "host", "what": "mounted on a vehicle"},
+            {"from": "exile_core:skills", "via": "gate", "what": "Engineering 22"}
+          ]},
+        "autopilot": {"name": "Gyroscopic mechanism, gimbal sensor, docking connector", "pillar": "move", "act": 5,
+          "role": "Self-levelling and coupling: the gyroscopic mechanism is the autopilot verb for gimbals and smart propellers, and the docking connector couples vehicles and passes FE.",
+          "takes": [
+            {"from": "create:processing", "via": "part", "what": "brass in sequenced assembly"},
+            {"from": "simulated:vehicles", "via": "part", "what": "built onto a vehicle"},
+            {"from": "exile_core:skills", "via": "gate", "what": "Engineering 30"}
+          ]}
+      }
+    },
+    "aeronautics": {
+      "name": "Create Aeronautics",
+      "subsystems": {
+        "propellers": {"name": "Propellers and propeller bearings", "pillar": "move", "act": 3,
+          "role": "Thrust from rotation: boats, airboats and ground thrust at Act 3, the first powered vehicle on water.",
+          "leaf": "Thrust on a vehicle; the player drives it.",
+          "takes": [
+            {"from": "create:kinetics", "via": "part", "what": "Create's propeller and shafts", "items": ["create:propeller", "aeronautics:andesite_propeller"]},
+            {"from": "simulated:vehicles", "via": "hook", "what": "mounted on an assembled vehicle"},
+            {"from": "exile_core:skills", "via": "gate", "what": "Engineering 15"},
+            {"from": "exile_core:stations", "via": "gate", "what": "made at the engineering bench"},
+            {"from": "exile_core:skills", "via": "hook", "what": "vehicle skills and the one fuel table (Exile Core)"}
+          ]},
+        "balloons": {"name": "Hot-air envelopes and the burner", "pillar": "move", "act": 4,
+          "role": "Slow, fuel-burning lift: envelopes sewn at the loom over the one envelope heater, a steel burner that pollutes with its fuel.",
+          "takes": [
+            {"from": "exile_core:stations", "via": "gate", "what": "envelopes at the loom (Tailoring 22), the burner at the engineering bench"},
+            {"from": "tfmg:industry", "via": "material", "what": "steel sheet in the burner"},
+            {"from": "exile_core:fire", "via": "power", "what": "burns from the one fuel table"},
+            {"from": "simulated:vehicles", "via": "hook", "what": "lifts an assembled vehicle"}
+          ]},
+        "smart_propellers": {"name": "Smart and gyroscopic propellers", "pillar": "move", "act": 5,
+          "role": "Propellers that hold altitude and heading on their own: the autopilot for long trips.",
+          "leaf": "Controls on a vehicle; the player flies with them.",
+          "takes": [
+            {"from": "simulated:autopilot", "via": "part", "what": "the gyroscopic mechanism", "items": ["simulated:gyroscopic_mechanism", "aeronautics:gyroscopic_propeller_bearing"]},
+            {"from": "exile_core:skills", "via": "gate", "what": "Engineering 30"}
+          ]},
+        "airships": {"name": "Levitite airships", "pillar": "move", "act": 8,
+          "role": "Fuel-free lift that holds altitude, from End stone: the Act 8 verb that makes an airship a base that travels.",
+          "leaf": "Travel and a mobile base: the player rides it.",
+          "takes": [
+            {"from": "minecraft:end", "via": "material", "what": "End stone crushed to powder for levitite"},
+            {"from": "create:processing", "via": "part", "what": "crushing and mixing the blend"},
+            {"from": "aeronautics:balloons", "via": "part", "what": "the envelope and airship build"},
+            {"from": "exile_core:skills", "via": "gate", "what": "Engineering 55"}
+          ]}
+      }
+    },
+    "offroad": {
+      "name": "Create Offroad",
+      "subsystems": {
+        "wheels": {"name": "Wheels, tires and suspension", "pillar": "move", "act": 3,
+          "role": "The ground vehicle: wheel mounts on Simulated springs and rubber tires, so a tractor or truck drives over rough land.",
+          "takes": [
+            {"from": "simulated:vehicles", "via": "part", "what": "springs in the wheel mount", "items": ["simulated:spring", "offroad:wheel_mount"]},
+            {"from": "tfmg:industry", "via": "material", "what": "vulcanized rubber for tires (#c:ingots/rubber)"},
+            {"from": "create:processing", "via": "part", "what": "casing, gearbox and belts"},
+            {"from": "exile_core:skills", "via": "gate", "what": "Engineering 15"},
+            {"from": "exile_core:stations", "via": "gate", "what": "made at the engineering bench"}
+          ]},
+        "earthworks": {"name": "Borehead bearing and rock-cutting wheel", "pillar": "move", "act": 4,
+          "role": "The digging heads of the Act 4 skid steer and excavator: work vehicles that move earth into stockpiles.",
+          "gap": "#381",
+          "takes": [
+            {"from": "offroad:wheels", "via": "part", "what": "mounted on a wheeled vehicle"},
+            {"from": "tfmg:industry", "via": "material", "what": "steel sheet"},
+            {"from": "exile_core:skills", "via": "gate", "what": "Engineering 22"}
           ]}
       }
     }
   },
   "excluded": {
-    "aeronautics": "Set aside with Sable (ROSTER 'Set aside', 2026-11-29, #203): Sable's physics step was the main tick lag. Its ledger rows stay for when it returns.",
-    "sable": "Set aside (#203): the physics library under Aeronautics; no items.",
-    "simulated": "Set aside with Aeronautics, which bundles it (#203).",
-    "offroad": "Set aside with Aeronautics, which bundles it (#203).",
     "railwaysuntold": "Not added on purpose (ROSTER): it froze the server 40-140 s per route and broke Dynamic Trees.",
     "createtrackmap": "A web map served outside the game, disabled by config (vehicles design call 4 recommends dropping it); no items."
   }

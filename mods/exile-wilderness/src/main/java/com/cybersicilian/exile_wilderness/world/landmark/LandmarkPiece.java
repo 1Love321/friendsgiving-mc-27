@@ -26,12 +26,18 @@ public final class LandmarkPiece extends StructurePiece {
     final String keeper;
 
     LandmarkPiece(LandmarkKind kind, BlockPos origin, long seed) {
+        this(kind, origin, seed, null);
+    }
+
+    /** With a fixed facing (the build command); null draws one from the seed, as generation does. */
+    LandmarkPiece(LandmarkKind kind, BlockPos origin, long seed, Direction fixed) {
         super(Landmarks.PIECE.get(), 0, kind.box(origin));
         this.kind = kind;
         this.origin = origin;
         this.seed = seed;
         RandomSource rnd = RandomSource.create(seed);
-        this.facing = Direction.Plane.HORIZONTAL.getRandomDirection(rnd);
+        Direction drawn = Direction.Plane.HORIZONTAL.getRandomDirection(rnd);
+        this.facing = fixed == null ? drawn : fixed;
         String place = LandmarkNames.name(kind.culture, rnd);
         this.name = String.format(kind.titles.get(rnd.nextInt(kind.titles.size())), place);
         this.founder = LandmarkNames.person(kind.culture, rnd);
@@ -65,7 +71,7 @@ public final class LandmarkPiece extends StructurePiece {
     public void postProcess(WorldGenLevel level, StructureManager structures, ChunkGenerator generator, RandomSource random,
                             BoundingBox chunkBox, ChunkPos chunkPos, BlockPos pivot) {
         // A fresh random from the landmark's own seed: every chunk replays the same decisions and lays its share.
-        kind.builder.build(this, new Placer(level, chunkBox, origin, facing), RandomSource.create(seed ^ 0x5EEDL));
+        kind.builder.build(this, new Placer(level, generator, chunkBox, origin, facing), RandomSource.create(seed ^ 0x5EEDL));
     }
 
     public String name() {

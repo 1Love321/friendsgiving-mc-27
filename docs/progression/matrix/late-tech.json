@@ -84,7 +84,8 @@
             {"from": "create:processing", "via": "gate", "what": "Create crushing wheels crush raw titanium and spodumene to dust"},
             {"from": "chemlib:elements", "via": "fluid", "what": "ChemLib hydrogen and oxygen (CelesTech's merged into them)"},
             {"from": "oritech:power", "via": "power", "what": "FE"},
-            {"from": "exile_core:skills", "via": "gate", "what": "Engineering 55"}
+            {"from": "exile_core:skills", "via": "gate", "what": "Engineering 55"},
+            {"from": "rocketnautics:titanium_ore", "via": "part", "what": "raw titanium crushes to ilmenite dust (weave)", "items": ["rocketnautics:raw_titanium", "celestech:ilmenite_dust"]}
           ]},
         "stellar": {"name": "The stellar tier: star radar, Stellar Cannon, star generators, stellar foundry", "pillar": "power", "act": 9,
           "role": "Star matter: the star radar finds stars, the Stellar Cannon breaks them (and is to fire the four keys, hook 7), and nebula condensers, star generators and the stellar foundry and forge turn the matter into power and stellar alloys.",
@@ -110,10 +111,51 @@
             {"from": "exile_core:skills", "via": "gate", "what": "Summoning and Engineering 65"}
           ]}
       }
+    },
+    "rocketnautics": {
+      "name": "Create Cosmonautics",
+      "subsystems": {
+        "titanium_ore": {"name": "Titanium ore", "pillar": "make", "act": 8,
+          "role": "The pack's one titanium ore (ilmenite): Overworld ore at Act 8 that is never smelted, only crushed to ilmenite dust and reduced in CelesTech's arc furnace.",
+          "takes": [
+            {"from": "minecraft:terrain", "via": "place", "what": "titanium ore in the Overworld (Cosmonautics' feature until exile-ores places it, #7)"},
+            {"from": "exile_core:skills", "via": "gate", "what": "Mining 55; the Act 8 tool tier"}
+          ]},
+        "alloy": {"name": "Titanium alloy and resilient casing", "pillar": "make", "act": 9,
+          "role": "The rocket hull metal: three titanium and netherite scrap in a heated mixer, pressed to sheet and cased; the Act 9 space metal.",
+          "takes": [
+            {"from": "celestech:refining", "via": "material", "what": "titanium ingots (#c:ingots/titanium) from the arc furnace"},
+            {"from": "minecraft:nether", "via": "material", "what": "netherite scrap"},
+            {"from": "create:processing", "via": "part", "what": "heated mixing, pressing and copper casing", "items": ["create:copper_casing", "rocketnautics:titanium_casing"]},
+            {"from": "exile_core:skills", "via": "gate", "what": "Engineering 65"}
+          ]},
+        "rockets": {"name": "Crewed rockets", "pillar": "move", "act": 9,
+          "role": "Thrusters, nozzles, separators and RCS on an Aeronautics build: the only way off the world, burning rocket fuel and oxidizer from Create tanks.",
+          "takes": [
+            {"from": "rocketnautics:alloy", "via": "part", "what": "titanium alloy and resilient casing in every thruster"},
+            {"from": "create:processing", "via": "part", "what": "electron tubes in the magnetic stabilizer", "items": ["create:electron_tube", "rocketnautics:magnetic_stabilizer"]},
+            {"from": "simulated:vehicles", "via": "hook", "what": "a rocket is an assembled Sable vehicle"},
+            {"from": "create:fluids", "via": "fluid", "what": "fuel and oxidizer in Create tanks"},
+            {"from": "exile_core:skills", "via": "gate", "what": "Engineering 65"},
+            {"from": "exile_core:stations", "via": "gate", "what": "the mechanical crafter"}
+          ]},
+        "space": {"name": "Orbit and the Moon", "pillar": "explore", "act": 9,
+          "role": "The destinations: orbit, reached by flying up, and the Moon's seven biomes, whose regolith and lunar rock are a building-stone set.",
+          "leaf": "A destination; the Moon still needs its Act 9 ores, structures and loot from world generation (ledger hook).",
+          "takes": [
+            {"from": "rocketnautics:rockets", "via": "place", "what": "reached only by rocket"}
+          ]},
+        "vacuum_gear": {"name": "Anchor boots and the space helmet", "pillar": "survive", "act": 9,
+          "role": "Staying on a ship in zero g and breathing in vacuum, until a Tinkers anchor modifier and CelesTech's hermetic seal take the jobs (ledger hooks).",
+          "leaf": "Worn survival gear.",
+          "takes": [
+            {"from": "rocketnautics:alloy", "via": "part", "what": "titanium alloy plate"},
+            {"from": "celestech:implants", "via": "hook", "what": "the hermetic-seal implant is the one way to breathe in vacuum (fork)"}
+          ]}
+      }
     }
   },
   "excluded": {
-    "creatingspace": "All content cut (design call 1: Cosmonautics and CelesTech own space); the jar is to be dropped (hook 11).",
-    "rocketnautics": "Set aside: Create Cosmonautics left the manifest with Aeronautics and Sable over tick lag (ROSTER.md, #203)."
+    "creatingspace": "All content cut (design call 1: Cosmonautics and CelesTech own space); the jar is to be dropped (hook 11)."
   }
 }

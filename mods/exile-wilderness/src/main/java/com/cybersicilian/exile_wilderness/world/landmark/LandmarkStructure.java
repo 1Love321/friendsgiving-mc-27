@@ -13,19 +13,28 @@ import net.minecraft.world.level.levelgen.structure.StructureType;
 /**
  * One landmark: a named, hand-shaped ruin built in code by its kind's builder. The start looks around its chunk for
  * the highest dry ground (a ruin on a hill reads from far off), and gives up rather than build in water, unless
- * its kind stands in shallow water (the hedge hut on its stilts).
+ * its kind stands in shallow water (the hedge hut on its stilts). A kind with a slope limit (the wayside: camps,
+ * folds, yards) skips spots whose footprint rises or falls more than that. min_radius and max_radius keep a
+ * structure placed by vanilla's spread inside a band of distance from the Foundry, which is how the wayside
+ * follows the rings.
  */
 public final class LandmarkStructure extends Structure {
     public static final MapCodec<LandmarkStructure> CODEC = RecordCodecBuilder.mapCodec(i -> i.group(
             settingsCodec(i),
-            Codec.STRING.fieldOf("landmark").forGetter(s -> s.kind)
+            Codec.STRING.fieldOf("landmark").forGetter(s -> s.kind),
+            Codec.INT.optionalFieldOf("min_radius", 0).forGetter(s -> s.minRadius),
+            Codec.INT.optionalFieldOf("max_radius", Integer.MAX_VALUE).forGetter(s -> s.maxRadius)
     ).apply(i, LandmarkStructure::new));
 
     final String kind;
+    final int minRadius;
+    final int maxRadius;
 
-    public LandmarkStructure(StructureSettings settings, String kind) {
+    public LandmarkStructure(StructureSettings settings, String kind, int minRadius, int maxRadius) {
         super(settings);
         this.kind = kind;
+        this.minRadius = minRadius;
+        this.maxRadius = maxRadius;
     }
 
     @Override
@@ -35,6 +44,10 @@ public final class LandmarkStructure extends Structure {
             return Optional.empty();
         }
         ChunkPos chunk = ctx.chunkPos();
+        double r = Math.hypot(chunk.getMiddleBlockX(), chunk.getMiddleBlockZ());
+        if (r < minRadius || r > maxRadius) {
+            return Optional.empty();
+        }
         BlockPos best = null;
         int bestY = Integer.MIN_VALUE;
         for (int dx = -2; dx <= 2; dx++) {
@@ -45,6 +58,9 @@ public final class LandmarkStructure extends Structure {
                 int surface = ctx.chunkGenerator().getFirstOccupiedHeight(x, z, Heightmap.Types.WORLD_SURFACE_WG, ctx.heightAccessor(), ctx.randomState());
                 if (surface - y > k.wetDepth) {
                     continue; // deeper water above the ground here than this kind stands in
+                }
+                if (k.maxSlope > 0 && slope(ctx, x, z, k.reach, y) > k.maxSlope) {
+                    continue;
                 }
                 // A kind that stands in water is built on the water's surface (its stilts reach down); prefer the
                 // shallowest spot for it, and the highest for the rest.
@@ -61,6 +77,19 @@ public final class LandmarkStructure extends Structure {
         BlockPos origin = best;
         long seed = ctx.seed() ^ origin.asLong() * 0x9E3779B97F4A7C15L;
         return Optional.of(new GenerationStub(origin, builder -> builder.addPiece(new LandmarkPiece(k, origin, seed))));
+    }
+
+    /** How far the ground at the footprint's corners and edges strays from the centre's height. */
+    private static int slope(GenerationContext ctx, int x, int z, int reach, int y) {
+        int worst = 0;
+        for (int dx = -1; dx <= 1; dx++) {
+            for (int dz = -1; dz <= 1; dz++) {
+                int h = ctx.chunkGenerator().getFirstOccupiedHeight(x + dx * reach, z + dz * reach, Heightmap.Types.OCEAN_FLOOR_WG,
+                        ctx.heightAccessor(), ctx.randomState());
+                worst = Math.max(worst, Math.abs(h - y));
+            }
+        }
+        return worst;
     }
 
     @Override
