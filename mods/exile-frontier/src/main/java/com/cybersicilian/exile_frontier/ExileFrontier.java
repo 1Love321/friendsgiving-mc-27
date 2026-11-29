@@ -77,5 +77,6 @@ public final class ExileFrontier {
         event.addListener(new ResidentDefinitions());
         event.addListener(new FoundrySpawnTable());
         event.addListener(new BestiaryCheck());
+        event.addListener(com.cybersicilian.exile_frontier.foundry.WakeLogText.INSTANCE);
     }
 }

@@ -1,0 +1,21 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "S S",
+    "STS",
+    "SSS"
+  ],
+  "key": {
+    "S": {
+      "tag": "c:rods/wooden"
+    },
+    "T": {
+      "tag": "c:strings"
+    }
+  },
+  "result": {
+    "id": "exile_core:basket",
+    "count": 1
+  }
+}

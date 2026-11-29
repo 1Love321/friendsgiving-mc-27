@@ -1,0 +1,10 @@
+{
+  "values": [
+    "#minecraft:logs_that_burn",
+    "minecraft:charcoal",
+    {
+      "id": "exile_core:firewood",
+      "required": false
+    }
+  ]
+}
