@@ -46,6 +46,7 @@ Prior work and decisions also sit in Ian's Engineering Journal (Composite), jour
 - `docs/progression/`: the progression ledger, which places every item, block, mob, structure and mechanic of every mod on an act and gate. It has 16 family CSVs in `ledger/` (the 16th, `frameworks`, owns fluids, gases and colour), rules in `README.md`, rulings in `WAVE2.md` and consolidation in `WAVE3.md`, per-family notes in `families/`, and `DESIGN-CALLS.md`. `cuts.md` and `coverage.md` are generated.
 - `datapacks/exile-progression/`: the data pack the ledger ships as (recipe rewrites and removals, loot, tags, worldgen). Configs live in `pack/config` and `pack/defaultconfigs`, and Core's per-mod data in `exile_core/exile/{progression,foods,skill_xp,machine_xp,furniture}`.
 - `tools/progression/`: `index_jars.py` (jar content index), `build.py` (validate and generate), `check_holes.py` (recipes that can't be made, cut items still made), `check_merges.py` (merges into missing, hidden or cut targets), `consolidate.py` (look-alikes, dead ends, single-use chains into `docs/progression/consolidate/`), `fixup_datapack.py` (run after any generator: fixes formats the game refuses), and `generators/<family>/` (the scripts that wrote each family's data).
+- `mods/exile-legends/`: the living world (Ian, 2026-11-29: all of the design document's Living world tab lives in this one mod): the Chronicle, memorials, storied items, townsfolk memories and ties, graves and shades, travelers, raid leaders, the Founding Record, the Calling, the reeve, vermin, seeps, heat, wanderers. Depends on Core, Commons and Frontier; nothing depends on it. See its README. Gradle project `:exile-legends`.
 - `mods/exile-wilderness/`: redwoods (wood set, 1x1 to 7x7 saplings, grove biome via TerraBlender, hollow elders), #71.
 - `mods/exile-lens/`: dev-only client mod that makes a world, flies a camera tour and saves screenshots (not in the pack).
 - Remote: https://github.com/cybersicilian/friendsgiving-mc-27 (private). Working branch `user/Ian`; `main` still holds the old Forge 26.3 starter.
@@ -55,7 +56,7 @@ Prior work and decisions also sit in Ian's Engineering Journal (Composite), jour
 
 ## Current state — 2026-11-29
 
-Living world (2026-11-29): the design document has a new Living world tab, a Dwarf Fortress-inspired proposal of 13 ranked simulation ideas mapped onto Core, Commons, Frontier and worldgen. Nothing is built; Ian picks the set in #153.
+Living world (2026-11-29): the design document's Living world tab (13 Dwarf Fortress-inspired ideas) is built in one new mod, Exile Legends (`mods/exile-legends`, #153), all 13 ideas in a first slice. Commons gained small hooks for it (`town/MoodModifiers`, `town/TownEvents`, `Needs.modifier`, GRAVE and TOMB room types). The first slice (Chronicle, memorials, storied items) compiles, passes 20 tests and starts a server on the Mac; the rest is merged and waiting for its Mac compile. Nothing has been played in a client yet. The By hand tab (Vintage Story-style Act 0) is built by the Act 0 thread (#156).
 
 Progression ledger (PR #113, 2026-11-29): 8,430 rows across 16 families cover all 27,535 item and block ids in the pack's jars, after three waves (placement, cross-family rulings, consolidation plus the shared frameworks). `build.py --check` reports 0 errors, `check_holes.py` finds no real holes (known false positives: fluid, material and modifier ids read as items), and `check_datapacks.py` passes (about 9,755 files). Consolidation took look-alikes from 549 to 137, dead ends to 8 and single-use chains from 95 to 83; the rest are listed per family in `docs/progression/consolidate/`. Boot test 2 on the Mac reached Done with the data pack on; its 47 pack errors (outside the 154 coin errors that wait on the Exile mods) are fixed by `fixup_datapack.py` and direct edits, and boot test 3 checks that. Code hooks are filed as one checklist issue per family, #114-#128. Design calls with their applied defaults are in `docs/progression/DESIGN-CALLS.md`. Fission (Ian, 2026-11-29): Oritech's uranium reactor is the one fission reactor, and New Age's thorium reactor is cut.
 
@@ -89,6 +90,7 @@ The design document is also bound as the Artificer's Compendium (`tools/encyclop
 ## Triage
 
 Agents:
+- #153 then #175-#177, #171-#173 medium: Exile Legends: compile the whole mod on the Mac, play each feature once in a dev client (the commands are in its README), then work the follow-ups; done when #153's boxes are ticked.
 - #114-#128 and #139 (progression hooks, one per family): the code each ledger `hook` row waits on; most fold into the Core, Tinkers and wiring issues they name. Start with #122 (register Resonium, Starglass and Shardglass and remove the stand-ins) and #119 (Exile Tinkers bridge). Done when each box is ticked and its row is no longer `hook`.
 - #77 then #78, #82, #83, #85, #87 (review and merge, Ian): the Exile Core slices; done when merged and a dev client plays each system once.
 - #57 medium: compile the third-draft skills rework (branch claude/project-thread-t54dpi) on the Mac, then write the hooks it leaves open: table-effect gameplay (steady_hands, green_thumb, taut_line, warm_belly, sure_foot, keen_nose), flask combat verbs (fury, steadfast, fletch, heft), perk verbs, feat verbs, and XP sources for Channeling, Summoning and Tailoring; done when it compiles and each hook has an issue or lands.
@@ -123,7 +125,6 @@ Human (Ian):
 - #84 small: approve the food draft numbers.
 - #3 small: make the Prism instance and register it in Modlab.
 - #57 small: review the third skills draft (21 skills in three areas of seven, verb perks, feats; Skills and perks tab); PR #77 encodes it.
-- #153 small: pick which Living world ideas go in (design document's Living world tab: the Chronicle, storied items, townsfolk memories and ties, graves, travelers, named raid leaders, the Founding Record, the Calling and more, ranked). Implementation starts after.
 - #89 small: review the Magic tab (one magic system on Iron's Spells, foci, constructs, accessories).
 - #58 small: review the flora, fauna and food draft.
 - #63 small: review the Alchemy tab (roster, cauldron map, Alchemy as its own skill; flask and draught properties now verbs).
@@ -188,7 +189,7 @@ the pack ships as a packwiz export (`cd pack && packwiz modrinth export`). Serve
 - #89 Magic items and weapons: one magic system on Iron's Spells, Channeling and Summoning (Magic tab)
 - #90 Logical completion: family manifest, pack test and gap fill
 - #79 Jev follow-ups; #80 body follow-ups; #81 wiring follow-ups; #84 food follow-ups; #86 alchemy follow-ups
-- #153 Living world: Dwarf Fortress-style simulation, 13 ranked ideas awaiting Ian's pick (design document, Living world tab)
+- #153 Living world in Exile Legends: all 13 ideas built as a first slice; follow-ups #171-#173 (roads, raids, Calling), #175 (Chronicle, memorials, storied items), #176 (townsfolk, graves, reeve), #177 (Record, vermin, seeps, heat, wanderers)
 - #114-#128 Progression hooks by family: bosses, create-core, create-power, decor, food, gear, late-tech, magic, materials, nature, quark, storage, twilight, vanilla, vehicles; #139 frameworks (fluid units, gas venting, in-place dye routes, hidden results)
 
 ## Known issues and gotchas
@@ -207,6 +208,7 @@ the pack ships as a packwiz export (`cd pack && packwiz modrinth export`). Serve
 
 ## Decisions
 
+- 2026-11-29 (Ian): everything from the Living world tab lives in one mod, Exile Legends, on top of Core, Commons and Frontier (#153). By hand (knapping, clay forming, pit kiln) goes to the Act 0 thread, and Tinkers' part builder is removed at Act 0 (#156).
 - 2026-11-29: Dwarf Fortress is a source of rules, not content. The Living world tab borrows the rules that make stories (event record, memories, travelers, moods) in the Starfall's own voice, and none of DF's races, creatures or names. All new simulation rides Commons' daily step, event hooks or a one-time world-creation job; no per-block temperature, no pressure fluids (#153).
 
 - 2026-11-29: progression ledger (PR #113). Every mod's content sits on the twelve acts. Changes ship as the `exile-progression` data pack plus configs, with no KubeJS. Nothing is cut without a working replacement; it is a `hook` until the replacement lands. Cross-family rulings (`docs/progression/WAVE2.md`):
