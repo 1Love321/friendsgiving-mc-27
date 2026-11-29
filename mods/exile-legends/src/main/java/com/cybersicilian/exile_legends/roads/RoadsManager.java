@@ -449,14 +449,9 @@ public final class RoadsManager {
         }).collect(Collectors.joining(" and "));
     }
 
-    /** Pays a player in Commons coins, fewest coins first; what doesn't fit drops at their feet. */
+    /** Pays a player into their purse (Exile Core). */
     public static void giveCoins(ServerPlayer p, long copper) {
-        long[] split = Coins.split(copper);
-        for (int i = 0; i < 4; i++) {
-            if (split[i] <= 0) continue;
-            ItemStack stack = new ItemStack(CommonsRegistries.coin(Coins.Kind.values()[i]), (int) split[i]);
-            if (!p.getInventory().add(stack)) p.drop(stack, false);
-        }
+        com.cybersicilian.exile_core.purse.Purse.add(p, copper);
     }
 
     static ServerLevel level(MinecraftServer server, String dimension) {
