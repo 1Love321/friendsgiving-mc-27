@@ -839,6 +839,11 @@ hash = "30ddc5e1982a7854e74c60a7f428b6f679524dcd762fdcb5975aecc417956aa3"
 metafile = true
 
 [[files]]
+file = "mods/create-integrated-farming.pw.toml"
+hash = "c9506b73dff84761324a0248757ebe255164a8c92f759360a4191e53e6228466"
+metafile = true
+
+[[files]]
 file = "mods/create-jetpack.pw.toml"
 hash = "157b009cd9b2a7f55f2b7d0abdc2f9f7d49eade208a786c71cc6d2f8430bba4a"
 metafile = true
