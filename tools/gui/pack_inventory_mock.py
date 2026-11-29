@@ -1,8 +1,8 @@
 #!/usr/bin/env python3
 """Pixel mock of the inventory when a Sophisticated backpack is worn (compat/pack/client/PackInventoryScreen.java),
 in Exile's order. On top, the body: armour, the player, your own grid (ring 2, so its outer cells are blocked; two
-planks being worked into sticks), the offhand, and left of it the accessories in two frames, an eye beside each open
-one. Under a brass rule, the backpack as Sophisticated has it, in the kit's colours (kit_textures.py): an iron
+planks being worked into sticks), the offhand, and left of it the accessories in one frame, two columns of places,
+each open one's eye in a gutter on its left; the return-grid stud under the arrow. Under a brass rule, the backpack as Sophisticated has it, in the kit's colours (kit_textures.py): an iron
 backpack's title line and six storage rows, and on the left its upgrade column (a magnet in one of two). Then your own
 rows (one still locked) headed by the sort control, and the hotbar.
 
@@ -31,18 +31,25 @@ W, H = 176, BAND + 114 + ROWS * SLOT                 # the band, then StorageScr
 BAND_Y = TOP + 8 - BAND                              # PackInventoryScreen.bandY()
 LABEL_Y = H - 94                                     # inventoryLabelY
 UPGRADE_H = 6 + UPGRADES * 16                        # getUpgradeHeightWithoutBottom()
-RAIL_LEFT, RAIL_W, RAIL_FRAME = -21, 26, 6           # PackInventoryScreen
-RAIL_STEP = RAIL_W + 7 + 2
+RAIL_LEFT, RAIL_W = -21, 26                          # Sophisticated's upgrade frame
+FRAME_RIGHT, FRAME_INSET, PLACE_X, GUTTER = 5, 6, -15, 9   # PackInventoryScreen's accessory frame
+PITCH, STRETCH = SLOT + GUTTER, 11
 RAIL_TOP, PER_COLUMN = TOP + 2 - BAND, (BAND - 12) // SLOT
 COLUMN = [("back", True)] + [("curio", True)] * 3 + [("curio", False)] * 3
-LEFT = 34 + RAIL_STEP                                # room for two rail columns and the eyes
+COLUMNS = (len(COLUMN) + PER_COLUMN - 1) // PER_COLUMN
+FRAME_LEFT = PLACE_X - (COLUMNS - 1) * PITCH - GUTTER - FRAME_INSET
+LEFT = 4 - FRAME_LEFT                                # room for the accessory frame
 
 
-def frame(im, controls, x, y, body):
-    """Sophisticated's upgrade frame (drawUpgradeBackground): its top, its middle to body, its 6 px foot."""
-    im.alpha_composite(controls.crop((0, 0, RAIL_W, 4)), (LEFT + x, y))
-    im.alpha_composite(controls.crop((0, 4, RAIL_W - 1, body)), (LEFT + x, y + 4))
-    im.alpha_composite(controls.crop((0, 198, RAIL_W - 1, 204)), (LEFT + x, y + body))
+def frame(im, controls, x, y, body, w=RAIL_W):
+    """Sophisticated's upgrade frame (drawUpgradeBackground) at width w, as PackInventoryScreen.frame draws it: each
+    row's left part, its one middle column stretched, its right part."""
+    for dy, h, v, tex_w, row_w in ((0, 4, 0, 26, w), (4, body - 4, 4, 25, w - 1), (body, 6, 198, 25, w - 1)):
+        right = tex_w - STRETCH - 1
+        im.alpha_composite(controls.crop((0, v, STRETCH, v + h)), (LEFT + x, y + dy))
+        mid = controls.crop((STRETCH, v, STRETCH + 1, v + h)).resize((row_w - STRETCH - right, h), Image.NEAREST)
+        im.alpha_composite(mid, (LEFT + x + STRETCH, y + dy))
+        im.alpha_composite(controls.crop((STRETCH + 1, v, tex_w, v + h)), (LEFT + x + row_w - right, y + dy))
 
 
 def wells(im, slots, x, y, cols, rows):
@@ -69,8 +76,7 @@ def main(out):
 
     # The upgrade frame beside the backpack; the accessory frames beside the band.
     frame(im, controls, RAIL_LEFT, TOP, UPGRADE_H)
-    for c in range(0, len(COLUMN), PER_COLUMN):
-        frame(im, controls, RAIL_LEFT - c // PER_COLUMN * RAIL_STEP, RAIL_TOP, 4 + min(PER_COLUMN, len(COLUMN) - c) * SLOT)
+    frame(im, controls, FRAME_LEFT, RAIL_TOP, 4 + PER_COLUMN * SLOT, FRAME_RIGHT - FRAME_LEFT)
 
     # The rule over the backpack; the band: armour, the player's box, your own grid, the arrow, the result, the offhand.
     im.paste(Image.new("RGBA", (W - 14, 1), kit.rgba(kit.BRASS_DARK)), (LEFT + 7, TOP - 3))
@@ -89,17 +95,17 @@ def main(out):
         icon(f"minecraft/textures/item/empty_armor_slot_{part}.png", 8, BAND_Y + k * SLOT)
     icon("minecraft/textures/item/empty_armor_slot_shield.png", 77, BAND_Y + 3 * SLOT)
     for n, (kind, open_) in enumerate(COLUMN):
-        ax = RAIL_LEFT + RAIL_FRAME - n // PER_COLUMN * RAIL_STEP
+        ax = PLACE_X - n // PER_COLUMN * PITCH
         ay = RAIL_TOP + 6 + n % PER_COLUMN * SLOT
         if open_:
             icon(f"curios/textures/slot/empty_{kind}_slot.png", ax, ay)
-            kit.stud(im, LEFT + ax - RAIL_FRAME - kit.SMALL - 1, ay + 4, "eye_shut" if n == 2 else "eye", kit.SMALL)
+            kit.stud(im, LEFT + ax - 1 - kit.SMALL - 1, ay + 4, "eye_shut" if n == 2 else "eye", kit.SMALL)
         else:
             im.alpha_composite(blocked, (LEFT + ax - 1, ay - 1))
     if BACKPACKS:
         with zipfile.ZipFile(BACKPACKS) as z:
             magnet = Image.open(io.BytesIO(z.read("assets/sophisticatedbackpacks/textures/item/magnet_upgrade.png")))
-        im.alpha_composite(magnet.convert("RGBA").resize((16, 16)), (LEFT + RAIL_LEFT + RAIL_FRAME, TOP + 6))
+        im.alpha_composite(magnet.convert("RGBA").resize((16, 16)), (LEFT + PLACE_X, TOP + 6))
     for r in range(3):
         for c in range(3):
             if max(r, c) + 1 > RING:
@@ -119,7 +125,7 @@ def main(out):
     kit.work_arrow(im, LEFT + 135, BAND_Y + SLOT + 2, 0.3)
     kit.veil(im, LEFT + 152, BAND_Y + SLOT)
     kit.stud(im, LEFT + 8, LABEL_Y - 2, "sort")
-    kit.stud(im, LEFT + 80 + 3 * SLOT - kit.SIZE - 1, BAND_Y + 3 * SLOT + 1, "empty_grid")
+    kit.stud(im, LEFT + 135 + (16 - kit.SIZE) // 2, BAND_Y + 2 * SLOT + 3, "empty_grid")   # under the arrow
 
     font = Font(CLIENT_JAR)
     font.draw(im, "Iron Backpack", LEFT + 8, TOP + 6, (0x3A, 0x2A, 0x1C, 255))

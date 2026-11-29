@@ -28,8 +28,8 @@ import net.p3pp3rf1y.sophisticatedcore.client.gui.utils.GuiHelper;
  *
  * <ul>
  *   <li>Top, the body ({@link #BAND}): armour, the player, your own 3x3 grid, its arrow and result, the offhand, centred
- *       over your rows (so a wide, 12-column backpack keeps it in line), and left of it the accessories, in the frame
- *       of Sophisticated's upgrade column, each eye just outside the frame.
+ *       over your rows (so a wide, 12-column backpack keeps it in line), and left of it the accessories, in one frame
+ *       of Sophisticated's upgrade-column kind, four places to a column, each with its eye in a gutter on its left.
  *   <li>Under a brass rule, the backpack as Sophisticated has it: its title line (sort, search), its storage, its
  *       settings tabs, and on the left its upgrade column.
  *   <li>Your rows and the hotbar. The sort control stands where Sophisticated writes "Inventory", at the head of the
@@ -45,12 +45,13 @@ import net.p3pp3rf1y.sophisticatedcore.client.gui.utils.GuiHelper;
 public final class PackInventoryScreen extends BackpackScreen {
     /** The body's band above the backpack's top: the panel's edge, four armour rows, the rule. */
     public static final int BAND = 86;
-    /** How far left of a rail slot its frame starts (Sophisticated's upgrade column: frame at -21, slots at -15). */
-    public static final int RAIL_FRAME = 6;
-    /** Sophisticated's upgrade frame: its left edge and width, and its slots' x. */
-    private static final int RAIL_LEFT = -21, RAIL_W = 26, RAIL_SLOT_X = RAIL_LEFT + RAIL_FRAME;
-    /** One rail column to the next: a frame and the eyes left of it. */
-    private static final int RAIL_STEP = RAIL_W + KitButton.SMALL + 2;
+    /**
+     * The accessory frame, in the manner of Sophisticated's upgrade frame (left edge -21, slots at -15, right edge 5,
+     * tucked under the panel): its slots' x, its inset from the frame's edge, and the eye gutter left of each place.
+     */
+    private static final int FRAME_RIGHT = 5, FRAME_INSET = 6, PLACE_X = -15, GUTTER = KitButton.SMALL + 2;
+    /** One column of places to the next: a place and its gutter. */
+    private static final int PITCH = SLOT + GUTTER;
     private static final ResourceLocation ARROW = ResourceLocation.withDefaultNamespace("textures/gui/container/inventory.png");
 
     public PackInventoryScreen(PackInventoryMenu menu, Inventory inv, Component title) {
@@ -68,8 +69,8 @@ public final class PackInventoryScreen extends BackpackScreen {
         }
         addRenderableWidget(InventoryControls.sort(leftPos + inventoryLabelX, topPos + inventoryLabelY - 2));
         PackInventoryMenu m = pack();
-        addRenderableWidget(InventoryControls.clearGrid(leftPos + bandX() + CRAFT_X + HandGrid.SIZE * SLOT - KitButton.SIZE - 1,
-                topPos + bandY() + HandGrid.SIZE * SLOT + 1, m, m));
+        addRenderableWidget(InventoryControls.clearGrid(leftPos + bandX() + CRAFT_X + HandGrid.SIZE * SLOT + 1 + InventoryControls.UNDER_ARROW,
+                topPos + bandY() + (HandGrid.SIZE - 1) * SLOT + 3, m, m));
     }
 
     /** Called from the super constructor too, so never through a field. */
@@ -92,7 +93,10 @@ public final class PackInventoryScreen extends BackpackScreen {
 
     private int railColumns() { return (pack().column().size() + perColumn() - 1) / perColumn(); }
 
-    private int railX(int n) { return RAIL_SLOT_X - (n / perColumn()) * RAIL_STEP; }
+    private int railX(int n) { return PLACE_X - (n / perColumn()) * PITCH; }
+
+    /** The accessory frame's left edge: past the last column's gutter. */
+    private int frameLeft() { return PLACE_X - (railColumns() - 1) * PITCH - GUTTER - FRAME_INSET; }
 
     private int railY(int n) { return railTop() + 6 + (n % perColumn()) * SLOT; }
 
@@ -123,13 +127,7 @@ public final class PackInventoryScreen extends BackpackScreen {
         super.renderBg(g, partial, mouseX, mouseY);
         int x = leftPos, y = topPos, bx = x + bandX(), band = y + bandY();
         List<AccessorySlots.Place> column = pack().column();
-        for (int c = 0; c < railColumns(); c++) {   // Sophisticated's upgrade frame, drawn again for the accessories
-            int fx = x + RAIL_LEFT - c * RAIL_STEP, fy = y + railTop();
-            int body = railBody(Math.min(perColumn(), column.size() - c * perColumn()));
-            g.blit(GuiHelper.GUI_CONTROLS, fx, fy, 0, 0, RAIL_W, 4, 256, 256);
-            g.blit(GuiHelper.GUI_CONTROLS, fx, fy + 4, 0, 4, RAIL_W - 1, body - 4, 256, 256);
-            g.blit(GuiHelper.GUI_CONTROLS, fx, fy + body, 0, 198, RAIL_W - 1, 6, 256, 256);
-        }
+        if (!column.isEmpty()) frame(g, x + frameLeft(), y + railTop(), FRAME_RIGHT - frameLeft(), railBody(Math.min(perColumn(), column.size())));
         g.fill(x + 7, y - 3, x + imageWidth - 7, y - 2, Bezel.BRASS_DARK);   // the rule over the backpack: an engraved line
         g.fill(x + 7, y - 2, x + imageWidth - 7, y - 1, Bezel.BRASS_HI);
         GuiHelper.renderSlotsBackground(g, bx + ARMOR_X - 1, band - 1, 1, BodySlots.ARMOUR_SLOTS);
@@ -142,6 +140,26 @@ public final class PackInventoryScreen extends BackpackScreen {
                 0.0625F, mouseX, mouseY, minecraft.player);
         blocked((px, py, why) -> BlockedSlot.draw(g, x + px, y + py));
         InventoryControls.workArrow(g, bx + CRAFT_X + HandGrid.SIZE * SLOT + 1, band + SLOT + 2, pack());
+    }
+
+    /** The upgrade frame's left part, the column {@link #FRAME_STRETCH} that is the same all the way down, its right part. */
+    private static final int FRAME_STRETCH = 11;
+
+    /**
+     * Sophisticated's upgrade frame at any width: its top (26 wide in the texture), its body to {@code body} (25 wide),
+     * its 6 px foot, each row's middle stretched from one column of the texture.
+     */
+    private static void frame(GuiGraphics g, int x, int y, int w, int body) {
+        frameRow(g, x, y, w, 4, 0, 26);
+        frameRow(g, x, y + 4, w - 1, body - 4, 4, 25);
+        frameRow(g, x, y + body, w - 1, 6, 198, 25);
+    }
+
+    private static void frameRow(GuiGraphics g, int x, int y, int w, int h, int v, int texW) {
+        int right = texW - FRAME_STRETCH - 1;
+        g.blit(GuiHelper.GUI_CONTROLS, x, y, 0, v, FRAME_STRETCH, h, 256, 256);
+        g.blit(GuiHelper.GUI_CONTROLS, x + FRAME_STRETCH, y, w - FRAME_STRETCH - right, h, FRAME_STRETCH, v, 1, h, 256, 256);
+        g.blit(GuiHelper.GUI_CONTROLS, x + w - right, y, FRAME_STRETCH + 1, v, right, h, 256, 256);
     }
 
     /** Sophisticated's panel, drawn from the band's top so the body and the backpack are one piece. */
@@ -226,7 +244,7 @@ public final class PackInventoryScreen extends BackpackScreen {
     protected boolean hasClickedOutside(double mouseX, double mouseY, int left, int top, int button) {
         int cols = railColumns();
         boolean inBand = mouseX >= left && mouseX < left + imageWidth && mouseY >= top - BAND && mouseY < top;
-        boolean inRail = cols > 0 && mouseX >= left + RAIL_LEFT - (cols - 1) * RAIL_STEP && mouseX < left
+        boolean inRail = cols > 0 && mouseX >= left + frameLeft() && mouseX < left
                 && mouseY >= top + railTop() && mouseY < top + railTop() + railBody(Math.min(perColumn(), pack().column().size())) + 6;
         return !inBand && !inRail && super.hasClickedOutside(mouseX, mouseY, left, top, button);
     }

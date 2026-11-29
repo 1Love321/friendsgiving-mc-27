@@ -4,7 +4,7 @@ start of the game (nothing on your back, one row of your own, your own grid one 
 the back, which carries nothing, so the pack rows stay blocked; both pocket perks and both carpentry perks taken, so
 three rows of your own and a 3x3 grid, with a boat being crafted by hand: the arrow half filled with brass, the boat
 faded until it's done). Both show the accessory column (the back slot, the pool of 3, 3 more blocked, an eye beside each
-open one, one shut) and the kit controls: sort right of your rows, return-the-grid under the grid (kit_controls.py).
+open one, one shut) and the kit controls: sort right of your rows, return-the-grid under the arrow (kit_controls.py).
 
 Reads the textures kit_textures.py writes and the layout numbers of inventory/InventoryLayout.java; the vanilla item
 art (the elytra) comes from the client jar. Text is Minecraft's own font (mcfont.py).
@@ -93,7 +93,7 @@ def screen(pack, back_item=None, own=1, ring=1, craft=None):
         if progress < 1:
             kit.veil(im, left + RESULT_X, RESULT_Y)
     kit.stud(im, left + WIDTH + 2, OWN_Y - 1, "sort")
-    kit.stud(im, left + CRAFT_X + CRAFT_SIZE * SLOT - kit.SIZE - 1, CRAFT_Y + CRAFT_SIZE * SLOT + 1, "empty_grid")
+    kit.stud(im, left + ARROW_X + (16 - kit.SIZE) // 2, CRAFT_Y + (CRAFT_SIZE - 1) * SLOT + 3, "empty_grid")   # under the arrow
     for n, (kind, open_) in enumerate(COLUMN):   # CuriosCompat: an eye left of each open accessory
         if open_:
             x, y = left + COLUMN_X, COLUMN_Y + n * SLOT

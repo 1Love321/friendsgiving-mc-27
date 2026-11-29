@@ -13,10 +13,10 @@ import net.minecraft.client.gui.screens.inventory.InventoryScreen;
  * inlay) asks here, so it follows whichever view is open. A view may keep a strip right of its panel for its own
  * controls ({@link #right}), so what pins beside it starts past that; may reach above its {@code getGuiTop} (a worn
  * backpack's body band), so what pins to its top asks {@link #top}; and says how far left of an accessory slot its
- * frame starts ({@link #accessoryFrame}), so what rides beside a slot (its show/hide eye) sits just outside.
+ * show/hide eye stands ({@link #eyeInset}): outside the column's frame, or in a gutter inside it.
  */
 public final class InventoryViews {
-    private record View(Predicate<Screen> test, int rightInset, int accessoryFrame, int topInset) {}
+    private record View(Predicate<Screen> test, int rightInset, int eyeInset, int topInset) {}
 
     private static final List<View> VIEWS = new CopyOnWriteArrayList<>(List.of(new View(s -> s instanceof InventoryScreen, 0, 0, 0)));
 
@@ -26,12 +26,12 @@ public final class InventoryViews {
     public static void register(Predicate<Screen> view) { register(view, 0, 0, 0); }
 
     /**
-     * The same, with {@code rightInset} pixels right of the panel taken by the view's own controls, its accessory
-     * slots' frame starting {@code accessoryFrame} pixels left of each slot, and {@code topInset} pixels of the view
+     * The same, with {@code rightInset} pixels right of the panel taken by the view's own controls, an accessory's
+     * eye {@code eyeInset} pixels further left of its slot than touching, and {@code topInset} pixels of the view
      * above its {@code getGuiTop}.
      */
-    public static void register(Predicate<Screen> view, int rightInset, int accessoryFrame, int topInset) {
-        VIEWS.add(new View(view, rightInset, accessoryFrame, topInset));
+    public static void register(Predicate<Screen> view, int rightInset, int eyeInset, int topInset) {
+        VIEWS.add(new View(view, rightInset, eyeInset, topInset));
     }
 
     /** The screen as an inventory view, or null when it isn't one. */
@@ -51,10 +51,10 @@ public final class InventoryViews {
         return s.getGuiTop() - (v == null ? 0 : v.topInset());
     }
 
-    /** How far left of an accessory slot the view's frame around it starts. */
-    public static int accessoryFrame(AbstractContainerScreen<?> s) {
+    /** How much further left of its slot than touching an accessory's eye stands. */
+    public static int eyeInset(AbstractContainerScreen<?> s) {
         View v = view(s);
-        return v == null ? 0 : v.accessoryFrame();
+        return v == null ? 0 : v.eyeInset();
     }
 
     private static View view(Screen screen) {

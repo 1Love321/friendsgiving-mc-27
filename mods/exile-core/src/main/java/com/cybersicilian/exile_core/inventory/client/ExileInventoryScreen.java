@@ -9,7 +9,6 @@ import com.cybersicilian.exile_core.inventory.ExileInventoryMenu;
 import com.cybersicilian.exile_core.inventory.PackRows;
 import com.cybersicilian.exile_core.storage.InventoryLock;
 import com.cybersicilian.exile_core.ui.client.BlockedSlot;
-import com.cybersicilian.exile_core.ui.client.KitButton;
 import java.util.List;
 import javax.annotation.Nullable;
 import net.minecraft.client.gui.GuiGraphics;
@@ -53,8 +52,8 @@ public final class ExileInventoryScreen extends AbstractContainerScreen<ExileInv
         int extra = columns() == 0 ? 0 : COLUMN_INSET - columnX((columns() - 1) * COLUMN_SLOTS);
         leftPos = (width - imageWidth - extra) / 2 + extra;   // the panel and its column, centred together
         addRenderableWidget(InventoryControls.sort(leftPos + imageWidth + 2, topPos + OWN_Y - 1));
-        addRenderableWidget(InventoryControls.clearGrid(leftPos + CRAFT_X + CRAFT_SIZE * SLOT - KitButton.SIZE - 1,
-                topPos + CRAFT_Y + CRAFT_SIZE * SLOT + 1, menu, menu));
+        addRenderableWidget(InventoryControls.clearGrid(leftPos + ARROW_X + InventoryControls.UNDER_ARROW,
+                topPos + CRAFT_Y + (CRAFT_SIZE - 1) * SLOT + 3, menu, menu));
     }
 
     /** No labels: the grid, the rows and the column say what they are. */

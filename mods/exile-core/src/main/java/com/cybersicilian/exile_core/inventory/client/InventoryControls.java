@@ -29,6 +29,8 @@ import net.neoforged.neoforge.network.PacketDistributor;
 public final class InventoryControls {
     /** The strip right of the panel the sort control takes; what pins beside the inventory starts past it. */
     public static final int STRIP = KitButton.SIZE + 3;
+    /** The return-grid stud's x past the arrow's left edge: centred under it, beside the grid's last row. */
+    public static final int UNDER_ARROW = (16 - KitButton.SIZE) / 2;
     /** The arrow between your grid and its result, 16 x 13, over the panel's own arrow. */
     private static final String[] ARROW = {
             "................",

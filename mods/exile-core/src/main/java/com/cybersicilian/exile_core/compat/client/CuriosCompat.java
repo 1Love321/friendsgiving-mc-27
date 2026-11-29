@@ -34,7 +34,7 @@ public final class CuriosCompat {
     private static void renderToggles(ScreenEvent.Init.Post e) {
         AbstractContainerScreen<?> s = InventoryViews.of(e.getScreen());
         if (s == null) return;
-        int eyeLeft = InventoryViews.accessoryFrame(s) + KitButton.SMALL + 1;   // just outside the slot's frame
+        int eyeLeft = InventoryViews.eyeInset(s) + KitButton.SMALL + 1;
         for (Slot slot : s.getMenu().slots) {
             if (!(slot instanceof CurioSlot curio) || !curio.canToggleRender()) continue;
             e.addListener(new KitButton(s.getGuiLeft() + slot.x - eyeLeft, s.getGuiTop() + slot.y + 4, KitButton.SMALL,
