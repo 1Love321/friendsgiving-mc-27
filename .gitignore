@@ -19,3 +19,6 @@ bin/
 
 # macOS
 .DS_Store
+
+# pack install and boot test (jars, server)
+pack-run/
