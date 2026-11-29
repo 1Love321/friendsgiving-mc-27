@@ -1,7 +1,9 @@
 {
   "replace": false,
   "values": [
-    {"id": "exile_commons:gold_coin", "required": false},
-    {"id": "#c:coins/gold", "required": false}
+    {
+      "id": "exile_commons:gold_coin",
+      "required": false
+    }
   ]
 }

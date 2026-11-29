@@ -1,6 +1,7 @@
 {
-  "type": "create:pressing",
-  "ingredients": [{"item": "create:copper_nugget"}],
-  "results": [{"id": "exile_commons:copper_coin"}],
-  "neoforge:conditions": [{"type": "neoforge:mod_loaded", "modid": "exile_commons"}]
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:false"
+    }
+  ]
 }

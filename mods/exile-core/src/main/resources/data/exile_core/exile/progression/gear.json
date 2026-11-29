@@ -3109,11 +3109,8 @@
     },
     {
       "id": "tconstruct:coin_cast",
-      "act": 2,
-      "change": "gate",
-      "skill": "smithing",
-      "level": 10,
-      "station": "tconstruct:smeltery_controller"
+      "act": -1,
+      "change": "cut"
     },
     {
       "id": "tconstruct:coin_red_sand_cast",
@@ -3125,11 +3122,8 @@
     },
     {
       "id": "tconstruct:coin_sand_cast",
-      "act": 1,
-      "change": "keep",
-      "skill": "smithing",
-      "level": 5,
-      "station": "tconstruct:smeltery_controller"
+      "act": -1,
+      "change": "cut"
     },
     {
       "id": "tconstruct:copper_can",

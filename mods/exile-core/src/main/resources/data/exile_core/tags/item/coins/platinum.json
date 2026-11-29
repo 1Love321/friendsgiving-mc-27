@@ -1,7 +1,9 @@
 {
   "replace": false,
   "values": [
-    {"id": "exile_commons:platinum_coin", "required": false},
-    {"id": "#c:coins/platinum", "required": false}
+    {
+      "id": "exile_commons:platinum_coin",
+      "required": false
+    }
   ]
 }

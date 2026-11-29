@@ -25590,6 +25590,14 @@
       "required": false
     },
     {
+      "id": "tconstruct:coin_cast",
+      "required": false
+    },
+    {
+      "id": "tconstruct:coin_sand_cast",
+      "required": false
+    },
+    {
       "id": "tconstruct:copper_nugget",
       "required": false
     },

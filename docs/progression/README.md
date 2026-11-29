@@ -89,6 +89,7 @@ physical station (a Create press, a Tinkers smeltery) is its own station: use it
 
 ## Rules every family follows
 
+- **Coins can't be made** (Ian, 2026-11-29). No recipe, press, cast, mint or trade turns materials into coins, and none melts them back. Coins enter the world only from loot, mob drops, townsfolk trade and bounties, and leave through fees and prices. Any coin route found in a mod is cut.
 1. **One mod.** Nothing is done two ways at the same act. A second machine may run the same recipe faster; nothing may
    make the same output from a different recipe, or do the same job by a different system. Record every cut in the
    ledger with `replaced_by`. Check `tools/encyclopedia/src/design.md` "Redundancy audit" and "Audit, 2026-11-28".

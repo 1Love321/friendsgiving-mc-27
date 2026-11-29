@@ -72,6 +72,10 @@ tconstruct,tconstruct:mud_bricks_stairs,Mud Bricks Stairs (Tinkers),block,0,Vani
 tconstruct,tconstruct:flint_and_brick,Flint and Brick,item,1,Flint with a seared brick; replaces flint and steel,exile:workbench,smithing,5,keep,,,
 tconstruct,tconstruct:*_cast,Gold casts,item,2,Reusable casts need molten gold (Act 2),tconstruct:smeltery_controller,smithing,10,gate,,,
 tconstruct,tconstruct:*_sand_cast,Sand casts,item,1,Sand on the casting table: single-use casts for the Act 1 smeltery,tconstruct:smeltery_controller,smithing,5,keep,,,
+tconstruct,tconstruct:coin_cast,Coin Gold Cast,item,-,Cut: coins can't be made,,,,cut,datapack,coins from loot and townsfolk trade,"Coins can't be made (Ian, 2026-11-29): coin casting and coin melting recipes off"
+tconstruct,tconstruct:coin_sand_cast,Coin Sand Cast,item,-,Cut: coins can't be made,,,,cut,datapack,coins from loot and townsfolk trade,"Coins can't be made (Ian, 2026-11-29): coin casting and coin melting recipes off"
+tconstruct,tconstruct:coin_red_sand_cast,Coin Red Sand Cast,item,-,Cut: coins can't be made,,,,cut,datapack,coins from loot and townsfolk trade,"Coins can't be made (Ian, 2026-11-29): coin casting and coin melting recipes off"
+tconstruct,recipe:tconstruct:smeltery/*coin*,Coin casting and melting,recipe,-,Removed (coins can't be made),,,,cut,datapack,coins from loot and townsfolk trade,"Coins can't be made (Ian, 2026-11-29): coin casting and coin melting recipes off"
 tconstruct,tconstruct:*_red_sand_cast,Red sand casts,item,1,Red sand: single-use casts,tconstruct:smeltery_controller,smithing,5,keep,,,
 tconstruct,tconstruct:tool/fishing_rod/*,Fishing rod model variants,item,0,Display only,,,,keep,,,
 tconstruct,tconstruct:blank_*cast,Blank casts,item,1,Sand blanks; carved in the part builder,tconstruct:part_builder,smithing,5,keep,,,
