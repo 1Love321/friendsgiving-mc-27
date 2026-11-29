@@ -2,6 +2,7 @@ package com.cybersicilian.exile_core.crafting;
 
 import com.cybersicilian.exile_core.cue.Cue;
 import com.cybersicilian.exile.rules.CraftGrid;
+import com.cybersicilian.exile_core.net.ToClient;
 import com.cybersicilian.exile_core.storage.PackAnimals;
 import com.cybersicilian.exile_core.storage.StockpileCells;
 import java.util.ArrayList;
@@ -35,7 +36,6 @@ import net.minecraft.world.phys.Vec3;
 import net.neoforged.neoforge.capabilities.Capabilities;
 import net.neoforged.neoforge.items.IItemHandler;
 import net.neoforged.neoforge.items.wrapper.PlayerMainInvWrapper;
-import net.neoforged.neoforge.network.PacketDistributor;
 
 /**
  * The recipe-card rack beside a stump (design: Crafting). Cards you can make now, from your inventory and the
@@ -96,7 +96,7 @@ public final class RecipeRack {
         List<RackPayloads.Card> cards = new ArrayList<>(ready);
         cards.addAll(shortOne);
         if (cards.size() > MAX_CARDS) cards = new ArrayList<>(cards.subList(0, MAX_CARDS));
-        PacketDistributor.sendToPlayer(player, new RackPayloads.Cards(stump.getBlockPos(), cards));
+        ToClient.send(player, new RackPayloads.Cards(stump.getBlockPos(), cards));
     }
 
     /** Lays a card's ingredients out on the stump, after handing back whatever was there. */

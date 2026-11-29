@@ -139,7 +139,7 @@ The six Starfall elements at the centre of the Chemist's Chart, from the Design 
 | Pyrrhium Py | 10 | The Kiln | Kiln glass (glass with Py) | Starfire heat, fuel-free | Volatile reagents, propellant |
 | Fulgurium Fg | 10 | The Stormwire | Charged copper (Cu with Fg) | Energy-weapon modifiers | Volatile reagents, propellant |
 | Prismium Px | 10 | The Prism | Starlit crystal | The Stellar Cannon's lens |  |
-| Nullium Nl | 11 | The Dark Realm | None: it unmakes matter |  |  |
+| Nullium Nl | 10 | The Dark Realm | None: it unmakes matter |  |  |
 
 ## Other materials
 

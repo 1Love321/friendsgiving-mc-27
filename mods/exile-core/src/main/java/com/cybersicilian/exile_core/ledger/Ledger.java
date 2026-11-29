@@ -9,6 +9,7 @@ import com.cybersicilian.exile.rules.Skill;
 import com.cybersicilian.exile_core.ExileCore;
 import com.cybersicilian.exile_core.data.ExileXp;
 import com.cybersicilian.exile_core.data.PlayerData;
+import com.cybersicilian.exile_core.net.ToClient;
 import com.cybersicilian.exile_core.skills.SkillTable;
 import java.util.HashMap;
 import java.util.Locale;
@@ -29,7 +30,6 @@ import net.neoforged.bus.api.IEventBus;
 import net.neoforged.neoforge.common.NeoForge;
 import net.neoforged.neoforge.event.entity.player.PlayerEvent;
 import net.neoforged.neoforge.event.tick.PlayerTickEvent;
-import net.neoforged.neoforge.network.PacketDistributor;
 import net.neoforged.neoforge.network.event.RegisterPayloadHandlersEvent;
 
 /**
@@ -195,22 +195,22 @@ public final class Ledger {
     /** A note was written in the book: a quiet scratch of the quill, and the HUD's quill mark. */
     public static void noted(ServerPlayer player) {
         player.playNotifySound(SoundEvents.BOOK_PAGE_TURN, SoundSource.PLAYERS, 0.35f, 1.4f);
-        PacketDistributor.sendToPlayer(player, new Noted(false));
+        ToClient.send(player, new Noted(false));
     }
 
     /** A place was discovered and written on the Places page (#348); its own bell already rang, so only the quill. */
     public static void placed(ServerPlayer player) {
-        PacketDistributor.sendToPlayer(player, new Noted(true));
+        ToClient.send(player, new Noted(true));
     }
 
     /** The Leads changed: a quill scratch for a small change (closing has its own sound), and the HUD's quill. */
     public static void led(ServerPlayer player, boolean small) {
         if (small) player.playNotifySound(SoundEvents.BOOK_PAGE_TURN, SoundSource.PLAYERS, 0.3f, 1.6f);
-        PacketDistributor.sendToPlayer(player, new Led(small));
+        ToClient.send(player, new Led(small));
     }
 
     public static void sendPages(ServerPlayer player) {
-        PacketDistributor.sendToPlayer(player, new Pages(LedgerView.write(player)));
+        ToClient.send(player, new Pages(LedgerView.write(player)));
     }
 
     static Hud hud(ServerPlayer player) {
@@ -224,7 +224,7 @@ public final class Ledger {
         Hud now = hud(player);
         if (!force && now.sameAs(SENT.get(player.getUUID()))) return;
         SENT.put(player.getUUID(), now);
-        PacketDistributor.sendToPlayer(player, now);
+        ToClient.send(player, now);
     }
 
     /** Called by {@link ExileXp} after every award that gave something. */
@@ -235,7 +235,7 @@ public final class Ledger {
         long from = com.cybersicilian.exile.rules.XpCurve.xpForLevel(level);
         long to = level >= com.cybersicilian.exile.rules.XpCurve.MAX_LEVEL ? from : com.cybersicilian.exile.rules.XpCurve.xpForLevel(level + 1);
         float fraction = to == from ? 1f : (float) (xp - from) / (to - from);
-        PacketDistributor.sendToPlayer(player, new Gain(skill.ordinal(), amount, level, fraction, (float) d.multiplier(), leveled));
+        ToClient.send(player, new Gain(skill.ordinal(), amount, level, fraction, (float) d.multiplier(), leveled));
         if (leveled) syncHud(player, false);
     }
 

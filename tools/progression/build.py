@@ -148,8 +148,8 @@ def read_rows():
                 if ch == "cut":
                     if act not in ("-", "") and not act.isdigit():
                         errors.append(f"{where}: act '{act}'")
-                elif not (act.isdigit() and 0 <= int(act) <= 11):
-                    errors.append(f"{where}: act '{act}' must be 0-11")
+                elif not (act.isdigit() and 0 <= int(act) <= 10):
+                    errors.append(f"{where}: act '{act}' must be 0-10")
                 if ch in ("cut", "merge") and not r.get("replaced_by"):
                     errors.append(f"{where}: {ch} needs replaced_by")
                 sk = r.get("skill", "").lower()

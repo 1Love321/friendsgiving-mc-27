@@ -125,7 +125,7 @@ In peacetime the post is where the town is run from:
 
 ## Open calls for Ian
 
-- More invasions after the first (one per boss rung, say the Foundry Keeper and the Slag Regent), and who moves in
-  after each (the Tinkerer analogue).
+- More invasions after the first, and who moves in after each: proposed in
+  [invasions-and-defense.md](invasions-and-defense.md) (#554).
 - The Command Post block's recipe and act (Act 1 assumed), and whether 12 blocks is the right height.
 - Whether the post should also show the town's stockpiles and rooms (Reign of Nether's building view).

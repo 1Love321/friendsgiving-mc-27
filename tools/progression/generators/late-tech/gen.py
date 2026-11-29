@@ -653,7 +653,7 @@ for i in cids:
     elif p == "stellar_cannon":
         row(C, i, 9, "Engineering 65; the star radar and a star tablet", "hook", nm, "block", station="celestech:structure_assembler",
             skill="engineering", level=65, mechanism="fork", replaced_by="the pack's Stellar Cannon (one cannon)",
-            notes="Design call: CelesTech's cannon is the base of the Stellar Cannon; the fork adds firing the four keys (Act 11).")
+            notes="Design call: CelesTech's cannon is the base of the Stellar Cannon; the fork adds firing the four keys (Act 10).")
     elif p in ("rocket_shipyard", "launch_platform", "rocket_part", "avionics_module", "cargo_bay_module", "propulsion_module",
                "tank_module", "bay_module", "mission_tablet", "tableta_mision_cargada", "minor_body_tracking_module",
                "minor_body_tracking_chip", "tracking_antenna", "telemetry_cartridge", "telemetry_chip_1", "prospecting_chip",

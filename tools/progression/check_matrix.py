@@ -101,8 +101,8 @@ def main(argv):
     for k, s in subs.items():
         if s.get("pillar") not in PILLARS:
             invalid.append(f"`{k}`: pillar `{s.get('pillar')}` is not one of {', '.join(PILLARS)}")
-        if act(s) is None or not 0 <= s["act"] <= 11:
-            invalid.append(f"`{k}`: act must be 0 to 11")
+        if act(s) is None or not 0 <= s["act"] <= 10:
+            invalid.append(f"`{k}`: act must be 0 to 10")
         if not s.get("role"):
             invalid.append(f"`{k}`: no role")
         for t in s.get("takes", []):

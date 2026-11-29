@@ -2,6 +2,7 @@ package com.cybersicilian.exile_core.storage;
 
 import com.cybersicilian.exile_core.cue.Cue;
 import com.cybersicilian.exile.rules.Stockpiles;
+import com.cybersicilian.exile_core.net.ToClient;
 import java.util.List;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.registries.BuiltInRegistries;
@@ -13,7 +14,6 @@ import net.minecraft.sounds.SoundSource;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
-import net.neoforged.neoforge.network.PacketDistributor;
 
 /**
  * The corner post's view of its stockpile (empty hand on a corner post), and taking from it: a kind with one on top
@@ -40,7 +40,7 @@ public final class StockpileView {
         List<StockpilePayloads.Entry> entries = StockpileService.INSTANCE.view(level, area);
         int used = 0;
         for (StockpilePayloads.Entry e : entries) used += e.count();
-        PacketDistributor.sendToPlayer(player, new StockpilePayloads.View(post, used,
+        ToClient.send(player, new StockpilePayloads.View(post, used,
                 area.capacity() * StockpileData.get(level).perCell(area), area.height(), StockpileData.get(level).cap(area), entries));
     }
 

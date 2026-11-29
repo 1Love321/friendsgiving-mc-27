@@ -123,7 +123,7 @@ CelesTech). Cosmonautics: jetpack and leg thrusters (wings).
    nebula gas, enriched gas and deuterium stay CelesTech's.
 7. **Asteroid loot and multiblock costs** (CelesTech fork).
    What: mission returns become loot tables returning only what maps don't drop; multiblock build costs use Act 8-9
-   materials; the Stellar Cannon fires the four keys (Act 11). Why: missions must not short-cut the acts. Where:
+   materials; the Stellar Cannon fires the four keys (Act 10). Why: missions must not short-cut the acts. Where:
    CelesTech's mission and multiblock code. Done when missions roll our loot tables and the Cannon takes the keys.
 8. **CelesTech tags point at stale ids** (materials or CelesTech fork).
    What: 0.1.10's tag files name Spanish ids (`lingote_niquel`, `mena_ilmenita`), so every celestech `c:` tag is empty.

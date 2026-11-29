@@ -2,6 +2,7 @@ package com.cybersicilian.exile_core.purse;
 
 import com.cybersicilian.exile.rules.Coins;
 import com.cybersicilian.exile_core.ExileCore;
+import com.cybersicilian.exile_core.net.ToClient;
 import com.mojang.serialization.Codec;
 import java.util.function.Supplier;
 import net.minecraft.core.Holder;
@@ -31,7 +32,6 @@ import net.neoforged.neoforge.event.entity.living.LivingDropsEvent;
 import net.neoforged.neoforge.event.entity.player.ItemEntityPickupEvent;
 import net.neoforged.neoforge.event.entity.player.PlayerEvent;
 import net.neoforged.neoforge.event.tick.PlayerTickEvent;
-import net.neoforged.neoforge.network.PacketDistributor;
 import net.neoforged.neoforge.network.event.RegisterPayloadHandlersEvent;
 import net.neoforged.neoforge.registries.DeferredRegister;
 import net.neoforged.neoforge.registries.NeoForgeRegistries;
@@ -309,7 +309,7 @@ public final class Purse {
     }
 
     static void sync(Player player) {
-        if (player instanceof ServerPlayer sp) PacketDistributor.sendToPlayer(sp, new Sync(balance(sp)));
+        if (player instanceof ServerPlayer sp) ToClient.send(sp, new Sync(balance(sp)));
     }
 
     /** What the client knows of its own purse. */
