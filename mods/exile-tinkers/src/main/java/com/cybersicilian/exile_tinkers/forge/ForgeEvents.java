@@ -5,12 +5,12 @@ import com.cybersicilian.exile.rules.Skill;
 import com.cybersicilian.exile.rules.forging.ForgeHeat;
 import com.cybersicilian.exile.rules.forging.ForgeQuality;
 import com.cybersicilian.exile.rules.forging.Temper;
+import com.cybersicilian.exile_core.cue.Cue;
 import com.cybersicilian.exile_core.data.ExileXp;
 import java.util.Optional;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.core.particles.ParticleTypes;
-import net.minecraft.network.chat.Component;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.sounds.SoundEvents;
@@ -143,6 +143,7 @@ public final class ForgeEvents {
         Heat before = piece.get(Forge.HEAT.get());
         long since = before == null ? Long.MIN_VALUE : now - before.since();
         double ticks = since > 0 && since <= HEAT_STEP + 1 ? since : HEAT_STEP;
+        double was = Heat.of(piece, now);
         double temp = heat(piece, fire.celsius(), ticks, now, Smith.heatRetention(player));
         ServerLevel level = player.serverLevel();
         if (player.getRandom().nextInt(4) == 0) {
@@ -152,9 +153,11 @@ public final class ForgeEvents {
         if (player.getRandom().nextInt(6) == 0) {
             level.playSound(null, at, SoundEvents.FIRE_AMBIENT, SoundSource.BLOCKS, 0.6F, 1.2F);
         }
-        String key = temp >= metal.workTemp() ? "exile_tinkers.forging.heat_ready" : "exile_tinkers.forging.heating";
-        player.displayClientMessage(Component.translatable(key, piece.getHoverName(), (int) temp,
-                (int) metal.workTemp()), true);
+        // the heat dial over the fire fills as the piece heats; it is full, and the metal rings, once it will work
+        Cue.glance(player, at, Cue.Gauge.HEAT, Heat.workShare(temp, metal.workTemp()), piece);
+        if (was < metal.workTemp() && temp >= metal.workTemp()) {
+            player.playNotifySound(SoundEvents.BELL_RESONATE, SoundSource.PLAYERS, 0.5F, 1.6F);
+        }
     }
 
     /** Heats a stack for {@code ticks} in a fire of {@code fire} °C; returns its temperature after. */
@@ -168,8 +171,7 @@ public final class ForgeEvents {
                             BlockPos at, long now) {
         ItemStack held = player.getItemInHand(hand);
         if (anvil.tier() < metal.anvil()) {
-            player.displayClientMessage(Component.translatable("exile_tinkers.forging.anvil_too_soft",
-                    held.getHoverName()), true);
+            Cue.no(player, at.below());   // this anvil is too soft for the metal
             return;
         }
         // A piece already under way goes down whole; fresh ingots one at a time.
@@ -180,7 +182,7 @@ public final class ForgeEvents {
         if (level.getBlockEntity(at) instanceof WorkpieceBlockEntity entity) {
             entity.lay(piece, now);
             level.playSound(null, at, SoundEvents.CHAIN_PLACE, SoundSource.BLOCKS, 0.9F, 0.9F);
-            player.displayClientMessage(entity.status(now), true);
+            entity.glance(player, now);
         }
     }
 
@@ -212,27 +214,23 @@ public final class ForgeEvents {
                 0.2, 0.1, 0.2, 0.02);
         Forged forged = held.get(Forge.FORGED.get());
         if (forged == null || forged.temper().isEmpty()) {
-            player.displayClientMessage(Component.translatable("exile_tinkers.forging.cooled", held.getHoverName()),
-                    true);
-            return true;
+            return true;   // it just cools, with the hiss
         }
         if (!metal.quenchIn().contains(bath.id())) {
             held.set(Forge.FORGED.get(), forged.withTemper(Temper.SOFT));
-            player.displayClientMessage(Component.translatable("exile_tinkers.forging.wrong_bath",
-                    held.getHoverName()), true);
+            Cue.no(player, at);   // it doesn't harden in this bath and stays soft (the tooltip's temper says so)
             return true;
         }
         Temper temper = Temper.at(temp, metal.workTemp());
-        String note = "exile_tinkers.forging.quenched";
         if (temper != Temper.SOFT && !Smith.canTemper(player)) {
-            temper = Temper.BRONZE;
-            note = "exile_tinkers.forging.quenched_unread";
+            temper = Temper.BRONZE;   // the colours can't be read yet (Smithing 45)
         }
         ForgeQuality quality = forged.quality();
+        boolean cracked = false;
         if (temper == Temper.STRAW && player.getRandom().nextDouble() < bath.crackChance()
                 && quality != ForgeQuality.ROUGH) {
             quality = ForgeQuality.values()[quality.ordinal() - 1];
-            note = "exile_tinkers.forging.cracked";
+            cracked = true;
         }
         if (bath.qualityBonus() > 0 && temper != Temper.SOFT) {
             int up = Math.min(ForgeQuality.SUPERIOR.ordinal(), quality.ordinal() + bath.qualityBonus());
@@ -242,8 +240,11 @@ public final class ForgeEvents {
         if (temper != Temper.SOFT) {
             ExileXp.award(player, Skill.SMITHING, 4.0);
         }
-        player.displayClientMessage(Component.translatable(note, held.getHoverName(),
-                Component.translatable("exile_tinkers.forging.temper." + temper.id())), true);
+        if (cracked) {   // a sharp crack in the bath: the part comes out a grade down
+            Cue.burst(level, at.getCenter(), SoundEvents.ITEM_BREAK, 0.7F, 0.8F, ParticleTypes.SMOKE, 6);
+        } else if (temper != Temper.SOFT) {
+            Cue.done(level, at);   // hardened: the temper is on the part's tooltip
+        }
         return true;
     }
 }

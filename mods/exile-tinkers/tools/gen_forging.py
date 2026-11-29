@@ -39,9 +39,12 @@ PARTS = [
     ("broad_blade", 4, [4, 12], 80),
     ("large_plate", 4, [8, 8], 90),
 ]
-# Keys of the work bar this replaced, dropped from the lang file.
+# Keys of the work bar this replaced, and of the action-bar lines the cue kit replaced (#392), dropped from the lang file.
 DROPPED = ["exile_tinkers.forging.too_cold"] + [f"exile_tinkers.forging.move.{m}"
-                                                 for m in ("draw", "hit", "punch", "bend", "upset")]
+                                                 for m in ("draw", "hit", "punch", "bend", "upset")] + [
+    f"exile_tinkers.forging.{k}" for k in ("status", "status_idle", "heating", "heat_ready", "anvil_too_soft",
+                                           "needs_ingots", "no_parts", "already_worked", "done", "cooled",
+                                           "wrong_bath", "quenched", "quenched_unread", "cracked")]
 
 HEAT_SOURCES = [
     {"block": "minecraft:campfire", "state": {"lit": "true"}, "heat": "fire"},
@@ -101,20 +104,6 @@ TEMPER = {
 LANG = {
     "block.exile_tinkers.workpiece": "Workpiece",
     "block.exile_tinkers.steel_anvil": "Steel Anvil",
-    "exile_tinkers.forging.status": "%1$s: %2$s of %3$s drawn out · %4$s °C",
-    "exile_tinkers.forging.status_idle": "%1$s × %2$s at %3$s °C · sneak-use to pick a part, or strike to begin",
-    "exile_tinkers.forging.heating": "%1$s: %2$s °C (works from %3$s °C)",
-    "exile_tinkers.forging.heat_ready": "%1$s: %2$s °C, hot enough to work",
-    "exile_tinkers.forging.anvil_too_soft": "This anvil is too soft to work %1$s",
-    "exile_tinkers.forging.needs_ingots": "Needs %1$s ingots for a %2$s: add more of the same metal",
-    "exile_tinkers.forging.no_parts": "Nothing can be forged from this metal yet",
-    "exile_tinkers.forging.already_worked": "The work has begun: finish it, or lift the piece",
-    "exile_tinkers.forging.done": "Forged a %1$s %2$s",
-    "exile_tinkers.forging.cooled": "%1$s cools with a hiss",
-    "exile_tinkers.forging.wrong_bath": "%1$s doesn't harden in this bath and stays soft",
-    "exile_tinkers.forging.quenched": "%1$s quenched: %2$s",
-    "exile_tinkers.forging.quenched_unread": "%1$s quenched: %2$s (you can't read the colours yet; Smithing 45)",
-    "exile_tinkers.forging.cracked": "%1$s cracked in the quench: %2$s, a grade down",
     "exile_tinkers.forging.tooltip.heat": "%1$s °C",
     "exile_tinkers.forging.tooltip.work": "%1$s of %2$s drawn out",
     "exile_tinkers.forging.tooltip.forged": "%1$s, forged by %2$s",

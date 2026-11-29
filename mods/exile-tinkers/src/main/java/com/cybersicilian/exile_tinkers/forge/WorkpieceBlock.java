@@ -113,7 +113,7 @@ public class WorkpieceBlock extends BaseEntityBlock {
         if (piece.add(server, stack, now)) {
             return ItemInteractionResult.SUCCESS;
         }
-        server.displayClientMessage(piece.status(now), true);
+        piece.glance(server, now);
         return ItemInteractionResult.SUCCESS;
     }
 
@@ -121,7 +121,9 @@ public class WorkpieceBlock extends BaseEntityBlock {
     protected InteractionResult useWithoutItem(BlockState state, Level level, BlockPos pos, Player player,
                                                BlockHitResult hit) {
         if (!level.isClientSide && level.getBlockEntity(pos) instanceof WorkpieceBlockEntity piece) {
-            player.displayClientMessage(piece.status(level.getGameTime()), true);
+            if (player instanceof ServerPlayer server) {
+                piece.glance(server, level.getGameTime());
+            }
         }
         return InteractionResult.sidedSuccess(level.isClientSide);
     }
