@@ -32,6 +32,8 @@ The starter on `main` has no gameplay registries, furniture/material/price table
 
 Bestiary (2026-11-29): [#18](https://github.com/cybersicilian/friendsgiving-mc-27/issues/18) is closed. All six living Exile Frontier types on `user/Ian` at 6155ce8 have a page that parses and validates against `BestiaryEntry`: tolling_ring, tolling_bell, foundry_keeper, slag_regent, gale_orrery and orrery_planet. This was checked by compiling `libs/exile-rules` and running `parse().problems()` over every page; it was not re-checked by booting the game. The Legends mobs (shade, peddler, wayfarer) have no pages yet; that is [#236](https://github.com/cybersicilian/friendsgiving-mc-27/issues/236). [#17](https://github.com/cybersicilian/friendsgiving-mc-27/issues/17) remains open: the AI hook is explicitly deferred, and its drop-in bundle acceptance has not been met.
 
+The active NeoForge pack is on `origin/user/Ian` (6155ce89 when checked); this `main` checkout remains the separate Forge starter. Issue [#20](https://github.com/cybersicilian/friendsgiving-mc-27/issues/20) must be continued on the pack baseline, not reimplemented here. Its issue comment revises the original no-grid requirement: inventory is 1x1 and station grids expand by purchased cells. Act 0 crafting is already present on that branch; the full overhaul remains open.
+
 ## Triage
 - Agents, medium: [#1](https://github.com/cybersicilian/friendsgiving-mc-27/issues/1) — establish Java 25, locate or install Minecraft, register Modlab, build and run the client.
 
@@ -39,6 +41,7 @@ Bestiary (2026-11-29): [#18](https://github.com/cybersicilian/friendsgiving-mc-2
 Install Java 25; use `./gradlew build` and `./gradlew runClient`. No publishing or deployment configured.
 
 ## Open work
+- [#20](https://github.com/cybersicilian/friendsgiving-mc-27/issues/20): continue the crafting overhaul on the NeoForge integration baseline; verify the revised grid design and station recipe coverage in a dev world.
 - [#1](https://github.com/cybersicilian/friendsgiving-mc-27/issues/1): complete and verify setup.
 - [#236](https://github.com/cybersicilian/friendsgiving-mc-27/issues/236): bestiary pages for the Legends shade, peddler and wayfarer.
 - [#17](https://github.com/cybersicilian/friendsgiving-mc-27/issues/17): keep future registries, value tables and Ledger objectives data-driven; later implement and validate drop-in generated content against the design bible.
