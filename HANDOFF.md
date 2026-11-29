@@ -375,7 +375,6 @@ More GameTest gotchas, from #9:
 ## Deltas
 
 <!-- composite:deltas · newest first; Composite rewrites this block on every merge (ej handoff merge / merge_handoff) -->
-- _Older hand-offs, a line each; `ej handoff log` has them whole:_
 - **2026-11-29 13:37 MST** · me · `h-9e84bc` — Audited prior #518 replacements and listed intentional grep matches; corrected place discovery documentation. **Next:** Verify compilation and playtest cues under #518; third-party messages remain #245.
 - **2026-11-29 13:26 MST** · me (after codex-mcp-client) · `h-4f73f5` — Forging feedback uses world cues and workpiece progress and frontier marks. **Next:** Client playtest #392: verify cues, quench and readability of markings.
 - **2026-11-29 13:09 MST** · me (after codex-mcp-client) · `h-e5e838` — Completed loaded-mod family audit and verified family GameTests; full server suite blocked by turret test failure **Next:** Resolve #530 and rerun all GameTests before closing #343 **Issues:** opened #530.
