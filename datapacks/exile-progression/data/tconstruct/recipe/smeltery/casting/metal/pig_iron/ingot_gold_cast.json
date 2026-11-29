@@ -1,0 +1,14 @@
+{
+  "cast": {
+    "tag": "tconstruct:casts/multi_use/ingot"
+  },
+  "cooling_time": 60,
+  "fluid": {
+    "amount": 90,
+    "tag": "c:molten_cast_iron"
+  },
+  "result": {
+    "tag": "c:ingots/cast_iron"
+  },
+  "type": "tconstruct:casting_table"
+}

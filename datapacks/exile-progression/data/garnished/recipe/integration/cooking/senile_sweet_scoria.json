@@ -1,0 +1,29 @@
+{
+  "container": {
+    "id": "create:scoria"
+  },
+  "cookingtime": 200,
+  "experience": 1.0,
+  "ingredients": [
+    {
+      "tag": "c:dusts/sodium_chloride"
+    },
+    {
+      "item": "garnished:garnish_powder"
+    },
+    {
+      "item": "garnished:senile_spread"
+    }
+  ],
+  "neoforge:conditions": [
+    {
+      "modid": "farmersdelight",
+      "type": "neoforge:mod_loaded"
+    }
+  ],
+  "recipe_book_tab": "misc",
+  "result": {
+    "id": "garnished:senile_sweet_scoria"
+  },
+  "type": "farmersdelight:cooking"
+}

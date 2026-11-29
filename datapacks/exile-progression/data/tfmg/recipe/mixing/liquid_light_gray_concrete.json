@@ -1,0 +1,19 @@
+{
+  "type": "create:mixing",
+  "ingredients": [
+    {
+      "tag": "c:dyes/light_gray"
+    },
+    {
+      "type": "neoforge:single",
+      "fluid": "tfmg:liquid_concrete",
+      "amount": 1000
+    }
+  ],
+  "results": [
+    {
+      "id": "tfmg:liquid_light_gray_concrete",
+      "amount": 1000
+    }
+  ]
+}

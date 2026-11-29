@@ -1,0 +1,610 @@
+mod,item,name,kind,act,gate,station,skill,level,change,mechanism,replaced_by,notes
+chemlib,chemlib:*,ChemLib elements and compounds outside the Chemist's Chart set,item,0,not obtainable: hidden so the chart never shows a dead square,,,,hide,datapack,,About 750 of 814 ids; the chart keeps 32 elements and 35 compounds (families/materials.md)
+chemlib,chemlib:hydrogen,,item,3,"isolated at Act 3: H, from electrolysis of water (first electricity)",,arcana,15,keep,none,,Chemist's Chart element
+chemlib,chemlib:hydrogen_bucket,,fluid,3,made from hydrogen (Act 3),,,,keep,none,,canonical form (Almost Unified)
+chemlib,chemlib:helium,,item,9,"isolated at Act 9: He, fusion product (CelesTech star power)",,arcana,65,keep,none,,Chemist's Chart element
+chemlib,chemlib:helium_bucket,,fluid,9,made from helium (Act 9),,,,keep,none,,canonical form (Almost Unified)
+chemlib,chemlib:lithium,,item,3,"isolated at Act 3: Li, from brine (evaporation tower)",,arcana,15,keep,none,,Chemist's Chart element
+chemlib,chemlib:lithium_dust,,item,3,made from lithium (Act 3),,,,keep,none,,canonical form (Almost Unified)
+chemlib,chemlib:lithium_ingot,,item,3,made from lithium (Act 3),,,,keep,none,,canonical form (Almost Unified)
+chemlib,chemlib:lithium_nugget,,item,3,made from lithium (Act 3),,,,keep,none,,canonical form (Almost Unified)
+chemlib,chemlib:lithium_plate,,item,3,made from lithium (Act 3),,,,keep,none,,canonical form (Almost Unified)
+chemlib,chemlib:lithium_metal_block,,block,3,made from lithium (Act 3),,,,keep,none,,canonical form (Almost Unified)
+chemlib,chemlib:carbon,,item,0,"isolated at Act 0: C, coal and charcoal",,arcana,1,keep,none,,Chemist's Chart element
+chemlib,chemlib:carbon_dust,,item,0,made from carbon (Act 0),,,,keep,none,,canonical form (Almost Unified)
+chemlib,chemlib:nitrogen,,item,7,"isolated at Act 7: N, the Haber line",,arcana,46,keep,none,,Chemist's Chart element
+chemlib,chemlib:nitrogen_bucket,,fluid,7,made from nitrogen (Act 7),,,,keep,none,,canonical form (Almost Unified)
+chemlib,chemlib:oxygen,,item,3,"isolated at Act 3: O, from electrolysis of water",,arcana,15,keep,none,,Chemist's Chart element
+chemlib,chemlib:oxygen_bucket,,fluid,3,made from oxygen (Act 3),,,,keep,none,,canonical form (Almost Unified)
+chemlib,chemlib:sodium,,item,3,"isolated at Act 3: Na, brine electrolysis",,arcana,15,keep,none,,Chemist's Chart element
+chemlib,chemlib:sodium_dust,,item,3,made from sodium (Act 3),,,,keep,none,,canonical form (Almost Unified)
+chemlib,chemlib:sodium_ingot,,item,3,made from sodium (Act 3),,,,keep,none,,canonical form (Almost Unified)
+chemlib,chemlib:sodium_nugget,,item,3,made from sodium (Act 3),,,,keep,none,,canonical form (Almost Unified)
+chemlib,chemlib:sodium_plate,,item,3,made from sodium (Act 3),,,,keep,none,,canonical form (Almost Unified)
+chemlib,chemlib:sodium_metal_block,,block,3,made from sodium (Act 3),,,,keep,none,,canonical form (Almost Unified)
+chemlib,chemlib:aluminum,,item,9,"isolated at Act 9: Al, space ores and engine bronze",,arcana,65,keep,none,,Chemist's Chart element
+chemlib,chemlib:aluminum_dust,,item,9,made from aluminum (Act 9),,,,keep,none,,canonical form (Almost Unified)
+chemlib,chemlib:aluminum_ingot,,item,9,made from aluminum (Act 9),,,,keep,none,,canonical form (Almost Unified)
+chemlib,chemlib:aluminum_nugget,,item,9,made from aluminum (Act 9),,,,keep,none,,canonical form (Almost Unified)
+chemlib,chemlib:aluminum_plate,,item,9,made from aluminum (Act 9),,,,keep,none,,canonical form (Almost Unified)
+chemlib,chemlib:aluminum_metal_block,,block,9,made from aluminum (Act 9),,,,keep,none,,canonical form (Almost Unified)
+chemlib,chemlib:silicon,,item,7,"isolated at Act 7: Si, reduced from quartz",,arcana,46,keep,none,,Chemist's Chart element
+chemlib,chemlib:silicon_dust,,item,7,made from silicon (Act 7),,,,keep,none,,canonical form (Almost Unified)
+chemlib,chemlib:phosphorus,,item,3,"isolated at Act 3: P, bone ash refined",,arcana,15,keep,none,,Chemist's Chart element
+chemlib,chemlib:phosphorus_dust,,item,3,made from phosphorus (Act 3),,,,keep,none,,canonical form (Almost Unified)
+chemlib,chemlib:sulfur,,item,1,"isolated at Act 1: S, roasting sulfide ores; sulfur deposits",,arcana,5,keep,none,,Chemist's Chart element
+chemlib,chemlib:sulfur_dust,,item,1,made from sulfur (Act 1),,,,keep,none,,canonical form (Almost Unified)
+chemlib,chemlib:chlorine,,item,3,"isolated at Act 3: Cl, brine electrolysis",,arcana,15,keep,none,,Chemist's Chart element
+chemlib,chemlib:chlorine_bucket,,fluid,3,made from chlorine (Act 3),,,,keep,none,,canonical form (Almost Unified)
+chemlib,chemlib:potassium,,item,1,"isolated at Act 1: K, potash from wood ash",,arcana,5,keep,none,,Chemist's Chart element
+chemlib,chemlib:potassium_dust,,item,1,made from potassium (Act 1),,,,keep,none,,canonical form (Almost Unified)
+chemlib,chemlib:potassium_ingot,,item,1,made from potassium (Act 1),,,,keep,none,,canonical form (Almost Unified)
+chemlib,chemlib:potassium_nugget,,item,1,made from potassium (Act 1),,,,keep,none,,canonical form (Almost Unified)
+chemlib,chemlib:potassium_plate,,item,1,made from potassium (Act 1),,,,keep,none,,canonical form (Almost Unified)
+chemlib,chemlib:potassium_metal_block,,block,1,made from potassium (Act 1),,,,keep,none,,canonical form (Almost Unified)
+chemlib,chemlib:calcium,,item,1,"isolated at Act 1: Ca, lime and bone ash",,arcana,5,keep,none,,Chemist's Chart element
+chemlib,chemlib:calcium_dust,,item,1,made from calcium (Act 1),,,,keep,none,,canonical form (Almost Unified)
+chemlib,chemlib:calcium_ingot,,item,1,made from calcium (Act 1),,,,keep,none,,canonical form (Almost Unified)
+chemlib,chemlib:calcium_nugget,,item,1,made from calcium (Act 1),,,,keep,none,,canonical form (Almost Unified)
+chemlib,chemlib:calcium_plate,,item,1,made from calcium (Act 1),,,,keep,none,,canonical form (Almost Unified)
+chemlib,chemlib:calcium_metal_block,,block,1,made from calcium (Act 1),,,,keep,none,,canonical form (Almost Unified)
+chemlib,chemlib:titanium,,item,9,"isolated at Act 9: Ti, space metals",,arcana,65,keep,none,,Chemist's Chart element
+chemlib,chemlib:titanium_dust,,item,9,made from titanium (Act 9),,,,keep,none,,canonical form (Almost Unified)
+chemlib,chemlib:titanium_ingot,,item,9,made from titanium (Act 9),,,,keep,none,,canonical form (Almost Unified)
+chemlib,chemlib:titanium_nugget,,item,9,made from titanium (Act 9),,,,keep,none,,canonical form (Almost Unified)
+chemlib,chemlib:titanium_plate,,item,9,made from titanium (Act 9),,,,keep,none,,canonical form (Almost Unified)
+chemlib,chemlib:titanium_metal_block,,block,9,made from titanium (Act 9),,,,keep,none,,canonical form (Almost Unified)
+chemlib,chemlib:iron,,item,1,isolated at Act 1: Fe,,arcana,5,keep,none,,Chemist's Chart element
+chemlib,chemlib:iron_dust,,item,1,made from iron (Act 1),,,,keep,none,,canonical form (Almost Unified)
+chemlib,chemlib:iron_plate,,item,1,Almost Unified picks create:iron_sheet,,,,merge,config,create:iron_sheet,ChemLib form loses to the Create item
+chemlib,chemlib:cobalt,,item,5,"isolated at Act 5: Co, cobaltite in the Nether",,arcana,30,keep,none,,Chemist's Chart element
+chemlib,chemlib:cobalt_dust,,item,5,made from cobalt (Act 5),,,,keep,none,,canonical form (Almost Unified)
+chemlib,chemlib:cobalt_ingot,,item,5,made from cobalt (Act 5),,,,keep,none,,canonical form (Almost Unified)
+chemlib,chemlib:cobalt_nugget,,item,5,made from cobalt (Act 5),,,,keep,none,,canonical form (Almost Unified)
+chemlib,chemlib:cobalt_plate,,item,5,made from cobalt (Act 5),,,,keep,none,,canonical form (Almost Unified)
+chemlib,chemlib:cobalt_metal_block,,block,5,made from cobalt (Act 5),,,,keep,none,,canonical form (Almost Unified)
+chemlib,chemlib:nickel,,item,7,"isolated at Act 7: Ni, pentlandite",,arcana,46,keep,none,,Chemist's Chart element
+chemlib,chemlib:nickel_dust,,item,7,made from nickel (Act 7),,,,keep,none,,canonical form (Almost Unified)
+chemlib,chemlib:nickel_ingot,,item,7,made from nickel (Act 7),,,,keep,none,,canonical form (Almost Unified)
+chemlib,chemlib:nickel_nugget,,item,7,made from nickel (Act 7),,,,keep,none,,canonical form (Almost Unified)
+chemlib,chemlib:nickel_plate,,item,7,made from nickel (Act 7),,,,keep,none,,canonical form (Almost Unified)
+chemlib,chemlib:nickel_metal_block,,block,7,made from nickel (Act 7),,,,keep,none,,canonical form (Almost Unified)
+chemlib,chemlib:copper,,item,0,isolated at Act 0: Cu,,arcana,1,keep,none,,Chemist's Chart element
+chemlib,chemlib:copper_dust,,item,0,made from copper (Act 0),,,,keep,none,,canonical form (Almost Unified)
+chemlib,chemlib:copper_plate,,item,0,Almost Unified picks create:copper_sheet,,,,merge,config,create:copper_sheet,ChemLib form loses to the Create item
+chemlib,chemlib:zinc,,item,1,"isolated at Act 1: Zn, sphalerite",,arcana,5,keep,none,,Chemist's Chart element
+chemlib,chemlib:zinc_dust,,item,1,made from zinc (Act 1),,,,keep,none,,canonical form (Almost Unified)
+chemlib,chemlib:zinc_ingot,,item,1,Almost Unified picks create:zinc_ingot,,,,merge,config,create:zinc_ingot,ChemLib form loses to the Create item
+chemlib,chemlib:zinc_nugget,,item,1,Almost Unified picks create:zinc_nugget,,,,merge,config,create:zinc_nugget,ChemLib form loses to the Create item
+chemlib,chemlib:zinc_plate,,item,1,made from zinc (Act 1),,,,keep,none,,canonical form (Almost Unified)
+chemlib,chemlib:zinc_metal_block,,item,1,Almost Unified picks create:zinc_block,,,,merge,config,create:zinc_block,ChemLib form loses to the Create item
+chemlib,chemlib:arsenic,,item,5,"isolated at Act 5: As, roasting cobaltite and sperrylite (toxic)",,arcana,30,keep,none,,Chemist's Chart element
+chemlib,chemlib:arsenic_dust,,item,5,made from arsenic (Act 5),,,,keep,none,,canonical form (Almost Unified)
+chemlib,chemlib:silver,,item,2,"isolated at Act 2: Ag, refining galena and gold",,arcana,10,keep,none,,Chemist's Chart element
+chemlib,chemlib:silver_dust,,item,2,made from silver (Act 2),,,,keep,none,,canonical form (Almost Unified)
+chemlib,chemlib:silver_ingot,,item,2,made from silver (Act 2),,,,keep,none,,canonical form (Almost Unified)
+chemlib,chemlib:silver_nugget,,item,2,made from silver (Act 2),,,,keep,none,,canonical form (Almost Unified)
+chemlib,chemlib:silver_plate,,item,2,made from silver (Act 2),,,,keep,none,,canonical form (Almost Unified)
+chemlib,chemlib:silver_metal_block,,block,2,made from silver (Act 2),,,,keep,none,,canonical form (Almost Unified)
+chemlib,chemlib:tin,,item,1,"isolated at Act 1: Sn, cassiterite",,arcana,5,keep,none,,Chemist's Chart element
+chemlib,chemlib:tin_dust,,item,1,made from tin (Act 1),,,,keep,none,,canonical form (Almost Unified)
+chemlib,chemlib:tin_ingot,,item,1,made from tin (Act 1),,,,keep,none,,canonical form (Almost Unified)
+chemlib,chemlib:tin_nugget,,item,1,made from tin (Act 1),,,,keep,none,,canonical form (Almost Unified)
+chemlib,chemlib:tin_plate,,item,1,made from tin (Act 1),,,,keep,none,,canonical form (Almost Unified)
+chemlib,chemlib:tin_metal_block,,block,1,made from tin (Act 1),,,,keep,none,,canonical form (Almost Unified)
+chemlib,chemlib:tungsten,,item,9,"isolated at Act 9: W, drill carbide (second-wave hangars)",,arcana,65,keep,none,,Chemist's Chart element
+chemlib,chemlib:tungsten_dust,,item,9,made from tungsten (Act 9),,,,keep,none,,canonical form (Almost Unified)
+chemlib,chemlib:tungsten_ingot,,item,9,made from tungsten (Act 9),,,,keep,none,,canonical form (Almost Unified)
+chemlib,chemlib:tungsten_nugget,,item,9,made from tungsten (Act 9),,,,keep,none,,canonical form (Almost Unified)
+chemlib,chemlib:tungsten_plate,,item,9,made from tungsten (Act 9),,,,keep,none,,canonical form (Almost Unified)
+chemlib,chemlib:tungsten_metal_block,,block,9,made from tungsten (Act 9),,,,keep,none,,canonical form (Almost Unified)
+chemlib,chemlib:iridium,,item,9,"isolated at Act 9: Ir, CelesTech plates",,arcana,65,keep,none,,Chemist's Chart element
+chemlib,chemlib:iridium_dust,,item,9,made from iridium (Act 9),,,,keep,none,,canonical form (Almost Unified)
+chemlib,chemlib:iridium_ingot,,item,9,made from iridium (Act 9),,,,keep,none,,canonical form (Almost Unified)
+chemlib,chemlib:iridium_nugget,,item,9,made from iridium (Act 9),,,,keep,none,,canonical form (Almost Unified)
+chemlib,chemlib:iridium_plate,,item,9,made from iridium (Act 9),,,,keep,none,,canonical form (Almost Unified)
+chemlib,chemlib:iridium_metal_block,,block,9,made from iridium (Act 9),,,,keep,none,,canonical form (Almost Unified)
+chemlib,chemlib:platinum,,item,8,"isolated at Act 8: Pt, sperrylite in the End",,arcana,55,keep,none,,Chemist's Chart element
+chemlib,chemlib:platinum_dust,,item,8,made from platinum (Act 8),,,,keep,none,,canonical form (Almost Unified)
+chemlib,chemlib:platinum_ingot,,item,8,made from platinum (Act 8),,,,keep,none,,canonical form (Almost Unified)
+chemlib,chemlib:platinum_nugget,,item,8,made from platinum (Act 8),,,,keep,none,,canonical form (Almost Unified)
+chemlib,chemlib:platinum_plate,,item,8,made from platinum (Act 8),,,,keep,none,,canonical form (Almost Unified)
+chemlib,chemlib:platinum_metal_block,,block,8,made from platinum (Act 8),,,,keep,none,,canonical form (Almost Unified)
+chemlib,chemlib:gold,,item,2,isolated at Act 2: Au,,arcana,10,keep,none,,Chemist's Chart element
+chemlib,chemlib:gold_dust,,item,2,made from gold (Act 2),,,,keep,none,,canonical form (Almost Unified)
+chemlib,chemlib:gold_plate,,item,2,Almost Unified picks create:golden_sheet,,,,merge,config,create:golden_sheet,ChemLib form loses to the Create item
+chemlib,chemlib:mercury,,item,2,"isolated at Act 2: Hg, roasting cinnabar (toxic)",,arcana,10,keep,none,,Chemist's Chart element
+chemlib,chemlib:mercury_bucket,,fluid,2,made from mercury (Act 2),,,,keep,none,,canonical form (Almost Unified)
+chemlib,chemlib:lead,,item,2,"isolated at Act 2: Pb, galena",,arcana,10,keep,none,,Chemist's Chart element
+chemlib,chemlib:lead_dust,,item,2,made from lead (Act 2),,,,keep,none,,canonical form (Almost Unified)
+chemlib,chemlib:lead_ingot,,item,2,made from lead (Act 2),,,,keep,none,,canonical form (Almost Unified)
+chemlib,chemlib:lead_nugget,,item,2,made from lead (Act 2),,,,keep,none,,canonical form (Almost Unified)
+chemlib,chemlib:lead_plate,,item,2,made from lead (Act 2),,,,keep,none,,canonical form (Almost Unified)
+chemlib,chemlib:lead_metal_block,,block,2,made from lead (Act 2),,,,keep,none,,canonical form (Almost Unified)
+chemlib,chemlib:uranium,,item,8,"isolated at Act 8: U, Oritech's reactor",,arcana,55,keep,none,,Chemist's Chart element
+chemlib,chemlib:uranium_dust,,item,8,made from uranium (Act 8),,,,keep,none,,canonical form (Almost Unified)
+chemlib,chemlib:uranium_ingot,,item,8,made from uranium (Act 8),,,,keep,none,,canonical form (Almost Unified)
+chemlib,chemlib:uranium_nugget,,item,8,made from uranium (Act 8),,,,keep,none,,canonical form (Almost Unified)
+chemlib,chemlib:uranium_plate,,item,8,made from uranium (Act 8),,,,keep,none,,canonical form (Almost Unified)
+chemlib,chemlib:uranium_metal_block,,block,8,made from uranium (Act 8),,,,keep,none,,canonical form (Almost Unified)
+chemlib,chemlib:plutonium,,item,8,"isolated at Act 8: Pu, spent fuel",,arcana,55,keep,none,,Chemist's Chart element
+chemlib,chemlib:promethium,,item,9,"isolated at Act 9: Pm, Oritech's prometheum (atomic forge)",,arcana,65,keep,none,,Chemist's Chart element
+chemlib,chemlib:water,,item,0,"isolated at Act 0: H2O, solvent and quench",,arcana,1,keep,none,,Chemist's Chart compound
+chemlib,chemlib:sodium_chloride,,item,0,"isolated at Act 0: NaCl, salt",,arcana,1,keep,none,,Chemist's Chart compound
+chemlib,chemlib:sodium_chloride_dust,,item,0,made from sodium_chloride (Act 0),,,,keep,none,,canonical form (Almost Unified)
+chemlib,chemlib:hydroxylapatite,,item,0,"isolated at Act 0: bone ash, Ca5(PO4)3OH: fertilizer, cupels",,arcana,1,keep,none,,Chemist's Chart compound
+chemlib,chemlib:calcium_carbonate,,item,0,"isolated at Act 0: CaCO3, limestone and calcite",,arcana,1,keep,none,,Chemist's Chart compound
+chemlib,chemlib:calcium_carbonate_dust,,item,0,made from calcium_carbonate (Act 0),,,,keep,none,,canonical form (Almost Unified)
+chemlib,chemlib:silicon_dioxide,,item,0,"isolated at Act 0: SiO2, sand, quartz, Starglass",,arcana,1,keep,none,,Chemist's Chart compound
+chemlib,chemlib:kaolinite,,item,0,isolated at Act 0: clay,,arcana,1,keep,none,,Chemist's Chart compound
+chemlib,chemlib:cellulose,,item,0,"isolated at Act 0: wood pulp, paper",,arcana,1,keep,none,,Chemist's Chart compound
+chemlib,chemlib:cellulose_dust,,item,0,made from cellulose (Act 0),,,,keep,none,,canonical form (Almost Unified)
+chemlib,chemlib:starch,,item,0,isolated at Act 0: carbohydrate (nutrition),,arcana,1,keep,none,,Chemist's Chart compound
+chemlib,chemlib:starch_dust,,item,0,made from starch (Act 0),,,,keep,none,,canonical form (Almost Unified)
+chemlib,chemlib:sucrose,,item,0,"isolated at Act 0: sugar, fermentation feed",,arcana,1,keep,none,,Chemist's Chart compound
+chemlib,chemlib:sucrose_dust,,item,0,made from sucrose (Act 0),,,,keep,none,,canonical form (Almost Unified)
+chemlib,chemlib:protein,,item,0,isolated at Act 0: nutrition,,arcana,1,keep,none,,Chemist's Chart compound
+chemlib,chemlib:triglyceride,,item,0,isolated at Act 0: fat (nutrition),,arcana,1,keep,none,,Chemist's Chart compound
+chemlib,chemlib:triglyceride_dust,,item,0,made from triglyceride (Act 0),,,,keep,none,,canonical form (Almost Unified)
+chemlib,chemlib:beta_carotene,,item,0,isolated at Act 0: vitamin (nutrition),,arcana,1,keep,none,,Chemist's Chart compound
+chemlib,chemlib:beta_carotene_dust,,item,0,made from beta_carotene (Act 0),,,,keep,none,,canonical form (Almost Unified)
+chemlib,chemlib:carbon_dioxide,,item,0,"isolated at Act 0: CO2, burning; pollution",,arcana,1,keep,none,,Chemist's Chart compound
+chemlib,chemlib:carbon_dioxide_bucket,,fluid,0,made from carbon_dioxide (Act 0),,,,keep,none,,canonical form (Almost Unified)
+chemlib,chemlib:carbon_monoxide,,item,1,"isolated at Act 1: CO, reducing iron with coke",,arcana,5,keep,none,,Chemist's Chart compound
+chemlib,chemlib:carbon_monoxide_bucket,,fluid,1,made from carbon_monoxide (Act 1),,,,keep,none,,canonical form (Almost Unified)
+chemlib,chemlib:potassium_carbonate,,item,1,isolated at Act 1: potash,,arcana,5,keep,none,,Chemist's Chart compound
+chemlib,chemlib:potassium_carbonate_dust,,item,1,made from potassium_carbonate (Act 1),,,,keep,none,,canonical form (Almost Unified)
+chemlib,chemlib:potassium_hydroxide,,item,1,isolated at Act 1: lye,,arcana,5,keep,none,,Chemist's Chart compound
+chemlib,chemlib:potassium_hydroxide_dust,,item,1,made from potassium_hydroxide (Act 1),,,,keep,none,,canonical form (Almost Unified)
+chemlib,chemlib:potassium_nitrate,,item,1,isolated at Act 1: saltpeter,,arcana,5,keep,none,,Chemist's Chart compound
+chemlib,chemlib:potassium_nitrate_dust,,item,1,made from potassium_nitrate (Act 1),,,,keep,none,,canonical form (Almost Unified)
+chemlib,chemlib:calcium_oxide,,item,1,"isolated at Act 1: quicklime, flux",,arcana,5,keep,none,,Chemist's Chart compound
+chemlib,chemlib:calcium_oxide_dust,,item,1,made from calcium_oxide (Act 1),,,,keep,none,,canonical form (Almost Unified)
+chemlib,chemlib:calcium_hydroxide,,item,1,"isolated at Act 1: slaked lime, mortar",,arcana,5,keep,none,,Chemist's Chart compound
+chemlib,chemlib:calcium_hydroxide_dust,,item,1,made from calcium_hydroxide (Act 1),,,,keep,none,,canonical form (Almost Unified)
+chemlib,chemlib:sulfur_dioxide,,item,1,"isolated at Act 1: SO2, roasting sulfides; pollution",,arcana,5,keep,none,,Chemist's Chart compound
+chemlib,chemlib:sulfur_dioxide_bucket,,fluid,1,made from sulfur_dioxide (Act 1),,,,keep,none,,canonical form (Almost Unified)
+chemlib,chemlib:mercury_sulfide,,item,1,"isolated at Act 1: cinnabar, the redstone mineral",,arcana,5,keep,none,,Chemist's Chart compound
+chemlib,chemlib:mercury_sulfide_dust,,item,1,made from mercury_sulfide (Act 1),,,,keep,none,,canonical form (Almost Unified)
+chemlib,chemlib:iron_oxide,,item,1,isolated at Act 1: hematite,,arcana,5,keep,none,,Chemist's Chart compound
+chemlib,chemlib:iron_oxide_dust,,item,1,made from iron_oxide (Act 1),,,,keep,none,,canonical form (Almost Unified)
+chemlib,chemlib:iron_disulfide,,item,1,"isolated at Act 1: pyrite, stands in for chalcopyrite",,arcana,5,keep,none,,Chemist's Chart compound
+chemlib,chemlib:iron_disulfide_dust,,item,1,made from iron_disulfide (Act 1),,,,keep,none,,canonical form (Almost Unified)
+chemlib,chemlib:zinc_sulfide,,item,1,isolated at Act 1: sphalerite,,arcana,5,keep,none,,Chemist's Chart compound
+chemlib,chemlib:zinc_sulfide_dust,,item,1,made from zinc_sulfide (Act 1),,,,keep,none,,canonical form (Almost Unified)
+chemlib,chemlib:tin_oxide,,item,1,isolated at Act 1: cassiterite,,arcana,5,keep,none,,Chemist's Chart compound
+chemlib,chemlib:tin_oxide_dust,,item,1,made from tin_oxide (Act 1),,,,keep,none,,canonical form (Almost Unified)
+chemlib,chemlib:lead_sulfide,,item,2,isolated at Act 2: galena,,arcana,10,keep,none,,Chemist's Chart compound
+chemlib,chemlib:lead_sulfide_dust,,item,2,made from lead_sulfide (Act 2),,,,keep,none,,canonical form (Almost Unified)
+chemlib,chemlib:ethanol,,item,2,isolated at Act 2: fermentation; solvent and fuel,,arcana,10,keep,none,,Chemist's Chart compound
+chemlib,chemlib:ethanol_bucket,,fluid,2,made from ethanol (Act 2),,,,keep,none,,canonical form (Almost Unified)
+chemlib,chemlib:copper_carbonate,,item,3,isolated at Act 3: verdigris,,arcana,15,keep,none,,Chemist's Chart compound
+chemlib,chemlib:copper_carbonate_dust,,item,3,made from copper_carbonate (Act 3),,,,keep,none,,canonical form (Almost Unified)
+chemlib,chemlib:sulfuric_acid,,item,3,"isolated at Act 3: H2SO4, from scrubbed SO2",,arcana,15,keep,none,,Chemist's Chart compound
+chemlib,chemlib:sulfuric_acid_bucket,,fluid,3,made from sulfuric_acid (Act 3),,,,keep,none,,canonical form (Almost Unified)
+chemlib,chemlib:sodium_hydroxide,,item,3,"isolated at Act 3: NaOH, brine electrolysis",,arcana,15,keep,none,,Chemist's Chart compound
+chemlib,chemlib:sodium_hydroxide_dust,,item,3,made from sodium_hydroxide (Act 3),,,,keep,none,,canonical form (Almost Unified)
+chemlib,chemlib:arsenic_sulfide,,item,5,isolated at Act 5: stands in for cobaltite,,arcana,30,keep,none,,Chemist's Chart compound
+chemlib,chemlib:nickel_sulfide,,item,7,isolated at Act 7: pentlandite,,arcana,46,keep,none,,Chemist's Chart compound
+chemlib,chemlib:nickel_sulfide_dust,,item,7,made from nickel_sulfide (Act 7),,,,keep,none,,canonical form (Almost Unified)
+chemlib,chemlib:hydrochloric_acid,,item,7,"isolated at Act 7: HCl, ore leaching",,arcana,46,keep,none,,Chemist's Chart compound
+chemlib,chemlib:hydrochloric_acid_bucket,,fluid,7,made from hydrochloric_acid (Act 7),,,,keep,none,,canonical form (Almost Unified)
+chemlib,chemlib:ammonia,,item,7,"isolated at Act 7: NH3, the Haber line",,arcana,46,keep,none,,Chemist's Chart compound
+chemlib,chemlib:ammonia_bucket,,fluid,7,made from ammonia (Act 7),,,,keep,none,,canonical form (Almost Unified)
+chemlib,chemlib:ethylene,,item,7,"isolated at Act 7: C2H4, cracking crude oil",,arcana,46,keep,none,,Chemist's Chart compound
+chemlib,chemlib:ethylene_bucket,,fluid,7,made from ethylene (Act 7),,,,keep,none,,canonical form (Almost Unified)
+chemlib,chemlib:periodic_table,Periodic Table of the Elements,item,0,the Chemist's Chart (Core reskin),,,,hook,core-hook,exile_core Chemist's Chart (#34),stays usable until the wall chart lands; then hidden
+chemlib,mechanic:element_abbreviations,Element symbols on items,mechanic,0,none,,,,keep,none,,chemlib-common.toml default kept: symbols on element items only
+tfmg,tfmg:*,TFMG electrical network and remaining machine parts,item,-,cut: a third electricity system beside Crafts and Additions and the Oritech FE network,,,,cut,datapack,createaddition (Act 3 electricity) and the FE network (Act 7),"rule 1; recipes removed; covers cables, motors, generators, circuits, lamps, meters"
+tfmg,tfmg:*cable*,cables and hubs,item,-,electric content,,,,cut,datapack,createaddition (Act 3 electricity) and the FE network (Act 7),"TFMG electricity, rule 1"
+tfmg,tfmg:*multimeter,multimeters,item,-,electric content,,,,cut,datapack,createaddition (Act 3 electricity) and the FE network (Act 7),"TFMG electricity, rule 1"
+tfmg,tfmg:*electr*,electric parts,item,-,electric content,,,,cut,datapack,createaddition (Act 3 electricity) and the FE network (Act 7),"TFMG electricity, rule 1"
+tfmg,tfmg:*circuit_board,circuit boards,item,-,electric content,,,,cut,datapack,createaddition (Act 3 electricity) and the FE network (Act 7),"TFMG electricity, rule 1"
+tfmg,tfmg:*spool,wire spools,item,-,electric content,,,,cut,datapack,createaddition (Act 3 electricity) and the FE network (Act 7),"TFMG electricity, rule 1"
+tfmg,tfmg:*_wire,wires,item,-,electric content,,,,cut,datapack,createaddition (Act 3 electricity) and the FE network (Act 7),"TFMG electricity, rule 1"
+tfmg,tfmg:*semiconductor,semiconductors,item,-,electric content,,,,cut,datapack,createaddition (Act 3 electricity) and the FE network (Act 7),"TFMG electricity, rule 1"
+tfmg,tfmg:unfinished_*,assembly intermediates,item,-,electric content,,,,cut,datapack,createaddition (Act 3 electricity) and the FE network (Act 7),"TFMG electricity, rule 1"
+tfmg,tfmg:accumulator,,block,-,electric content,,,,cut,datapack,createaddition (Act 3 electricity) and the FE network (Act 7),"TFMG electricity, rule 1"
+tfmg,tfmg:capacitor,,block,-,electric content,,,,cut,datapack,createaddition (Act 3 electricity) and the FE network (Act 7),"TFMG electricity, rule 1"
+tfmg,tfmg:diagonal_cable_block,,block,-,electric content,,,,cut,datapack,createaddition (Act 3 electricity) and the FE network (Act 7),"TFMG electricity, rule 1"
+tfmg,tfmg:copycat_cable_base,,block,-,electric content,,,,cut,datapack,createaddition (Act 3 electricity) and the FE network (Act 7),"TFMG electricity, rule 1"
+tfmg,tfmg:copycat_cable_block,,block,-,electric content,,,,cut,datapack,createaddition (Act 3 electricity) and the FE network (Act 7),"TFMG electricity, rule 1"
+tfmg,tfmg:generator,,block,-,electric content,,,,cut,datapack,createaddition (Act 3 electricity) and the FE network (Act 7),"TFMG electricity, rule 1"
+tfmg,tfmg:large_coil,,block,-,electric content,,,,cut,datapack,createaddition (Act 3 electricity) and the FE network (Act 7),"TFMG electricity, rule 1"
+tfmg,tfmg:large_switch,,block,-,electric content,,,,cut,datapack,createaddition (Act 3 electricity) and the FE network (Act 7),"TFMG electricity, rule 1"
+tfmg,tfmg:large_transformer,,block,-,electric content,,,,cut,datapack,createaddition (Act 3 electricity) and the FE network (Act 7),"TFMG electricity, rule 1"
+tfmg,tfmg:transformer,,block,-,electric content,,,,cut,datapack,createaddition (Act 3 electricity) and the FE network (Act 7),"TFMG electricity, rule 1"
+tfmg,tfmg:light_bulb,,block,-,electric content,,,,cut,datapack,createaddition (Act 3 electricity) and the FE network (Act 7),"TFMG electricity, rule 1"
+tfmg,tfmg:modern_light,,block,-,electric content,,,,cut,datapack,createaddition (Act 3 electricity) and the FE network (Act 7),"TFMG electricity, rule 1"
+tfmg,tfmg:circular_light,,block,-,electric content,,,,cut,datapack,createaddition (Act 3 electricity) and the FE network (Act 7),"TFMG electricity, rule 1"
+tfmg,tfmg:neon_tube,,block,-,electric content,,,,cut,datapack,createaddition (Act 3 electricity) and the FE network (Act 7),"TFMG electricity, rule 1"
+tfmg,tfmg:aluminum_lamp,,block,-,electric content,,,,cut,datapack,createaddition (Act 3 electricity) and the FE network (Act 7),"TFMG electricity, rule 1"
+tfmg,tfmg:voltmeter,,block,-,electric content,,,,cut,datapack,createaddition (Act 3 electricity) and the FE network (Act 7),"TFMG electricity, rule 1"
+tfmg,tfmg:voltage_observer,,block,-,electric content,,,,cut,datapack,createaddition (Act 3 electricity) and the FE network (Act 7),"TFMG electricity, rule 1"
+tfmg,tfmg:potentiometer,,block,-,electric content,,,,cut,datapack,createaddition (Act 3 electricity) and the FE network (Act 7),"TFMG electricity, rule 1"
+tfmg,tfmg:encased_potentiometer,,block,-,electric content,,,,cut,datapack,createaddition (Act 3 electricity) and the FE network (Act 7),"TFMG electricity, rule 1"
+tfmg,tfmg:resistor,,block,-,electric content,,,,cut,datapack,createaddition (Act 3 electricity) and the FE network (Act 7),"TFMG electricity, rule 1"
+tfmg,tfmg:segmented_display,,block,-,electric content,,,,cut,datapack,createaddition (Act 3 electricity) and the FE network (Act 7),"TFMG electricity, rule 1"
+tfmg,tfmg:traffic_light,,block,-,electric content,,,,cut,datapack,createaddition (Act 3 electricity) and the FE network (Act 7),"TFMG electricity, rule 1"
+tfmg,tfmg:transistor,,block,-,electric content,,,,cut,datapack,createaddition (Act 3 electricity) and the FE network (Act 7),"TFMG electricity, rule 1"
+tfmg,tfmg:electric_diode,,block,-,electric content,,,,cut,datapack,createaddition (Act 3 electricity) and the FE network (Act 7),"TFMG electricity, rule 1"
+tfmg,tfmg:encased_diode,,block,-,electric content,,,,cut,datapack,createaddition (Act 3 electricity) and the FE network (Act 7),"TFMG electricity, rule 1"
+tfmg,tfmg:magnet,,block,-,electric content,,,,cut,datapack,createaddition (Act 3 electricity) and the FE network (Act 7),"TFMG electricity, rule 1"
+tfmg,tfmg:magnetic_alloy_ingot,,block,-,electric content,,,,cut,datapack,createaddition (Act 3 electricity) and the FE network (Act 7),"TFMG electricity, rule 1"
+tfmg,tfmg:magnetic_alloy_sheet,,block,-,electric content,,,,cut,datapack,createaddition (Act 3 electricity) and the FE network (Act 7),"TFMG electricity, rule 1"
+tfmg,tfmg:laminated_magnetic_alloy_block,,block,-,electric content,,,,cut,datapack,createaddition (Act 3 electricity) and the FE network (Act 7),"TFMG electricity, rule 1"
+tfmg,tfmg:polarizer,,block,-,electric content,,,,cut,datapack,createaddition (Act 3 electricity) and the FE network (Act 7),"TFMG electricity, rule 1"
+tfmg,tfmg:winding_machine,,block,-,electric content,,,,cut,datapack,createaddition (Act 3 electricity) and the FE network (Act 7),"TFMG electricity, rule 1"
+tfmg,tfmg:rotor,,block,-,electric content,,,,cut,datapack,createaddition (Act 3 electricity) and the FE network (Act 7),"TFMG electricity, rule 1"
+tfmg,tfmg:stator,,block,-,electric content,,,,cut,datapack,createaddition (Act 3 electricity) and the FE network (Act 7),"TFMG electricity, rule 1"
+tfmg,tfmg:electrode_holder,,block,-,electric content,,,,cut,datapack,createaddition (Act 3 electricity) and the FE network (Act 7),"TFMG electricity, rule 1"
+tfmg,tfmg:copper_electrode,,block,-,electric content,,,,cut,datapack,createaddition (Act 3 electricity) and the FE network (Act 7),"TFMG electricity, rule 1"
+tfmg,tfmg:zinc_electrode,,block,-,electric content,,,,cut,datapack,createaddition (Act 3 electricity) and the FE network (Act 7),"TFMG electricity, rule 1"
+tfmg,tfmg:graphite_electrode,,block,-,electric content,,,,cut,datapack,createaddition (Act 3 electricity) and the FE network (Act 7),"TFMG electricity, rule 1"
+tfmg,tfmg:glass_insulator_segment,,block,-,electric content,,,,cut,datapack,createaddition (Act 3 electricity) and the FE network (Act 7),"TFMG electricity, rule 1"
+tfmg,tfmg:glass_cable_insulator,,block,-,electric content,,,,cut,datapack,createaddition (Act 3 electricity) and the FE network (Act 7),"TFMG electricity, rule 1"
+tfmg,tfmg:unfired_insulator,,block,-,electric content,,,,cut,datapack,createaddition (Act 3 electricity) and the FE network (Act 7),"TFMG electricity, rule 1"
+tfmg,tfmg:creative_generator,,block,-,electric content,,,,cut,datapack,createaddition (Act 3 electricity) and the FE network (Act 7),"TFMG electricity, rule 1"
+tfmg,tfmg:electricians_wrench,,block,-,electric content,,,,cut,datapack,createaddition (Act 3 electricity) and the FE network (Act 7),"TFMG electricity, rule 1"
+tfmg,tfmg:screwdriver,,block,-,electric content,,,,cut,datapack,createaddition (Act 3 electricity) and the FE network (Act 7),"TFMG electricity, rule 1"
+tfmg,tfmg:screw,,block,-,electric content,,,,cut,datapack,createaddition (Act 3 electricity) and the FE network (Act 7),"TFMG electricity, rule 1"
+tfmg,tfmg:electric_measurement_block,,block,-,electric content,,,,cut,datapack,createaddition (Act 3 electricity) and the FE network (Act 7),"TFMG electricity, rule 1"
+tfmg,tfmg:*engine*,engines and parts,block,-,fuel engines,,,,cut,datapack,createdieselgenerators engines (create-power family),one fuel-engine family; TFMG engines duplicate Diesel Generators (rule 1)
+tfmg,tfmg:*flywheel,engines and parts,block,-,fuel engines,,,,cut,datapack,createdieselgenerators engines (create-power family),one fuel-engine family; TFMG engines duplicate Diesel Generators (rule 1)
+tfmg,tfmg:crankshaft*,engines and parts,block,-,fuel engines,,,,cut,datapack,createdieselgenerators engines (create-power family),one fuel-engine family; TFMG engines duplicate Diesel Generators (rule 1)
+tfmg,tfmg:turbo,engines and parts,block,-,fuel engines,,,,cut,datapack,createdieselgenerators engines (create-power family),one fuel-engine family; TFMG engines duplicate Diesel Generators (rule 1)
+tfmg,tfmg:golden_turbo,engines and parts,block,-,fuel engines,,,,cut,datapack,createdieselgenerators engines (create-power family),one fuel-engine family; TFMG engines duplicate Diesel Generators (rule 1)
+tfmg,tfmg:spark_plug,engines and parts,block,-,fuel engines,,,,cut,datapack,createdieselgenerators engines (create-power family),one fuel-engine family; TFMG engines duplicate Diesel Generators (rule 1)
+tfmg,tfmg:turbine_blade,engines and parts,block,-,fuel engines,,,,cut,datapack,createdieselgenerators engines (create-power family),one fuel-engine family; TFMG engines duplicate Diesel Generators (rule 1)
+tfmg,tfmg:exhaust,engines and parts,block,-,fuel engines,,,,cut,datapack,createdieselgenerators engines (create-power family),one fuel-engine family; TFMG engines duplicate Diesel Generators (rule 1)
+tfmg,tfmg:air_intake,engines and parts,block,-,fuel engines,,,,cut,datapack,createdieselgenerators engines (create-power family),one fuel-engine family; TFMG engines duplicate Diesel Generators (rule 1)
+tfmg,tfmg:transmission_model,engines and parts,block,-,fuel engines,,,,cut,datapack,createdieselgenerators engines (create-power family),one fuel-engine family; TFMG engines duplicate Diesel Generators (rule 1)
+tfmg,tfmg:mixer_blade,engines and parts,block,-,fuel engines,,,,cut,datapack,createdieselgenerators engines (create-power family),one fuel-engine family; TFMG engines duplicate Diesel Generators (rule 1)
+tfmg,tfmg:*cogwheel,"metal cogwheels, casings and mechanisms",block,-,stat tier,,,,cut,datapack,"create:cogwheel, create:gearbox and alloyed:steel_casing",rule 2: material tiers of Create's drivetrain with no new verb
+tfmg,tfmg:*encased_shaft,"metal cogwheels, casings and mechanisms",block,-,stat tier,,,,cut,datapack,"create:cogwheel, create:gearbox and alloyed:steel_casing",rule 2: material tiers of Create's drivetrain with no new verb
+tfmg,tfmg:steel_gearbox,"metal cogwheels, casings and mechanisms",block,-,stat tier,,,,cut,datapack,"create:cogwheel, create:gearbox and alloyed:steel_casing",rule 2: material tiers of Create's drivetrain with no new verb
+tfmg,tfmg:steel_vertical_gearbox,"metal cogwheels, casings and mechanisms",block,-,stat tier,,,,cut,datapack,"create:cogwheel, create:gearbox and alloyed:steel_casing",rule 2: material tiers of Create's drivetrain with no new verb
+tfmg,tfmg:heavy_machinery_casing,"metal cogwheels, casings and mechanisms",block,-,stat tier,,,,cut,datapack,"create:cogwheel, create:gearbox and alloyed:steel_casing",rule 2: material tiers of Create's drivetrain with no new verb
+tfmg,tfmg:industrial_aluminum_casing,"metal cogwheels, casings and mechanisms",block,-,stat tier,,,,cut,datapack,"create:cogwheel, create:gearbox and alloyed:steel_casing",rule 2: material tiers of Create's drivetrain with no new verb
+tfmg,tfmg:heavy_plate,"metal cogwheels, casings and mechanisms",block,-,stat tier,,,,cut,datapack,"create:cogwheel, create:gearbox and alloyed:steel_casing",rule 2: material tiers of Create's drivetrain with no new verb
+tfmg,tfmg:unprocessed_heavy_plate,"metal cogwheels, casings and mechanisms",block,-,stat tier,,,,cut,datapack,"create:cogwheel, create:gearbox and alloyed:steel_casing",rule 2: material tiers of Create's drivetrain with no new verb
+tfmg,tfmg:steel_mechanism,"metal cogwheels, casings and mechanisms",block,-,stat tier,,,,cut,datapack,"create:cogwheel, create:gearbox and alloyed:steel_casing",rule 2: material tiers of Create's drivetrain with no new verb
+tfmg,tfmg:machine_input,"metal cogwheels, casings and mechanisms",block,-,stat tier,,,,cut,datapack,"create:cogwheel, create:gearbox and alloyed:steel_casing",rule 2: material tiers of Create's drivetrain with no new verb
+tfmg,tfmg:*_pipe,"material pipes, tanks, pumps and valves",block,-,stat tier,,,,cut,datapack,"create:fluid_pipe, create:fluid_tank, create:mechanical_pump",rule 2: Create's pipes carry every fluid; the hot-fluid machines they served are cut
+tfmg,tfmg:*fluid_tank,"material pipes, tanks, pumps and valves",block,-,stat tier,,,,cut,datapack,"create:fluid_pipe, create:fluid_tank, create:mechanical_pump",rule 2: Create's pipes carry every fluid; the hot-fluid machines they served are cut
+tfmg,tfmg:*fluid_valve,"material pipes, tanks, pumps and valves",block,-,stat tier,,,,cut,datapack,"create:fluid_pipe, create:fluid_tank, create:mechanical_pump",rule 2: Create's pipes carry every fluid; the hot-fluid machines they served are cut
+tfmg,tfmg:*mechanical_pump,"material pipes, tanks, pumps and valves",block,-,stat tier,,,,cut,datapack,"create:fluid_pipe, create:fluid_tank, create:mechanical_pump",rule 2: Create's pipes carry every fluid; the hot-fluid machines they served are cut
+tfmg,tfmg:*smart_fluid_pipe,"material pipes, tanks, pumps and valves",block,-,stat tier,,,,cut,datapack,"create:fluid_pipe, create:fluid_tank, create:mechanical_pump",rule 2: Create's pipes carry every fluid; the hot-fluid machines they served are cut
+tfmg,tfmg:industrial_pipe,Industrial Pipe,item,1,cast iron (Act 1),exile:workbench,engineering,5,keep,none,,kept as the smokestack component
+tfmg,tfmg:blast_furnace_*,TFMG blast furnace (steel from crushed iron and flux),block,-,TFMG blast furnace (steel from crushed iron and flux),,,,cut,datapack,alloyed steel in the superheated mixer; Tinkers foundry alloying (gear family),rule 1
+tfmg,tfmg:rusted_blast_furnace_*,blast furnace decor,block,-,blast furnace decor,,,,cut,datapack,alloyed steel in the superheated mixer,rule 1
+tfmg,tfmg:blast_stove,blast furnace hot air,block,-,blast furnace hot air,,,,cut,datapack,alloyed steel in the superheated mixer,rule 1
+tfmg,tfmg:firebox,vat and furnace heater,block,-,vat and furnace heater,,,,cut,datapack,create:blaze_burner (the heat ladder),rule 1
+tfmg,tfmg:casting_basin,TFMG casting,block,-,TFMG casting,,,,cut,datapack,Tinkers casting table and basin,rule 1
+tfmg,tfmg:*chemical_vat,chemical vat multiblock,block,-,chemical vat multiblock,,,,cut,datapack,create:basin with create:mechanical_mixer (reagents are mixed in basins),rule 1
+tfmg,tfmg:industrial_mixer,vat mixer,block,-,vat mixer,,,,cut,datapack,create:mechanical_mixer,rule 1
+tfmg,tfmg:steel_distillation_*,oil distillation tower,block,-,oil distillation tower,,,,cut,datapack,"oritech refinery (oil is Act 7, the Oritech fork)",rule 1
+tfmg,tfmg:*pumpjack*,pumpjack,block,-,pumpjack,,,,cut,datapack,oritech pump on finite oil springs (Act 7),rule 1
+tfmg,tfmg:surface_scanner,oil scanner,block,-,oil scanner,,,,cut,datapack,oritech oil springs are visible on the surface,rule 1
+tfmg,tfmg:oil_deposit,oil deposit block,block,-,oil deposit block,,,,cut,datapack,oritech oil springs,rule 1
+tfmg,tfmg:oil_hammer,pumpjack part,block,-,pumpjack part,,,,cut,datapack,oritech pump,rule 1
+tfmg,tfmg:centrifuge,TFMG centrifuge,block,-,TFMG centrifuge,,,,cut,datapack,"oritech centrifuge (the Refine step, Act 7)",rule 1
+tfmg,tfmg:compressor,gas compressor,block,-,gas compressor,,,,cut,datapack,Create pumps and sealed tanks (gases are fluids),rule 1
+tfmg,tfmg:freezer,vat freezer,block,-,vat freezer,,,,cut,datapack,Create pumps and sealed tanks,rule 1
+tfmg,tfmg:flarestack,gas flare,block,-,gas flare,,,,cut,datapack,pollution model (Exile Core),rule 1
+tfmg,tfmg:concrete_hose,concrete pump,block,-,concrete pump,,,,cut,datapack,pour liquid concrete with a bucket or create:spout,rule 1
+tfmg,tfmg:oil_can,lubrication can,block,-,lubrication can,,,,cut,datapack,nothing needs lubrication once engines are cut,rule 1
+tfmg,tfmg:fire_extinguisher,CO2 extinguisher,block,-,CO2 extinguisher,,,,cut,datapack,water bucket,rule 1
+tfmg,tfmg:*_axe,"TFMG tools, weapons and explosives",item,-,gear,,,,cut,datapack,Tinkers tools and weapons; createbigcannons for artillery,rule 6 (gear family owns the Tinkers side)
+tfmg,tfmg:*_hoe,"TFMG tools, weapons and explosives",item,-,gear,,,,cut,datapack,Tinkers tools and weapons; createbigcannons for artillery,rule 6 (gear family owns the Tinkers side)
+tfmg,tfmg:*_pickaxe,"TFMG tools, weapons and explosives",item,-,gear,,,,cut,datapack,Tinkers tools and weapons; createbigcannons for artillery,rule 6 (gear family owns the Tinkers side)
+tfmg,tfmg:*_shovel,"TFMG tools, weapons and explosives",item,-,gear,,,,cut,datapack,Tinkers tools and weapons; createbigcannons for artillery,rule 6 (gear family owns the Tinkers side)
+tfmg,tfmg:*_sword,"TFMG tools, weapons and explosives",item,-,gear,,,,cut,datapack,Tinkers tools and weapons; createbigcannons for artillery,rule 6 (gear family owns the Tinkers side)
+tfmg,tfmg:*potato_cannon*,"TFMG tools, weapons and explosives",item,-,gear,,,,cut,datapack,Tinkers tools and weapons; createbigcannons for artillery,rule 6 (gear family owns the Tinkers side)
+tfmg,tfmg:flamethrower*,"TFMG tools, weapons and explosives",item,-,gear,,,,cut,datapack,Tinkers tools and weapons; createbigcannons for artillery,rule 6 (gear family owns the Tinkers side)
+tfmg,tfmg:*grenade,"TFMG tools, weapons and explosives",item,-,gear,,,,cut,datapack,Tinkers tools and weapons; createbigcannons for artillery,rule 6 (gear family owns the Tinkers side)
+tfmg,tfmg:napalm_bomb,"TFMG tools, weapons and explosives",item,-,gear,,,,cut,datapack,Tinkers tools and weapons; createbigcannons for artillery,rule 6 (gear family owns the Tinkers side)
+tfmg,tfmg:napalm_potato,"TFMG tools, weapons and explosives",item,-,gear,,,,cut,datapack,Tinkers tools and weapons; createbigcannons for artillery,rule 6 (gear family owns the Tinkers side)
+tfmg,tfmg:pipe_bomb,"TFMG tools, weapons and explosives",item,-,gear,,,,cut,datapack,Tinkers tools and weapons; createbigcannons for artillery,rule 6 (gear family owns the Tinkers side)
+tfmg,tfmg:lithium_blade*,"TFMG tools, weapons and explosives",item,-,gear,,,,cut,datapack,Tinkers tools and weapons; createbigcannons for artillery,rule 6 (gear family owns the Tinkers side)
+tfmg,tfmg:lithium_charge,"TFMG tools, weapons and explosives",item,-,gear,,,,cut,datapack,Tinkers tools and weapons; createbigcannons for artillery,rule 6 (gear family owns the Tinkers side)
+tfmg,tfmg:thermite_powder,"TFMG tools, weapons and explosives",item,-,gear,,,,cut,datapack,Tinkers tools and weapons; createbigcannons for artillery,rule 6 (gear family owns the Tinkers side)
+tfmg,tfmg:lithium_torch,"TFMG tools, weapons and explosives",item,-,gear,,,,cut,datapack,Tinkers tools and weapons; createbigcannons for artillery,rule 6 (gear family owns the Tinkers side)
+tfmg,mob:tfmg:copper_grenade,,mob,-,projectile of a cut item,,,,cut,none,Tinkers weapons,only spawned by cut items
+tfmg,mob:tfmg:zinc_grenade,,mob,-,projectile of a cut item,,,,cut,none,Tinkers weapons,only spawned by cut items
+tfmg,mob:tfmg:thermite_grenade,,mob,-,projectile of a cut item,,,,cut,none,Tinkers weapons,only spawned by cut items
+tfmg,mob:tfmg:napalm_bomb_entity,,mob,-,projectile of a cut item,,,,cut,none,Tinkers weapons,only spawned by cut items
+tfmg,mob:tfmg:napalm_potato,,mob,-,projectile of a cut item,,,,cut,none,Tinkers weapons,only spawned by cut items
+tfmg,mob:tfmg:pipe_bomb,,mob,-,projectile of a cut item,,,,cut,none,Tinkers weapons,only spawned by cut items
+tfmg,mob:tfmg:spark,,mob,-,projectile of a cut item,,,,cut,none,Tinkers weapons,only spawned by cut items
+tfmg,mob:tfmg:blue_spark,,mob,-,projectile of a cut item,,,,cut,none,Tinkers weapons,only spawned by cut items
+tfmg,mob:tfmg:green_spark,,mob,-,projectile of a cut item,,,,cut,none,Tinkers weapons,only spawned by cut items
+tfmg,mob:tfmg:lithium_spark,,mob,-,projectile of a cut item,,,,cut,none,Tinkers weapons,only spawned by cut items
+tfmg,mob:tfmg:dry_ice_flake,,mob,-,projectile of a cut item,,,,cut,none,Tinkers weapons,only spawned by cut items
+tfmg,tfmg:crude_oil*,TFMG fluids and their tanks,fluid,-,oil and gas chemistry,,,,cut,datapack,"oritech refinery fluids (Act 7), createdieselgenerators fuels, chemlib fluids (sulfuric acid, hydrogen, ethylene)","one chemistry: ChemLib compounds, Oritech's cracking column"
+tfmg,tfmg:heavy_oil*,TFMG fluids and their tanks,fluid,-,oil and gas chemistry,,,,cut,datapack,"oritech refinery fluids (Act 7), createdieselgenerators fuels, chemlib fluids (sulfuric acid, hydrogen, ethylene)","one chemistry: ChemLib compounds, Oritech's cracking column"
+tfmg,tfmg:diesel*,TFMG fluids and their tanks,fluid,-,oil and gas chemistry,,,,cut,datapack,"oritech refinery fluids (Act 7), createdieselgenerators fuels, chemlib fluids (sulfuric acid, hydrogen, ethylene)","one chemistry: ChemLib compounds, Oritech's cracking column"
+tfmg,tfmg:gasoline*,TFMG fluids and their tanks,fluid,-,oil and gas chemistry,,,,cut,datapack,"oritech refinery fluids (Act 7), createdieselgenerators fuels, chemlib fluids (sulfuric acid, hydrogen, ethylene)","one chemistry: ChemLib compounds, Oritech's cracking column"
+tfmg,tfmg:kerosene*,TFMG fluids and their tanks,fluid,-,oil and gas chemistry,,,,cut,datapack,"oritech refinery fluids (Act 7), createdieselgenerators fuels, chemlib fluids (sulfuric acid, hydrogen, ethylene)","one chemistry: ChemLib compounds, Oritech's cracking column"
+tfmg,tfmg:naphtha*,TFMG fluids and their tanks,fluid,-,oil and gas chemistry,,,,cut,datapack,"oritech refinery fluids (Act 7), createdieselgenerators fuels, chemlib fluids (sulfuric acid, hydrogen, ethylene)","one chemistry: ChemLib compounds, Oritech's cracking column"
+tfmg,tfmg:lubrication_oil*,TFMG fluids and their tanks,fluid,-,oil and gas chemistry,,,,cut,datapack,"oritech refinery fluids (Act 7), createdieselgenerators fuels, chemlib fluids (sulfuric acid, hydrogen, ethylene)","one chemistry: ChemLib compounds, Oritech's cracking column"
+tfmg,tfmg:lpg_bucket,TFMG fluids and their tanks,fluid,-,oil and gas chemistry,,,,cut,datapack,"oritech refinery fluids (Act 7), createdieselgenerators fuels, chemlib fluids (sulfuric acid, hydrogen, ethylene)","one chemistry: ChemLib compounds, Oritech's cracking column"
+tfmg,tfmg:butane_bucket,TFMG fluids and their tanks,fluid,-,oil and gas chemistry,,,,cut,datapack,"oritech refinery fluids (Act 7), createdieselgenerators fuels, chemlib fluids (sulfuric acid, hydrogen, ethylene)","one chemistry: ChemLib compounds, Oritech's cracking column"
+tfmg,tfmg:propane_bucket,TFMG fluids and their tanks,fluid,-,oil and gas chemistry,,,,cut,datapack,"oritech refinery fluids (Act 7), createdieselgenerators fuels, chemlib fluids (sulfuric acid, hydrogen, ethylene)","one chemistry: ChemLib compounds, Oritech's cracking column"
+tfmg,tfmg:propylene_bucket,TFMG fluids and their tanks,fluid,-,oil and gas chemistry,,,,cut,datapack,"oritech refinery fluids (Act 7), createdieselgenerators fuels, chemlib fluids (sulfuric acid, hydrogen, ethylene)","one chemistry: ChemLib compounds, Oritech's cracking column"
+tfmg,tfmg:ethylene_bucket,TFMG fluids and their tanks,fluid,-,oil and gas chemistry,,,,cut,datapack,"oritech refinery fluids (Act 7), createdieselgenerators fuels, chemlib fluids (sulfuric acid, hydrogen, ethylene)","one chemistry: ChemLib compounds, Oritech's cracking column"
+tfmg,tfmg:napalm*,TFMG fluids and their tanks,fluid,-,oil and gas chemistry,,,,cut,datapack,"oritech refinery fluids (Act 7), createdieselgenerators fuels, chemlib fluids (sulfuric acid, hydrogen, ethylene)","one chemistry: ChemLib compounds, Oritech's cracking column"
+tfmg,tfmg:bitumen,TFMG fluids and their tanks,fluid,-,oil and gas chemistry,,,,cut,datapack,"oritech refinery fluids (Act 7), createdieselgenerators fuels, chemlib fluids (sulfuric acid, hydrogen, ethylene)","one chemistry: ChemLib compounds, Oritech's cracking column"
+tfmg,tfmg:cooling_fluid*,TFMG fluids and their tanks,fluid,-,oil and gas chemistry,,,,cut,datapack,"oritech refinery fluids (Act 7), createdieselgenerators fuels, chemlib fluids (sulfuric acid, hydrogen, ethylene)","one chemistry: ChemLib compounds, Oritech's cracking column"
+tfmg,tfmg:molten_*,TFMG fluids and their tanks,fluid,-,oil and gas chemistry,,,,cut,datapack,"oritech refinery fluids (Act 7), createdieselgenerators fuels, chemlib fluids (sulfuric acid, hydrogen, ethylene)","one chemistry: ChemLib compounds, Oritech's cracking column"
+tfmg,tfmg:liquid_silicon*,TFMG fluids and their tanks,fluid,-,oil and gas chemistry,,,,cut,datapack,"oritech refinery fluids (Act 7), createdieselgenerators fuels, chemlib fluids (sulfuric acid, hydrogen, ethylene)","one chemistry: ChemLib compounds, Oritech's cracking column"
+tfmg,tfmg:liquid_asphalt*,TFMG fluids and their tanks,fluid,-,oil and gas chemistry,,,,cut,datapack,"oritech refinery fluids (Act 7), createdieselgenerators fuels, chemlib fluids (sulfuric acid, hydrogen, ethylene)","one chemistry: ChemLib compounds, Oritech's cracking column"
+tfmg,tfmg:air_bucket,TFMG fluids and their tanks,fluid,-,oil and gas chemistry,,,,cut,datapack,"oritech refinery fluids (Act 7), createdieselgenerators fuels, chemlib fluids (sulfuric acid, hydrogen, ethylene)","one chemistry: ChemLib compounds, Oritech's cracking column"
+tfmg,tfmg:hot_air_bucket,TFMG fluids and their tanks,fluid,-,oil and gas chemistry,,,,cut,datapack,"oritech refinery fluids (Act 7), createdieselgenerators fuels, chemlib fluids (sulfuric acid, hydrogen, ethylene)","one chemistry: ChemLib compounds, Oritech's cracking column"
+tfmg,tfmg:furnace_gas_bucket,TFMG fluids and their tanks,fluid,-,oil and gas chemistry,,,,cut,datapack,"oritech refinery fluids (Act 7), createdieselgenerators fuels, chemlib fluids (sulfuric acid, hydrogen, ethylene)","one chemistry: ChemLib compounds, Oritech's cracking column"
+tfmg,tfmg:hydrogen_bucket,TFMG fluids and their tanks,fluid,-,oil and gas chemistry,,,,cut,datapack,"oritech refinery fluids (Act 7), createdieselgenerators fuels, chemlib fluids (sulfuric acid, hydrogen, ethylene)","one chemistry: ChemLib compounds, Oritech's cracking column"
+tfmg,tfmg:neon_bucket,TFMG fluids and their tanks,fluid,-,oil and gas chemistry,,,,cut,datapack,"oritech refinery fluids (Act 7), createdieselgenerators fuels, chemlib fluids (sulfuric acid, hydrogen, ethylene)","one chemistry: ChemLib compounds, Oritech's cracking column"
+tfmg,tfmg:sulfuric_acid*,TFMG fluids and their tanks,fluid,-,oil and gas chemistry,,,,cut,datapack,"oritech refinery fluids (Act 7), createdieselgenerators fuels, chemlib fluids (sulfuric acid, hydrogen, ethylene)","one chemistry: ChemLib compounds, Oritech's cracking column"
+tfmg,tfmg:carbon_dioxide_bucket,TFMG fluids and their tanks,fluid,-,oil and gas chemistry,,,,cut,datapack,"oritech refinery fluids (Act 7), createdieselgenerators fuels, chemlib fluids (sulfuric acid, hydrogen, ethylene)","one chemistry: ChemLib compounds, Oritech's cracking column"
+tfmg,tfmg:copper_sulfate,TFMG fluids and their tanks,fluid,-,oil and gas chemistry,,,,cut,datapack,"oritech refinery fluids (Act 7), createdieselgenerators fuels, chemlib fluids (sulfuric acid, hydrogen, ethylene)","one chemistry: ChemLib compounds, Oritech's cracking column"
+tfmg,tfmg:blue_fire,TFMG fluids and their tanks,fluid,-,oil and gas chemistry,,,,cut,datapack,"oritech refinery fluids (Act 7), createdieselgenerators fuels, chemlib fluids (sulfuric acid, hydrogen, ethylene)","one chemistry: ChemLib compounds, Oritech's cracking column"
+tfmg,tfmg:green_fire,TFMG fluids and their tanks,fluid,-,oil and gas chemistry,,,,cut,datapack,"oritech refinery fluids (Act 7), createdieselgenerators fuels, chemlib fluids (sulfuric acid, hydrogen, ethylene)","one chemistry: ChemLib compounds, Oritech's cracking column"
+tfmg,tfmg:lithium_fire,TFMG fluids and their tanks,fluid,-,oil and gas chemistry,,,,cut,datapack,"oritech refinery fluids (Act 7), createdieselgenerators fuels, chemlib fluids (sulfuric acid, hydrogen, ethylene)","one chemistry: ChemLib compounds, Oritech's cracking column"
+tfmg,tfmg:asphalt,Asphalt,block,-,bitumen from oil,,,,cut,datapack,createdieselgenerators:asphalt_block,one asphalt: Diesel Generators'; TFMG's needs the cut distillation tower
+tfmg,tfmg:asphalt_mixture,Asphalt,block,-,bitumen from oil,,,,cut,datapack,createdieselgenerators:asphalt_block,one asphalt: Diesel Generators'; TFMG's needs the cut distillation tower
+tfmg,tfmg:asphalt_slab,Asphalt,block,-,bitumen from oil,,,,cut,datapack,createdieselgenerators:asphalt_block,one asphalt: Diesel Generators'; TFMG's needs the cut distillation tower
+tfmg,tfmg:asphalt_stairs,Asphalt,block,-,bitumen from oil,,,,cut,datapack,createdieselgenerators:asphalt_block,one asphalt: Diesel Generators'; TFMG's needs the cut distillation tower
+tfmg,tfmg:asphalt_wall,Asphalt,block,-,bitumen from oil,,,,cut,datapack,createdieselgenerators:asphalt_block,one asphalt: Diesel Generators'; TFMG's needs the cut distillation tower
+tfmg,tfmg:synthetic_leather,,item,-,plastic chemistry,,,,cut,datapack,"minecraft:leather and minecraft:string (fauna, plants)","no synthetic substitutes: leather is tanned, string is spun"
+tfmg,tfmg:synthetic_string,,item,-,plastic chemistry,,,,cut,datapack,"minecraft:leather and minecraft:string (fauna, plants)","no synthetic substitutes: leather is tanned, string is spun"
+tfmg,tfmg:rubber_sheet,Rubber Sheet,item,1,"raw rubber from latex with sulfur, heated",,,,hook,core-hook,vulcanized rubber from latex (#54),kept as the vulcanized-rubber item; its oil recipe is removed; the latex recipe waits on raw rubber (#54)
+tfmg,tfmg:lead_ore,Lead Ore,block,2,Act 2 pick; galena PbS,,mining,10,keep,config,,canonical c:ores/lead; TFMG places it until the ore pack adds a lead row (request)
+tfmg,tfmg:deepslate_lead_ore,Deepslate Lead Ore,block,2,Act 2 pick,,mining,10,keep,config,,
+tfmg,tfmg:raw_lead,Raw Lead,item,2,mined lead ore,,,,keep,none,,canonical c:raw_materials/lead
+tfmg,tfmg:raw_lead_block,Block of Raw Lead,block,2,raw lead,,,,keep,none,,
+tfmg,tfmg:nickel_ore,,block,7,Act 7 nickel,,,,merge,config,oritech:nickel_ore,nickel ore is Oritech's (ore pack); TFMG nickel worldgen off
+tfmg,tfmg:deepslate_nickel_ore,,block,7,Act 7 nickel,,,,merge,config,oritech:deepslate_nickel_ore,nickel ore is Oritech's (ore pack); TFMG nickel worldgen off
+tfmg,tfmg:raw_nickel,,block,7,Act 7 nickel,,,,merge,config,oritech:raw_nickel,nickel ore is Oritech's (ore pack); TFMG nickel worldgen off
+tfmg,tfmg:raw_nickel_block,,block,7,Act 7 nickel,,,,merge,config,oritech:raw_nickel_block,nickel ore is Oritech's (ore pack); TFMG nickel worldgen off
+tfmg,tfmg:lithium_ore,,block,-,lithium ore,,,,cut,config,chemlib:lithium from brine (evaporation tower),lithium comes from brine; TFMG lithium worldgen off
+tfmg,tfmg:deepslate_lithium_ore,,block,-,lithium ore,,,,cut,config,chemlib:lithium from brine (evaporation tower),lithium comes from brine; TFMG lithium worldgen off
+tfmg,tfmg:raw_lithium,,block,-,lithium ore,,,,cut,config,chemlib:lithium from brine (evaporation tower),lithium comes from brine; TFMG lithium worldgen off
+tfmg,tfmg:raw_lithium_block,,block,-,lithium ore,,,,cut,config,chemlib:lithium from brine (evaporation tower),lithium comes from brine; TFMG lithium worldgen off
+tfmg,tfmg:crushed_raw_lithium,,block,-,lithium ore,,,,cut,config,chemlib:lithium from brine (evaporation tower),lithium comes from brine; TFMG lithium worldgen off
+tfmg,tfmg:sulfur,Sulfur,block,1,"sulfur deposit, Act 1 pick",,mining,5,keep,config,,the Act 1 sulfur source until roasting sulfide ores frees sulfur (Core #86); world gen may absorb it
+tfmg,tfmg:bauxite*,Bauxite stone family,block,-,aluminium,,,,cut,config,chemlib:aluminum from space ores (Act 9),no aluminium before Act 9; bauxite worldgen off
+tfmg,tfmg:*_bauxite*,Bauxite stone family,block,-,aluminium,,,,cut,config,chemlib:aluminum from space ores (Act 9),no aluminium before Act 9; bauxite worldgen off
+tfmg,tfmg:small_bauxite*,Bauxite stone family,block,-,aluminium,,,,cut,config,chemlib:aluminum from space ores (Act 9),no aluminium before Act 9; bauxite worldgen off
+tfmg,tfmg:layered_bauxite,Bauxite stone family,block,-,aluminium,,,,cut,config,chemlib:aluminum from space ores (Act 9),no aluminium before Act 9; bauxite worldgen off
+tfmg,tfmg:galena*,Galena stone family,block,-,galena stone (decor),,,,cut,config,tfmg:lead_ore (the one lead mineral),a second lead source; galena worldgen off
+tfmg,tfmg:*_galena*,Galena stone family,block,-,galena stone (decor),,,,cut,config,tfmg:lead_ore (the one lead mineral),a second lead source; galena worldgen off
+tfmg,tfmg:small_galena*,Galena stone family,block,-,galena stone (decor),,,,cut,config,tfmg:lead_ore (the one lead mineral),a second lead source; galena worldgen off
+tfmg,tfmg:layered_galena,Galena stone family,block,-,galena stone (decor),,,,cut,config,tfmg:lead_ore (the one lead mineral),a second lead source; galena worldgen off
+tfmg,tfmg:lignite,Lignite,block,-,low-grade coal rock,,,,cut,config,minecraft:coal_ore,second coal source; lignite worldgen off
+tfmg,tfmg:fireclay,Fireclay,block,1,fireclay deposits (TFMG worldgen kept),,,,keep,none,,refractory clay; kept placed by TFMG (not an ore)
+tfmg,tfmg:fireclay_ball,Fireclay Ball,item,1,dug fireclay,,,,keep,none,,
+tfmg,tfmg:fossilstone,Fossilstone,block,0,decor stone,,,,keep,none,,
+tfmg,tfmg:coal_coke,Coal Coke,item,1,coal roasted in a furnace (hand) or the coke oven,minecraft:furnace,smithing,5,recipe,datapack,,"canonical coke (c:coal_coke); 6 MJ, Hot heat; hand tier smelting recipe added"
+tfmg,tfmg:coal_coke_block,Block of Coal Coke,block,1,coke,,,,keep,none,,
+tfmg,tfmg:coal_coke_dust,Coal Coke Dust,item,1,crushed coke,,,,keep,none,,
+tfmg,tfmg:coal_coke_fools,,item,1,unused,,,,hide,datapack,,"no recipe, no name"
+tfmg,tfmg:coke_oven,Coke Oven,block,1,cast iron and industrial iron,exile:engineering_bench,engineering,5,gate,datapack,,"the Create-tier coke maker: same coal-to-coke recipe, recovers creosote and CO2"
+tfmg,tfmg:creosote,Creosote,fluid,1,coke oven byproduct (coal tar),,,,keep,none,,
+tfmg,tfmg:creosote_bucket,Creosote Bucket,item,1,coke oven,,,,keep,none,,
+tfmg,tfmg:hardened_planks,Hardened Planks,block,1,planks filled with creosote,create:spout,,,keep,none,,
+tfmg,tfmg:fireproof_brick,,block,1,fired fireclay,minecraft:furnace,,,keep,none,,the pack's refractory brick (kiln and foundry linings)
+tfmg,tfmg:fireproof_bricks,,block,1,fired fireclay,minecraft:furnace,,,keep,none,,the pack's refractory brick (kiln and foundry linings)
+tfmg,tfmg:fireproof_brick_reinforcement,,block,1,fired fireclay,minecraft:furnace,,,keep,none,,the pack's refractory brick (kiln and foundry linings)
+tfmg,tfmg:reinforced_fireproof_bricks,,block,1,fired fireclay,minecraft:furnace,,,keep,none,,the pack's refractory brick (kiln and foundry linings)
+tfmg,tfmg:brick_smokestack,,block,1,industrial pipe,exile:masonry_table,construction,5,keep,none,,
+tfmg,tfmg:concrete_smokestack,,block,1,industrial pipe,exile:masonry_table,construction,5,keep,none,,
+tfmg,tfmg:metal_smokestack,,block,1,industrial pipe,exile:masonry_table,construction,5,keep,none,,
+tfmg,tfmg:limesand,Limesand,item,1,crushed limestone,create:crushing_wheel,,,keep,none,,
+tfmg,tfmg:cement,Cement,item,1,"clay with limesand, mixed",create:mechanical_mixer,construction,5,keep,none,,
+tfmg,tfmg:concrete_mixture,Concrete Mixture,item,1,"sand, cement and gravel",create:mechanical_mixer,construction,5,keep,none,,
+tfmg,tfmg:liquid_concrete*,Liquid Concrete,fluid,1,concrete mixture with water,create:mechanical_mixer,,,keep,none,,"poured, it sets into concrete"
+tfmg,tfmg:liquid_white_concrete*,Liquid white Concrete,fluid,1,"liquid concrete with dye, mixed",create:mechanical_mixer,,,recipe,datapack,,dyeing moved from the cut vat to the mixer
+tfmg,tfmg:liquid_orange_concrete*,Liquid orange Concrete,fluid,1,"liquid concrete with dye, mixed",create:mechanical_mixer,,,recipe,datapack,,dyeing moved from the cut vat to the mixer
+tfmg,tfmg:liquid_magenta_concrete*,Liquid magenta Concrete,fluid,1,"liquid concrete with dye, mixed",create:mechanical_mixer,,,recipe,datapack,,dyeing moved from the cut vat to the mixer
+tfmg,tfmg:liquid_light_blue_concrete*,Liquid light_blue Concrete,fluid,1,"liquid concrete with dye, mixed",create:mechanical_mixer,,,recipe,datapack,,dyeing moved from the cut vat to the mixer
+tfmg,tfmg:liquid_yellow_concrete*,Liquid yellow Concrete,fluid,1,"liquid concrete with dye, mixed",create:mechanical_mixer,,,recipe,datapack,,dyeing moved from the cut vat to the mixer
+tfmg,tfmg:liquid_lime_concrete*,Liquid lime Concrete,fluid,1,"liquid concrete with dye, mixed",create:mechanical_mixer,,,recipe,datapack,,dyeing moved from the cut vat to the mixer
+tfmg,tfmg:liquid_pink_concrete*,Liquid pink Concrete,fluid,1,"liquid concrete with dye, mixed",create:mechanical_mixer,,,recipe,datapack,,dyeing moved from the cut vat to the mixer
+tfmg,tfmg:liquid_gray_concrete*,Liquid gray Concrete,fluid,1,"liquid concrete with dye, mixed",create:mechanical_mixer,,,recipe,datapack,,dyeing moved from the cut vat to the mixer
+tfmg,tfmg:liquid_light_gray_concrete*,Liquid light_gray Concrete,fluid,1,"liquid concrete with dye, mixed",create:mechanical_mixer,,,recipe,datapack,,dyeing moved from the cut vat to the mixer
+tfmg,tfmg:liquid_cyan_concrete*,Liquid cyan Concrete,fluid,1,"liquid concrete with dye, mixed",create:mechanical_mixer,,,recipe,datapack,,dyeing moved from the cut vat to the mixer
+tfmg,tfmg:liquid_purple_concrete*,Liquid purple Concrete,fluid,1,"liquid concrete with dye, mixed",create:mechanical_mixer,,,recipe,datapack,,dyeing moved from the cut vat to the mixer
+tfmg,tfmg:liquid_blue_concrete*,Liquid blue Concrete,fluid,1,"liquid concrete with dye, mixed",create:mechanical_mixer,,,recipe,datapack,,dyeing moved from the cut vat to the mixer
+tfmg,tfmg:liquid_brown_concrete*,Liquid brown Concrete,fluid,1,"liquid concrete with dye, mixed",create:mechanical_mixer,,,recipe,datapack,,dyeing moved from the cut vat to the mixer
+tfmg,tfmg:liquid_green_concrete*,Liquid green Concrete,fluid,1,"liquid concrete with dye, mixed",create:mechanical_mixer,,,recipe,datapack,,dyeing moved from the cut vat to the mixer
+tfmg,tfmg:liquid_red_concrete*,Liquid red Concrete,fluid,1,"liquid concrete with dye, mixed",create:mechanical_mixer,,,recipe,datapack,,dyeing moved from the cut vat to the mixer
+tfmg,tfmg:liquid_black_concrete*,Liquid black Concrete,fluid,1,"liquid concrete with dye, mixed",create:mechanical_mixer,,,recipe,datapack,,dyeing moved from the cut vat to the mixer
+tfmg,tfmg:*concrete*,"Concrete blocks (16 colours, slabs, stairs, walls)",block,1,set liquid concrete,,construction,5,keep,none,,the pack's concrete; vanilla concrete powder should become this (request: vanilla)
+tfmg,tfmg:*rebar_concrete*,Rebar concrete,block,4,concrete with steel rebar,,construction,22,keep,none,,
+tfmg,tfmg:rebar,,block,4,steel (Act 4),,construction,22,keep,none,,
+tfmg,tfmg:rebar_block,,block,4,steel (Act 4),,construction,22,keep,none,,
+tfmg,tfmg:rebar_floor,,block,4,steel (Act 4),,construction,22,keep,none,,
+tfmg,tfmg:rebar_pile,,block,4,steel (Act 4),,construction,22,keep,none,,
+tfmg,tfmg:rebar_pillar,,block,4,steel (Act 4),,construction,22,keep,none,,
+tfmg,tfmg:rebar_stairs,,block,4,steel (Act 4),,construction,22,keep,none,,
+tfmg,tfmg:rebar_wall,,block,4,steel (Act 4),,construction,22,keep,none,,
+tfmg,tfmg:cinderblock,,block,4,concrete or cinder flour with rebar,,construction,22,keep,none,,
+tfmg,tfmg:cinder_block,,block,4,concrete or cinder flour with rebar,,construction,22,keep,none,,
+tfmg,tfmg:cinderflourblock,,block,4,concrete or cinder flour with rebar,,construction,22,keep,none,,
+tfmg,tfmg:cinderflour_block,,block,4,concrete or cinder flour with rebar,,construction,22,keep,none,,
+tfmg,tfmg:debug_cinderblock,,block,0,debug,,,,hide,datapack,,
+tfmg,tfmg:*caution_block,Caution blocks,block,1,decor,,construction,5,keep,none,,
+tfmg,tfmg:factory_floor,Factory Floor,block,1,decor,,construction,5,keep,none,,
+tfmg,tfmg:concrete_encased_*,Concrete-encased pipe and cable,block,-,electric content,,,,cut,datapack,createaddition (Act 3 electricity) and the FE network (Act 7),
+tfmg,tfmg:gas_lamp,Gas Lamp,block,-,burns LPG,,,,cut,datapack,minecraft:lantern and Supplementaries lamps,its fuel comes from the cut distillation tower
+tfmg,tfmg:cast_iron_ingot,Cast Iron Ingot,item,1,"iron with coal in a heated basin (Create), or the smeltery",create:mechanical_press,smithing,5,keep,none,,canonical cast iron; replaces Tinkers pig iron
+tfmg,tfmg:cast_iron_nugget,,item,1,cast iron,,,,keep,none,,canonical
+tfmg,tfmg:cast_iron_block,,item,1,cast iron,,,,keep,none,,canonical
+tfmg,tfmg:cast_iron_sheet,,item,1,cast iron,,,,keep,none,,canonical
+tfmg,tfmg:cast_iron_frame,cast_iron frame,block,1,cast_iron (Act 1),,construction,5,keep,none,,metal decor family
+tfmg,tfmg:cast_iron_truss,cast_iron truss,block,1,cast_iron (Act 1),,construction,5,keep,none,,metal decor family
+tfmg,tfmg:cast_iron_ladder,cast_iron ladder,block,1,cast_iron (Act 1),,construction,5,keep,none,,metal decor family
+tfmg,tfmg:cast_iron_bars,cast_iron bars,block,1,cast_iron (Act 1),,construction,5,keep,none,,metal decor family
+tfmg,tfmg:lead_frame,lead frame,block,2,lead (Act 2),,construction,10,keep,none,,metal decor family
+tfmg,tfmg:lead_truss,lead truss,block,2,lead (Act 2),,construction,10,keep,none,,metal decor family
+tfmg,tfmg:lead_ladder,lead ladder,block,2,lead (Act 2),,construction,10,keep,none,,metal decor family
+tfmg,tfmg:lead_bars,lead bars,block,2,lead (Act 2),,construction,10,keep,none,,metal decor family
+tfmg,tfmg:copper_frame,copper frame,block,0,copper (Act 0),,construction,1,keep,none,,metal decor family
+tfmg,tfmg:copper_truss,copper truss,block,0,copper (Act 0),,construction,1,keep,none,,metal decor family
+tfmg,tfmg:copper_ladder,copper ladder,block,0,copper (Act 0),,construction,1,keep,none,,metal decor family
+tfmg,tfmg:copper_bars,copper bars,block,0,copper (Act 0),,construction,1,keep,none,,metal decor family
+tfmg,tfmg:zinc_frame,zinc frame,block,1,zinc (Act 1),,construction,5,keep,none,,metal decor family
+tfmg,tfmg:zinc_truss,zinc truss,block,1,zinc (Act 1),,construction,5,keep,none,,metal decor family
+tfmg,tfmg:zinc_ladder,zinc ladder,block,1,zinc (Act 1),,construction,5,keep,none,,metal decor family
+tfmg,tfmg:zinc_bars,zinc bars,block,1,zinc (Act 1),,construction,5,keep,none,,metal decor family
+tfmg,tfmg:brass_frame,brass frame,block,1,brass (Act 1),,construction,5,keep,none,,metal decor family
+tfmg,tfmg:brass_truss,brass truss,block,1,brass (Act 1),,construction,5,keep,none,,metal decor family
+tfmg,tfmg:brass_ladder,brass ladder,block,1,brass (Act 1),,construction,5,keep,none,,metal decor family
+tfmg,tfmg:brass_bars,brass bars,block,1,brass (Act 1),,construction,5,keep,none,,metal decor family
+tfmg,tfmg:steel_frame,steel frame,block,4,steel (Act 4),,construction,22,keep,none,,metal decor family
+tfmg,tfmg:steel_truss,steel truss,block,4,steel (Act 4),,construction,22,keep,none,,metal decor family
+tfmg,tfmg:steel_ladder,steel ladder,block,4,steel (Act 4),,construction,22,keep,none,,metal decor family
+tfmg,tfmg:steel_bars,steel bars,block,4,steel (Act 4),,construction,22,keep,none,,metal decor family
+tfmg,tfmg:nickel_frame,nickel frame,block,7,nickel (Act 7),,construction,46,keep,none,,metal decor family
+tfmg,tfmg:nickel_truss,nickel truss,block,7,nickel (Act 7),,construction,46,keep,none,,metal decor family
+tfmg,tfmg:nickel_ladder,nickel ladder,block,7,nickel (Act 7),,construction,46,keep,none,,metal decor family
+tfmg,tfmg:nickel_bars,nickel bars,block,7,nickel (Act 7),,construction,46,keep,none,,metal decor family
+tfmg,tfmg:aluminum_frame,aluminum frame,block,9,aluminum (Act 9),,construction,65,keep,none,,metal decor family
+tfmg,tfmg:aluminum_truss,aluminum truss,block,9,aluminum (Act 9),,construction,65,keep,none,,metal decor family
+tfmg,tfmg:aluminum_ladder,aluminum ladder,block,9,aluminum (Act 9),,construction,65,keep,none,,metal decor family
+tfmg,tfmg:aluminum_bars,aluminum bars,block,9,aluminum (Act 9),,construction,65,keep,none,,metal decor family
+tfmg,tfmg:steel_bars,,block,-,steel,,,,cut,datapack,alloyed:steel_bars,one steel decor set: Alloyed's
+tfmg,tfmg:steel_ladder,,block,-,steel,,,,cut,datapack,alloyed:steel_ladder,one steel decor set: Alloyed's
+tfmg,tfmg:steel_scaffolding,,block,-,steel,,,,cut,datapack,alloyed:steel_scaffolding,one steel decor set: Alloyed's
+tfmg,tfmg:steel_door,,block,-,steel,,,,cut,datapack,alloyed:steel_door,one steel decor set: Alloyed's
+tfmg,tfmg:steel_trapdoor,,block,-,steel,,,,cut,datapack,alloyed:steel_trapdoor,one steel decor set: Alloyed's
+tfmg,tfmg:steel_casing,,block,-,steel,,,,cut,datapack,alloyed:steel_casing,one steel decor set: Alloyed's
+tfmg,tfmg:aluminum_scaffolding,Aluminum Scaffolding,block,9,aluminium (Act 9),,construction,65,keep,none,,
+tfmg,tfmg:aluminum_door,Aluminum Door,block,9,aluminium (Act 9),,construction,65,keep,none,,
+tfmg,tfmg:heavy_plated_door,Heavy Plated Door,block,4,steel,,construction,22,keep,none,,
+tfmg,tfmg:heavy_casing_door,Heavy Casing Door,block,-,heavy machinery casing (cut),,,,cut,datapack,tfmg:heavy_plated_door,
+tfmg,tfmg:bars,,block,1,unused,,,,hide,datapack,,
+tfmg,tfmg:lead_ingot,,item,2,Almost Unified picks chemlib:lead_ingot,,,,merge,config,chemlib:lead_ingot,one item per element/alloy
+tfmg,tfmg:lead_nugget,,item,2,Almost Unified picks chemlib:lead_nugget,,,,merge,config,chemlib:lead_nugget,one item per element/alloy
+tfmg,tfmg:lead_block,,item,2,Almost Unified picks chemlib:lead_metal_block,,,,merge,config,chemlib:lead_metal_block,one item per element/alloy
+tfmg,tfmg:lead_sheet,,item,2,Almost Unified picks chemlib:lead_plate,,,,merge,config,chemlib:lead_plate,one item per element/alloy
+tfmg,tfmg:nickel_ingot,,item,7,Almost Unified picks chemlib:nickel_ingot,,,,merge,config,chemlib:nickel_ingot,one item per element/alloy
+tfmg,tfmg:nickel_nugget,,item,7,Almost Unified picks chemlib:nickel_nugget,,,,merge,config,chemlib:nickel_nugget,one item per element/alloy
+tfmg,tfmg:nickel_block,,item,7,Almost Unified picks chemlib:nickel_metal_block,,,,merge,config,chemlib:nickel_metal_block,one item per element/alloy
+tfmg,tfmg:nickel_sheet,,item,7,Almost Unified picks chemlib:nickel_plate,,,,merge,config,chemlib:nickel_plate,one item per element/alloy
+tfmg,tfmg:aluminum_ingot,,item,9,Almost Unified picks chemlib:aluminum_ingot,,,,merge,config,chemlib:aluminum_ingot,one item per element/alloy
+tfmg,tfmg:aluminum_nugget,,item,9,Almost Unified picks chemlib:aluminum_nugget,,,,merge,config,chemlib:aluminum_nugget,one item per element/alloy
+tfmg,tfmg:aluminum_block,,item,9,Almost Unified picks chemlib:aluminum_metal_block,,,,merge,config,chemlib:aluminum_metal_block,one item per element/alloy
+tfmg,tfmg:aluminum_sheet,,item,9,Almost Unified picks chemlib:aluminum_plate,,,,merge,config,chemlib:aluminum_plate,one item per element/alloy
+tfmg,tfmg:lithium_ingot,,item,3,Almost Unified picks chemlib:lithium_ingot,,,,merge,config,chemlib:lithium_ingot,one item per element/alloy
+tfmg,tfmg:lithium_nugget,,item,3,Almost Unified picks chemlib:lithium_nugget,,,,merge,config,chemlib:lithium_nugget,one item per element/alloy
+tfmg,tfmg:lithium_block,,item,3,Almost Unified picks chemlib:lithium_metal_block,,,,merge,config,chemlib:lithium_metal_block,one item per element/alloy
+tfmg,tfmg:steel_ingot,,item,4,Almost Unified picks alloyed:steel_ingot,,,,merge,config,alloyed:steel_ingot,one item per element/alloy
+tfmg,tfmg:steel_nugget,,item,4,Almost Unified picks alloyed:steel_nugget,,,,merge,config,alloyed:steel_nugget,one item per element/alloy
+tfmg,tfmg:steel_block,,item,4,Almost Unified picks alloyed:steel_block,,,,merge,config,alloyed:steel_block,one item per element/alloy
+tfmg,tfmg:steel_nugget,,item,4,Almost Unified,,,,merge,config,alloyed:steel_nugget,
+tfmg,tfmg:constantan_ingot,Constantan,item,-,Cu-Ni resistance alloy,,,,cut,datapack,createaddition electrum and copper wire,only fed TFMG's cut resistors and spools
+tfmg,tfmg:constantan_nugget,Constantan,item,-,Cu-Ni resistance alloy,,,,cut,datapack,createaddition electrum and copper wire,only fed TFMG's cut resistors and spools
+tfmg,tfmg:constantan_block,Constantan,item,-,Cu-Ni resistance alloy,,,,cut,datapack,createaddition electrum and copper wire,only fed TFMG's cut resistors and spools
+tfmg,tfmg:constantan_frame,Constantan,item,-,Cu-Ni resistance alloy,,,,cut,datapack,createaddition electrum and copper wire,only fed TFMG's cut resistors and spools
+tfmg,tfmg:constantan_truss,Constantan,item,-,Cu-Ni resistance alloy,,,,cut,datapack,createaddition electrum and copper wire,only fed TFMG's cut resistors and spools
+tfmg,tfmg:constantan_ladder,Constantan,item,-,Cu-Ni resistance alloy,,,,cut,datapack,createaddition electrum and copper wire,only fed TFMG's cut resistors and spools
+tfmg,tfmg:sulfur_dust,Sulfur Dust,item,1,Almost Unified,,,,merge,config,chemlib:sulfur_dust,
+tfmg,tfmg:nitrate_dust,Nitrate Dust,item,1,Almost Unified (c:dusts/saltpeter),,,,merge,config,chemlib:potassium_nitrate_dust,its dirt-crushing recipe stays as the Create-tier saltpeter source
+tfmg,tfmg:plastic_sheet,Plastic Sheet,item,7,Almost Unified (c:plates/plastic),,,,merge,config,oritech:plastic_sheet,
+tfmg,tfmg:plastic_block,Block of Plastic,block,7,Almost Unified,,,,merge,config,oritech:plastic_block,
+tfmg,tfmg:silicon_ingot,Silicon Ingot,item,7,Almost Unified (c:silicon),,,,merge,config,ae2:silicon,
+tfmg,tfmg:slag,Slag,block,4,reduction byproduct,,,,hook,core-hook,Exile Core reduction step and slag processing (#86),"the pack's slag item; its blast-furnace source is cut, Core's Reduce step should emit it"
+tfmg,tfmg:slag_block,Slag,block,4,reduction byproduct,,,,hook,core-hook,Exile Core reduction step and slag processing (#86),"the pack's slag item; its blast-furnace source is cut, Core's Reduce step should emit it"
+tfmg,tfmg:slag_bricks,Slag,block,4,reduction byproduct,,,,hook,core-hook,Exile Core reduction step and slag processing (#86),"the pack's slag item; its blast-furnace source is cut, Core's Reduce step should emit it"
+tfmg,mechanic:tfmg_worldgen,TFMG ore and oil generation,config,0,tfmg-common.toml toggles,,,,worldgen,config,,"off: oil deposits and wells, nickel, lithium, bauxite, galena, lignite; on: lead ore, sulfur, fireclay, nether fireclay"
+tfmg,mechanic:tfmg_electricity,TFMG voltage and current network,mechanic,-,cut,,,,cut,datapack,createaddition (Act 3 electricity) and the FE network (Act 7),rule 1: one electricity ladder
+tfmg,mechanic:tfmg_oil,"TFMG oil deposits, pumpjack and distillation",mechanic,-,cut,,,,cut,config,"oritech oil springs, pump and refinery (Act 7)",design: crude oil is Oritech's at Act 7 (DESIGN CALL 2)
+tfmg,recipe:tfmg:coking/*,Coke oven recipes,recipe,1,coke oven,tfmg:coke_oven,,,keep,none,,"coal to coke and logs to charcoal, both with creosote: a faster, cleaner tier of the furnace recipe"
+tfmg,recipe:tfmg:compacting/cast_iron,Cast iron,recipe,1,"iron with coal, heated basin",create:mechanical_press,smithing,5,keep,none,,the one cast iron recipe (Fe + C); Tinkers alloys the same ratio
+tfmg,recipe:tfmg:mixing/gunpowder,Black powder,recipe,1,"saltpeter, sulfur, charcoal",create:mechanical_mixer,alchemy,5,keep,none,,"KNO3 + S + C, the design's black powder"
+createmetallurgy,createmetallurgy:*,"Create Metallurgy foundry, casting, ladles and parts",block,-,"cut: a third melting, alloying and casting system",,,,cut,datapack,"Tinkers smeltery and foundry (melt, alloy, cast) with the Create mixer as the Create tier of each alloy","DESIGN CALL 1; every recipe removed, wolframite worldgen off"
+createmetallurgy,createmetallurgy:steel_ingot,,item,1,duplicate,,,,merge,config,alloyed:steel_ingot,one item per material
+createmetallurgy,createmetallurgy:steel_block,,item,1,duplicate,,,,merge,datapack,alloyed:steel_block,one item per material
+createmetallurgy,createmetallurgy:coke,,item,-,duplicate,,,,cut,datapack,tfmg:coal_coke,one item per material
+createmetallurgy,createmetallurgy:coke_block,,item,1,duplicate,,,,merge,datapack,tfmg:coal_coke_block,one item per material
+createmetallurgy,createmetallurgy:copper_dust,,item,1,duplicate,,,,merge,config,chemlib:copper_dust,one item per material
+createmetallurgy,createmetallurgy:iron_dust,,item,1,duplicate,,,,merge,config,chemlib:iron_dust,one item per material
+createmetallurgy,createmetallurgy:gold_dust,,item,1,duplicate,,,,merge,config,chemlib:gold_dust,one item per material
+createmetallurgy,createmetallurgy:zinc_dust,,item,1,duplicate,,,,merge,config,chemlib:zinc_dust,one item per material
+createmetallurgy,createmetallurgy:tungsten_ingot,,item,1,duplicate,,,,merge,config,chemlib:tungsten_ingot,one item per material
+createmetallurgy,createmetallurgy:tungsten_nugget,,item,-,duplicate,,,,cut,datapack,chemlib:tungsten_nugget,one item per material
+createmetallurgy,createmetallurgy:tungsten_block,,item,1,duplicate,,,,merge,datapack,chemlib:tungsten_metal_block,one item per material
+createmetallurgy,createmetallurgy:tungsten_sheet,,item,-,duplicate,,,,cut,datapack,chemlib:tungsten_plate,one item per material
+createmetallurgy,createmetallurgy:tungsten_dust,,item,1,duplicate,,,,merge,config,chemlib:tungsten_dust,one item per material
+createmetallurgy,createmetallurgy:slag,,item,-,duplicate,,,,cut,datapack,tfmg:slag,one item per material
+createmetallurgy,createmetallurgy:slag_block,,item,-,duplicate,,,,cut,datapack,tfmg:slag_block,one item per material
+createmetallurgy,createmetallurgy:refractory_mortar,,item,-,duplicate,,,,cut,datapack,tfmg:fireproof_bricks,one item per material
+createmetallurgy,createmetallurgy:refractory_mortar_ball,,item,-,duplicate,,,,cut,datapack,tfmg:fireclay_ball,one item per material
+createmetallurgy,createmetallurgy:graphite,,item,-,duplicate,,,,cut,datapack,pantographsandwires:graphite,one item per material
+createmetallurgy,createmetallurgy:*light_bulb,Light bulbs,block,-,tungsten filament,,,,cut,datapack,light_bulb_addon_create_crafts_and__addions bulbs (create-power),one electric bulb
+createmetallurgy,createmetallurgy:wolframite_ore,Wolframite Ore,block,-,tungsten ore,,,,cut,datapack,tungsten as second-wave hangar loot (Act 9),biome modifier set to none
+createmetallurgy,mob:createmetallurgy:ladle,Ladle,mob,-,cut item,,,,cut,none,Tinkers faucet and casting,
+createmetallurgy,mechanic:createmetallurgy_entity_melting,Melting mobs in the foundry,mechanic,-,cut,,,,cut,datapack,none: mob farms in a box wait for Act 7 and are not rebuilt here,rule 5
+alloyed,alloyed:*bronze*,"Bronze decor (cut, pillars, weathering, waxed)",block,3,bronze (Act 3),,construction,15,keep,none,,metal decor family; bronze weathers like copper
+alloyed,alloyed:bronze_ingot,Bronze Ingot,item,3,3 copper + 1 tin in a heated mixer (Cu3Sn),create:mechanical_mixer,smithing,15,recipe,datapack,,canonical bronze; Alloyed's zinc recipe was brass chemistry
+alloyed,alloyed:bronze_nugget,,item,3,bronze,,,,keep,none,,canonical
+alloyed,alloyed:bronze_block,,item,3,bronze,,,,keep,none,,canonical
+alloyed,alloyed:bronze_sheet,,item,3,bronze,,,,keep,none,,canonical
+alloyed,alloyed:bronze_casing,Bronze Casing,block,3,bronze on stripped wood,create:deployer,engineering,15,keep,none,,
+alloyed,alloyed:bronze_encased_*,Bronze encased shafts and cogwheels,block,3,bronze casing,,engineering,15,keep,none,,"casing look, same Create parts"
+alloyed,alloyed:bronze_bell,Bronze Bell,block,3,bronze,,construction,15,keep,none,,
+alloyed,alloyed:*steel*,"Steel decor (bars, catwalks, sheet metal, doors, fence, scaffolding, ladder)",block,4,steel (Act 4),,construction,22,keep,none,,the one steel decor set
+alloyed,alloyed:steel_ingot,Steel Ingot,item,4,"iron with coke in a superheated mixer (Fe + C), or the Tinkers foundry",create:mechanical_mixer,smithing,22,recipe,datapack,,canonical steel; Blazing heat
+alloyed,alloyed:steel_nugget,,item,4,steel,,,,keep,none,,canonical
+alloyed,alloyed:steel_block,,item,4,steel,,,,keep,none,,canonical
+alloyed,alloyed:steel_sheet,,item,4,steel,,,,keep,none,,canonical
+alloyed,alloyed:steel_casing,Steel Casing,block,4,steel on stripped wood,create:deployer,engineering,22,keep,none,,
+alloyed,alloyed:steel_axe,"Steel tools, weapons and armor",item,-,gear,,,,cut,datapack,Tinkers steel parts (gear family),rule 6
+alloyed,alloyed:steel_hoe,"Steel tools, weapons and armor",item,-,gear,,,,cut,datapack,Tinkers steel parts (gear family),rule 6
+alloyed,alloyed:steel_pickaxe,"Steel tools, weapons and armor",item,-,gear,,,,cut,datapack,Tinkers steel parts (gear family),rule 6
+alloyed,alloyed:steel_shovel,"Steel tools, weapons and armor",item,-,gear,,,,cut,datapack,Tinkers steel parts (gear family),rule 6
+alloyed,alloyed:steel_sword,"Steel tools, weapons and armor",item,-,gear,,,,cut,datapack,Tinkers steel parts (gear family),rule 6
+alloyed,alloyed:steel_knife,"Steel tools, weapons and armor",item,-,gear,,,,cut,datapack,Tinkers steel parts (gear family),rule 6
+alloyed,alloyed:steel_spear*,"Steel tools, weapons and armor",item,-,gear,,,,cut,datapack,Tinkers steel parts (gear family),rule 6
+alloyed,alloyed:steel_shears,"Steel tools, weapons and armor",item,-,gear,,,,cut,datapack,Tinkers steel parts (gear family),rule 6
+alloyed,alloyed:steel_fishing_rod*,"Steel tools, weapons and armor",item,-,gear,,,,cut,datapack,Tinkers steel parts (gear family),rule 6
+alloyed,alloyed:steel_helmet*,"Steel tools, weapons and armor",item,-,gear,,,,cut,datapack,Tinkers steel parts (gear family),rule 6
+alloyed,alloyed:steel_chestplate*,"Steel tools, weapons and armor",item,-,gear,,,,cut,datapack,Tinkers steel parts (gear family),rule 6
+alloyed,alloyed:steel_leggings*,"Steel tools, weapons and armor",item,-,gear,,,,cut,datapack,Tinkers steel parts (gear family),rule 6
+alloyed,alloyed:steel_boots*,"Steel tools, weapons and armor",item,-,gear,,,,cut,datapack,Tinkers steel parts (gear family),rule 6
+alloyed,alloyed:steel_horse_armor,"Steel tools, weapons and armor",item,-,gear,,,,cut,datapack,Tinkers steel parts (gear family),rule 6
+alloyed,alloyed:steel_nautilus_armor,"Steel tools, weapons and armor",item,-,gear,,,,cut,datapack,Tinkers steel parts (gear family),rule 6
+alloyed,alloyed:*smithing_template,"Steel tools, weapons and armor",item,-,gear,,,,cut,datapack,Tinkers steel parts (gear family),rule 6
+alloyed,alloyed:forge,Alloy Forge,block,-,a second alloying station,,,,cut,datapack,create:mechanical_mixer (heated),rule 1
+alloyed,mechanic:alloyed_integrated_forges,Alloyed forge datapack,config,1,alloyed.toml,,,,keep,none,,integratedForges stays false (default)
+createbb,createbb:*,Drug synthesis and its reagents,item,-,cut,,,,cut,datapack,chemlib compounds for the reagents; Exile Core flasks (#34) for effects,DESIGN CALL 3: no place on the ladder; reagents duplicate ChemLib; drop the jars
+createmadlab,createmadlab:*,Drug synthesis and its reagents,item,-,cut,,,,cut,datapack,chemlib compounds for the reagents; Exile Core flasks (#34) for effects,DESIGN CALL 3: no place on the ladder; reagents duplicate ChemLib; drop the jars
+createbb,createbb:brass_call_bell,Brass Call Bell,block,-,brass,,,,cut,datapack,minecraft:bell,goes with the jar
+createbb,createbb:ephedra*,Ephedra crop,block,-,drug crop,,,,cut,datapack,none: alchemy plants are Exile Core's,
+createmadlab,createmadlab:*ergot*,Ergot,item,-,drug chain,,,,cut,datapack,none,
+createbb,mechanic:createbb_two_jars,Broken Bad 1.1.3 and 4.1.0 both installed,config,-,duplicate mod id,,,,cut,none,"createbb-4.1.0 (newer, the one Mad Lab is built for)","two jars with one mod id stop NeoForge; remove createbb-1.1.3 (and both, with Mad Lab, per DESIGN CALL 3)"
+createchromaticreturn,createchromaticreturn:*,"Chromatic Return ingots, charms, casts, tools and creative recipes",item,-,cut,,,,cut,datapack,create:refined_radiance and create:shadow_steel (decor casings); Tinkers gear,"ore doubling, infinite zinc from water, bedrock shards, creative items and Mekanism recipes break rules 1, 2 and 5"
+createchromaticreturn,createchromaticreturn:refined_radiance,,item,7,Almost Unified / rewritten recipe,,,,merge,datapack,create:refined_radiance,Create's own item is the one
+createchromaticreturn,createchromaticreturn:shadow_steel,,item,7,Almost Unified / rewritten recipe,,,,merge,datapack,create:shadow_steel,Create's own item is the one
+createchromaticreturn,createchromaticreturn:chromatic_compound,,item,7,Almost Unified / rewritten recipe,,,,merge,datapack,create:chromatic_compound,Create's own item is the one
+createchromaticreturn,recipe:createchromaticreturn:chromatic_compound_recipe,Chromatic Compound,recipe,4,"powdered obsidian, polished rose quartz and glowstone, superheated",create:mechanical_mixer,alchemy,22,recipe,datapack,,outputs create:chromatic_compound
+createchromaticreturn,recipe:createchromaticreturn:refined_radiance_recipe,Refined Radiance,recipe,7,"chromatic compound with certus quartz and glowstone, superheated",create:mechanical_mixer,arcana,46,recipe,datapack,,light: certus is the Act 7 gate; outputs create:refined_radiance
+createchromaticreturn,recipe:createchromaticreturn:shadow_steel_recipe,Shadow Steel,recipe,8,"chromatic compound with popped chorus fruit, superheated",create:mechanical_mixer,arcana,55,recipe,datapack,,void: chorus is the End (Act 8) gate; outputs create:shadow_steel
+better_material,better_material:material_scrab,Material Scrap,item,-,crushing tuff,,,,cut,datapack,create:crushing/tuff (Create's own nugget recovery from tuff),a second stone-to-nuggets route; auto_tuff turned lava and cobblestone into ore
+better_material,recipe:better_material:auto_tuff,"Tuff from flint, cobblestone and lava",recipe,-,cut,,,,cut,datapack,tuff from the world (finite),rule 5: with the cobblestone generator it was an ore generator
+create_diamond_factory,create_diamond_factory:*,Freeze chain (synthetic diamond),item,7,freeze ingot base needs nickel (Act 7); superheated mixing,create:mechanical_mixer,alchemy,46,gate,datapack,,synthetic diamond is an Act 7 infinite-source verb: ice and nickel into diamond
+create_mechanical_extruder,create_mechanical_extruder:mechanical_extruder,Mechanical Extruder,block,7,nickel (Act 7): infinite stone waits for Act 7,exile:engineering_bench,engineering,46,gate,datapack,,
+create_mechanical_extruder,create_mechanical_extruder:mechanical_brass_extruder,Mechanical Brass Extruder,block,7,nickel (Act 7),create:mechanical_crafter,engineering,46,gate,datapack,,kept: its verb is bulk output for the same recipes
+create_mechanical_extruder,recipe:create_mechanical_extruder:extruding/cobblestone,Extruded cobblestone,recipe,-,cut,,,,cut,datapack,createcobblestone:mechanical_generator (the one early infinite),rule 1
+create_mechanical_extruder,recipe:create_mechanical_extruder:extruding/*,"Extruded stones, obsidian, end stone",recipe,7,the extruder (Act 7); end stone needs the End (Act 8),create_mechanical_extruder:mechanical_extruder,,,gate,datapack,,
+createoreexcavation,createoreexcavation:*,Ore Excavation drills and multiblock,block,8,"platinum (Act 8, Hardmode): endless veins wait for the End",create:mechanical_crafter,engineering,55,gate,datapack,,veins are infinite (defaultInfinite) and limited to base metals
+createoreexcavation,createoreexcavation:raw_diamond,,item,-,cut,,,,cut,datapack,minecraft:diamond (Act 6 ore),rule 2 for the drill tiers; veins are base metals only
+createoreexcavation,createoreexcavation:raw_emerald,,item,-,cut,,,,cut,datapack,none: emeralds are out,rule 2 for the drill tiers; veins are base metals only
+createoreexcavation,createoreexcavation:raw_redstone,,item,-,cut,,,,cut,datapack,minecraft:redstone (Act 1 ore),rule 2 for the drill tiers; veins are base metals only
+createoreexcavation,createoreexcavation:diamond_drill,,item,-,cut,,,,cut,datapack,createoreexcavation:drill,rule 2 for the drill tiers; veins are base metals only
+createoreexcavation,createoreexcavation:netherite_drill,,item,-,cut,,,,cut,datapack,createoreexcavation:drill,rule 2 for the drill tiers; veins are base metals only
+createoreexcavation,createoreexcavation:vein_finder,Ore Vein Finder,item,8,amethyst and an ender eye,exile:survey_desk,exploration,55,keep,none,,
+createoreexcavation,createoreexcavation:vein_atlas,Ore Vein Atlas,item,8,map and book,exile:survey_desk,exploration,55,keep,none,,
+createoreexcavation,mechanic:createoreexcavation_veins,Endless veins,mechanic,8,"copper, iron, zinc, lead and water only; tin when its ore exists",,,,recipe,datapack,,"coal, gold, nether gold, redstone, lapis, glowstone, quartz, diamond, emerald and netherite veins removed"
+almostunified,mechanic:almost_unified,Almost Unified: one item per element and alloy,config,0,pack/config/almostunified,,,,config,config,,priorities and overrides in families/materials.md (canonical table); recipe viewer hiding and loot unification on

@@ -1,0 +1,18 @@
+{
+  "category": "redstone",
+  "key": {
+    "S": {
+      "tag": "c:plates/steel"
+    }
+  },
+  "pattern": [
+    "SS",
+    "SS",
+    "SS"
+  ],
+  "result": {
+    "count": 3,
+    "id": "light_bulb_addon_create_crafts_and__addions:steel_door"
+  },
+  "type": "minecraft:crafting_shaped"
+}

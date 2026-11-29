@@ -1,0 +1,135 @@
+# Family: quark (Quark with Zeta, Supplementaries, Amendments)
+
+Audited 29 Nov 2026 against Quark 4.1-489, Zeta 1.1-41, Supplementaries 1.21.1-4.1.4 and Amendments 1.21-2.3.1.
+Ledger: `ledger/quark.csv`, 405 rows; coverage 1052/1052 Quark, 392/392 Supplementaries, 52/52 Amendments ids.
+
+## What was checked
+
+- **Quark**, `quark-common.toml` module by module: all 11 automation, 34 building, 7 management, 15 tools, 42 tweaks,
+  16 world, 7 mobs and 7 oddities modules, plus the sub-options that place ore, stone, spawners, trades or XP. Client
+  and experimental modules are left as shipped (cosmetic or already off).
+- **Supplementaries**, every `supplementaries-common.toml` feature; **Amendments**, every `amendments-common.toml` key.
+- Every recipe of the cut items is gated by its own module or feature flag (`zeta:flag`, `supplementaries:flag`), so
+  the configs remove them; the data pack only rewrites the three recipes that stay and change.
+- All 789 + 234 + 2 loot tables: block drops are fine. The non-block tables carrying gear, diamonds, emeralds or cut
+  items are rewritten (below). Supplementaries' inject tables for bombs, globes and the cut enchantments sit behind
+  the same feature flags, so the configs drop them.
+- Worldgen: Quark's stone blobs, stone clusters, corundum, permafrost and fairy rings; Supplementaries' galleons, road
+  signs, urns, wild flax, barnacles and basalt ash.
+
+## Act ladder
+
+| Act | What arrives |
+| --- | --- |
+| 0 | Wood decor across every wood (posts, ladders, bookshelves, hedges, leaf carpets, hollow logs, vertical planks and slabs), stone variants (bricks, pillars, chiseled, polished, mud, sturdy stone, midori, shingles, thatch), Japanese palette, stools, crop crates, charcoal block, raw copper bricks, azalea and blossom woods; rope, flax, jars, pedestals, item shelves, notice boards, blackboards, way signs, flags, awnings, buntings, daub and timber frames, lamps, presents; crabs, shibas |
+| 1 | Iron decor (plates, grate, framed glass, iron gate, candle holders, goblet, wind vane), raw iron bricks, ancient wood, abacus, trowel, the depth meter, quiver, cage; soap (lye); the Glimmering Weald, stonelings, the Forgotten, monster boxes |
+| 2 | Gold decor (Quark gold bars, gold doors, hourglass, clock block), raw gold bricks, lead doors, prismarine variants, tinted jar; corundum (hook) |
+| 3 | Lapis bricks |
+| 4 | Nether stone and wood variants, soul sandstone, blaze lantern, crystal lamps (glowstone), soul lights; foxhounds, wraiths |
+| 5 | Netherite doors |
+| 8 | Myalite, duskbound, purpur and end stone variants, chorus blocks, ender lights, Spiral Spires |
+
+## What changes
+
+**Configs** (`pack/config/`, only changed keys, each with its reason):
+
+- `quark-common.toml`: 64 keys. Off: chute, pipes, magnets, iron rod, dispensers placing blocks, pistons moving
+  containers, feeding trough, variant chests, Quark rope, celebratory lamps, backpack, crate, matrix enchanting, ancient
+  tomes, color runes, pathfinder maps, pickarang, seed pouch, totem of holding, toretoise, parrot eggs, simple harvest,
+  utility recipes (and raw-ore-block smelting), automatic tool restock and recipe unlock, elytra and vanilla-gear tweaks,
+  compass and map tweaks, more villagers and emerald following, pig litters, fairy rings, big stone clusters, Quark
+  limestone. Stone and corundum generation set to nothing; no spawners in the Nether spikes; no XP from ancient fruit;
+  no mason or fisherman trades; the q config button off.
+- `supplementaries-common.toml`: 49 keys. Sacks, safes, cannon (and boats, balls, plunderers, galleons, naval raids), bombs,
+  slingshot, globe, slice map, wrench, lunch basket, fodder, trapped presents, lumisene bottle, the three enchantments,
+  every redstone block except the clock and wind vane, the lever sconce, Supplementaries' gold bars, road-sign worldgen,
+  quills and adventurer maps, the red merchant, pistons pushing containers; pedestal end-crystal enchanting to 0.
+- `amendments-common.toml`: cauldron potion mixing off; thrown fire charges and dragon charges off.
+
+**Data pack** (`datapacks/exile-progression/data/{quark,supplementaries}/`):
+
+- Recipes: `supplementaries:soap` (water, two lye `#c:dusts/potassium_hydroxide`, pork fat `#c:foods/raw_pork`, makes
+  4); `supplementaries:blackboard` (cobbled deepslate for blackstone, so the chalk-on-slate surface is Act 0);
+  `quark:building/crafting/paper_lantern` (a torch for glowstone dust, so the lantern is Act 0).
+- Loot: `quark:entities/forgotten` (no hat), `quark:entities/stoneling` (no quill), `quark:misc/monster_box` (no
+  diamonds, gear, horse armor, golden apples, raw gold or enchanted books), `quark:misc/stoneling_carry` (copper coins for
+  emeralds; no diamonds, lapis, gold, golden apples or horse armor), `supplementaries:loot/urn_loot/{uncommon,rare,epic}`
+  (copper coins for emeralds; no gear, diamonds, lapis, raw gold, bundles or bombs).
+
+**Exile Core data**: `furniture/quark.json` (bookshelves, stools, lamps, frames, potted plants, tiny potato),
+`furniture/amendments.json` (skull piles and candles, tool hook, hanging pots, ceiling banners), `furniture/supplementaries.json`
+extended (flags, buntings, awnings, presents, lamps, sconces, candle holders, wind vane, fire pit, urn) and corrected
+(clock and hourglass to Act 2 for gold; notice board, blackboard and statue to Act 0; `candelabra_silver` removed, not a
+block in 4.1.4); `foods/quark.json` (crab legs, ancient fruit) and `foods/supplementaries.json` (candy, pancake, sugar cube).
+
+## Cuts (full list in the ledger and cuts.md)
+
+Variant chests, trapped and Lootr variants (vanilla chest / Lootr chest); Quark rope (Supplementaries rope); Quark stone
+lamps (Supplementaries stone lamp); Quark limestone family (Create limestone); backpack and ravager hide (Sophisticated
+Backpacks); crate (chest); magnets (Create pistons); matrix enchanter and ancient tomes (Apothic Enchanting); pipes and
+chute (Create chute); feeding trough and fodder (hand feeding, Core livestock); iron rod (Create drill); pickarang,
+flamerang, slingshot, bombs, cannon, forgotten hat, blast trim (Tinkers, TNT, Create Big Cannons); seed pouch, sack,
+lunch basket (Sophisticated Backpacks); safe and key (chest); pathfinder quill, biome map, globe, slice map,
+cartographer's quill, map tweaks (the Ledger map); wrench (Create wrench); dragon scales (Exile Tinkers wings); parrot
+eggs; color runes (cosmetic, no job); toretoise (the ore table); red merchant and plunderer (Commons traders, Frontier
+raiders); galleons; Supplementaries' redstone blocks (Create equivalents or wiring); lumisene bottle and Amendments'
+potion mixing (alchemy); Simple Harvest (RightClickHarvest).
+
+## Hooks (each ready to become an issue)
+
+1. **Quark redstone blocks wait for wiring.** What: ender watcher, redstone randomizer, obsidian plate, iron and gold
+   buttons, gravisand, weather sensor stay enabled. Why: wiring replaces redstone, but it isn't built (#22). Where:
+   `quark-common.toml [automation]`, ledger hook rows. Done when: wiring lands and each is either cut by config or
+   rebuilt as a wiring part (the randomizer is a good model for a random gate).
+2. **World generation places Quark's stones and corundum.** What: jasper (arid ring), shale (cold ring, fits slate
+   villages), permafrost (cold peaks), corundum (crystal caves, if anywhere) and create:limestone (Act 1 quicklime
+   source). Why: Quark's own generation is off, so these blocks exist but nothing places them; Create's striated layers
+   (which held create:limestone) are off in exile-ores. Where: `datapacks/exile-world` or exile-ores, the rings (#106).
+   Done when: each is placed (or explicitly cut) and the tour shows it.
+3. **Quark bookshelves count as bookshelves.** What: add `quark:*_bookshelf` to `#c:bookshelves` (materials owns `c:`)
+   and `#minecraft:enchantment_power_provider` (vanilla family). Why: congruency with vanilla bookshelves; room scoring
+   already lists them in `furniture/quark.json`. Done when: the tags hold them.
+
+## Requests to other families
+
+- **materials**: lye (`#c:dusts/potassium_hydroxide`) from wood ash (`#c:dusts/ash`, which Supplementaries drops from
+  burnt wood and burning mobs) at Act 1, one way; add `create:limestone` to `#c:stones` (Quark's limestone was the only
+  one tagged); corundum (Al2O3) as a gem row if wanted; `quark:*_bookshelf` into `#c:bookshelves`.
+- **vanilla**: Quark bookshelves into `#minecraft:enchantment_power_provider`; the variant furnaces follow the vanilla
+  furnace's gate; vanilla elytra and horse armor cut (Quark's elytra tweaks are off already).
+- **food**: one rope: hide `farmersdelight:rope` in favour of `supplementaries:rope` (both are `#c:ropes`; tomato vines
+  already climb Supplementaries' rope); crab legs and candy into the dish table; whether Quark's crop crates age like
+  their crop (#84).
+- **gear**: a throwing modifier carries the pickarang's idea; confirm torch arrows, rope arrows and the quiver stay as
+  ammo and carry, outside the gear rule.
+- **twilight**: one hollow log per vanilla wood (Quark's and Twilight's overlap).
+- **bosses**: Mowzie's `thatch_block` is a second thatch beside Quark's.
+- **alchemy**: crab shell and soul bead as ingredients; tipped bamboo spikes take vanilla potions.
+- **nature**: dtquark places blossom and ancient trees and glow shrooms; the Glimmering Weald stays on.
+- **storage**: a small Quark-style crate could be the Act 0 "wooden crate" (design call 2).
+- **Pack manifest**: `pack/config/` is new; `packwiz refresh` must pick up the three config files.
+
+## Better in-world surfaces for pack systems
+
+- **Notice board** (Supplementaries): Commons' jobs, deeds and requests board (#28, #38) as is.
+- **Blackboard**: chalk-on-slate surface for Acts 0 to 2; now Act 0 by recipe. Good for station recipe slates and tallies.
+- **Item shelf, pedestal, glass item frame, jar**: Commons' shop-counter shelves and price displays (#26); the jar shows
+  liquids and cookies in the world.
+- **Way sign**: player-placed signposts pointing to a named place: the surface for Commons' road links (#29).
+- **Hourglass, clock block, wind vane, depth meter**: time, wind and depth read in the world; the wind vane could show
+  Core's climate wind.
+- **Tool hook** (Amendments): tools on the wall, the workshop rack for stations' tools.
+- **Lectern screen** (Amendments): the Ledger's lectern surface.
+- **Abacus**: measuring for the factory planner and multiblock outlines.
+
+## Design calls
+
+1. **Quark's new stones without Quark's generation.** Options: (a) let Quark keep placing jasper, shale, permafrost and
+   corundum as now; (b) switch it off and let world generation place them in the rings; (c) cut them. Recommend (b):
+   world generation owns where stone goes and can put jasper in the arid ring and shale under cold villages. Default
+   applied: (b), with hook rows; until world generation acts they are unobtainable in survival.
+2. **Quark's crate as the Act 0 wooden crate.** Options: (a) cut it (Act 0 items in chests, the stockpile for blocks);
+   (b) keep it with a small capacity (say 54 items) as the Act 0 crate and a later bigger one. Recommend (a) until the
+   storage ladder's crate exists. Default applied: (a).
+3. **Supplementaries' clock and wind vane** sit in its redstone section. Options: cut with the rest, or keep as decor.
+   Default applied: keep as decor (they show time and wind; their redstone output is harmless until wiring).

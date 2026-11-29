@@ -1,0 +1,157 @@
+# Food family: Farmer's Delight, Garnished, Create Confectionery, Create Cafe, RightClickHarvest
+
+Auditor notes, 29 Nov 2026. Ledger: `docs/progression/ledger/food.csv` (717 rows; covers 229/229 Farmer's Delight,
+1092/1092 Garnished, 87/87 Confectionery, 199/199 Cafe ids; RightClickHarvest has no items, so it has mechanic rows).
+
+## What I checked
+
+- Every item and block of the four item mods (content index), all their recipes (FD 333, Garnished 2319 with dye
+  blowing, Confectionery 119, Cafe 196), every loot table (FD chest injections, 663 Garnished block tables, Confectionery and
+  Cafe), Garnished world generation (nut trees, kelps, Nether/End flora, ritualistic stone blobs), enchantments,
+  installed configs (`farmersdelight-common`, `garnished-common/-server`, `createcafe-common/-server`,
+  `rightclickharvest.json5`).
+- Design: `design.md` "Calories and cuisine", `flora-fauna-food.md` (newer copy), the existing
+  `exile/foods/farmersdelight.json` (11 rows, kept as written) and `FoodTable.java` / `TableEffects.java` (six table
+  effects exist: steady_hands, green_thumb, taut_line, warm_belly, sure_foot, keen_nose; only complex dishes carry one).
+- Every overridden recipe and loot id exists at the same path in the index (generator asserts it); every config key
+  exists in the installed default. `build.py --check --coverage food`: 0 errors, 0 uncovered. `check_datapacks.py`: OK.
+
+## Act ladder
+
+| Act | Food content | Station, skill |
+| --- | --- | --- |
+| 0 | Wild crops, mushroom colonies, nut trees and raw nuts, bok choy, kelps, prickly pear, cashew fruit, polar bear meat and hide; coffee and cassava crops; FD raw cuts on the cutting board (Tinkers dagger); campfire foods (bacon, patties, slices, smoked ham); straw, rope, canvas, tatami, crates, sacks, nut wood; ritualistic stone | forage / `minecraft:campfire` / cutting board, Farming 1, Cooking 1 |
+| 1 | Stove, cooking pot, skillet; FD cooked dishes (soups, sandwiches, salads, stews, drinks), pie crust, cabinets, rich soil and compost (hook) | `exile:kitchen`, Cooking 5 |
+| 2 | FD complex dishes (pies, pasta, dumplings, noodle soup, feasts) with table effects | `exile:kitchen`, Cooking 10 |
+| 3 | Create kitchen: Garnished nut processing, mixes, glazes, ciders, pastries; Confectionery chocolate, caramel, marshmallow, gingerbread; Cafe coffee, boba, milk teas, iced coffees; zultanite/mastic/carnotite/amber decor; fan freezing | mixer, press, deployer, fan, spout; Cooking 15 (complex 20) |
+| 4 | Garnished Nether: sepia fungus and wood, crimson tusk, soul roots, brews, tangles, abyssal and unstable stone | Cooking 22 (complex 27) |
+| 6 | Tenebrous meat dishes (deep dark), vex wing | Cooking 38 (complex 43) |
+| 8 | End: chorus foods, ender jelly, void and cosmic dishes, dragon egg shells, dragon stone, ruby chocolate and every candy filled on a ruby bar | Cooking 55 (complex 60) |
+
+## What the data pack, configs and Core data change
+
+Data pack (`datapacks/exile-progression/data/{farmersdelight,garnished,create_confectionery,createcafe,rightclickharvest}`):
+101 recipes removed, 42 replaced, 10 loot tables, 3 tags.
+
+- **Gear (rule 6):** FD knives (5) and their nugget smelts, Garnished hatchets (18), Confectionery candy cane tools (5)
+  removed. `tconstruct:dagger` added to `farmersdelight:tools/knives`; `farmersdelight:enchantable/knife` narrowed to
+  the cut FD knives so Backstabbing reaches nothing. Knives taken out of FD chest loot (butcher, bastion, ruined portal,
+  end city); cooking pot and skillet out of mineshaft chests.
+- **One way each:** FD wheat dough merged into `create:dough` (FD dough and dough-to-bread recipes removed). Garnished
+  salt compound merged into ChemLib `#c:dusts/sodium_chloride` (28 recipes rewritten; the limestone salt chain now ends in
+  `chemlib:sodium_chloride_dust`, its iron/zinc nugget byproducts dropped). Garnished sugar cube merged into
+  Supplementaries' (sweet tea takes sugar). Garnished cider bottle merged into `farmersdelight:apple_cider` (the Create
+  fluid stays and bottles into FD cider). Confectionery hot chocolate bottle merged into `farmersdelight:hot_cocoa`. Cafe
+  caramel syrup merged into Confectionery caramel. FD flower-to-dye cuts removed (dye is vanilla crafting and milling).
+  Garnished hazelnut chocolate (a second chocolate) and macadamia cookie assembly (a second cookie) removed.
+- **One fan freezing:** all 35 `garnished:freezing/*` recipes rewritten at the same path as `create_dragons_plus:freezing`
+  (14 Garnished-unique: frost, chilled apple, icy mastic, void dust, voltaic sea grass, brittle dust, scoria, kelp
+  conversions, chorus flower, netherrack, soul soil, powder snow) or removed (21: Dragons Plus duplicates, mastic-paste
+  dye multiplication, garnish-powder sugar loop, blackstone to end stone).
+- **Finite early (rule 5):** zultanite extruding kept as a decor-stone generator like Create's cobblestone, but every
+  crushing that turned generated stone into metal, glowstone or gold (zultanite x4, unstable stone, carnotite) removed;
+  cashew mixture to end stone, dragon egg re-assembly and haunting crestfallen flora into dragon's breath removed.
+- **No food buffs:** Garnished effect-nut compacting removed and the nine effect nuts hidden.
+- **Loot bugs:** four Garnished decor blocks dropped a different block; fixed to drop themselves.
+- **RightClickHarvest:** Dynamic Trees fruit/cocoa added to `rightclickharvest:blacklist`.
+
+Configs: `pack/config/farmersdelight-common.toml` (FD villager and wandering trades off, rich soil boost 0, pot recipe
+book off, vanilla soup extra effects off), `pack/config/rightclickharvest.json5` (harvestInRadius off, the hoe warning
+silenced), `pack/defaultconfigs/garnished-server.toml` (conditionalEffectsUponConsumption off),
+`pack/defaultconfigs/createcafe-server.toml` (effectDuration 1).
+
+Exile Core: `foods/farmersdelight.json` (11 kept + 77 new), `foods/garnished.json` (225), `foods/create_confectionery.json`
+(44), `foods/createcafe.json` (64): calories, carbs/protein/fat/vitamins, tier, spoilage group, poison, table effect on
+complex dishes, and a `variety` key that merges duplicates (chocolate bars, glazed berries, nut mixes, milk teas, iced
+coffees, pie and cake slices, cookies) into one flavour for Core's variety score. `skill_xp/farmersdelight.json`
+extended (rice, tomatoes, sandy shrub), new `skill_xp/garnished.json` (bok choy, sepia colony, flowers) and
+`skill_xp/createcafe.json` (coffee, cassava).
+
+## Cuts and merges (full list in the ledger)
+
+| Cut / merged | Replaced by |
+| --- | --- |
+| FD knives (5), Backstabbing | `tconstruct:dagger`; gear family modifier |
+| Garnished hatchets (18), 6 enchantments | `tconstruct:hand_axe`; gear family modifiers |
+| Candy cane axe, hoe, pickaxe, shovel, sword | Tinkers hand axe, kama, pickaxe, mattock, sword |
+| `farmersdelight:wheat_dough` | `create:dough` |
+| `garnished:salt_compound` (+ block) | `chemlib:sodium_chloride_dust` |
+| `garnished:sugar_cube` | `supplementaries:sugar_cube` |
+| `garnished:apple_cider` (bottle) | `farmersdelight:apple_cider` |
+| `create_confectionery:hot_chocolate_bottle` | `farmersdelight:hot_cocoa` |
+| `createcafe:caramel_syrup` (+ bucket) | `create_confectionery:caramel` |
+| Garnished fan freezing | Create: Dragons Plus freezing |
+
+Hidden (no source in the pack): 9 Garnished effect nuts, legacy Garnished items (dusk alloy/sheet, mortar and pestle,
+ice bucket, base venerable delicacy, nut plant), Cafe teas/milk teas/syrups of 37 absent fruits (their recipes already
+skip on empty tags), Cafe blood orange, mana berries, black coffee, FD debug pie and mug, Confectionery icon and spawn egg.
+
+## Hooks needed (issue-ready)
+
+1. **Strip food-sourced mob effects.** What: Core removes effects applied by eating (FD Comfort, Nourishment; Garnished
+   dish effects; Cafe caffeine and crash; Confectionery sugar effects). Why: design cuts Comfort/Nourishment and wants
+   table effects (verbs) not buffs; FD puts them in food components and has no config. Where: Core's eat handler
+   (`LivingEntityUseItemEvent.Finish`, or `MobEffectEvent.Applicable` while finishing a food). Done when: eating any FD,
+   Garnished, Cafe or Confectionery food applies only calories, nutrients and its table effect. Then restore Cafe
+   effectDuration if caffeine becomes a stamina verb.
+2. **RightClickHarvest pays Farming XP and draws soil (#101).** What: hook RCH's harvest event, pay `skill_xp` for the
+   crop and deplete soil like a break-and-replant. Where: Core farming listener. Done when: right-click harvesting a ripe
+   wheat, FD, Garnished or Cafe crop pays the same XP and soil cost as breaking it.
+3. **Read `variety` in the food table.** What: FoodTable ignores unknown keys; Core's variety score should group by
+   `variety` when present, else by id. Done when: eating three different chocolate bars counts as one flavour.
+4. **Rich soil and mulch as soil types.** FD rich soil (boost set to 0) and Garnished mulch should read as high-nitrogen
+   soil / moisture cover in Core's soil model. Done when: rich soil farmland grows crops faster through Core, not FD.
+5. **Spoilage groups (#84).** Every row has a `group`; Core's aging should cover FD baskets/cabinets and Garnished sacks
+   as storage (cabinets slow spoilage like a cellar). Done when: food in a cabinet ages by the storage rule.
+6. **Cook's Table drives the cooking pot.** The pot menu stays until the Cook's Table can load it in-world.
+7. **Station and level gates for Create food recipes.** The ledger records Cooking levels on mixer, press, deployer and
+   fan dishes; Core's gate must reach Create processing (by owner of the machine), not only crafting.
+8. **Cutting-board salvaging into teardown (#37).** FD's salvaging cuts stay until Core's teardown exists.
+
+## Requests to other families
+
+- **gear:** add `tconstruct:dagger` to `#c:tools/knife` (blocking: until then the cutting board has no tool, since the FD
+  knives are cut); decide Tinkers modifiers for Backstabbing and the Garnished enchantments; Tinkers' bacon and cheese
+  rows (`tconstruct` foods) should not duplicate FD bacon.
+- **vanilla:** drop vanilla pumpkin pie's crust-less recipe (FD crust version stays); keep 3-wheat bread as the Act 0
+  bread (dough bread needs Create flour); `#minecraft:crops` is fine as is.
+- **quark:** Simple Harvest off (RightClickHarvest); Quark's vanilla crop crates off (FD crates kept); Supplementaries rope
+  vs FD rope: keep FD's.
+- **create-core:** Dragons Plus dye-fluid contact colouring off (Garnished dye blowing is the bulk dye); Dragons Plus
+  bulk ending of cobblestone into end stone gated to Act 8; DnDesires freezing duplicates (one fan freezing).
+- **create-power:** Create Crafts & Additions straw merge into FD straw; Create Stats flour/toaster/cake overlaps with FD.
+- **materials:** `#c:flours/nut` for `garnished:nut_flour`; one plant oil (`garnished:peanut_oil` vs others); confirm
+  `#c:dusts/sodium_chloride` is the one salt and that something makes it before Act 3 (Garnished's limestone chain is Act 3).
+- **nature:** Dynamic Trees species for Garnished nut trees; `#c:foods/banana` etc. tags for oritech banana, Twilight
+  berries and Create Stats fruit so Cafe teas of those fruits turn on.
+- **decor / every compat (#88):** complete nut and sepia wood sets.
+
+## Food family gaps (logical completion)
+
+- Fruit: apples have no dried apple, jam or tart; sweet/glow berries no juice, jam or dried; melon no dried or jam;
+  cashew apple and prickly pear only one dish each.
+- Grain: wheat has no porridge; rice has no flour, dough, bread or porridge.
+- Milk: no cream or butter outside Petrolpark; cheese only Tinkers and Garnished almond cheese; no goat or sheep milk.
+- Meat: no cured or smoked beef, chicken, mutton or fish (only FD smoked ham); polar bear and tenebrous meat are only
+  raw/cooked; jerky only Twilight's.
+
+## Design calls
+
+1. **Knives become Tinkers daggers.** Options: keep FD knives as kitchen tools (not weapons); cut to the dagger. Recommend
+   cut (rule 6; a dagger is the knife). Default applied: cut, dagger tagged as a knife. Needs the gear family's tag.
+2. **Dough is Create's.** Options: keep FD hand dough (wheat + water, Act 0); merge into Create dough (flour, millstone).
+   Recommend merge (one dough; the millstone is cheap and hand-cranked). Default: merged; Act 0 bread is vanilla's.
+3. **Zultanite generator.** Options: keep extruding as a decor generator; replace with finite compacting. Recommend keep
+   (it is Create's cobblestone generator for a dye palette) and strip every resource it could become. Default: kept.
+4. **Garnished's Create cider and hot chocolate as automation of FD drinks.** Options: two recipes per drink (kitchen
+   pot and Create mixer) or one. Recommend both (the mixer is the Act 3 rung of the same drink, like a press for a
+   crafting recipe). Default: both, bottling into the FD item.
+5. **Cafe effects.** Options: config minimum now and strip later; keep caffeine as a stamina verb. Default: duration 1
+   and the strip hook; caffeine-as-stamina left for Core.
+
+## Unfinished or unverified
+
+- Calorie and nutrient numbers are first-pass defaults (scaled to vanilla.json's 120 kcal per hunger point).
+- Food rows for hidden Cafe milk teas stay in the table (harmless).
+- Recipe rewrites were checked against the index, not loaded in game; Dragons Plus freezing's `count`/`chance`
+  fields follow Create 6's processing output format.

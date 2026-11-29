@@ -1,0 +1,30 @@
+{
+  "acceptMirrored": true,
+  "key": {
+    "A": {
+      "item": "create:blaze_burner"
+    },
+    "K": {
+      "item": "create_things_and_misc:sturdy_sheet_block"
+    },
+    "L": {
+      "item": "create:metal_girder"
+    },
+    "R": {
+      "item": "minecraft:iron_ingot"
+    },
+    "S": {
+      "item": "create:white_sail"
+    }
+  },
+  "pattern": [
+    " A  ",
+    "LKKS",
+    "LR  "
+  ],
+  "result": {
+    "id": "create_things_and_misc:blaze_balloon_fire",
+    "count": 1
+  },
+  "type": "create:mechanical_crafting"
+}

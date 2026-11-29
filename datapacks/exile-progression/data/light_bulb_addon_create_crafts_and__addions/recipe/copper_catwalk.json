@@ -1,0 +1,19 @@
+{
+  "category": "building",
+  "key": {
+    "B": {
+      "item": "minecraft:iron_bars"
+    },
+    "S": {
+      "tag": "c:plates/copper"
+    }
+  },
+  "pattern": [
+    "SBS"
+  ],
+  "result": {
+    "count": 4,
+    "id": "light_bulb_addon_create_crafts_and__addions:copper_catwalk"
+  },
+  "type": "minecraft:crafting_shaped"
+}

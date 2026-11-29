@@ -1,0 +1,13 @@
+{
+  "ingredients": [
+    {
+      "tag": "c:ingots/zinc"
+    }
+  ],
+  "results": [
+    {
+      "id": "createdeco:zinc_sheet"
+    }
+  ],
+  "type": "create:pressing"
+}

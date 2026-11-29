@@ -1,0 +1,21 @@
+{
+  "category": "misc",
+  "key": {
+    "L": {
+      "tag": "minecraft:logs"
+    },
+    "S": {
+      "tag": "c:plates/bronze"
+    }
+  },
+  "pattern": [
+    " S ",
+    "SLS",
+    " S "
+  ],
+  "result": {
+    "count": 2,
+    "id": "createbigcannons:pair_of_cannon_wheels"
+  },
+  "type": "minecraft:crafting_shaped"
+}

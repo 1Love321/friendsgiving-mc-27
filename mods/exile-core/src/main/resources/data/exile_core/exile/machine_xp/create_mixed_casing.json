@@ -1,0 +1,140 @@
+{
+  "create_mixed_casing:andesite_acacia_gearbox": {
+    "build": 3
+  },
+  "create_mixed_casing:andesite_cherry_gearbox": {
+    "build": 3
+  },
+  "create_mixed_casing:andesite_dark_oak_gearbox": {
+    "build": 3
+  },
+  "create_mixed_casing:andesite_mixed_gearbox": {
+    "build": 3
+  },
+  "create_mixed_casing:brass_acacia_gearbox": {
+    "build": 3
+  },
+  "create_mixed_casing:brass_cherry_gearbox": {
+    "build": 3
+  },
+  "create_mixed_casing:brass_gearbox": {
+    "build": 3
+  },
+  "create_mixed_casing:brass_mixed_gearbox": {
+    "build": 3
+  },
+  "create_mixed_casing:brass_spruce_gearbox": {
+    "build": 3
+  },
+  "create_mixed_casing:copper_cherry_gearbox": {
+    "build": 3
+  },
+  "create_mixed_casing:copper_dark_oak_gearbox": {
+    "build": 3
+  },
+  "create_mixed_casing:copper_gearbox": {
+    "build": 3
+  },
+  "create_mixed_casing:copper_mixed_gearbox": {
+    "build": 3
+  },
+  "create_mixed_casing:copper_spruce_gearbox": {
+    "build": 3
+  },
+  "create_mixed_casing:iron_acacia_gearbox": {
+    "build": 3
+  },
+  "create_mixed_casing:iron_dark_oak_gearbox": {
+    "build": 3
+  },
+  "create_mixed_casing:iron_gearbox": {
+    "build": 3
+  },
+  "create_mixed_casing:iron_mixed_gearbox": {
+    "build": 3
+  },
+  "create_mixed_casing:iron_spruce_gearbox": {
+    "build": 3
+  },
+  "create_mixed_casing:railway_andesite_gearbox": {
+    "build": 3
+  },
+  "create_mixed_casing:railway_copper_gearbox": {
+    "build": 3
+  },
+  "create_mixed_casing:railway_gearbox": {
+    "build": 3
+  },
+  "create_mixed_casing:railway_iron_gearbox": {
+    "build": 3
+  },
+  "create_mixed_casing:vertical_andesite_acacia_gearbox": {
+    "build": 3
+  },
+  "create_mixed_casing:vertical_andesite_cherry_gearbox": {
+    "build": 3
+  },
+  "create_mixed_casing:vertical_andesite_dark_oak_gearbox": {
+    "build": 3
+  },
+  "create_mixed_casing:vertical_andesite_mixed_gearbox": {
+    "build": 3
+  },
+  "create_mixed_casing:vertical_brass_acacia_gearbox": {
+    "build": 3
+  },
+  "create_mixed_casing:vertical_brass_cherry_gearbox": {
+    "build": 3
+  },
+  "create_mixed_casing:vertical_brass_gearbox": {
+    "build": 3
+  },
+  "create_mixed_casing:vertical_brass_mixed_gearbox": {
+    "build": 3
+  },
+  "create_mixed_casing:vertical_brass_spruce_gearbox": {
+    "build": 3
+  },
+  "create_mixed_casing:vertical_copper_cherry_gearbox": {
+    "build": 3
+  },
+  "create_mixed_casing:vertical_copper_dark_oak_gearbox": {
+    "build": 3
+  },
+  "create_mixed_casing:vertical_copper_gearbox": {
+    "build": 3
+  },
+  "create_mixed_casing:vertical_copper_mixed_gearbox": {
+    "build": 3
+  },
+  "create_mixed_casing:vertical_copper_spruce_gearbox": {
+    "build": 3
+  },
+  "create_mixed_casing:vertical_iron_acacia_gearbox": {
+    "build": 3
+  },
+  "create_mixed_casing:vertical_iron_dark_oak_gearbox": {
+    "build": 3
+  },
+  "create_mixed_casing:vertical_iron_gearbox": {
+    "build": 3
+  },
+  "create_mixed_casing:vertical_iron_mixed_gearbox": {
+    "build": 3
+  },
+  "create_mixed_casing:vertical_iron_spruce_gearbox": {
+    "build": 3
+  },
+  "create_mixed_casing:vertical_railway_andesite_gearbox": {
+    "build": 3
+  },
+  "create_mixed_casing:vertical_railway_copper_gearbox": {
+    "build": 3
+  },
+  "create_mixed_casing:vertical_railway_gearbox": {
+    "build": 3
+  },
+  "create_mixed_casing:vertical_railway_iron_gearbox": {
+    "build": 3
+  }
+}

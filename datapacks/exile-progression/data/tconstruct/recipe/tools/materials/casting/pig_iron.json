@@ -1,0 +1,9 @@
+{
+  "fluid": {
+    "amount": 90,
+    "tag": "c:molten_cast_iron"
+  },
+  "output": "tconstruct:pig_iron",
+  "temperature": 811,
+  "type": "tconstruct:material_fluid"
+}

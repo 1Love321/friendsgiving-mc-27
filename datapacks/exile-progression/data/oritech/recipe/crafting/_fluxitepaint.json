@@ -1,0 +1,24 @@
+{
+  "category": "misc",
+  "key": {
+    "b": {
+      "tag": "c:gems/fluix"
+    },
+    "p": {
+      "tag": "c:plates/plastic"
+    },
+    "s": {
+      "item": "minecraft:magenta_dye"
+    }
+  },
+  "pattern": [
+    " s ",
+    "pbp",
+    " s "
+  ],
+  "result": {
+    "count": 4,
+    "id": "oritech:fluxite_paint"
+  },
+  "type": "minecraft:crafting_shaped"
+}
