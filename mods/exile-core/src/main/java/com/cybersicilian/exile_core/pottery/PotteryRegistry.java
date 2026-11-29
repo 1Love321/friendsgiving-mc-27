@@ -51,9 +51,8 @@ public final class PotteryRegistry {
     public static final TagKey<Item> CLAY = itemTag("pottery/clay");
     /** Client hint: items a sneak-use lays in a pit kiln (the server checks the firing table). */
     public static final TagKey<Item> FIRABLE = itemTag("pottery/firable");
+    /** What makes a fire catch (a pit kiln needs at least one); also fuel by the fuel table. */
     public static final TagKey<Item> KINDLING = itemTag("pottery/kiln_kindling");
-    public static final TagKey<Item> STICKS = itemTag("pottery/kiln_sticks");
-    public static final TagKey<Item> KILN_FUEL = itemTag("pottery/kiln_fuel");
     public static final TagKey<Item> IGNITERS = itemTag("pottery/igniters");
     /** Block items a crock or jar still takes (seeds, string, redstone): loose goods, not placeable blocks. */
     public static final TagKey<Item> LOOSE_ITEMS = itemTag("storage/loose_items");

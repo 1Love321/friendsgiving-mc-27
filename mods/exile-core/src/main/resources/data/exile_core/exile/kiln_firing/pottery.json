@@ -1,11 +1,12 @@
 {
-  "_comment": "Pit kiln firing (By hand tab). ticks: how long the pieces need; a kiln burns as long as its slowest piece (16000 is most of a day).",
+  "_comment": "Pit kiln firing (By hand tab). ticks: how long the pieces need; a kiln burns as long as its slowest piece (16000 is most of a day). energy: the fuel energy the kiln must hold before it will light (burn ticks: stick 100, log 300, charcoal 1600); the kiln needs its hungriest piece's. Rows without it use the fuel table's kiln default (exile/fuel/fuel.json, 1600).",
   "entries": [
     {
       "input": "exile_core:unfired_bowl",
       "result": "minecraft:bowl",
       "count": 1,
-      "ticks": 12000
+      "ticks": 12000,
+      "energy": 1200
     },
     {
       "input": "exile_core:unfired_cooking_pot",
@@ -29,7 +30,8 @@
       "input": "exile_core:unfired_crucible",
       "result": "exile_core:crucible",
       "count": 1,
-      "ticks": 16000
+      "ticks": 16000,
+      "energy": 2400
     },
     {
       "input": "exile_core:unfired_clay_cauldron",
@@ -41,13 +43,15 @@
       "input": "exile_core:unfired_flower_pot",
       "result": "minecraft:flower_pot",
       "count": 1,
-      "ticks": 12000
+      "ticks": 12000,
+      "energy": 1200
     },
     {
       "input": "exile_core:unfired_roof_shingles",
       "result": "exile_core:roof_shingles",
       "count": 1,
-      "ticks": 12000
+      "ticks": 12000,
+      "energy": 1200
     },
     {
       "input": "exile_core:unfired_pick_head_mould",
@@ -77,13 +81,15 @@
       "input": "exile_core:unfired_bricks",
       "result": "minecraft:brick",
       "count": 4,
-      "ticks": 16000
+      "ticks": 16000,
+      "energy": 2000
     },
     {
       "input": "minecraft:clay",
       "result": "minecraft:terracotta",
       "count": 1,
-      "ticks": 16000
+      "ticks": 16000,
+      "energy": 2000
     }
   ]
 }
