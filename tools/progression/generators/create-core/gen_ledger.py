@@ -93,8 +93,8 @@ for i,n,a,g in [('shaft','Shaft',0,'Andesite alloy'),('cogwheel','Cogwheel',0,'S
 C('create:wrench',0,'Engineering 1; copper ingots and a cogwheel',name='Wrench',change='recipe',mech='datapack',**ENG,notes='Gold sheet became copper ingots: the wrench is the first tool of Create and of wiring (Act 1 plan)')
 # Act 1 kinetics and machines (iron, zinc, brass, redstone)
 for i,n,a,g in [('clutch','Clutch',1,'Redstone'),('gearshift','Gearshift',1,'Redstone'),('encased_chain_drive','',1,'Iron or zinc nuggets'),('adjustable_chain_gearshift','',1,'Electron tube'),
-  ('gantry_carriage','',1,'Andesite casing'),('gantry_shaft','',1,'Redstone'),('sticker','Sticker',1,'Redstone and slime'),('sticky_mechanical_piston','',1,'Slime'),('cart_assembler','Cart Assembler',1,'Redstone'),
-  ('minecart_coupling','',1,'Iron sheet'),('controller_rail','Controller Rail',2,'Gold'),('rope_pulley','Rope Pulley',1,'Iron sheet and wool'),('pulley_magnet','',1,'Part of the pulley'),('rope','',1,'Part of the pulley'),
+  ('gantry_carriage','',1,'Andesite casing'),('gantry_shaft','',1,'Redstone'),('sticker','Sticker',1,'Redstone and slime'),('sticky_mechanical_piston','',1,'Slime'),
+  ('rope_pulley','Rope Pulley',1,'Iron sheet and wool'),('pulley_magnet','',1,'Part of the pulley'),('rope','',1,'Part of the pulley'),
   ('elevator_pulley','Elevator Pulley',1,'Brass casing and iron'),('elevator_contact','',1,'Placed with the elevator'),('mechanical_press','Mechanical Press',1,'Iron block'),('whisk','Whisk',1,'Iron sheet'),('mechanical_mixer','Mechanical Mixer',1,'Whisk'),
   ('propeller','Propeller',1,'Iron sheet'),('encased_fan','Encased Fan',1,'Propeller'),('mechanical_saw','Mechanical Saw',1,'Iron'),('mechanical_drill','Mechanical Drill',1,'Iron'),('mechanical_harvester','Mechanical Harvester',1,'Iron sheet'),
   ('mechanical_plough','Mechanical Plough',1,'Iron sheet'),('mechanical_roller','Mechanical Roller',1,'Crushing wheel'),('brass_hand','Brass Hand',1,'Brass sheet'),('deployer','Deployer',1,'Brass hand, electron tube'),
@@ -109,13 +109,16 @@ for i,n,a,g in [('clutch','Clutch',1,'Redstone'),('gearshift','Gearshift',1,'Red
   ('content_observer','Smart Observer',1,'Observer (wiring may replace observers)'),('stockpile_switch','Threshold Switch',1,'Comparator (wiring may replace comparators)'),('contraption_controls','',1,'Electron tube'),
   ('metal_bracket','',1,'Iron'),('metal_girder','Metal Girder',1,'Iron sheet'),('metal_girder_encased_shaft','',1,'Girder'),('copycat_panel','Copycat Panel',1,'Zinc'),('copycat_step','Copycat Step',1,'Zinc'),('copycat_base','',1,'Internal'),('copycat_bars','',1,'Internal'),
   ('schematicannon','Schematicannon',1,'Dispenser and iron block'),('peculiar_bell','Peculiar Bell',1,'Brass'),('placard','Placard',1,'Brass sheet'),('track','Train Track',1,'Iron and zinc nuggets on sleepers (useful with trains, Act 4)'),('incomplete_track','',1,'Sequenced assembly'),
-  ('minecart_contraption','',1,'Cart assembler'),('chest_minecart_contraption','',1,'Cart assembler'),('furnace_minecart_contraption','',1,'Cart assembler'),
   ('weighted_ejector','Weighted Ejector',2,'Gold sheet'),('mechanical_arm','Mechanical Arm',2,'Precision mechanism'),('rotation_speed_controller','',2,'Precision mechanism'),('steam_engine','Steam Engine',2,'Gold sheet, copper block'),
   ('steam_whistle','Steam Whistle',2,'Gold sheet'),('steam_whistle_extension','',2,'Whistle'),('cuckoo_clock','Cuckoo Clock',2,'Clock (gold)'),('mysterious_cuckoo_clock','',2,'Clock'),('desk_bell','Desk Bell',2,'Gold sheet'),
   ('lit_blaze_burner','',1,'Flint and steel on an empty burner (decorative fire, no heat for recipes)')]:
     C('create:'+i,a,f'Engineering {LV[a]}; {g}',name=n,kind='block',**ENG)
 C('create:super_glue',1,'Engineering 5; iron sheet, slime',name='Super Glue',**ENG)
-C('create:minecart_anchor',1,'Internal cart part',kind='block')
+NO_CARTS='Design call rails (Ian, 29 Nov 2026): minecarts and rails are cut; Create trains are the rail logistics'
+for i,n in [('cart_assembler','Cart Assembler'),('minecart_coupling','Minecart Coupling'),('controller_rail','Controller Rail'),
+  ('minecart_contraption',''),('chest_minecart_contraption',''),('furnace_minecart_contraption','')]:
+    C('create:'+i,None,'',name=n,kind='block' if i in ('cart_assembler','controller_rail') else 'item',change='cut',mech='datapack',repl='mechanic:trains (Act 5)',notes=NO_CARTS); ROWS[-1]['act']='-'
+C('create:minecart_anchor',1,'',kind='block',change='hide',mech='none',notes='Internal cart part; '+NO_CARTS)
 C('create:pulse_repeater',1,'Engineering 5; brass, redstone torch',kind='block',change='hook',mech='core-hook',repl='Exile Core wiring logic gates (#22)',**ENG,notes='Redstone logic: stays until Terraria-style wiring lands, then hidden')
 for i in ('pulse_extender','pulse_timer','powered_latch','powered_toggle_latch','redstone_contact'):
     C('create:'+i,1 if i!='pulse_timer' else 3,'Engineering; redstone components',kind='block',change='hook',mech='core-hook',repl='Exile Core wiring logic gates and timers (#22)',**ENG,notes='Redstone logic: stays until wiring lands (#22)')

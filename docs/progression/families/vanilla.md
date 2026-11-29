@@ -33,7 +33,7 @@ templates belong to the gear family, so this ledger has no rows for them.
 | Act | Vanilla content that opens |
 | --- | --- |
 | 0 | Oak and birch; every stone family (stone, cobble, andesite, granite, diorite, tuff, calcite, dripstone, sandstone, deepslate, bricks); terracotta and concrete; the copper block family and its oxidation; glass, wool, carpets, beds, banners, dyes and candles; coal and copper; farming and food; furnace, smoker, campfire, chest and barrel; levers and buttons |
-| 1 | Spruce, dark oak, acacia, jungle, mangrove, cherry and bamboo (where they grow); red sandstone; mud; lush caves; coral; iron and redstone; buckets, rails and minecarts; anvil, blast furnace, lantern, chain and pistons. Structures: villages, mineshafts, dungeons, shipwrecks, ocean ruins, outposts, ruined portals |
+| 1 | Spruce, dark oak, acacia, jungle, mangrove, cherry and bamboo (where they grow); red sandstone; mud; lush caves; coral; iron and redstone; buckets; anvil, blast furnace, lantern, chain and pistons. Structures: villages, mineshafts, dungeons, shipwrecks, ocean ruins, outposts, ruined portals |
 | 2 | Gold; amethyst and tinted glass; clock, spyglass and bell; the jukebox (amethyst); totem; heart of the sea and the conduit; woodland mansions and buried treasure |
 | 3 | Lapis; prismarine (ocean monuments, elder guardians); trial chambers (breeze, wind charges); desert and jungle temples; trail ruins; goats, camels, husks |
 | 4 | The Nether through the Descent: Nether woods and stones, quartz, glowstone, obsidian, blaze, ghast and magma; the eye of ender; fortresses; strongholds |
@@ -102,9 +102,9 @@ templates belong to the gear family, so this ledger has no rows for them.
 ## Hooks needed (each written so it can become an issue)
 
 1. **Hoppers stop moving items**
-   - What: placed hoppers and hopper minecarts move nothing; the item stays an ingredient (21 recipes use it).
+   - What: placed hoppers move nothing (hopper minecarts are cut with the other carts); the item stays an ingredient (21 recipes use it).
    - Why: the design removes hoppers in favour of Create's funnels and chutes.
-   - Where: Exile Core, cancelling the hopper block entity's transfer and the hopper minecart's.
+   - Where: Exile Core, cancelling the hopper block entity's transfer.
    - Done when: a placed hopper moves nothing. #22.
 2. **Cut the crafter**
    - What: `minecraft:crafter` goes from hook to cut, its recipe removed.
@@ -359,7 +359,12 @@ their rows.
 3. **Rails and minecarts.**
    - Options: keep at Act 1 as the track Create's cart contraptions run on; or cut them for one vehicle family (Exile
      carts, then Create trains at Act 5).
-   - Applied: keep.
+   - **Decided (Ian, 29 Nov 2026): cut.** Create trains are the only rail logistics ("we can obviously have more
+     sophisticated creations down the road"). Off: vanilla rails, minecarts and cart variants; Create's cart assembler,
+     controller rail, minecart coupling and cart contraptions; Botania's spectral rail, pool minecart and mana pump;
+     Steam 'n' Rails' jukebox cart; Ender Zoology's charge carts; FramedBlocks' rail frames; Quark, Farmer's Delight
+     and Supplementaries cart recipes. Placed rails break into a nugget and mineshaft chests give nuggets where they
+     gave rails; mineshaft chest carts still generate as loot containers, and a found cart melts in the smeltery.
 4. **Ender chest.**
    - Options: Act 8 with a shulker shell; or cut it, since dimensional storage is Act 9.
    - Applied: Act 8.

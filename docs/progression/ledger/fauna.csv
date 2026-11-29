@@ -416,3 +416,4 @@ hybrid_birds,hybrid_birds:cooked_puffin,Cooked Puffin,item,0,"Hunting, fishing o
 hybrid_birds,hybrid_birds:cooked_egg,Cooked Egg,item,0,"Hunting, fishing or livestock; cooked at a campfire",,,,keep,none,,Food row in foods/hybrid_birds.json (150 kcal)
 hybrid_birds,hybrid_birds:cooked_turducken,Cooked Turducken,item,0,"Hunting, fishing or livestock; cooked at a campfire",,,,keep,none,,Food row in foods/hybrid_birds.json (1600 kcal)
 crittersandcompanions,crittersandcompanions:koi_fish,Koi Fish,item,0,"Hunting, fishing or livestock; cooked at a campfire",,,,keep,none,,Food row in foods/crittersandcompanions.json (150 kcal)
+enderzoology,enderzoology:*_charge_minecart,"Charge minecarts (concussion, confusing, ender)",item,-,Cut,,,,cut,datapack,the charge itself (thrown),Minecarts are cut (design call rails)

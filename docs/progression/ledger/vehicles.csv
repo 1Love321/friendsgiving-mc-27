@@ -95,7 +95,7 @@ railways,railways:fuel_tank,Fuel Tank,block,5,Engineering 30; sturdy sheet,exile
 railways,railways:portable_fuel_interface,Portable Fuel Interface,block,5,Engineering 30,exile:engineering_bench,engineering,30,config,config,,
 railways,mechanic:railways:realistic_trains,Trains need fuel,mechanic,5,Config realisticTrains = true,,,,config,config,,Solid fuel burns at its furnace time (Core sets it from exile/fuels); liquid fuel values come from railways_liquid_fuel data (hook: derive from exile/fuels)
 railways,railways:benchcart,Minecart with Workbench,item,-,Cut,,,,cut,datapack,exile:workbench (skill stations; no portable crafting grid),
-railways,railways:jukeboxcart,Minecart with Jukebox,item,1,A minecart and a jukebox,,,,keep,none,,
+railways,railways:jukeboxcart,Minecart with Jukebox,item,-,Cut,,,,cut,datapack,minecraft:jukebox,"Design call rails (Ian, 29 Nov 2026): minecarts and rails are cut; Create trains are the rail logistics"
 railways,railways:dev_caps/*,Developer caps,item,5,Not obtainable,,,,hide,,,Cosmetic models for the mod's developers
 railways,railways:casing_collision,Casing collision,block,5,Technical block,,,,hide,,,
 create_train_parts,create_train_parts:*,"Train Parts (steps, slides, sliding windows, bellows, crossing, pole)",block,5,Construction 30; Create casings,exile:workbench,construction,30,keep,none,,"Casing family (andesite, brass, copper, railway) matches Create's casings"

@@ -241,7 +241,7 @@ for i, n in MG.items():
       notes=(MIDEA.get(i, "") + "; recipe off, out of every loot table").lstrip("; "))
 MI = [("naga_fang", "Naga Fang", 3, "Naga (coastal cliffs)", "keep", "Venom modifier ingredient (gear family)"),
       ("bluff_rod", "Bluff Rod", 5, "Bluff (around the Monastery)", "keep", "the Sculptor's trade"),
-      ("captured_grottol", "Captured Grottol", 1, "a Grottol caught in a minecart", "keep", "its smelt-to-diamond recipes are off (diamond is Act 6)"),
+      ("captured_grottol", "Captured Grottol", 1, "Needs a minecart, which is cut", "hide", "its smelt-to-diamond recipes are off (diamond is Act 6); minecarts are cut (design call rails)"),
       ("foliaath_seed", "Foliaath Seed", 3, "Foliaath (jungle)", "keep", "plants a Foliaath guard"),
       ("glowing_jelly", "Luminous Jelly", 1, "Lantern (dark forest)", "keep", "food: food family row"),
       ("elokosa_paw_new", "Paw of the New Moon", 3, "Elokosa (jungle)", "keep", "accessory charm, moon phases"),

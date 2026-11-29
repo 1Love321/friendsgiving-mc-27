@@ -162,9 +162,9 @@ create,create:gantry_carriage,,block,1,Engineering 5; Andesite casing,exile:engi
 create,create:gantry_shaft,,block,1,Engineering 5; Redstone,exile:engineering_bench,engineering,5,keep,none,,
 create,create:sticker,Sticker,block,1,Engineering 5; Redstone and slime,exile:engineering_bench,engineering,5,keep,none,,
 create,create:sticky_mechanical_piston,,block,1,Engineering 5; Slime,exile:engineering_bench,engineering,5,keep,none,,
-create,create:cart_assembler,Cart Assembler,block,1,Engineering 5; Redstone,exile:engineering_bench,engineering,5,keep,none,,
-create,create:minecart_coupling,,block,1,Engineering 5; Iron sheet,exile:engineering_bench,engineering,5,keep,none,,
-create,create:controller_rail,Controller Rail,block,2,Engineering 10; Gold,exile:engineering_bench,engineering,10,keep,none,,
+create,create:cart_assembler,Cart Assembler,block,-,Cut,,,,cut,datapack,mechanic:trains (Act 5),"Design call rails (Ian, 29 Nov 2026): minecarts and rails are cut; Create trains are the rail logistics"
+create,create:minecart_coupling,,block,-,Cut,,,,cut,datapack,mechanic:trains (Act 5),"Design call rails (Ian, 29 Nov 2026): minecarts and rails are cut; Create trains are the rail logistics"
+create,create:controller_rail,Controller Rail,block,-,Cut,,,,cut,datapack,mechanic:trains (Act 5),"Design call rails (Ian, 29 Nov 2026): minecarts and rails are cut; Create trains are the rail logistics"
 create,create:rope_pulley,Rope Pulley,block,1,Engineering 5; Iron sheet and wool,exile:engineering_bench,engineering,5,keep,none,,
 create,create:pulley_magnet,,block,1,Engineering 5; Part of the pulley,exile:engineering_bench,engineering,5,keep,none,,
 create,create:rope,,block,1,Engineering 5; Part of the pulley,exile:engineering_bench,engineering,5,keep,none,,
@@ -234,9 +234,9 @@ create,create:peculiar_bell,Peculiar Bell,block,1,Engineering 5; Brass,exile:eng
 create,create:placard,Placard,block,1,Engineering 5; Brass sheet,exile:engineering_bench,engineering,5,keep,none,,
 create,create:track,Train Track,block,5,Engineering 30; sleepers with a cobalt nugget and an iron or zinc nugget (Act 5),exile:engineering_bench,engineering,30,gate,datapack,,R2: trains are Act 5
 create,create:incomplete_track,,block,5,Engineering 30; Sequenced assembly,exile:engineering_bench,engineering,30,keep,none,,
-create,create:minecart_contraption,,block,1,Engineering 5; Cart assembler,exile:engineering_bench,engineering,5,keep,none,,
-create,create:chest_minecart_contraption,,block,1,Engineering 5; Cart assembler,exile:engineering_bench,engineering,5,keep,none,,
-create,create:furnace_minecart_contraption,,block,1,Engineering 5; Cart assembler,exile:engineering_bench,engineering,5,keep,none,,
+create,create:minecart_contraption,,block,-,Cut,,,,cut,datapack,mechanic:trains (Act 5),"Design call rails (Ian, 29 Nov 2026): minecarts and rails are cut; Create trains are the rail logistics"
+create,create:chest_minecart_contraption,,block,-,Cut,,,,cut,datapack,mechanic:trains (Act 5),"Design call rails (Ian, 29 Nov 2026): minecarts and rails are cut; Create trains are the rail logistics"
+create,create:furnace_minecart_contraption,,block,-,Cut,,,,cut,datapack,mechanic:trains (Act 5),"Design call rails (Ian, 29 Nov 2026): minecarts and rails are cut; Create trains are the rail logistics"
 create,create:weighted_ejector,Weighted Ejector,block,2,Engineering 10; Gold sheet,exile:engineering_bench,engineering,10,keep,none,,
 create,create:mechanical_arm,Mechanical Arm,block,2,Engineering 10; Precision mechanism,exile:engineering_bench,engineering,10,keep,none,,
 create,create:rotation_speed_controller,,block,2,Engineering 10; Precision mechanism,exile:engineering_bench,engineering,10,keep,none,,
@@ -248,7 +248,7 @@ create,create:mysterious_cuckoo_clock,,block,2,Engineering 10; Clock,exile:engin
 create,create:desk_bell,Desk Bell,block,2,Engineering 10; Gold sheet,exile:engineering_bench,engineering,10,keep,none,,
 create,create:lit_blaze_burner,,block,1,"Engineering 5; Flint and steel on an empty burner (decorative fire, no heat for recipes)",exile:engineering_bench,engineering,5,keep,none,,
 create,create:super_glue,Super Glue,item,1,"Engineering 5; iron sheet, slime",exile:engineering_bench,engineering,5,keep,none,,
-create,create:minecart_anchor,,block,1,Internal cart part,,,,keep,none,,
+create,create:minecart_anchor,,block,1,Not offered,,,,hide,none,,"Internal cart part; Design call rails (Ian, 29 Nov 2026): minecarts and rails are cut; Create trains are the rail logistics"
 create,create:pulse_repeater,,block,1,"Engineering 5; brass, redstone torch",exile:engineering_bench,engineering,5,hook,core-hook,Exile Core wiring logic gates (#22),"Redstone logic: stays until Terraria-style wiring lands, then hidden"
 create,create:pulse_extender,,block,1,Engineering; redstone components,exile:engineering_bench,engineering,5,hook,core-hook,Exile Core wiring logic gates and timers (#22),Redstone logic: stays until wiring lands (#22)
 create,create:pulse_timer,,block,3,Engineering; redstone components,exile:engineering_bench,engineering,15,hook,core-hook,Exile Core wiring logic gates and timers (#22),Redstone logic: stays until wiring lands (#22)

@@ -264,7 +264,7 @@
               "function": "minecraft:set_count"
             }
           ],
-          "name": "minecraft:rail",
+          "name": "minecraft:iron_nugget",
           "quality": 1,
           "type": "minecraft:item",
           "weight": 20
@@ -281,7 +281,7 @@
               "function": "minecraft:set_count"
             }
           ],
-          "name": "minecraft:powered_rail",
+          "name": "minecraft:gold_nugget",
           "quality": 4,
           "type": "minecraft:item",
           "weight": 5
@@ -298,7 +298,7 @@
               "function": "minecraft:set_count"
             }
           ],
-          "name": "minecraft:detector_rail",
+          "name": "minecraft:iron_nugget",
           "quality": 5,
           "type": "minecraft:item",
           "weight": 5
@@ -315,7 +315,7 @@
               "function": "minecraft:set_count"
             }
           ],
-          "name": "minecraft:activator_rail",
+          "name": "minecraft:iron_nugget",
           "quality": 5,
           "type": "minecraft:item",
           "weight": 5

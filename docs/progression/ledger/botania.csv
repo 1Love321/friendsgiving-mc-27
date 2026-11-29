@@ -77,7 +77,7 @@ botania,botania:tiny_planet,Tiny Planet,item,3,"livingrock, stone, mana pearl",,
 botania,botania:tiny_planet_block,Tiny Planet block,block,3,a tiny planet,,,,keep,datapack,,
 botania,botania:abstruse_platform,Abstruse Platform,block,3,framed livingwood and a mana pearl,,construction,15,keep,datapack,,
 botania,botania:spectral_platform,Spectral Platform,block,6,framed dreamwood and pixie dust,,construction,38,keep,datapack,,
-botania,botania:spectral_rail,Spectral Rail,block,6,a rail and a spectral platform,,,,keep,datapack,,
+botania,botania:spectral_rail,Spectral Rail,block,-,Cut,,,,cut,datapack,"create:track (Create trains, Act 5)","Design call rails (Ian, 29 Nov 2026): minecarts and rails are cut; Create trains are the rail logistics"
 botania,botania:water_bowl,Bowl of Water,item,0,a bowl dipped in water,,,,keep,none,,
 botania,botania:infrangible_platform,Infrangible Platform,block,3,-,,,,hide,datapack,,Creative only
 botania,botania:fake_air,Fake air (technical),block,0,-,,,,hide,datapack,,Technical
@@ -102,8 +102,8 @@ botania,botania:mana_pool,Mana Pool,block,3,livingrock and Resonium (Act 3),exil
 botania,botania:*diluted_mana_pool,Diluted Mana Pool,block,3,livingrock slabs and Resonium,,arcana,15,recipe,datapack,,
 botania,botania:*fabulous_mana_pool,Fabulous Mana Pool,block,6,shimmerrock or bifrost (Act 6),,arcana,38,keep,datapack,,"Same pool, rainbow look"
 botania,botania:*creative_mana_pool,Creative mana pools,block,0,-,,,,hide,datapack,,Creative only
-botania,botania:mana_pool_minecart,Minecart with Mana Pool,item,3,a mana pool and a minecart,,,,keep,datapack,,
-botania,botania:mana_pump,Mana Pump,block,4,"livingrock, manasteel",,,,keep,datapack,,Fills and empties a pool minecart
+botania,botania:mana_pool_minecart,Minecart with Mana Pool,item,-,Cut,,,,cut,datapack,botania:mana_spreader (bursts move mana),"Design call rails (Ian, 29 Nov 2026): minecarts and rails are cut; Create trains are the rail logistics"
+botania,botania:mana_pump,Mana Pump,block,-,Cut,,,,cut,datapack,botania:mana_spreader (bursts move mana),"Only fills and empties pool minecarts. Design call rails (Ian, 29 Nov 2026): minecarts and rails are cut; Create trains are the rail logistics"
 botania,botania:*mana_spreader,Mana spreaders (and wool-covered ones),block,3,"livingwood, copper, petal, Resonium (Act 3)",exile:arcana_bench,arcana,15,recipe,datapack,,The one wireless Resonance carrier
 botania,botania:*pulse_mana_spreader,Pulse Mana Spreader,block,3,a mana spreader and redstone,,arcana,15,keep,datapack,,
 botania,botania:*elven_mana_spreader,Elven Mana Spreader,block,6,dreamwood and elementium,,arcana,38,keep,datapack,,
@@ -406,7 +406,7 @@ botania,mob:botania:pink_wither,Pink Wither,mob,8,The Pinkinator on a Wither,,,,
 botania,mob:botania:mana_burst,mana_burst (entity),mob,3,its item,,,,keep,none,,
 botania,mob:botania:thrown_item,thrown_item (entity),mob,3,its item,,,,keep,none,,
 botania,mob:botania:manastorm_epicenter,manastorm_epicenter (entity),mob,8,its item,,,,keep,none,,
-botania,mob:botania:mana_pool_minecart,mana_pool_minecart (entity),mob,3,its item,,,,keep,none,,
+botania,mob:botania:mana_pool_minecart,mana_pool_minecart (entity),mob,3,Its item is cut,,,,hide,none,,
 botania,mob:botania:ender_essence_flask,ender_essence_flask (entity),mob,8,its item,,,,keep,none,,
 botania,mob:botania:diluted_ender_essence_cloud,diluted_ender_essence_cloud (entity),mob,8,its item,,,,keep,none,,
 botania,mob:botania:pure_ender_essence_cloud,pure_ender_essence_cloud (entity),mob,8,its item,,,,keep,none,,

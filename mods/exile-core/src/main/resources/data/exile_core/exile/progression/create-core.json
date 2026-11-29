@@ -874,11 +874,8 @@
     },
     {
       "id": "create:cart_assembler",
-      "act": 1,
-      "change": "keep",
-      "skill": "engineering",
-      "level": 5,
-      "station": "exile:engineering_bench"
+      "act": -1,
+      "change": "cut"
     },
     {
       "id": "create:chain_conveyor",
@@ -906,11 +903,8 @@
     },
     {
       "id": "create:chest_minecart_contraption",
-      "act": 1,
-      "change": "keep",
-      "skill": "engineering",
-      "level": 5,
-      "station": "exile:engineering_bench"
+      "act": -1,
+      "change": "cut"
     },
     {
       "id": "create:chocolate",
@@ -1028,11 +1022,8 @@
     },
     {
       "id": "create:controller_rail",
-      "act": 2,
-      "change": "keep",
-      "skill": "engineering",
-      "level": 10,
-      "station": "exile:engineering_bench"
+      "act": -1,
+      "change": "cut"
     },
     {
       "id": "create:controls",
@@ -2700,11 +2691,8 @@
     },
     {
       "id": "create:furnace_minecart_contraption",
-      "act": 1,
-      "change": "keep",
-      "skill": "engineering",
-      "level": 5,
-      "station": "exile:engineering_bench"
+      "act": -1,
+      "change": "cut"
     },
     {
       "id": "create:gantry_carriage",
@@ -3634,23 +3622,17 @@
     {
       "id": "create:minecart_anchor",
       "act": 1,
-      "change": "keep"
+      "change": "hide"
     },
     {
       "id": "create:minecart_contraption",
-      "act": 1,
-      "change": "keep",
-      "skill": "engineering",
-      "level": 5,
-      "station": "exile:engineering_bench"
+      "act": -1,
+      "change": "cut"
     },
     {
       "id": "create:minecart_coupling",
-      "act": 1,
-      "change": "keep",
-      "skill": "engineering",
-      "level": 5,
-      "station": "exile:engineering_bench"
+      "act": -1,
+      "change": "cut"
     },
     {
       "id": "create:mysterious_cuckoo_clock",

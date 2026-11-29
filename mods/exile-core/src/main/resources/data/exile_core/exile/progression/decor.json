@@ -71605,11 +71605,8 @@
     },
     {
       "id": "framedblocks:framed_activator_rail_slope",
-      "act": 1,
-      "change": "gate",
-      "skill": "construction",
-      "level": 5,
-      "station": "exile:carpentry_bench"
+      "act": -1,
+      "change": "cut"
     },
     {
       "id": "framedblocks:framed_adj_double_copycat_panel",
@@ -71866,11 +71863,8 @@
     },
     {
       "id": "framedblocks:framed_detector_rail_slope",
-      "act": 1,
-      "change": "gate",
-      "skill": "construction",
-      "level": 5,
-      "station": "exile:carpentry_bench"
+      "act": -1,
+      "change": "cut"
     },
     {
       "id": "framedblocks:framed_divided_panel_horizontal",
@@ -72202,67 +72196,43 @@
     },
     {
       "id": "framedblocks:framed_fancy_activator_rail",
-      "act": 1,
-      "change": "gate",
-      "skill": "construction",
-      "level": 5,
-      "station": "exile:carpentry_bench"
+      "act": -1,
+      "change": "cut"
     },
     {
       "id": "framedblocks:framed_fancy_activator_rail_slope",
-      "act": 1,
-      "change": "gate",
-      "skill": "construction",
-      "level": 5,
-      "station": "exile:carpentry_bench"
+      "act": -1,
+      "change": "cut"
     },
     {
       "id": "framedblocks:framed_fancy_detector_rail",
-      "act": 1,
-      "change": "gate",
-      "skill": "construction",
-      "level": 5,
-      "station": "exile:carpentry_bench"
+      "act": -1,
+      "change": "cut"
     },
     {
       "id": "framedblocks:framed_fancy_detector_rail_slope",
-      "act": 1,
-      "change": "gate",
-      "skill": "construction",
-      "level": 5,
-      "station": "exile:carpentry_bench"
+      "act": -1,
+      "change": "cut"
     },
     {
       "id": "framedblocks:framed_fancy_powered_rail",
-      "act": 1,
-      "change": "gate",
-      "skill": "construction",
-      "level": 5,
-      "station": "exile:carpentry_bench"
+      "act": -1,
+      "change": "cut"
     },
     {
       "id": "framedblocks:framed_fancy_powered_rail_slope",
-      "act": 1,
-      "change": "gate",
-      "skill": "construction",
-      "level": 5,
-      "station": "exile:carpentry_bench"
+      "act": -1,
+      "change": "cut"
     },
     {
       "id": "framedblocks:framed_fancy_rail",
-      "act": 1,
-      "change": "gate",
-      "skill": "construction",
-      "level": 5,
-      "station": "exile:carpentry_bench"
+      "act": -1,
+      "change": "cut"
     },
     {
       "id": "framedblocks:framed_fancy_rail_slope",
-      "act": 1,
-      "change": "gate",
-      "skill": "construction",
-      "level": 5,
-      "station": "exile:carpentry_bench"
+      "act": -1,
+      "change": "cut"
     },
     {
       "id": "framedblocks:framed_fence",
@@ -72871,11 +72841,8 @@
     },
     {
       "id": "framedblocks:framed_powered_rail_slope",
-      "act": 1,
-      "change": "gate",
-      "skill": "construction",
-      "level": 5,
-      "station": "exile:carpentry_bench"
+      "act": -1,
+      "change": "cut"
     },
     {
       "id": "framedblocks:framed_pressure_plate",
@@ -72919,11 +72886,8 @@
     },
     {
       "id": "framedblocks:framed_rail_slope",
-      "act": 1,
-      "change": "gate",
-      "skill": "construction",
-      "level": 5,
-      "station": "exile:carpentry_bench"
+      "act": -1,
+      "change": "cut"
     },
     {
       "id": "framedblocks:framed_redstone_block",
