@@ -121,6 +121,11 @@ dependencies {
     // viewer. Optional: only compat/emi names its classes, and EMI finds the plugin by its @EmiEntrypoint.
     compileOnly 'maven.modrinth:fRiHVvU7:5sIPA1To'
     localRuntime 'maven.modrinth:fRiHVvU7:5sIPA1To'
+    // In the dev run only with -PwithRamps (runs RecipeRackGameTest's ramp case, #398): Exile Ramps' jar, built first
+    // with `./gradlew :exile-ramps:jar`. Core never compiles against Ramps; the rack reads its recipe like any other.
+    if (project.hasProperty('withRamps')) {
+        localRuntime fileTree(dir: '../exile-ramps/build/libs', include: 'exile_ramps-*.jar', exclude: '*-sources.jar')
+    }
     // Iron's Spells 3.16.4 and Iron's Lib 2.4.0, matching pack/mods/*.pw.toml.
     // Only compat/client/IronsSpellbooksCompat names Iron's API, behind its loaded-mod guard.
     compileOnly 'maven.modrinth:s4OWxYQQ:Gzh2DpBL'
