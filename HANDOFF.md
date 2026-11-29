@@ -63,6 +63,8 @@ Prior work and decisions also sit in Ian's Engineering Journal (Composite), jour
 
 **Last updated:** 2026-11-29, by the issue sweep (claude-code). `user/Ian` builds on Ian's Mac (`./gradlew --offline :exile-core:build :exile-tinkers:build`). The GameTest servers run headless: `:exile-core:runGameTestServer` passes everything except `everyvarianthasitsmembersandtags` (#90: `exile_wilderness` is not on Exile Core's test runtime), and `:exile-tinkers:runGameTestServer` passes all of its tests. GameTests now cover roped stockpiles (`storage/StockpileGameTest`), Act 0 fire and the kiln (`fire/FireGameTest`), the one-handle merge (`OneHandleGameTest`) and hammerstone wear (`HammerWearGameTest`). What needs a game client is in Triage's Blocked lane: one client slot on the Mac, never while Ian is playing.
 
+EMI (#254, 2026-11-29): every hands-on process has a page, and things built in the world open on a guide. All of them were opened in a dev client by the Exile Lens tour `tours/emi.json` and checked by eye: they fit and wrap at GUI scale 3. Still open is #252: a joined client, `/reload`, and JEI-only mods in the pack client.
+
 Each feature area's state, as its agents left it, is in [docs/handoff/feature-state.md](docs/handoff/feature-state.md). Settled decisions are in [docs/decisions.md](docs/decisions.md). Open PRs and their owners are in Deltas and on GitHub.
 
 ## Triage
@@ -99,6 +101,7 @@ Blocked (the one client slot; never while Ian is playing):
 - #164 medium — Act 0 by hand in a dev world, loose stone to copper pick.
 - #372 small — Exile Core's makeup tooltip in a dev client ("Elements: Fe C", Shift for names).
 - #179 small, #178 medium, #150 small — Immersive Portals and Sable client checks (owned by the Foundry Descent thread).
+- #252 small — EMI in the pack client: a second player joining sees the same pages (ViewerTables), `/reload` refreshes them, and JEI-only mods (Create, Apotheosis, Iron's Spells, Chipped) show. Every page's fit was checked in a dev client by `tours/emi.json` (#254).
 
 ## Set up/run/test/deploy
 
@@ -147,6 +150,7 @@ the pack ships as a packwiz export (`cd pack && packwiz modrinth export`). Serve
 
 ### Other open work
 
+- EMI: [#252](https://github.com/cybersicilian/friendsgiving-mc-27/issues/252) joined-client and JEI check in the pack client; [#253](https://github.com/cybersicilian/friendsgiving-mc-27/issues/253) pages for the remaining verbs (salts, grinding, buying an inlay). Add a guide (`assets/<ns>/exile_guides/`) with each new thing built in the world.
 - Roped stockpiles, after #228: [#269](https://github.com/cybersicilian/friendsgiving-mc-27/issues/269) client pile mirror and held rope; [#270](https://github.com/cybersicilian/friendsgiving-mc-27/issues/270) recipe rack crafts from stockpiles; [#271](https://github.com/cybersicilian/friendsgiving-mc-27/issues/271) art; [#272](https://github.com/cybersicilian/friendsgiving-mc-27/issues/272) client look check; [#273](https://github.com/cybersicilian/friendsgiving-mc-27/issues/273) non-rectangular cordons (deferred).
 - [#277](https://github.com/cybersicilian/friendsgiving-mc-27/issues/277): ghost icons for Oritech and the rest of the pack (Tinkers done in #226).
 
@@ -231,6 +235,7 @@ the pack ships as a packwiz export (`cd pack && packwiz modrinth export`). Serve
 - `tools/pack-audit/keeps_state.py` skips any path containing `.claude`, so it reports "All 0 block entities" when run from an agent worktree. Copy `mods/*/src/main/java` and the script out of the worktree to get a real result.
 - Stockpiles: only axis-aligned rectangles form. A pile added by using a block on a block flickers on the client until the server corrects it. The rope a player is holding is lost on restart (#269). Rectangles only is deliberate for now (#273).
 
+- EMI pages: EMI clips any recipe taller than its window (about 185 GUI px at GUI scale 3 in a 960 px window), so pages size themselves from their measured text and guides split at 160. To look at every page: `caffeinate -d ./gradlew :exile-tinkers:runClient -PlensTour=emi`, which writes shots to `mods/exile-tinkers/run/screenshots/`. In a dev run set `dev-mode: false` in `run/config/emi.css`, or EMI's untranslated-tag warnings cover the screen. Tinkers' own EMI plugin fails in that dev client only, because it needs JEI.
 - A new block entity must implement `KeepsState` (listing any contents it spills in `spilledKeys`) or be `@KeepsState.Exempt`; `tools/pack-audit/keeps_state.py` fails otherwise.
 - `tools/pack-audit/keeps_state.py` skips any path with a `.claude` part, so run from an agent worktree under `.claude/worktrees/` it scans nothing and reports "All 0 block entities"; run it from a checkout elsewhere for a real result.
 - Campfires carry a `burn` property (`CampfireStage`), and Exile Core overrides `minecraft:blockstates/campfire.json`; a resource pack that replaces the campfire blockstate hides the stages. Soul campfires get the property too but keep vanilla's models (their light still dims by stage, capped at 10).
@@ -257,6 +262,7 @@ the pack ships as a packwiz export (`cd pack && packwiz modrinth export`). Serve
 Settled decisions are in [docs/decisions.md](docs/decisions.md). Recent ones:
 
 - **The Chemist's Chart is a star chart, and every item has a makeup (Ian, 2026-11-29).** Acts are rings around the fallen star, families are sectors, and every item lists its elements on the wiki and in its tooltip. Minecraft's fantasy substances fold into the six Starfall elements by job (redstone Fulgurium, blaze Pyrrhium, soul and sculk Resonium, slime Tensium, glow and prismarine Prismium, the End Nullium), so no seventh element; new squares are real elements only.
+- **EMI explains the world** (2026-11-29, #254). Every hands-on process has an EMI category drawn on the Ledger's paper with real block textures (`exile_core/compat/emi`, `ExileEmi.Page`). Crafting recipes are filed by station (By Hand, Crafting Stump) instead of EMI's Crafting table. Things built in the world (pit kiln, charcoal pile, campfire, bow drill, stockpile) get a **guide** as their category's first page: data in `assets/<ns>/exile_guides/*.json`, words in lang, split into parts that fit EMI's window (`GuidePages`). Pages measure their wrapped text and size themselves. Server data tables reach joining clients through `viewer/ViewerTables`. JEI joins the pack, reversing the earlier "EMI only" call, because Create, its addons, Apotheosis, Iron's Spells and about 30 more mods register only with JEI; EMI hides JEI's own UI. New hands-on systems ship their EMI page, and a guide when they are built in the world.
 - **GameTests stand in for client playtests wherever a rule can be checked headlessly** (2026-11-29, issue sweep). A survival `FakePlayer` drives the real `ServerPlayerGameMode.useItemOn` and `destroyBlock` paths, so the event handlers and block code run as they do for a player. Only the look (models, particles, light, HUD) waits for the client slot. Each test was checked with a negative control.
 - **Stockpiles stay axis-aligned rectangles** (#273, deferred). The box volume keeps every consumer simple. If L-shaped yards are wanted, the first step is collinear mid-side posts.
 - **The Ledger reads the purse's synced client state** (#217), not a second copy in `LedgerView`, so it is live while the book is open.

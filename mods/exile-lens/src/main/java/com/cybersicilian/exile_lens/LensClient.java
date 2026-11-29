@@ -30,6 +30,7 @@ import net.minecraft.world.level.WorldDataConfiguration;
 import net.minecraft.world.level.levelgen.WorldOptions;
 import net.minecraft.world.level.levelgen.presets.WorldPresets;
 import net.neoforged.bus.api.SubscribeEvent;
+import net.neoforged.fml.ModList;
 import net.neoforged.neoforge.client.event.ClientTickEvent;
 import net.neoforged.neoforge.client.event.RegisterClientCommandsEvent;
 
@@ -49,7 +50,8 @@ import java.util.UUID;
  * screenshot with the HUD hidden. A "survey" block expands into stops on rings around (0, 0).
  *
  * Tours run in spectator mode (set it in setup) so the camera never falls or stands in grass. A command
- * "@biome <id>" flies to the nearest biome of that id. A stop may give "phases" instead of "commands".
+ * "@biome <id>" flies to the nearest biome of that id; "@emi category|recipe <id>" opens an EMI recipe page
+ * (LensEmi) and "@close" closes it. A stop may give "phases" instead of "commands".
  *
  * In game: /lens tour <name>. Unattended: -Dexile.lens.autotour=<name> makes a fresh world from the title screen,
  * runs the tour, writes screenshots/lens-<name>.txt (one line per shot: file, position, biome) and quits.
@@ -309,6 +311,17 @@ final class LensClient {
         }
         if (c.startsWith("@biome ")) {
             gotoBiome(mc, c.substring("@biome ".length()).trim());
+            return;
+        }
+        if (c.startsWith("@emi ")) {
+            // "@emi category <id>" / "@emi recipe <id>": a recipe page instead of a view (LensEmi)
+            String[] a = c.substring("@emi ".length()).trim().split("\\s+");
+            if (a.length == 2 && ModList.get().isLoaded("emi")) LensEmi.open(a[0], a[1]);
+            else ExileLens.LOGGER.warn("Exile Lens: can't run '{}' (EMI missing or bad step)", c);
+            return;
+        }
+        if (c.equals("@close")) {
+            mc.setScreen(null);
             return;
         }
         mc.player.connection.sendCommand(c);
