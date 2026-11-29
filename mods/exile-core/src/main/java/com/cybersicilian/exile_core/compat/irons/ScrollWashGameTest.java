@@ -23,11 +23,13 @@ import net.minecraft.world.item.Items;
 import net.minecraft.world.phys.BlockHitResult;
 import net.minecraft.world.phys.Vec3;
 import net.neoforged.neoforge.common.util.FakePlayerFactory;
-import net.neoforged.neoforge.gametest.GameTestHolder;
 import net.neoforged.neoforge.gametest.PrefixGameTestTemplate;
 
-/** Scroll recycling lives in the pack's one cauldron (#216): plain water washes a scroll back to its rarity's ink. */
-@GameTestHolder(ExileCore.MODID)
+/**
+ * Scroll recycling lives in the pack's one cauldron (#216): plain water washes a scroll back to its rarity's ink.
+ * Registered only by {@code IronsResonance.tests}, when Iron's is loaded: no {@code @GameTestHolder}, because NeoForge
+ * loads every holder class it finds and this one can't load without Iron's (as Weather2GameTest, #508).
+ */
 @PrefixGameTestTemplate(false)
 public final class ScrollWashGameTest {
     private ScrollWashGameTest() {}
@@ -45,7 +47,7 @@ public final class ScrollWashGameTest {
         };
     }
 
-    @GameTest(template = "empty")
+    @GameTest(template = "empty", templateNamespace = ExileCore.MODID)
     public static void aScrollWashesToTheInkOfItsRarity(GameTestHelper helper) {
         AbstractSpell fireball = SpellRegistry.FIREBALL_SPELL.get();
         for (int lvl : new int[] {1, fireball.getMaxLevel()}) {
@@ -59,7 +61,7 @@ public final class ScrollWashGameTest {
         helper.succeed();
     }
 
-    @GameTest(template = "empty")
+    @GameTest(template = "empty", templateNamespace = ExileCore.MODID)
     public static void theCauldronOfPlainWaterTakesTheScroll(GameTestHelper helper) {
         BlockPos rel = new BlockPos(1, 2, 1), at = helper.absolutePos(rel);
         helper.setBlock(rel, AlchemyRegistry.CAULDRON.get());
