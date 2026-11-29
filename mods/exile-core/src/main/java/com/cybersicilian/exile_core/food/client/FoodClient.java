@@ -2,6 +2,7 @@ package com.cybersicilian.exile_core.food.client;
 
 import com.cybersicilian.exile.rules.Spoilage;
 import com.cybersicilian.exile_core.ExileCore;
+import com.cybersicilian.exile_core.food.Beverages;
 import com.cybersicilian.exile_core.food.ExileFood;
 import com.cybersicilian.exile_core.food.FoodStamp;
 import com.cybersicilian.exile_core.food.FoodStacks;
@@ -16,6 +17,8 @@ import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.player.Player;
 import net.neoforged.bus.api.IEventBus;
 import net.neoforged.neoforge.client.event.RegisterGuiLayersEvent;
+import net.neoforged.neoforge.client.extensions.common.IClientFluidTypeExtensions;
+import net.neoforged.neoforge.client.extensions.common.RegisterClientExtensionsEvent;
 import net.neoforged.neoforge.client.gui.VanillaGuiLayers;
 import net.neoforged.neoforge.common.NeoForge;
 import net.neoforged.neoforge.event.entity.player.ItemTooltipEvent;
@@ -34,6 +37,21 @@ public final class FoodClient {
     public static void init(IEventBus modBus) {
         modBus.addListener((RegisterGuiLayersEvent e) -> e.replaceLayer(VanillaGuiLayers.FOOD_LEVEL, FoodClient::renderCalories));
         NeoForge.EVENT_BUS.addListener(ItemTooltipEvent.class, FoodClient::onTooltip);
+        modBus.addListener(FoodClient::drinkFluids);
+    }
+
+    static final ResourceLocation WATER_STILL = ResourceLocation.withDefaultNamespace("block/water_still");
+    static final ResourceLocation WATER_FLOW = ResourceLocation.withDefaultNamespace("block/water_flow");
+
+    /** Exile Core's drink fluids draw as tinted water in tanks, pipes and basins. */
+    static void drinkFluids(RegisterClientExtensionsEvent e) {
+        for (Beverages.DrinkFluid f : Beverages.FLUIDS) {
+            e.registerFluidType(new IClientFluidTypeExtensions() {
+                @Override public ResourceLocation getStillTexture() { return WATER_STILL; }
+                @Override public ResourceLocation getFlowingTexture() { return WATER_FLOW; }
+                @Override public int getTintColor() { return f.tint(); }
+            }, f.type().get());
+        }
     }
 
     static void onTooltip(ItemTooltipEvent event) {
