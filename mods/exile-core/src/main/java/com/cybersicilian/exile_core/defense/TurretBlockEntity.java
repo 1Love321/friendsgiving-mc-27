@@ -126,6 +126,22 @@ public final class TurretBlockEntity extends BlockEntity {
         net.minecraft.world.Containers.dropItemStack(level, pos.getX() + 0.5, pos.getY() + 1, pos.getZ() + 0.5, round);
     }
 
+    /** What the turret sees now, for a failing test's message. */
+    static String explain(ServerLevel level, BlockPos pos) {
+        Launcher launcher = level.getBlockEntity(pos) instanceof TurretBlockEntity be ? be.launcher() : null;
+        if (launcher == null) return "no turret block entity";
+        Vec3 muzzle = launcher.muzzle(level, pos);
+        if (muzzle == null) return "no muzzle";
+        List<Mob> mobs = level.getEntitiesOfClass(Mob.class, AABB.ofSize(muzzle, 32, 32, 32), m -> m.isAlive() && m instanceof Enemy);
+        StringBuilder b = new StringBuilder("rounds=" + rounds(level, pos, launcher) + " hasRound=" + hasRound(level, pos, launcher)
+                + " muzzle=" + muzzle + " hostiles=");
+        for (Mob m : mobs) {
+            Vec3 at = m.getBoundingBox().getCenter();
+            b.append(m.getType().toShortString()).append('@').append(at).append(" sight=").append(inSight(level, muzzle, at)).append("; ");
+        }
+        return b.toString();
+    }
+
     /** Rounds the containers touching the turret hold for its launcher (the block's use shows it). */
     static int rounds(ServerLevel level, BlockPos pos, Launcher launcher) {
         int n = 0;

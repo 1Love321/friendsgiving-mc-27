@@ -25,12 +25,24 @@ public final class LandmarkPiece extends StructurePiece {
     final String founder;
     final String keeper;
 
-    LandmarkPiece(LandmarkKind kind, BlockPos origin, long seed) {
-        this(kind, origin, seed, null);
+    /**
+     * Titles a landmark from where it stands (its region, peak or river; world/places), or returns null to keep its
+     * kind's own titles. Given the kind's id, the origin, the landmark's own culture name and a seeded draw.
+     */
+    public interface Siting {
+        String title(String kind, BlockPos origin, String ownName, long draw);
     }
 
-    /** With a fixed facing (the build command); null draws one from the seed, as generation does. */
+    LandmarkPiece(LandmarkKind kind, BlockPos origin, long seed) {
+        this(kind, origin, seed, null, null);
+    }
+
     LandmarkPiece(LandmarkKind kind, BlockPos origin, long seed, Direction fixed) {
+        this(kind, origin, seed, fixed, null);
+    }
+
+    /** With a fixed facing (the build command; null draws one from the seed, as generation does) and a siting. */
+    LandmarkPiece(LandmarkKind kind, BlockPos origin, long seed, Direction fixed, Siting siting) {
         super(Landmarks.PIECE.get(), 0, kind.box(origin));
         this.kind = kind;
         this.origin = origin;
@@ -39,7 +51,11 @@ public final class LandmarkPiece extends StructurePiece {
         Direction drawn = Direction.Plane.HORIZONTAL.getRandomDirection(rnd);
         this.facing = fixed == null ? drawn : fixed;
         String place = LandmarkNames.name(kind.culture, rnd);
-        this.name = String.format(kind.titles.get(rnd.nextInt(kind.titles.size())), place);
+        String own = String.format(kind.titles.get(rnd.nextInt(kind.titles.size())), place);
+        // Announced landmarks take their title from their site when it has one; the draw order stays the same, so
+        // founder and keeper don't change with it.
+        String sited = siting == null || !kind.announce ? null : siting.title(kind.id, origin, place, seed ^ 0x517EL);
+        this.name = sited == null ? own : sited;
         this.founder = LandmarkNames.person(kind.culture, rnd);
         this.keeper = LandmarkNames.person(kind.culture, rnd);
     }

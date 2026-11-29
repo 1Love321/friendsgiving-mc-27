@@ -13,6 +13,7 @@ DIR is a content index of the mods' jars (tools/progression/index_jars.py). Writ
   - mods/exile-core/.../exile/foods/<ns>.json                calories and nutrients
   - mods/exile-core/.../exile/alchemy_ingredients/roster.json  real fauna reagents in front of the placeholders
   - mods/exile-core/.../data/<ns>/exile/bestiary/<mob>.json  a page per mob
+  - mods/exile-core/.../tags/item/vanity_only.json          hats and hoods worn only in vanity slots
   - tools/guides/critters.json                               jar and cage critters (then run gen_bug_bible.py)
 --check writes nothing and exits 1 if any output would change.
 """
@@ -20,7 +21,7 @@ import argparse, csv, fnmatch, glob, io, json, os, re, sys
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from fauna_table import (ALCHEMY, CRITTERS, DEDUPE, ENCHANTMENTS, FOODS, HIDES, ITEMS, MIDBOSSES, MOBS,  # noqa: E402
-                         OVERHAUL_ACTS, OVERHAUL_EXTRA, TINKERS)
+                         OVERHAUL_ACTS, OVERHAUL_EXTRA, TINKERS, VANITY)
 
 ROOT = os.path.abspath(os.path.join(os.path.dirname(__file__), "../../../.."))
 DP = os.path.join(ROOT, "datapacks/exile-progression/data")
@@ -31,6 +32,7 @@ OFF = {"neoforge:conditions": [{"type": "neoforge:false"}]}
 MECH = {"keep": "none", "hide": "datapack", "cut": "datapack", "hook": "core-hook", "worldgen": "datapack"}
 CHECK = False
 STALE = []
+OWNED = []  # recipe and loot files written this run (see prune and written.txt)
 
 
 def emit(path, text):
@@ -215,7 +217,8 @@ def write_recipes(idx, final):
     for rid, r in sorted(idx["recipes"].items()):
         if isinstance(r, dict) and result_id(r) in gone:
             ns, p = rid.split(":", 1)
-            emit(os.path.join(DP, ns, "recipe", p + ".json"), js(OFF))
+            OWNED.append(os.path.join(DP, ns, "recipe", p + ".json"))
+            emit(OWNED[-1], js(OFF))
             n += 1
     return n
 
@@ -242,9 +245,37 @@ def write_loot(idx, final):
         new, changed = strip_loot(t, gone)
         if changed:
             ns, p = tid.split(":", 1)
-            emit(os.path.join(DP, ns, "loot_table", p + ".json"), js(new))
+            OWNED.append(os.path.join(DP, ns, "loot_table", p + ".json"))
+            emit(OWNED[-1], js(new))
             n += 1
     return n
+
+
+MANIFEST = os.path.join(os.path.dirname(os.path.abspath(__file__)), "written.txt")
+
+
+def prune():
+    """Remove recipe and loot files an earlier run wrote that this run no longer calls for. Other families and
+    sessions write into the same mod folders, so only files listed in written.txt (this generator's own) go."""
+    before = set(open(MANIFEST).read().split()) if os.path.exists(MANIFEST) else set()
+    now = {os.path.relpath(f, ROOT) for f in OWNED}
+    gone = sorted(f for f in before - now if os.path.exists(os.path.join(ROOT, f)))
+    for f in gone:
+        if CHECK:
+            STALE.append(f + " (would be removed)")
+        else:
+            os.remove(os.path.join(ROOT, f))
+    emit(MANIFEST, "".join(f + "\n" for f in sorted(now)))
+    return len(gone)
+
+
+def write_vanity(idx):
+    """Items the vanity rows name: the gear rule keeps them out of armour slots, in vanity slots (Exile Core)."""
+    ids = sorted({i for pat, change, act, gate, rep, notes in ITEMS if gate == VANITY for i in expand(idx, pat)})
+    emit(os.path.join(CORE, "exile_core/tags/item/vanity_only.json"), js({
+        "_comment": "Fauna family: cosmetics worn only in vanity slots (tools/progression/generators/fauna).",
+        "values": [{"id": i, "required": False} for i in ids]}))
+    return len(ids)
 
 
 def write_data(idx, table, gen, sp):
@@ -312,8 +343,10 @@ def main():
     irows, final = item_rows(idx)
     write_ledger(irows + mob_rows(idx, table, gen, sp))
     nr, nl = write_recipes(idx, final), write_loot(idx, final)
+    np_, nv = prune(), write_vanity(idx)
     write_data(idx, table, gen, sp)
-    print(f"{len(table)} mobs, {len(irows)} item rows, {nr} recipes off, {nl} loot tables edited")
+    print(f"{len(table)} mobs, {len(irows)} item rows, {nr} recipes off, {nl} loot tables edited, "
+          f"{np_} stale files removed, {nv} vanity-only items")
     if STALE:
         print("stale:\n  " + "\n  ".join(STALE))
         sys.exit(1)

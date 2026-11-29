@@ -63,8 +63,9 @@ public final class Sight {
     }
 
     /**
-     * Where a commander looks from: their own eyes while they stand at the post (the view's camera is their eyes,
-     * so what they see is what they can order), else the post's eye point (tests, a player who just stepped off).
+     * Where a post sees from: the commander's own eyes while they stand at it (the view's fog is drawn from the same
+     * point, so what is uncovered is what can be ordered), else the post's eye point (tests, a player who just
+     * stepped off). The camera hanging over the town is never the viewpoint.
      */
     public static Vec3 viewpoint(Player player, BlockPos post) {
         double reach = com.cybersicilian.exile_command.post.Sessions.REACH + 1;

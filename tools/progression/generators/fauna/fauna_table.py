@@ -215,6 +215,7 @@ DEDUPE = {
 
 # Item calls: (glob or id, change, act, gate, replaced_by, notes). Later rows win.
 GEAR = "Gear rule: weapons, armour and tools come from Tinkers"
+VANITY = "Vanity only: worn in a vanity slot, shown over armour, gives nothing (exile_core:vanity_only)"
 ITEMS = [
     # catch-alls first
     ("alexsmobs:*", "keep", 0, "Dropped by its mob, or made from those drops where the mob lives", "", "Catch-all; rows below override"),
@@ -256,13 +257,14 @@ ITEMS = [
     ("alexsmobs:emu_leggings", "cut", "-", GEAR, "", ""),
     ("alexsmobs:flying_fish_boots", "cut", "-", GEAR, "", ""),
     ("alexsmobs:roadrunner_boots", "cut", "-", GEAR, "", ""),
-    ("alexsmobs:moose_headgear", "cut", "-", GEAR, "", ""),
+    ("alexsmobs:moose_headgear", "hook", 1, VANITY, "exile_core vanity slot", "Antlers as a hat"),
     ("alexsmobs:tarantula_hawk_elytra*", "cut", "-", GEAR + "; wings come from the Gale Orrery", "exile_frontier Gale Orrery wings", ""),
-    ("alexsmobs:fedora", "cut", "-", GEAR + " (armour-slot hat)", "", "Design call: could return as a Curios cosmetic"),
-    ("alexsmobs:sombrero*", "cut", "-", GEAR + " (armour-slot hat)", "", "Design call: could return as a Curios cosmetic"),
-    ("alexsmobs:novelty_hat", "cut", "-", GEAR + " (armour-slot hat)", "", "Design call: could return as a Curios cosmetic"),
-    ("alexsmobs:frontier_cap", "cut", "-", GEAR + " (armour-slot hat)", "", "Design call: could return as a Curios cosmetic"),
-    ("alexsmobs:unsettling_kimono", "cut", "-", GEAR + " (armour)", "", "Design call: could return as a Curios cosmetic"),
+    ("alexsmobs:fedora", "hook", 1, VANITY, "exile_core vanity slot", "Hat"),
+    ("alexsmobs:sombrero", "hook", 1, VANITY, "exile_core vanity slot", "Hat"),
+    ("alexsmobs:sombrero_upside_down", "hide", "-", "Not an item: a model variant", "", ""),
+    ("alexsmobs:novelty_hat", "hook", 1, VANITY, "exile_core vanity slot", "Hat"),
+    ("alexsmobs:frontier_cap", "hook", 1, VANITY, "exile_core vanity slot", "Hat"),
+    ("alexsmobs:unsettling_kimono", "hook", 1, VANITY, "exile_core vanity slot", "Robe"),
     ("alexsmobs:shield_of_the_deep*", "cut", "-", GEAR, "Tinkers shields", ""),
     ("alexsmobs:skelewag_sword*", "cut", "-", GEAR, "Tinkers swords", ""),
     ("alexsmobs:tendon_whip*", "cut", "-", GEAR, "", ""),
@@ -302,7 +304,8 @@ ITEMS = [
     ("naturalist:silverfish", "hide", "-", "Only the capture net made it", "a jar", ""),
     ("naturalist:snail", "hide", "-", "Only the capture net made it", "a jar", ""),
     # Friends&Foes
-    ("friendsandfoes:wildfire_crown*", "cut", "-", GEAR + " (helmet); the Wildfire's call is in #426", "", "Fragments leave the Wildfire's loot; trims go with the crown"),
+    ("friendsandfoes:wildfire_crown", "hook", 5, VANITY, "exile_core vanity slot", "Trophy of the Wildfire mid-boss: crafted from the fragments it drops"),
+    ("friendsandfoes:wildfire_crown_*_trim", "hide", "-", "Not an item: a trim model variant", "", ""),
     ("friendsandfoes:totem_of_freezing", "keep", 2, "The Iceologer drops it", "", "Charm: one verb (freezes attackers when you'd die)"),
     ("friendsandfoes:totem_of_illusion", "keep", 2, "The Illusioner drops it", "", "Charm: one verb (decoys when you'd die)"),
     # Ender Zoology
@@ -310,7 +313,7 @@ ITEMS = [
     # Enderman Overhaul
     ("endermanoverhaul:corrupted_blade", "cut", "-", GEAR, "Tinkers swords", ""),
     ("endermanoverhaul:corrupted_shield*", "cut", "-", GEAR, "Tinkers shields", ""),
-    ("endermanoverhaul:*_hood", "cut", "-", GEAR + " (helmet)", "", "A carved pumpkin still calms endermen"),
+    ("endermanoverhaul:*_hood", "hook", 2, VANITY, "exile_core vanity slot", "For looks only, so it does not calm endermen (a carved pumpkin does)"),
     ("endermanoverhaul:ancient_pearl", "cut", "-", "Summoning is Iron's Spells' job", "", ""),
     ("endermanoverhaul:crimson_pearl", "cut", "-", "Stat-only pearl (material roles rule)", "minecraft:ender_pearl", ""),
     ("endermanoverhaul:warped_pearl", "cut", "-", "Stat-only pearl (material roles rule)", "minecraft:ender_pearl", ""),

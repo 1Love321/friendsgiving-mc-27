@@ -503,8 +503,8 @@ minecraft,minecraft:string,String,item,0,A mob drop or gathered (Act 0),,,,keep,
 minecraft,minecraft:spider_eye,Spider Eye,item,0,A mob drop or gathered (Act 0),,,,keep,none,,
 minecraft,minecraft:gunpowder,Gunpowder,item,0,A mob drop or gathered (Act 0),,,,keep,none,,
 minecraft,minecraft:feather,Feather,item,0,A mob drop or gathered (Act 0),,,,keep,none,,
-minecraft,minecraft:leather,Leather,item,0,A mob drop or gathered (Act 0),,,,keep,none,,
-minecraft,minecraft:rabbit_hide,Rabbit Hide,item,0,A mob drop or gathered (Act 0),,,,keep,none,,
+minecraft,minecraft:leather,Leather,item,0,"Tanned by hand: a raw hide packed with two bark strips on the stump (a barked hide), dried on a drying rack",twilightforest:oak_drying_rack,tailoring,1,recipe,datapack,,"Animals drop exile_core:raw_hide where they dropped leather (Exile Tinkers' mantle:replace_item on entity loot; chest, fishing and trade leather unchanged). The hide-to-leather shortcuts (rabbit hide 2x2, Naturalist hide smelting, Alex's kangaroo hides) are cut; those hides become raw hides. Leather grades wait on Tailoring's Tanning Pits"
+minecraft,minecraft:rabbit_hide,Rabbit Hide,item,0,A mob drop or gathered (Act 0),,,,keep,none,,Four make a raw hide on the stump (exile_core:raw_hide_from_rabbit_hide)
 minecraft,minecraft:rabbit_foot,Rabbit Foot,item,0,A mob drop or gathered (Act 0),,,,keep,none,,
 minecraft,minecraft:ink_sac,Ink Sac,item,0,A mob drop or gathered (Act 0),,,,keep,none,,
 minecraft,minecraft:phantom_membrane,Phantom Membrane,item,0,A mob drop or gathered (Act 0),,,,keep,none,,
@@ -851,3 +851,4 @@ minecraft,mechanic:tag_no_mending,No Mending,mechanic,-,"minecraft:enchantment/{
 minecraft,mechanic:tag_world_preset_normal,World presets,mechanic,0,#minecraft:worldgen/world_preset/normal replaced with vanilla's five,,,,retag,datapack,,Drops Create Aeronautics' airship_ready and end_sea test presets and Bits 'n' Bobs' ponderous_planes (vehicles family)
 minecraft,minecraft:*copper_bulb,Copper Bulbs,block,-,Cut: Advanced Electricity's lamps run on FE,,,,cut,datapack,light_bulb_addon_create_crafts_and__addions:industrial_lamp,"Ian 2026-11-29: redstone runs on electricity; where Create has the machine, the vanilla one goes"
 minecraft,mechanic:exile_power,Signals need power,mechanic,1,Switches and sensors pass on only the power they are given: a charged Block of Redstone or a block holding FE,,,,hook,core-hook,exile_core power (power/),"Tag exile_core:needs_power (levers, buttons, plates, tripwire, detectors, sculk sensors, target, comparator, torch, Create's analog lever and contacts); logs/exile-power.tsv lists unsorted signal sources. Ian 2026-11-29: redstone runs on electricity; where Create has the machine, the vanilla one goes"
+minecraft,recipe:minecraft:leather,Leather from rabbit hide,recipe,-,Cut: hides are tanned on the drying rack,,,,cut,datapack,recipe:exile_core:raw_hide_from_rabbit_hide,Naturalist's 2x2 at the vanilla id

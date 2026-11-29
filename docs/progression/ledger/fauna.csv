@@ -37,13 +37,14 @@ alexsmobs,alexsmobs:centipede_leggings,Cave Centipede Leggings,item,-,"Gear rule
 alexsmobs,alexsmobs:emu_leggings,Outback Leggings,item,-,"Gear rule: weapons, armour and tools come from Tinkers",,,,cut,datapack,Tinkers armour and tools (gear family),
 alexsmobs,alexsmobs:flying_fish_boots,Flying Fish Boots,item,-,"Gear rule: weapons, armour and tools come from Tinkers",,,,cut,datapack,Tinkers armour and tools (gear family),
 alexsmobs,alexsmobs:roadrunner_boots,Roadrunner Boots,item,-,"Gear rule: weapons, armour and tools come from Tinkers",,,,cut,datapack,Tinkers armour and tools (gear family),
-alexsmobs,alexsmobs:moose_headgear,Antler Headdress,item,-,"Gear rule: weapons, armour and tools come from Tinkers",,,,cut,datapack,Tinkers armour and tools (gear family),
+alexsmobs,alexsmobs:moose_headgear,Antler Headdress,item,1,"Vanity only: worn in a vanity slot, shown over armour, gives nothing (exile_core:vanity_only)",,,,hook,core-hook,exile_core vanity slot,Antlers as a hat
 alexsmobs,alexsmobs:tarantula_hawk_elytra*,,item,-,"Gear rule: weapons, armour and tools come from Tinkers; wings come from the Gale Orrery",,,,cut,datapack,exile_frontier Gale Orrery wings,
-alexsmobs,alexsmobs:fedora,Fedora,item,-,"Gear rule: weapons, armour and tools come from Tinkers (armour-slot hat)",,,,cut,datapack,Tinkers armour and tools (gear family),Design call: could return as a Curios cosmetic
-alexsmobs,alexsmobs:sombrero*,,item,-,"Gear rule: weapons, armour and tools come from Tinkers (armour-slot hat)",,,,cut,datapack,Tinkers armour and tools (gear family),Design call: could return as a Curios cosmetic
-alexsmobs,alexsmobs:novelty_hat,Novelty Hat,item,-,"Gear rule: weapons, armour and tools come from Tinkers (armour-slot hat)",,,,cut,datapack,Tinkers armour and tools (gear family),Design call: could return as a Curios cosmetic
-alexsmobs,alexsmobs:frontier_cap,Frontiersman's Cap,item,-,"Gear rule: weapons, armour and tools come from Tinkers (armour-slot hat)",,,,cut,datapack,Tinkers armour and tools (gear family),Design call: could return as a Curios cosmetic
-alexsmobs,alexsmobs:unsettling_kimono,Unsettling Kimono,item,-,"Gear rule: weapons, armour and tools come from Tinkers (armour)",,,,cut,datapack,Tinkers armour and tools (gear family),Design call: could return as a Curios cosmetic
+alexsmobs,alexsmobs:fedora,Fedora,item,1,"Vanity only: worn in a vanity slot, shown over armour, gives nothing (exile_core:vanity_only)",,,,hook,core-hook,exile_core vanity slot,Hat
+alexsmobs,alexsmobs:sombrero,Sombrero,item,1,"Vanity only: worn in a vanity slot, shown over armour, gives nothing (exile_core:vanity_only)",,,,hook,core-hook,exile_core vanity slot,Hat
+alexsmobs,alexsmobs:sombrero_upside_down,,item,0,Not an item: a model variant,,,,hide,datapack,,
+alexsmobs,alexsmobs:novelty_hat,Novelty Hat,item,1,"Vanity only: worn in a vanity slot, shown over armour, gives nothing (exile_core:vanity_only)",,,,hook,core-hook,exile_core vanity slot,Hat
+alexsmobs,alexsmobs:frontier_cap,Frontiersman's Cap,item,1,"Vanity only: worn in a vanity slot, shown over armour, gives nothing (exile_core:vanity_only)",,,,hook,core-hook,exile_core vanity slot,Hat
+alexsmobs,alexsmobs:unsettling_kimono,Unsettling Kimono,item,1,"Vanity only: worn in a vanity slot, shown over armour, gives nothing (exile_core:vanity_only)",,,,hook,core-hook,exile_core vanity slot,Robe
 alexsmobs,alexsmobs:shield_of_the_deep*,,item,-,"Gear rule: weapons, armour and tools come from Tinkers",,,,cut,datapack,Tinkers shields,
 alexsmobs,alexsmobs:skelewag_sword*,,item,-,"Gear rule: weapons, armour and tools come from Tinkers",,,,cut,datapack,Tinkers swords,
 alexsmobs,alexsmobs:tendon_whip*,,item,-,"Gear rule: weapons, armour and tools come from Tinkers",,,,cut,datapack,Tinkers armour and tools (gear family),
@@ -64,7 +65,7 @@ alexsmobs,alexsmobs:straddle_*,,item,5,Straddlite from straddlers in the basalt 
 alexsmobs,alexsmobs:echolocator,Echolocator,item,3,Cachalot echo from the deep ocean,,,,keep,none,,Design call: locator; finds caves
 alexsmobs,alexsmobs:endolocator,Endolocator,item,8,Ender residue in the End,,,,keep,none,,Design call: locator; finds End cities
 alexsmobs,alexsmobs:pupfish_locator*,,item,1,A desert pupfish,,,,keep,none,,Design call: locator
-alexsmobs,alexsmobs:void_worm_*,,item,8,Void Worm drops (boss call in #426),,,,keep,none,,
+alexsmobs,alexsmobs:void_worm_*,,item,8,Void Worm drops (an End mid-boss),,,,keep,none,,Decor and the Void Worm Effigy
 naturalist,naturalist:capture_net,Capture Net,item,-,One catching verb,,,,cut,datapack,supplementaries:jar and supplementaries:cage,Critters go in jars and cages (Bug Collector's Bible)
 naturalist,naturalist:knapsack*,,item,-,One bag,,,,cut,datapack,Sophisticated Backpacks,
 naturalist,naturalist:ant,Ant,item,0,Only the capture net made it,,,,hide,datapack,a jar,Caught in a Supplementaries jar instead
@@ -81,13 +82,14 @@ naturalist,naturalist:rat,Rat,item,0,Only the capture net made it,,,,hide,datapa
 naturalist,naturalist:scorpion,Scorpion,item,0,Only the capture net made it,,,,hide,datapack,a jar,
 naturalist,naturalist:silverfish,Silverfish,item,0,Only the capture net made it,,,,hide,datapack,a jar,
 naturalist,naturalist:snail,Snail,item,0,Only the capture net made it,,,,hide,datapack,a jar,
-friendsandfoes,friendsandfoes:wildfire_crown*,,item,-,"Gear rule: weapons, armour and tools come from Tinkers (helmet); the Wildfire's call is in #426",,,,cut,datapack,Tinkers armour and tools (gear family),Fragments leave the Wildfire's loot; trims go with the crown
+friendsandfoes,friendsandfoes:wildfire_crown,Wildfire Crown,item,5,"Vanity only: worn in a vanity slot, shown over armour, gives nothing (exile_core:vanity_only)",,,,hook,core-hook,exile_core vanity slot,Trophy of the Wildfire mid-boss: crafted from the fragments it drops
+friendsandfoes,friendsandfoes:wildfire_crown_*_trim,,item,0,Not an item: a trim model variant,,,,hide,datapack,,
 friendsandfoes,friendsandfoes:totem_of_freezing,Totem of Freezing,item,2,The Iceologer drops it,,,,keep,none,,Charm: one verb (freezes attackers when you'd die)
 friendsandfoes,friendsandfoes:totem_of_illusion,Totem of Illusion,item,2,The Illusioner drops it,,,,keep,none,,Charm: one verb (decoys when you'd die)
 enderzoology,enderzoology:hunting_bow*,,item,-,"Gear rule: weapons, armour and tools come from Tinkers",,,,cut,datapack,Tinkers bows,
 endermanoverhaul,endermanoverhaul:corrupted_blade,Corrupted Blade,item,-,"Gear rule: weapons, armour and tools come from Tinkers",,,,cut,datapack,Tinkers swords,
 endermanoverhaul,endermanoverhaul:corrupted_shield*,,item,-,"Gear rule: weapons, armour and tools come from Tinkers",,,,cut,datapack,Tinkers shields,
-endermanoverhaul,endermanoverhaul:*_hood,,item,-,"Gear rule: weapons, armour and tools come from Tinkers (helmet)",,,,cut,datapack,Tinkers armour and tools (gear family),A carved pumpkin still calms endermen
+endermanoverhaul,endermanoverhaul:*_hood,,item,2,"Vanity only: worn in a vanity slot, shown over armour, gives nothing (exile_core:vanity_only)",,,,hook,core-hook,exile_core vanity slot,"For looks only, so it does not calm endermen (a carved pumpkin does)"
 endermanoverhaul,endermanoverhaul:ancient_pearl,Ancient Pearl,item,-,Summoning is Iron's Spells' job,,,,cut,datapack,nothing: the verb leaves the pack,
 endermanoverhaul,endermanoverhaul:crimson_pearl,Crimson Pearl,item,-,Stat-only pearl (material roles rule),,,,cut,datapack,minecraft:ender_pearl,
 endermanoverhaul,endermanoverhaul:warped_pearl,Warped Pearl,item,-,Stat-only pearl (material roles rule),,,,cut,datapack,minecraft:ender_pearl,
@@ -181,7 +183,7 @@ alexsmobs,mob:alexsmobs:toucan,Toucan,mob,1,Found in jungle; level band 10,,,,ho
 alexsmobs,mob:alexsmobs:triops,Triops,mob,1,Found in desert; level band 10,,,,hook,core-hook,Bestiary entry (Exile Core #19),Scientific name Triops cancriformis
 alexsmobs,mob:alexsmobs:tusklin,Tusklin,mob,2,Found in snowy; level band 20,,,,hook,core-hook,Bestiary entry (Exile Core #19),Scientific name Sus glacialis
 alexsmobs,mob:alexsmobs:underminer,Underminer,mob,3,Found in cave; level band 30,,,,hook,core-hook,Bestiary entry (Exile Core #19),Scientific name Phantasma fodiens
-alexsmobs,mob:alexsmobs:void_worm,Void Worm,boss,8,Found in the end; level band 80,,,,hook,core-hook,Bestiary entry (Exile Core #19),Scientific name Vermivacuus colossus
+alexsmobs,mob:alexsmobs:void_worm,Void Worm,miniboss,8,Summoned by dropping a Mysterious Worm into the End's void; level band 80,,,,hook,core-hook,Bestiary entry (Exile Core #19),"Mid-boss. Drops its eye, mandible, beak and effigy; no core, no ladder rung. Scientific name Vermivacuus colossus"
 alexsmobs,mob:alexsmobs:warped_mosco,Warped Mosco,mob,5,Found in warped forest; level band 50,,,,hook,core-hook,Bestiary entry (Exile Core #19),Scientific name Culex monstrosus
 alexsmobs,mob:alexsmobs:warped_toad,Warped Toad,mob,5,Found in warped forest; level band 50,,,,hook,core-hook,Bestiary entry (Exile Core #19),Scientific name Bufo distortus
 creeperoverhaul,mob:creeperoverhaul:badlands_creeper,Badlands Creeper,mob,1,Found in badlands; level band 10,,,,hook,core-hook,Bestiary entry (Exile Core #19),Scientific name Displodia sibilans rubra
@@ -240,7 +242,7 @@ friendsandfoes,mob:friendsandfoes:moobloom,Moobloom,mob,0,Found in flower forest
 friendsandfoes,mob:friendsandfoes:penguin,Penguin,mob,2,Found in snowy; level band 20,,,,hook,core-hook,Bestiary entry (Exile Core #19),Scientific name Spheniscus humboldti
 friendsandfoes,mob:friendsandfoes:rascal,Rascal,mob,1,Found in cave; level band 10,,,,hook,core-hook,Bestiary entry (Exile Core #19),Scientific name Furunculus ludens
 friendsandfoes,mob:friendsandfoes:tuff_golem,Tuff Golem,mob,3,Found in overworld; level band 30,,,,hook,core-hook,Bestiary entry (Exile Core #19),Scientific name Golemus tofaceus
-friendsandfoes,mob:friendsandfoes:wildfire,Wildfire,boss,5,Found in the nether; level band 50,,,,hook,core-hook,Bestiary entry (Exile Core #19),Scientific name Flammator dominus
+friendsandfoes,mob:friendsandfoes:wildfire,Wildfire,miniboss,5,Its citadel in the Nether; it wakes when you enter. Shields of four blazes; level band 50,,,,hook,core-hook,Bestiary entry (Exile Core #19),"Mid-boss. Drops blaze rods and its crown fragments; no core, no ladder rung. Scientific name Flammator dominus"
 naturalist,mob:naturalist:alligator,Alligator,mob,1,Found in swamp; level band 10,,,,hook,core-hook,Bestiary entry (Exile Core #19),Scientific name Alligator mississippiensis
 naturalist,mob:naturalist:anglerfish,Anglerfish,mob,3,Found in deep ocean; level band 30,,,,hook,core-hook,Bestiary entry (Exile Core #19),Scientific name Melanocetus johnsonii
 naturalist,mob:naturalist:ant,Ant,mob,0,Found in plains; level band 1,,,,hook,core-hook,Bestiary entry (Exile Core #19),Scientific name Formica rufa

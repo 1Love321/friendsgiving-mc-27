@@ -442,15 +442,7 @@
       "required": false
     },
     {
-      "id": "alexsmobs:fedora",
-      "required": false
-    },
-    {
       "id": "alexsmobs:flying_fish_boots",
-      "required": false
-    },
-    {
-      "id": "alexsmobs:frontier_cap",
       "required": false
     },
     {
@@ -467,14 +459,6 @@
     },
     {
       "id": "alexsmobs:hemolymph_blaster_empty",
-      "required": false
-    },
-    {
-      "id": "alexsmobs:moose_headgear",
-      "required": false
-    },
-    {
-      "id": "alexsmobs:novelty_hat",
       "required": false
     },
     {
@@ -527,10 +511,6 @@
     },
     {
       "id": "alexsmobs:skelewag_sword_inventory",
-      "required": false
-    },
-    {
-      "id": "alexsmobs:sombrero",
       "required": false
     },
     {
@@ -951,10 +931,6 @@
     },
     {
       "id": "alexsmobs:transmutation_table",
-      "required": false
-    },
-    {
-      "id": "alexsmobs:unsettling_kimono",
       "required": false
     },
     {
@@ -21878,10 +21854,6 @@
       "required": false
     },
     {
-      "id": "endermanoverhaul:badlands_hood",
-      "required": false
-    },
-    {
       "id": "endermanoverhaul:cave_enderman_spawn_egg",
       "required": false
     },
@@ -21946,19 +21918,11 @@
       "required": false
     },
     {
-      "id": "endermanoverhaul:savanna_hood",
-      "required": false
-    },
-    {
       "id": "endermanoverhaul:scarab_spawn_egg",
       "required": false
     },
     {
       "id": "endermanoverhaul:snowy_enderman_spawn_egg",
-      "required": false
-    },
-    {
-      "id": "endermanoverhaul:snowy_hood",
       "required": false
     },
     {
@@ -22254,10 +22218,6 @@
       "required": false
     },
     {
-      "id": "friendsandfoes:wildfire_crown",
-      "required": false
-    },
-    {
       "id": "friendsandfoes:wildfire_crown_amethyst_trim",
       "required": false
     },
@@ -22271,10 +22231,6 @@
     },
     {
       "id": "friendsandfoes:wildfire_crown_emerald_trim",
-      "required": false
-    },
-    {
-      "id": "friendsandfoes:wildfire_crown_fragment",
       "required": false
     },
     {

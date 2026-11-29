@@ -53,7 +53,7 @@ Declared links between families (row takes from column).
 | **vitae** | 3 |  | 1 |  |  |  | 2 |  |  | 1 |  | 1 | 2 |  |  | 2 |  |  |  | · |  |
 | **wiring** |  |  |  |  | 2 |  | 4 |  |  |  |  |  | 1 |  |  |  |  |  |  |  | · |
 
-Carriers: gate 213, part 175, material 149, host 72, place 69, hook 66, drop 49, power 42, fluid 13, carry 7, trade 5
+Carriers: gate 213, part 176, material 148, host 72, place 69, hook 66, drop 49, power 42, fluid 13, carry 7, trade 5
 
 ## Survive
 
@@ -73,7 +73,7 @@ Carriers: gate 213, part 175, material 149, host 72, place 69, hook 66, drop 49,
 | 0 | GraveStone | Graves and obituaries (`gravestone:graves`) | On death your items go into a grave where you fell, with an obituary: the pack's one keep-your-stuff rule (Twilight's charms of keeping are cut to it). | `exile_core:stations` (gate) | leaf |
 | 0 | Minecraft | Fishing (`minecraft:fishing`) | Fish from any water at Act 0, with fishing loot set to the act: the early protein that needs no field. | `exile_core:skills` (gate) | `farmersdelight:kitchen` |
 | 0 | Serene Seasons | Seasons, crop fertility, the calendar (`sereneseasons:seasons`) | The one season clock: eight-day sub-seasons that decide which crops grow (every crop in the pack is tagged), what the climate is, and when greenhouses matter; read on the calendar and, from Act 1, the brass season sensor. | root | `exile_core:climate`; `farmersdelight:crops`; `garnished:nuts`; `createcafe:crops`; `dynamictrees:trees`; `minecraft:farming` |
-| 0 | The Twilight Forest | Drying racks and banisters (`twilightforest:drying`) | The pack's one drying rack, in every wood from Act 0: meat to jerky, mud to clay, treated to tanned leather; banisters and hollow logs for every vanilla wood ride along. | `minecraft:wood` (material); `minecraft:farming` (material); `exile_core:stations` (gate) | `exile_core:food`; `twilightforest:travellers_gear` |
+| 0 | The Twilight Forest | Drying racks and banisters (`twilightforest:drying`) | The pack's one drying rack, in every wood from Act 0: meat to jerky, mud to clay, barked hides to leather and raw hides to rawhide strips, treated to tanned leather; banisters and hollow logs for every vanilla wood ride along. | `minecraft:wood` (material); `minecraft:farming` (material); `exile_core:stations` (gate) | `exile_core:food`; `twilightforest:travellers_gear` |
 | 1 | Create Crafts & Additions | Honey and chocolate cakes (`createaddition:cakes`) | Cakes from a Create dough base filled with honey or chocolate by spout. | `create:food` (part) | leaf |
 | 1 | Create: Dreams & Desires | Milkshakes (`dndesires:milkshakes`) | Five milkshakes mixed in a Create mixer from sugar, snow and a flavour: a cold Act 1 drink. | `minecraft:farming` (material); `create:processing` (gate) | leaf |
 | 2 | Farmer's Delight | Complex dishes and feasts (`farmersdelight:feasts`) | Pies, pastas, roasts and placed feasts assembled from kitchen intermediates; the only dishes that carry a table effect (steady hands, green thumb, taut line) through Core's food table. | `farmersdelight:kitchen` (part); `complicated_bees:products` (material); `exile_core:skills` (gate); `exile_core:food` (hook) | leaf |
@@ -197,7 +197,7 @@ Carriers: gate 213, part 175, material 149, host 72, place 69, hook 66, drop 49,
 | 8 | Oritech | Particle accelerator and atomic forge (`oritech:atomic`) | Act 8 exotic matter: the particle accelerator smashes items into strange matter, overcharged crystal and enderic compound, and the atomic forge makes duratium and, at Act 9, prometheum, the metal of non-locality. | `oritech:machines` (part); `oritech:power` (power); `chemlib:elements` (material); `exile_core:skills` (gate) | `oritech:reactor`; `oritech:deep_drill`; `ae2:spatial` |
 | 8 | Oritech | Deep drill on bedrock resource nodes (`oritech:deep_drill`) | Drills endless ore from bedrock resource nodes (iron, copper, gold, nickel, uranium and more); its nodes carry no surface ore before Act 8. | `oritech:atomic` (part); `oritech:power` (power); `exile_core:finite` (gate) | `oritech:reactor` |
 | 8 | Create Cosmonautics | Titanium ore (`rocketnautics:titanium_ore`) | The pack's one titanium ore (ilmenite): Overworld ore at Act 8 that is never smelted, only crushed to ilmenite dust and reduced in CelesTech's arc furnace. | `minecraft:terrain` (place); `exile_core:skills` (gate) | `celestech:refining` |
-| 9 | Create Cosmonautics | Titanium alloy and resilient casing (`rocketnautics:alloy`) | The rocket hull metal: three titanium and netherite scrap in a heated mixer, pressed to sheet and cased; the Act 9 space metal. | `celestech:refining` (material); `minecraft:nether` (material); `create:processing` (part); `exile_core:skills` (gate) | `rocketnautics:rockets`; `rocketnautics:vacuum_gear` |
+| 9 | Create Cosmonautics | Titanium alloy and resilient casing (`rocketnautics:alloy`) | The rocket hull metal: three titanium and netherite scrap in a heated mixer, pressed to sheet and cased; the Act 9 space metal. | `celestech:refining` (part); `minecraft:nether` (material); `create:processing` (part); `exile_core:skills` (gate) | `rocketnautics:rockets`; `rocketnautics:vacuum_gear` |
 
 ## Power
 
@@ -509,6 +509,7 @@ Carriers: gate 213, part 175, material 149, host 72, place 69, hook 66, drop 49,
 | OK | `railways:trains` | `framedblocks:shapes` | a framed panel | 2 recipes, e.g. `framedblocks:framed_panel` |
 | OK | `railways:trains` | `quark:woods` | Quark wood slabs for azalea, blossom and ancient tracks | 36 recipes, e.g. `#railways:compat_slabs/quark/ancient`, `#railways:compat_slabs/quark/azalea`, `#railways:compat_slabs/quark/blossom` |
 | OK | `railways:trains` | `twilightforest:woods` | Twilight wood slabs for its tracks | 96 recipes, e.g. `#railways:compat_slabs/twilightforest/canopy`, `#railways:compat_slabs/twilightforest/darkwood`, `#railways:compat_slabs/twilightforest/mangrove` |
+| OK | `rocketnautics:alloy` | `celestech:refining` | CelesTech's arc-furnace titanium ingots (#c:ingots/titanium) (weave) | `rocketnautics:mixing/titanium_alloy` (Act 8 into Act 9) |
 | OK | `rocketnautics:alloy` | `create:processing` | heated mixing, pressing and copper casing | `rocketnautics:item_application/titanium_casing` (Act 0 into Act 9) |
 | OK | `rocketnautics:rockets` | `create:processing` | electron tubes in the magnetic stabilizer | `rocketnautics:magnetic_stabilizer` (Act 1 into Act 9) |
 | OK | `simulated:autopilot` | `create:processing` | brass in sequenced assembly | 60 recipes, e.g. `#c:nuggets/brass`, `#c:plates/brass`, `create:andesite_alloy` |
@@ -538,6 +539,7 @@ Recipe links (3 or more recipes) between two placed mods that the matrix doesn't
 
 | Consumer | Supplier | Recipes | Example parts |
 | --- | --- | --- | --- |
+| twilightforest | exile_tinkers | 36 | `#exile_core:cordage` |
 | tconstruct | create | 19 | `#c:dusts/obsidian`, `#c:glass_blocks/colorless`, `create:honey_bucket`, `create:mechanical_piston` |
 | create | createframed | 14 | `#createframed:dyed_bound_cardboard_blocks`, `#createframed:dyed_cardboard_blocks`, `#createframed:horizontal_stained_framed_glass`, `#createframed:stained_framed_glass` |
 | create | dndecor | 12 | `#c:create/dyed_display_boards`, `#c:create/dyed_flywheels`, `dndecor:black_cogwheel`, `dndecor:black_display_board` |

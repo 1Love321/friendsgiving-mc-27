@@ -31,9 +31,10 @@ are the pack's illagers (`docs/worldgen.md`), so pillagers, vindicators, evokers
 mobs, not stand-ins. Vanilla's own raid (bad omen) is already cut (`exile_core/exile/progression/vanilla.json`).
 `/legends invasion <id> <town>` starts one for testing.
 
-Base defence is whatever the pack already has: walls whose blocks breachers can't break, light, Create Guardian Beam
-Defense turrets, Ars turrets once #384 lands, the townspeople themselves, and Commons' Safety reading walls and
-guards. Invasions add no turret or wall of their own.
+Base defence is whatever the pack already has: walls whose blocks breachers can't break, light, Exile Core's arrow
+turret (Act 1) and Create Big Cannons fire control (Act 3; `docs/ammo-and-turrets.md`), Create Guardian Beam Defense
+turrets, Ars turrets once #384 lands, the townspeople themselves, and Commons' Safety reading walls and guards.
+Invasions add no turret or wall of their own; turrets shoot invaders (tagged `exile_legends_invasion`) first.
 
 ## 2. The Command Post (Exile Command)
 
@@ -50,8 +51,11 @@ its README. No Reign of Nether code is carried over, so the mod can link Commons
   (the median ground on a ring 16 blocks out, so the tower itself doesn't count) and, with Commons present, inside a
   town in a room Commons types as a Command Post (the block is that room type's furniture). A failed rule says which
   one failed. Height is the cost: a post on a tower sees over walls and roofs, one on a hill sees the valley.
-- **The view**: using the post puts the camera at the post's eye, free to turn all the way round and tilt, with
-  scroll to zoom like a spyglass. The player's body stays at the post; taking damage, Escape or walking away ends it.
+- **The view** (Ian, 2026-11-29): using the post gives a bird's-eye view. The camera hangs over the town looking
+  down, pans anywhere within the post's range, turns all the way round, tilts and zooms. Everything the post can't
+  see is covered: a dark cap over each patch of ground no ray from the post reaches, and mobs standing there aren't
+  drawn. So the picture is the post's line of sight seen from above, and what is uncovered is what can be ordered.
+  The player's body stays at the post; taking damage, Escape or walking away ends it.
 - **Several commanders**: any number of players can use one post at once, each with their own camera and selection.
   A unit follows whoever ordered it last.
 - **Everyone else plays normally**: the view belongs to the players using a post, only while they use it.

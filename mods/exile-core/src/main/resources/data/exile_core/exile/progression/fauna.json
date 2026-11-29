@@ -408,8 +408,8 @@
     },
     {
       "id": "alexsmobs:fedora",
-      "act": -1,
-      "change": "cut"
+      "act": 1,
+      "change": "hook"
     },
     {
       "id": "alexsmobs:fish_bones",
@@ -443,8 +443,8 @@
     },
     {
       "id": "alexsmobs:frontier_cap",
-      "act": -1,
-      "change": "cut"
+      "act": 1,
+      "change": "hook"
     },
     {
       "id": "alexsmobs:froststalker_helmet",
@@ -608,8 +608,8 @@
     },
     {
       "id": "alexsmobs:moose_headgear",
-      "act": -1,
-      "change": "cut"
+      "act": 1,
+      "change": "hook"
     },
     {
       "id": "alexsmobs:moose_ribs",
@@ -658,8 +658,8 @@
     },
     {
       "id": "alexsmobs:novelty_hat",
-      "act": -1,
-      "change": "cut"
+      "act": 1,
+      "change": "hook"
     },
     {
       "id": "alexsmobs:phantom_sail",
@@ -873,13 +873,13 @@
     },
     {
       "id": "alexsmobs:sombrero",
-      "act": -1,
-      "change": "cut"
+      "act": 1,
+      "change": "hook"
     },
     {
       "id": "alexsmobs:sombrero_upside_down",
-      "act": -1,
-      "change": "cut"
+      "act": 0,
+      "change": "hide"
     },
     {
       "id": "alexsmobs:sopa_de_macaco",
@@ -1488,8 +1488,8 @@
     },
     {
       "id": "alexsmobs:unsettling_kimono",
-      "act": -1,
-      "change": "cut"
+      "act": 1,
+      "change": "hook"
     },
     {
       "id": "alexsmobs:vine_lasso",
@@ -1643,8 +1643,8 @@
     },
     {
       "id": "endermanoverhaul:badlands_hood",
-      "act": -1,
-      "change": "cut"
+      "act": 2,
+      "change": "hook"
     },
     {
       "id": "endermanoverhaul:bubble_pearl",
@@ -1748,8 +1748,8 @@
     },
     {
       "id": "endermanoverhaul:savanna_hood",
-      "act": -1,
-      "change": "cut"
+      "act": 2,
+      "change": "hook"
     },
     {
       "id": "endermanoverhaul:scarab_spawn_egg",
@@ -1763,8 +1763,8 @@
     },
     {
       "id": "endermanoverhaul:snowy_hood",
-      "act": -1,
-      "change": "cut"
+      "act": 2,
+      "change": "hook"
     },
     {
       "id": "endermanoverhaul:soul_pearl",
@@ -2173,63 +2173,63 @@
     },
     {
       "id": "friendsandfoes:wildfire_crown",
-      "act": -1,
-      "change": "cut"
+      "act": 5,
+      "change": "hook"
     },
     {
       "id": "friendsandfoes:wildfire_crown_amethyst_trim",
-      "act": -1,
-      "change": "cut"
+      "act": 0,
+      "change": "hide"
     },
     {
       "id": "friendsandfoes:wildfire_crown_copper_trim",
-      "act": -1,
-      "change": "cut"
+      "act": 0,
+      "change": "hide"
     },
     {
       "id": "friendsandfoes:wildfire_crown_diamond_trim",
-      "act": -1,
-      "change": "cut"
+      "act": 0,
+      "change": "hide"
     },
     {
       "id": "friendsandfoes:wildfire_crown_emerald_trim",
-      "act": -1,
-      "change": "cut"
+      "act": 0,
+      "change": "hide"
     },
     {
       "id": "friendsandfoes:wildfire_crown_fragment",
-      "act": -1,
-      "change": "cut"
+      "act": 0,
+      "change": "keep"
     },
     {
       "id": "friendsandfoes:wildfire_crown_gold_trim",
-      "act": -1,
-      "change": "cut"
+      "act": 0,
+      "change": "hide"
     },
     {
       "id": "friendsandfoes:wildfire_crown_iron_trim",
-      "act": -1,
-      "change": "cut"
+      "act": 0,
+      "change": "hide"
     },
     {
       "id": "friendsandfoes:wildfire_crown_lapis_trim",
-      "act": -1,
-      "change": "cut"
+      "act": 0,
+      "change": "hide"
     },
     {
       "id": "friendsandfoes:wildfire_crown_netherite_trim",
-      "act": -1,
-      "change": "cut"
+      "act": 0,
+      "change": "hide"
     },
     {
       "id": "friendsandfoes:wildfire_crown_quartz_trim",
-      "act": -1,
-      "change": "cut"
+      "act": 0,
+      "change": "hide"
     },
     {
       "id": "friendsandfoes:wildfire_crown_redstone_trim",
-      "act": -1,
-      "change": "cut"
+      "act": 0,
+      "change": "hide"
     },
     {
       "id": "friendsandfoes:wildfire_spawn_egg",

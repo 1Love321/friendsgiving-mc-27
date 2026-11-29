@@ -15,6 +15,7 @@ import net.minecraft.core.BlockPos;
 import net.minecraft.network.chat.Component;
 import net.minecraft.server.level.ServerLevel;
 import net.neoforged.neoforge.event.RegisterCommandsEvent;
+import net.neoforged.neoforge.event.server.ServerStartedEvent;
 
 /**
  * /exile_wilderness places [radius]: the named geography round you (regions with their kind, ring and peak; rivers
@@ -31,6 +32,24 @@ public final class PlaceCommands {
                         .executes(ctx -> list(ctx.getSource(), 1500))
                         .then(Commands.argument("radius", IntegerArgumentType.integer(100, 6000))
                                 .executes(ctx -> list(ctx.getSource(), IntegerArgumentType.getInteger(ctx, "radius"))))));
+    }
+
+    /** On a server's start, the places round spawn go to the log (off the server thread), so a fresh world shows them. */
+    public static void onServerStarted(ServerStartedEvent event) {
+        ServerLevel level = event.getServer().overworld();
+        Geography g = Places.of(level);
+        if (g == null) {
+            return;
+        }
+        BlockPos spawn = level.getSharedSpawnPos();
+        CompletableFuture.supplyAsync(() -> lines(g, spawn, 1000), Util.backgroundExecutor()).whenComplete((lines, error) -> {
+            if (error != null) {
+                ExileWilderness.LOGGER.error("Places: couldn't name the land round spawn", error);
+                return;
+            }
+            ExileWilderness.LOGGER.info("Places round spawn {}:", spawn.toShortString());
+            lines.forEach(l -> ExileWilderness.LOGGER.info("Places: {}", l));
+        });
     }
 
     private static int list(CommandSourceStack src, int radius) {

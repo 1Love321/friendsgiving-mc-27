@@ -40,11 +40,12 @@ or presses any key they were not already holding.
 
 ## Shop
 
-`shop/`. Vanilla's trade screen is replaced, for every merchant (villagers, wandering traders, Legends' road
-peddlers, any mod's `Merchant` that opens the vanilla screen), by a Terraria-style shop: a grid of tiles, "For sale"
-then "Will buy" (offers that pay coins), each tile the item with its price under it in coin units (copper orange,
-silver grey, gold yellow, platinum pale blue; the two largest units, exact in the tooltip). Barter goods (the book
-for an enchanted book) show as small icons beside the coins.
+`shop/`. Vanilla's trade screen is replaced, for every merchant (wandering traders, Legends' road peddlers, any
+mod's `Merchant` that opens the vanilla screen; villagers become Commons townspeople in the pack), by a Terraria-style shop: a grid of tiles, "For sale"
+then "Will buy" (offers that pay coins), five to a row, each tile the item with its price under it as coin icons
+with counts (Ian: icons, not letters; the two largest coins on the tile, every coin in the tooltip's price line,
+`shop/client/CoinLine`). Barter goods (the book for an enchanted book) show as small icons beside the coins. The
+window shrinks to the shop's offers, up to five rows, and scrolls past that.
 
 - **Click** a tile to trade once; **shift-click** to trade as many times as the purse, goods, stock and room allow
   (at most 64). **Shift-click an item in your inventory** that the merchant buys to sell all of it; such slots are

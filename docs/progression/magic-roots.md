@@ -123,7 +123,11 @@ optional, and loads only when its mod is present.
 1. **Body bar.** Ars Nouveau's mana capability reads and writes Iron's pool. Botania's mana-item requests from a player
    draw from it. Neo Vitae's soul-network drains draw from it, and its blood orbs are then cut.
 2. **Fluid faces.** Mana pools, Source jars and the blood altar's tank expose Liquid Resonance at the fixed rates, so
-   Create pipes, pumps, spouts and drains reach all of them.
+   Create pipes, pumps, spouts and drains reach all of them. Only whole mB cross a face, rounded down (a pool with
+   250 mana gives 2 mB and keeps 50 for its spreaders), so a pump loop never makes or loses Resonance. The creative
+   pool gets no face: it always reads full. A full mana pool is 10,000 mB, a diluted one 100 mB. **Mana pools
+   landed 2026-11-29** (`mods/exile-core` `compat/botania`, rates in exile-rules `ResonanceUnit`); the Source jar and
+   the altar are still open on #384, one `ResonanceStore` each.
 3. **XP.** Shaping trains Arcana, casting trains Channeling and summoning trains Summoning; growing garden flowers
    trains Farming. A Draw machine's first run pays Arcana once (#99).
 

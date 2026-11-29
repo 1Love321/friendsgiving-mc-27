@@ -10,6 +10,7 @@ import net.minecraft.gametest.framework.GameTestHelper;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.entity.item.ItemEntity;
+import net.minecraft.world.entity.item.PrimedTnt;
 import net.minecraft.world.entity.monster.Husk;
 import net.minecraft.world.entity.monster.Zombie;
 import net.minecraft.world.item.ItemStack;
@@ -104,6 +105,22 @@ public final class RoleGameTest {
         h.getLevel().explode(null, c.getX() + 0.5, c.getY() + 0.5, c.getZ() + 0.5, 3F, Level.ExplosionInteraction.TNT);
         if (DamageLedger.get(h.getLevel()).size() <= before) h.fail("the blast's planks should be in the ledger");
         h.succeed();
+    }
+
+    /** Lit TNT nobody owns (a creeper's work, a trap) goes in the ledger like any other blast. */
+    @GameTest(template = "field", timeoutTicks = 100)
+    public static void litTntInTownIsRecorded(GameTestHelper h) {
+        floor(h);
+        town(h, "Tntby");
+        for (int x = 4; x <= 8; x++) for (int y = 1; y <= 3; y++) h.setBlock(x, y, 6, Blocks.OAK_PLANKS);
+        int before = DamageLedger.get(h.getLevel()).size();
+        BlockPos at = h.absolutePos(new BlockPos(6, 1, 5));
+        PrimedTnt tnt = new PrimedTnt(h.getLevel(), at.getX() + 0.5, at.getY(), at.getZ() + 0.5, null);
+        tnt.setFuse(1);
+        h.getLevel().addFreshEntity(tnt);
+        h.succeedWhen(() -> {
+            if (DamageLedger.get(h.getLevel()).size() <= before) h.fail("the TNT's planks should be in the ledger");
+        });
     }
 
     @GameTest(template = "field", timeoutTicks = 400)

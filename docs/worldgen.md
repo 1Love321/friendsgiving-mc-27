@@ -455,6 +455,64 @@ candles, water, ladder, bees, flock, copper, note, loot). The Lens tour `wayside
 by design, but the survey note's bearing could become a map mark (#45). Tuning towers and workshop ruins (#43) and
 more wayside kinds (a toll bridge, a fishing jetty, a charcoal burner's clearing) wait on the tour.
 
+## Named geography
+
+Ian (2026-11-29): "In the world gen, I'd like geography to have generated names and regions, just to make it feel
+alive, and have villages, landmarks, etc., key off of terrain and the names. Rivers should have names, etc." (#485)
+
+The land itself is named: regions, rivers, lakes and peaks. Like rings and landmarks, every name and position comes
+from the seed alone, so nothing is saved and every player sees the same map.
+
+- **Regions.** A region is a clump of the ring layout's cells round a site, with sites about 960 blocks apart. Its edge
+  is where the biomes change, and it never crosses a ring. Its kind is read from a 9 by 9 grid of probes over it
+  (biome and land height): sea, coast, range, fells, snowfield, waste, marsh, vale (a river runs through it), wood or
+  downs. Its name is drawn in the voice of its ring: "the Sedge Fells", "Yarrow Vale" and "the Rowan Fells" in the
+  Wake; "the Vale of Oris" and "the Heights of Caereth" where the Starwatch named the land; "the Braxara Valley"
+  where the Artificers did. A high region also names its highest point ("Harrowling Knott", "Mount Aurex").
+- **Rivers and lakes.** A river is one connected run of river biome, traced on an 8-block grid. It takes its name from
+  its smallest sample, so it keeps one name ("the Crowlingbrook", "the Ysilara") from source to sea, wherever you
+  meet it. A lake is a small run of still water that closes (a run bigger than the cap is open sea, which the coast
+  regions name instead). A trace is capped (20,000 samples), and `/exile_wilderness places` notes a river that runs on
+  past it.
+- **Places key off it.**
+  - *Villages* are named from where they stand. A village on a named river takes the river's stem with a crossing
+    form: on the Ashbourne it is Ashford or Ashbridge. By a lake it takes the lake's stem; in the fells, a combe; on the
+    coast, a hythe; in a wood, a ley.
+  - The name is fixed at the village's start, so the discovery title and Commons' town agree: Exile Commons takes the
+    namer over IMC (`settlement_names`) and falls back to `TownNames`.
+  - *Landmarks* take their title from their site when their kind has sited titles: "The Observatory on the Greywether
+    Fells", "Harrowling Knott Observatory", "The Hedge House on the Ashbourne". Founder and keeper are drawn as
+    before. The wayside keeps its own names.
+- **Players see it.**
+  - Stepping into a region, onto a river or lake, or into a village for the first time shows its name as a title,
+    the same way landmark discovery does. After that, the name shows quietly above the hotbar when you come back.
+  - Regions, rivers and lakes are recorded on the player in `exile_wilderness:places` (key: name, kind, x, y, z, day;
+    the same shape as the landmark record). Villages go into `exile_wilderness:landmarks` with kind `village`.
+  - The map (#130) and the survey map (#239) read these records.
+- **Checking it.** `/exile_wilderness places [radius]` lists the region and river you are on, what a village here
+  would be called, every region round you with its kind, ring, voice and peak, and every river and lake. It works
+  this out off the server thread and writes it to the log too. On server start, the places within 1,000 blocks of
+  spawn are logged as `Places:` lines.
+
+**How it's built.**
+- The core is plain Java in `mods/exile-wilderness/.../geo/`, with no Minecraft types, and has JUnit tests
+  (`./gradlew :exile-wilderness:test`): `Voice` and `Voices`, `Regions` and `RegionKind`, `Flood` and `WaterIndex`, and
+  `Geography`.
+- It reads the world through two interfaces: `Cells` (the ring layout's cells, which `RingLayout` implements) and
+  `Terrain` (ground and height). `world/places/LevelTerrain` reads those from the chunk generator, so names work on
+  land that hasn't generated, from any thread.
+- The data is `data/exile_wilderness/geography/`:
+  - `voices.json` holds each culture's stems and forms per feature. A voice without a form borrows the Settler one.
+  - `overworld.json` holds the region size and probe grid, the trace caps, which voices name each ring (by weight),
+    and `landmark_titles` (tokens `{region}`, `{on}`, `{peak}`, `{river}`, `{stem}`, `{name}`).
+- The core lives in Exile Wilderness rather than `libs/exile-rules`. Putting it in the rules library would make
+  Wilderness need Exile Core, and the Exile Lens runtime doesn't load Core. It has no Minecraft types, so it can move
+  to `libs/exile-rules` when Wilderness takes Core as a dependency.
+
+**Not yet** (#485): the in-game check and tuning on the tour; drawing the records on the map; moving `LandmarkNames`'
+syllables onto `voices.json`; sited names for adopted structures (#158); and siting generated villages by fords
+(#131).
+
 ## How we look at it
 
 `mods/exile-lens` is a dev-only client mod (not in the pack). With the worldgen stack on its runtime classpath,

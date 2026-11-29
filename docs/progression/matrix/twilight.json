@@ -33,7 +33,7 @@
             {"from": "exile_core:stations", "via": "gate", "what": "pieces at the carpentry bench"}
           ]},
         "drying": {"name": "Drying racks and banisters", "pillar": "survive", "act": 0,
-          "role": "The pack's one drying rack, in every wood from Act 0: meat to jerky, mud to clay, treated to tanned leather; banisters and hollow logs for every vanilla wood ride along.",
+          "role": "The pack's one drying rack, in every wood from Act 0: meat to jerky, mud to clay, barked hides to leather and raw hides to rawhide strips, treated to tanned leather; banisters and hollow logs for every vanilla wood ride along.",
           "takes": [
             {"from": "minecraft:wood", "via": "material", "what": "racks and banisters from any log and plank"},
             {"from": "minecraft:farming", "via": "material", "what": "raw meat and fish to dry"},

@@ -1,6 +1,6 @@
 # Handoff
 
-**Last updated:** 2026-11-29 11:20 MST, by local-agent-mode-eng-journal: Guns, gunsmithing and brewing on two local branches (not pushed). Earlier hand-offs are under Deltas and in `ej handoff log`.
+**Last updated:** 2026-11-29 11:29 MST, by local-agent-mode-eng-journal: Aeronautics, Sable, Simulated, Offroad and Cosmonautics wired back in: matrix entries for all five, six weave hand-offs (incl. Earlier hand-offs are under Deltas and in `ej handoff log`.
 
 ## Handoff policy
 
@@ -81,7 +81,7 @@ World to 10,000 blocks and biome candidates (2026-11-29, `main`, uncommitted at 
 
 Kill cam (2026-11-29, `main`, uncommitted at writing; [#441](https://github.com/cybersicilian/friendsgiving-mc-27/issues/441)): every so often a particularly spectacular kill cuts the view to a slow orbit around the victim, the player's body in shot, with letterbox bars and the shot's name ("Long shot · 62 m", "Triple kill", "The Wither falls"). Detail: [docs/handoff/pack-state.md](docs/handoff/pack-state.md).
 
-Compatibility matrix (2026-11-29, `main`): detail moved to [docs/handoff/pack-state.md](docs/handoff/pack-state.md).
+Compatibility matrix (2026-11-29): 125 content mods, 288 subsystems in `docs/progression/matrix/`, checked by `tools/progression/check_matrix.py` (0 problems). Aeronautics, Sable, Simulated, Offroad and Cosmonautics are back, with the `SABLE_IDLE_PHYSICS` patch (#203). Detail: [docs/handoff/matrix.md](docs/handoff/matrix.md).
 
 Invasions and the Command Post (2026-11-29, `main`, [docs/invasions-and-command.md](docs/invasions-and-command.md)): Legends invasions and the Exile Command post; 18 GameTests pass, nothing seen in a client (#421, #422; Ian's calls #423). Detail: [docs/handoff/pack-state.md](docs/handoff/pack-state.md).
 
@@ -108,7 +108,7 @@ Contextual keys (2026-11-29, #205, #234): a key means one thing at a time, chose
 
 Industry weave (2026-11-29, `main`, uncommitted at writing): detail moved to [docs/handoff/pack-state.md](docs/handoff/pack-state.md).
 
-Magic (2026-11-29, `main`, uncommitted at writing): the pack's magic is now *The Resonant Art*, one system across Iron's Spells, Ars Nouveau 5.13.5, Botania (1.21.1-457-SNAPSHOT, upstream's beta port) and Neo Vitae 1.1.54 (Blood Magic's 1.21.1 rewrite). Detail: [docs/handoff/pack-state.md](docs/handoff/pack-state.md).
+Magic (2026-11-29, `main`, uncommitted at writing): the pack's magic is now *The Resonant Art*, one system across Iron's Spells, Ars Nouveau 5.13.5, Botania (1.21.1-457-SNAPSHOT, upstream's beta port) and Neo Vitae 1.1.54 (Blood Magic's 1.21.1 rewrite). Mana pools have a Liquid Resonance face for Create pipes (2026-11-29, [#384](https://github.com/cybersicilian/friendsgiving-mc-27/issues/384); Source jar and altar faces still open there). Detail: [docs/handoff/pack-state.md](docs/handoff/pack-state.md).
 
 
 Exile Core world systems (#16, 2026-11-29): Detail: [docs/handoff/pack-state.md](docs/handoff/pack-state.md).
@@ -191,7 +191,7 @@ Blocked: #478 medium (gun turret) waits for `claude/gunsmithing` to merge.
 ## Set up/run/test/deploy
 
 Java 21. `./gradlew buildMods` from the root, or `./gradlew :exile_core:build`. A dev client: `cd mods/exile-core && ../../gradlew runClient`.
-Rules tests: `cd libs/exile-rules && ../../gradlew test` (plain Java, runs anywhere). Data packs: `python3 datapacks/tools/check_datapacks.py`. World look: `(cd mods/exile-wilderness && ../../gradlew build)`, then `cd mods/exile-lens && ../../gradlew runClient -PlensTour=survey` (or `redwoods`) (graphical session; shots in `run/screenshots/`). In game: `/exile stats`, `/exile scanroom`. Deploy: install jars into a launcher instance with Modlab (Install links `dist/<modid>.jar` into `mods/`);
+Rules tests: `cd libs/exile-rules && ../../gradlew test` (plain Java, runs anywhere). Core GameTests with Botania, Create and CEI (the Resonance faces, #384): `./gradlew :exile-core:runGameTestServer -PwithBotania` (the congruency audit then fails on Botania's planks by design; run it in a copy of the tree when other sessions are building, since a shared `build/` can vanish mid-run). Data packs: `python3 datapacks/tools/check_datapacks.py`. World look: `(cd mods/exile-wilderness && ../../gradlew build)`, then `cd mods/exile-lens && ../../gradlew runClient -PlensTour=survey` (or `redwoods`) (graphical session; shots in `run/screenshots/`). In game: `/exile stats`, `/exile scanroom`. Deploy: install jars into a launcher instance with Modlab (Install links `dist/<modid>.jar` into `mods/`);
 the pack ships as a packwiz export (`cd pack && packwiz modrinth export`). Server boot test: `pack/tools/boot-test.sh` (Mac; needs packwiz and network). Client: import the `.mrpack` from `packwiz modrinth export` into Prism Launcher, or point a Prism instance's pre-launch command at packwiz-installer-bootstrap with `pack/pack.toml`. Server hosting is not chosen.
 
 ## Open work
@@ -306,6 +306,7 @@ the pack ships as a packwiz export (`cd pack && packwiz modrinth export`). Serve
 ## Known issues and gotchas
 
 - Weather: with WS&T loaded `level.isRaining()` is nearly always false; ask `world/weather/Sky` (#481). WS&T loads in Core's GameTests only with `-PwithWeather2`. Tests in a batch run side by side: one FakePlayer profile each.
+- Boot tests: a server dying seconds after Done is Simple Voice Chat failing to bind UDP 24454 (another server holds it); `boot-test.sh` uses `BOOT_VOICE_PORT`. Test after ModernFix's "took N seconds to load", not Done (`pack/BOOT-TEST.md` run 19).
 - Named geography's core is in Exile Wilderness (`geo/`), not `libs/exile-rules`: Wilderness doesn't depend on Core (Lens's runtime lacks it). Commons gets the namer over IMC.
 - Exile Core `storage/StockpileService` sorts with lambdas, not `BlockPos::getY` references: since `BlockPos.getY(long)` came in with another session's work the references are ambiguous and Core would not compile. A Lens run that starts while another session rebuilds a jar it loads crashes with a `ClassNotFoundException` (seen with `Purse`); run it again. Lens shots came out as the pause menu until `pauseOnLostFocus:false` was set in `mods/exile-lens/run/options.txt` (the run folder is local); set it on a fresh checkout.
 - `tools/pack-audit/keeps_state.py` skips any path containing `.claude`, so it reports "All 0 block entities" when run from an agent worktree. Copy `mods/*/src/main/java` and the script out of the worktree to get a real result.
@@ -371,9 +372,7 @@ A temporary Java 25 runtime at `/private/tmp/friendsgiving-jdk25/Contents/Home` 
 
 <!-- composite:deltas · newest first; Composite rewrites this block on every merge (ej handoff merge / merge_handoff) -->
 - _Older hand-offs, a line each; `ej handoff log` has them whole:_
-- **2026-11-29 11:20 MST** · local-agent-mode-eng-journal · `h-340135` — Guns, gunsmithing and brewing on two local branches (not pushed). **Next:** Ian: push both branches and open PRs (guns after #336, #248, #400). **Issues:** opened #489, #490, #491, #492, #493, #494, #495, #496, #497, #498.
-- **2026-11-29 11:17 MST** · local-agent-mode-eng-journal · `h-26af0d` — Weather (branch claude/weather, uncommitted): Weather, Storms & Tornadoes 2.8.7 + CoroUtil added as the weather engine. **Next:** #481 first: other mods read vanilla rain (recommended fix is a Core mixin on Level.isRainingAt that asks Sky). **Issues:** opened #480, #481, #482.
-- **2026-11-29 11:14 MST** · local-agent-mode-eng-journal · `h-ba3889` — Named geography for the overworld (#485, uncommitted on main). **Next:** #485: on a fresh dev world, check the Places: log lines, /exile_wilderness places, and the titles shown when walking into a region and across a river. **Issues:** opened #485.
+- **2026-11-29 11:29 MST** · local-agent-mode-eng-journal · `h-bf596d` — Aeronautics, Sable, Simulated, Offroad and Cosmonautics wired back in: matrix entries for all five, six weave hand-offs (incl. **Next:** #203 client check of the idle-physics fix (world loaded, ship assembled then disassembled); #381 Offroad earthworks and client lag; #426 Void Worm and Wildfire calls; verify the two datapack override… **Issues:** closed #149, #397, #431.
 <!-- /composite:deltas -->
 
 Earlier plain-text deltas: [docs/handoff/deltas-archive.md](docs/handoff/deltas-archive.md).

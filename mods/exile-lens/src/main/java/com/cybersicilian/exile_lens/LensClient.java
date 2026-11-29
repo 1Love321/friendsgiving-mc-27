@@ -50,7 +50,9 @@ import java.util.UUID;
  *
  * Tours run in spectator mode (set it in setup) so the camera never falls or stands in grass. A command
  * "@biome <id>" flies to the nearest biome of that id. A stop may give "phases" instead of "commands". "@use"
- * right-clicks the nearest entity and "@cursor <x> <y>" moves the mouse, for shooting screens.
+ * right-clicks the block or entity under the crosshair (else the nearest entity), "@cursor <x> <y>" moves the
+ * mouse, "@key <name>" presses a key in the open screen and "@drag <x1> <y1> <x2> <y2>" drags the left button
+ * across it, for shooting screens.
  *
  * In game: /lens tour <name>. Unattended: -Dexile.lens.autotour=<name> makes a fresh world from the title screen,
  * runs the tour, writes screenshots/lens-<name>.txt (one line per shot: file, position, biome) and quits.
@@ -109,6 +111,8 @@ final class LensClient {
             if (!autoWorldRequested && (mc.screen instanceof TitleScreen || mc.screen instanceof AccessibilityOnboardingScreen)) {
                 autoWorldRequested = true;
                 mc.options.onboardAccessibility = false;
+                // An unattended run's window is rarely in front; pausing on lost focus would freeze the world mid-tour.
+                mc.options.pauseOnLostFocus = false;
                 mc.options.save();
                 createWorld(mc);
                 return;
@@ -325,6 +329,15 @@ final class LensClient {
             use(mc);
             return;
         }
+        if (c.startsWith("@key ")) {
+            key(mc, c.substring("@key ".length()).trim());
+            return;
+        }
+        if (c.startsWith("@drag ")) {
+            String[] a = c.substring("@drag ".length()).trim().split("\\s+");
+            drag(mc, Double.parseDouble(a[0]), Double.parseDouble(a[1]), Double.parseDouble(a[2]), Double.parseDouble(a[3]));
+            return;
+        }
         if (c.startsWith("@cursor ")) {
             String[] a = c.substring("@cursor ".length()).trim().split("\\s+");
             cursor(mc, Double.parseDouble(a[0]), Double.parseDouble(a[1]));
@@ -357,11 +370,17 @@ final class LensClient {
     }
 
     /**
-     * "@use": right-click the nearest entity within 6 blocks, as the player would (opens a villager's trades, a
-     * horse's inventory), so a tour can shoot a screen. Needs creative or survival, not spectator.
+     * "@use": right-click what the crosshair is on, as the player would: a block (a command post, a chest) or an
+     * entity; with neither, the nearest entity within 6 blocks (a villager's trades, a horse's inventory). Needs
+     * creative or survival, not spectator.
      */
     private static void use(Minecraft mc) {
         if (mc.player == null || mc.level == null || mc.gameMode == null) {
+            return;
+        }
+        if (mc.hitResult instanceof net.minecraft.world.phys.BlockHitResult block
+                && block.getType() == net.minecraft.world.phys.HitResult.Type.BLOCK) {
+            mc.gameMode.useItemOn(mc.player, net.minecraft.world.InteractionHand.MAIN_HAND, block);
             return;
         }
         net.minecraft.world.entity.Entity target = null;
@@ -384,19 +403,57 @@ final class LensClient {
         mc.gameMode.interact(mc.player, target, net.minecraft.world.InteractionHand.MAIN_HAND);
     }
 
+    /** "@key <name>": press and release a key in the open screen; names as in key.keyboard.* (tab, period, h). */
+    private static void key(Minecraft mc, String name) {
+        if (mc.screen == null) {
+            ExileLens.LOGGER.warn("Exile Lens: @key {} with no screen open", name);
+            return;
+        }
+        int code = com.mojang.blaze3d.platform.InputConstants.getKey("key.keyboard." + name).getValue();
+        var screen = mc.screen; // the press may close it (escape)
+        screen.keyPressed(code, 0, 0);
+        screen.keyReleased(code, 0, 0);
+    }
+
+    /** "@drag <x1> <y1> <x2> <y2>": a left-button drag across the open screen, in @cursor's GUI coordinates. */
+    private static void drag(Minecraft mc, double x1, double y1, double x2, double y2) {
+        if (mc.screen == null) {
+            return;
+        }
+        double[] o = origin(mc);
+        double ax = o[0] + x1, ay = o[1] + y1, bx = o[0] + x2, by = o[1] + y2;
+        mc.screen.mouseClicked(ax, ay, 0);
+        mc.screen.mouseDragged(bx, by, 0, bx - ax, by - ay);
+        mc.screen.mouseReleased(bx, by, 0);
+    }
+
+    /** @cursor's origin: the open container window's top-left corner, else the screen's centre. */
+    private static double[] origin(Minecraft mc) {
+        var window = mc.getWindow();
+        if (mc.screen instanceof net.minecraft.client.gui.screens.inventory.AbstractContainerScreen<?> s) {
+            return new double[] {s.getGuiLeft(), s.getGuiTop()};
+        }
+        return new double[] {window.getGuiScaledWidth() / 2.0, window.getGuiScaledHeight() / 2.0};
+    }
+
     /**
      * "@cursor <x> <y>": move the mouse to GUI pixels from the open container window's top-left corner (or from
      * the screen's centre when none is open), so a shot catches hover states and tooltips.
      */
     private static void cursor(Minecraft mc, double x, double y) {
         var window = mc.getWindow();
-        double ox = window.getGuiScaledWidth() / 2.0, oy = window.getGuiScaledHeight() / 2.0;
-        if (mc.screen instanceof net.minecraft.client.gui.screens.inventory.AbstractContainerScreen<?> s) {
-            ox = s.getGuiLeft();
-            oy = s.getGuiTop();
-        }
+        double[] o = origin(mc);
         double scale = window.getGuiScale();
-        org.lwjgl.glfw.GLFW.glfwSetCursorPos(window.getWindow(), (ox + x) * scale, (oy + y) * scale);
+        double px = (o[0] + x) * scale, py = (o[1] + y) * scale;
+        org.lwjgl.glfw.GLFW.glfwSetCursorPos(window.getWindow(), px, py);
+        // An unfocused window gets no cursor callback, so hand the move to the mouse handler directly (dev names).
+        try {
+            var onMove = net.minecraft.client.MouseHandler.class.getDeclaredMethod("onMove", long.class, double.class, double.class);
+            onMove.setAccessible(true);
+            onMove.invoke(mc.mouseHandler, window.getWindow(), px, py);
+        } catch (ReflectiveOperationException e) {
+            ExileLens.LOGGER.warn("Exile Lens: @cursor couldn't reach MouseHandler.onMove: {}", e.toString());
+        }
     }
 
     /**

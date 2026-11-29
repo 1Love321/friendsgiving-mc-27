@@ -1,5 +1,7 @@
 package com.cybersicilian.exile_wilderness.world.landmark;
 
+import com.cybersicilian.exile_wilderness.geo.Geography;
+import com.cybersicilian.exile_wilderness.world.places.Places;
 import com.mojang.serialization.Codec;
 import com.mojang.serialization.MapCodec;
 import com.mojang.serialization.codecs.RecordCodecBuilder;
@@ -59,13 +61,11 @@ public final class LandmarkStructure extends Structure {
                 if (surface - y > k.wetDepth) {
                     continue; // deeper water above the ground here than this kind stands in
                 }
-                if (k.maxSlope > 0 && slope(ctx, x, z, k.reach, y) > k.maxSlope) {
-                    continue;
-                }
                 // A kind that stands in water is built on the water's surface (its stilts reach down); prefer the
                 // shallowest spot for it, and the highest for the rest.
                 int score = k.wetDepth > 0 ? -(surface - y) * 64 + y : y;
-                if (score > bestY) {
+                // The slope test costs nine height samples, so only a spot that would win pays for it.
+                if (score > bestY && (k.maxSlope == 0 || slope(ctx, x, z, k.reach, y) <= k.maxSlope)) {
                     bestY = score;
                     best = new BlockPos(x, surface + 1, z);
                 }
@@ -76,7 +76,10 @@ public final class LandmarkStructure extends Structure {
         }
         BlockPos origin = best;
         long seed = ctx.seed() ^ origin.asLong() * 0x9E3779B97F4A7C15L;
-        return Optional.of(new GenerationStub(origin, builder -> builder.addPiece(new LandmarkPiece(k, origin, seed))));
+        // Its title from where it stands (the region, peak or river it is in), when the world has named geography.
+        Geography g = k.announce ? Places.of(ctx.chunkGenerator(), ctx.randomState(), ctx.heightAccessor()) : null;
+        LandmarkPiece.Siting siting = g == null ? null : (id, o, own, draw) -> g.landmarkTitle(id, o.getX(), o.getZ(), own, draw);
+        return Optional.of(new GenerationStub(origin, builder -> builder.addPiece(new LandmarkPiece(k, origin, seed, null, siting))));
     }
 
     /** How far the ground at the footprint's corners and edges strays from the centre's height. */

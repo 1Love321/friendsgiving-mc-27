@@ -27,7 +27,7 @@ public final class Turrets {
     public static final Profile ARROW = new Profile(16, 20, 3.0, 0.05);
     /**
      * Fire control for a CBC autocannon: 48 blocks, re-aimed four times a second. CBC's real muzzle speed depends on the
-     * barrel; this is a flat-ish autocannon round, to be tuned in a pack run (#issue in docs/ammo-and-turrets.md).
+     * barrel; this is a flat-ish autocannon round, to be tuned in a pack run (#477).
      */
     public static final Profile CANNON = new Profile(48, 5, 4.0, 0.025);
 
