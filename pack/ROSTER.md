@@ -293,6 +293,7 @@ The look pass (#323). None of these adds a system; each is held to the fps budge
 | Particle Rain | `particle-rain` | 4.0.4 | MIT | Rain, snow, sand and fog particles. Capped at 1000 particles (default 1500) for the budget (`config/particlerain/config.json`) |
 | ItemPhysic Lite | `itemphysic-lite` | 1.6.13 | LGPL-2.1-only | Dropped items lie flat |
 | 3D Skin Layers | `3dskinlayers` | 1.11.4 | tr7zw Protective License | Friends' skins in 3D. Same author and terms as Entity Culling: fine as a download reference |
+| [ETF] Entity Texture Features | `entitytexturefeatures` | 7.2.8 | LGPL-3.0-only | Draws gilded critters gold by their name (#457; `assets/<ns>/etf/random/entity/`, drawn by `tools/textures/gild_critters.py`), and is the route for retexturing outlier mobs |
 
 ## Fauna (passive and wild animals, 2026-11-29)
 
