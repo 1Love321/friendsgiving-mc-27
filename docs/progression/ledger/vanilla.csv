@@ -102,9 +102,9 @@ minecraft,minecraft:prismarine_shard,Prismarine Shard,item,3,"Guardians, in ocea
 minecraft,minecraft:prismarine_crystals,Prismarine Crystals,item,3,"Guardians, in ocean monuments",,,,keep,none,,
 minecraft,minecraft:terracotta,Terracotta,block,0,"Clay block fired in a pit kiln, dyed at the masonry table; glazed by a second firing; natural in badlands",exile_core:pit_kiln,construction,1,recipe,datapack,,Furnace recipe removed (#170)
 minecraft,minecraft:*_terracotta,Terracotta,block,0,"Clay fired in a furnace, dyed at the masonry table; glazed by a second firing; natural in badlands",exile:masonry_table,construction,1,keep,none,,
-minecraft,minecraft:*_glazed_terracotta,Terracotta,block,0,"Clay fired in a furnace, dyed at the masonry table; glazed by a second firing; natural in badlands",exile:masonry_table,construction,1,keep,none,,
-minecraft,minecraft:*_concrete,Concrete,block,0,Concrete powder set by water,exile:masonry_table,construction,1,keep,none,,
-minecraft,minecraft:*_concrete_powder,Concrete powder,block,0,"Sand, gravel and a dye at the masonry table",exile:masonry_table,construction,1,keep,none,,
+minecraft,minecraft:*_glazed_terracotta,Glazed terracotta,block,1,"Dyed terracotta glazed by a second firing in a built kiln (its hatch needs iron hinges)",exile_core:kiln_hatch,construction,1,recipe,datapack,,"Act 0 thinned (docs/progression/vanilla-rework.md s6, #415): built kiln only (exile/kiln/pack.json built_only)"
+minecraft,minecraft:*_concrete,Concrete,block,1,Concrete powder set by water,,construction,1,keep,none,,"Act 0 thinned (docs/progression/vanilla-rework.md s6, #415): follows its powder"
+minecraft,minecraft:*_concrete_powder,Concrete powder,block,1,"Four sand, four gravel and a dye in Create's mechanical mixer (its whisk is iron)",create:mechanical_mixer,construction,1,recipe,datapack,,"Act 0 thinned (docs/progression/vanilla-rework.md s6, #415): crafting off; act0_thinning.py"
 minecraft,minecraft:netherrack,Netherrack,block,4,"The Nether, through the Descent (Act 4); masonry table for cut forms",exile:masonry_table,construction,22,keep,none,,
 minecraft,minecraft:nether_brick*,Nether Brick,block,4,"The Nether, through the Descent (Act 4); masonry table for cut forms",exile:masonry_table,construction,22,keep,none,,
 minecraft,minecraft:red_nether_brick*,Red Nether Brick,block,4,"The Nether, through the Descent (Act 4); masonry table for cut forms",exile:masonry_table,construction,22,keep,none,,
@@ -156,14 +156,14 @@ minecraft,minecraft:waxed_*,Copper block family,block,0,"Copper ingots at the fo
 minecraft,minecraft:lightning_rod,Lightning Rod,block,0,Copper ingots at the forge,exile:forge,smithing,1,keep,none,,In-world recipe: a struck copper frame (design: Crafting)
 minecraft,minecraft:glass,Glass,block,0,Sand fired in a kiln,exile_core:kiln_hatch,construction,1,keep,none,,
 minecraft,minecraft:glass_pane,Glass Pane,block,0,Glass at the workbench,exile:workbench,construction,1,keep,none,,
-minecraft,minecraft:*_stained_glass,Stained glass,block,0,Glass and a dye at the workbench,exile:workbench,construction,1,keep,none,,
-minecraft,minecraft:*_stained_glass_pane,Stained glass pane,block,0,Stained glass at the workbench,exile:workbench,construction,1,keep,none,,
+minecraft,minecraft:*_stained_glass,Stained glass,block,1,Eight glass and a dye in Create's mechanical mixer,create:mechanical_mixer,construction,1,recipe,datapack,,"Act 0 thinned (docs/progression/vanilla-rework.md s6, #415): crafting off; act0_thinning.py"
+minecraft,minecraft:*_stained_glass_pane,Stained glass pane,block,1,Stained glass at the workbench,exile:workbench,construction,1,keep,none,,"Act 0 thinned (docs/progression/vanilla-rework.md s6, #415): follows its glass"
 minecraft,minecraft:tinted_glass,Tinted Glass,block,2,Glass and amethyst (Act 2),exile:workbench,construction,10,keep,none,,
 minecraft,minecraft:glass_bottle,Glass Bottle,item,0,Glass at the workbench; flask bodies are Exile Core's,exile:workbench,construction,1,keep,none,,
 minecraft,minecraft:*_wool,Wool,block,0,Sheared from sheep; dyed at the loom,exile:loom,tailoring,1,keep,none,,
 minecraft,minecraft:*_carpet,Carpet,block,0,Wool at the loom,exile:loom,tailoring,1,keep,none,,
 minecraft,minecraft:*_bed,Bed,block,0,Wool and planks at the loom,exile:loom,tailoring,1,keep,none,,A bed makes a room a bedroom (room scanner) and sets a respawn point; the world spawn is your cryopod (Frontier CryoWake)
-minecraft,minecraft:*_banner,Banner,block,0,Wool and a stick at the loom; patterns on the vanilla loom,exile:loom,tailoring,1,keep,none,,
+minecraft,minecraft:*_banner,Banner,block,1,"Wool, a stick and an iron nugget for the crossbar fitting; patterns on the vanilla loom",exile:loom,tailoring,1,recipe,datapack,,"Act 0 thinned (docs/progression/vanilla-rework.md s6, #415): the iron nugget is the gate until the exile loom weaves banners from cloth (#20); act0_thinning.py"
 minecraft,minecraft:*_dye,Dye,item,0,"From flowers and minerals; one ingredient, so your own 1x1 grid",,farming,1,keep,none,,
 minecraft,minecraft:candle,Candle,block,0,String and wax (#c:wax: honeycomb or Complicated Bees' beeswax),exile:workbench,construction,1,recipe,datapack,,
 minecraft,minecraft:*_candle,Coloured candle,block,0,A candle and a dye,exile:workbench,construction,1,keep,none,,
