@@ -93,6 +93,7 @@ Added 2026-11-29 from the hostile-mobs wave (`docs/inspiration/2026-11-29-hostil
 | Creating Space | `creating-space` | 1.7.23 | MIT | Overlaps CelesTech; a route into the one space spine |
 | Create Cosmonautics | `create-cosmonatics` | 26.08.307 (beta) | GPL-3.0-or-later | Rockets on Sable; its titanium ore is the pack's titanium (Act 8). Back 2026-11-29 (Ian) |
 | Ender IO | `enderio` | 8.2.14-beta | Unlicense | Energy conduits only: Exile Core's four wire colours share a tile (docs/wiring-conduits.md, #22). Everything else is cut by the ledger (`wiring` family) |
+| CC: Tweaked | `cc-tweaked` | 1.122.0 (beta) | CCPL / MPL-2.0 | Lua computers at Act 3, turtles and the colour tier at Act 4; reads and drives Create through Create's own peripherals; redstone output needs power (`computers` family, #534) |
 
 ## Create
 

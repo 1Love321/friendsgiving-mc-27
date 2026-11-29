@@ -205,3 +205,4 @@ configs are in `/home/user/pack-configs/server/config/`. Vanilla's data is `serv
 | `vanilla` | minecraft; every vanilla item, block, mob, structure, recipe and loot table |
 | `fauna` | alexsmobs, naturalist, friendsandfoes, enderzoology, endermanoverhaul, creeperoverhaul, variantsandventures, codxlib, resourcefulconfig, crittersandcompanions, hybrid_birds, hapi, yet_another_config_lib_v3; the wild and hostile mob mods, wired into food, hides, Alchemy, jars and cages, Tinkers and the bestiary (`families/fauna.md`) |
 | `wiring` | enderio, endercore; Ender IO is kept only for its energy conduits, as Exile Core's four wire colours (`docs/wiring-conduits.md`) |
+| `computers` | computercraft; CC: Tweaked's computers (Act 3), turtles and colour tier (Act 4); no tool or crafting turtles (`families/computers.md`, #534) |

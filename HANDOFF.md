@@ -58,7 +58,7 @@ Prior work and decisions also sit in Ian's Engineering Journal (Composite), jour
 
 ## Current state
 
-2026-11-29 14:20 MST. `main` holds all the work below unless a line names a branch. Paragraph-length detail for each item moved to [docs/handoff/pack-state.md](docs/handoff/pack-state.md) ("Current state detail, 2026-11-29"); the issue named on each line has the checks.
+2026-11-29 15:20 MST. `main` holds all the work below unless a line names a branch. Paragraph-length detail for each item moved to [docs/handoff/pack-state.md](docs/handoff/pack-state.md) ("Current state detail, 2026-11-29"); the issue named on each line has the checks.
 
 **Recovery (2026-11-29 14:05).** Composite's stash-and-fast-forward at 13:41 dropped 119 untracked files and reset 15 edits in this checkout (see Known issues). They were restored from the stash and committed: game slot `863f9d6c`, coins `43b0a6d0`, Wilderness `615cf458`, Command `9b9188ff`, Core Resonance faces `a5fb93df`, static wiki `50ecfc61`, progression data `15236465`. Main compiles; rules, Commons, Wilderness and Command tests, `check_datapacks.py` and `build.py --check` pass. Safety refs: `refs/rescue/tree-20261129` (whole tree), tag `rescue/stash-20261129-1341` (the stash). Spellcraft is on local branch `wip/spellcraft-528`, off main until Ian answers #528; its Core package does not compile yet.
 
@@ -71,13 +71,15 @@ Built, waiting on a look in a client (one game at a time, `tools/game-slot`):
 - Magic: *The Resonant Art* across Iron's Spells, Ars Nouveau, Botania and Neo Vitae; pools, Source jars and the altar have Liquid Resonance faces (#384); Ars' Source costs #509; Spellcraft proposal #528 ([docs/progression/spellcraft.md](docs/progression/spellcraft.md)); Ars 'n Spells #529.
 - Starfall Wiki is static pages (#532: the github-pages environment must allow `main` before the first deploy).
 
-Elsewhere: guns and brewing on local branches `claude/gunsmithing` (`../fg-gunsmithing`) and `claude/brewing-fluids` (`../fg-guns-brewing`), #489-#498; the integration branch `integrate/friendsgiving` (2026-11-29 afternoon) is merging every open PR (#500, #501, #514, #531) and lane branch, #19's Core slices included; #312's ledger aliases are on main (`dcaee4bb`). Older branches (stockpiles #228, Act 0 animations #215, campfire stages #229, block art #297, commons townsperson, broken-not-gone #37, materials #52) are listed in pack-state.md.
+Elsewhere: guns and brewing on local branches `claude/gunsmithing` (`../fg-gunsmithing`) and `claude/brewing-fluids` (`../fg-guns-brewing`), #489-#498; the integration branch `integrate/friendsgiving` (2026-11-29 afternoon) is merging every open PR (#500, #501, #514, #531) and lane branch, #19's Core slices included; #312's ledger aliases are on main (`dcaee4bb`); CC: Tweaked (#534: computers Act 3, turtles and colour tier Act 4, `computers` family) is on `claude/cc-tweaked-a86bed`. Older branches (stockpiles #228, Act 0 animations #215, campfire stages #229, block art #297, commons townsperson, broken-not-gone #37, materials #52) are listed in pack-state.md.
 
-Inspiration waves waiting on Ian: #274, #451, #473, the Abiotic Factor notes ([docs/inspiration/](docs/inspiration/)). Compatibility matrix: 125 mods, `check_matrix.py` clean. Memory budget #443; energy wires #406; Oritech fork #8; Leads #259, #260, #470; Living world #153.
+Inspiration waves waiting on Ian: #274, #451, #473, the Abiotic Factor notes ([docs/inspiration/](docs/inspiration/)). Compatibility matrix: 126 mods; with a full content index `check_matrix.py` exits 1 on 15 ledger mods with no matrix entry, on main too (#539). Memory budget #443; energy wires #406; Oritech fork #8; Leads #259, #260, #470; Living world #153.
 
 ## Triage
 
 - Agents: [#527](https://github.com/cybersicilian/friendsgiving-mc-27/issues/527) small: the Sedgemere pool (`minecraft:lake` with `in_square`) crashes chunk generation ("Requested chunk unavailable"); done when pools never read outside the 3×3 region and a run through Sedgemere chunks generates cleanly.
+- Agents: [#544](https://github.com/cybersicilian/friendsgiving-mc-27/issues/544) small: 30 of 33 `machine_xp` tables never pay (namespace not watched in `MachineBuilding`); done when a placed alternator pays its build XP in a GameTest.
+- Agents: [#539](https://github.com/cybersicilian/friendsgiving-mc-27/issues/539) small: 15 ledger mods have no matrix entry; done when `check_matrix.py --index DIR` exits 0 with a full index.
 - Agents: #510 small: positionless `isRaining()`/`isThundering()` under WS&T (cauldrons, sleeping); done when a `-PwithWeather2` GameTest fills a cauldron under a storm only.
 - Agents: #480 medium (client): boot with WS&T, tour each storm, spark-profile one; done when the boot test passes and particle rates are set.
 
@@ -148,6 +150,7 @@ Leads (quests): issues and detail in [docs/handoff/open-issues.md](docs/handoff/
 
 - [#447](https://github.com/cybersicilian/friendsgiving-mc-27/issues/447) Industrial weave (detail in [docs/handoff/open-issues.md](docs/handoff/open-issues.md)).
 - Ammo stores and turrets: #477 fire control on a real CBC mount; #478 gun turret; #479 art review.
+- CC: Tweaked [#534](https://github.com/cybersicilian/friendsgiving-mc-27/issues/534): in-game check of the rewritten recipes and the needs_power rule on computers; Ian may pick turtle tools (design call, `docs/progression/families/computers.md`). Matrix gaps #539, machine XP #544.
 - [#436](https://github.com/cybersicilian/friendsgiving-mc-27/issues/436) Room climate: in-world check of the bands, then camp stations, greenhouses, critters, thaw and the Ledger line read it; Serene Seasons.
 - [#475](https://github.com/cybersicilian/friendsgiving-mc-27/issues/475) Irrigation and water capture (`docs/irrigation-and-water.md`): step 1, dry fields, built (Core `world/FieldWater`, uncommitted at writing; client check pending); next cistern, dew cairn, wells on a shared region aquifer, then ditch, olla, bronze drip line.
 - [#441](https://github.com/cybersicilian/friendsgiving-mc-27/issues/441) Kill cam: first look in a client, cancelling, two players, tuning the points and cooldown.
@@ -245,6 +248,7 @@ Leads (quests): issues and detail in [docs/handoff/open-issues.md](docs/handoff/
 
 ## Known issues and gotchas
 
+- Two code gotchas (Stockpile sort lambdas, Apotheosis loot categories vs data maps) are in [docs/handoff/pack-state.md](docs/handoff/pack-state.md#known-issues-moved-from-handoff).
 - `minecraft:lake` on the surface with `in_square` reads biomes up to two chunks east and south (its 16×16 freeze pass plus the biome zoom's fuzz) and crashes world generation; keep lake-like features to a small footprint or a fixed origin (#527, 2026-11-29).
 
 - Mixin targets on methods NeoForge overloads (`HumanoidArmorLayer.renderArmorPiece`, renderers' `render`) must name the full descriptor: a bare name picks the first match, which may be a forwarding stub, and a required injection that finds nothing crashes every client at startup (#519, 2026-11-29).
@@ -252,7 +256,6 @@ Leads (quests): issues and detail in [docs/handoff/open-issues.md](docs/handoff/
 - Weather: with WS&T loaded, positionless `level.isRaining()` is nearly always false; ask `world/weather/Sky` (#510). A `@GameTestHolder` class is loaded in every GameTest run, so one naming another mod's classes breaks runs without it: register it from compat instead (`Weather2GameTest`).
 - Boot tests: a server dying seconds after Done is Simple Voice Chat failing to bind UDP 24454 (another server holds it); `boot-test.sh` uses `BOOT_VOICE_PORT`. Test after ModernFix's "took N seconds to load", not Done (`pack/BOOT-TEST.md` run 19).
 - Named geography's core is in Exile Wilderness (`geo/`), not `libs/exile-rules`: Wilderness doesn't depend on Core (Lens's runtime lacks it). Commons gets the namer over IMC.
-- Exile Core `storage/StockpileService` sorts with lambdas, not `BlockPos::getY` references: since `BlockPos.getY(long)` came in with another session's work the references are ambiguous and Core would not compile. A Lens run that starts while another session rebuilds a jar it loads crashes with a `ClassNotFoundException` (seen with `Purse`); run it again. Lens shots came out as the pause menu until `pauseOnLostFocus:false` was set in `mods/exile-lens/run/options.txt` (the run folder is local); set it on a fresh checkout.
 - Uncommitted edits in the shared `main` checkout can be lost when another session fast-forwards it. On 2026-11-29 at 12:49 and 12:51, the reflog shows `merge ej/...: Fast-forward` followed by `reset: moving to HEAD`. Afterwards, Commons' `lang/en_us.json` and `docs/decisions.md` matched HEAD again, losing the diamond chip rename and the counterfeiting and Coin Cannon strings; both were restored by hand. If your work disappears, check `git reflog` and `git stash list`.
 - `tools/pack-audit/keeps_state.py` skips any path containing `.claude`, so it reports "All 0 block entities" when run from an agent worktree. Copy `mods/*/src/main/java` and the script out of the worktree to get a real result.
 - Stockpiles: only axis-aligned rectangles form. A pile added by using a block on a block flickers on the client until the server corrects it. The rope a player is holding is lost on restart (#228).
@@ -282,7 +285,6 @@ Leads (quests): issues and detail in [docs/handoff/open-issues.md](docs/handoff/
 - The root gradle.properties turns the configuration cache on; build scripts must not read project properties inside task actions (copyToDist did; fixed 2026-11-28).
 - Third-draft perk ids replaced most second-draft ones. `AlchemyPlayers` still asks for `alchemy.wide_nodes`, `alchemy.deep_pot` and `alchemy.clean_seal`, which no longer exist (always false); `alchemy.steady_paddle`, `alchemy.compound_lore` and `alchemy.fourth_finish` still match. The roster's `fury` flask is still +10% damage, not the tab's "attacks can't be interrupted" (#86).
 - Mods that depend on another pack mod through the composite (Frontier on Core, Tinkers on Frontier and Core) must be built from the root, `./gradlew :exile-tinkers:build`; `cd mods/exile-tinkers && ../../gradlew build` cannot resolve `com.cybersicilian.exile_frontier`.
-- Apotheosis resolves loot categories before NeoForge attaches item data maps, so its `loot_category_overrides` data map cannot categorise Tinkers tools in time for affix loot entries to validate; Exile Tinkers' `LootCategoryMixin` reads the bridge table instead. The bridge's reload listener is registered at highest priority so it loads before Placebo's registries. The dev server also logs Apotheosis' own `apotheosis:book` recipe error (Patchouli absent); not ours.
 - Add later decisions to the journal page "Friendsgiving 2027 design log" (the journal is sometimes unreachable from cloud sessions; then append to `docs/journal/`).
 
 **Older branch note (`user/Ian` versus `main`, 2026-11-29 05:30):** moved to [docs/handoff/pack-state.md](docs/handoff/pack-state.md); see Where things live for which branch carries the pack now.
