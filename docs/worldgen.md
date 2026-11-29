@@ -250,7 +250,7 @@ source at server start (`world/rings/`), and the layout is data: `data/exile_wil
   | Settling | 600 to 1,500 | 1 to 2 | Taiga, dark forest, swamp, savanna, lavender and moonlight groves; windswept hills. |
   | Frontier | 1,500 to 2,700 | 3 to 4 | Redwood groves, old growth taiga, jungles, Verdigris Wilds, mangroves, desert, badlands; the first true peaks. |
   | Hardlands | 2,700 to 3,900 | 5 to 6 | Snow and ice, eroded and wooded badlands, bamboo; frozen and painted peaks. Unlisted Terralith biomes start here. |
-  | Reaches | 3,900 to 5,000 | 7 to 10 | Volcanic craters and peaks, Yellowstone, skylands, amethyst canyon, cloud forest, caldera, mushroom fields. |
+  | Outlands | 3,900 to 5,000 | 7 to 9 | Volcanic craters and peaks, Yellowstone, skylands, amethyst canyon, cloud forest, caldera, mushroom fields. |
   | Beyond | 5,000 and out | | Everything, unlimited. |
 
 - **Voronoi cells, not circles.** The map is cut into cells of about 320 blocks with jittered centres and noise-bent
@@ -263,8 +263,9 @@ source at server start (`world/rings/`), and the layout is data: `data/exile_wil
 - **Every biome is guaranteed.** Each ring's biomes get two anchor cells round the ring's middle at seed-rotated
   angles, where that biome is forced on the matching ground.
 - **Climate and soil** come from the biome (Exile Core), so they follow the rings: the world warms, dries, freezes and
-  turns volcanic as you go out. **Redwood groves** sit in the Frontier ring. **The Reaches ring** is where the four
-  Reach keys' biomes live. Which Reach takes which quadrant waits on the progression pass and Frontier.
+  turns volcanic as you go out. **Redwood groves** sit in the Frontier ring. The four Reaches are
+  their own pillar dimensions at Act 10, not part of this map; the outer ring is the Outlands. The act per ring waits
+  on the progression pass.
 - **Existing worlds** keep their wrapper in level.dat. Changing the JSON changes only chunks not yet generated.
 
 ## How we look at it

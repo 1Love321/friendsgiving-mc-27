@@ -47,7 +47,7 @@
                    "terralith:frozen_cliffs"]
     },
     {
-      "name": "reaches",
+      "name": "outlands",
       "outer": 5000,
       "land": ["terralith:volcanic_crater", "terralith:yellowstone", "terralith:mirage_isles",
                "terralith:skylands_spring", "terralith:skylands_summer", "terralith:skylands_autumn",
