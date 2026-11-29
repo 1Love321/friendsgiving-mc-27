@@ -253,6 +253,10 @@ file = "config/tfmg-common.toml"
 hash = "4c8abdb9b1be5da22ca17babc1923b12b9ca503f540054d96a36e05c5d45528a"
 
 [[files]]
+file = "config/tide/tide_server.json"
+hash = "e5a0c895128eb4bc373d70944f044372003bd17f400b1e01d804ac277724b256"
+
+[[files]]
 file = "config/twilightforest-common.toml"
 hash = "d702ec7b8a124a526ed773c9f023c496f0d2740acfc0d5e8718f1c752fb1bf72"
 
