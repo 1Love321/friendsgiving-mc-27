@@ -49,7 +49,7 @@ Prior work and decisions also sit in Ian's Engineering Journal (Composite), jour
 - `tools/encyclopedia/`: the Artificer's Compendium, the design document bound as a book-style encyclopaedia (published at https://claude.ai/artifact/FesyNqMGPSZNGhyqssWj8m). `python3 tools/encyclopedia/build.py`; to regenerate, see its README.
 - Ian's local checkout: `~/Documents/Projects/friendsgiving-mc-27`. Modlab workspace: `~/Documents/Projects/modlab`.
 
-## Current state — 2026-11-28
+**Last updated:** 2026-11-28 18:48 MST, by claude-code: Exile Tinkers first slice (#6) on claude/exile-tinkers-slice-1, commit 8751090: Apotheosis bridge (Apothic Enchanting rows in Tinkers' merged enchantment map; Tinkers tools categorised for Apotheosis by the bridge table… Earlier hand-offs are under Deltas and in `ej handoff log`.
 
 The repo was restructured on `user/Ian` from the old Forge 26.3 starter into the layout above. The rules library
 (`libs/exile-rules`) is written and its 28 tests pass. Exile Core's first slice (#5) compiles and a dev server reaches Done on Ian's Mac (3694b4f). It has not been played in a client yet: player data as an attachment, vanilla XP removed,
@@ -111,10 +111,7 @@ Agents:
 - #9-#15: Exile Frontier work, claimed by the Terraria-track thread.
 
 Human (Ian):
-- #80 small: approve the sickness cures (restorative flask, good-home bed, medicinal dish, town healer).
-- #84 small: approve the food draft numbers.
 - #3 small: make the Prism instance and register it in Modlab.
-- #57 small: review the third skills draft (21 skills in three areas of seven, verb perks, feats; Skills and perks tab); PR #77 encodes it.
 - #89 small: review the Magic tab (one magic system on Iron's Spells, foci, constructs, accessories).
 - #58 small: review the flora, fauna and food draft.
 - #63 small: review the Alchemy tab (roster, cauldron map, Alchemy as its own skill; flask and draught properties now verbs).
@@ -228,6 +225,12 @@ the pack ships as a packwiz export (`cd pack && packwiz modrinth export`). Serve
 - Detailed design decisions are in the plan doc's "Open questions and decisions".
 
 ## Deltas
+
+<!-- composite:deltas · newest first; Composite rewrites this block on every merge (ej handoff merge / merge_handoff) -->
+- **2026-11-28 18:48 MST** · claude-code · `claude/exile-tinkers-slice-1` `96d6cb3`→`8751090` (1 commit) · `h-3a03d9` — Exile Tinkers first slice (#6) on claude/exile-tinkers-slice-1, commit 8751090: Apotheosis bridge (Apothic Enchanting rows in Tinkers' merged enchantment map; Tinkers tools categorised for Apotheosis by the bridge table through one mixin on LootCategory.forItem, since Apotheosis resolves categories before item data maps attach; 25 affix loot entries for Tinkers gear, vanilla and Twilight entries switched off; rarity to a slot-carrying modifier and the socket modifier to Apotheosis sockets, synced by ApothBridge when a tool reaches a player; an accessory loot category with two affixes), spear (reach polearm), warhammer (fall-scaled smash), Tinkers' wings re-recipied onto phantom membrane and cobalt, Bellbronze and Scorchsteel as Tinkers materials, and the Foundry breaker hook for #65 (heads in #exile_tinkers:foundry_breakers, cobalt and its alloys, registered with Frontier's FoundryStone). Builds from the root; dev server reaches Done with Tinkers, Apotheosis, Frontier and Core loaded and no exile_tinkers errors. Not played in a client. **Decided:** The first Nether-side Tinkers metal is cobalt (Materials tab Act 5 row, Tinkers' own material), so #65 needs no new metal; the rule is the material tag #exile_tinkers:foundry_breakers (cobalt, manyullyn, hepatizon, queen's slime, cinderslime), Scorchsteel excluded per Ian. Rarity gives slots, not numbers (uncommon +1 upgrade, rare +1/+1 ability, epic +2/+1, mythic +2/+2). Tinkers' javelin, fishing rod and wings modifier are reused rather than duplicated; the spear is the reach polearm, the warhammer the smash weapon. Apotheosis' loot_category_overrides data map cannot categorise Tinkers tools in time for its affix loot entries to validate, so the bridge table plus a mixin replaces it. Mods depending on other pack mods must be built from the root (composite substitution).
+- **2026-11-28 18:09 MST** · codex-mcp-client · `claude/pack-tests` at `96d6cb3`, no commits · `h-a7fc69` — Partial #90/#31: family inventory and runtime registry GameTest, offline source/tag audit with focused forbidden-mod and resident checks; current audit fails on unresolved entries. **Next:** Complete the family inventory and data/asset gaps, add non-item adapters and exported-pack reachable item/recipe checks for all audit rows, build and exercise GameTest with the full pack; #90, #31 and #49 remain open. **Decided:** An unlisted member is unresolved, not evidence that an item is absent; keep audit red until verified. Chipped and Sophisticated Backpacks are approved later decisions.
+- **2026-11-28 18:07 MST** · codex-mcp-client · `claude/commons-market` at `96d6cb3`, no commits · `h-8accd9` — Partial #26/#28: Charter, town hall fixture, reloadable economy tables, Trade Post item capability, refusal persistence; Commons build passes offline. **Next:** Integrate physical counter with townsperson branch and Core's single Ledger, finish stockpile and package integration, verify datapacks and gameplay in a world; issues #26 and #28 remain open. **Decided:** Use item tags for commodities and a physical automation buffer; retain abstract market stock pending Core integration. Require the town ledger in room typing.
+<!-- /composite:deltas -->
 
 - 2026-11-28: tools/encyclopedia (the Artificer's Compendium generator) added and published; #68 and #69 opened.
 - 2026-11-28: libs/exile-rules (tested) and Exile Core first slice code (uncompiled, #2, #5).
