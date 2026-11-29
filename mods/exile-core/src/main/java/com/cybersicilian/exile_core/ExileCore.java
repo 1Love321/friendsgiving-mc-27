@@ -39,7 +39,7 @@ public final class ExileCore {
     public ExileCore(IEventBus modBus, ModContainer container) {
         ExileAttachments.TYPES.register(modBus);
         com.cybersicilian.exile_core.gear.BrokenGear.init(modBus);
-        modBus.addListener((net.neoforged.neoforge.event.RegisterGameTestsEvent e) -> { e.register(com.cybersicilian.exile_core.gear.GearGameTest.class); e.register(com.cybersicilian.exile_core.kit.StarterKitGameTest.class); e.register(com.cybersicilian.exile_core.food.campfire.BowDrillGameTest.class); e.register(com.cybersicilian.exile_core.storage.PackAnimalGameTest.class); });
+        modBus.addListener((net.neoforged.neoforge.event.RegisterGameTestsEvent e) -> { e.register(com.cybersicilian.exile_core.gear.GearGameTest.class); e.register(com.cybersicilian.exile_core.kit.StarterKitGameTest.class); e.register(com.cybersicilian.exile_core.food.campfire.BowDrillGameTest.class); e.register(com.cybersicilian.exile_core.storage.PackAnimalGameTest.class); e.register(com.cybersicilian.exile_core.body.continence.ContinenceGameTest.class); });
         Alchemy.init(modBus);
         com.cybersicilian.exile_core.pottery.PotteryRegistry.init(modBus);
         if (FMLEnvironment.dist == Dist.CLIENT) ExileClient.init(modBus);
@@ -50,6 +50,7 @@ public final class ExileCore {
         com.cybersicilian.exile_core.storage.nearby.NearbyStorage.init(modBus);
         if (FMLEnvironment.dist == Dist.CLIENT) com.cybersicilian.exile_core.ledger.client.LedgerClient.init(modBus);
         BodyInit.init(modBus);
+        com.cybersicilian.exile_core.body.continence.ExileContinence.init(modBus);
         com.cybersicilian.exile_core.adrenaline.Adrenaline.init(modBus);
         com.cybersicilian.exile_core.purse.Purse.init(modBus);
         if (FMLEnvironment.dist == Dist.CLIENT) com.cybersicilian.exile_core.purse.client.PurseClient.init();
