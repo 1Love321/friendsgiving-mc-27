@@ -134,7 +134,7 @@ No KubeJS (ROSTER.md: data packs instead). In order of preference:
   ChemLib fluid ids and tag-as-item ingredients the boot test refuses; idempotent), then
   `python3 datapacks/tools/check_datapacks.py`, `tools/progression/check_merges.py --check` and `check_holes.py`.
   `tools/progression/consolidate.py` lists look-alikes, dead ends and single-use chains per family.
-- **Config** `pack/config/<file>` (common and client configs) and `pack/defaultconfigs/<file>` (server configs).
+- **Config** `pack/config/<file>` for common, client and server configs alike. NeoForge 21.1 reads server configs from `config/` (a world's `serverconfig/` only overrides them), and `defaultconfigs/` only seeds a file that does not exist yet, so a pack value there never reaches an instance that already ran.
   Write only the keys the pack changes, with a comment saying why; NeoForge fills in the rest.
 - **Exile Core data** (per-mod files only): `exile/skill_xp/<mod>.json`, `exile/furniture/<mod>.json`,
   `exile/machine_xp/<mod>.json` (see `docs/wiring.md`). Crafting recipes are assigned to stations in

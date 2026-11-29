@@ -65,8 +65,16 @@ file = "config/bits_n_bobs-common.toml"
 hash = "ffb91eaf1aedf49736a8bf75a7586cbba598cad068fea0b1cc7b32d2e306c4af"
 
 [[files]]
+file = "config/celestech-server.toml"
+hash = "aa01ef6994b7d844583d62ba597498c17dd34ecc2c9b6343677e8b871bbc1236"
+
+[[files]]
 file = "config/copycats-common.toml"
 hash = "d3e187dac177352c84b2f7e647b8ca5aa8f2fd1ddf3d07b495c5d4e7dae1c86a"
+
+[[files]]
+file = "config/create-server.toml"
+hash = "31395bafe1af4b7f6495e4065333e143ff0a73011b189ac7a4cbd1e64cbf3286"
 
 [[files]]
 file = "config/create-stuff-additions.toml"
@@ -85,12 +93,28 @@ file = "config/create_dragons_plus-common.toml"
 hash = "4696577cd7e68ea0c99db151a650b352573dd7f1c3778399b5823a27f72fe7ee"
 
 [[files]]
+file = "config/create_dragons_plus-server.toml"
+hash = "c9653e21859e3312641914b3122c85844925d19b5b53074b8b75bbc79943a2d9"
+
+[[files]]
 file = "config/create_enchantment_industry-common.toml"
 hash = "4265f67a183341d718f7fa1b5722e4516265172595dcdb4dcd10a327c8f8f64d"
 
 [[files]]
+file = "config/create_enchantment_industry-server.toml"
+hash = "ec3d87257f8deeca6da24ba310c2f2f6d7299f0b9abfbaa3ecd3ae921a5f7ef2"
+
+[[files]]
 file = "config/create_jetpack-common.toml"
 hash = "8cf29be891fb24eb015138eaaee7734bb37335e78a17acb17aefe9a1fd4a1fdb"
+
+[[files]]
+file = "config/create_mobile_packages-server.toml"
+hash = "815c32361f87b16b872f67b30509c448caf4c130b820c8589c221a462e8c237b"
+
+[[files]]
+file = "config/create_power_loader-server.toml"
+hash = "b70754f4f6a8b74808b098e2d0b1c236cdf0f2d5fa05e7e035d35194c85ea26c"
 
 [[files]]
 file = "config/create_stats-common.toml"
@@ -101,8 +125,20 @@ file = "config/createaddition-common.toml"
 hash = "302e79cbbb49638239352014f964dcf8b9480937e8bbb4909eacacab68ef8fd6"
 
 [[files]]
+file = "config/createbigcannons-server.toml"
+hash = "e8eb779dc841486f9a9b69a2f7dd72e65ac441913fe3a46593ea8ea59dc96770"
+
+[[files]]
+file = "config/createcafe-server.toml"
+hash = "2f7c477f7f107749f17d65b18fbaf89866744d24dd1802fa6cb4983781d11508"
+
+[[files]]
 file = "config/createcobblestone-common.toml"
 hash = "4577540adf17d95d8f76fe7ae7d4b004efba591fc91822ee30f77dc1283014ae"
+
+[[files]]
+file = "config/createdieselgenerators-server.toml"
+hash = "5bf145e3bcd193e2ddcb59bcb0546c39aa91589c3625d4b26778adf3a06184e7"
 
 [[files]]
 file = "config/dynamictrees-common.toml"
@@ -125,12 +161,24 @@ file = "config/farmersdelight-common.toml"
 hash = "a0316f4935c5d7139246d87ba8cd951db6bd74b3e30f65f0d34da84c792813df"
 
 [[files]]
+file = "config/firstaid-server.toml"
+hash = "870d53131bfde49ec32b1b4956d59824688169ee20b1e4cb923c3971e4efbc77"
+
+[[files]]
 file = "config/ftbultimine-server.snbt"
 hash = "f6f2b2cce7a8cfc3d9d22d0ebf7768bfcd87dbee876d8b56696d3a43d439fb86"
 
 [[files]]
+file = "config/garnished-server.toml"
+hash = "d0986145b8c48a15546fe14fb555c6fe6fc4bb26ae435c43c6f8c0d0babca8e7"
+
+[[files]]
 file = "config/immersive_portals.json"
 hash = "9049a0dbd3be4ccd197af5f954bbfee3f8d0087c9f112e19f76135187417c751"
+
+[[files]]
+file = "config/irons_spellbooks-server.toml"
+hash = "5bd633c8fa8168b94a8d22c5bb0d53eb88088fba5e14aeac50288cde57ced51c"
 
 [[files]]
 file = "config/light_bulb_addon_create_crafts_and__addions-common.toml"
@@ -149,8 +197,16 @@ file = "config/petrolsparts-common.toml"
 hash = "3e63ded83c201b46d739f473e53acb1e7259bad70e6f8969b61bd8668c54d2ef"
 
 [[files]]
+file = "config/petrolsparts-server.toml"
+hash = "b65cce3378485415100947dd114e38c28c202b3cc3a29d4dfa1d108e3e681b79"
+
+[[files]]
 file = "config/quark-common.toml"
 hash = "f5663e2fa571efd84fab32a0682863744003bb83a5ef772ebf006ddbdc0548dc"
+
+[[files]]
+file = "config/railways-server.toml"
+hash = "816ab464e36c830bd86ce4433dd60a133b2bc5c2d6584fa5b100cc4acab57c39"
 
 [[files]]
 file = "config/railways-untold/config.toml"
@@ -163,6 +219,10 @@ hash = "3b24a0a102084fb06c33f2bf8e231d4b2438c36c95161102dd5092f62ed4ec5d"
 [[files]]
 file = "config/sophisticatedbackpacks-common.toml"
 hash = "f96f7a41917838dfee36c69b9558d13d38d595a5fc7e078de451d0e56296d7f5"
+
+[[files]]
+file = "config/sophisticatedbackpacks-server.toml"
+hash = "99dc65917dc8f95737f39c77bff907c059680661d7eee75e3e6f483a56114d99"
 
 [[files]]
 file = "config/sophisticatedcore-common.toml"
@@ -195,66 +255,6 @@ hash = "4c8abdb9b1be5da22ca17babc1923b12b9ca503f540054d96a36e05c5d45528a"
 [[files]]
 file = "config/twilightforest-common.toml"
 hash = "d702ec7b8a124a526ed773c9f023c496f0d2740acfc0d5e8718f1c752fb1bf72"
-
-[[files]]
-file = "defaultconfigs/celestech-server.toml"
-hash = "adcd2a512a0374358424d5f338396b50e2596f13eabd09d58e4c74c5febfa1ac"
-
-[[files]]
-file = "defaultconfigs/create-server.toml"
-hash = "31395bafe1af4b7f6495e4065333e143ff0a73011b189ac7a4cbd1e64cbf3286"
-
-[[files]]
-file = "defaultconfigs/create_dragons_plus-server.toml"
-hash = "c9653e21859e3312641914b3122c85844925d19b5b53074b8b75bbc79943a2d9"
-
-[[files]]
-file = "defaultconfigs/create_enchantment_industry-server.toml"
-hash = "ec3d87257f8deeca6da24ba310c2f2f6d7299f0b9abfbaa3ecd3ae921a5f7ef2"
-
-[[files]]
-file = "defaultconfigs/create_mobile_packages-server.toml"
-hash = "815c32361f87b16b872f67b30509c448caf4c130b820c8589c221a462e8c237b"
-
-[[files]]
-file = "defaultconfigs/create_power_loader-server.toml"
-hash = "b70754f4f6a8b74808b098e2d0b1c236cdf0f2d5fa05e7e035d35194c85ea26c"
-
-[[files]]
-file = "defaultconfigs/createbigcannons-server.toml"
-hash = "e8eb779dc841486f9a9b69a2f7dd72e65ac441913fe3a46593ea8ea59dc96770"
-
-[[files]]
-file = "defaultconfigs/createcafe-server.toml"
-hash = "2f7c477f7f107749f17d65b18fbaf89866744d24dd1802fa6cb4983781d11508"
-
-[[files]]
-file = "defaultconfigs/createdieselgenerators-server.toml"
-hash = "5bf145e3bcd193e2ddcb59bcb0546c39aa91589c3625d4b26778adf3a06184e7"
-
-[[files]]
-file = "defaultconfigs/firstaid-server.toml"
-hash = "870d53131bfde49ec32b1b4956d59824688169ee20b1e4cb923c3971e4efbc77"
-
-[[files]]
-file = "defaultconfigs/garnished-server.toml"
-hash = "d0986145b8c48a15546fe14fb555c6fe6fc4bb26ae435c43c6f8c0d0babca8e7"
-
-[[files]]
-file = "defaultconfigs/irons_spellbooks-server.toml"
-hash = "5bd633c8fa8168b94a8d22c5bb0d53eb88088fba5e14aeac50288cde57ced51c"
-
-[[files]]
-file = "defaultconfigs/petrolsparts-server.toml"
-hash = "b65cce3378485415100947dd114e38c28c202b3cc3a29d4dfa1d108e3e681b79"
-
-[[files]]
-file = "defaultconfigs/railways-server.toml"
-hash = "816ab464e36c830bd86ce4433dd60a133b2bc5c2d6584fa5b100cc4acab57c39"
-
-[[files]]
-file = "defaultconfigs/sophisticatedbackpacks-server.toml"
-hash = "99dc65917dc8f95737f39c77bff907c059680661d7eee75e3e6f483a56114d99"
 
 [[files]]
 file = "mods/ae2.pw.toml"
