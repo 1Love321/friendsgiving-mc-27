@@ -1,5 +1,6 @@
 package com.cybersicilian.exile_legends.memorial;
 
+import com.cybersicilian.exile_core.keep.KeepsState;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.HolderLookup;
 import net.minecraft.core.component.DataComponentMap;
@@ -16,7 +17,7 @@ import net.minecraft.world.level.block.state.BlockState;
  * words stay put even if the templates change), and who carved it. Synced to clients for a future text renderer.
  * While uncarved it also remembers which entry the chisel is showing (not saved).
  */
-public class MemorialBlockEntity extends BlockEntity {
+public class MemorialBlockEntity extends BlockEntity implements KeepsState {
     private long entryId;
     private String text = "";
     private String carver = "";

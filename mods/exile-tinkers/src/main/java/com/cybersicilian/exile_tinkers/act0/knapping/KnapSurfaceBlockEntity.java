@@ -1,5 +1,6 @@
 package com.cybersicilian.exile_tinkers.act0.knapping;
 
+import com.cybersicilian.exile_core.keep.KeepsState;
 import com.cybersicilian.exile.rules.Skill;
 import com.cybersicilian.exile.rules.knapping.KnapGrid;
 import com.cybersicilian.exile_core.data.ExileXp;
@@ -34,6 +35,7 @@ import org.jetbrains.annotations.Nullable;
  * material its heads are made of, and the head being worked. The chips, the display block and the chosen head's
  * mask go to the client for the renderer; the pattern table itself stays on the server.
  */
+@KeepsState.Exempt("A worksite: a stone laid down to knap; breaking it returns the stone.")
 public class KnapSurfaceBlockEntity extends BlockEntity {
     /** Smithing XP for a finished head (five times for the first of each kind, Core's "first" rule). */
     static final double XP_PER_HEAD = 6.0;

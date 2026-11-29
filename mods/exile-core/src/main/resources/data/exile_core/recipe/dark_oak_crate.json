@@ -3,9 +3,8 @@
   "category": "misc",
   "group": "exile_core:crate",
   "pattern": [
-    "PSP",
-    "S S",
-    "PSP"
+    "PP",
+    "SS"
   ],
   "key": {
     "P": {

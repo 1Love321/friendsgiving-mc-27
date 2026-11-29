@@ -1,5 +1,6 @@
 package com.cybersicilian.exile_core.pottery;
 
+import com.cybersicilian.exile_core.keep.KeepsState;
 import com.cybersicilian.exile.rules.Skill;
 import com.cybersicilian.exile_core.data.ExileXp;
 import javax.annotation.Nullable;
@@ -25,7 +26,10 @@ import net.minecraft.world.level.block.state.BlockState;
  * A fired crucible's contents: the metal melted so far (one fluid, in mB) and a charge of pieces still melting.
  * Over a fire it melts one piece at a time. Picked up, it keeps its metal as item data ({@link Molten}).
  */
-public class CrucibleBlockEntity extends BlockEntity {
+public class CrucibleBlockEntity extends BlockEntity implements KeepsState {
+    @Override
+    public java.util.Set<String> spilledKeys() { return java.util.Set.of("charge"); }
+
     /** Four ingots' worth. */
     public static final int CAPACITY = 360;
 

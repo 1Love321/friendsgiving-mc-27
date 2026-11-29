@@ -12,6 +12,13 @@
     "delay": 10,
     "order": 1
   },
+  "first_tool_head": {
+    "trigger": "pickup",
+    "match": "tconstruct:*_head|tconstruct:*_blade",
+    "text": "exile_core.hint.first_tool_head",
+    "delay": 10,
+    "order": 2
+  },
   "first_stump": {
     "trigger": "place",
     "match": "*:*crafting_stump*",
@@ -19,7 +26,7 @@
   },
   "first_tool": {
     "trigger": "craft",
-    "match": "tconstruct:*",
+    "match": "#tconstruct:modifiable",
     "text": "exile_core.hint.first_tool"
   },
   "first_campfire": {
@@ -43,6 +50,17 @@
     "trigger": "place",
     "match": "exile_core:*stake*",
     "text": "exile_core.hint.first_stockpile"
+  },
+  "first_container": {
+    "trigger": "place",
+    "match": "exile_core:basket|exile_core:*_crate|exile_core:hide_sack|exile_core:crock|exile_core:storage_jar",
+    "text": "exile_core.hint.first_container"
+  },
+  "first_hide": {
+    "trigger": "pickup",
+    "match": "#exile_core:hides",
+    "text": "exile_core.hint.first_hide",
+    "delay": 10
   },
   "first_meal": {
     "trigger": "eat",

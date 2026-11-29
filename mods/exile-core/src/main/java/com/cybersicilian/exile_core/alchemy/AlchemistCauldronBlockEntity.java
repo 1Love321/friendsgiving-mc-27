@@ -1,5 +1,6 @@
 package com.cybersicilian.exile_core.alchemy;
 
+import com.cybersicilian.exile_core.keep.KeepsState;
 import com.cybersicilian.exile.rules.Skill;
 import com.cybersicilian.exile.rules.alchemy.AlchemyBrew;
 import com.cybersicilian.exile.rules.alchemy.AlchemyCauldron;
@@ -40,7 +41,7 @@ import net.minecraft.world.level.block.state.BlockState;
  * is rebuilt from them by the rules' replay, so saving them is saving the brew), who steers (their level and perks
  * are fixed for the brew), and bottling. The client gets only a view of the map, already fogged for the steersman.
  */
-public class AlchemistCauldronBlockEntity extends BlockEntity {
+public class AlchemistCauldronBlockEntity extends BlockEntity implements KeepsState {
     private String mapId;
     private List<AlchemyStep> savedSteps = new ArrayList<>();
     private AlchemySkill.Brewer brewer = AlchemySkill.Brewer.of(1);

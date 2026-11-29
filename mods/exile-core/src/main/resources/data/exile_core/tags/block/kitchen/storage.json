@@ -48,6 +48,7 @@
       "required": false
     },
     "exile_core:basket",
+    "exile_core:hide_sack",
     "exile_core:oak_crate",
     "exile_core:spruce_crate",
     "exile_core:birch_crate",

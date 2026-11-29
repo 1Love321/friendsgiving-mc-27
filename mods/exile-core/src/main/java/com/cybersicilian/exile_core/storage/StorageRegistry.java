@@ -65,6 +65,11 @@ public final class StorageRegistry {
             p -> new StorageBoxBlock(1, p), BlockBehaviour.Properties.of().mapColor(MapColor.COLOR_YELLOW).strength(0.8f)
                     .sound(SoundType.GRASS).noOcclusion().ignitedByLava());
     public static final DeferredItem<BlockItem> BASKET_ITEM = ITEMS.registerSimpleBlockItem(BASKET);
+    /** The hide sack: a basket's nine slots, picked up with its contents inside. */
+    public static final DeferredBlock<StorageBoxBlock> HIDE_SACK = BLOCKS.registerBlock("hide_sack",
+            p -> new StorageBoxBlock(1, true, p), BlockBehaviour.Properties.of().mapColor(MapColor.COLOR_BROWN).strength(0.5f)
+                    .sound(SoundType.WOOL).noOcclusion().ignitedByLava());
+    public static final DeferredItem<BlockItem> HIDE_SACK_ITEM = ITEMS.registerSimpleBlockItem(HIDE_SACK);
 
     /** {@code <wood>_crate}, by wood. */
     public static final Map<String, DeferredBlock<StorageBoxBlock>> CRATES;
@@ -88,6 +93,7 @@ public final class StorageRegistry {
             () -> {
                 List<Block> valid = new ArrayList<>();
                 valid.add(BASKET.get());
+                valid.add(HIDE_SACK.get());
                 CRATES.values().forEach(c -> valid.add(c.get()));
                 return BlockEntityType.Builder.of(StorageBoxBlockEntity::new, valid.toArray(Block[]::new)).build(null);
             });
@@ -115,6 +121,7 @@ public final class StorageRegistry {
         if (e.getTabKey() == CreativeModeTabs.FUNCTIONAL_BLOCKS) {
             e.accept(STAKE_ITEM);
             e.accept(BASKET_ITEM);
+            e.accept(HIDE_SACK_ITEM);
             for (DeferredItem<BlockItem> crate : CRATE_ITEMS.values()) e.accept(crate);
         }
     }

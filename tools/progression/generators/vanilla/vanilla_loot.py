@@ -60,7 +60,7 @@ GEAR_RE = re.compile(r"minecraft:(.*_(sword|pickaxe|axe|shovel|hoe|helmet|chestp
 CAST = [("_sword", "small_blade"), ("_pickaxe", "pick_head"), ("_axe", "small_axe_head"), ("_shovel", "adze_head"),
         ("_hoe", "tool_binding"), ("_helmet", "helmet_plating"), ("_chestplate", "chestplate_plating"),
         ("_leggings", "leggings_plating"), ("_boots", "boots_plating"), ("shears", "small_blade"),
-        ("crossbow", "bow_limb"), ("bow", "bow_limb"), ("shield", "large_plate"), ("trident", "tough_handle"),
+        ("crossbow", "bow_limb"), ("bow", "bow_limb"), ("shield", "large_plate"), ("trident", "tool_handle"),
         ("mace", "hammer_head"), ("fishing_rod", "tool_handle"), ("elytra", "large_plate")]
 MAT_ACT = {
     "minecraft:iron_ingot": 1, "minecraft:iron_nugget": 1, "minecraft:raw_iron": 1, "minecraft:iron_block": 1,

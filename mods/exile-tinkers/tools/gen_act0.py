@@ -159,8 +159,7 @@ def part(item, material, count=1):
     return {"id": item, "count": count, "components": {"minecraft:custom_data": {"Material": material}}}
 w(f"data/{NS}/recipe/act0/tool_handle.json", {"type": "minecraft:crafting_shaped", "category": "equipment",
   "pattern": ["s", "s"], "key": {"s": {"tag": "c:rods/wooden"}}, "result": part("tconstruct:tool_handle", "tconstruct:wood")})
-w(f"data/{NS}/recipe/act0/tough_handle.json", {"type": "minecraft:crafting_shaped", "category": "equipment",
-  "pattern": ["s", "s", "s"], "key": {"s": {"tag": "c:rods/wooden"}}, "result": part("tconstruct:tough_handle", "tconstruct:wood")})
+# No tough handle: it is merged into the tool handle (tools/gen_one_handle.py); heavy tools take 2 handles.
 w(f"data/{NS}/recipe/act0/tool_binding_string.json", {"type": "minecraft:crafting_shapeless", "category": "equipment",
   "ingredients": [{"tag": "c:strings"}, {"tag": "c:strings"}], "result": part("tconstruct:tool_binding", "tconstruct:string")})
 w(f"data/{NS}/recipe/act0/tool_binding_vine.json", {"type": "minecraft:crafting_shapeless", "category": "equipment",

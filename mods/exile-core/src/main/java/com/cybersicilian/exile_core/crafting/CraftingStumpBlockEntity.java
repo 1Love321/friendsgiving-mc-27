@@ -1,5 +1,6 @@
 package com.cybersicilian.exile_core.crafting;
 
+import com.cybersicilian.exile_core.keep.KeepsState;
 import com.cybersicilian.exile.rules.CraftGrid;
 import com.cybersicilian.exile_core.data.ExileXp;
 import java.util.ArrayList;
@@ -37,7 +38,10 @@ import net.minecraft.world.level.block.state.BlockState;
  * client so the renderer can float it over the grid). A recipe matches only through items on owned cells, so its
  * shape fits the cells the stump owns by construction.
  */
-public final class CraftingStumpBlockEntity extends BlockEntity {
+public final class CraftingStumpBlockEntity extends BlockEntity implements KeepsState {
+    @Override
+    public java.util.Set<String> spilledKeys() { return java.util.Set.of("Items", "result"); }
+
     /** A stump's grid tops out at 3x3 (design: The grid, the station sets the cap). */
     public static final int SIZE = 3;
     private static final long START = CraftGrid.startBits(SIZE);
@@ -45,10 +49,18 @@ public final class CraftingStumpBlockEntity extends BlockEntity {
     private long cells = START;
     private final NonNullList<ItemStack> items = NonNullList.withSize(SIZE * SIZE, ItemStack.EMPTY);
     private ItemStack result = ItemStack.EMPTY;
+    /** The last recipe worked here, so a sneak-use on a bare grid can work another batch of it. */
+    @Nullable
+    private net.minecraft.resources.ResourceLocation last;
+    /** One batch never makes more than this many crafts (four stacks of most things). */
+    static final int BATCH_CAP = 256;
 
     public CraftingStumpBlockEntity(BlockPos pos, BlockState state) { super(CraftingRegistry.STUMP_BE.get(), pos, state); }
 
     public CraftGrid grid() { return new CraftGrid(SIZE, cells); }
+
+    /** Whether any cell beyond the starting 2x2 has been inlaid. */
+    public boolean upgraded() { return cells != START; }
 
     public boolean owns(int row, int col) { return grid().owns(row, col); }
 
@@ -56,6 +68,15 @@ public final class CraftingStumpBlockEntity extends BlockEntity {
 
     /** What the grid makes now (empty when nothing). */
     public ItemStack result() { return result; }
+
+    /** The last recipe worked on this stump, or null. */
+    @Nullable
+    public net.minecraft.resources.ResourceLocation last() { return last; }
+
+    boolean gridEmpty() {
+        for (ItemStack s : items) if (!s.isEmpty()) return false;
+        return true;
+    }
 
     NonNullList<ItemStack> items() { return items; }
 
@@ -198,15 +219,29 @@ public final class CraftingStumpBlockEntity extends BlockEntity {
         return fallback;
     }
 
-    /** Works the recipe on the grid once (or, sneaking, as often as the grid allows) and trains the station's skill. */
+    /**
+     * Works the recipe on the grid once, or, sneaking, a whole batch: as often as the grid allows, then the stump
+     * lays the same recipe out again from your inventory and the storage in reach and keeps going, until something
+     * runs out or {@link #BATCH_CAP} crafts. A batch on a bare grid repeats the last recipe worked here. Trains the
+     * station's skill per craft.
+     */
     void craft(ServerPlayer player, boolean all) {
         if (level == null) return;
         StationAssignments.Station station = StationAssignments.INSTANCE.station(StationAssignments.STUMP);
+        if (all && gridEmpty() && last != null) RecipeRack.layOut(player, this, last, RecipeRack.MAX_SETS);
         int made = 0;
-        for (int n = 0; n < (all ? 64 : 1); n++) {
+        for (int n = 0; n < (all ? BATCH_CAP : 1); n++) {
             Layout layout = layout();
             RecipeHolder<CraftingRecipe> h = match(layout);
+            if (h == null && all && last != null && made > 0) {
+                // the grid ran dry (or only leftovers remain): hand them back and lay the next sets out from reach
+                returnAll(player);
+                if (RecipeRack.layOut(player, this, last, RecipeRack.MAX_SETS) == 0) break;
+                layout = layout();
+                h = match(layout);
+            }
             if (h == null) break;
+            last = h.id();
             ItemStack out = h.value().assemble(layout.input(), level.registryAccess());
             if (out.isEmpty()) break;
             NonNullList<ItemStack> rest = h.value().getRemainingItems(layout.input());
@@ -232,7 +267,11 @@ public final class CraftingStumpBlockEntity extends BlockEntity {
             else ExileXp.award(player, station.skill(), xp);
             made++;
         }
-        if (made == 0) return;
+        if (made == 0) {
+            if (all && last != null) player.displayClientMessage(Component.translatable("exile_core.crafting.batch_none"), true);
+            return;
+        }
+        if (all) player.displayClientMessage(Component.translatable("exile_core.crafting.batch_done", made), true);
         sound(SoundEvents.WOOD_HIT, 0.9f, 0.8f);
         changed();
     }
@@ -268,6 +307,7 @@ public final class CraftingStumpBlockEntity extends BlockEntity {
         tag.putLong("cells", cells);
         ContainerHelper.saveAllItems(tag, items, registries);
         if (!result.isEmpty()) tag.put("result", result.save(registries));
+        if (last != null) tag.putString("last", last.toString());
     }
 
     @Override
@@ -277,6 +317,7 @@ public final class CraftingStumpBlockEntity extends BlockEntity {
         Collections.fill(items, ItemStack.EMPTY);
         ContainerHelper.loadAllItems(tag, items, registries);
         result = tag.contains("result") ? ItemStack.parseOptional(registries, tag.getCompound("result")) : ItemStack.EMPTY;
+        last = tag.contains("last") ? net.minecraft.resources.ResourceLocation.tryParse(tag.getString("last")) : null;
     }
 
     @Override

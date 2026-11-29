@@ -2,8 +2,11 @@ package com.cybersicilian.exile_frontier;
 
 import com.cybersicilian.exile_frontier.bestiary.BestiaryCheck;
 import com.cybersicilian.exile_frontier.boss.FoundryKeeperEntity;
+import com.cybersicilian.exile_frontier.boss.GaleOrreryEntity;
+import com.cybersicilian.exile_frontier.boss.OrreryPlanetEntity;
 import com.cybersicilian.exile_frontier.boss.TollingBellEntity;
 import com.cybersicilian.exile_frontier.boss.TollingRingEntity;
+import com.cybersicilian.exile_frontier.boss.Recurrence;
 import com.cybersicilian.exile_frontier.boss.Resonance;
 import com.cybersicilian.exile_frontier.foundry.CryoWake;
 import com.cybersicilian.exile_frontier.foundry.FoundryClearing;
@@ -51,6 +54,7 @@ public final class ExileFrontier {
         NeoForge.EVENT_BUS.register(CryoWake.class);
         NeoForge.EVENT_BUS.register(FoundryClearing.class);
         NeoForge.EVENT_BUS.register(Resonance.class);
+        NeoForge.EVENT_BUS.register(Recurrence.class);
     }
 
     public static ResourceLocation id(String path) {
@@ -61,6 +65,10 @@ public final class ExileFrontier {
         event.put(FrontierRegistries.TOLLING_RING.get(), TollingRingEntity.createAttributes().build());
         event.put(FrontierRegistries.TOLLING_BELL.get(), TollingBellEntity.createAttributes().build());
         event.put(FrontierRegistries.FOUNDRY_KEEPER.get(), FoundryKeeperEntity.createAttributes().build());
+        event.put(FrontierRegistries.SLAG_REGENT.get(),
+                com.cybersicilian.exile_frontier.boss.SlagRegentEntity.createAttributes().build());
+        event.put(FrontierRegistries.GALE_ORRERY.get(), GaleOrreryEntity.createAttributes().build());
+        event.put(FrontierRegistries.ORRERY_PLANET.get(), OrreryPlanetEntity.createAttributes().build());
     }
 
     private void commonSetup(FMLCommonSetupEvent event) {

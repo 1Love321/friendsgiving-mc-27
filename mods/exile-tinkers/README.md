@@ -25,13 +25,17 @@ rarity. Everything that crosses is data.
 
 ## Tool types and modifiers
 
-- **Spear** (`exile_tinkers:spear`): small blade, tough handle, binding. A polearm with the `reach` trait; not thrown.
+- **Spear** (`exile_tinkers:spear`): small blade, tool handle, binding. A polearm with the `reach` trait; not thrown.
   Tinkers' javelin stays the thrown spear.
-- **Warhammer** (`exile_tinkers:warhammer`): hammer head, tough handle, large plate. Its trait `smash`
+- **Warhammer** (`exile_tinkers:warhammer`): hammer head, tool handle, large plate. Its trait `smash`
   (`modifier/SmashModifier`) is the fall-scaled hit: land a blow after a 1.5-block fall for extra damage per block
   (capped at +15), no fall damage, and a shove to everything near the target. Tinkers' sledge hammer stays the mining tool.
 - **Wings**: Tinkers' own `wings` modifier on chestplates is the pack's flight. Its recipe is overridden to phantom
   membranes on cobalt (no vanilla elytra in the pack).
+- **One handle**: Tinkers' tough handle is merged into the tool handle (`tools/gen_one_handle.py`, rerun against the
+  jar's data after a Tinkers update). Every tool that took a tough handle takes a tool handle in that slot, so the
+  cleaver, excavator and scythe take 2 tool handles; a heavier grip is always "takes 2 handles", never another part.
+  Every recipe for the tough handle and its casts is off, it is out of piglin bartering, and the ledger hides it.
 - **Fishing rod**: Tinkers' own `fishing_rod` is reused as is.
 - Models reuse Tinkers' javelin and sledge hammer part sprites for now; own art is a follow-up.
 
@@ -71,7 +75,7 @@ folders; one line in `ExileTinkers` calls `Act0.register`.
   display block). Hard: flint, obsidian, basalt, andesite, granite, Verdigris chert (an empty tag for Frontier to
   fill). Soft (crumbles when laid): stone, diorite, tuff, deepslate, sandstone, limestone, calcite.
 - **Handles and bindings**: on the crafting grid, since the part builder is gone at Act 0 (`recipe/act0/`): two
-  sticks make a wood tool handle, three a tough handle, two string or two vines (or a Farmer's Delight rope) a
+  sticks make a wood tool handle, two string or two vines (or a Farmer's Delight rope) a
   binding, a stick two arrow shafts, a feather a fletching. Heads and these parts assemble at the Tinker Station.
 - **Gates**: the part builder's recipe now needs an iron ingot (Act 1); vanilla wooden and stone tool recipes are
   removed. Redwood logs count as Tinkers wood and leave redwood planks.

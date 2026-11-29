@@ -43,11 +43,11 @@
   "block.exile_tinkers.loose_calcite": "Loose Calcite",
   "block.exile_tinkers.fallen_sticks": "Fallen Sticks",
   "block.exile_tinkers.knapping_surface": "Knapping Stone",
-  "exile_tinkers.knapping.pattern.exile_tinkers.pick_head": "Pick head",
-  "exile_tinkers.knapping.pattern.exile_tinkers.axe_head": "Axe head",
-  "exile_tinkers.knapping.pattern.exile_tinkers.shovel_head": "Shovel head",
-  "exile_tinkers.knapping.pattern.exile_tinkers.knife_blade": "Knife blade",
-  "exile_tinkers.knapping.pattern.exile_tinkers.hoe_blade": "Hoe blade",
+  "exile_tinkers.knapping.pattern.exile_tinkers.pick_head": "Pick Head",
+  "exile_tinkers.knapping.pattern.exile_tinkers.axe_head": "Axe Head",
+  "exile_tinkers.knapping.pattern.exile_tinkers.shovel_head": "Shovel Head",
+  "exile_tinkers.knapping.pattern.exile_tinkers.knife_blade": "Knife Blade",
+  "exile_tinkers.knapping.pattern.exile_tinkers.hoe_blade": "Hoe Blade",
   "exile_tinkers.knapping.pattern.exile_tinkers.spearhead": "Spearhead",
   "exile_tinkers.knapping.pattern.exile_tinkers.arrowhead": "Arrowhead",
   "exile_tinkers.knapping.laid": "Strike the chips away with another stone. Sneak-use to choose the head.",
@@ -57,5 +57,9 @@
   "exile_tinkers.knapping.no_heads": "This stone won't take an edge.",
   "exile_tinkers.knapping.no_fit": "Too much is gone for any head now.",
   "exile_tinkers.knapping.ruined": "A wrong blow: the piece splits.",
-  "exile_tinkers.knapping.soft": "%s crumbles. It's too soft to hold an edge."
+  "exile_tinkers.knapping.soft": "%s crumbles. It's too soft to hold an edge.",
+  "exile_tinkers.knapping.tip.lay": "Knappable: sneak-use on top of a solid block to lay a knapping stone.",
+  "exile_tinkers.knapping.tip.choose": "Sneak-use the knapping stone to choose a head; strike away the chips outside the outline.",
+  "exile_tinkers.knapping.tip.strike": "Use on a knapping stone's chips to strike them away.",
+  "exile_tinkers.knapping.tip.soft": "Too soft to knap; it crumbles."
 }
