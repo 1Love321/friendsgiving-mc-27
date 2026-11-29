@@ -1,0 +1,7 @@
+{
+  "replace": false,
+  "values": [
+    {"id": "exile_commons:copper_coin", "required": false},
+    {"id": "#c:coins/copper", "required": false}
+  ]
+}

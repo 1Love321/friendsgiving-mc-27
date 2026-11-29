@@ -1,0 +1,14 @@
+{
+  "type": "garnished:cyan_dye_blowing",
+  "ingredients": [
+    {
+      "tag": "simulated:dyeable_handles"
+    }
+  ],
+  "results": [
+    {
+      "id": "simulated:cyan_handle",
+      "count": 1
+    }
+  ]
+}

@@ -89,6 +89,7 @@ Oritech fork (2026-11-29, #8): the fork in `mods/oritech` now has its first pack
 
 Exile Frontier (2026-11-29; detail in [docs/handoff/frontier.md](docs/handoff/frontier.md)):
 - Slices 1 and 2 are on `user/Ian`: the Sunken Foundry, Wake Hall and cryopods, the Keeper and the Descent.
+- Recurrence (#182): the boss rush runs the Tolling Ring, Foundry Keeper, Slag Regent and Gale Orrery in order at one arena, holds night and thunder, suppresses boss drops and ends on the group’s third death. Clearing it teaches `/recall` to return to the player’s cryopod with a ten-minute cooldown and no new Iteration. Operators use `/recurrence start` until the Archon’s Key exists. Afterlight and the Archon remain open under #182.
 - Bestiary: #18 is closed. #236 covers the Legends mobs that still have no pages.
 - Town folk: #11 is closed. Its arrival GameTest lands under #243.
 - Art: #14 is done on the local branch `claude/frontier-art-14`, which is not pushed and has not been checked in a client.
