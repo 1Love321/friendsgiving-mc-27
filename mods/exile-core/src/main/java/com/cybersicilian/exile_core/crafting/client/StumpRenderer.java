@@ -1,0 +1,85 @@
+package com.cybersicilian.exile_core.crafting.client;
+
+import com.cybersicilian.exile_core.crafting.CraftingStumpBlock;
+import com.cybersicilian.exile_core.crafting.CraftingStumpBlockEntity;
+import com.mojang.blaze3d.vertex.PoseStack;
+import com.mojang.blaze3d.vertex.VertexConsumer;
+import com.mojang.math.Axis;
+import net.minecraft.client.renderer.MultiBufferSource;
+import net.minecraft.client.renderer.RenderType;
+import net.minecraft.client.renderer.blockentity.BlockEntityRenderer;
+import net.minecraft.client.renderer.blockentity.BlockEntityRendererProvider;
+import net.minecraft.client.renderer.entity.ItemRenderer;
+import net.minecraft.core.Direction;
+import net.minecraft.world.item.ItemDisplayContext;
+import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.level.block.state.BlockState;
+import org.joml.Matrix4f;
+
+/**
+ * The stump's work surface: the 3x3 grid inlaid on its top (owned cells pale and lit, bare cells dark), the items
+ * laid on it lying flat on their cells, and what the layout makes turning slowly above the grid.
+ */
+public class StumpRenderer implements BlockEntityRenderer<CraftingStumpBlockEntity> {
+    private static final int OWNED = 0x58F2DCA6, BARE = 0x8C2A160A;
+    private static final float INSET = 0.5f / 16f;
+    private final ItemRenderer items;
+
+    public StumpRenderer(BlockEntityRendererProvider.Context ctx) { this.items = ctx.getItemRenderer(); }
+
+    @Override
+    public void render(CraftingStumpBlockEntity be, float partialTick, PoseStack pose, MultiBufferSource buffers,
+                       int light, int overlay) {
+        BlockState state = be.getBlockState();
+        if (!state.hasProperty(CraftingStumpBlock.FACING)) return;
+        Direction front = state.getValue(CraftingStumpBlock.FACING);
+        float y = CraftingStumpBlock.TOP + 0.002f, half = CraftingStumpBlock.CELL / 2 - INSET;
+
+        VertexConsumer vc = buffers.getBuffer(RenderType.debugQuads());
+        Matrix4f m = pose.last().pose();
+        for (int r = 0; r < CraftingStumpBlockEntity.SIZE; r++) {
+            for (int c = 0; c < CraftingStumpBlockEntity.SIZE; c++) {
+                float[] o = CraftingStumpBlock.cellCentre(front, r, c);
+                quad(vc, m, 0.5f + o[0], 0.5f + o[1], half, y, be.owns(r, c) ? OWNED : BARE);
+            }
+        }
+
+        for (int r = 0; r < CraftingStumpBlockEntity.SIZE; r++) {
+            for (int c = 0; c < CraftingStumpBlockEntity.SIZE; c++) {
+                ItemStack stack = be.item(r, c);
+                if (stack.isEmpty()) continue;
+                float[] o = CraftingStumpBlock.cellCentre(front, r, c);
+                pose.pushPose();
+                pose.translate(0.5f + o[0], y + 0.01f, 0.5f + o[1]);
+                pose.mulPose(Axis.YP.rotationDegrees(180f - front.toYRot()));
+                pose.mulPose(Axis.XP.rotationDegrees(90f));
+                pose.scale(0.22f, 0.22f, 0.22f);
+                items.renderStatic(stack, ItemDisplayContext.FIXED, light, overlay, pose, buffers, be.getLevel(),
+                        (int) be.getBlockPos().asLong() + r * 3 + c);
+                pose.popPose();
+            }
+        }
+
+        ItemStack result = be.result();
+        if (!result.isEmpty() && be.getLevel() != null) {
+            float t = be.getLevel().getGameTime() + partialTick;
+            pose.pushPose();
+            pose.translate(0.5f, CraftingStumpBlock.TOP + 0.4f + 0.03f * (float) Math.sin(t / 10f), 0.5f);
+            pose.mulPose(Axis.YP.rotationDegrees(t * 2f));
+            pose.scale(0.4f, 0.4f, 0.4f);
+            items.renderStatic(result, ItemDisplayContext.FIXED, light, overlay, pose, buffers, be.getLevel(), (int) be.getBlockPos().asLong());
+            pose.popPose();
+        }
+    }
+
+    private static void quad(VertexConsumer vc, Matrix4f m, float cx, float cz, float half, float y, int argb) {
+        vertex(vc, m, cx - half, y, cz - half, argb);
+        vertex(vc, m, cx - half, y, cz + half, argb);
+        vertex(vc, m, cx + half, y, cz + half, argb);
+        vertex(vc, m, cx + half, y, cz - half, argb);
+    }
+
+    private static void vertex(VertexConsumer vc, Matrix4f m, float x, float y, float z, int argb) {
+        vc.addVertex(m, x, y, z).setColor((argb >> 16) & 0xFF, (argb >> 8) & 0xFF, argb & 0xFF, (argb >>> 24) & 0xFF);
+    }
+}

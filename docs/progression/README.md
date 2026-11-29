@@ -136,7 +136,8 @@ No KubeJS (ROSTER.md: data packs instead). In order of preference:
 - **Config** `pack/config/<file>` (common and client configs) and `pack/defaultconfigs/<file>` (server configs).
   Write only the keys the pack changes, with a comment saying why; NeoForge fills in the rest.
 - **Exile Core data** (per-mod files only): `exile/skill_xp/<mod>.json`, `exile/furniture/<mod>.json`,
-  `exile/machine_xp/<mod>.json` (see `docs/wiring.md`).
+  `exile/machine_xp/<mod>.json` (see `docs/wiring.md`). Crafting recipes are assigned to stations in
+  `exile/stations/<station>.json` (by recipe, output tag or mod; see `mods/exile-core/README.md`, Crafting at Act 0).
 - **Hooks and forks**: anything data can't do becomes a `hook` row and an item in the family notes for an issue.
 
 ## Content index

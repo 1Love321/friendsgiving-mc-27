@@ -13,7 +13,8 @@
     "storage.ShulkerBoxSlotItemsOnlyMixin",
     "storage.ChestItemsOnlyMixin",
     "storage.BarrelItemsOnlyMixin",
-    "storage.ShulkerBoxItemsOnlyMixin"
+    "storage.ShulkerBoxItemsOnlyMixin",
+    "CraftingMenuStationMixin"
   ],
   "injectors": {
     "defaultRequire": 1
