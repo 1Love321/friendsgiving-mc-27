@@ -73,7 +73,6 @@ Knapping clarity (2026-11-29, #289): synced hard/soft item tags classify tooltip
 
 Weather, disasters and relief (2026-11-29, `main` via `claude/weather` and `claude/weather-relief`; #480, #510, #511): Weather, Storms & Tornadoes drives Core's `world/weather/Sky`; vanilla's per-block rain asks it (#481). Fire, flood and funnels hurt towns, post relief asks, and relief raises regard (#482, Legends `relief/`). Nothing seen in a client. Detail: [docs/weather.md](docs/weather.md).
 
-
 The shop (2026-11-29, `main`, partly uncommitted; [#502](https://github.com/cybersicilian/friendsgiving-mc-27/issues/502)): Terraria-style tile-grid trade screens with a sell/barter counter; Commons' `MarketBuyer` sells market goods at the better of town price and a 0.6 traveller cut. `ShopGameTest` passes; not played by hand. Detail: `mods/exile-core/README.md`, "Shop".
 
 Coins (2026-11-29, uncommitted): the platinum coin is now the diamond chip (`exile_commons:diamond_chip`, `Kind.DIAMOND`, same 100-gold value; registry aliases carry old saves' `platinum_coin` and `platinum_coin_pile`). New art for all four and their piles comes from `tools/textures/coins.py` (`--check` and `--sheet`). Forged chips are cut from quartz. Purse counts draw over the coins. Commons and exile-rules tests pass, and the purse and shop tiles were seen in the shop Lens tour; the piles have not been seen in a world.
@@ -84,9 +83,7 @@ The wayside (2026-11-29, `main`, most of it rode in the sweeps 700a8fc0 and a99d
 
 Named geography and maps (2026-11-29, uncommitted; [#485](https://github.com/cybersicilian/friendsgiving-mc-27/issues/485), [#520](https://github.com/cybersicilian/friendsgiving-mc-27/issues/520)): named regions, rivers, lakes, peaks, villages and landmarks, nested; finds credit the first finder and train Exploration; compass bar and location tag; vanilla maps inked and lettered; the atlas (auto next map, minimap). Detail: [docs/worldgen.md](docs/worldgen.md), "Named geography", "Maps and the atlas".
 
-
 Leads, the pack's quests (2026-11-29, `main`): Core's quests in the Ledger, 43 leads in 10 chapters (Acts 2-3 lack bosses, 10-11 content). Detail and gaps: [docs/leads.md](docs/leads.md); open #259, #260, #470.
-
 
 Ammo stores and turrets (2026-11-29, `main`, uncommitted at writing; #477, #478, #479): arrow rack, ammo crate and munitions rack (tag-filtered storage boxes; opening one refills the ammo slots), the arrow turret (Act 1) and CBC fire control (Act 3) in Core's `defense/`. Detail: [docs/ammo-and-turrets.md](docs/ammo-and-turrets.md).
 
@@ -394,7 +391,6 @@ More GameTest gotchas, from #9:
 ## Deltas
 
 <!-- composite:deltas · newest first; Composite rewrites this block on every merge (ej handoff merge / merge_handoff) -->
-- _Older hand-offs, a line each; `ej handoff log` has them whole:_
 - **2026-11-29 14:08 MST** · me · `h-690368` — Verified existing first-slice wiring and added a rules regression for scanned home and meal multiplied Mining XP **Next:** Issue #5: verify XP in a dev world and actual Chisels & Bits decoration and enclosure behavior
 - **2026-11-29 13:42 MST** · local-agent-mode-eng-journal · `h-06f544` — Starfall Wiki is now static pages (javadoc-style): one HTML file per page (6,600; median 9 KB), icons pre-drawn to PNG in pure Python (parallel, content-cached), search index fetched on first search, old #slug links redirect. **Next:** #532: Ian allows main in the github-pages environment; then commit and push the wiki change to main and confirm the first deploy. **Issues:** opened #532.
 <!-- /composite:deltas -->
