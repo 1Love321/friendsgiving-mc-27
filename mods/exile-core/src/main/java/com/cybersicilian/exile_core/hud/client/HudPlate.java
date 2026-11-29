@@ -64,7 +64,11 @@ import net.neoforged.neoforge.common.NeoForge;
  */
 public final class HudPlate {
     static final ResourceLocation LAYER = id("plate");
-    /** First Aid New's own body overlay: the plate's figure reads the same damage model, so it would be a second one. */
+    /**
+     * First Aid New's own body overlay: the plate's figure reads the same damage model, so it would be a second one.
+     * Its status layer ({@code firstaid:status_overlay}) stays for its vignettes and bars; its words are taken out by
+     * a compat mixin ({@code mixin/compat/firstaid}) and its countdown and medicines are drawn on the figure (#283).
+     */
     static final ResourceLocation FIRST_AID_FIGURE = ResourceLocation.fromNamespaceAndPath("firstaid", "hud_overlay");
     /** What the plate replaces. The mount's hearts, the jump meter and the hotbar stay vanilla. */
     static final Set<ResourceLocation> HIDDEN = Set.of(VanillaGuiLayers.PLAYER_HEALTH, VanillaGuiLayers.ARMOR_LEVEL,
@@ -247,6 +251,7 @@ public final class HudPlate {
         f.plate(g, ix, iy, INNER_W, innerH, now);
         int ox = ix + PAD, oy = iy + PAD;   // the content's top left
         f.figure(g, ox, oy + bodyH - FIG_H, BodyClient.readout(p), now);
+        BodyClient.downed(g, ox, oy + bodyH - FIG_H, now);
         BodyClient.sickness(g, ox + FIG_W + 2, oy, now);
         int cx = ox + COL_X;
         int vy = oy + bodyH - vitalsH;

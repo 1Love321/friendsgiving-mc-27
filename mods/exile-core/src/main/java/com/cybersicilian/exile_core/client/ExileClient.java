@@ -44,6 +44,9 @@ public final class ExileClient {
             modBus.addListener((FMLClientSetupEvent e) -> e.enqueueWork(
                     com.cybersicilian.exile_core.elytra.client.ElytraBackRenderer::register));
         }
+        if (net.neoforged.fml.ModList.get().isLoaded("firstaid")) {
+            com.cybersicilian.exile_core.body.compat.client.FirstAidStatus.init();
+        }
         if (net.neoforged.fml.ModList.get().isLoaded("sophisticatedbackpacks")) {
             com.cybersicilian.exile_core.compat.pack.client.PackClient.init(modBus);
         }
