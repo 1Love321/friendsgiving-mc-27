@@ -1,5 +1,7 @@
 package com.cybersicilian.exile_command.net;
 
+import com.cybersicilian.exile_core.cue.Cue;
+
 import com.cybersicilian.exile_command.ExileCommand;
 import com.cybersicilian.exile_command.logic.Stance;
 import com.cybersicilian.exile_command.order.OrderKind;
@@ -147,7 +149,7 @@ public final class CommandNetwork {
                 }))
                 .playToServer(SetRole.TYPE, SetRole.CODEC, (msg, ctx) -> ctx.enqueueWork(() -> {
                     if (ctx.player() instanceof ServerPlayer p && Orders.setRole(p.serverLevel(), p, msg.units(), msg.role()) == 0) {
-                        p.displayClientMessage(Component.translatable("message.exile_command.out_of_sight"), true);
+                        Cue.no(p);
                     }
                 }));
     }
@@ -157,6 +159,6 @@ public final class CommandNetwork {
         if (s == null || msg.units().isEmpty()) return;
         int n = Orders.issue(player.serverLevel(), s.post(), s.range(), player, msg.units(), msg.kind(), msg.target(),
                 msg.targetEntity(), msg.queue(), msg.stance());
-        if (n == 0) player.displayClientMessage(Component.translatable("message.exile_command.out_of_sight"), true);
+        if (n == 0) Cue.no(player);
     }
 }

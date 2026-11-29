@@ -1,5 +1,6 @@
 package com.cybersicilian.exile_core.vanity;
 
+import com.cybersicilian.exile_core.cue.Cue;
 import com.cybersicilian.exile_core.ExileCore;
 import com.cybersicilian.exile_core.vanity.VanityContainer.VanitySlot;
 import com.cybersicilian.exile_core.vanity.VanityItems.Place;
@@ -136,10 +137,10 @@ public final class Vanity {
             items.set(p.ordinal(), moved);
             broadcast(player);
             player.inventoryMenu.broadcastChanges();
-            player.displayClientMessage(Component.translatable("exile_core.vanity.moved", moved.getHoverName()), true);
+            Cue.done(player.serverLevel(), player.blockPosition());
         } else {
             toBag.accept(moved);
-            player.displayClientMessage(Component.translatable("exile_core.vanity.only", moved.getHoverName()), true);
+            Cue.no(player);
         }
     }
 }

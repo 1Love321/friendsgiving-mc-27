@@ -10,7 +10,6 @@ import java.util.Optional;
 import java.util.UUID;
 import java.util.concurrent.CompletableFuture;
 import java.util.concurrent.ConcurrentHashMap;
-import net.minecraft.ChatFormatting;
 import net.minecraft.Util;
 import net.minecraft.core.BlockPos;
 import net.minecraft.nbt.CompoundTag;
@@ -25,7 +24,7 @@ import net.neoforged.neoforge.event.tick.PlayerTickEvent;
 /**
  * Names as you walk: stepping into a region or onto a river or lake you haven't seen shows its name as a title and
  * records it on the player ("exile_wilderness:places": key -> {name, kind, x, y, z, day}, the same shape as the
- * landmark record, for the map and the survey). Coming back later shows the name quietly above the hotbar. Walking into
+ * landmark record, for the map and the survey). Returning rings the same arrival bell; names remain available on the map and in the Ledger. Walking into
  * a village shows its name, from the place it stands, and records it with the landmarks, so the map marks villages too.
  */
 public final class PlaceDiscovery {
@@ -75,11 +74,11 @@ public final class PlaceDiscovery {
         village(player, g, pos);
     }
 
-    /** First time: a title and a record. Again: the name above the hotbar. */
+    /** Record a new place and ring the arrival bell on both first and subsequent visits. */
     private static void arrive(ServerPlayer player, String key, String name, String kind, BlockPos at, Component label) {
         CompoundTag all = player.getPersistentData().getCompound(KEY);
         if (all.contains(key)) {
-            player.displayClientMessage(Component.literal(name).withStyle(ChatFormatting.GOLD), true);
+            LandmarkDiscovery.announce(player, name, label);
             return;
         }
         CompoundTag entry = new CompoundTag();

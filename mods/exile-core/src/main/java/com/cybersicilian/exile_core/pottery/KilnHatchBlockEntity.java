@@ -6,6 +6,7 @@ import static com.cybersicilian.exile_core.pottery.KilnHatchBlock.LIT;
 import com.cybersicilian.exile.rules.FireRules;
 import com.cybersicilian.exile.rules.pottery.Chamber;
 import com.cybersicilian.exile.rules.pottery.KilnRules;
+import com.cybersicilian.exile_core.cue.Cue;
 import com.cybersicilian.exile_core.fire.FuelTable;
 import com.cybersicilian.exile_core.keep.KeepsState;
 import java.util.ArrayList;
@@ -17,7 +18,6 @@ import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.nbt.ListTag;
 import net.minecraft.nbt.Tag;
-import net.minecraft.network.chat.Component;
 import net.minecraft.network.protocol.Packet;
 import net.minecraft.network.protocol.game.ClientGamePacketListener;
 import net.minecraft.network.protocol.game.ClientboundBlockEntityDataPacket;
@@ -25,6 +25,7 @@ import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.sounds.SoundEvents;
 import net.minecraft.sounds.SoundSource;
 import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.item.Items;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.entity.BlockEntity;
@@ -109,7 +110,7 @@ public class KilnHatchBlockEntity extends BlockEntity {
         if (!player.getAbilities().instabuild) stack.shrink(n);
         if (level != null) level.playSound(null, worldPosition, SoundEvents.DECORATED_POT_PLACE, SoundSource.BLOCKS, 0.7f, 1f);
         changed();
-        player.displayClientMessage(Component.translatable("exile_core.kiln.loaded", count(), KilnRules.capacity(volume())), true);
+        Cue.glance(player, worldPosition, Cue.Gauge.FILL, count() / (double) KilnRules.capacity(volume()), pieces.toArray(ItemStack[]::new));
         return true;
     }
 
@@ -142,14 +143,14 @@ public class KilnHatchBlockEntity extends BlockEntity {
         }
         if (level != null) level.playSound(null, worldPosition, SoundEvents.WOOD_PLACE, SoundSource.BLOCKS, 0.7f, 1f);
         changed();
-        player.displayClientMessage(status(), true);
+        status(player);
     }
 
     public boolean light(ServerPlayer player) {
         Chamber.Scan s = scan();
         if (s == null || !s.formed()) return say(player, problem(s));
         if (!FireRules.kilnReady(energy, need(), kindling, FuelTable.kilnMinKindling())) {
-            player.displayClientMessage(status(), true);
+            status(player);
             return false;
         }
         int ticks = 0;
@@ -178,7 +179,7 @@ public class KilnHatchBlockEntity extends BlockEntity {
             return;
         }
         if (lit()) {
-            player.displayClientMessage(Component.translatable("exile_core.pottery.kiln.burning", Math.round(progress() * 100)), true);
+            Cue.glance(player, worldPosition, Cue.Gauge.PROGRESS, progress(), pieces.toArray(ItemStack[]::new));
             return;
         }
         Chamber.Scan s = scan();
@@ -190,17 +191,14 @@ public class KilnHatchBlockEntity extends BlockEntity {
             }
             return;
         }
-        player.displayClientMessage(pieces.isEmpty()
-                ? Component.translatable("exile_core.kiln.empty", box.sizeX(), box.sizeY(), box.sizeZ(), KilnRules.capacity(volume()))
-                : status(), true);
+        if (pieces.isEmpty()) Cue.glance(player, worldPosition, Cue.Gauge.FILL, 0);
+        else status(player);
     }
 
-    private Component status() {
+    private void status(ServerPlayer player) {
         int need = need(), min = FuelTable.kilnMinKindling();
-        if (FireRules.kilnReady(energy, need, kindling, min)) return Component.translatable("exile_core.pottery.kiln.ready");
-        if (energy >= need) return Component.translatable("exile_core.pottery.kiln.needs_kindling");
-        return Component.translatable(kindling < min ? "exile_core.pottery.kiln.fuel_no_kindling" : "exile_core.pottery.kiln.fuel",
-                FireRules.percent(energy, need));
+        if (kindling < min) Cue.want(player, worldPosition, Items.STICK);
+        else Cue.glance(player, worldPosition, Cue.Gauge.FUEL, energy / (double) Math.max(1, need));
     }
 
     private static String problem(@Nullable Chamber.Scan s) {
@@ -208,8 +206,14 @@ public class KilnHatchBlockEntity extends BlockEntity {
         return "exile_core.kiln.problem." + s.problem().name().toLowerCase(java.util.Locale.ROOT);
     }
 
-    private static boolean say(ServerPlayer player, String key) {
-        player.displayClientMessage(Component.translatable(key), true);
+    private boolean say(ServerPlayer player, String key) {
+        if (key.equals("exile_core.pottery.kiln.lit")) {
+            Cue.glance(player, worldPosition, Cue.Gauge.PROGRESS, 0, pieces.toArray(ItemStack[]::new));
+        } else if (key.equals("exile_core.pottery.kiln.needs_kindling")) {
+            Cue.want(player, worldPosition, Items.STICK);
+        } else {
+            Cue.no(player, worldPosition);
+        }
         return false;
     }
 
