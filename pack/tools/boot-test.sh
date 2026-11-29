@@ -2,6 +2,7 @@
 # Installs the pack into pack-run/server (NeoForge dedicated server) and pack-run/client/mods, then boots the server
 # once and keeps the log. Needs Java 21, packwiz and network access to Modrinth, CurseForge and maven.neoforged.net.
 set -euo pipefail
+export PATH="$PATH:$HOME/go/bin"  # packwiz installs here via go install
 ROOT="$(cd "$(dirname "$0")/../.." && pwd)"
 PACK="$ROOT/pack"
 RUN="$ROOT/pack-run"

@@ -1,0 +1,14 @@
+{
+  "type": "garnished:purple_dye_blowing",
+  "ingredients": [
+    {
+      "tag": "aeronautics:shaftless_envelope"
+    }
+  ],
+  "results": [
+    {
+      "id": "aeronautics:purple_envelope",
+      "count": 1
+    }
+  ]
+}

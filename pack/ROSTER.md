@@ -100,7 +100,6 @@ Dependencies pulled in automatically are listed under the mod that needs them. P
 | Create Mechanical Extruder | `create-mechanical-extruder` | 1.21.1-2.2.2-6.0.10 | LGPL-3.0-only |  |
 | Create: Diamond & Factory | `create-diamond-factory` | 1.0.2 | LicenseRef-Academic-Free-License-v3.0 |  |
 | Create: Biomass | `create-biomass` | 1.0.1 | LicenseRef-All-Rights-Reserved |  |
-| Create: Broken Bad ReBroken | `create-broken-bad-fabric` | 1.1.3 | LicenseRef-Non-Commercial-Mod-License-NCML-v1 |  |
 | Create Chromatic Return | `create-chromatic-return` | 1.0.1 | LicenseRef-All-Rights-Reserved |  |
 | Create: Dreams & Desires | `create-dreams-and-desires` | 2.3a-BETA | LicenseRef-MIT-Code-AND-ARR-Art |  |
 | Create: Ultimate Factory | `create-ultimate-factory` | 2.2.4 | LicenseRef-All-Rights-Reserved |  |
@@ -275,8 +274,6 @@ These have no NeoForge 1.21.1 build on Modrinth. `tools/add-curseforge.sh` adds 
 | CelesTech | `celestech` (1797008) | 0.1.10-alpha | ARR alpha; upstream jar for compat only, private fork later, never published |
 | Chisels & Bits | `chisels-bits` (231095) | 21.1.40 | |
 | Create: Advanced Electricity | `create-advanced-electricity-addon` (1743391) | 1.0.10 | Author excludes it from the CurseForge API: packwiz-installer cannot fetch it. The CDN serves it directly: `curl -fLO https://mediafilez.forgecdn.net/files/9482/843/create_advanced_electricity-neoforge-1.21.1_1.0.10.jar` (sha1 matches the .pw.toml) |
-| Create: Mad Lab | `create-mad-lab` (1366352) | 3.2 | Needs Create: Broken Bad |
-| Create: Broken Bad | `create-broken-bad` (635620) | 4.1.0 | Pulled in by Mad Lab. Same mod id (`createbb`) as Broken Bad ReBroken from Modrinth: only 4.1.0 loads; pick one (BOOT-TEST.md) |
 
 ## No NeoForge 1.21.1 build found
 
@@ -292,3 +289,4 @@ These have no NeoForge 1.21.1 build on Modrinth. `tools/add-curseforge.sh` adds 
 Mekanism and Thermal (Oritech instead), Cooking for Blockheads (our own kitchen), Modonomicon (no menus), Create: Numismatics (our coins),
 Advent of Ascension, Trash Cans, AdvancedAE, Applied Flux, ME Requester, Applied Mekanistics, Waystones, Xaero's,
 Tough As Nails, Cold Sweat, Botania, Ars Nouveau (Iron's Spells is the one magic system), Rechiseled (Chipped instead, #91), MineColonies, When Dungeons Arise, JEI (EMI only), KubeJS (data packs instead).
+- Removed 2026-11-29 (progression ledger, materials design call 3): Create: Broken Bad (both builds) and Create: Mad Lab, because drug synthesis has no place on the acts. Their reagents are ChemLib compounds and their effects are Exile Core flasks.

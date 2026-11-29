@@ -1,0 +1,14 @@
+{
+  "type": "garnished:white_dye_blowing",
+  "ingredients": [
+    {
+      "tag": "simulated:dyeable_handles"
+    }
+  ],
+  "results": [
+    {
+      "id": "simulated:white_handle",
+      "count": 1
+    }
+  ]
+}

@@ -1,0 +1,14 @@
+{
+  "type": "garnished:magenta_dye_blowing",
+  "ingredients": [
+    {
+      "tag": "simulated:nameplate_items"
+    }
+  ],
+  "results": [
+    {
+      "id": "simulated:magenta_nameplate",
+      "count": 1
+    }
+  ]
+}

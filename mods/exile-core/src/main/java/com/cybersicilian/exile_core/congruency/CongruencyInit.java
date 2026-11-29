@@ -18,9 +18,15 @@ public final class CongruencyInit {
     private CongruencyInit() {}
 
     public static void init(IEventBus modBus) {
-        modBus.addListener((RegisterGameTestsEvent e) -> e.register(CongruencyGameTest.class));
+        modBus.addListener((RegisterGameTestsEvent e) -> {
+            e.register(CongruencyGameTest.class);
+            e.register(com.cybersicilian.exile_core.families.FamilyGameTest.class);
+        });
         IEventBus game = NeoForge.EVENT_BUS;
-        game.addListener((AddReloadListenerEvent e) -> e.addListener(CongruencyTable.INSTANCE));
+        game.addListener((AddReloadListenerEvent e) -> {
+            e.addListener(CongruencyTable.INSTANCE);
+            e.addListener(com.cybersicilian.exile_core.families.FamilyTable.INSTANCE);
+        });
         game.addListener((ServerStartedEvent e) -> Congruency.report(e.getServer()));
         game.addListener((RegisterCommandsEvent e) -> e.getDispatcher().register(Commands.literal("exile")
                 .then(Commands.literal("audit").requires(s -> s.hasPermission(2))

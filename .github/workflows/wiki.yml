@@ -1,5 +1,6 @@
 # Builds the Starfall Wiki from the repository and publishes it to GitHub Pages,
-# served at https://starfall.iancaltabiano.com (tools/wiki/README.md).
+# served at https://cybersicilian.github.io/friendsgiving-mc-27/, or at the custom domain in the
+# repository variable WIKI_DOMAIN when one is set (tools/wiki/README.md).
 name: Starfall Wiki
 
 on:
@@ -33,12 +34,21 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: "3.13"
+      - uses: actions/cache@v4
+        with:
+          path: tools/wiki/.jars
+          key: wiki-jars-${{ hashFiles('pack/mods/*.pw.toml') }}
+          restore-keys: wiki-jars-
+      - name: Fetch the client and mod jars (sprites and names)
+        run: python3 tools/wiki/fetch_jars.py
       - name: Build the wiki
-        run: python3 tools/wiki/build.py
-      - name: Add the custom domain
+        run: python3 tools/wiki/build.py --vanilla tools/wiki/.jars/minecraft-1.21.1-client.jar --jars tools/wiki/.jars
+      - name: Add the custom domain, if set
+        env:
+          WIKI_DOMAIN: ${{ vars.WIKI_DOMAIN }}
         run: |
-          echo "starfall.iancaltabiano.com" > tools/wiki/dist/CNAME
           touch tools/wiki/dist/.nojekyll
+          if [ -n "$WIKI_DOMAIN" ]; then echo "$WIKI_DOMAIN" > tools/wiki/dist/CNAME; fi
       - uses: actions/configure-pages@v5
       - uses: actions/upload-pages-artifact@v3
         with:

@@ -1,0 +1,16 @@
+{
+  "category": "misc",
+  "ingredients": [
+    {
+      "item": "create:shaft"
+    },
+    {
+      "tag": "c:ingots/rubber"
+    }
+  ],
+  "result": {
+    "count": 1,
+    "id": "offroad:small_tire"
+  },
+  "type": "minecraft:crafting_shapeless"
+}

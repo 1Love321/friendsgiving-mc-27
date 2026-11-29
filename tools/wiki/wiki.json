@@ -514,5 +514,8 @@
         ]
       ]
     }
+  ],
+  "art_packs": [
+    "art/pixellab-art.zip"
   ]
 }
