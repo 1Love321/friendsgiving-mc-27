@@ -140,7 +140,6 @@ Dependencies pulled in automatically are listed under the mod that needs them. P
 | Create Train Parts | `create-train-parts` | 0.6.1 | MIT |  |
 | Create: Bells & Whistles | `bellsandwhistles` | v0.4.7-1.21.1 | GPL-3.0-or-later |  |
 | Create: Blocks & Bogies | `blocks-bogies` | 1.0.8-1.21.1 | LGPL-3.0-only |  |
-| Railways Untold | `railways-untold` | 1.2.2 | LicenseRef-All-Rights-Reserved | Generates track across the world; check against worldgen (#45) |
 | Create: Track Map (UNOFFICIAL FORK) | `create-track-map-unofficial-fork` | 2.1+1.21.1-neoforge | MIT |  |
 | Create Railways Navigator | `create-railways-navigator` | 0.10.1-beta+1.21.1-neoforge (beta) | LGPL-3.0-or-later |  |
 | Create: Pantographs & Wires | `create-pantographs-and-wires` | 1.21.1-beta-0.2.3-C6 (beta) | GPL-3.0-or-later |  |
@@ -208,7 +207,7 @@ Dependencies pulled in automatically are listed under the mod that needs them. P
 |---|---|---|---|---|
 | e4mc | `e4mc` | 6.2.3-neoforge | MIT |  |
 | Simple Voice Chat | `simple-voice-chat` | neoforge-1.21.1-2.6.22 | LicenseRef-All-Rights-Reserved |  |
-| Chunky | `chunky` | 1.4.23 | GPL-3.0-only |  |
+| Chunky | `chunky` | 1.4.23 | GPL-3.0-only | Server only: in singleplayer Distant Horizons calls it before it loads and crashes world creation (#151) |
 
 ## Performance and shaders
 
@@ -281,12 +280,11 @@ These have no NeoForge 1.21.1 build on Modrinth. `tools/add-curseforge.sh` adds 
 |---|---|---|
 | Create: Protection Pixel | Modrinth has 1.20.1 only | Out unless a CurseForge 1.21.1 build turns up; its armor would be reshaped to Tinkers anyway |
 | Create: Overdrive | Only modpacks by that name on Modrinth (no addon) | Out until the addon is identified |
-| Create: Railways Untold | Is `railways-untold` (generated track), pinned above | In |
 | Destroy, Northstar, Interactive, Steam 'n' Rails official, Dynamic Village, Blazing Hot | 1.20.1 only (design doc) | Out unless ported |
 
 ## Not added on purpose
 
 Mekanism and Thermal (Oritech instead), Cooking for Blockheads (our own kitchen), Modonomicon (no menus), Create: Numismatics (our coins),
 Advent of Ascension, Trash Cans, AdvancedAE, Applied Flux, ME Requester, Applied Mekanistics, Waystones, Xaero's,
-Tough As Nails, Cold Sweat, Botania, Ars Nouveau (Iron's Spells is the one magic system), Rechiseled (Chipped instead, #91), MineColonies, When Dungeons Arise, JEI (EMI only), KubeJS (data packs instead).
+Tough As Nails, Cold Sweat, Botania, Railways Untold (freezes the server 40-140 s per route and breaks Dynamic Trees), Ars Nouveau (Iron's Spells is the one magic system), Rechiseled (Chipped instead, #91), MineColonies, When Dungeons Arise, JEI (EMI only), KubeJS (data packs instead).
 - Removed 2026-11-29 (progression ledger, materials design call 3): Create: Broken Bad (both builds) and Create: Mad Lab, because drug synthesis has no place on the acts. Their reagents are ChemLib compounds and their effects are Exile Core flasks.
