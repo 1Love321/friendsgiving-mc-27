@@ -75,7 +75,10 @@ public final class HudPlate {
 
     static final int MARGIN = 3, FIG_W = 16, FIG_H = 27, DROP_W = 5, ICON = 8;
     static final int COL_X = FIG_W + 2 + DROP_W + 2;
-    static final int INNER_W = COL_X + HudFace.COLUMN_W;
+    /** Air between the bezel and what's in it, and between the plate's tiers, so nothing touches the brass. */
+    static final int PAD = 2, TIER_GAP = 2;
+    static final int CONTENT_W = COL_X + HudFace.COLUMN_W;
+    static final int INNER_W = CONTENT_W + PAD * 2;
     static final int W = INNER_W + Bezel.INSET * 2;
     static final int AIR_COLOUR = 0xFF6FA8D8, HEALTH_COLOUR = 0xFFB8352B;
     /** What an empty vital slot shows: a dry well with a dot for its mark. */
@@ -212,8 +215,8 @@ public final class HudPlate {
         HudFace f = face(p);
         List<Row> vitals = vitals(p, now), rows = rows(p, now);
         int vitalsH = vitals.isEmpty() ? 0 : vitals.size() * (HudFace.VITAL_H + HudFace.VITAL_GAP) - HudFace.VITAL_GAP;
-        int bodyH = Math.max(FIG_H, vitalsH + (rows.isEmpty() ? 0 : rows.size() * HudFace.SECONDARY_H + 1));
-        int innerH = bodyH + 3 + HudFace.TAPE_H;
+        int bodyH = Math.max(FIG_H, vitalsH + (rows.isEmpty() ? 0 : rows.size() * HudFace.SECONDARY_H + TIER_GAP));
+        int innerH = PAD + bodyH + TIER_GAP + 2 + 1 + HudFace.TAPE_H + PAD;   // body, gap, rule, gap, tape
         int h = innerH + Bezel.INSET * 2;
         int x = g.guiWidth() - MARGIN - W;
         int bottom = g.guiHeight() - MARGIN;
@@ -222,23 +225,24 @@ public final class HudPlate {
         int ix = x + Bezel.INSET, iy = y + Bezel.INSET;
 
         f.plate(g, ix, iy, INNER_W, innerH, now);
-        f.figure(g, ix, iy + bodyH - FIG_H, BodyClient.readout(p), now);
-        BodyClient.sickness(g, ix + FIG_W + 2, iy, now);
-        int cx = ix + COL_X;
-        int vy = iy + bodyH - vitalsH;
+        int ox = ix + PAD, oy = iy + PAD;   // the content's top left
+        f.figure(g, ox, oy + bodyH - FIG_H, BodyClient.readout(p), now);
+        BodyClient.sickness(g, ox + FIG_W + 2, oy, now);
+        int cx = ox + COL_X;
+        int vy = oy + bodyH - vitalsH;
         for (Row r : vitals) {
             f.vital(g, cx + shake(r.reading, now), vy, r.reading, ease(r.id, r.reading.fraction(), dt), now);
             vy += HudFace.VITAL_H + HudFace.VITAL_GAP;
         }
-        int ry = iy + bodyH - vitalsH - 1 - HudFace.SECONDARY_H;
+        int ry = oy + bodyH - vitalsH - TIER_GAP - HudFace.SECONDARY_H + 1;
         for (Row r : rows) {
             f.secondary(g, cx + shake(r.reading, now), ry, r.reading, ease(r.id, r.reading.fraction(), dt), now);
             ry -= HudFace.SECONDARY_H;
         }
 
-        int ty = iy + bodyH + 1;
-        Bezel.rule(g, ix - 1, ty, INNER_W + 2);
-        tape(g, f, ix, ty + 2, dt, now);
+        int ty = oy + bodyH + TIER_GAP;
+        Bezel.rule(g, ix - 1, ty, INNER_W + 2);   // runs into the bezel on both sides, as a joint would
+        tape(g, f, ox, ty + 3, dt, now);
         f.overlay(g, ix, iy, INNER_W, innerH, now);
         Bezel.frame(g, x, y, W, h);
         LedgerHud.renderAbove(g, x, y, W, now);
@@ -246,7 +250,7 @@ public final class HudPlate {
 
     /** The skill you're training: its icon, then the face's scale with the pointer at its progress. */
     static void tape(GuiGraphics g, HudFace f, int x, int y, float dt, long now) {
-        int sx = x + ICON + 3, sw = INNER_W - ICON - 5;
+        int sx = x + ICON + 3, sw = CONTENT_W - ICON - 3;
         LedgerHud.Training t = LedgerHud.training(now);
         if (t == null) {
             f.tape(g, sx, y, sw, 0f, false, 110, now);

@@ -26,7 +26,7 @@ public abstract class HudFace {
     public static final HudFace SLATE = new SlateFace(), GAUGE = new GaugeFace(), LAMP = new LampFace();
 
     /** Sizes every face draws to (GUI pixels). */
-    public static final int COLUMN_W = 39, VITAL_H = 6, VITAL_GAP = 1, SECONDARY_H = 6, TAPE_H = 8;
+    public static final int COLUMN_W = 39, VITAL_H = 6, VITAL_GAP = 2, SECONDARY_H = 6, TAPE_H = 8;
     /** Where a bar starts after its glyph, and how wide it is. */
     public static final int BAR_X = 7, BAR_W = COLUMN_W - BAR_X;
 

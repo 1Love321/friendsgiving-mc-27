@@ -10,6 +10,8 @@ from pathlib import Path
 
 from PIL import Image, ImageDraw
 
+from mcfont import Font
+
 ROOT = Path(__file__).resolve().parents[2]
 TEX = ROOT / "mods/exile-core/src/main/resources/assets/minecraft/textures/gui/container/inventory.png"
 OUTLINE, BRASS, BRASS_DARK, BRASS_HI = 0x1E120A, 0xB8913E, 0x7A5A22, 0xE8CC80
@@ -36,10 +38,11 @@ def flap(d, x0, y0, x1, y1):
     mx = (x0 + x1) // 2
     fill(d, mx - 3, y0, mx + 3, y1, OUTLINE)
     fill(d, mx - 2, y0, mx + 2, y1, LEATHER_HI)
-    fill(d, mx - 4, y0 + 5, mx + 4, y1 - 5, BRASS_DARK)
-    fill(d, mx - 3, y0 + 6, mx + 3, y1 - 6, OUTLINE)
-    fill(d, mx - 4, y0 + 5, mx + 4, y0 + 6, BRASS_HI)
-    fill(d, mx - 1, y0 + 6, mx + 1, y1 - 6, BRASS)
+    my = (y0 + y1) // 2
+    fill(d, mx - 4, my - 4, mx + 4, my + 4, BRASS_DARK)
+    fill(d, mx - 3, my - 3, mx + 3, my + 3, OUTLINE)
+    fill(d, mx - 4, my - 4, mx + 4, my - 3, BRASS_HI)
+    fill(d, mx - 1, my - 3, mx + 1, my + 3, BRASS)
 
 
 def inlay(d, x, y):
@@ -55,10 +58,9 @@ def main(out):
     d = ImageDraw.Draw(im)
     for x, y in ((116, 18), (98, 36), (116, 36)):   # the 2x2 grid's three locked cells (one cell stays open)
         inlay(d, x, y)
-    for y in (102, 120):                             # main rows two and three, locked at the start
-        flap(d, 8 - 1, y - 1, 8 + 8 * 18 + 17, y + 17)
-    d.text((97, 6), "Crafting", fill=(0x40, 0x40, 0x40, 255))
-    d.text((8, 72), "Inventory", fill=(0x40, 0x40, 0x40, 255))
+    flap(d, 8 - 1, 102 - 1, 8 + 8 * 18 + 17, 120 + 17)   # main rows two and three, locked at the start: one flap
+    # InventoryScreen.renderLabels draws only its title, at titleLabelX 97, titleLabelY 6 (no "Inventory" label)
+    Font().draw(im, "Crafting", 97, 6, (0x40, 0x40, 0x40, 255))
     sheet = Image.new("RGBA", (176 + 16, 166 + 16), (34, 30, 26, 255))
     sheet.alpha_composite(im, (8, 8))
     Path(out).parent.mkdir(parents=True, exist_ok=True)

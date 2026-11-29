@@ -1,7 +1,10 @@
 # Pixel mock of the three HUD faces (slate, gauge, lamp) sharing one brass bezel and one layout:
 # the limbs and four vital bars (health, stamina, mana, calories), thin secondary rows, the skill tape.
 import sys, math
+from pathlib import Path
 from PIL import Image, ImageDraw
+sys.path.insert(0, str(Path(__file__).resolve().parents[1] / 'gui'))
+from mcfont import Font
 OUT=sys.argv[1]
 def rgba(c, a=None):
     if isinstance(c,tuple): return c
@@ -26,8 +29,8 @@ class Canvas:
         for i in range(n+1):
             s.px(round(x0+(x1-x0)*i/n),round(y0+(y1-y0)*i/n),c)
 OUTLINE=0xFF1E120A; BRASS=0xFFB8913E; BRASS_DARK=0xFF7A5A22; BRASS_HI=0xFFE8CC80
-INSET=4; FIG_W=16; FIG_H=27; DROP_W=5; COL_X=FIG_W+2+DROP_W+2; COL_W=39; INNER_W=COL_X+COL_W
-VIT_H=6; VIT_GAP=1; SEC_H=6; TAPE_H=8; BAR_X=7; BAR_W=COL_W-BAR_X; W=INNER_W+INSET*2
+INSET=4; PAD=2; TIER_GAP=2; FIG_W=16; FIG_H=27; DROP_W=5; COL_X=FIG_W+2+DROP_W+2; COL_W=39; CONTENT_W=COL_X+COL_W; INNER_W=CONTENT_W+PAD*2
+VIT_H=6; VIT_GAP=2; SEC_H=6; TAPE_H=8; BAR_X=7; BAR_W=COL_W-BAR_X; W=INNER_W+INSET*2
 BOXES=[(5,0,6,6),(5,7,6,9),(1,7,3,9),(12,7,3,9),(5,17,3,10),(8,17,3,10)]
 GLYPH={'heart':[".#.#.","#####","#####",".###.","..#.."],
        'stam':["...##","..##.",".####",".##..","##..."],
@@ -156,8 +159,8 @@ def pointer(c,x,y,col):
 def plate(c,face,x0,y0,st):
     rows=st['rows']; n=len(rows); vit=st['vitals']
     vitH=len(vit)*(VIT_H+VIT_GAP)-VIT_GAP
-    bodyH=max(FIG_H,vitH+(n*SEC_H+1 if n else 0))
-    h=bodyH+3+TAPE_H+INSET*2
+    bodyH=max(FIG_H,vitH+(n*SEC_H+TIER_GAP if n else 0))
+    h=PAD+bodyH+TIER_GAP+2+1+TAPE_H+PAD+INSET*2
     x=x0-W; y=y0-h
     c.fill(x,y,x+W,y+h,OUTLINE); c.fill(x+1,y+1,x+W-1,y+h-1,BRASS_DARK)
     c.fill(x+1,y+1,x+W-1,y+2,BRASS); c.fill(x+1,y+1,x+2,y+h-1,BRASS)
@@ -166,6 +169,7 @@ def plate(c,face,x0,y0,st):
         c.fill(rx,ry,rx+2,ry+2,OUTLINE); c.px(rx,ry,BRASS_HI)
     ix,iy=x+INSET,y+INSET
     face.plate(c,ix,iy,INNER_W,h-INSET*2)
+    px0,py0=ix,iy; ix,iy=ix+PAD,iy+PAD   # the content's top left
     face.figure(c,ix,iy+bodyH-FIG_H,st['parts'],st['armour'],st.get('band',()),st.get('splint',()))
     dy=iy
     for col in st.get('sick',()):
@@ -175,16 +179,16 @@ def plate(c,face,x0,y0,st):
     vy=iy+bodyH-vitH
     for (f,col,sig,g) in vit:
         face.vital(c,cx,vy,f,col,sig,g); vy+=VIT_H+VIT_GAP
-    ry=iy+bodyH-vitH-1-SEC_H
+    ry=iy+bodyH-vitH-TIER_GAP-SEC_H+1
     for (f,col,sig,g) in rows:
         face.secondary(c,cx,ry,f,col,sig,g); ry-=SEC_H
     # brass rule, then the tape
-    ty=iy+bodyH+1
-    c.fill(ix-1,ty,ix+INNER_W+1,ty+1,BRASS_DARK); c.fill(ix-1,ty+1,ix+INNER_W+1,ty+2,OUTLINE)
-    ty+=2
-    c.fill(ix,ty+1,ix+8,ty+8,st['skillcol'])
-    face.tape(c,ix+11,ty,INNER_W-13,st['skill'],st.get('lev',False))
-    face.overlay(c,ix,iy,INNER_W,h-INSET*2,0)
+    ty=iy+bodyH+TIER_GAP
+    c.fill(px0-1,ty,px0+INNER_W+1,ty+1,BRASS_DARK); c.fill(px0-1,ty+1,px0+INNER_W+1,ty+2,OUTLINE)
+    ty+=3
+    c.fill(ix,ty,ix+8,ty+8,st['skillcol'])
+    face.tape(c,ix+11,ty,CONTENT_W-11,st['skill'],st.get('lev',False))
+    face.overlay(c,px0,py0,INNER_W,h-INSET*2,0)
     if st.get('bookmark'):
         bx=x+W-12; top=y
         c.fill(bx,top-7,bx+6,top+2,0xFF8A2A22); c.fill(bx,top-9,bx+2,top-7,0xFF8A2A22); c.fill(bx+4,top-9,bx+6,top-7,0xFF8A2A22); c.fill(bx+2,top-5,bx+4,top-3,0xFFFFD27A)
@@ -195,15 +199,19 @@ busy=dict(rows=[(1.0,0xFFE0902A,'READY','fire'),(0.35,0xFF6FA8D8,None,'air')],
           vitals=[(0.45,HEALTH,None,'heart'),(0.12,STAM,'LOW','stam'),(0.6,MANA,None,'mana'),(0.15,0xFFD08A2E,'LOW','cal')],
           parts=[1,0.55,0.9,0.0,0.25,1],armour=[True,True,True,True,False,False],band=(1,),splint=(3,),
           sick=(0x7AA040,0xB04030),skill=0.8,lev=True,skillcol=(0x9A,0xA0,0xA8,255),bookmark=True)
-faces=[('Default: chalk on slate',Slate()),('Carrying a hud_face/gauge item: dial glass',Gauge()),('Carrying a hud_face/lamp item: amber screen',Lamp())]
-cw,ch=W+16,70
-sheet=Canvas(cw*3,ch*2,(92,128,60,255))
+faces=[(('Chalk on slate','default'),Slate()),(('Dial glass','goggles'),Gauge()),(('Amber screen','lamp tag'),Lamp())]
+states=[('Rested',),('Hurt, tired,','under water')]
+font=Font(); sc=4; GAP=16; TOP=26; LEFT=72; LINE=10   # GUI pixels: a column per face, a row per state
+cw=W+GAP; ch=80
+sheet=Canvas(LEFT+cw*3-GAP+8,TOP+ch*2,(92,128,60,255))
+ink=(240,230,200,255); faint=(200,214,170,255)
+def centred(text,cx,y,col): font.draw(sheet.im,text,cx-font.width(text)//2,y,col,shadow=True)
 for i,(name,f) in enumerate(faces):
+    cx=LEFT+cw*i+W//2
+    centred(name[0],cx,3,ink); centred(name[1],cx,3+LINE,faint)   # centred over its column
     for j,st in enumerate((calm,busy)):
-        plate(sheet,f,cw*i+cw-8,ch*j+ch-4,st)
-sc=5
-im=sheet.im.resize((sheet.im.width*sc,sheet.im.height*sc),Image.NEAREST)
-lab=Image.new('RGBA',(im.width,im.height+40),(24,24,24,255)); lab.paste(im,(0,40))
-d=ImageDraw.Draw(lab)
-for i,(name,f) in enumerate(faces): d.text((cw*i*sc+12,12),name,fill=(240,230,200,255))
-lab.save(OUT)
+        plate(sheet,f,LEFT+cw*i+W,TOP+ch*(j+1)-6,st)   # bottom-aligned in its row, clear of the bookmark above
+for j,lines in enumerate(states):
+    y=TOP+ch*j+ch//2-len(lines)*LINE//2
+    for k,line in enumerate(lines): font.draw(sheet.im,line,6,y+k*LINE,ink,shadow=True)
+sheet.im.resize((sheet.im.width*sc,sheet.im.height*sc),Image.NEAREST).save(OUT)

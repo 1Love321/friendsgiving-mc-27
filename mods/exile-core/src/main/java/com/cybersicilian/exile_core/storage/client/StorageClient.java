@@ -18,7 +18,7 @@ import net.neoforged.neoforge.common.NeoForge;
 /**
  * Client side of storage: stick posts (ropes, floor, tally slate), piles, and the flaps over locked inventory rows.
  * A locked row is pack space you don't have yet (rows come with the backpack you wear, #16), so it is drawn as one
- * strapped-down leather flap with a brass buckle across the row, not nine locks.
+ * strapped-down leather flap with a brass buckle (one flap for rows next to each other), not nine locks.
  */
 public final class StorageClient {
     private static final int LEATHER = 0xFF5A3A22, LEATHER_HI = 0xFF6E4A2C, STITCH = 0xFFC8A878;
@@ -44,7 +44,21 @@ public final class StorageClient {
             span[0] = Math.min(span[0], slot.x);
             span[1] = Math.max(span[1], slot.x);
         }
-        rows.forEach((y, span) -> flap(e.getGuiGraphics(), span[0] - 1, y - 1, span[1] + 17, y + 17));
+        int top = Integer.MIN_VALUE, bottom = 0, left = 0, right = 0;
+        for (Map.Entry<Integer, int[]> row : rows.entrySet()) {   // rows next to each other share one flap
+            int y = row.getKey();
+            if (top != Integer.MIN_VALUE && y != bottom + 1) {
+                flap(e.getGuiGraphics(), left, top, right, bottom);
+                top = Integer.MIN_VALUE;
+            }
+            if (top == Integer.MIN_VALUE) {
+                top = y - 1;
+                left = row.getValue()[0] - 1;
+                right = row.getValue()[1] + 17;
+            }
+            bottom = y + 17;
+        }
+        if (top != Integer.MIN_VALUE) flap(e.getGuiGraphics(), left, top, right, bottom);
     }
 
     /** A leather flap over x0..x1, y0..y1: stitched round its edge, a strap down the middle and a brass buckle. */
@@ -61,10 +75,11 @@ public final class StorageClient {
         int mx = (x0 + x1) / 2;
         g.fill(mx - 3, y0, mx + 3, y1, Bezel.OUTLINE);   // the strap
         g.fill(mx - 2, y0, mx + 2, y1, LEATHER_HI);
-        g.fill(mx - 4, y0 + 5, mx + 4, y1 - 5, Bezel.BRASS_DARK);   // the buckle
-        g.fill(mx - 3, y0 + 6, mx + 3, y1 - 6, Bezel.OUTLINE);
-        g.fill(mx - 4, y0 + 5, mx + 4, y0 + 6, Bezel.BRASS_HI);
-        g.fill(mx - 1, y0 + 6, mx + 1, y1 - 6, Bezel.BRASS);   // its tongue
+        int my = (y0 + y1) / 2;
+        g.fill(mx - 4, my - 4, mx + 4, my + 4, Bezel.BRASS_DARK);   // the buckle, the same size on any flap
+        g.fill(mx - 3, my - 3, mx + 3, my + 3, Bezel.OUTLINE);
+        g.fill(mx - 4, my - 4, mx + 4, my - 3, Bezel.BRASS_HI);
+        g.fill(mx - 1, my - 3, mx + 1, my + 3, Bezel.BRASS);   // its tongue
         g.pose().popPose();
     }
 }
