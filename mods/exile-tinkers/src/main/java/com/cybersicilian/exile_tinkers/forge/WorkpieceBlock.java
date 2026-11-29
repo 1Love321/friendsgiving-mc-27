@@ -1,6 +1,5 @@
 package com.cybersicilian.exile_tinkers.forge;
 
-import com.cybersicilian.exile.rules.forging.ForgeMove;
 import com.cybersicilian.exile_tinkers.act0.Act0;
 import com.cybersicilian.exile_tinkers.act0.knapping.HammerWear;
 import com.mojang.serialization.MapCodec;
@@ -37,11 +36,11 @@ import slimeknights.tconstruct.library.tools.item.IModifiable;
 import slimeknights.tconstruct.library.tools.nbt.ToolStack;
 
 /**
- * Metal lying on an anvil, being worked ({@link WorkpieceBlockEntity}). Its face is split into five zones across the
- * smith's view, one per {@link ForgeMove}, left to right: draw, hit, punch, bend, upset. {@link #FACING} points to
- * the smith's right when it was laid down. Use it with a hammer to strike the zone you point at; use it with more of
- * the same ingot to add metal before the first strike; sneak-use to turn the part wheel, or with an empty hand to lift
- * the piece (work and heat stay on it). Breaking it drops the piece.
+ * Metal lying on an anvil, being worked ({@link WorkpieceBlockEntity}). The part's sprite is chalked across the whole
+ * face, 16 by 16, and a hammer blow lands on the pixel it hits ({@link com.cybersicilian.exile.rules.forging.DrawGrid}).
+ * {@link #FACING} points to the smith's right when it was laid down; the sprite lies as they see it. Use it with more
+ * of the same ingot to add metal before the first blow; sneak-use to turn the part wheel, or with an empty hand to
+ * lift the piece (work and heat stay on it). Breaking it drops the piece.
  */
 public class WorkpieceBlock extends BaseEntityBlock {
     public static final MapCodec<WorkpieceBlock> CODEC = simpleCodec(WorkpieceBlock::new);
@@ -50,7 +49,7 @@ public class WorkpieceBlock extends BaseEntityBlock {
     public static final BooleanProperty GLOWING = BooleanProperty.create("glowing");
     /** Glowing from here up, about where steel turns a dull red. */
     public static final double GLOW_AT = 550.0;
-    private static final VoxelShape SHAPE = Block.box(3, 0, 3, 13, 2, 13);
+    private static final VoxelShape SHAPE = Block.box(0, 0, 0, 16, 2, 16);
 
     public WorkpieceBlock(Properties properties) {
         super(properties);
@@ -83,12 +82,14 @@ public class WorkpieceBlock extends BaseEntityBlock {
         return new WorkpieceBlockEntity(pos, state);
     }
 
-    /** The move whose zone a hit lands in. */
-    public static ForgeMove zone(BlockState state, BlockPos pos, Vec3 hit) {
-        Direction right = state.getValue(FACING);
-        Vec3 offset = hit.subtract(Vec3.atCenterOf(pos));
-        double along = offset.x * right.getStepX() + offset.z * right.getStepZ();
-        return ForgeMove.atZone(along + 0.5);
+    /** The way the smith faced when the piece was laid: the sprite's top lies that way. */
+    public static Direction smithFacing(BlockState state) {
+        return state.getValue(FACING).getCounterClockWise();
+    }
+
+    /** The sprite pixel a hit lands on. */
+    public static int[] pixel(BlockState state, BlockPos pos, Vec3 hit) {
+        return PixelFace.pixel(smithFacing(state), pos, hit);
     }
 
     @Override
@@ -102,7 +103,8 @@ public class WorkpieceBlock extends BaseEntityBlock {
         }
         long now = level.getGameTime();
         if (stack.is(Forge.HAMMERS)) {
-            WorkpieceBlockEntity.Strike result = piece.strike(server, zone(state, pos, hit.getLocation()), now);
+            int[] at = pixel(state, pos, hit.getLocation());
+            WorkpieceBlockEntity.Strike result = piece.blow(server, at[0], at[1], now);
             if (result != WorkpieceBlockEntity.Strike.NONE) {
                 wear(server, hand, stack);
             }
@@ -125,7 +127,7 @@ public class WorkpieceBlock extends BaseEntityBlock {
     }
 
     /** A strike wears the hammer: a Tinkers tool through Tinkers, a hammerstone through knapping's wear. */
-    static void wear(ServerPlayer player, InteractionHand hand, ItemStack hammer) {
+    public static void wear(ServerPlayer player, InteractionHand hand, ItemStack hammer) {
         if (player.getAbilities().instabuild) {
             return;
         }

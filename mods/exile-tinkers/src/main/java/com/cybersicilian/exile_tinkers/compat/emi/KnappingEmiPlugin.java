@@ -2,7 +2,9 @@ package com.cybersicilian.exile_tinkers.compat.emi;
 
 import static com.cybersicilian.exile_core.compat.emi.ExileEmi.*;
 
+import com.cybersicilian.exile.rules.knapping.CarveGrid;
 import com.cybersicilian.exile.rules.knapping.KnapGrid;
+import com.cybersicilian.exile.rules.knapping.PixelMask;
 import com.cybersicilian.exile_core.compat.emi.GuidePages;
 import com.cybersicilian.exile_tinkers.ExileTinkers;
 import com.cybersicilian.exile_tinkers.act0.Act0;
@@ -42,11 +44,11 @@ public final class KnappingEmiPlugin implements EmiPlugin {
         for (KnapTable.Stone stone : KnapTable.stones()) {
             EmiIngredient items = stoneItems(stone);
             if (items.isEmpty()) continue;
-            hammers.add(items);
+            if (!stone.medium().carved()) hammers.add(items);   // sticks and bones are cut, not struck with
             if (!stone.knappable()) continue;
             registry.addWorkstation(KNAPPING, items);
             for (KnapTable.Pattern p : KnapTable.patterns()) {
-                if (!p.accepts(stone.material())) continue;
+                if (!p.accepts(stone)) continue;
                 ItemStack head = TinkersParts.part(p.result(), stone.material());
                 if (head.isEmpty()) continue;
                 registry.addRecipe(new Knap(stone, p, items, EmiStack.of(head)));
@@ -73,7 +75,7 @@ public final class KnappingEmiPlugin implements EmiPlugin {
 
     /** One head from one stone: the pattern drawn on the stone, the hammerstone, the head. */
     static final class Knap extends Page {
-        private static final int CELL = 5, GRID = 8 * CELL;
+        private static final int CELL = 5, GRID = 8 * CELL, PIXEL = 2;
         static EmiIngredient hammer = EmiStack.EMPTY;
 
         private final KnapTable.Stone stone;
@@ -96,8 +98,24 @@ public final class KnappingEmiPlugin implements EmiPlugin {
         protected void draw(WidgetHolder w) {
             Block display = stone.display();
             long mask = pattern.mask();
+            PixelMask pixels = pattern.pixels();
+            PixelMask blank = pixels.grow(CarveGrid.MARGIN);
+            boolean carved = pattern.carved();
             w.addDrawable(4, 4, GRID, GRID, (g, mx, my, d) -> {
                 g.fill(0, 0, GRID, GRID, PAPER_SHADE);
+                if (carved) {
+                    // the part's own sprite, pixel for pixel, in the blank it is cut from
+                    int c = PIXEL;
+                    int o = (GRID - PixelMask.SIZE * c) / 2;
+                    for (int y = 0; y < PixelMask.SIZE; y++) for (int x = 0; x < PixelMask.SIZE; x++) {
+                        if (pixels.has(x, y)) {
+                            drawBlock(g, display, o + x * c, o + y * c, c, c);
+                        } else if (blank.has(x, y)) {
+                            g.fill(o + x * c, o + y * c, o + x * c + c, o + y * c + c, 0x408C785A);
+                        }
+                    }
+                    return;
+                }
                 for (int y = 0; y < KnapGrid.SIZE; y++) for (int x = 0; x < KnapGrid.SIZE; x++) {
                     if (KnapGrid.has(mask, x, y)) {
                         drawBlock(g, display, x * CELL, y * CELL, CELL, CELL);
@@ -107,10 +125,14 @@ public final class KnappingEmiPlugin implements EmiPlugin {
                     }
                 }
             });
-            w.addTooltipText(List.of(tr("knapping.grid")), 4, 4, GRID, GRID);
+            w.addTooltipText(List.of(tr(carved ? "knapping.carve" : "knapping.grid")), 4, 4, GRID, GRID);
             int x = GRID + 10;
             w.addSlot(input, x, 4).appendTooltip(tr("knapping.lay"));
-            if (!hammer.isEmpty()) w.addSlot(hammer, x + 20, 4).catalyst(true).appendTooltip(tr("knapping.hammer"));
+            if (stone.medium().carved()) {
+                w.addSlot(EmiIngredient.of(Act0.CARVING_KNIVES), x + 20, 4).catalyst(true).appendTooltip(tr("knapping.knife"));
+            } else if (!hammer.isEmpty()) {
+                w.addSlot(hammer, x + 20, 4).catalyst(true).appendTooltip(tr("knapping.hammer"));
+            }
             w.addTexture(EmiTexture.EMPTY_ARROW, x, 26);
             w.addSlot(output, x + 28, 25).recipeContext(this);
         }

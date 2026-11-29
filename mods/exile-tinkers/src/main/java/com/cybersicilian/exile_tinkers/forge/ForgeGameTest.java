@@ -2,10 +2,9 @@ package com.cybersicilian.exile_tinkers.forge;
 
 import com.cybersicilian.exile.rules.HeatLevel;
 import com.cybersicilian.exile.rules.Skill;
-import com.cybersicilian.exile.rules.forging.ForgeMove;
+import com.cybersicilian.exile.rules.forging.DrawGrid;
 import com.cybersicilian.exile.rules.forging.ForgeQuality;
 import com.cybersicilian.exile.rules.forging.Temper;
-import com.cybersicilian.exile.rules.forging.WorkBar;
 import com.cybersicilian.exile_core.data.ExileXp;
 import com.cybersicilian.exile_core.skills.ExileSkills;
 import com.cybersicilian.exile_tinkers.ExileTinkers;
@@ -81,10 +80,11 @@ public final class ForgeGameTest {
             helper.fail("quench at " + (int) temp + " °C: expected " + expected + ", got " + quenched);
             return;
         }
-        // The station step: the tool built from the head carries its grade and temper.
+        // Assembly: the tool built from the head with a Superior fit carries its grade and temper (the head alone
+        // is laid in here, so the grade is the head's and the fit's, both Superior).
         IModifiable pickaxe = (IModifiable) item("tconstruct:pickaxe");
         ToolStack tool = ToolStack.from(ToolBuildHandler.buildItemRandomMaterials(pickaxe, level.random));
-        if (!ForgedTools.apply(tool, List.of(head, ItemStack.EMPTY))
+        if (!ForgedTools.apply(tool, List.of(head, ItemStack.EMPTY), Optional.of(ForgeQuality.SUPERIOR))
                 || tool.getUpgrades().getLevel(ForgedTools.qualityModifier(ForgeQuality.SUPERIOR)) != 1
                 || tool.getUpgrades().getLevel(ForgedTools.temperModifier(expected)) != 1) {
             helper.fail("the tool did not take the forged head's quality and temper: " + tool.getUpgrades());
@@ -123,14 +123,45 @@ public final class ForgeGameTest {
         ItemStack steel = new ItemStack(item("tconstruct:steel_ingot"), 2);
         ForgeEvents.heat(steel, HeatLevel.HOT.celsius(), 200, now, 0);
         WorkpieceBlockEntity onIron = lay(helper, Blocks.ANVIL.defaultBlockState(), steel, now);
-        if (onIron.strike(smith, ForgeMove.UPSET, now + 10) != WorkpieceBlockEntity.Strike.NONE) {
+        if (onIron.blow(smith, 9, 3, now + 10) != WorkpieceBlockEntity.Strike.NONE) {
             helper.fail("steel was struck on an iron anvil");
             return;
         }
         WorkpieceBlockEntity coldIron = lay(helper, new BlockPos(3, 1, 1), Blocks.ANVIL.defaultBlockState(),
                 new ItemStack(Items.IRON_INGOT, 2), now);
-        if (coldIron.strike(smith, ForgeMove.UPSET, now + 10) != WorkpieceBlockEntity.Strike.NONE) {
-            helper.fail("cold iron was struck");
+        // The first blow chalks the first part (a pick head, its lump at (9, 3)) and lands on the lump, cold.
+        WorkpieceBlockEntity.Strike cold = coldIron.blow(smith, 9, 3, now + 10);
+        Work struck = coldIron.piece().get(Forge.WORK.get());
+        if (cold != WorkpieceBlockEntity.Strike.STRUCK || struck == null || !struck.draw().cracked().has(9, 3)) {
+            helper.fail("cold iron should crack where it is struck: " + cold + " " + struck);
+            return;
+        }
+        helper.succeed();
+    }
+
+    @GameTest(template = "empty")
+    public static void aThinnedPixelShowsOnTheHead(GameTestHelper helper) {
+        ServerLevel level = helper.getLevel();
+        ServerPlayer smith = FakePlayerFactory.getMinecraft(level);
+        smith.getInventory().clearContent();
+        long now = level.getGameTime();
+        ItemStack iron = new ItemStack(Items.IRON_INGOT, 2);
+        ForgeEvents.heat(iron, HeatLevel.HOT.celsius(), 200, now, 0);
+        WorkpieceBlockEntity piece = lay(helper, Blocks.ANVIL.defaultBlockState(), iron, now);
+        piece.cycle(smith, now);
+        if (piece.blow(smith, 9, 3, now + 1) != WorkpieceBlockEntity.Strike.STRUCK) {
+            helper.fail("the blow on the lump was refused");
+            return;
+        }
+        ItemStack head = forge(helper, smith, piece, now + 1);
+        if (head == null) {
+            return;
+        }
+        Forged forged = head.get(Forge.FORGED.get());
+        Carved marks = head.get(Forge.CARVED.get());
+        if (forged == null || forged.quality().atLeast(ForgeQuality.SUPERIOR) || marks == null
+                || !marks.rough().has(9, 3) || !marks.missing().isEmpty()) {
+            helper.fail("expected a head below Superior, thinned at (9, 3) and whole; got " + forged + " " + marks);
             return;
         }
         helper.succeed();
@@ -150,27 +181,29 @@ public final class ForgeGameTest {
         return entity;
     }
 
-    /** Picks the first part on the wheel and strikes the shortest path; the part the smith ends up holding. */
+    /** Picks the first part on the wheel (unless one is chosen) and draws it out blow by blow; the part made. */
     private static ItemStack forge(GameTestHelper helper, ServerPlayer smith, WorkpieceBlockEntity piece, long now) {
-        piece.cycle(smith, now);
+        if (piece.piece().get(Forge.WORK.get()) == null) {
+            piece.cycle(smith, now);
+        }
         Work work = piece.piece().get(Forge.WORK.get());
-        Optional<ForgeTable.Part> part = work == null ? Optional.empty() : ForgeTable.part(work.part());
-        if (part.isEmpty()) {
+        if (work == null) {
             helper.fail("no part was chosen");
             return null;
         }
-        ForgeMove[] path = WorkBar.bestPath(0, work.target(), part.get().finish());
         WorkpieceBlockEntity.Strike last = WorkpieceBlockEntity.Strike.NONE;
-        for (ForgeMove move : path) {
+        for (int[] at = DrawGrid.bestBlow(work.draw()); at != null && last != WorkpieceBlockEntity.Strike.DONE; ) {
             now += WorkpieceBlockEntity.STRIKE_TICKS;
-            last = piece.strike(smith, move, now);
+            last = piece.blow(smith, at[0], at[1], now);
             if (last == WorkpieceBlockEntity.Strike.NONE) {
-                helper.fail("strike " + move + " was refused");
+                helper.fail("the blow at (" + at[0] + ", " + at[1] + ") was refused");
                 return null;
             }
+            Work after = piece.piece().get(Forge.WORK.get());
+            at = after == null ? null : DrawGrid.bestBlow(after.draw());
         }
         if (last != WorkpieceBlockEntity.Strike.DONE) {
-            helper.fail("the piece was not finished after " + path.length + " strikes");
+            helper.fail("the piece was not finished");
             return null;
         }
         for (ItemStack stack : smith.getInventory().items) {

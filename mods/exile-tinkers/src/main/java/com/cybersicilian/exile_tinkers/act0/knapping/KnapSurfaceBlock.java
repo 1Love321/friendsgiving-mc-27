@@ -33,8 +33,8 @@ import org.jetbrains.annotations.Nullable;
 /**
  * A stone laid flat on the ground to knap: an 8x8 grid of chips, drawn by {@code client/KnapSurfaceRenderer}.
  * Use it with a stone in hand to strike off the chip you point at (each strike wears the hammerstone,
- * {@link HammerWear}); sneak-use it to turn to the next head
- * ({@link KnapEvents}). Two players can work one piece together. Breaking an untouched surface gives the stone back.
+ * {@link HammerWear}); sneak-use it to turn to the next head ({@link KnapEvents}). Wood and bone are cut on a
+ * carving instead ({@code act0/carving}). Two players can work one piece together. Breaking an untouched surface gives the stone back.
  */
 public class KnapSurfaceBlock extends BaseEntityBlock {
     public static final MapCodec<KnapSurfaceBlock> CODEC = simpleCodec(KnapSurfaceBlock::new);
@@ -69,11 +69,11 @@ public class KnapSurfaceBlock extends BaseEntityBlock {
     @Override
     protected ItemInteractionResult useItemOn(ItemStack stack, BlockState state, Level level, BlockPos pos,
                                               Player player, InteractionHand hand, BlockHitResult hit) {
-        if (!stack.is(Act0.HAMMERSTONES)) {
+        if (!(level.getBlockEntity(pos) instanceof KnapSurfaceBlockEntity surface)
+                || !stack.is(Act0.HAMMERSTONES)) {
             return ItemInteractionResult.PASS_TO_DEFAULT_BLOCK_INTERACTION;
         }
-        if (!level.isClientSide && player instanceof ServerPlayer server
-                && level.getBlockEntity(pos) instanceof KnapSurfaceBlockEntity surface) {
+        if (!level.isClientSide && player instanceof ServerPlayer server) {
             int[] cell = cell(pos, hit.getLocation());
             if (surface.strike(server, cell[0], cell[1])) {
                 HammerWear.strike(server, hand);

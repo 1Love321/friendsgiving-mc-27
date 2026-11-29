@@ -24,8 +24,8 @@ import net.neoforged.neoforge.registries.DeferredRegister;
 
 /**
  * The forging step (#141; design doc "Forging that feels like blacksmithing" and the Materials tab's Smithing table):
- * heat an ingot in any fire on the heat ladder, lay it on an anvil, work it with hammer strikes until the work bar
- * sits on the part's target, then quench steels; the wait before the quench sets the temper. The result is a Tinkers
+ * heat an ingot in any fire on the heat ladder, lay it on an anvil, draw it out over the part's own sprite blow by
+ * blow (#409), then quench steels; the wait before the quench sets the temper. The result is a Tinkers
  * part carrying a quality grade and a temper, which {@link ForgedTools} puts on the tool it is built into.
  *
  * <p>No menu anywhere: heat at a fire ({@link ForgeEvents}), strike the piece where it lies ({@link WorkpieceBlock}),
@@ -46,6 +46,12 @@ public final class Forge {
             b -> b.persistent(Work.CODEC).networkSynchronized(Work.STREAM));
     public static final Supplier<DataComponentType<Forged>> FORGED = COMPONENTS.registerComponentType("forged",
             b -> b.persistent(Forged.CODEC).networkSynchronized(Forged.STREAM));
+    /** A whittled or carved part's pixels: the holes and splinters it shows ({@link Carved}). */
+    public static final Supplier<DataComponentType<Carved>> CARVED = COMPONENTS.registerComponentType("carved",
+            b -> b.persistent(Carved.CODEC).networkSynchronized(Carved.STREAM));
+    /** A hand-assembled tool's carved parts' marks, by part index, so the tool shows them too. */
+    public static final Supplier<DataComponentType<Carved.Parts>> PART_MARKS = COMPONENTS.registerComponentType(
+            "part_marks", b -> b.persistent(Carved.Parts.CODEC).networkSynchronized(Carved.Parts.STREAM));
 
     /** What strikes the piece: Tinkers' hammers, the warhammer, and at Act 0 a hammerstone. */
     public static final TagKey<Item> HAMMERS = TagKey.create(Registries.ITEM, ExileTinkers.id("forging/hammers"));

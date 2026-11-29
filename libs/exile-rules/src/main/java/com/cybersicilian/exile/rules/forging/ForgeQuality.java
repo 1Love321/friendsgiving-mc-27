@@ -5,7 +5,8 @@ import java.util.Optional;
 
 /**
  * The five quality grades of a forged part, Rough to Masterwork (design doc, "Heat and shape"). The grade comes from
- * how efficiently the work bar reached its target: the fewest strikes that could have done it over the strikes taken.
+ * how efficiently the piece was made: the fewest blows that could have done it over the blows struck ({@link DrawGrid}
+ * caps it further by the marks left on the piece).
  * Smithing's {@code smithing.quality} bonus adds whole grades, the anvil caps it (a stone anvil tops out low), and a
  * Masterwork needs a perfect piece plus Smithing 99's chance.
  */
@@ -56,7 +57,7 @@ public enum ForgeQuality {
     /**
      * The grade of a finished piece.
      *
-     * @param minMoves      the fewest strikes that could finish it ({@link WorkBar#minMoves})
+     * @param minMoves      the fewest strikes that could finish it ({@link DrawGrid.Work#minBlows})
      * @param strikes       the strikes it took, a cold strike on a metal that work-hardens counting twice
      * @param skillGrades   Smithing's {@code smithing.quality} bonus, in grades (whole grades count)
      * @param cap           the anvil's cap
