@@ -41,7 +41,7 @@ import org.lwjgl.glfw.GLFW;
 public final class LedgerClient {
     static final ResourceLocation LAYER = ResourceLocation.fromNamespaceAndPath(ExileCore.MODID, "ledger_ticker");
     public static final KeyMapping OPEN = new KeyMapping("key.exile_core.ledger", InputConstants.Type.KEYSYM,
-            GLFW.GLFW_KEY_K, "key.categories.exile_core");
+            GLFW.GLFW_KEY_J, "key.categories.exile_core");
 
     static final long SHOW_MS = 3500, LEVEL_MS = 6000, REMIND_MS = 8000, FADE_MS = 600;
     static final int MAX_LINES = 3;
