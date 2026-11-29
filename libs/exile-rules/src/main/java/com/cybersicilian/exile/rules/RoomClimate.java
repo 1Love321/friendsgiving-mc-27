@@ -130,5 +130,14 @@ public final class RoomClimate {
         return clamp(25.0 * (biomeTemperature - 0.15), -30, 40);
     }
 
+    /**
+     * The outdoor temperature at height {@code y} from a biome's base temperature: vanilla's altitude cooling (0.05
+     * of biome temperature per 40 blocks above y 80, without its noise), then {@link #celsiusOfBiome}.
+     */
+    public static double celsiusAt(float biomeTemperature, int y) {
+        float cooled = y > 80 ? biomeTemperature - (y - 80) * 0.05f / 40f : biomeTemperature;
+        return celsiusOfBiome(cooled);
+    }
+
     private static double clamp(double v, double lo, double hi) { return Math.max(lo, Math.min(hi, v)); }
 }

@@ -7,6 +7,7 @@ import com.cybersicilian.exile.rules.RoomSummary;
 import com.cybersicilian.exile_core.data.ExileXp;
 import com.cybersicilian.exile_core.data.PlayerData;
 import com.cybersicilian.exile_core.world.LevelBlockGrid;
+import com.cybersicilian.exile_core.world.RoomClimates;
 import com.cybersicilian.exile_core.world.RoomSummaries;
 import com.mojang.brigadier.CommandDispatcher;
 import net.minecraft.commands.CommandSourceStack;
@@ -49,6 +50,15 @@ public final class ExileCommand {
                             "Volume %d, floor %d, doors %d, windows %d, light %d, furniture %s, work %s",
                             summary.volume(), room.floorArea(), summary.doors(), summary.windows(),
                             summary.light(), summary.furniture(), summary.workBlocks())), false);
+                    com.cybersicilian.exile.rules.RoomClimate.Effects fx = summary.climate();
+                    com.cybersicilian.exile.rules.RoomClimate.Reading now = com.cybersicilian.exile.rules.RoomClimate.read(
+                            fx, RoomClimates.outdoor(player.level(), at), RoomClimates.sunNow(player.level()));
+                    ctx.getSource().sendSuccess(() -> Component.literal(String.format(
+                            "Climate %.1f °C %s, humidity %.2f %s, food keeps as %s (heat %d, cold %d, water %d,"
+                                    + " sky glass %d, cover %d, insulation %.2f)",
+                            now.tempC(), now.warmth().id(), now.humidity(), now.wetness().id(),
+                            now.storage().name().toLowerCase(), fx.heat(), fx.cold(), fx.water(), fx.skyGlass(),
+                            fx.cover(), fx.insulation())), false);
                     ctx.getSource().sendSuccess(() -> Component.literal(String.format(
                             "Home x%.2f, total XP multiplier x%.2f", data.homeMultiplier(), data.multiplier())), false);
                     return 1;
