@@ -1,5 +1,7 @@
 package com.cybersicilian.exile_tinkers.forge;
 
+import com.cybersicilian.exile_core.cue.Cue;
+
 import com.cybersicilian.exile.rules.HeatLevel;
 import com.cybersicilian.exile.rules.Skill;
 import com.cybersicilian.exile.rules.forging.ForgeHeat;
@@ -209,6 +211,7 @@ public final class ForgeEvents {
                 0.2, 0.1, 0.2, 0.02);
         Forged forged = held.get(Forge.FORGED.get());
         if (forged == null || forged.temper().isEmpty()) {
+            Cue.done(level, at);
             return true;
         }
         if (!metal.quenchIn().contains(bath.id())) {
@@ -234,6 +237,7 @@ public final class ForgeEvents {
         if (temper != Temper.SOFT) {
             ExileXp.award(player, Skill.SMITHING, 4.0);
         }
+        Cue.done(level, at);
         return true;
     }
 }

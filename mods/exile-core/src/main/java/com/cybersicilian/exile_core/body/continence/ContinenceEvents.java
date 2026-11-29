@@ -1,5 +1,6 @@
 package com.cybersicilian.exile_core.body.continence;
 
+import com.cybersicilian.exile_core.cue.Cue;
 import com.cybersicilian.exile.rules.Food;
 import com.cybersicilian.exile.rules.body.Continence;
 import com.cybersicilian.exile_core.ExileCore;
@@ -68,7 +69,7 @@ public final class ContinenceEvents {
         state(p).meter.tick(1, CFG);
         if (p.hasEffect(ExileContinence.SOILED) && p.isInWaterRainOrBubble()) {
             p.removeEffect(ExileContinence.SOILED);
-            p.displayClientMessage(Component.translatable("exile_core.continence.washed"), true);
+            Cue.done(p.serverLevel(), p.blockPosition());
         }
         update(p);
     }
@@ -83,7 +84,7 @@ public final class ContinenceEvents {
         if (state.is(Blocks.COMPOSTER)) {
             if (state.getValue(ComposterBlock.LEVEL) >= COMPOSTER_FULL) return;   // full or ready: vanilla's
             if (!meter.canGo(CFG)) {
-                p.displayClientMessage(Component.translatable("exile_core.continence.not_yet"), true);
+                Cue.no(p, pos);
                 return;
             }
             claim(event, p);
@@ -116,7 +117,7 @@ public final class ContinenceEvents {
             level.levelEvent(LevelEvent.COMPOSTER_FILL, pos, 1);
         }
         if (waste > add) Block.popResource(level, pos.above(), nightSoil(waste - add));
-        p.displayClientMessage(Component.translatable("exile_core.continence.relieved_composter"), true);
+        Cue.done(level, pos);
         update(p);
         return add;
     }
@@ -124,7 +125,7 @@ public final class ContinenceEvents {
     /** Goes into a toilet; returns the night soil it now holds. What doesn't fit spills out of the front. */
     public static int goIntoToilet(ServerPlayer p, BlockPos pos, BlockState state) {
         if (!state(p).meter.canGo(CFG)) {
-            p.displayClientMessage(Component.translatable("exile_core.continence.not_yet"), true);
+            Cue.no(p, pos);
             return state.getValue(ToiletBlock.NIGHT_SOIL);
         }
         ServerLevel level = p.serverLevel();
@@ -136,8 +137,8 @@ public final class ContinenceEvents {
             Block.popResourceFromFace(level, pos, state.getValue(ToiletBlock.FACING), nightSoil(was + waste - now));
         }
         level.playSound(null, pos, SoundEvents.DECORATED_POT_INSERT, SoundSource.BLOCKS, 1.0f, 0.7f);
-        p.displayClientMessage(Component.translatable(was + waste > now
-                ? "exile_core.continence.toilet_overflow" : "exile_core.continence.relieved_toilet"), true);
+        if (was + waste > now) Cue.no(p, pos);
+        else Cue.done(level, pos);
         update(p);
         return now;
     }
@@ -148,7 +149,7 @@ public final class ContinenceEvents {
         if (waste == 0) return;
         Block.popResource(p.serverLevel(), at, nightSoil(waste));
         p.serverLevel().playSound(null, at, SoundEvents.ROOTED_DIRT_PLACE, SoundSource.PLAYERS, 0.8f, 0.8f);
-        p.displayClientMessage(Component.translatable("exile_core.continence.relieved_ground"), true);
+        Cue.done(p.serverLevel(), at);
         update(p);
     }
 
@@ -158,7 +159,7 @@ public final class ContinenceEvents {
         Block.popResource(p.serverLevel(), p.blockPosition(), nightSoil(waste));
         p.addEffect(new MobEffectInstance(ExileContinence.SOILED, (int) (CFG.soiledSeconds() * 20)));
         p.serverLevel().playSound(null, p.blockPosition(), SoundEvents.MUD_STEP, SoundSource.PLAYERS, 1.0f, 0.6f);
-        p.displayClientMessage(Component.translatable("exile_core.continence.accident"), true);
+        Cue.no(p);
     }
 
     static ItemStack nightSoil(int count) { return new ItemStack(ExileContinence.NIGHT_SOIL.get(), count); }
@@ -169,7 +170,7 @@ public final class ContinenceEvents {
         if (s.meter.full()) accident(p);
         Continence.Stage stage = s.meter.stage(CFG);
         if (stage.ordinal() > s.told.ordinal()) {
-            p.displayClientMessage(Component.translatable("exile_core.continence." + stage.name().toLowerCase(Locale.ROOT)), true);
+            Cue.glance(p, Cue.hands(p), Cue.Gauge.FILL, s.meter.fill());
         }
         s.told = stage;
         FoodEvents.setModifier(p.getAttribute(Attributes.MOVEMENT_SPEED), URGENT_ID, -s.meter.slowdown(CFG),

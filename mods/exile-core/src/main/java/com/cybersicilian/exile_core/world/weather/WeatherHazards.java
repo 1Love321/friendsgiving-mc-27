@@ -1,5 +1,6 @@
 package com.cybersicilian.exile_core.world.weather;
 
+import com.cybersicilian.exile_core.cue.Cue;
 import com.cybersicilian.exile.rules.weather.Exposure;
 import com.cybersicilian.exile.rules.weather.Forecast;
 import com.cybersicilian.exile.rules.weather.Storm;
@@ -145,7 +146,11 @@ public final class WeatherHazards {
         Set<Long> warned = WARNED.computeIfAbsent(p.getUUID(), k -> new LinkedHashSet<>());
         if (!warned.add(w.get().storm().id())) return;
         if (warned.size() > 32) warned.remove(warned.iterator().next());
-        p.displayClientMessage(warning(w.get()), true);
+        Forecast.Warning warning = w.get();
+        double angle = Math.toRadians(warning.from().ordinal() * 45.0);
+        BlockPos direction = at.offset((int) Math.round(Math.sin(angle) * 4), 2, (int) Math.round(-Math.cos(angle) * 4));
+        Cue.mark(p, direction);
+        Cue.glance(p, direction, Cue.Gauge.TIME, 1.0 - Math.min(1.0, warning.etaTicks() / (double) rules.horizonTicks()));
     }
 
     /** "You feel a tornado building to the west, before long." */

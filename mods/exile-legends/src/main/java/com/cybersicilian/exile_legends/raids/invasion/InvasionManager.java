@@ -1,5 +1,7 @@
 package com.cybersicilian.exile_legends.raids.invasion;
 
+import com.cybersicilian.exile_core.cue.Cue;
+
 import com.cybersicilian.exile_commons.world.SettlementData;
 import com.cybersicilian.exile_frontier.foundry.FoundryData;
 import com.cybersicilian.exile_legends.raids.RaidData;
@@ -194,10 +196,9 @@ public final class InvasionManager {
                 a.sentPoints += g.points();
             }
         }
-        level.playSound(null, at.get(), SoundEvents.RAID_HORN.value(), SoundSource.HOSTILE, 64F, 1F);
-        Component line = Component.translatable("exile_legends.invasion.wave", w + 1, def.waves().size(),
-                Component.translatable("exile_legends.compass." + InvasionPlan.compass(angle))).withStyle(ChatFormatting.RED);
-        for (ServerPlayer p : watchers(level, center)) p.displayClientMessage(line, true);
+        // The horn sounds at the muster point, conveying the direction of the incoming wave.
+        Cue.burst(level, net.minecraft.world.phys.Vec3.atCenterOf(at.get()), SoundEvents.RAID_HORN.value(),
+                64F, 1F, net.minecraft.core.particles.ParticleTypes.SMOKE, 6);
     }
 
     private static void end(MinecraftServer server, InvasionData data, InvasionPlan.Step how, long day) {
