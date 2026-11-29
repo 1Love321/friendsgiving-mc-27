@@ -1,6 +1,6 @@
 # Handoff
 
-**Last updated:** 2026-11-29 13:09 MST: Family audit verified; all 59 GameTests passed on retry. Earlier hand-offs are under Deltas and in `ej handoff log`.
+**Last updated:** 2026-11-29 13:26 MST, by me: Forging feedback uses world cues and workpiece progress and frontier marks. Earlier hand-offs are under Deltas and in `ej handoff log`.
 
 ## Handoff policy
 
@@ -375,9 +375,10 @@ More GameTest gotchas, from #9:
 ## Deltas
 
 <!-- composite:deltas · newest first; Composite rewrites this block on every merge (ej handoff merge / merge_handoff) -->
-- **2026-11-29 13:09 MST** · me (after codex-mcp-client) · `h-e5e838` — Completed loaded-mod family audit; all 59 GameTests passed on retry. **Next:** Investigate intermittent turret test failure #530. **Issues:** opened #530; closed #343.
-- **2026-11-29 12:49 MST** · codex-mcp-client · `h-9b2092` — Verified pinned Neo Tinkers tags include molten copper and added an opt-in crucible-to-pick-head GameTest. **Next:** #288 client check.
-- **2026-11-29 12:42 MST** · codex-mcp-client · `h-3167e9` — Fixed #289 with synchronized hard/soft stone tags, accurate first-stone hint and direct-acquisition head hints; removed unavailable Verdigris chert placeholder. **Next:** #289 build and client checks.
+- _Older hand-offs, a line each; `ej handoff log` has them whole:_
+- **2026-11-29 13:26 MST** · me (after codex-mcp-client) · `h-4f73f5` — Forging feedback uses world cues and workpiece progress and frontier marks. **Next:** Client playtest #392: verify cues, quench and readability of markings.
+- **2026-11-29 13:09 MST** · me (after codex-mcp-client) · `h-e5e838` — Completed loaded-mod family audit and verified family GameTests; full server suite blocked by turret test failure **Next:** Resolve #530 and rerun all GameTests before closing #343 **Issues:** opened #530.
+- **2026-11-29 12:56 MST** · local-agent-mode-eng-journal · `h-7825cd` — Create: Numismatics 1.1.0 back for its machines via Exile Compat's NUMISMATICS patch: spur = 1 copper, purse payments/payouts, takings to the owner's account, accounts on the Town Ledger, its coins never made; fixes its payout check. **Next:** #525: client look at the price screens and Bank Terminal, lang override order, a real train toll, full-pack boot test; regenerate progression data with the content index. **Issues:** opened #525; closed #507.
 <!-- /composite:deltas -->
 
 Earlier plain-text deltas: [docs/handoff/deltas-archive.md](docs/handoff/deltas-archive.md).
