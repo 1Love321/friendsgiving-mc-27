@@ -393,7 +393,7 @@
   "exile_core.alchemy.scheme.sludge": "Spoiled: tip it out and start again",
   "exile_core.gear.broken": "Broken — repair at a suitable station",
   "exile_core.hint.first_log": "A log. Put it in the one square of your own grid and work it into a crafting stump.",
-  "exile_core.hint.first_stump": "A stump to work on. Bind a knapped head to a handle here.",
+  "exile_core.hint.first_stump": "A stump to work on. Sticks stacked make a handle, two string or vines a binding, planks and sticks crossed a pattern.",
   "exile_core.hint.first_stockpile": "Stakes mark a stockpile. Stack blocks inside it, where you can see them.",
   "exile_core.hint.first_campfire": "A fire. Meat roasted over it feeds you more than raw. Rain will put it out.",
   "exile_core.hint.first_meal": "Eat a different dish next time. The body counts variety, and pays it back.",
@@ -519,5 +519,6 @@
   "gamerule.exileAdrenaline": "Adrenaline meter in boss fights",
   "exile_core.crafting.batch_done": "Worked %s in one sitting.",
   "exile_core.crafting.batch_none": "Nothing in reach for another batch.",
-  "block.exile_core.crafting_stump.tip": "Lay items on the top. Use a side to craft once; sneak-use a side to work a whole batch from everything in reach (on a bare grid, the last recipe again)."
+  "block.exile_core.crafting_stump.tip": "Lay items on the top. Use a side to craft once; sneak-use a side to work a whole batch from everything in reach (on a bare grid, the last recipe again).",
+  "exile_core.hint.first_tool_head": "A head wants a handle (two sticks stacked) and a binding (two string or vines). Two patterns over two planks make a Tinker Station; join the three there."
 }
