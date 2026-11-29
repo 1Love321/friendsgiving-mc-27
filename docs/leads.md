@@ -7,8 +7,10 @@ built to the one-mod rules: no second quest book, no expository on-screen text, 
 
 - **A Leads spread in the Ledger (key J)**, between Body and Notes. Notes are what you have learned; Leads are what
   you mean to do next, written in your own voice.
-- **One chapter per act**: Landfall (Act 0), The Tolling Ring (1), the Foundry Keeper (4), Heat and Storm (5), and
-  so on up the boss ladder. The left page lists the chapter's leads: open ones in ink, the pinned one with a red
+- **One chapter per act**: Landfall (Act 0), The Tolling Ring (1), Shards and Steam (2), First Spark (3), the
+  Foundry Keeper (4), Heat and Storm (5), The Warden (6), The Wither (7), The Ender Dragon (8) and Above the Sky (9).
+  Acts 2 and 3 hold their verb leads only until the Splinter Matriarch and the Mossback Engine exist; Acts 10 and 11
+  wait on their content (#260, #434). The left page lists the chapter's leads: open ones in ink, the pinned one with a red
   ribbon in the margin, closed ones struck through. Small arrows by the heading turn between chapters. A closed
   chapter gets a brass flourish and a closing line.
 - **The right page is one lead**: its title, a few lines of entry, then each step as a small sketch (the item, a
@@ -25,7 +27,8 @@ built to the one-mod rules: no second quest book, no expository on-screen text, 
 - It **opens** the leads that follow it.
 - It writes its **notes** (first-steps hint ids) into Notes, if they are not there yet.
 - It sets **learned flags** that other systems may read to allow a verb: `ExileLeads.knows(player, "exile_core:fire")`.
-  Flags set so far: `exile_core:stump`, `fire`, `stockpile`, `pottery`, `casting`. Nothing reads them yet; whether any verb
+  Flags set so far: `exile_core:stump`, `fire`, `stockpile`, `pottery`, `casting`; `exile_frontier:steam`,
+  `electricity`, `resonance`, `me_network`, `hardmode`. Nothing reads them yet; whether any verb
   waits on one is Ian's call (#261).
 - Rarely, it **gives** an item (`give`: a key, a page). No lead gives XP or coins.
 
@@ -88,7 +91,11 @@ Code: rules in `libs/exile-rules/.../rules/leads/` (`LeadBook`, `LeadProgress`, 
 
 Open work: playtest #259, chapters for the other acts #260, flags as gates #261, shared town leads #262, the pinned
 lead's next step outside the book #263.
-Check the data with `python3 tools/leads/check_leads.py` (chapters, `after`, notes and lang keys).
+Check the data with `python3 tools/leads/check_leads.py`: chapters, `after`, notes and lang keys, and every item,
+mob and dimension a step names (`tools/leads/ids.py`). An id must have a progression-ledger row or be named in one of
+our mods' `en_us.json`, and must not be cut or merged; that fails the check. A step whose every alternative belongs to
+a later act than its chapter is printed as a warning. Tags, biomes and advancements are not checked, and an id under a
+mod's catch-all row (`oritech:*`) passes on the row alone.
 
 ## Writing a lead
 

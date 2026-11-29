@@ -6,6 +6,7 @@ import java.util.HashSet;
 import java.util.List;
 import java.util.Map;
 import java.util.Set;
+import com.cybersicilian.exile_wilderness.geo.Cells;
 import net.minecraft.core.Holder;
 import net.minecraft.world.level.biome.Biome;
 
@@ -16,7 +17,7 @@ import net.minecraft.world.level.biome.Biome;
  * <p>All the geometry is pure arithmetic on (seed, x, z), so it is deterministic, thread-safe and never repeats: every
  * cell's jitter, ring offset and pick come from a hash of its own coordinates.
  */
-public final class RingLayout {
+public final class RingLayout implements Cells {
     /**
      * One ring: its outer radius in blocks, the land and mountain biomes it introduces, and the ones it guarantees
      * (anchor cells). Only a biome that gates content (a boss, a landmark's site, a material found nowhere else) needs
@@ -77,7 +78,8 @@ public final class RingLayout {
     }
 
     /** Index of the ring a cell belongs to, or rings.size() beyond the last ring (no limits there). */
-    int ringOf(long cell) {
+    @Override
+    public int ringOf(long cell) {
         int cx = (int) (cell >> 32);
         int cz = (int) cell;
         double[] c = centre(cx, cz);
@@ -92,7 +94,8 @@ public final class RingLayout {
     }
 
     /** The Voronoi cell (packed cx, cz) that owns the column at (x, z), after the border warp. */
-    long cellAt(int x, int z) {
+    @Override
+    public long cellAt(int x, int z) {
         double px = x + warp * smooth(x, z, 11);
         double pz = z + warp * smooth(x, z, 13);
         int bx = Math.floorDiv((int) Math.floor(px), cellSize);
@@ -115,6 +118,22 @@ public final class RingLayout {
     /** A per-cell pick in [0, n). */
     int pick(long cell, int n, int salt) {
         return (int) Math.floorMod(hash(seed, (int) (cell >> 32), (int) cell, salt), (long) n);
+    }
+
+    @Override
+    public double[] centre(long cell) {
+        return centre((int) (cell >> 32), (int) cell);
+    }
+
+    @Override
+    public int ringCount() {
+        return rings.size();
+    }
+
+    /** The ring's name from the ring data ("wake"), or "beyond" past the last ring. */
+    @Override
+    public String ringName(int ring) {
+        return ring >= 0 && ring < rings.size() ? rings.get(ring).name() : "beyond";
     }
 
     double[] centre(int cx, int cz) {

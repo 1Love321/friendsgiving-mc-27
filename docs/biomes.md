@@ -48,6 +48,15 @@ guaranteed home for them was the Outlands' amethyst canyon.
 
 ### Wake (Act 0)
 
+**Built** (2026-11-29, Exile Wilderness, not Frontier: they are plain nature biomes, beside the redwood grove).
+`tools/gen_wake.py` writes their data; `WakeBlocks`, `RushBlock` and `CoppiceStoolBlock` are the code; textures are
+`tools/textures/designs_wild.py`. TerraBlender gives them the swamp, sunflower plains and dark forest slots in
+Wilderness's region, and the Wake ring lists and guarantees all three. Lens tour: `-PlensTour=wake`. As built: rush
+drops 1 to 2 rush (two twist into cordage, four lay as Quark thatch); chalk, polished chalk and chalk bricks each
+have stairs, a slab and a wall, cut at the masonry table; flinty chalk drops 1 to 2 flint; a coppice stool cuts 2 to 3
+withies at full growth (four weave a basket; with sticks, wattle fences and gates). The rushlight waits on a tallow
+source, and the chalk family's Chipped group on #297.
+
 **Sedgemere.** Low, flat ground along the rivers: shallow pools, waist-high sedge and rush beds, clay banks, old oaks
 leaning over the water. Palette: wet sage, straw gold, grey clay. Rush (new) is cut for cordage and thatch; dipped in
 tallow it is a rushlight, a short-lived hand light. Frogs (moved in from the Settling's swamps), ducks and dragonflies

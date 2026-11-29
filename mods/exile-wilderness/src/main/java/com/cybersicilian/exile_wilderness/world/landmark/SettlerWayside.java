@@ -132,6 +132,7 @@ final class SettlerWayside {
     static void well(LandmarkPiece piece, Placer pl, RandomSource rnd) {
         int sea = pl.generator.getSeaLevel();
         int depth = Math.max(5, Math.min(44, pl.origin.getY() - (sea - 2)));
+        depth = Math.min(depth, pl.origin.getY() - pl.level.getMinBuildHeight() - 3); // never through the world's floor
         Ruin.clear(pl, -2, 0, -2, 2, 5, 2);
         for (int y = -depth - 1; y <= 0; y++) {
             for (int x = -1; x <= 1; x++) {

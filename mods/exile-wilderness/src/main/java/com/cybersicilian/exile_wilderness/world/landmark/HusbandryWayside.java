@@ -132,10 +132,10 @@ final class HusbandryWayside {
         }
         // Hay against the back wall, a trough in the corner.
         int hay = 2 + rnd.nextInt(3);
+        int[] hayGround = {pl.groundY(-rx + 1, -rz + 1) - pl.origin.getY(), pl.groundY(-rx + 2, -rz + 1) - pl.origin.getY()};
         for (int i = 0; i < hay; i++) {
-            int x = -rx + 1 + i % 2;
-            int g = pl.groundY(x, -rz + 1) - pl.origin.getY();
-            pl.set(x, g + i / 2, -rz + 1, Blocks.HAY_BLOCK.defaultBlockState().setValue(RotatedPillarBlock.AXIS, Direction.Axis.Y));
+            pl.set(-rx + 1 + i % 2, hayGround[i % 2] + i / 2, -rz + 1,
+                    Blocks.HAY_BLOCK.defaultBlockState().setValue(RotatedPillarBlock.AXIS, Direction.Axis.Y));
         }
         for (int x = rx - 2; x <= rx - 1; x++) {
             int g = pl.groundY(x, -rz + 1) - pl.origin.getY();

@@ -39,4 +39,19 @@ class AmmoTest {
         assertEquals(4, Ammo.room(60, 64, 5));
         assertEquals(0, Ammo.room(64, 64, 5));
     }
+
+    @Test
+    void eachKindIsItsOwnSlotType() {
+        assertEquals("ammo", Ammo.Kind.ARROWS.slot());
+        assertEquals("bullets", Ammo.Kind.BULLETS.slot());
+        assertEquals(Ammo.SLOT, Ammo.Kind.ARROWS.slot());
+    }
+
+    @Test
+    void slotsGiveWhatTheyHoldBeforeTheBag() {
+        assertEquals(6, Ammo.fromSlots(10, 6));
+        assertEquals(4, Ammo.fromSlots(4, 6));   // the bag gives the other 2
+        assertEquals(0, Ammo.fromSlots(0, 6));
+        assertEquals(0, Ammo.fromSlots(5, 0));
+    }
 }

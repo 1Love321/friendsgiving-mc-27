@@ -14,7 +14,6 @@ import net.minecraft.world.level.block.entity.BlockEntity;
 import net.minecraft.world.level.block.entity.LecternBlockEntity;
 import net.minecraft.world.level.block.entity.RandomizableContainerBlockEntity;
 import net.minecraft.world.level.block.state.BlockState;
-import net.minecraft.world.level.levelgen.Heightmap;
 import net.minecraft.world.level.levelgen.structure.BoundingBox;
 import net.minecraft.world.phys.AABB;
 import net.neoforged.neoforge.gametest.GameTestHolder;
@@ -23,7 +22,8 @@ import net.neoforged.neoforge.gametest.PrefixGameTestTemplate;
 /**
  * Every wayside kind builds on open ground, in each facing, with the things that make it what it is: the camp's
  * dead fire and pack, the shrine's candles, the well's water at the bottom of its shaft, the stand's ladder, bees
- * in the apiary's hives, a flock in the fold, copper pylons in a line, and the survey note on its lectern.
+ * in the apiary's hives, a flock in the fold, copper pylons in a line, and the survey note on its lectern. Each is
+ * built with the build command's live ground on a field of earth laid in the void test world.
  */
 @GameTestHolder(ExileWilderness.MODID)
 @PrefixGameTestTemplate(false)
@@ -53,7 +53,13 @@ public final class WaysideGameTest {
     private static void check(GameTestHelper helper, ServerLevel level, LandmarkKind kind, BlockPos base, int slot, Direction facing,
                               Predicate<BlockState> mark, int atLeast, boolean container) {
         BlockPos at = base.offset((slot % 8) * 96, 0, (slot / 8) * 96);
-        BlockPos ground = level.getHeightmapPos(Heightmap.Types.MOTION_BLOCKING_NO_LEAVES, at);
+        // The test world is void: lay a field of earth to build on, deep enough for the well.
+        int r = kind.reach + 3;
+        BlockPos ground = new BlockPos(at.getX(), level.getMinBuildHeight() + 10, at.getZ());
+        for (BlockPos p : BlockPos.betweenClosed(at.getX() - r, level.getMinBuildHeight(), at.getZ() - r,
+                at.getX() + r, ground.getY() - 1, at.getZ() + r)) {
+            level.setBlock(p, p.getY() == ground.getY() - 1 ? Blocks.GRASS_BLOCK.defaultBlockState() : Blocks.DIRT.defaultBlockState(), 2);
+        }
         LandmarkPiece piece = LandmarkCommands.buildAt(level, kind, ground, facing, 0xC0FFEEL + slot);
         BoundingBox box = piece.getBoundingBox();
         int marks = 0;

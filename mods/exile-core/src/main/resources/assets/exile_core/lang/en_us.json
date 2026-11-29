@@ -960,5 +960,14 @@
   "exile_core.lead.copper.step0": "Gather three native copper",
   "exile_core.lead.copper.step1": "Fire a crucible",
   "exile_core.lead.copper.step2": "Shape and fire a mould",
-  "exile_core.lead.copper.step3": "Cast a head and make a pickaxe"
+  "exile_core.lead.copper.step3": "Cast a head and make a pickaxe",
+  "item.exile_core.cloak": "Cloak",
+  "exile_core.vanity.cloak_hint": "Worn in the cape slot. Design it on a banner at the loom, then add cordage.",
+  "exile_core.vanity.moved": "%s is for looks: it went to your vanity slot",
+  "exile_core.vanity.only": "%s is for looks only: wear it in a vanity slot",
+  "exile_core.vanity.slot.head": "Vanity: head (shown over your helmet, gives nothing)",
+  "exile_core.vanity.slot.chest": "Vanity: chest (shown over your chestplate, gives nothing)",
+  "exile_core.vanity.slot.legs": "Vanity: legs (shown over your leggings, gives nothing)",
+  "exile_core.vanity.slot.feet": "Vanity: feet (shown over your boots, gives nothing)",
+  "exile_core.vanity.slot.cape": "Cape: a cloak made from a banner and cordage"
 }

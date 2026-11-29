@@ -11,7 +11,7 @@ from __future__ import annotations
 
 import numpy as np
 
-from pixel_style import N, Canvas, bevel, cells, clumps, courses, path, per_unit, rings, rng, stamp, streaks
+from pixel_style import N, Canvas, bevel, cells, clumps, courses, path, per_unit, rings, stamp, streaks
 from designs import masonry, polished
 
 ALL = np.ones((N, N), bool)
@@ -143,15 +143,14 @@ def hazel_bark(seed: int) -> Canvas:
     """Smooth hazel bark: long faint vertical streaks (no furrows), short broken darker seams, and pale horizontal
     lenticels each with a shadow pixel under it."""
     c = Canvas("hazel", 4)
-    c.set(ALL, streaks(seed, 0, [3, 4, 5], [3, 6, 2], run=(4, 10)))
+    c.set(ALL, streaks(seed, 0, [3, 4, 5], [2, 7, 2], run=(3, 7)))
     for x, y0, n in ((2, 1, 5), (9, 4, 4), (13, 10, 5), (6, 11, 3), (11, 14, 3)):
         for y in range(y0, y0 + n):
-            c.idx[y % N, x] = 2
-            c.idx[y % N, (x + 1) % N] = max(c.idx[y % N, (x + 1) % N], 5)
+            c.idx[y % N, x] = 2 if y in (y0, y0 + n - 1) else 3
     for x, y, w in ((5, 2, 2), (13, 5, 3), (7, 9, 2), (0, 12, 2), (12, 13, 2), (3, 7, 2)):
         for dx in range(w):
             c.idx[y, (x + dx) % N] = 6
-            c.idx[(y + 1) % N, (x + dx) % N] = 2
+            c.idx[(y + 1) % N, (x + dx) % N] = 3
     return c
 
 
@@ -230,7 +229,7 @@ def wattle(seed=81):
     passes in front of one stake and behind the next, the next withy the other way, so the weave tiles every 8 px.
     A withy bulges toward the light where it crosses in front and darkens as it bends away behind a stake."""
     label, joint = courses([(4, [16], 0)] * 4)
-    c = Canvas("hazel", 1)
+    c = Canvas("withy_bark", 1)
     c.set(~joint, streaks(seed, 1, [3, 4, 5], [3, 5, 2], run=(2, 6)))
     bevel(c, label, top=+1, left=0, bottom=-1, lo=2, hi=6)
     c.set(joint, clumps(seed + 1, [0, 1], [3, 2]))

@@ -5,24 +5,26 @@
     "xz_spread": 6,
     "y_spread": 2,
     "feature": {
-      "type": "minecraft:simple_block",
-      "config": {
-        "to_place": {
-          "type": "minecraft:simple_state_provider",
-          "state": {
-            "Name": "minecraft:cornflower"
+      "feature": {
+        "type": "minecraft:simple_block",
+        "config": {
+          "to_place": {
+            "type": "minecraft:simple_state_provider",
+            "state": {
+              "Name": "minecraft:cornflower"
+            }
           }
         }
-      }
-    },
-    "placement": [
-      {
-        "type": "minecraft:block_predicate_filter",
-        "predicate": {
-          "type": "minecraft:matching_blocks",
-          "blocks": "minecraft:air"
+      },
+      "placement": [
+        {
+          "type": "minecraft:block_predicate_filter",
+          "predicate": {
+            "type": "minecraft:matching_blocks",
+            "blocks": "minecraft:air"
+          }
         }
-      }
-    ]
+      ]
+    }
   }
 }

@@ -58,6 +58,15 @@ public final class RingBiomeSource extends BiomeSource {
         return delegate;
     }
 
+    /** The ring layout, or null before RingInstaller has read the ring data (or when there is none). */
+    public RingLayout layout() {
+        return layout;
+    }
+
+    public long seed() {
+        return seed;
+    }
+
     void setLayout(RingLayout layout) {
         this.layout = layout;
     }

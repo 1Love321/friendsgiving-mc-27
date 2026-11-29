@@ -94,6 +94,11 @@ dependencies {
     // Soft: only compat/curios names its classes, behind ModList.isLoaded("curios"). Same version as pack/mods/curios.pw.toml.
     compileOnly 'maven.modrinth:vvuO3ImH:8lywiRts'
     localRuntime 'maven.modrinth:vvuO3ImH:8lywiRts'
+    // Guns (branch claude/gunsmithing pins them): Iron's Arms 'n Artifice 1.21.1-1.2.0 (project yOy4oSzi, version ulTMIOdu;
+    // ARR) and NTGL 3.2.0 (project 5m2kV8xK, version zd7xJnqO; LGPL-2.1+, Create: Gunsmithing's gun runtime). compileOnly
+    // for the bullet-slot hooks in compat/guns, which are @Pseudo mixins: they apply only when the mod is there.
+    compileOnly 'maven.modrinth:yOy4oSzi:ulTMIOdu'
+    compileOnly 'maven.modrinth:5m2kV8xK:zd7xJnqO'
 }
 
 var generateModMetadata = tasks.register('generateModMetadata', ProcessResources) {

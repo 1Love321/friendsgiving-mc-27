@@ -20,13 +20,19 @@
     "MerchantPurseMixin",
     "AmmoPickupMixin",
     "power.PoweredBlockMixin",
-    "power.SignalNeedsPowerMixin"
+    "power.SignalNeedsPowerMixin",
+    "vanity.InventoryMenuVanityMixin",
+    "vanity.SlotAccessor"
   ],
   "client": [
     "CampfireFlamesMixin",
     "CampfireSmokeMixin",
     "SwingStartMixin",
-    "KillCamCameraMixin"
+    "KillCamCameraMixin",
+    "vanity.ArmorLayerVanityMixin",
+    "vanity.HeadLayerVanityMixin",
+    "vanity.CapeLayerCloakMixin",
+    "vanity.CreativeVanityMixin"
   ],
   "injectors": {
     "defaultRequire": 1

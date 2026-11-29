@@ -62,8 +62,9 @@ structure starts within 32 chunks of the origin, with the tag `exile_frontier:al
 blocks (x and z from -57 to 57, y 24 down to the Descent chamber at -28) that Frontier overwrites solid and carves, so
 ores and caves inside that box are simply replaced; the ore pack places nothing special there.
 
-**Biomes.** Terralith over Tectonic, plus Frontier's three and the redwood grove; candidates of our own are in
-[biomes.md](biomes.md) (#334). Biome colours (grass, foliage, water, fog, sky) stay
+**Biomes.** Terralith over Tectonic, plus Frontier's three, the redwood grove, and Wilderness's three Wake biomes
+(Sedgemere, Chalk Downs, Hazel Coppice; built 2026-11-29, `tools/gen_wake.py`). The other ten candidates of our own are
+in [biomes.md](biomes.md) (#334). Biome colours (grass, foliage, water, fog, sky) stay
 Terralith's until the tour says otherwise; any tuning goes in `datapacks/exile-world` as overrides, one biome a file.
 
 **Fluids are finite.** `datapacks/exile-world` turns off `waterSourceConversion` and `lavaSourceConversion` on load,
@@ -166,8 +167,8 @@ point the way to the centre. One family, several sizes:
 | Workshop ruins | A roofless workshop with seized gearwork and a cracked kiln | Create parts, a first look at the brass tier |
 | Old wells | A stone well head over a real aquifer shaft | Finite water: a well that already reaches the water table |
 
-They are built as jigsaw structures in `datapacks/exile-world` (templates authored as NBT, see "How we build
-pieces" below), with spacing wide enough that each one is a find (#43).
+Relay pylons, survey posts and old wells are built (2026-11-29) as wayside kinds in code, not jigsaw templates:
+see "The wayside" below. Tuning towers and workshop ruins are still to come (#43).
 
 **Create: Let The Adventure Begin** fills the Create-flavoured gap (mills, outposts) with the same brass-and-copper
 look. Its structures are checked on the tour; any that read as a different style are switched off.
@@ -232,7 +233,8 @@ not vanilla's:
   storage rule wants.
 - **Gates and a short road stub at each side**, so the road links Commons' builders lay later start from a gate,
   not from a garden.
-- **Starts at hamlet or village tier** (6 people at most), so growth is the player's doing.
+- **Starts small.** Steadings and hamlets stay at hamlet tier; hubs start at village tier and grow on their own up
+  to town tier (see "Settlement pattern" below). City tier is the player's doing.
 - **Survivor style**: wood, stone, rope, raw copper, patched with salvaged brass and leaded glass from the ruins;
   lamps are plain oil lamps (no Resonance glow until a town earns it). One set per climate: temperate (timber and
   copper roofs), arid (sandstone and verdigris awnings), cold (spruce, slate and deep eaves), wet (stilts and
@@ -242,10 +244,8 @@ not vanilla's:
 Villages use the landmark machinery instead of jigsaw templates. That gives them the same ring placement, seeded
 variety, generated names and discovery record as landmarks:
 
-- **Placement.** `LandmarkPlacement` with more copies per ring: about 4 hamlets in the Wake, 6 villages each in the
-  Settling and the Frontier, 5 in the Hardlands and 4 in the Outlands (counts set for the 10,000-block world; tune on
-  the tour). Villages in a ring stay at least 900 blocks apart. Nothing generates past the world border.
-  Vanilla's `minecraft:villages` set is switched off once ours generate.
+- **Placement.** `LandmarkPlacement` with copies per ring by size (see "Settlement pattern"). Nothing generates past
+  the world border. Vanilla's `minecraft:villages` set is switched off once ours generate.
 - **Freeform layout.** A well or market square at the heart, then short lanes that follow the slope, with houses set
   along them at irregular angles and gaps. No grid and no two the same. Each house is built from the kit (walls,
   roofs, door, bed, light, furniture rows), so it passes Core's `HomeScore` on day one. The town hall holds the Town
@@ -253,14 +253,48 @@ variety, generated names and discovery record as landmarks:
   stock on the ground.
 - **Climate sets** from the biome at the square: temperate, arid, cold, wet (stilts and boardwalks) and mountain
   (terraces).
-- **Roads between villages.** Neighbouring villages in a ring are known from the placement. A worn path (coarse
-  dirt, gravel, the odd fallen milestone) is laid along the line between each pair, chunk by chunk, bending round
-  water and cliffs. Commons' road builders later upgrade these paths, starting from the gates.
+- **Roads follow the hierarchy.** Each steading and hamlet gets a worn path (coarse dirt, gravel, the odd fallen
+  milestone) to its nearest hub; hubs link to each other, within a ring and to the next ring's hub. Paths are laid
+  chunk by chunk along the line between each pair, bending round water and cliffs. Commons' road builders later
+  upgrade them, starting from the gates. Merchants route by profit over these links, so hubs become their crossroads.
 - **Names and the map.** Each settlement gets a Settler-culture name (Ashford, Brackholm, Wethermere). Entering shows
   the name and records the place the same way as landmarks, so the map marks villages too (#130).
 
 **How we build pieces.** In code, from one kit of parts per climate set (`LandmarkKind` builders), so a style change
 is one edit. Each house type ships with a room-scanner game test.
+
+### Settlement pattern
+
+Ian (2026-11-29): "primitive, almost-post-apocalyptic settlement patterns; though I'd like a few larger than others
+to act as naturally growing hubs." People live scattered in small holdouts, and a few places where everything a
+settlement needs comes together have grown into hubs. Size is a parameter of the one settlement builder, not three
+builders.
+
+| Size | People at start | Look | Per ring (10,000-block world; tune on the tour) |
+|---|---|---|---|
+| Steading | 1 to 2 | One patched house or a squat in a ruin, a garden plot, a fence of scrap and stakes | Wake 8, Settling 12, Frontier 12, Hardlands 8, Outlands 4 |
+| Hamlet | 3 to 5 | A few huts round a well inside a palisade, a shared stockpile | Wake 2, Settling 3, Frontier 3, Hardlands 2, Outlands 1 |
+| Hub | 6 to 10 | Built into an Artificer ruin: market square, town hall, mill, smithy, a builder's yard, derelict houses and open plots | Wake 0, Settling 1, Frontier 1, Hardlands 1, Outlands 0 |
+
+- **Sited for a reason.** A settlement scores candidate spots for water (river, lake, an old well), a crossing (ford
+  or narrows) and shelter (a ruin to build into), and takes the best one near its placement point. Steadings need
+  one, hamlets two, hubs all three; a hub always sits on a ruin. Spacing: hubs at least 2,500 apart, hamlets 600,
+  steadings 250.
+- **Primitive and post-collapse.** Palisades of stakes and scrap, lean-tos against old walls, roofs patched with
+  salvaged copper sheet, leaded glass only where it was pulled from a ruin. Steadings look nearly abandoned; hubs look
+  lived in but still mended, never new.
+- **Hubs grow on their own; the rest don't.** A town grows only when it has a free bedroom (`Settlement.grow`), and
+  unhappy people already move to a happier town with free beds nearby (`Migration.destination`), so steadings and
+  hamlets feed their hub with no new code. What makes a hub grow is its builder, who makes bedrooms two ways, in
+  order (Commons, #469):
+  1. **Repairs a derelict house.** Hubs generate with 3 to 5 roofless, bedless houses in the kit's style. With
+     timber and stone in stock, the builder mends one every few days: the roof goes on, a bed and light go in, and it
+     passes the room scanner, adding a free bedroom.
+  2. **Builds a new house on an open plot.** With no derelicts left, the builder takes a marked plot beside a lane
+     and builds a kit house there, which costs more stock and takes longer.
+  Steadings and hamlets have no builder and no plots, so they stay small unless a player helps. A hub ships with a
+  mill and a smithy, so it reaches town tier (15) by itself; city tier needs a train station and a powered workshop,
+  which the player brings.
 
 **Redwood groves (#71).** `mods/exile-wilderness` adds the pack's living-wood landmark. Redwood groves replace old
 growth spruce and pine taiga through TerraBlender: cool, wet, inland. A grove has four size classes:
@@ -366,9 +400,9 @@ Ledger mark (#130).
 | Landmark | Ring (Act) | Prefers | Culture | Story and what you get |
 |---|---|---|---|---|
 | **Starfall Observatory** (built) | Settling (1 to 2) | Taiga hills | Starwatch | Watched the Wandering Light; the night log points to the Foundry. Instruments, maps, amethyst |
-| Relay pylon line | Wake to Settling (0 to 2) | Ridges | Artificer | Toppled pylons pointing home (#43). Scrap brass |
-| Survey post | Wake (0) | Plains, forest | Settler | First Ledger page that fills in the map (#43) |
-| Old well | Wake to Settling | Dry land | Settler | A shaft that already reaches water (finite fluids) |
+| Relay pylon line (built, wayside) | Wake to Settling (0 to 2) | Ridges | Artificer | Toppled pylons pointing home (#43). Scrap brass |
+| Survey post (built, wayside) | Wake to Settling (0 to 2) | Plains, forest | Artificer | The survey note: bearing and distance to the Foundry (#43) |
+| Old well (built, wayside) | Wake to Frontier | Dry land | Settler | A shaft that already reaches water (finite fluids) |
 | Drowned bell tower | Settling (2) | Swamps | Settler | The Tolling Ring's lore; the bell still rings in storms |
 | Toll bridge | Settling (2) | Rivers | Settler | A broken crossing and the toll keeper's ledger |
 | Glasshouse | Frontier (3) | Jungle, lush | Artificer | A ruined conservatory of alchemy plants: rare ingredients and an alchemist's treatise |
@@ -384,6 +418,42 @@ Ledger mark (#130).
 
 Each new landmark is one `LandmarkKind` entry, a builder, a structure, a structure set and a loot table. Its lore
 pool lives in `LandmarkLore`. Issue #129 tracks the roster.
+
+## The wayside
+
+Ian (2026-11-29): "make a variety of structures to make the world feel more alive". Landmarks are a few per ring;
+between them the land was empty. The wayside fills it with small traces of people: a few dozen blocks each, far more
+common than landmarks, none announced. One family, still sparse (each kind is a find, a few hundred blocks apart
+where its biomes are), and each one gives something small: a bed, water, a pack, a lookout, honey, a bearing home.
+Two of them are alive: the apiary's bees are in their hives and the fold's sheep are in it.
+
+| Kind | Look | Gives | Biomes | Band (blocks from the Foundry) | Spread (chunks) |
+|---|---|---|---|---|---|
+| Cold camp | A dead fire on trampled earth, logs to sit on, a lean-to over a bedroll, a woodpile; one in three has a grave | A bed, the pack (`chests/cold_camp`) | Plains, forest, taiga, meadow, savanna | to 3,000 | 26 / 9 |
+| Wayside shrine | A stone-brick niche under a spruce gable, candles in it, potted flowers either side | A third are tended: candles lit, fresh flowers; the rest have dead bushes | Plains, forest, taiga, meadow, savanna, hills | everywhere | 30 / 10 |
+| Old well | A well head with a windlass beam, a chain and a little roof over a lined shaft to the water table (sea level, 44 deep at most), two blocks of water at the bottom; a cauldron beside it | Finite water already found | Plains, savanna, meadow, forest, desert | to 5,400 | 34 / 12 |
+| Hunter's stand | Four posts up to a railed platform under a slab roof, a ladder, a drying rack | A lookout, the barrel (`chests/hunters_stand`) | Forest, taiga, birch | everywhere | 30 / 10 |
+| Apiary | Three to five hives on posts round a cold smoke fire, flowers sown between, an open shed | Live bees, honey in the hives, the shed barrel (`chests/apiary`) | Flower forest, plains, meadow, cherry and birch, Terralith's blooming and lavender biomes | to 5,400 | 36 / 12 |
+| Sheepfold | A dry-stone pen (cobble capped with slabs, a block and a half: sheep can't jump it), a gate, hay, a trough | Three to six sheep, the shepherd's barrel (`chests/sheepfold`) | Meadow, plains, windswept hills, Terralith highlands | to 5,400 | 36 / 12 |
+| Relay pylons | Five copper pylons in a row along the high ground, the row pointing at the Foundry; stone plinth, verdigris shaft with grates, a brass band on some, a crossarm with chains, a rod on top. Farther out, more are broken off or lie where they fell (15% near the centre, 80% at 4,600 and beyond) | Navigation home, scrap copper and brass | Plains, forest, taiga, hills, savanna, meadow, mountains | to 3,000 | 40 / 14 |
+| Survey post | A one-room hut with its roof fallen in on one side, a chart table with a cold copper lamp, a lectern, a benchmark stone outside | The survey note (bearing and distance to the Foundry), the barrel (`chests/survey_post`) | Plains, forest, taiga, meadow, savanna | to 3,000 | 36 / 12 |
+
+**How they're built.** Each is a `LandmarkKind` with a `Siting` (`WAYSIDE_FLAT` skips spots whose footprint
+strays more than 2 blocks from level; `WAYSIDE_HIGH`, for the pylons, takes the highest ground). They use the
+landmark structure type with vanilla's `random_spread` placement instead of the ring placement; the structure's
+optional `min_radius` and `max_radius` keep a kind inside its rings. Builders are `SettlerWayside`,
+`HusbandryWayside`, `RelayPylonBuilder` and `SurveyPostBuilder`; books are in `WaysideLore`. A builder that spans
+chunks (the pylon line, the fold's walls) finds its ground with `Placer.groundY`, which asks the generator, so every
+chunk agrees. Biome lists are tags, `exile_wilderness:has_structure/<kind>`; Terralith's biomes are optional entries.
+
+**Checking them.** `/exile_wilderness build <kind> [facing]` builds one where you stand.
+`/exile_wilderness goto exile_wilderness:<kind>` flies to the nearest generated one. The game test
+`exile_wilderness:waysidegametest.waysidesbuild` builds all eight in each facing and checks each one's parts (fire,
+candles, water, ladder, bees, flock, copper, note, loot). The Lens tour `wayside` frames the nearest of each.
+
+**Not yet.** Loot tables are first drafts in vanilla items, all Act 0. The wayside isn't on the map or in the Ledger
+by design, but the survey note's bearing could become a map mark (#45). Tuning towers and workshop ruins (#43) and
+more wayside kinds (a toll bridge, a fishing jetty, a charcoal burner's clearing) wait on the tour.
 
 ## How we look at it
 

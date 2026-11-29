@@ -16,9 +16,7 @@ import net.minecraft.network.chat.Component;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.level.ChunkPos;
-import net.minecraft.world.level.chunk.ChunkGenerator;
 import net.minecraft.world.level.levelgen.Heightmap;
-import net.minecraft.world.level.levelgen.structure.BoundingBox;
 import net.minecraft.world.level.levelgen.structure.Structure;
 import net.minecraft.world.level.levelgen.structure.StructureSet;
 import net.neoforged.neoforge.event.RegisterCommandsEvent;
@@ -54,9 +52,7 @@ public final class LandmarkCommands {
     /** Builds a kind at a position on the ground, facing that way; returns the piece (tests read its box). */
     public static LandmarkPiece buildAt(ServerLevel level, LandmarkKind kind, BlockPos ground, Direction facing, long seed) {
         LandmarkPiece piece = new LandmarkPiece(kind, ground, seed, facing);
-        BoundingBox box = piece.getBoundingBox();
-        ChunkGenerator generator = level.getChunkSource().getGenerator();
-        piece.postProcess(level, level.structureManager(), generator, level.random, box, new ChunkPos(ground), ground);
+        piece.buildLive(level, level.getChunkSource().getGenerator());
         return piece;
     }
 

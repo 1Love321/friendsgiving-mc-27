@@ -33,6 +33,21 @@ class SystemaDataTest {
         assertTrue(s.species().size() > 600, "every mob in the pack: " + s.species().size());
     }
 
+    /** The herbarium's names (flora/<namespace>.json) sit in the same tree as the creatures'. */
+    @Test
+    void theShippedHerbariumIsSound() throws IOException {
+        Map<String, String> flora = new TreeMap<>();
+        try (Stream<Path> files = Files.list(DIR.resolve("flora"))) {
+            for (Path p : files.toList()) flora.put(p.getFileName().toString().replace(".json", ""), Files.readString(p));
+        }
+        Systema s = Systema.parse(Files.readString(DIR.resolve("genera.json")), flora);
+        assertEquals(List.of(), s.problems());
+        assertTrue(s.species().size() > 200, "every plant in the pack: " + s.species().size());
+        assertEquals("Fungi", s.lineage("minecraft:red_mushroom").get(0));
+        assertTrue(s.kin("minecraft:cherry_sapling").contains("dynamictrees:cherry_seed"));
+        assertEquals("Dryopteris filix-mas", s.taxon("minecraft:fern").orElseThrow().toString());
+    }
+
     @Test
     void biomeVariantsAreKinOfTheMobTheyVary() throws IOException {
         Systema s = shipped();

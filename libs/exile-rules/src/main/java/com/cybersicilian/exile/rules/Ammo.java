@@ -5,27 +5,43 @@ import java.util.function.Predicate;
 
 /**
  * Dedicated ammo slots: worn slots that hold ammunition outside the 18-slot bag ({@link Inventory}), so a full pack never
- * leaves a bow dry. Every player starts with {@link #BASE}; each perk in {@link #GROWTH_PERKS} opens one more, up to
- * {@link #MAX}. The two perks are the design's own promises of ammo carried outside the bag: Leatherworker's Quivers
- * and Outfitter's Pouches (Skills and perks tab, Tailoring).
+ * leaves a launcher or a gun dry. There is one row per {@link Kind}: arrows and rockets for bows and crossbows, and
+ * bullets for guns. Every player starts with {@link #BASE} of each; each perk in {@link #GROWTH_PERKS} opens one more of
+ * each, up to {@link #MAX}. The two perks are the design's own promises of ammo carried outside the bag: Leatherworker's
+ * Quivers and Outfitter's Pouches (Skills and perks tab, Tailoring).
  *
- * <p>A launcher draws from them in this order: ammo held in a hand (a deliberate pick) first, then the ammo slots in
- * order, then the bag. Picked-up ammo tops up an ammo slot that already holds the same item before it goes in the bag,
- * so an empty slot never fills itself: what goes there is the player's choice.
+ * <p>A weapon draws from them in this order: ammo held in a hand (a deliberate pick) first, then its kind's slots in
+ * order, then the bag. Picked-up ammo tops up a slot already holding the same item before it goes in the bag, so an
+ * empty slot never fills itself: what goes there is the player's choice.
  */
 public final class Ammo {
-    /** The slot type's id (Curios' {@code ammo} slot; its item tag is {@code #curios:ammo}). */
-    public static final String SLOT = "ammo";
-    /** Ammo slots every player has. */
+    /** What a row of ammo slots holds. Each kind is its own worn slot type (Curios' slot id {@link #slot()}). */
+    public enum Kind {
+        /** Arrows and rockets, for bows and crossbows ({@code #curios:ammo}). */
+        ARROWS("ammo"),
+        /** Bullets, rounds, nails and gun rockets, for guns ({@code #curios:bullets}). */
+        BULLETS("bullets");
+
+        private final String slot;
+
+        Kind(String slot) { this.slot = slot; }
+
+        /** The slot type's id; its item tag is {@code #curios:<id>}. */
+        public String slot() { return slot; }
+    }
+
+    /** Arrows' slot type id, kept for callers that only mean bows. */
+    public static final String SLOT = Kind.ARROWS.slot();
+    /** Slots of each kind every player has. */
     public static final int BASE = 1;
-    /** Ammo slots at most. */
+    /** Slots of each kind at most. */
     public static final int MAX = 3;
-    /** Perk node ids that each open one more ammo slot. */
+    /** Perk node ids that each open one more slot of every kind. */
     public static final List<String> GROWTH_PERKS = List.of("tailoring.quivers", "tailoring.pouches");
 
     private Ammo() {}
 
-    /** Ammo slots for a player who has the perks {@code hasPerk} accepts. */
+    /** Slots of each kind for a player who has the perks {@code hasPerk} accepts. */
     public static int slots(Predicate<String> hasPerk) {
         int n = BASE;
         for (String perk : GROWTH_PERKS) if (hasPerk.test(perk)) n++;
@@ -41,5 +57,10 @@ public final class Ammo {
     public static int room(int held, int max, int incoming) {
         if (held <= 0) return 0;                      // an empty ammo slot never fills itself
         return Math.max(0, Math.min(incoming, max - held));
+    }
+
+    /** How many of {@code wanted} rounds slots holding {@code held} give before the bag is asked for the rest. */
+    public static int fromSlots(int held, int wanted) {
+        return Math.max(0, Math.min(held, wanted));
     }
 }

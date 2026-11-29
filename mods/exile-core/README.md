@@ -38,6 +38,31 @@ or presses any key they were not already holding.
 - `KillCamGameTest`: a 55-block arrow to a zombie's head is a long shot with a headshot; a sword at arm's length is
   nothing; the same arrow while another zombie hunts the archer sends nothing.
 
+## Shop
+
+`shop/`. Vanilla's trade screen is replaced, for every merchant (villagers, wandering traders, Legends' road
+peddlers, any mod's `Merchant` that opens the vanilla screen), by a Terraria-style shop: a grid of tiles, "For sale"
+then "Will buy" (offers that pay coins), each tile the item with its price under it in coin units (copper orange,
+silver grey, gold yellow, platinum pale blue; the two largest units, exact in the tooltip). Barter goods (the book
+for an enchanted book) show as small icons beside the coins.
+
+- **Click** a tile to trade once; **shift-click** to trade as many times as the purse, goods, stock and room allow
+  (at most 64). **Shift-click an item in your inventory** that the merchant buys to sell all of it; such slots are
+  tinted green. A trade that can't be made plays the villager's "no".
+- Tiles you can't afford are dimmed; sold-out tiles turn red and say "sold". The tooltip has the item's own tooltip,
+  the exact price, what you have, stock left, trader XP, and the click hints. The header keeps the trader's level and
+  XP bar; hovering a tile previews the XP it would add.
+- How it works: the screen (`shop/client/ShopScreen`, swapped in by `ShopClient` on `ScreenEvent.Opening`) sits on
+  vanilla's `MerchantMenu`, hides the two payment slots and the result slot, and moves the inventory under the grid.
+  A click sends `Shop.Trade`; the server selects the offer, fills the payment from the purse and inventory
+  (`MerchantPurseMixin`, plus `Shop.topUp` for demand-raised prices), takes the result exactly as vanilla's result
+  slot does (so stock, demand, gossip, trader XP and `TradeWithVillagerEvent` all work), puts coin results in the
+  purse, empties the payment slots, and sends back each offer's uses (`Shop.Uses`).
+- A mod's own subclass of the trade screen, or a merchant menu with extra slots, keeps its own screen.
+- `ShopGameTest`: a click trades once, a shift-click trades until the goods or the stock run out, a barter missing
+  one good takes nothing, and the payment slots are always left empty.
+- Lens tour `mods/exile-lens/tours/shop.json` shoots it with a wandering trader's spread of offers. Villagers don't reach it in the pack: Exile Commons turns them into townspeople, whose counter trading is #26/#28 (it should open this screen).
+
 ## Ammo slots ([#460](https://github.com/cybersicilian/friendsgiving-mc-27/issues/460))
 
 Dedicated worn slots for ammunition outside the 18-slot bag, so a full pack never leaves a bow dry. Rules in

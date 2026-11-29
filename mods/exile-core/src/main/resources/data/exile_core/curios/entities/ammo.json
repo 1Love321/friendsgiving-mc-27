@@ -4,6 +4,7 @@
     "minecraft:player"
   ],
   "slots": [
-    "ammo"
+    "ammo",
+    "bullets"
   ]
 }

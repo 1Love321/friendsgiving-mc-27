@@ -54,6 +54,27 @@ player opens a tactical view and directs their townspeople anywhere the post can
 - **Several commanders** can share one post or use different posts in the same town; each has their own view and
   selection, and a unit follows whoever ordered it last.
 
+## Autopilot roles
+
+A unit with no order does its role's work (`role/`); an order always wins, and releasing it hands the unit back.
+
+| Role | Default for | Work | From the stores |
+| --- | --- | --- | --- |
+| Mender | builder, mechanic | Puts back blocks a mob or an explosion took out of a town, as they were | The block |
+| Hauler | farmer, herder, fisher, miner | Carries loose items in town home into the stores | (stores them) |
+| Guard | smith, iron golems | Walks between home and the town centre, fights what it sees | Nothing |
+| Medic | scribe | Heals hurt units and players | One food each |
+| Civilian | everyone else | Its own routine | Nothing |
+
+- Defaults are data, `data/<ns>/command_roles/<entity>.json` (`entity`, `default`, `by_profession`); a commander
+  changes a unit's role in the roster and it is saved on the unit.
+- Every role but the guard goes home while hostiles are within 12 blocks.
+- What gets mended is the damage ledger (`role/DamageLedger`, saved per level): blocks removed by a mob
+  (`Level.destroyBlock`, door breaking) or an explosion a player didn't set off, inside a Commons town; not leaves,
+  crops, block entities or `#exile_command:not_mended`. A player placing a block there strikes it off.
+- Stores are Exile Core's stockpiles and containers (`compat/CoreStores`); without Core, menders and medics wait.
+  A unit waiting for stock shows "Waiting for materials", and the town line lists what the stores lack.
+
 ## The contract
 
 Any `PathfinderMob` in `#exile_command:commandable` is a unit: iron golems here, Commons' townspeople from Commons'
@@ -80,9 +101,10 @@ runtime classpath.
 
 ## Gaps
 
-- The view has not been seen in a client yet.
+- The view, roster and roles have not been seen in a client yet (#422).
 - A commander sees which units another commander ordered (orange ring), not what they have selected.
-- Control groups are per view: they are forgotten when the view closes.
-- Ranged units without attack damage only get a target on an attack order; their own goals may not act while the
-  order goal holds movement.
+- Control groups are forgotten when the view closes; ranged units only get a target set; sync cost unmeasured (#467).
+- Roles: held items overwritten, stock taken at a distance, fire and endermen unrecorded, unreachable gaps retried
+  (#466).
+- `postNeedsHeight` depends on the terrain at the test's position (#468).
 - Placeholder model from vanilla textures.

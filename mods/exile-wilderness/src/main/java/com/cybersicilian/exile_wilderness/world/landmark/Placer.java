@@ -27,13 +27,19 @@ import net.minecraft.world.level.storage.loot.LootTable;
 public final class Placer {
     final WorldGenLevel level;
     final ChunkGenerator generator;
+    final Ground ground;
     final BoundingBox chunkBox;
     final BlockPos origin;
     final Direction facing;
 
     Placer(WorldGenLevel level, ChunkGenerator generator, BoundingBox chunkBox, BlockPos origin, Direction facing) {
+        this(level, generator, Ground.generated(level, generator), chunkBox, origin, facing);
+    }
+
+    Placer(WorldGenLevel level, ChunkGenerator generator, Ground ground, BoundingBox chunkBox, BlockPos origin, Direction facing) {
         this.level = level;
         this.generator = generator;
+        this.ground = ground;
         this.chunkBox = chunkBox;
         this.origin = origin;
         this.facing = facing;
@@ -49,22 +55,53 @@ public final class Placer {
     }
 
     /**
-     * The generated ground height (first free block) under a local column, from the generator's noise, so every
-     * chunk of a spread-out landmark (a pylon line) agrees on it whichever chunk is being built. Ignores what earlier
-     * landmarks or features put there.
+     * Where the ground is under world columns. While generating it's the generator's noise, so every chunk of a
+     * spread-out landmark (a pylon line) agrees on it whichever chunk is being built, and it ignores what earlier
+     * features put there. The build command uses the live world instead (what is really there now).
      */
-    public int groundY(int x, int z) {
-        BlockPos p = world(x, 0, z);
-        return generator.getBaseHeight(p.getX(), p.getZ(), Heightmap.Types.OCEAN_FLOOR_WG, level,
-                level.getLevel().getChunkSource().randomState());
+    interface Ground {
+        /** The first free block above the ground (under any water). */
+        int y(int wx, int wz);
+
+        /** How deep water stands over the ground (0 on dry land). */
+        int water(int wx, int wz);
+
+        static Ground generated(WorldGenLevel level, ChunkGenerator generator) {
+            RandomState rs = level.getLevel().getChunkSource().randomState();
+            return new Ground() {
+                public int y(int wx, int wz) {
+                    return generator.getBaseHeight(wx, wz, Heightmap.Types.OCEAN_FLOOR_WG, level, rs);
+                }
+
+                public int water(int wx, int wz) {
+                    return generator.getBaseHeight(wx, wz, Heightmap.Types.WORLD_SURFACE_WG, level, rs) - y(wx, wz);
+                }
+            };
+        }
+
+        static Ground live(WorldGenLevel level) {
+            return new Ground() {
+                public int y(int wx, int wz) {
+                    return level.getHeight(Heightmap.Types.OCEAN_FLOOR, wx, wz);
+                }
+
+                public int water(int wx, int wz) {
+                    return level.getHeight(Heightmap.Types.WORLD_SURFACE, wx, wz) - y(wx, wz);
+                }
+            };
+        }
     }
 
-    /** How deep water stands over the generated ground under a local column (0 on dry land). */
+    /** The ground height (first free block) under a local column; see {@link Ground}. */
+    public int groundY(int x, int z) {
+        BlockPos p = world(x, 0, z);
+        return ground.y(p.getX(), p.getZ());
+    }
+
+    /** How deep water stands over the ground under a local column (0 on dry land). */
     public int waterOver(int x, int z) {
         BlockPos p = world(x, 0, z);
-        RandomState rs = level.getLevel().getChunkSource().randomState();
-        return generator.getBaseHeight(p.getX(), p.getZ(), Heightmap.Types.WORLD_SURFACE_WG, level, rs)
-                - generator.getBaseHeight(p.getX(), p.getZ(), Heightmap.Types.OCEAN_FLOOR_WG, level, rs);
+        return ground.water(p.getX(), p.getZ());
     }
 
     /** A world-space horizontal vector (dx, dz) turned into this landmark's local frame. */
