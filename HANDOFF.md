@@ -111,6 +111,8 @@ compiles and generates groves; the boat enum extension loads but is untested in 
 Engineering Journal page "Friendsgiving 2027 design log" (a copy is in `docs/journal/`).
 The design document is also bound as the Artificer's Compendium (`tools/encyclopedia/`, published 2026-11-28 from that day's six tabs). It must be regenerated after the skill-tree rework and cryopod intro land (#68). The Starfall Wiki (`tools/wiki/`, first published 2026-11-29) reads the same exports plus the repo's data: about 1,700 pages and 820 recipes. Vanilla sprites (#109), the ledger (#110, not merged yet) and boss portraits (#111) are still to come.
 
+Own textures for the Foundry and redwood (2026-11-29, branch `claude/project-thread-fv1hee`): until now the Foundry, forge, cryopod and Descent Gate models and the whole redwood set pointed at vanilla stand-ins (deepslate bricks, mangrove). Exile Frontier and Exile Wilderness now ship their own 16x16 textures plus LabPBR 1.3 `_n`/`_s` maps beside each block texture (normal DirectX, AO, height; smoothness, F0, porosity, emission), agreed with the shader thread. Redwood leaves stay greyscale for the existing tint. The repo's `render_type` keys were kept. Not yet seen in game. The remaining Frontier placeholders and the Keeper skin are #250; the source art lives in the art workspace on the Mac (`fg27-art/out`).
+
 ## Triage
 
 - Agents: #228 medium — compile and playtest roped stockpiles (posts, rope cost, piles of 8, live height, slate/floor, the view, old stakes converting); done when it passes or each gap has an issue.
@@ -293,6 +295,7 @@ the pack ships as a packwiz export (`cd pack && packwiz modrinth export`). Serve
 
 ## Decisions
 
+- 2026-11-29: redwood signs use mangrove's sign art, like the rest of redwood's textures. The sign board, hanging sign and hanging-sign GUI must be real files under `exile_wilderness/textures` (the sign renderer and Amendments read them by wood-type name). `tools/textures/redwood_signs.py` writes them from the 1.21.1 client jar. Check `logs/latest.log` for `Missing textures in model exile_` after a launch.
 - **No character level cap (Ian, 2026-11-29).** `CharacterLevel` has no MAX_LEVEL. Every skill at 99 is level 124, and Legendary resets keep it climbing. Each level gives a perk point and an attribute pick, and every tenth a feat, with no end. Skill levels still stop at 99.
 - 2026-11-29: ghost icons, pack-wide (Ian): any slot in our screens that only takes certain items draws a faint picture of what goes there while it is empty. Our slots implement `ui/GhostSlot`. Other slots get a `GhostIcons.register` rule from Exile Core or a compat module, never a mixin into another mod's screen. A slot with its own empty-slot icon keeps it.
 - 2026-11-29: stockpiles are four stick posts roped with cordage into a closed rectangle (Ian: "instead of stockpile stakes, we can place sticks and use cordage"; "the cordage cost will scale with distance"). There is no item and no auto-pairing. The ground strictly inside the posts is the stockpile, so posts and ropes stay outside it. Size is generous by Construction, and rope cost is the practical limit. Height follows the space: blocks hanging over air are a ceiling. Each cell holds 8 of one block as a pile (Ian). Only rectangles are supported, because the stockpile volume is a box.
