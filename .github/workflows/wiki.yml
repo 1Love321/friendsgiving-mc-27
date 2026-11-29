@@ -1,5 +1,6 @@
 # Builds the Starfall Wiki from the repository and publishes it to GitHub Pages,
-# served at https://starfall.iancaltabiano.com (tools/wiki/README.md).
+# served at https://cybersicilian.github.io/friendsgiving-mc-27/, or at the custom domain in the
+# repository variable WIKI_DOMAIN when one is set (tools/wiki/README.md).
 name: Starfall Wiki
 
 on:
@@ -35,10 +36,12 @@ jobs:
           python-version: "3.13"
       - name: Build the wiki
         run: python3 tools/wiki/build.py
-      - name: Add the custom domain
+      - name: Add the custom domain, if set
+        env:
+          WIKI_DOMAIN: ${{ vars.WIKI_DOMAIN }}
         run: |
-          echo "starfall.iancaltabiano.com" > tools/wiki/dist/CNAME
           touch tools/wiki/dist/.nojekyll
+          if [ -n "$WIKI_DOMAIN" ]; then echo "$WIKI_DOMAIN" > tools/wiki/dist/CNAME; fi
       - uses: actions/configure-pages@v5
       - uses: actions/upload-pages-artifact@v3
         with:
