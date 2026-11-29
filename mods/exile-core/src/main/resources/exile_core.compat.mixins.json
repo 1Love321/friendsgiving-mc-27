@@ -10,7 +10,8 @@
     "pack.TransferLockedRowsMixin"
   ],
   "client": [
-    "pack.client.StorageScreenBandMixin"
+    "pack.client.StorageScreenBandMixin",
+    "enderio.client.FacadeRevealMixin"
   ],
   "injectors": {
     "defaultRequire": 1
