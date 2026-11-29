@@ -21,10 +21,10 @@ Ledger: `ledger/quark.csv`, 414 rows; coverage 1052/1052 Quark, 392/392 Suppleme
 
 | Act | What arrives |
 | --- | --- |
-| 0 | Wood decor across every wood (posts, ladders, bookshelves, hedges, leaf carpets, hollow logs, vertical planks and slabs), stone variants (bricks, pillars, chiseled, polished, mud, sturdy stone, midori, shingles, thatch), Japanese palette, stools, crop crates, charcoal block, raw copper bricks, azalea and blossom woods; rope, flax, jars, pedestals, item shelves, notice boards, blackboards, way signs, flags, awnings, buntings, daub and timber frames, lamps, presents; crabs, shibas |
-| 1 | Iron decor (plates, grate, framed glass, iron gate, candle holders, goblet, wind vane), raw iron bricks, ancient wood, abacus, trowel, the depth meter, quiver, cage; soap (lye); the Glimmering Weald, stonelings, the Forgotten, monster boxes |
-| 2 | Gold decor (Quark gold bars, gold doors, hourglass, clock block), raw gold bricks, lead doors, prismarine variants, tinted jar; corundum (hook) |
-| 3 | Lapis bricks |
+| 0 | Wood decor across every wood (posts, ladders, bookshelves, hedges, leaf carpets, hollow logs, vertical planks and slabs), stone variants (bricks, pillars, chiseled, polished, mud, sturdy stone, midori, shingles, thatch), Japanese palette, stools, crop crates, charcoal block, raw copper bricks, azalea and blossom woods; rope, flax, jars, pedestals, notice boards, blackboards, way signs, flags, awnings, buntings, daub and timber frames, lamps, presents; crabs, shibas |
+| 1 | Iron decor (plates, grate, iron gate, candle holders, goblet, wind vane), raw iron bricks, ancient wood, abacus, trowel, the depth meter, quiver, cage; soap (lye); the Glimmering Weald, stonelings, the Forgotten, monster boxes |
+| 2 | Gold decor (Quark gold bars, gold doors, hourglass, clock block), raw gold bricks, lead doors, tinted jar; corundum (hook) |
+| 3 | Lapis bricks, prismarine variants (vanilla's act for prismarine) |
 | 4 | Nether stone and wood variants, soul sandstone, blaze lantern, crystal lamps (glowstone), soul lights; foxhounds, wraiths |
 | 5 | Netherite doors |
 | 8 | Myalite, duskbound, purpur and end stone variants, chorus blocks, ender lights, Spiral Spires |
@@ -108,6 +108,65 @@ reaches `#minecraft:enchantment_power_provider` through Quark's own tag.)
 - Gear: Tinkers' Throwing ability carries the pickarang; arrows and the quiver stay as ammo and carry, as I'd assumed.
 - Generator: `tools/progression/generators/quark/` (`ledger.py`, `datapack.py`, `core.py`, and the id lists they read).
 
+## Wave 3
+
+Consolidation against `docs/progression/consolidate/quark.md` (65 lookalikes, 1 dead end, 1 chain at the start; 25
+lookalikes left after the re-run, each explained below) and past it. Merges: 66 ids. Cuts: 2 groups (item shelf,
+speedometer and its 9 model ids). Hides: 4 placed-item blocks. Folds: 0.
+
+- **Tuff duplicates (vanilla request, 11 merges).** `quark:tuff_slab/stairs/wall`, `polished_tuff(_slab/_stairs)`,
+  `tuff_bricks(_slab/_stairs/_wall)` and `chiseled_tuff_bricks` merge into vanilla's 1.21 ids. Quark ships no recipe
+  for them. Its two vertical-slab stonecutting recipes now take `minecraft:polished_tuff`. The tuff vertical slabs stay.
+- **Pillars and mud pieces (create-core request, 8 merges).** The andesite, calcite, diorite, granite, dripstone and tuff pillars merge
+  into `create:*_pillar`, whose palette is the fuller family. The mud pillar and carved mud bricks merge into Chipped's.
+  The Quark recipes are off (crafting and stonecutting). Vanilla asked to keep the tuff pillar, but only because vanilla
+  has none; Create has one, so it merges like the rest. Jasper, shale, myalite, permafrost, iron and midori pillars stay
+  (no other mod has them).
+- **Vertical planks (11 merges).** The vanilla-wood ones merge into `chipped:vertical_<wood>_planks` (Chipped owns
+  chisel variants). Recipe and revert are off. Ancient, azalea and blossom stay until Chipped covers those woods (#91).
+- **Framed glass (create-core request, 34 merges).** The "Framed Glass" module is off. Plain glass and pane go to
+  `create:framed_glass(_pane)`, and the 16 colours to `createframed:<colour>_stained_framed_glass(_pane)`. New worlds
+  only, and no structure places them, so no conversion recipe is needed.
+- **Spider head (gear request, 2 merges).** `[building.spider_head]` is off, both heads go to `tconstruct:spider_head`,
+  and the furniture entry is gone.
+- **Item shelf (cut).** `[building.item_shelf]` is off. Handcrafted owns furniture and its shelves hold items
+  (replaced_by `handcrafted:oak_shelf`). Furniture entry removed.
+- **Speedometer (cut, create-core review).** `supplementaries:speedometer*` goes, replaced by `create:speedometer`. It
+  had no recipe in 4.1.4; hidden.
+- **Placed stick, blaze rod, breeze rod, gunpowder:** hidden, kept. They are the placed forms of the vanilla items, not
+  second items.
+- **Gold bars:** kept. Tinkers merged into Quark's (gear), and Supplementaries' was already cut into it.
+- **Stone tiles:** kept. Cataclysm merged into Supplementaries' (bosses).
+- **Pedestal:** kept. Iron's merged into it (magic).
+- **Prismarine variants:** Act 2 to Act 3, to match vanilla's prismarine.
+- **Kept: different job.**
+  - Quark bookshelves (13) against Macaw's: Quark's are the vanilla bookshelf in each wood (`#c:bookshelves`, enchanting
+    power); Macaw's are a furniture cabinet. `chipped:oak_bookshelf` is decor's.
+  - Quark bricks (andesite, calcite, diorite, granite, cobblestone, mossy cobblestone, dirt, netherrack, sandstone, red
+    sandstone) and polished calcite against Chipped: Quark's are full families (slab, stairs, wall, vertical slab), so
+    they win on logical completion. Request to decor below.
+  - `create:rope` is the rope pulley's segment, not a rope item (R4 holds).
+  - `supplementaries:ashen_basalt` is its own worldgen stone, not basalt.
+  - Banner patterns and music discs: distinct content.
+  - Quark stools against Macaw's stool chairs: Handcrafted has no stool, and Quark's are seats on any wood.
+  - `quark:iron_plate` against `createdeco:iron_sheet_metal`: Quark's has rusty weathering and a full family.
+- **Dead end and chain:** the glass item frame and its glowing form are both placed display pieces (end products, not
+  intermediates). Kept.
+- Checks: `build.py --check --coverage quark` 0 errors, coverage 1052/392/52 complete; `check_holes.py --family quark`
+  zero; `check_datapacks.py` OK.
+
+### Wave 3 requests to other families
+
+- **decor**: hide Chipped's single-block copies of Quark's brick families with the Quark id as replaced_by. These are
+  `chipped:{andesite,calcite,diorite,granite,cobblestone,mossy_cobblestone,dirt,netherrack,sandstone,red_sandstone}_bricks`
+  and `chipped:polished_calcite`, plus `chipped:polished_tuff` and `chipped:tuff_bricks` to vanilla (as vanilla asked).
+  Keep `chipped:mud_pillar`, `chipped:carved_mud_bricks` and the 11 `chipped:vertical_*_planks`: Quark's merged into them.
+- **food (Garnished)**: disable `garnished:dye_blowing/quark/*` (12 recipes). They make Quark framed glass, which is now
+  merged into Create: Framed. If wanted, point them at `createframed:*_stained_framed_glass`.
+- **gear**: Supplementaries' spider head is merged into `tconstruct:spider_head`. Spiders no longer drop a second head.
+- **vanilla**: tuff done. The tuff pillar went to Create's, not kept (see above).
+- **create-core**: pillars, framed glass and speedometer done as asked.
+
 ## Requests to other families
 
 - **materials**: (wave 2) lye from ash is done here (`supplementaries:lye_from_ash`); `create:limestone` in `#c:stones` and the
@@ -130,8 +189,8 @@ reaches `#minecraft:enchantment_power_provider` through Quark's own tag.)
 
 - **Notice board** (Supplementaries): Commons' jobs, deeds and requests board (#28, #38) as is.
 - **Blackboard**: chalk-on-slate surface for Acts 0 to 2; now Act 0 by recipe. Good for station recipe slates and tallies.
-- **Item shelf, pedestal, glass item frame, jar**: Commons' shop-counter shelves and price displays (#26); the jar shows
-  liquids and cookies in the world.
+- **Pedestal, glass item frame, jar**: Commons' price displays (#26); the jar shows liquids and cookies in the world.
+  The shop-counter wall shelf is now Handcrafted's shelf (wave 3 cut Supplementaries' item shelf).
 - **Way sign**: player-placed signposts pointing to a named place: the surface for Commons' road links (#29).
 - **Hourglass, clock block, wind vane, depth meter**: time, wind and depth read in the world; the wind vane could show
   Core's climate wind.

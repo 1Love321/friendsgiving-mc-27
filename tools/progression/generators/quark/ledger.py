@@ -70,7 +70,7 @@ R(q,'quark:polished_shale*','Polished shale','block',0,'Shale (hook: world gener
 R(q,'quark:chiseled_jasper_bricks','Chiseled jasper bricks','block',0,'Jasper (hook: world generation)',MT,'construction',change='hook',mech='config')
 R(q,'quark:chiseled_shale_bricks','Chiseled shale bricks','block',0,'Shale (hook: world generation)',MT,'construction',change='hook',mech='config')
 # Nether / End / ocean materials
-for pat,act,nm in [('blackstone',4,'Blackstone'),('polished_blackstone',4,'Polished blackstone'),('netherrack',4,'Netherrack bricks'),('blue_nether',4,'Blue nether bricks'),('nether_brick',4,'Nether brick'),('red_nether',4,'Red nether brick'),('soul_sandstone',4,'Soul sandstone'),('cut_soul_sandstone',4,'Cut soul sandstone'),('smooth_soul_sandstone',4,'Smooth soul sandstone'),('chiseled_soul_sandstone',4,'Chiseled soul sandstone'),('quartz',4,'Quartz'),('smooth_quartz',4,'Smooth quartz'),('crimson',4,'Crimson wood'),('warped',4,'Warped wood'),('stripped_crimson',4,'Stripped crimson'),('stripped_warped',4,'Stripped warped'),('hollow_crimson',4,'Hollow crimson'),('hollow_warped',4,'Hollow warped'),('vertical_crimson',4,'Vertical crimson planks'),('vertical_warped',4,'Vertical warped planks'),('purpur',8,'Purpur'),('end_stone',8,'End stone brick'),('prismarine',2,'Prismarine'),('dark_prismarine',2,'Dark prismarine')]:
+for pat,act,nm in [('blackstone',4,'Blackstone'),('polished_blackstone',4,'Polished blackstone'),('netherrack',4,'Netherrack bricks'),('blue_nether',4,'Blue nether bricks'),('nether_brick',4,'Nether brick'),('red_nether',4,'Red nether brick'),('soul_sandstone',4,'Soul sandstone'),('cut_soul_sandstone',4,'Cut soul sandstone'),('smooth_soul_sandstone',4,'Smooth soul sandstone'),('chiseled_soul_sandstone',4,'Chiseled soul sandstone'),('quartz',4,'Quartz'),('smooth_quartz',4,'Smooth quartz'),('crimson',4,'Crimson wood'),('warped',4,'Warped wood'),('stripped_crimson',4,'Stripped crimson'),('stripped_warped',4,'Stripped warped'),('hollow_crimson',4,'Hollow crimson'),('hollow_warped',4,'Hollow warped'),('vertical_crimson',4,'Vertical crimson planks'),('vertical_warped',4,'Vertical warped planks'),('purpur',8,'Purpur'),('end_stone',8,'End stone brick'),('prismarine',3,'Prismarine'),('dark_prismarine',3,'Dark prismarine')]:
     R(q,f'quark:{pat}*',f'{nm} variants','block',act,f'{nm} from Act {act}',MT if 'crimson' not in pat and 'warped' not in pat else CB,'construction')
 R(q,'quark:nether_brick_fence_gate','Nether brick fence gate','block',4,'Nether bricks',MT,'construction')
 R(q,'quark:blaze_lantern','Blaze lantern','block',4,'Blaze rods and powder (Nether)',WB,'construction',notes='Fuel 24000 ticks (Quark): fuel table owner to confirm')
@@ -258,7 +258,7 @@ R(s,'supplementaries:jar_tinted','Tinted jar','block',2,'Tinted glass (amethyst)
 R(s,'supplementaries:*_jar','Mob and soul jars','block',0,'A jar with a caught critter')
 R(s,'supplementaries:cage*','Cage','block',1,'Iron and iron bars at the forge',FG,'smithing',notes='Carries small or baby animals (taming required)')
 R(s,'supplementaries:pedestal','Pedestal','block',0,'Stone bricks at the masonry table',MT,'construction',change='config',mech='config',notes='Display surface. End-crystal enchanting power off (crystal_enchanting 0)')
-R(s,'supplementaries:item_shelf','Item shelf','block',0,'A wooden slab at the carpentry bench',CB,'construction',notes='Shop shelves for Commons\' counters (#26)')
+R(s,'supplementaries:item_shelf','Item shelf','block','-','Cut (wave 3): one wall shelf',change='cut',mech='config',rep='handcrafted:oak_shelf',notes='Handcrafted owns furniture; its shelves hold items for Commons\' counters (#26)')
 R(s,'supplementaries:book_pile*','Book piles','block',0,'Books placed on the ground')
 R(s,'supplementaries:notice_board','Notice board','block',0,'Paper and planks at the carpentry bench',CB,'construction',notes='The surface for Commons\' jobs, deeds and requests (#28, #38)')
 R(s,'supplementaries:blackboard','Blackboard','block',0,'Cobbled deepslate, a wooden slab and chalk at the carpentry bench',CB,'construction',change='recipe',mech='datapack',notes='Recipe: cobbled deepslate (#c:cobblestones/deepslate) instead of blackstone, so the chalk-on-slate surface is Act 0 (#38)')
@@ -305,18 +305,20 @@ R(s,'supplementaries:suspicious_gravel_bricks','Suspicious gravel bricks','block
 R(s,'supplementaries:raked_gravel','Raked gravel','block',0,'Gravel raked with a hoe')
 R(s,'supplementaries:brittlestone*','Brittlestone','block',0,'Its recipe at the masonry table',MT,'construction')
 R(s,'supplementaries:barnacles','Barnacles','block',0,'Shores and oceans (worldgen kept)')
-R(s,'supplementaries:spider_*head','Spider head','block',0,'Spiders drop it')
+R(s,'supplementaries:spider_head','Spider head','block',0,'Merged (wave 3): one spider head',change='merge',mech='config',rep='tconstruct:spider_head',notes='Tinkers is the head family (gear request); [building.spider_head] off')
+R(s,'supplementaries:spider_wall_head','Spider head (wall)','block',0,'Merged (wave 3)',change='merge',mech='config',rep='tconstruct:spider_wall_head')
 R(s,'supplementaries:present*','Presents','block',0,'Paper at the workbench',WB,notes='Gift-wrapped items: the Friendsgiving table')
 R(s,'supplementaries:confetti_popper','Confetti popper','item',0,'Paper, gunpowder and dye')
 R(s,'supplementaries:pignata*','Pignata','block',0,'Confetti poppers')
 R(s,'supplementaries:cracked_bell','Cracked bell','block',0,'Found in the world',notes='Decor; fits the Tolling Ring lore')
 R(s,'supplementaries:placeable_item','Placed items','block',0,'Sticks, rods and gunpowder placed in the world')
-R(s,'supplementaries:stick','Placed stick','block',0,'A stick placed in the world')
-R(s,'supplementaries:blaze_rod','Placed blaze rod','block',4,'A blaze rod placed')
-R(s,'supplementaries:gunpowder','Gunpowder trail','block',0,'Gunpowder placed on the ground')
+R(s,'supplementaries:stick','Placed stick','block',0,'A stick placed in the world',change='hide',mech='datapack',notes='Kept: the placed form of minecraft:stick, no item of its own; hidden from EMI')
+R(s,'supplementaries:blaze_rod','Placed blaze rod','block',4,'A blaze rod placed',change='hide',mech='datapack',notes='Kept: placed form of minecraft:blaze_rod; hidden from EMI')
+R(s,'supplementaries:breeze_rod','Placed breeze rod','block',3,'A breeze rod placed',change='hide',mech='datapack',notes='Kept: placed form of minecraft:breeze_rod (trial chambers); hidden from EMI')
+R(s,'supplementaries:gunpowder','Gunpowder trail','block',0,'Gunpowder placed on the ground',change='hide',mech='datapack',notes='Kept: a lit fuse line, the placed form of minecraft:gunpowder; hidden from EMI')
 R(s,'supplementaries:antique_ink','Antique ink','item',0,'Fishing treasure',notes='Ages books and maps (decor)')
 R(s,'supplementaries:altimeter','Depth meter','item',1,'Copper and redstone at the survey desk',SD,'exploration',notes='A survey tool: shows your depth (Exploration)')
-R(s,'supplementaries:speedometer*','Speedometer','item',1,'Its recipe at the survey desk',SD,'exploration')
+R(s,'supplementaries:speedometer*','Speedometer','item','-','Cut (wave 3): one speedometer',change='cut',mech='datapack',rep='create:speedometer',notes='No recipe in 4.1.4; hidden. Create\'s gauge is the pack\'s speed meter')
 R(s,'supplementaries:quiver*','Quiver','item',1,'Leather at the loom',LM,'tailoring',notes='Holds arrows for Tinkers bows (Curios). Gear family to confirm')
 R(s,'supplementaries:rope_arrow','Rope arrow','item',0,'An arrow and rope',WB,'archery')
 R(s,'supplementaries:flute','Flute','item',0,'Bamboo',CB,notes='Calls pets home')
@@ -386,6 +388,22 @@ R(a,'mechanic:amendments_potion_mixing','Cauldron potion mixing','mechanic','-',
 R(a,'mechanic:amendments_throwable_fire_charges','Throwable fire charges','mechanic','-','Off',change='cut',mech='config',rep='Tinkers and Iron\'s Spells')
 R(a,'mechanic:amendments_lectern_screen','Lectern screen','mechanic',0,'A lectern',notes='Kept: the lectern shows a book to the room (the Ledger\'s lectern surface)')
 R(a,'mechanic:amendments_bell_chains','Chained bells','mechanic',0,'Bells',notes='Kept: bells ring along chains (the Tolling Ring)')
+# ---------- Wave 3: consolidation ----------
+W3N='wave 3 consolidation'
+TUFF={'tuff_slab':'tuff_slab','tuff_stairs':'tuff_stairs','tuff_wall':'tuff_wall','polished_tuff':'polished_tuff','polished_tuff_slab':'polished_tuff_slab','polished_tuff_stairs':'polished_tuff_stairs','tuff_bricks':'tuff_bricks','tuff_bricks_slab':'tuff_brick_slab','tuff_bricks_stairs':'tuff_brick_stairs','tuff_bricks_wall':'tuff_brick_wall','chiseled_tuff_bricks':'chiseled_tuff_bricks'}
+for qi,vi in TUFF.items():
+    R(q,'quark:'+qi,'Tuff duplicate','block',0,'Merged into vanilla 1.21 tuff',MT,'construction',change='merge',mech='datapack',rep='minecraft:'+vi,notes='Vanilla request; no Quark recipe makes it; Quark vertical-slab stonecutting retargeted to minecraft:polished_tuff')
+for st in ('andesite','calcite','diorite','granite','dripstone','tuff'):
+    R(q,f'quark:{st}_pillar','Stone pillar','block',0,'Merged into Create\'s palette pillar',MT,'construction',change='merge',mech='datapack',rep=f'create:{st}_pillar',notes='Create\'s palette is the fuller family (cut, polished, bricks, layered, pillar); Quark recipes off')
+R(q,'quark:mud_pillar','Mud pillar','block',0,'Merged into Chipped',MT,'construction',change='merge',mech='datapack',rep='chipped:mud_pillar',notes='Chipped owns chisel variants; Quark recipes off')
+R(q,'quark:carved_mud_bricks','Carved mud bricks','block',0,'Merged into Chipped',MT,'construction',change='merge',mech='datapack',rep='chipped:carved_mud_bricks',notes='Chipped owns chisel variants; Quark recipes off')
+for w in ('oak','spruce','birch','jungle','acacia','dark_oak','mangrove','cherry','bamboo','crimson','warped'):
+    R(q,f'quark:vertical_{w}_planks','Vertical planks','block',4 if w in ('crimson','warped') else 0,'Merged into Chipped',CB,'construction',change='merge',mech='datapack',rep=f'chipped:vertical_{w}_planks',notes='Chipped owns chisel variants; Quark recipe and revert off. Ancient, azalea and blossom vertical planks stay (Chipped lacks them)')
+R(q,'quark:framed_glass','Framed glass','block',0,'Merged into Create',MT,'construction',change='merge',mech='config',rep='create:framed_glass',notes='"Framed Glass" module off')
+R(q,'quark:framed_glass_pane','Framed glass pane','block',0,'Merged into Create',MT,'construction',change='merge',mech='config',rep='create:framed_glass_pane',notes='"Framed Glass" module off')
+for c in ('white','orange','magenta','light_blue','yellow','lime','pink','gray','light_gray','cyan','purple','blue','brown','green','red','black'):
+    R(q,f'quark:{c}_framed_glass','Stained framed glass','block',1,'Merged into Create: Framed',MT,'construction',change='merge',mech='config',rep=f'createframed:{c}_stained_framed_glass',notes='"Framed Glass" module off; Create: Framed has all 16 colours')
+    R(q,f'quark:{c}_framed_glass_pane','Stained framed glass pane','block',1,'Merged into Create: Framed',MT,'construction',change='merge',mech='config',rep=f'createframed:{c}_stained_framed_glass_pane',notes='"Framed Glass" module off')
 with open(OUT,'w',newline='') as f:
     wr=csv.DictWriter(f,fieldnames=COLS); wr.writeheader(); wr.writerows(rows)
 print(len(rows),'rows')

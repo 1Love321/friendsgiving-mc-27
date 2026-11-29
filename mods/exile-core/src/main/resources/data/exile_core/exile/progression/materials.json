@@ -851,14 +851,12 @@
     {
       "id": "chemlib:aluminum",
       "act": 9,
-      "change": "keep",
-      "skill": "arcana",
-      "level": 65
+      "change": "hide"
     },
     {
       "id": "chemlib:aluminum_dust",
       "act": 9,
-      "change": "keep"
+      "change": "hide"
     },
     {
       "id": "chemlib:aluminum_hydroxide",
@@ -928,14 +926,12 @@
     {
       "id": "chemlib:ammonia",
       "act": 7,
-      "change": "keep",
-      "skill": "arcana",
-      "level": 46
+      "change": "hide"
     },
     {
       "id": "chemlib:ammonia_bucket",
       "act": 7,
-      "change": "keep"
+      "change": "hide"
     },
     {
       "id": "chemlib:ammonium",
@@ -1005,21 +1001,17 @@
     {
       "id": "chemlib:arsenic",
       "act": 5,
-      "change": "keep",
-      "skill": "arcana",
-      "level": 30
+      "change": "hide"
     },
     {
       "id": "chemlib:arsenic_dust",
       "act": 5,
-      "change": "keep"
+      "change": "hide"
     },
     {
       "id": "chemlib:arsenic_sulfide",
       "act": 5,
-      "change": "keep",
-      "skill": "arcana",
-      "level": 30
+      "change": "hide"
     },
     {
       "id": "chemlib:astatine",
@@ -1234,14 +1226,12 @@
     {
       "id": "chemlib:beta_carotene",
       "act": 0,
-      "change": "keep",
-      "skill": "arcana",
-      "level": 1
+      "change": "hide"
     },
     {
       "id": "chemlib:beta_carotene_dust",
       "act": 0,
-      "change": "keep"
+      "change": "hide"
     },
     {
       "id": "chemlib:bismuth",
@@ -1406,21 +1396,17 @@
     {
       "id": "chemlib:calcium",
       "act": 1,
-      "change": "keep",
-      "skill": "arcana",
-      "level": 5
+      "change": "hide"
     },
     {
       "id": "chemlib:calcium_carbonate",
       "act": 0,
-      "change": "keep",
-      "skill": "arcana",
-      "level": 1
+      "change": "hide"
     },
     {
       "id": "chemlib:calcium_carbonate_dust",
       "act": 0,
-      "change": "keep"
+      "change": "hide"
     },
     {
       "id": "chemlib:calcium_chloride",
@@ -1435,29 +1421,27 @@
     {
       "id": "chemlib:calcium_dust",
       "act": 1,
-      "change": "keep"
+      "change": "hide"
     },
     {
       "id": "chemlib:calcium_hydroxide",
       "act": 1,
-      "change": "keep",
-      "skill": "arcana",
-      "level": 5
+      "change": "hide"
     },
     {
       "id": "chemlib:calcium_hydroxide_dust",
       "act": 1,
-      "change": "keep"
+      "change": "hide"
     },
     {
       "id": "chemlib:calcium_ingot",
       "act": 1,
-      "change": "keep"
+      "change": "hide"
     },
     {
       "id": "chemlib:calcium_metal_block",
       "act": 1,
-      "change": "keep"
+      "change": "hide"
     },
     {
       "id": "chemlib:calcium_nitrate",
@@ -1472,24 +1456,22 @@
     {
       "id": "chemlib:calcium_nugget",
       "act": 1,
-      "change": "keep"
+      "change": "hide"
     },
     {
       "id": "chemlib:calcium_oxide",
       "act": 1,
-      "change": "keep",
-      "skill": "arcana",
-      "level": 5
+      "change": "hide"
     },
     {
       "id": "chemlib:calcium_oxide_dust",
       "act": 1,
-      "change": "keep"
+      "change": "hide"
     },
     {
       "id": "chemlib:calcium_plate",
       "act": 1,
-      "change": "keep"
+      "change": "hide"
     },
     {
       "id": "chemlib:calcium_sulfate",
@@ -1514,21 +1496,17 @@
     {
       "id": "chemlib:carbon",
       "act": 0,
-      "change": "keep",
-      "skill": "arcana",
-      "level": 1
+      "change": "hide"
     },
     {
       "id": "chemlib:carbon_dioxide",
       "act": 0,
-      "change": "keep",
-      "skill": "arcana",
-      "level": 1
+      "change": "hide"
     },
     {
       "id": "chemlib:carbon_dioxide_bucket",
       "act": 0,
-      "change": "keep"
+      "change": "hide"
     },
     {
       "id": "chemlib:carbon_disulfide",
@@ -1543,19 +1521,17 @@
     {
       "id": "chemlib:carbon_dust",
       "act": 0,
-      "change": "keep"
+      "change": "hide"
     },
     {
       "id": "chemlib:carbon_monoxide",
       "act": 1,
-      "change": "keep",
-      "skill": "arcana",
-      "level": 5
+      "change": "hide"
     },
     {
       "id": "chemlib:carbon_monoxide_bucket",
       "act": 1,
-      "change": "keep"
+      "change": "hide"
     },
     {
       "id": "chemlib:carbonate",
@@ -1570,14 +1546,12 @@
     {
       "id": "chemlib:cellulose",
       "act": 0,
-      "change": "keep",
-      "skill": "arcana",
-      "level": 1
+      "change": "hide"
     },
     {
       "id": "chemlib:cellulose_dust",
       "act": 0,
-      "change": "keep"
+      "change": "hide"
     },
     {
       "id": "chemlib:cerium",
@@ -1722,14 +1696,12 @@
     {
       "id": "chemlib:chlorine",
       "act": 3,
-      "change": "keep",
-      "skill": "arcana",
-      "level": 15
+      "change": "hide"
     },
     {
       "id": "chemlib:chlorine_bucket",
       "act": 3,
-      "change": "keep"
+      "change": "hide"
     },
     {
       "id": "chemlib:chromium",
@@ -1774,9 +1746,7 @@
     {
       "id": "chemlib:cobalt",
       "act": 5,
-      "change": "keep",
-      "skill": "arcana",
-      "level": 30
+      "change": "hide"
     },
     {
       "id": "chemlib:cobalt_aluminate",
@@ -1801,17 +1771,17 @@
     {
       "id": "chemlib:cobalt_dust",
       "act": 5,
-      "change": "keep"
+      "change": "hide"
     },
     {
       "id": "chemlib:cobalt_ingot",
       "act": 5,
-      "change": "keep"
+      "change": "merge"
     },
     {
       "id": "chemlib:cobalt_metal_block",
       "act": 5,
-      "change": "keep"
+      "change": "merge"
     },
     {
       "id": "chemlib:cobalt_nitrate",
@@ -1826,12 +1796,12 @@
     {
       "id": "chemlib:cobalt_nugget",
       "act": 5,
-      "change": "keep"
+      "change": "merge"
     },
     {
       "id": "chemlib:cobalt_plate",
       "act": 5,
-      "change": "keep"
+      "change": "hide"
     },
     {
       "id": "chemlib:cobalt_sulfate",
@@ -1871,21 +1841,17 @@
     {
       "id": "chemlib:copper",
       "act": 0,
-      "change": "keep",
-      "skill": "arcana",
-      "level": 1
+      "change": "hide"
     },
     {
       "id": "chemlib:copper_carbonate",
       "act": 3,
-      "change": "keep",
-      "skill": "arcana",
-      "level": 15
+      "change": "hide"
     },
     {
       "id": "chemlib:copper_carbonate_dust",
       "act": 3,
-      "change": "keep"
+      "change": "hide"
     },
     {
       "id": "chemlib:copper_chloride",
@@ -2090,26 +2056,22 @@
     {
       "id": "chemlib:ethanol",
       "act": 2,
-      "change": "keep",
-      "skill": "arcana",
-      "level": 10
+      "change": "hide"
     },
     {
       "id": "chemlib:ethanol_bucket",
       "act": 2,
-      "change": "keep"
+      "change": "merge"
     },
     {
       "id": "chemlib:ethylene",
       "act": 7,
-      "change": "keep",
-      "skill": "arcana",
-      "level": 46
+      "change": "hide"
     },
     {
       "id": "chemlib:ethylene_bucket",
       "act": 7,
-      "change": "keep"
+      "change": "hide"
     },
     {
       "id": "chemlib:europium",
@@ -2264,9 +2226,7 @@
     {
       "id": "chemlib:gold",
       "act": 2,
-      "change": "keep",
-      "skill": "arcana",
-      "level": 10
+      "change": "hide"
     },
     {
       "id": "chemlib:gold_dust",
@@ -2331,14 +2291,12 @@
     {
       "id": "chemlib:helium",
       "act": 9,
-      "change": "keep",
-      "skill": "arcana",
-      "level": 65
+      "change": "hide"
     },
     {
       "id": "chemlib:helium_bucket",
       "act": 9,
-      "change": "keep"
+      "change": "hide"
     },
     {
       "id": "chemlib:helium_lamp_block",
@@ -2388,26 +2346,22 @@
     {
       "id": "chemlib:hydrochloric_acid",
       "act": 7,
-      "change": "keep",
-      "skill": "arcana",
-      "level": 46
+      "change": "hide"
     },
     {
       "id": "chemlib:hydrochloric_acid_bucket",
       "act": 7,
-      "change": "keep"
+      "change": "hide"
     },
     {
       "id": "chemlib:hydrogen",
       "act": 3,
-      "change": "keep",
-      "skill": "arcana",
-      "level": 15
+      "change": "hide"
     },
     {
       "id": "chemlib:hydrogen_bucket",
       "act": 3,
-      "change": "keep"
+      "change": "hide"
     },
     {
       "id": "chemlib:hydrogen_sulfide",
@@ -2432,9 +2386,7 @@
     {
       "id": "chemlib:hydroxylapatite",
       "act": 0,
-      "change": "keep",
-      "skill": "arcana",
-      "level": 1
+      "change": "hide"
     },
     {
       "id": "chemlib:indium",
@@ -2479,29 +2431,27 @@
     {
       "id": "chemlib:iridium",
       "act": 9,
-      "change": "keep",
-      "skill": "arcana",
-      "level": 65
+      "change": "hide"
     },
     {
       "id": "chemlib:iridium_dust",
       "act": 9,
-      "change": "keep"
+      "change": "hide"
     },
     {
       "id": "chemlib:iridium_ingot",
       "act": 9,
-      "change": "keep"
+      "change": "hide"
     },
     {
       "id": "chemlib:iridium_metal_block",
       "act": 9,
-      "change": "keep"
+      "change": "hide"
     },
     {
       "id": "chemlib:iridium_nugget",
       "act": 9,
-      "change": "keep"
+      "change": "hide"
     },
     {
       "id": "chemlib:iridium_plate",
@@ -2511,9 +2461,7 @@
     {
       "id": "chemlib:iron",
       "act": 1,
-      "change": "keep",
-      "skill": "arcana",
-      "level": 5
+      "change": "hide"
     },
     {
       "id": "chemlib:iron_carbonate",
@@ -2528,14 +2476,12 @@
     {
       "id": "chemlib:iron_disulfide",
       "act": 1,
-      "change": "keep",
-      "skill": "arcana",
-      "level": 5
+      "change": "hide"
     },
     {
       "id": "chemlib:iron_disulfide_dust",
       "act": 1,
-      "change": "keep"
+      "change": "hide"
     },
     {
       "id": "chemlib:iron_dust",
@@ -2575,14 +2521,12 @@
     {
       "id": "chemlib:iron_oxide",
       "act": 1,
-      "change": "keep",
-      "skill": "arcana",
-      "level": 5
+      "change": "hide"
     },
     {
       "id": "chemlib:iron_oxide_dust",
       "act": 1,
-      "change": "keep"
+      "change": "hide"
     },
     {
       "id": "chemlib:iron_plate",
@@ -2592,9 +2536,7 @@
     {
       "id": "chemlib:kaolinite",
       "act": 0,
-      "change": "keep",
-      "skill": "arcana",
-      "level": 1
+      "change": "hide"
     },
     {
       "id": "chemlib:keratin",
@@ -2659,9 +2601,7 @@
     {
       "id": "chemlib:lead",
       "act": 2,
-      "change": "keep",
-      "skill": "arcana",
-      "level": 10
+      "change": "hide"
     },
     {
       "id": "chemlib:lead_carbonate",
@@ -2676,7 +2616,7 @@
     {
       "id": "chemlib:lead_dust",
       "act": 2,
-      "change": "keep"
+      "change": "hide"
     },
     {
       "id": "chemlib:lead_ingot",
@@ -2736,21 +2676,17 @@
     {
       "id": "chemlib:lead_sulfide",
       "act": 2,
-      "change": "keep",
-      "skill": "arcana",
-      "level": 10
+      "change": "hide"
     },
     {
       "id": "chemlib:lead_sulfide_dust",
       "act": 2,
-      "change": "keep"
+      "change": "hide"
     },
     {
       "id": "chemlib:lithium",
       "act": 3,
-      "change": "keep",
-      "skill": "arcana",
-      "level": 15
+      "change": "hide"
     },
     {
       "id": "chemlib:lithium_carbonate",
@@ -2795,7 +2731,7 @@
     {
       "id": "chemlib:lithium_metal_block",
       "act": 3,
-      "change": "keep"
+      "change": "hide"
     },
     {
       "id": "chemlib:lithium_nitrate",
@@ -2810,7 +2746,7 @@
     {
       "id": "chemlib:lithium_nugget",
       "act": 3,
-      "change": "keep"
+      "change": "hide"
     },
     {
       "id": "chemlib:lithium_oxide",
@@ -2825,7 +2761,7 @@
     {
       "id": "chemlib:lithium_plate",
       "act": 3,
-      "change": "keep"
+      "change": "hide"
     },
     {
       "id": "chemlib:lithium_sulfate",
@@ -3050,26 +2986,22 @@
     {
       "id": "chemlib:mercury",
       "act": 2,
-      "change": "keep",
-      "skill": "arcana",
-      "level": 10
+      "change": "hide"
     },
     {
       "id": "chemlib:mercury_bucket",
       "act": 2,
-      "change": "keep"
+      "change": "hide"
     },
     {
       "id": "chemlib:mercury_sulfide",
       "act": 1,
-      "change": "keep",
-      "skill": "arcana",
-      "level": 5
+      "change": "hide"
     },
     {
       "id": "chemlib:mercury_sulfide_dust",
       "act": 1,
-      "change": "keep"
+      "change": "hide"
     },
     {
       "id": "chemlib:methane",
@@ -3179,9 +3111,7 @@
     {
       "id": "chemlib:nickel",
       "act": 7,
-      "change": "keep",
-      "skill": "arcana",
-      "level": 46
+      "change": "hide"
     },
     {
       "id": "chemlib:nickel_carbonate",
@@ -3261,14 +3191,12 @@
     {
       "id": "chemlib:nickel_sulfide",
       "act": 7,
-      "change": "keep",
-      "skill": "arcana",
-      "level": 46
+      "change": "hide"
     },
     {
       "id": "chemlib:nickel_sulfide_dust",
       "act": 7,
-      "change": "keep"
+      "change": "hide"
     },
     {
       "id": "chemlib:nihonium",
@@ -3338,14 +3266,12 @@
     {
       "id": "chemlib:nitrogen",
       "act": 7,
-      "change": "keep",
-      "skill": "arcana",
-      "level": 46
+      "change": "hide"
     },
     {
       "id": "chemlib:nitrogen_bucket",
       "act": 7,
-      "change": "keep"
+      "change": "hide"
     },
     {
       "id": "chemlib:nitrogen_dioxide",
@@ -3400,14 +3326,12 @@
     {
       "id": "chemlib:oxygen",
       "act": 3,
-      "change": "keep",
-      "skill": "arcana",
-      "level": 15
+      "change": "hide"
     },
     {
       "id": "chemlib:oxygen_bucket",
       "act": 3,
-      "change": "keep"
+      "change": "hide"
     },
     {
       "id": "chemlib:palladium",
@@ -3477,21 +3401,17 @@
     {
       "id": "chemlib:phosphorus",
       "act": 3,
-      "change": "keep",
-      "skill": "arcana",
-      "level": 15
+      "change": "hide"
     },
     {
       "id": "chemlib:phosphorus_dust",
       "act": 3,
-      "change": "keep"
+      "change": "hide"
     },
     {
       "id": "chemlib:platinum",
       "act": 8,
-      "change": "keep",
-      "skill": "arcana",
-      "level": 55
+      "change": "hide"
     },
     {
       "id": "chemlib:platinum_dust",
@@ -3516,14 +3436,12 @@
     {
       "id": "chemlib:platinum_plate",
       "act": 8,
-      "change": "keep"
+      "change": "hide"
     },
     {
       "id": "chemlib:plutonium",
       "act": 8,
-      "change": "keep",
-      "skill": "arcana",
-      "level": 55
+      "change": "hide"
     },
     {
       "id": "chemlib:polonium",
@@ -3573,21 +3491,17 @@
     {
       "id": "chemlib:potassium",
       "act": 1,
-      "change": "keep",
-      "skill": "arcana",
-      "level": 5
+      "change": "hide"
     },
     {
       "id": "chemlib:potassium_carbonate",
       "act": 1,
-      "change": "keep",
-      "skill": "arcana",
-      "level": 5
+      "change": "hide"
     },
     {
       "id": "chemlib:potassium_carbonate_dust",
       "act": 1,
-      "change": "keep"
+      "change": "hide"
     },
     {
       "id": "chemlib:potassium_chloride",
@@ -3617,7 +3531,7 @@
     {
       "id": "chemlib:potassium_dust",
       "act": 1,
-      "change": "keep"
+      "change": "hide"
     },
     {
       "id": "chemlib:potassium_ethyl_xanthate",
@@ -3632,9 +3546,7 @@
     {
       "id": "chemlib:potassium_hydroxide",
       "act": 1,
-      "change": "keep",
-      "skill": "arcana",
-      "level": 5
+      "change": "hide"
     },
     {
       "id": "chemlib:potassium_hydroxide_dust",
@@ -3644,19 +3556,17 @@
     {
       "id": "chemlib:potassium_ingot",
       "act": 1,
-      "change": "keep"
+      "change": "hide"
     },
     {
       "id": "chemlib:potassium_metal_block",
       "act": 1,
-      "change": "keep"
+      "change": "hide"
     },
     {
       "id": "chemlib:potassium_nitrate",
       "act": 1,
-      "change": "keep",
-      "skill": "arcana",
-      "level": 5
+      "change": "hide"
     },
     {
       "id": "chemlib:potassium_nitrate_dust",
@@ -3666,7 +3576,7 @@
     {
       "id": "chemlib:potassium_nugget",
       "act": 1,
-      "change": "keep"
+      "change": "hide"
     },
     {
       "id": "chemlib:potassium_oxide",
@@ -3686,7 +3596,7 @@
     {
       "id": "chemlib:potassium_plate",
       "act": 1,
-      "change": "keep"
+      "change": "hide"
     },
     {
       "id": "chemlib:potassium_sulfate",
@@ -3731,9 +3641,7 @@
     {
       "id": "chemlib:promethium",
       "act": 9,
-      "change": "keep",
-      "skill": "arcana",
-      "level": 65
+      "change": "hide"
     },
     {
       "id": "chemlib:propane",
@@ -3778,9 +3686,7 @@
     {
       "id": "chemlib:protein",
       "act": 0,
-      "change": "keep",
-      "skill": "arcana",
-      "level": 1
+      "change": "hide"
     },
     {
       "id": "chemlib:radium",
@@ -4095,33 +4001,27 @@
     {
       "id": "chemlib:silicon",
       "act": 7,
-      "change": "keep",
-      "skill": "arcana",
-      "level": 46
+      "change": "merge"
     },
     {
       "id": "chemlib:silicon_dioxide",
       "act": 0,
-      "change": "keep",
-      "skill": "arcana",
-      "level": 1
+      "change": "hide"
     },
     {
       "id": "chemlib:silicon_dust",
       "act": 7,
-      "change": "keep"
+      "change": "hide"
     },
     {
       "id": "chemlib:silver",
       "act": 2,
-      "change": "keep",
-      "skill": "arcana",
-      "level": 10
+      "change": "hide"
     },
     {
       "id": "chemlib:silver_dust",
       "act": 2,
-      "change": "keep"
+      "change": "hide"
     },
     {
       "id": "chemlib:silver_ingot",
@@ -4146,9 +4046,7 @@
     {
       "id": "chemlib:sodium",
       "act": 3,
-      "change": "keep",
-      "skill": "arcana",
-      "level": 15
+      "change": "hide"
     },
     {
       "id": "chemlib:sodium_bisulfate",
@@ -4173,9 +4071,7 @@
     {
       "id": "chemlib:sodium_chloride",
       "act": 0,
-      "change": "keep",
-      "skill": "arcana",
-      "level": 1
+      "change": "hide"
     },
     {
       "id": "chemlib:sodium_chloride_dust",
@@ -4185,29 +4081,27 @@
     {
       "id": "chemlib:sodium_dust",
       "act": 3,
-      "change": "keep"
+      "change": "hide"
     },
     {
       "id": "chemlib:sodium_hydroxide",
       "act": 3,
-      "change": "keep",
-      "skill": "arcana",
-      "level": 15
+      "change": "hide"
     },
     {
       "id": "chemlib:sodium_hydroxide_dust",
       "act": 3,
-      "change": "keep"
+      "change": "hide"
     },
     {
       "id": "chemlib:sodium_ingot",
       "act": 3,
-      "change": "keep"
+      "change": "hide"
     },
     {
       "id": "chemlib:sodium_metal_block",
       "act": 3,
-      "change": "keep"
+      "change": "hide"
     },
     {
       "id": "chemlib:sodium_nitrate",
@@ -4222,7 +4116,7 @@
     {
       "id": "chemlib:sodium_nugget",
       "act": 3,
-      "change": "keep"
+      "change": "hide"
     },
     {
       "id": "chemlib:sodium_oxide",
@@ -4237,7 +4131,7 @@
     {
       "id": "chemlib:sodium_plate",
       "act": 3,
-      "change": "keep"
+      "change": "hide"
     },
     {
       "id": "chemlib:sodium_sulfate",
@@ -4252,14 +4146,12 @@
     {
       "id": "chemlib:starch",
       "act": 0,
-      "change": "keep",
-      "skill": "arcana",
-      "level": 1
+      "change": "hide"
     },
     {
       "id": "chemlib:starch_dust",
       "act": 0,
-      "change": "keep"
+      "change": "hide"
     },
     {
       "id": "chemlib:strontium",
@@ -4354,33 +4246,27 @@
     {
       "id": "chemlib:sucrose",
       "act": 0,
-      "change": "keep",
-      "skill": "arcana",
-      "level": 1
+      "change": "hide"
     },
     {
       "id": "chemlib:sucrose_dust",
       "act": 0,
-      "change": "keep"
+      "change": "hide"
     },
     {
       "id": "chemlib:sulfur",
       "act": 1,
-      "change": "keep",
-      "skill": "arcana",
-      "level": 5
+      "change": "hide"
     },
     {
       "id": "chemlib:sulfur_dioxide",
       "act": 1,
-      "change": "keep",
-      "skill": "arcana",
-      "level": 5
+      "change": "hide"
     },
     {
       "id": "chemlib:sulfur_dioxide_bucket",
       "act": 1,
-      "change": "keep"
+      "change": "hide"
     },
     {
       "id": "chemlib:sulfur_dust",
@@ -4400,14 +4286,12 @@
     {
       "id": "chemlib:sulfuric_acid",
       "act": 3,
-      "change": "keep",
-      "skill": "arcana",
-      "level": 15
+      "change": "hide"
     },
     {
       "id": "chemlib:sulfuric_acid_bucket",
       "act": 3,
-      "change": "keep"
+      "change": "merge"
     },
     {
       "id": "chemlib:tantalum",
@@ -4582,14 +4466,12 @@
     {
       "id": "chemlib:tin",
       "act": 1,
-      "change": "keep",
-      "skill": "arcana",
-      "level": 5
+      "change": "hide"
     },
     {
       "id": "chemlib:tin_dust",
       "act": 1,
-      "change": "keep"
+      "change": "hide"
     },
     {
       "id": "chemlib:tin_ingot",
@@ -4609,9 +4491,7 @@
     {
       "id": "chemlib:tin_oxide",
       "act": 1,
-      "change": "keep",
-      "skill": "arcana",
-      "level": 5
+      "change": "hide"
     },
     {
       "id": "chemlib:tin_oxide_dust",
@@ -4635,29 +4515,27 @@
     },
     {
       "id": "chemlib:titanium",
-      "act": 8,
-      "change": "keep",
-      "skill": "arcana",
-      "level": 65
+      "act": 9,
+      "change": "hide"
     },
     {
       "id": "chemlib:titanium_dust",
-      "act": 8,
-      "change": "keep"
+      "act": 9,
+      "change": "hide"
     },
     {
       "id": "chemlib:titanium_ingot",
-      "act": 8,
+      "act": 9,
       "change": "keep"
     },
     {
       "id": "chemlib:titanium_metal_block",
-      "act": 8,
+      "act": 9,
       "change": "keep"
     },
     {
       "id": "chemlib:titanium_nugget",
-      "act": 8,
+      "act": 9,
       "change": "keep"
     },
     {
@@ -4667,32 +4545,28 @@
     },
     {
       "id": "chemlib:titanium_plate",
-      "act": 8,
+      "act": 9,
       "change": "keep"
     },
     {
       "id": "chemlib:triglyceride",
       "act": 0,
-      "change": "keep",
-      "skill": "arcana",
-      "level": 1
+      "change": "hide"
     },
     {
       "id": "chemlib:triglyceride_dust",
       "act": 0,
-      "change": "keep"
+      "change": "hide"
     },
     {
       "id": "chemlib:tungsten",
       "act": 9,
-      "change": "keep",
-      "skill": "arcana",
-      "level": 65
+      "change": "hide"
     },
     {
       "id": "chemlib:tungsten_dust",
       "act": 9,
-      "change": "keep"
+      "change": "hide"
     },
     {
       "id": "chemlib:tungsten_ingot",
@@ -4712,14 +4586,12 @@
     {
       "id": "chemlib:tungsten_plate",
       "act": 9,
-      "change": "keep"
+      "change": "hide"
     },
     {
       "id": "chemlib:uranium",
       "act": 8,
-      "change": "keep",
-      "skill": "arcana",
-      "level": 55
+      "change": "hide"
     },
     {
       "id": "chemlib:uranium_dust",
@@ -4789,9 +4661,7 @@
     {
       "id": "chemlib:water",
       "act": 0,
-      "change": "keep",
-      "skill": "arcana",
-      "level": 1
+      "change": "hide"
     },
     {
       "id": "chemlib:xenon",
@@ -4871,9 +4741,7 @@
     {
       "id": "chemlib:zinc",
       "act": 1,
-      "change": "keep",
-      "skill": "arcana",
-      "level": 5
+      "change": "hide"
     },
     {
       "id": "chemlib:zinc_carbonate",
@@ -4888,7 +4756,7 @@
     {
       "id": "chemlib:zinc_dust",
       "act": 1,
-      "change": "keep"
+      "change": "hide"
     },
     {
       "id": "chemlib:zinc_hydroxide",
@@ -4953,14 +4821,12 @@
     {
       "id": "chemlib:zinc_sulfide",
       "act": 1,
-      "change": "keep",
-      "skill": "arcana",
-      "level": 5
+      "change": "hide"
     },
     {
       "id": "chemlib:zinc_sulfide_dust",
       "act": 1,
-      "change": "keep"
+      "change": "hide"
     },
     {
       "id": "chemlib:zirconium",
@@ -7546,10 +7412,8 @@
     },
     {
       "id": "tfmg:cinderblock",
-      "act": 4,
-      "change": "keep",
-      "skill": "construction",
-      "level": 22
+      "act": -1,
+      "change": "cut"
     },
     {
       "id": "tfmg:cinderflour_block",
@@ -7560,10 +7424,8 @@
     },
     {
       "id": "tfmg:cinderflourblock",
-      "act": 4,
-      "change": "keep",
-      "skill": "construction",
-      "level": 22
+      "act": -1,
+      "change": "cut"
     },
     {
       "id": "tfmg:circuit_board",
@@ -8997,45 +8859,33 @@
     },
     {
       "id": "tfmg:liquid_black_concrete",
-      "act": 1,
-      "change": "keep",
-      "skill": "construction",
-      "level": 5
+      "act": -1,
+      "change": "cut"
     },
     {
       "id": "tfmg:liquid_black_concrete_bucket",
-      "act": 1,
-      "change": "keep",
-      "skill": "construction",
-      "level": 5
+      "act": -1,
+      "change": "cut"
     },
     {
       "id": "tfmg:liquid_blue_concrete",
-      "act": 1,
-      "change": "keep",
-      "skill": "construction",
-      "level": 5
+      "act": -1,
+      "change": "cut"
     },
     {
       "id": "tfmg:liquid_blue_concrete_bucket",
-      "act": 1,
-      "change": "keep",
-      "skill": "construction",
-      "level": 5
+      "act": -1,
+      "change": "cut"
     },
     {
       "id": "tfmg:liquid_brown_concrete",
-      "act": 1,
-      "change": "keep",
-      "skill": "construction",
-      "level": 5
+      "act": -1,
+      "change": "cut"
     },
     {
       "id": "tfmg:liquid_brown_concrete_bucket",
-      "act": 1,
-      "change": "keep",
-      "skill": "construction",
-      "level": 5
+      "act": -1,
+      "change": "cut"
     },
     {
       "id": "tfmg:liquid_concrete",
@@ -9053,157 +8903,113 @@
     },
     {
       "id": "tfmg:liquid_cyan_concrete",
-      "act": 1,
-      "change": "keep",
-      "skill": "construction",
-      "level": 5
+      "act": -1,
+      "change": "cut"
     },
     {
       "id": "tfmg:liquid_cyan_concrete_bucket",
-      "act": 1,
-      "change": "keep",
-      "skill": "construction",
-      "level": 5
+      "act": -1,
+      "change": "cut"
     },
     {
       "id": "tfmg:liquid_gray_concrete",
-      "act": 1,
-      "change": "keep",
-      "skill": "construction",
-      "level": 5
+      "act": -1,
+      "change": "cut"
     },
     {
       "id": "tfmg:liquid_gray_concrete_bucket",
-      "act": 1,
-      "change": "keep",
-      "skill": "construction",
-      "level": 5
+      "act": -1,
+      "change": "cut"
     },
     {
       "id": "tfmg:liquid_green_concrete",
-      "act": 1,
-      "change": "keep",
-      "skill": "construction",
-      "level": 5
+      "act": -1,
+      "change": "cut"
     },
     {
       "id": "tfmg:liquid_green_concrete_bucket",
-      "act": 1,
-      "change": "keep",
-      "skill": "construction",
-      "level": 5
+      "act": -1,
+      "change": "cut"
     },
     {
       "id": "tfmg:liquid_light_blue_concrete",
-      "act": 1,
-      "change": "keep",
-      "skill": "construction",
-      "level": 5
+      "act": -1,
+      "change": "cut"
     },
     {
       "id": "tfmg:liquid_light_blue_concrete_bucket",
-      "act": 1,
-      "change": "keep",
-      "skill": "construction",
-      "level": 5
+      "act": -1,
+      "change": "cut"
     },
     {
       "id": "tfmg:liquid_light_gray_concrete",
-      "act": 1,
-      "change": "keep",
-      "skill": "construction",
-      "level": 5
+      "act": -1,
+      "change": "cut"
     },
     {
       "id": "tfmg:liquid_light_gray_concrete_bucket",
-      "act": 1,
-      "change": "keep",
-      "skill": "construction",
-      "level": 5
+      "act": -1,
+      "change": "cut"
     },
     {
       "id": "tfmg:liquid_lime_concrete",
-      "act": 1,
-      "change": "keep",
-      "skill": "construction",
-      "level": 5
+      "act": -1,
+      "change": "cut"
     },
     {
       "id": "tfmg:liquid_lime_concrete_bucket",
-      "act": 1,
-      "change": "keep",
-      "skill": "construction",
-      "level": 5
+      "act": -1,
+      "change": "cut"
     },
     {
       "id": "tfmg:liquid_magenta_concrete",
-      "act": 1,
-      "change": "keep",
-      "skill": "construction",
-      "level": 5
+      "act": -1,
+      "change": "cut"
     },
     {
       "id": "tfmg:liquid_magenta_concrete_bucket",
-      "act": 1,
-      "change": "keep",
-      "skill": "construction",
-      "level": 5
+      "act": -1,
+      "change": "cut"
     },
     {
       "id": "tfmg:liquid_orange_concrete",
-      "act": 1,
-      "change": "keep",
-      "skill": "construction",
-      "level": 5
+      "act": -1,
+      "change": "cut"
     },
     {
       "id": "tfmg:liquid_orange_concrete_bucket",
-      "act": 1,
-      "change": "keep",
-      "skill": "construction",
-      "level": 5
+      "act": -1,
+      "change": "cut"
     },
     {
       "id": "tfmg:liquid_pink_concrete",
-      "act": 1,
-      "change": "keep",
-      "skill": "construction",
-      "level": 5
+      "act": -1,
+      "change": "cut"
     },
     {
       "id": "tfmg:liquid_pink_concrete_bucket",
-      "act": 1,
-      "change": "keep",
-      "skill": "construction",
-      "level": 5
+      "act": -1,
+      "change": "cut"
     },
     {
       "id": "tfmg:liquid_purple_concrete",
-      "act": 1,
-      "change": "keep",
-      "skill": "construction",
-      "level": 5
+      "act": -1,
+      "change": "cut"
     },
     {
       "id": "tfmg:liquid_purple_concrete_bucket",
-      "act": 1,
-      "change": "keep",
-      "skill": "construction",
-      "level": 5
+      "act": -1,
+      "change": "cut"
     },
     {
       "id": "tfmg:liquid_red_concrete",
-      "act": 1,
-      "change": "keep",
-      "skill": "construction",
-      "level": 5
+      "act": -1,
+      "change": "cut"
     },
     {
       "id": "tfmg:liquid_red_concrete_bucket",
-      "act": 1,
-      "change": "keep",
-      "skill": "construction",
-      "level": 5
+      "act": -1,
+      "change": "cut"
     },
     {
       "id": "tfmg:liquid_silicon",
@@ -9217,31 +9023,23 @@
     },
     {
       "id": "tfmg:liquid_white_concrete",
-      "act": 1,
-      "change": "keep",
-      "skill": "construction",
-      "level": 5
+      "act": -1,
+      "change": "cut"
     },
     {
       "id": "tfmg:liquid_white_concrete_bucket",
-      "act": 1,
-      "change": "keep",
-      "skill": "construction",
-      "level": 5
+      "act": -1,
+      "change": "cut"
     },
     {
       "id": "tfmg:liquid_yellow_concrete",
-      "act": 1,
-      "change": "keep",
-      "skill": "construction",
-      "level": 5
+      "act": -1,
+      "change": "cut"
     },
     {
       "id": "tfmg:liquid_yellow_concrete_bucket",
-      "act": 1,
-      "change": "keep",
-      "skill": "construction",
-      "level": 5
+      "act": -1,
+      "change": "cut"
     },
     {
       "id": "tfmg:lithium_blade",

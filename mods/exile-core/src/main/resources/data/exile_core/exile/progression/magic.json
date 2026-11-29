@@ -518,10 +518,7 @@
     {
       "id": "irons_spellbooks:book_stack",
       "act": 0,
-      "change": "keep",
-      "skill": "construction",
-      "level": 1,
-      "station": "exile:workbench"
+      "change": "merge"
     },
     {
       "id": "irons_spellbooks:boreal_blade",
@@ -572,7 +569,7 @@
     {
       "id": "irons_spellbooks:cinder_essence",
       "act": 4,
-      "change": "keep"
+      "change": "merge"
     },
     {
       "id": "irons_spellbooks:cinderous_soul_rune",
@@ -1112,10 +1109,7 @@
     {
       "id": "irons_spellbooks:firefly_jar",
       "act": 1,
-      "change": "keep",
-      "skill": "construction",
-      "level": 5,
-      "station": "exile:workbench"
+      "change": "merge"
     },
     {
       "id": "irons_spellbooks:fireward_ring",
@@ -1298,13 +1292,13 @@
     },
     {
       "id": "irons_spellbooks:ice_venom_vial",
-      "act": 2,
-      "change": "hook"
+      "act": -1,
+      "change": "cut"
     },
     {
       "id": "irons_spellbooks:icy_fang",
-      "act": 2,
-      "change": "keep"
+      "act": -1,
+      "change": "cut"
     },
     {
       "id": "irons_spellbooks:illusioner_spell_book",
@@ -1557,10 +1551,7 @@
     {
       "id": "irons_spellbooks:pedestal",
       "act": 0,
-      "change": "keep",
-      "skill": "construction",
-      "level": 1,
-      "station": "exile:masonry_table"
+      "change": "merge"
     },
     {
       "id": "irons_spellbooks:permafrost_shard",

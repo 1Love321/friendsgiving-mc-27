@@ -160,7 +160,7 @@ for ns, d in data.items():
 print(stats)
 
 # ---- 4. worldgen and tags
-for p in ["create_new_age/neoforge/biome_modifier/magnetite_block",
+for p in ["create_new_age/neoforge/biome_modifier/magnetite_block", "create_new_age/neoforge/biome_modifier/thorium_ore",
           "create_better_motors/neoforge/biome_modifier/deepslate_reggarfonite_ore_biome_modifier",
           "create_stats/neoforge/biome_modifier/blueberry_bush_patch", "create_stats/neoforge/biome_modifier/cinnamon_shrub_patch",
           "create_stats/neoforge/biome_modifier/strawberry_patch", "create_stats/neoforge/biome_modifier/vanilla_bean_patch"]:

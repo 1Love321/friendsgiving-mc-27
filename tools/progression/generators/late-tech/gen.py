@@ -147,11 +147,33 @@ row(O, "oritech:*", 7, "Engineering 46; nickel (Act 7) and the Oritech machine c
     station="exile:engineering_bench", skill="engineering", level=46, mechanism="datapack",
     notes="Default for Oritech: the multiblock and FE tier opens at Act 7. Every machine needs nickel (motor, magnetic coil), so nickel's Act 7 placement gates the tier. Specific rows follow.")
 
+# wave 3 (consolidation): change, act, replaced_by, notes
+W3 = {
+    "biosteel_ingot": ("merge", "#c:ingots/steel (alloyed:steel_ingot)", "Wave 3: one steel. Biosteel (iron + biopolymer) did steel's job; its one kept use, the bio generator, takes #c:ingots/steel."),
+    "biosteel_block": ("merge", "#c:storage_blocks/steel", "Wave 3: one steel."),
+    "biosteel_dust": ("merge", "#c:dusts/steel", "Wave 3: one steel."),
+    "still_molten_biosteel_block": ("cut", "#c:ingots/steel", "Wave 3: molten biosteel only fed the cut Productive Metalworks compat."),
+    "still_molten_biosteel_bucket": ("cut", "#c:ingots/steel", "Wave 3."),
+    "biomass": ("merge", "createbiomass:biomass_powder", "Wave 3: one biomass (create-power: Create: Biomass). Oritech's grinder and pulverizer biomass recipes are off; its recipes that took #c:fuels/bio take biomass powder."),
+    "biomass_block": ("cut", "createaddition:biomass_pellet_block", "Wave 3: one biomass storage block (create-power keeps CA's pallet for bio-pellets)."),
+    "solid_biofuel": ("merge", "createbiomass:bio_pellet", "Wave 3: one solid biofuel (create-power: THE solid biofuel is the bio-pellet). The bio generator and the biopolymer centrifuge take the pellet."),
+    "packed_wheat": ("cut", "minecraft:hay_block", "Wave 3: a second wheat bale; it only fed the cut biomass routes."),
+    "steam_engine_block": ("cut", "create:steam_engine", "Wave 3: one steam engine. Create's boiler and steam engine with the Crafts & Additions alternator turn steam into power from Act 2."),
+    "steam_boiler_addon": ("cut", "create:steam_engine (Create's boiler)", "Wave 3: made Oritech generators boil water for the cut steam engine."),
+    "wrench": ("cut", "create:wrench", "Wave 3: one wrench. Oritech's is a pipe wrench and its pipes are cut."),
+    "ceiling_light": ("merge", "light_bulb_addon_create_crafts_and__addions:ceiling_light", "Wave 3 (create-power's request): plain decor (steel and glowstone, no power, no function); Advanced Electricity's ceiling light is the pack's industrial ceiling light."),
+    "ceiling_light_hanging": ("merge", "light_bulb_addon_create_crafts_and__addions:ceiling_light", "Wave 3: the hanging form of the merged ceiling light (chain plus light)."),
+    "small_uranium_dust": ("cut", "#c:dusts/uranium (ChemLib)", "Wave 3: after the redstone-to-uranium recipes were cut it only round-tripped with uranium dust (nine to one and back)."),
+}
 for i in oids:
     p = i.split(":", 1)[1]
     nm = name_of(ORI, i)
     a = ori_act(p)
-    if p in GEAR:
+    if p in W3:
+        ch, rb, nt = W3[p]
+        kind = "fluid" if p.startswith("still_") else "block" if i in ORI["blocks"] else "item"
+        row(O, i, "-" if ch == "cut" else a, "none" if ch == "cut" else "Act material", ch, nm, kind, mechanism="datapack", replaced_by=rb, notes=nt)
+    elif p in GEAR:
         row(O, i, "-", "none", "cut", nm, "item", mechanism="datapack", replaced_by="tconstruct (Tinkers gear); flight is Exile Tinkers' wings",
             notes="Gear rule (audit 2026-11-28: powered gear cut). Asks gear for a drill-head and jetpack-module modifier.")
     elif p in AUG:
@@ -222,6 +244,10 @@ for i in oids:
     elif p.startswith("still_biofuel"):
         row(O, i, "-", "none", "cut", nm, "fluid", mechanism="datapack", replaced_by="createdieselgenerators:biodiesel",
             notes="Wave 2, create-power: Oritech's centrifuge biofuel line is cut (centrifuge/fluid/biofuel, refinery/biodiesel); biodiesel is Diesel's. Solid biofuel stays (bio generator, biopolymer).")
+    elif p.startswith("still_sulfuric_acid"):
+        row(O, i, 7, "Made by its Oritech machine", "hook", nm, "fluid", station="oritech:refinery_block", skill="engineering", level=46,
+            mechanism="datapack", replaced_by="chemlib:sulfuric_acid_bucket (ChemLib's acid, hook 13)",
+            notes="Wave 3: one sulfuric acid, ChemLib's. Oritech's leach already takes #c:sulfuric_acid; the refinery's outputs move to ChemLib's fluid once its id is verified, then this is cut.")
     elif p.startswith("still_oil") or p == "still_oil_bucket":
         row(O, i, 7, "Oil springs; pumped with Oritech's pump", "keep", nm, "fluid", station="oritech:pump_block",
             mechanism="none", notes="Crude oil, Act 7: finite wells (materials). Oil springs keep generating.")
@@ -253,7 +279,7 @@ row(O, "mechanic:oritech:ore_chain", 7, "Engineering 46", "hook", "Oritech ore c
 row(O, "mechanic:oritech:reactor", 8, "Engineering 55; uranium (Act 8)", "hook", "Fission reactor and radiation", "mechanic",
     station="oritech:reactor_controller", skill="engineering", level=55, mechanism="fork",
     replaced_by="Exile Core radiation hazard (Tinkers lead lining protects)",
-    notes="Materials: UF6 enrichment, coolant loop, spent fuel to plutonium and waste in lead casks, meltdown kept (safeMode stays false). Radiation needs Core's hazard system.")
+    notes="Ian's ruling (wave 3): Oritech's uranium reactor is the pack's one reactor; New Age's thorium reactor is cut (create-power). Materials: UF6 enrichment, coolant loop, spent fuel to plutonium and waste in lead casks, meltdown kept (safeMode stays false). Radiation needs Core's hazard system.")
 row(O, "mechanic:oritech:particle_accelerator_portals", 8, "none", "config", "Accelerator lights portals", "mechanic", mechanism="config",
     notes="Collisions that light Nether and End portals are switched off (speed thresholds set unreachable): the Descent is the only way into the Nether and the stronghold the way to the End.")
 row(O, "mechanic:oritech:augments", "-", "none", "cut", "Player augments", "mechanic", mechanism="datapack",
@@ -268,6 +294,27 @@ row(O, "mechanic:oritech:pollution", 7, "none", "hook", "Generators and processo
 row(O, "mechanic:oritech:netherite_foundry", 7, "none", "hook", "Netherite in the foundry", "mechanic", mechanism="fork",
     replaced_by="the one netherite recipe (4 scrap + 4 gold) in Tinkers' foundry",
     notes="Oritech's foundry made netherite from 1 gold + 1 scrap; removed. The fork adds ingredient counts so the foundry can run 4 + 4.")
+for _rid, _nm, _ch, _rb, _nt in [
+    ("recipe:oritech:grinder/biobasic", "Biomatter to biomass (grinder)", "cut", "createbiomass:milling/biomass_from_sources", "Wave 3: one biomass route (Create: Biomass, Act 1)."),
+    ("recipe:oritech:pulverizer/biobasic", "Biomatter to biomass (pulverizer)", "cut", "createbiomass:milling/biomass_from_sources", "Wave 3."),
+    ("recipe:oritech:grinder/hay_block", "Hay to biomass (grinder)", "cut", "createbiomass:milling/biomass_from_sources", "Wave 3."),
+    ("recipe:oritech:pulverizer/hay_block", "Hay to biomass (pulverizer)", "cut", "createbiomass:milling/biomass_from_sources", "Wave 3."),
+    ("recipe:oritech:pulverizer/recycle/biomass", "Recycling to biomass", "cut", "createbiomass:milling/biomass_from_sources", "Wave 3."),
+    ("recipe:oritech:assembler/solidbiofuel", "Solid biofuel in the assembler", "cut", "createbiomass:bio_pellet (Create compactor)", "Wave 3: one solid biofuel."),
+    ("recipe:oritech:centrifuge/fluid/biopolymer_bioblock", "Biopolymer from a biomass block", "cut", "recipe:oritech:centrifuge/fluid/biopolymer_biomass", "Wave 3: one biopolymer recipe, from the bio-pellet."),
+    ("recipe:oritech:foundry/alloy/biosteel", "Biosteel in the foundry", "cut", "#c:ingots/steel", "Wave 3: one steel."),
+    ("recipe:oritech:steamgen/steameng", "Steam engine fuel", "cut", "create:steam_engine", "Wave 3."),
+    ("recipe:oritech:uranium_dustblock", "Nine small uranium dusts to one", "cut", "#c:dusts/uranium", "Wave 3: small uranium dust cut."),
+]:
+    row(O, _rid, "-", "none", _ch, _nm, "recipe", mechanism="datapack", replaced_by=_rb, notes=_nt)
+row(O, "recipe:oritech:centrifuge/fluid/biopolymer_biomass", 7, "Engineering 46", "recipe", "Biopolymer from bio-pellets", "recipe",
+    station="oritech:centrifuge_block", skill="engineering", level=46, mechanism="datapack",
+    notes="Wave 3: takes createbiomass:bio_pellet; the bio generator burns pellets, biomass powder and biopolymer. Biopolymer keeps the weed killer.")
+row(O, "recipe:oritech:centrifuge/fluid/clumpacid/*", 7, "Engineering 46", "recipe", "Acid leach", "recipe", station="oritech:centrifuge_block",
+    skill="engineering", level=46, mechanism="datapack",
+    notes="Wave 3: takes #c:sulfuric_acid instead of Oritech's own acid, so ChemLib's acid (Act 3) works once materials tags its fluid. Hook 13 retargets the outputs.")
+row(O, "recipe:oritech:centrifuge/compat/ae2/endericcompound", 7, "Engineering 46", "recipe", "Enderic compound from ender dust", "recipe",
+    station="oritech:centrifuge_block", mechanism="datapack", notes="Wave 3 (storage): takes #c:dusts/ender_pearl; AE2's ender dust merges into Garnished's crushed ender pearl.")
 row(O, "loot:minecraft:blocks/jungle_leaves", 0, "none", "keep", "Jungle leaves (bananas)", "loot", mechanism="none",
     notes="Oritech replaces vanilla's table; request to vanilla to merge (keep saplings and sticks, add oritech:banana).")
 
@@ -278,6 +325,7 @@ for r in ROWS:
     if r["mod"] == O and r["change"] in ("cut",) and not r["item"].startswith(("mechanic:", "loot:")):
         CUT_ITEMS.add(r["item"])
 CUT_ITEMS |= {"oritech:raw_silicon", "oritech:fluxite", "oritech:fluxite_block"}
+CUT_ITEMS |= {"oritech:" + k for k in W3}
 ORI_EXTRA_OFF = {"oritech:silicon_from_smelting_raw_silicon"}
 ORI_OFF_IDS = [
     # by-hand alloys: the one recipe is the foundry (or the materials family's mixing for steel and electrum)
@@ -308,6 +356,9 @@ ORI_OFF_IDS = [
     # wave 2, create-power (R1): Diesel's engine is the one combustion engine; biodiesel is Diesel's
     "crafting/fuelgen", "centrifuge/fluid/biofuel", "refinery/biodiesel",
     *[k.split(":", 1)[1] for k in ORI["recipes"] if k.startswith("oritech:fuelgen/")],
+    # wave 3: the steam engine's fuel, the wheat bale's uses, the second biopolymer route from a block
+    "steamgen/steameng", "biogen/packedwheat", "centrifuge/fluid/biopolymer", "centrifuge/fluid/biopolymer_bioblock",
+    "uranium_dustblock",
 ]
 for k in ORI_OFF_IDS:
     ORI_OFF.add("oritech:" + k)
@@ -328,7 +379,12 @@ SUBS = {"oritech:fluxite": {"tag": "c:gems/fluix"}, "oritech:fluxite_block": {"t
         "create:zinc_ingot": {"tag": "c:ingots/zinc"},
         # wave 2: vanilla cuts the crafter, gear cuts vanilla tools
         "minecraft:crafter": {"item": "minecraft:crafting_table"}, "minecraft:iron_sword": {"tag": "c:ingots/steel"},
-        "minecraft:iron_axe": {"tag": "c:ingots/steel"}, "minecraft:diamond_pickaxe": {"tag": "c:gems/diamond"}}
+        "minecraft:iron_axe": {"tag": "c:ingots/steel"}, "minecraft:diamond_pickaxe": {"tag": "c:gems/diamond"},
+        # wave 3: one steel, one solid biofuel; storage merged AE2's ender dust into Garnished's crushed ender pearl
+        "oritech:biosteel_ingot": {"tag": "c:ingots/steel"}, "oritech:solid_biofuel": {"item": "createbiomass:bio_pellet"},
+        "ae2:ender_dust": {"tag": "c:dusts/ender_pearl"}}
+TAG_SUBS = {"c:fuels/bio": {"item": "createbiomass:biomass_powder"}}
+FLUID_SUBS = {"oritech:still_sulfuric_acid": "#c:sulfuric_acid"}
 
 def sub_ings(o):
     if isinstance(o, dict):
@@ -337,11 +393,20 @@ def sub_ings(o):
             if "count" in o:
                 n["count"] = o["count"]
             return n, True
+        if set(o) <= {"tag", "count"} and o.get("tag") in TAG_SUBS:
+            n = dict(TAG_SUBS[o["tag"]])
+            if "count" in o:
+                n["count"] = o["count"]
+            return n, True
         ch = False
         out = {}
         for k, v in o.items():
-            if k in ("result", "results"):
+            if k in ("result", "results", "fluidOutputs"):
                 out[k] = v
+                continue
+            if k == "fluidInput" and isinstance(v, dict) and v.get("fluid") in FLUID_SUBS:
+                out[k] = dict(v, fluid=FLUID_SUBS[v["fluid"]])
+                ch = True
                 continue
             nv, c = sub_ings(v)
             out[k] = nv
@@ -467,6 +532,9 @@ C_CUT = {
     "nickel_dust": "#c:dusts/nickel (ChemLib)", "nickel_plate": "#c:plates/nickel", "silicon": "#c:silicon (AE2)",
     "pentlandite": "#c:raw_materials/nickel (oritech:raw_nickel)", "pentlandite_ore": "oritech:nickel_ore",
     "deepslate_pentlandite_ore": "oritech:deepslate_nickel_ore",
+    # wave 3 folds: crafting-table parts used once, by another crafting-table recipe
+    "security_chip": "celestech:chip_bank (folded: its recipe takes the basic circuit directly)",
+    "security_core": "celestech:security_console (folded: its recipe takes the basic circuit directly)",
 }
 C_MERGE = {"steel_ingot", "steel_plate", "nickel_ingot", "nickel_dust", "nickel_plate", "silicon", "pentlandite",
            "coal_dust", "copper_dust", "iron_dust", "gold_dust", "diamond_dust", "lapis_dust", "quartz_dust", "netherite_scrap_dust",
@@ -490,7 +558,19 @@ for i in cids:
     p = i.split(":", 1)[1]
     nm = name_of(CEL, i)
     a = 9 if any(t in p for t in ACT9_C) else 8
-    if p in C_CUT and p not in C_MERGE:
+    if p == "wrench":
+        row(C, i, 8, "Act tool", "merge", nm, "item", mechanism="datapack", replaced_by="create:wrench",
+            notes="Wave 3 (create-core's request): one wrench. The content index shows no job Create's can't do (no recipe uses it, no tag, no tooltip); its recipe is off. Hook 14: if the fork finds CelesTech code that reads its own wrench, make it accept #c:tools/wrench.")
+    elif p == "iridium_plate":
+        row(C, i, 9, "Engineering 65; star matter (the stellar tier)", "keep", nm, "item", skill="engineering", level=65, mechanism="none",
+            notes="Wave 3, kept: a different job. It is rolled from CelesTech's iridium alloy, not the element; ChemLib's iridium plate is the element. It should leave #c:plates/iridium (request to materials).")
+    elif p == "superconductor":
+        row(C, i, 9, "Engineering 65; star matter (the stellar tier)", "keep", nm, "item", skill="engineering", level=65, mechanism="none",
+            notes="Wave 3, kept: a crafting part of the stellar tier; oritech:superconductor is an energy cable block.")
+    elif p == "foundry_core":
+        row(C, i, 9, "Engineering 65; star matter (the stellar tier)", "keep", nm, "block", skill="engineering", level=65, mechanism="none",
+            notes="Wave 3, kept: the stellar foundry's core (stellar alloys, Act 9); Oritech's foundry reduces ores and alloys Act 7 metals.")
+    elif p in C_CUT and p not in C_MERGE:
         row(C, i, "-", "none", "cut", nm, "block" if i in CEL["blocks"] else "item", mechanism="datapack", replaced_by=C_CUT[p],
             notes={"kinetic_transducer": "Crafts and Additions is the one rotation-FE bridge.", "advanced_kinetic_transducer": "Crafts and Additions is the one rotation-FE bridge."}.get(p,
                    "One-mod rule: the job is already done by " + C_CUT[p] + "."))
@@ -590,6 +670,9 @@ for k, r in CEL["recipes"].items():
         C_OFF.add(k)
     if any("implante_bolsillo_implantado" in x for x in res):
         C_OFF.add(k)
+# wave 3: the structure assembler had two recipes (crafting table and fabricator); the crafting one is the bootstrap
+C_OFF.add("celestech:fabricador/ensamblador_estructuras")
+C_OFF.add("celestech:mesa/llave_inglesa")   # wave 3: celestech:wrench merges into create:wrench
 # keep ilmenite and spodumene to dust: they have no other crusher yet (rule 9)
 for keep in ("celestech:triturador/polvo_ilmenita", "celestech:triturador/polvo_ilmenita_de_mena", "celestech:triturador/polvo_litio",
              "celestech:triturador/polvo_litio_de_mena"):
@@ -614,6 +697,9 @@ def add_platinum(rid):
                 break
         else:
             raise SystemExit("no key to swap in " + rid)
+        for k, v in list(keys.items()):
+            if v.get("item") in ("celestech:security_chip", "celestech:security_core"):
+                keys[k] = {"item": "celestech:basic_circuit"}
     put(rid, r)
 for rid in ("celestech:mesa/ensamblador_fabricador", "celestech:mesa/nucleo_cargador_estructuras", "celestech:mesa/horno_arco",
             "celestech:mesa/triturador", "celestech:mesa/compresor", "celestech:mesa/electrolizador", "celestech:mesa/mesa_implantes",
@@ -621,6 +707,12 @@ for rid in ("celestech:mesa/ensamblador_fabricador", "celestech:mesa/nucleo_carg
             "celestech:mesa/banco_chips"):
     if rid in CEL["recipes"]:
         add_platinum(rid)
+_sc = copy.deepcopy(CEL["recipes"]["celestech:mesa/consola_seguridad"])
+_sc["key"]["N"] = {"item": "celestech:basic_circuit"}
+put("celestech:mesa/consola_seguridad", _sc)
+row(C, "recipe:celestech:fabricador/ensamblador_estructuras", "-", "none", "cut", "Structure assembler in the fabricator", "recipe",
+    mechanism="datapack", replaced_by="recipe:celestech:mesa/ensamblador_fabricador",
+    notes="Wave 3: one recipe per item; the crafting-table recipe (with platinum) is the bootstrap.")
 row(C, "recipe:celestech:mesa/*", 8, "Engineering 55; platinum", "gate", "CelesTech entry recipes", "recipe", mechanism="datapack",
     notes="Structure assembler, structure loader, arc furnace, resonant pulverizer, rolling mill, PEM electrolyzer, implant table, tracking antenna, chip bank and neural visor each take a platinum ingot in place of one iron, steel or copper input.")
 

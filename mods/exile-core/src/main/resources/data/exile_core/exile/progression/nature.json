@@ -310,9 +310,7 @@
     {
       "id": "complicated_bees:honeyed_frame",
       "act": 2,
-      "change": "keep",
-      "skill": "farming",
-      "level": 10
+      "change": "merge"
     },
     {
       "id": "complicated_bees:honeyed_hanging_sign",
@@ -347,7 +345,7 @@
     {
       "id": "complicated_bees:honeyed_stick",
       "act": 2,
-      "change": "keep"
+      "change": "merge"
     },
     {
       "id": "complicated_bees:honeyed_trapdoor",
@@ -500,8 +498,8 @@
     },
     {
       "id": "complicated_bees:pearl_shard",
-      "act": 8,
-      "change": "keep"
+      "act": -1,
+      "change": "cut"
     },
     {
       "id": "complicated_bees:pollen",
@@ -561,7 +559,7 @@
     {
       "id": "complicated_bees:silky_upgrade",
       "act": 2,
-      "change": "keep",
+      "change": "recipe",
       "skill": "farming",
       "level": 15
     },
@@ -600,7 +598,7 @@
     {
       "id": "complicated_bees:soothing_frame",
       "act": 2,
-      "change": "keep",
+      "change": "recipe",
       "skill": "farming",
       "level": 15
     },
@@ -685,9 +683,7 @@
     {
       "id": "complicated_bees:waxed_frame",
       "act": 2,
-      "change": "keep",
-      "skill": "farming",
-      "level": 10
+      "change": "merge"
     },
     {
       "id": "complicated_bees:waxed_stick",
@@ -717,11 +713,8 @@
     },
     {
       "id": "complicated_bees:woven_mesh",
-      "act": 2,
-      "change": "keep",
-      "skill": "tailoring",
-      "level": 10,
-      "station": "exile:loom"
+      "act": -1,
+      "change": "cut"
     },
     {
       "id": "dtquark:ancient_branch",

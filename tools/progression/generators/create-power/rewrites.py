@@ -46,29 +46,7 @@ hp = {"type": "minecraft:crafting_shaped", "category": "misc",
       "pattern": ["NTN", "TCT"], "result": {"id": "create_new_age:heat_pipe", "count": 4}}
 REWRITES["create_new_age:shaped/heat_pipe"] = hp
 REWRITES["create_new_age:shaped/heat_pipe_mirrored"] = dict(hp, pattern=["TCT", "NTN"])
-REWRITES["create_new_age:crushing/radioactive_thorium"] = {
-    "type": "create:crushing", "processing_time": 400, "ingredients": [I("create_new_age:thorium")],
-    "results": [{"id": "create_new_age:radioactive_thorium", "chance": 0.1}, {"id": "minecraft:iron_nugget", "chance": 0.7}]}
-REWRITES["create_new_age:sequenced_assembly/nuclear_fuel"] = {
-    "type": "create:sequenced_assembly", "ingredient": I("create_new_age:radioactive_thorium"), "loops": 1,
-    "transitional_item": {"id": "create_new_age:incomplete_fuel"},
-    "sequence": [
-        {"type": "create:pressing", "ingredients": [I("create_new_age:incomplete_fuel")], "results": [{"id": "create_new_age:incomplete_fuel"}]},
-        {"type": "create:deploying", "ingredients": [I("create_new_age:incomplete_fuel"), T("c:plates/lead")], "results": [{"id": "create_new_age:incomplete_fuel"}]},
-        {"type": "create:pressing", "ingredients": [I("create_new_age:incomplete_fuel")], "results": [{"id": "create_new_age:incomplete_fuel"}]}],
-    "results": [{"id": "create_new_age:nuclear_fuel"}]}
-REWRITES["create_new_age:sequenced_assembly/reactor_casing"] = {
-    "type": "create:sequenced_assembly", "ingredient": I("minecraft:bricks"), "loops": 1,
-    "transitional_item": {"id": "create_new_age:incomplete_reactor_casing"},
-    "sequence": [
-        {"type": "create:deploying", "ingredients": [I("create_new_age:incomplete_reactor_casing"), T("c:plates/lead")], "results": [{"id": "create_new_age:incomplete_reactor_casing"}]},
-        {"type": "create:deploying", "ingredients": [I("create_new_age:incomplete_reactor_casing"), T("c:ingots/platinum")], "results": [{"id": "create_new_age:incomplete_reactor_casing"}]},
-        {"type": "create:pressing", "ingredients": [I("create_new_age:incomplete_reactor_casing")], "results": [{"id": "create_new_age:incomplete_reactor_casing"}]}],
-    "results": [{"id": "create_new_age:reactor_casing", "count": 4}]}
-REWRITES["create_new_age:mechanical_crafting/reactor_rod"] = {
-    "type": "create:mechanical_crafting", "category": "misc", "accept_mirrored": True,
-    "key": {"C": I("create_new_age:reactor_casing"), "F": I("create_new_age:nuclear_fuel"), "G": I("create_new_age:reactor_glass"), "P": T("c:plates/platinum")},
-    "pattern": ["CPPPC", " GFG ", " GFG ", "CPPPC"], "result": {"id": "create_new_age:reactor_rod", "count": 2}}
+# New Age's thorium reactor, fuel and ore are cut (Ian 2026-11-29: Oritech's uranium reactor is the one fission reactor).
 
 # --- Diesel Generators
 REWRITES["createdieselgenerators:crafting/engine_piston"] = {
@@ -126,3 +104,12 @@ REWRITES["createdieselgenerators:mixing/asphalt_block"] = {
 EXTRA["createaddition:crafting/straw_to_farmersdelight_straw"] = {
     "type": "minecraft:crafting_shapeless", "category": "misc",
     "ingredients": [I("createaddition:straw")], "result": {"id": "farmersdelight:straw", "count": 1}}
+
+# --- Wave 3 consolidation: 1:1 conversions so old stock becomes the survivor
+def _conv(src, dst):
+    return {"type": "minecraft:crafting_shapeless", "ingredients": [I(src)], "result": {"id": dst, "count": 1}}
+EXTRA["createaddition:crafting/zinc_sheet_to_chemlib_zinc_plate"] = _conv("createaddition:zinc_sheet", "chemlib:zinc_plate")
+for _it, _sv in CATWALKS.items():
+    EXTRA[f"{AE}:crafting/{_it}_to_createdeco"] = _conv(f"{AE}:{_it}", _sv)
+EXTRA[f"{AE}:crafting/steel_door_to_alloyed"] = _conv(f"{AE}:steel_door", "alloyed:steel_door")
+EXTRA[f"{AE}:crafting/steel_hatch_to_alloyed"] = _conv(f"{AE}:steel_hatch", "alloyed:steel_trapdoor")

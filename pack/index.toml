@@ -175,16 +175,6 @@ hash = "2aa588c0760e81c40fae4df29e14643ddb19d40474bf177206a8f687e70b953e"
 metafile = true
 
 [[files]]
-file = "mods/create-broken-bad-fabric.pw.toml"
-hash = "5117f179779ec5be73a5d36dc5055e1aaafe97672e9b39d39b46b0d433cc27aa"
-metafile = true
-
-[[files]]
-file = "mods/create-broken-bad.pw.toml"
-hash = "b18b484b7a60734512875062c377f86a86e8317e35b39ecdab99ca7b68946680"
-metafile = true
-
-[[files]]
 file = "mods/create-cafe.pw.toml"
 hash = "b79238bd1e524932445f1eadbb6d4944a0890189f8ffc9499662db98c14aac63"
 metafile = true
@@ -302,11 +292,6 @@ metafile = true
 [[files]]
 file = "mods/create-let-the-adventure-begin.pw.toml"
 hash = "3335da2dab4b7ce03ed925ca3c4237bc2a6b2b410109c14b1b1b5a3fef1221b9"
-metafile = true
-
-[[files]]
-file = "mods/create-mad-lab.pw.toml"
-hash = "a476a3bb6e5f90347ca8d0dc6bc6645db3420f56c25522aa5fd5bf1b46f0f137"
 metafile = true
 
 [[files]]

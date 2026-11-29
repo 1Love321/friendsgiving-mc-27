@@ -37,8 +37,8 @@
     },
     {
       "id": "twilightforest:alpha_yeti_fur",
-      "act": 6,
-      "change": "keep"
+      "act": -1,
+      "change": "cut"
     },
     {
       "id": "twilightforest:alpha_yeti_spawn_egg",
@@ -182,13 +182,13 @@
     },
     {
       "id": "twilightforest:arctic_fur",
-      "act": 6,
-      "change": "keep"
+      "act": -1,
+      "change": "cut"
     },
     {
       "id": "twilightforest:arctic_fur_block",
-      "act": 6,
-      "change": "keep"
+      "act": -1,
+      "change": "cut"
     },
     {
       "id": "twilightforest:arctic_helmet",
@@ -656,10 +656,7 @@
     {
       "id": "twilightforest:canopy_chest",
       "act": 4,
-      "change": "keep",
-      "skill": "construction",
-      "level": 22,
-      "station": "exile:carpentry_bench"
+      "change": "merge"
     },
     {
       "id": "twilightforest:canopy_chest_boat",
@@ -784,10 +781,7 @@
     {
       "id": "twilightforest:canopy_trapped_chest",
       "act": 4,
-      "change": "keep",
-      "skill": "construction",
-      "level": 22,
-      "station": "exile:carpentry_bench"
+      "change": "merge"
     },
     {
       "id": "twilightforest:canopy_wall_hanging_sign",
@@ -1168,11 +1162,8 @@
     },
     {
       "id": "twilightforest:dark_chest",
-      "act": 5,
-      "change": "keep",
-      "skill": "construction",
-      "level": 30,
-      "station": "exile:carpentry_bench"
+      "act": 4,
+      "change": "merge"
     },
     {
       "id": "twilightforest:dark_chest_boat",
@@ -1309,11 +1300,8 @@
     },
     {
       "id": "twilightforest:dark_trapped_chest",
-      "act": 5,
-      "change": "keep",
-      "skill": "construction",
-      "level": 30,
-      "station": "exile:carpentry_bench"
+      "act": 4,
+      "change": "merge"
     },
     {
       "id": "twilightforest:dark_wall_hanging_sign",
@@ -1835,8 +1823,7 @@
     {
       "id": "twilightforest:gelatinous_maze_slime_drop",
       "act": 5,
-      "change": "keep",
-      "station": "minecraft:stonecutter"
+      "change": "merge"
     },
     {
       "id": "twilightforest:gelatinous_slime_drop",
@@ -2204,26 +2191,22 @@
     {
       "id": "twilightforest:hollow_mangrove_log",
       "act": 4,
-      "change": "keep",
-      "station": "minecraft:stonecutter"
+      "change": "merge"
     },
     {
       "id": "twilightforest:hollow_mangrove_log_climbable",
       "act": 4,
-      "change": "keep",
-      "station": "minecraft:stonecutter"
+      "change": "merge"
     },
     {
       "id": "twilightforest:hollow_mangrove_log_horizontal",
       "act": 4,
-      "change": "keep",
-      "station": "minecraft:stonecutter"
+      "change": "merge"
     },
     {
       "id": "twilightforest:hollow_mangrove_log_vertical",
       "act": 4,
-      "change": "keep",
-      "station": "minecraft:stonecutter"
+      "change": "merge"
     },
     {
       "id": "twilightforest:hollow_mining_log",
@@ -3259,194 +3242,122 @@
     {
       "id": "twilightforest:mangrove_banister",
       "act": 4,
-      "change": "keep",
-      "skill": "construction",
-      "level": 22,
-      "station": "exile:carpentry_bench"
+      "change": "merge"
     },
     {
       "id": "twilightforest:mangrove_boat",
       "act": 4,
-      "change": "keep",
-      "skill": "construction",
-      "level": 22,
-      "station": "exile:carpentry_bench"
+      "change": "merge"
     },
     {
       "id": "twilightforest:mangrove_button",
       "act": 4,
-      "change": "keep",
-      "skill": "construction",
-      "level": 22,
-      "station": "exile:carpentry_bench"
+      "change": "merge"
     },
     {
       "id": "twilightforest:mangrove_chest",
       "act": 4,
-      "change": "keep",
-      "skill": "construction",
-      "level": 22,
-      "station": "exile:carpentry_bench"
+      "change": "merge"
     },
     {
       "id": "twilightforest:mangrove_chest_boat",
       "act": 4,
-      "change": "keep",
-      "skill": "construction",
-      "level": 22,
-      "station": "exile:carpentry_bench"
+      "change": "merge"
     },
     {
       "id": "twilightforest:mangrove_door",
       "act": 4,
-      "change": "keep",
-      "skill": "construction",
-      "level": 22,
-      "station": "exile:carpentry_bench"
+      "change": "merge"
     },
     {
       "id": "twilightforest:mangrove_drying_rack",
       "act": 4,
-      "change": "keep",
-      "skill": "construction",
-      "level": 22,
-      "station": "exile:carpentry_bench"
+      "change": "merge"
     },
     {
       "id": "twilightforest:mangrove_fence",
       "act": 4,
-      "change": "keep",
-      "skill": "construction",
-      "level": 22,
-      "station": "exile:carpentry_bench"
+      "change": "merge"
     },
     {
       "id": "twilightforest:mangrove_fence_gate",
       "act": 4,
-      "change": "keep",
-      "skill": "construction",
-      "level": 22,
-      "station": "exile:carpentry_bench"
+      "change": "merge"
     },
     {
       "id": "twilightforest:mangrove_hanging_sign",
       "act": 4,
-      "change": "keep",
-      "skill": "construction",
-      "level": 22,
-      "station": "exile:carpentry_bench"
+      "change": "merge"
     },
     {
       "id": "twilightforest:mangrove_leaves",
       "act": 4,
-      "change": "keep",
-      "skill": "construction",
-      "level": 22,
-      "station": "exile:carpentry_bench"
+      "change": "merge"
     },
     {
       "id": "twilightforest:mangrove_log",
       "act": 4,
-      "change": "keep",
-      "skill": "construction",
-      "level": 22,
-      "station": "exile:carpentry_bench"
+      "change": "merge"
     },
     {
       "id": "twilightforest:mangrove_planks",
       "act": 4,
-      "change": "keep",
-      "skill": "construction",
-      "level": 22,
-      "station": "exile:carpentry_bench"
+      "change": "merge"
     },
     {
       "id": "twilightforest:mangrove_pressure_plate",
       "act": 4,
-      "change": "keep",
-      "skill": "construction",
-      "level": 22,
-      "station": "exile:carpentry_bench"
+      "change": "merge"
     },
     {
       "id": "twilightforest:mangrove_root",
       "act": 4,
-      "change": "keep",
-      "skill": "construction",
-      "level": 22,
-      "station": "exile:carpentry_bench"
+      "change": "merge"
     },
     {
       "id": "twilightforest:mangrove_sapling",
       "act": 4,
-      "change": "keep",
-      "skill": "construction",
-      "level": 22,
-      "station": "exile:carpentry_bench"
+      "change": "merge"
     },
     {
       "id": "twilightforest:mangrove_sign",
       "act": 4,
-      "change": "keep",
-      "skill": "construction",
-      "level": 22,
-      "station": "exile:carpentry_bench"
+      "change": "merge"
     },
     {
       "id": "twilightforest:mangrove_slab",
       "act": 4,
-      "change": "keep",
-      "skill": "construction",
-      "level": 22,
-      "station": "exile:carpentry_bench"
+      "change": "merge"
     },
     {
       "id": "twilightforest:mangrove_stairs",
       "act": 4,
-      "change": "keep",
-      "skill": "construction",
-      "level": 22,
-      "station": "exile:carpentry_bench"
+      "change": "merge"
     },
     {
       "id": "twilightforest:mangrove_trapdoor",
       "act": 4,
-      "change": "keep",
-      "skill": "construction",
-      "level": 22,
-      "station": "exile:carpentry_bench"
+      "change": "merge"
     },
     {
       "id": "twilightforest:mangrove_trapped_chest",
       "act": 4,
-      "change": "keep",
-      "skill": "construction",
-      "level": 22,
-      "station": "exile:carpentry_bench"
+      "change": "merge"
     },
     {
       "id": "twilightforest:mangrove_wall_hanging_sign",
       "act": 4,
-      "change": "keep",
-      "skill": "construction",
-      "level": 22,
-      "station": "exile:carpentry_bench"
+      "change": "merge"
     },
     {
       "id": "twilightforest:mangrove_wall_sign",
       "act": 4,
-      "change": "keep",
-      "skill": "construction",
-      "level": 22,
-      "station": "exile:carpentry_bench"
+      "change": "merge"
     },
     {
       "id": "twilightforest:mangrove_wood",
       "act": 4,
-      "change": "keep",
-      "skill": "construction",
-      "level": 22,
-      "station": "exile:carpentry_bench"
+      "change": "merge"
     },
     {
       "id": "twilightforest:mason_jar",
@@ -3476,14 +3387,12 @@
     {
       "id": "twilightforest:maze_slime_ball",
       "act": 5,
-      "change": "keep",
-      "station": "minecraft:stonecutter"
+      "change": "merge"
     },
     {
       "id": "twilightforest:maze_slime_block",
       "act": 5,
-      "change": "keep",
-      "station": "minecraft:stonecutter"
+      "change": "merge"
     },
     {
       "id": "twilightforest:maze_slime_spawn_egg",
@@ -3568,10 +3477,7 @@
     {
       "id": "twilightforest:mining_chest",
       "act": 4,
-      "change": "keep",
-      "skill": "construction",
-      "level": 22,
-      "station": "exile:carpentry_bench"
+      "change": "merge"
     },
     {
       "id": "twilightforest:mining_chest_boat",
@@ -3701,10 +3607,7 @@
     {
       "id": "twilightforest:mining_trapped_chest",
       "act": 4,
-      "change": "keep",
-      "skill": "construction",
-      "level": 22,
-      "station": "exile:carpentry_bench"
+      "change": "merge"
     },
     {
       "id": "twilightforest:mining_wall_hanging_sign",
@@ -4460,7 +4363,7 @@
     {
       "id": "twilightforest:potted_mangrove_sapling",
       "act": 4,
-      "change": "keep"
+      "change": "merge"
     },
     {
       "id": "twilightforest:potted_mayapple",
@@ -4825,10 +4728,7 @@
     {
       "id": "twilightforest:sorting_chest",
       "act": 4,
-      "change": "keep",
-      "skill": "construction",
-      "level": 22,
-      "station": "exile:carpentry_bench"
+      "change": "merge"
     },
     {
       "id": "twilightforest:sorting_chest_boat",
@@ -4958,10 +4858,7 @@
     {
       "id": "twilightforest:sorting_trapped_chest",
       "act": 4,
-      "change": "keep",
-      "skill": "construction",
-      "level": 22,
-      "station": "exile:carpentry_bench"
+      "change": "merge"
     },
     {
       "id": "twilightforest:sorting_wall_hanging_sign",
@@ -5326,12 +5223,12 @@
     {
       "id": "twilightforest:stripped_mangrove_log",
       "act": 4,
-      "change": "keep"
+      "change": "merge"
     },
     {
       "id": "twilightforest:stripped_mangrove_wood",
       "act": 4,
-      "change": "keep"
+      "change": "merge"
     },
     {
       "id": "twilightforest:stripped_mining_log",
@@ -5386,7 +5283,7 @@
     {
       "id": "twilightforest:stronghold_shield",
       "act": 5,
-      "change": "keep"
+      "change": "hide"
     },
     {
       "id": "twilightforest:swarm_spider_spawn_egg",
@@ -5403,11 +5300,8 @@
     },
     {
       "id": "twilightforest:tannin",
-      "act": 4,
-      "change": "keep",
-      "skill": "tailoring",
-      "level": 22,
-      "station": "exile:loom"
+      "act": -1,
+      "change": "cut"
     },
     {
       "id": "twilightforest:template_skull_candle",
@@ -5486,10 +5380,7 @@
     {
       "id": "twilightforest:time_chest",
       "act": 4,
-      "change": "keep",
-      "skill": "construction",
-      "level": 22,
-      "station": "exile:carpentry_bench"
+      "change": "merge"
     },
     {
       "id": "twilightforest:time_chest_boat",
@@ -5619,10 +5510,7 @@
     {
       "id": "twilightforest:time_trapped_chest",
       "act": 4,
-      "change": "keep",
-      "skill": "construction",
-      "level": 22,
-      "station": "exile:carpentry_bench"
+      "change": "merge"
     },
     {
       "id": "twilightforest:time_wall_hanging_sign",
@@ -5714,10 +5602,7 @@
     {
       "id": "twilightforest:transformation_chest",
       "act": 4,
-      "change": "keep",
-      "skill": "construction",
-      "level": 22,
-      "station": "exile:carpentry_bench"
+      "change": "merge"
     },
     {
       "id": "twilightforest:transformation_chest_boat",
@@ -5852,10 +5737,7 @@
     {
       "id": "twilightforest:transformation_trapped_chest",
       "act": 4,
-      "change": "keep",
-      "skill": "construction",
-      "level": 22,
-      "station": "exile:carpentry_bench"
+      "change": "merge"
     },
     {
       "id": "twilightforest:transformation_wall_hanging_sign",
@@ -5932,7 +5814,7 @@
     {
       "id": "twilightforest:treated_leather",
       "act": 4,
-      "change": "keep",
+      "change": "recipe",
       "skill": "tailoring",
       "level": 22,
       "station": "exile:loom"
@@ -6037,10 +5919,7 @@
     {
       "id": "twilightforest:twilight_oak_chest",
       "act": 4,
-      "change": "keep",
-      "skill": "construction",
-      "level": 22,
-      "station": "exile:carpentry_bench"
+      "change": "merge"
     },
     {
       "id": "twilightforest:twilight_oak_chest_boat",
@@ -6165,10 +6044,7 @@
     {
       "id": "twilightforest:twilight_oak_trapped_chest",
       "act": 4,
-      "change": "keep",
-      "skill": "construction",
-      "level": 22,
-      "station": "exile:carpentry_bench"
+      "change": "merge"
     },
     {
       "id": "twilightforest:twilight_oak_wall_hanging_sign",

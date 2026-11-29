@@ -27,6 +27,8 @@
 	"Variant Chests" = false
 	# Quark's stone lamps duplicate Supplementaries' lamp set (stone, deepslate, blackstone, end stone): one lamp family.
 	"Celebratory Lamps" = false
+	# Framed glass (plain and 16 colours, blocks and panes): Create's framed glass and Create: Framed's stained set are the ones (wave 3).
+	"Framed Glass" = false
 
 	[building.compressed_blocks]
 		# Farmer's Delight's carrot, potato and beetroot crates are the ones (food family); Quark keeps only the crates FD lacks.

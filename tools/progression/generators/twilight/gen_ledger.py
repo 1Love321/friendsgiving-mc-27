@@ -50,19 +50,37 @@ R(T + "*_drying_rack", 0, "keep", gate="Logs and string at the carpentry bench",
   notes="THE drying rack (design: Act 0 camp station); jerky, dried kelp, mud to clay. Asks create-core to switch off petrolpark's drying_rack feature (one rack)")
 R(T + "*_banister", 0, "keep", gate="Planks at the carpentry bench", kind="block", station="exile:carpentry_bench", skill="construction", notes="Decor railing for every wood")
 R(T + "hollow_*", 0, "keep", gate="Stonecutter on a log (vanilla woods from Act 0)", kind="block", station="minecraft:stonecutter", notes="Climbable hollow logs for every vanilla and TF wood")
-WOODS = [("twilight_oak", 4, "Twilight oak"), ("canopy", 4, "Canopy"), ("mangrove", 4, "TF mangrove"), ("dark", 5, "Darkwood"),
+WOODS = [("twilight_oak", 4, "Twilight oak"), ("canopy", 4, "Canopy"), ("dark", 5, "Darkwood"),
          ("time", 4, "Timewood"), ("transformation", 4, "Transwood"), ("mining", 4, "Minewood"), ("sorting", 4, "Sortwood")]
 for w, act, nm in WOODS:
     R(T + w + "_*", act, "keep", gate=("Felled in the Twilight Forest; pieces at the carpentry bench" if act == 4 else
                                       "Darkwood grows only in the dark forest (Act 5 zone); pieces at the carpentry bench"),
       kind="block", station="exile:carpentry_bench", skill="construction", nm=nm + " wood set",
-      notes=f"{nm}: log, wood, stripped, planks, stairs, slab, fence, gate, door, trapdoor, plate, button, sign, hanging sign, chest, trapped chest, boat, chest boat, banister, drying rack, leaves, sapling. Every Compat fills the rest (family notes list gaps)")
+      notes=f"{nm}: log, wood, stripped, planks, stairs, slab, fence, gate, door, trapdoor, plate, button, sign, hanging sign, boat, chest boat, banister, drying rack, leaves, sapling. Every Compat fills the rest (family notes list gaps)")
     R(T + "stripped_" + w + "_*", act, "keep", gate="Strip the log", kind="block", nm=nm + " stripped log and wood")
     R(T + "hollow_" + w + "_log*", act, "keep", gate="Stonecutter on the log", kind="block", station="minecraft:stonecutter", nm=nm + " hollow log")
 for vw, q in (("acacia_log", "acacia_log"), ("birch_log", "birch_log"), ("cherry_log", "cherry_log"), ("crimson_stem", "crimson_stem"), ("dark_oak_log", "dark_oak_log"),
               ("jungle_log", "jungle_log"), ("vangrove_log", "mangrove_log"), ("oak_log", "oak_log"), ("spruce_log", "spruce_log"), ("warped_stem", "warped_stem")):
     R(T + "hollow_" + vw + "*", 0, "hide", gate="Not offered (Quark's hollow log is the one for vanilla woods)", kind="block", rep="quark:hollow_" + q,
       notes="One hollow log per vanilla wood (quark request, wave 2): stonecutting recipe removed, hidden; still placed by TF structures")
+# wave 3: TF mangrove merges into vanilla mangrove (vanilla's request; vanilla first). TF swamp trees still generate with the TF look; they drop the vanilla ids
+MANG = {"mangrove_sapling": "minecraft:mangrove_propagule", "potted_mangrove_sapling": "minecraft:potted_mangrove_propagule", "mangrove_root": "minecraft:mangrove_roots",
+        "mangrove_chest": "minecraft:chest", "mangrove_trapped_chest": "minecraft:trapped_chest", "mangrove_banister": "twilightforest:vangrove_banister",
+        "mangrove_drying_rack": "twilightforest:vangrove_drying_rack", "stripped_mangrove_log": "minecraft:stripped_mangrove_log",
+        "stripped_mangrove_wood": "minecraft:stripped_mangrove_wood"}
+for _p in ("log", "wood", "planks", "stairs", "slab", "fence", "fence_gate", "door", "trapdoor", "pressure_plate", "button", "sign", "wall_sign", "hanging_sign",
+           "wall_hanging_sign", "boat", "chest_boat", "leaves"):
+    MANG["mangrove_" + _p] = "minecraft:mangrove_" + _p
+for _h in ("hollow_mangrove_log", "hollow_mangrove_log_vertical", "hollow_mangrove_log_horizontal", "hollow_mangrove_log_climbable"):
+    MANG[_h] = "quark:hollow_mangrove_log"
+for i, r in sorted(MANG.items()):
+    R(T + i, 4, "merge", gate="Merged", kind="item" if "boat" in i else "block", rep=r,
+      notes="Wave 3: TF mangrove set merged into vanilla mangrove (same name, same job; vanilla first). Recipes off; the block drops the vanilla id")
+# wave 3: one chest and one trapped chest (storage/quark ruling: chests hold items, one look)
+for w in ("twilight_oak", "canopy", "dark", "time", "transformation", "mining", "sorting"):
+    for c, v in (("chest", "minecraft:chest"), ("trapped_chest", "minecraft:trapped_chest")):
+        R(T + f"{w}_{c}", 4, "merge", gate="Merged", kind="block", rep=v,
+          notes="Wave 3: TF wood chests merged into the vanilla chest (Quark's variant chests are cut the same way). Recipes off; the block drops the vanilla chest. FramedBlocks' framed chest gives a chest a look")
 R(T + "darkwood_sapling", 5, "keep", kind="block", notes="Dark forest")
 R(T + "hardened_dark_leaves", 5, "keep", kind="block", notes="Dark forest canopy roof")
 R(T + "dark_oak_banister", 0, "keep", gate="Planks at the carpentry bench", kind="block", station="exile:carpentry_bench", skill="construction", notes="Vanilla dark oak")
@@ -71,6 +89,7 @@ R(T + "canopy_bookshelf", 4, "keep", kind="block", station="exile:carpentry_benc
 R(T + "rainbow_oak_*", 4, "keep", kind="block", notes="Rainbow oak leaves and sapling (no own wood)")
 R(T + "hollow_oak_sapling", 4, "keep", kind="block", notes="Grows a hollow giant tree")
 R(T + "potted_*", 4, "keep", kind="block", notes="Potted TF plants")
+R(T + "potted_mangrove_sapling", 4, "merge", gate="Merged", kind="block", rep="minecraft:potted_mangrove_propagule", notes="Wave 3: TF mangrove merged; drops a flower pot and a mangrove propagule")
 
 # magic trees: machines in tree form
 R(T + "time_log_core", 4, "config", kind="block", gate="Grown in a magic tree (saplings from TF tree caches)",
@@ -89,14 +108,19 @@ for g in ("bold_stone_pillar", "terrorcotta_*", "twisted_stone*"):
     R(T + g, 0, "keep", gate="Stonecutter on stone", kind="block", station="minecraft:stonecutter", nm="TF stone decor", notes="Cut from vanilla stone")
 for g in ("*mazestone*", "maze_slime*", "gelatinous_maze_slime_drop", "maze_wafer"):
     R(T + g, 5, "keep", kind="block", station="minecraft:stonecutter", nm="Labyrinth blocks and drops")
+for i, r in (("maze_slime_ball", "minecraft:slime_ball"), ("maze_slime_block", "minecraft:slime_block"), ("gelatinous_maze_slime_drop", "twilightforest:gelatinous_slime_drop")):
+    R(T + i, 5, "merge", gate="Merged", kind="item", rep=r,
+      notes="Wave 3: a second slime ball (already #c:slime_balls). Maze slimes drop slime balls; block, drying and its three alternate vanilla recipes (lead, sticky piston, magma cream) off; water walk modifier takes #c:slime_balls")
 for g in ("underbrick*", "cracked_underbrick", "mossy_underbrick", "stronghold_shield", "trophy_pedestal", "armor_shard*"):
     R(T + g, 5, "keep", kind="block", nm="Knight stronghold")
+R(T + "stronghold_shield", 5, "hide", kind="block",
+  notes="Wave 3 (vanilla's ask): not a shield but the stronghold's unbreakable wall cover; no recipe, drops nothing. Structure-only, hidden. Nothing to merge into the Tinkers shield")
 for g in ("towerwood*", "*_towerwood", "carminite*", "reactor_debris", "fake_diamond", "fake_gold", "built_block", "antibuilt_block",
           "vanishing_block", "reappearing_block", "*vanishing_block", "ghast_trap", "tower_key", "borer_essence", "experiment_115",
           "antibuilder", "encased_smoker", "encased_fire_jet"):
     R(T + g, 6, "keep", kind="block", nm="Dark Tower")
 R(T + "fire_jet", 5, "keep", kind="block", notes="Fire swamp vents")
-R(T + "smoker", 4, "keep", kind="block", notes="Swamp smoker vent")
+R(T + "smoker", 4, "keep", kind="block", notes="Swamp smoker vent. Kept (wave 3): different job from minecraft:smoker (a particle vent, the encased smoker's part), only the name matches")
 for g in ("aurora_*", "auroralized_glass"):
     R(T + g, 6, "keep", kind="block", nm="Aurora Palace")
 for g in ("*castle_brick*", "castle_roof_tile", "*_castle_door", "*_castle_rune_brick", "*_force_field", "*deadrock*", "cinder_*", "*thorns", "thorn_leaves",
@@ -129,8 +153,9 @@ for g, n in (("raw_meef", "Minotaur drop (Labyrinth)"), ("cooked_meef", "Minotau
              ("meef_stroganoff", "Minoshroom drop; eating it is progress_labyrinth (opens the fire swamp)"), ("hydra_chop", "Hydra drop")):
     R(T + g, 5, "keep", kind="item", station="exile:kitchen", skill="cooking", notes=n)
 R(T + "gelatinous_slime_drop", 0, "keep", gate="Slime ball on a drying rack", kind="item")
-R(T + "tannin", 4, "keep", kind="item", station="exile:loom", skill="tailoring", notes="Tanning agent from TF oak")
-R(T + "treated_leather", 4, "keep", kind="item", station="exile:loom", skill="tailoring", notes="Leather plus tannin")
+R(T + "tannin", "-", "cut", kind="item", rep="twilightforest:treated_leather", notes="Wave 3 fold: a one-use crafting step. Its ingredients go straight into treated leather; out of camp loot")
+R(T + "treated_leather", 4, "recipe", kind="item", station="exile:loom", skill="tailoring",
+  notes="Wave 3: water bottle, twilight oak sapling, root strand, twilight oak leaves and #c:leathers in one craft (tannin folded). Drying it to tanned leather stays (a new verb)")
 R(T + "tanned_leather", 4, "keep", kind="item", station="twilightforest:oak_drying_rack", skill="tailoring", notes="Treated leather dried; feeds only the traveller's gear (hook)")
 
 # oreberries: an infinite ore source
@@ -154,11 +179,11 @@ R(T + "*crumble_horn", 4, "keep", kind="item", notes="Questing Ram reward; crumb
 R(T + "pocket_watch", 4, "keep", kind="item", notes="Hollow hill loot (function unverified)")
 R(T + "moon_dial*", 4, "keep", kind="block", notes="Moon-phase clock; graveyard loot")
 R(T + "magic_painting", 4, "keep", kind="item")
-R(T + "firefly*", 4, "keep", kind="block", notes="Bugs: light; jars")
+R(T + "firefly*", 4, "keep", kind="block", notes="Bugs: light; jars. Wave 3: irons_spellbooks:firefly_jar merges into twilightforest:firefly_jar (magic's row)")
 R(T + "cicada*", 4, "keep", kind="block")
 R(T + "mason_jar", 4, "recipe", kind="block", station="exile:workbench", skill="construction", notes="Glass input moved to #c:glass_blocks/colorless")
 R(T + "iron_ladder", 1, "keep", gate="Iron bars and nuggets at the workbench", kind="block", station="exile:workbench", skill="construction",
-  notes="Quark also has an iron ladder: quark family decides which stays")
+  notes="The one iron ladder: quark:iron_ladder is cut into it (quark). Wave 3: createdeco:iron_ladder asked of decor to merge into it")
 R(T + "rope", "-", "cut", kind="block", rep="supplementaries:rope", notes="Second rope; Supplementaries' rope is the pack's. Recipe removed")
 R(T + "carminite_builder", 6, "keep", kind="block", station="exile:engineering_bench", skill="engineering", notes="Builds temporary bridge blocks; no pack twin")
 R(T + "vanishing_block", 6, "keep", kind="block", station="exile:engineering_bench", skill="engineering", notes="Redstone-triggered vanishing door blocks")
@@ -169,7 +194,7 @@ R(T + "carminite", 6, "keep", gate="Borer essence, redstone and a ghast tear (Da
 R(T + "ice_bomb", 6, "keep", kind="item", notes="Thrown freezing bomb (a consumable, not gear); Alpha Yeti drop")
 R(T + "*_skull_candle", 4, "keep", kind="block", notes="Skull candles (Lich tower decor)")
 R(T + "ominous_*", 4, "keep", kind="block", notes="Ominous candles and fire (Lich tower)")
-R(T + "music_disc_*", 4, "keep", kind="item", notes="TF loot discs")
+R(T + "music_disc_*", 4, "keep", kind="item", notes="TF loot discs. Kept (wave 3): each disc is a different song, not a duplicate")
 R(T + "*keepsake_casket", "-", "cut", kind="block", rep="gravestone:gravestone", notes="Death casket of the Charm of Keeping; the gravestone mod is the one death-items system")
 R(T + "skull_chest", 4, "hide", kind="block", notes="Casket internals")
 R(T + "sinister_spawner", 4, "hide", kind="block", notes="Structure spawner")
@@ -182,7 +207,7 @@ R(T + "greater_*", "-", "cut", kind="item", rep="exile_core:flask", notes="TF po
 R(T + "uncrafting_table", "-", "cut", kind="block", rep="create:crushing_wheel",
   notes="Menu recycler paid in vanilla XP (rules 4, 8); recycling is Create crushing and Tinkers part recycling. disableUncraftingTable=true; out of loot")
 R(T + "ore_magnet*", "-", "cut", kind="item", rep="create:mechanical_drill", notes="Pulls ore veins to the player from range: effortless mining. Out of hollow hill loot")
-HOOKMAP = "Ledger drawn map (Exile Core #19)"
+HOOKMAP = "Ledger drawn map (Exile Core #19)"  # wave 3 chains (focus -> map, maze map -> ore map): kept as hooks; cut with the maps when the Ledger map lands
 R(T + "magic_map", 4, "hook", kind="item", rep=HOOKMAP, notes="Maps are one system, the Ledger's drawn map. Stays until it lands; then cut, and the focus becomes a map ingredient")
 R(T + "filled_magic_map", 4, "hook", kind="item", rep=HOOKMAP)
 R(T + "magic_map_focus", 4, "hook", kind="item", station="exile:survey_desk", skill="exploration", rep=HOOKMAP, notes="Raven feather, torchberries, glowstone")
@@ -199,8 +224,8 @@ for t in ("travellers_belt", "travellers_boots", "travellers_gloves", "traveller
 
 # ------------------------------------------------------------ gear (rule 6)
 for mat, rep in (("ironwood", "tconstruct:ironwood material"), ("steeleaf", "tconstruct:steeleaf material"), ("knightmetal", "tconstruct:knightmetal material"),
-                 ("fiery", "tconstruct:fiery material"), ("arctic", "Tinkers armor with a fur lining modifier"), ("yeti", "Tinkers armor with a fur lining modifier"),
-                 ("phantom", "Tinkers armor"), ("naga", "Tinkers armor (naga scale modifier asked of gear)")):
+                 ("fiery", "tconstruct:fiery material"), ("arctic", "Tinkers armor"), ("yeti", "Tinkers armor"),
+                 ("phantom", "Tinkers armor"), ("naga", "Tinkers armor (naga scale as a trim)")):
     # precise globs: check_holes counts any matching cut row, so a cut glob must never cover a kept id
     for piece in ("helmet", "chestplate", "leggings", "boots"):
         R(T + f"{mat}_{piece}*", "-", "cut", kind="item", rep=rep, nm=f"{mat.title()} {piece}", notes="Rule 6: TF armor cut (recipes and loot); the metal lives on as a Tinkers material. Covers armor-trim model ids")
@@ -233,17 +258,20 @@ R(T + "fiery_ingot", 5, "gate", gate="Fiery liquid cast over an iron ingot in th
 R(T + "fiery_block", 5, "keep", kind="block")
 R(T + "fiery_blood", 5, "keep", kind="item", notes="Hydra drop; fiery vial (tconstruct fluid transfer)")
 R(T + "fiery_tears", 6, "keep", kind="item", notes="Ur-Ghast drop; fiery vial")
-R(T + "arctic_fur", 6, "keep", kind="item", notes="Yetis and winter wolves. Asks gear for the fur lining modifier (design: cold protection is a Tinkers armor modifier)")
-R(T + "arctic_fur_block", 6, "keep", kind="block")
-R(T + "alpha_yeti_fur", 6, "keep", kind="item", notes="Alpha Yeti drop. Asks gear for a stronger fur lining")
-R(T + "naga_scale", 4, "keep", kind="item", notes="Naga drop. Asks gear for a scale armor modifier or plating")
+R(T + "arctic_fur", "-", "cut", kind="item", rep="minecraft:leather",
+  notes="Wave 3 (gear's ask): fed only the cut arctic armor and its block, and the pack has no cold system for a fur lining. Yetis and winter wolves drop leather")
+R(T + "arctic_fur_block", "-", "cut", kind="block", rep="minecraft:white_wool", notes="Wave 3: recipes off; a placed block drops white wool")
+R(T + "alpha_yeti_fur", "-", "cut", kind="item", rep="minecraft:leather", notes="Wave 3: fed only the cut yeti armor. The Alpha Yeti drops leather (6 plus per player), ice bombs and its trophy")
+R(T + "naga_scale", 4, "keep", kind="item",
+  notes="Wave 3 (gear's ask): kept as a modifier input, the armor trim material (#minecraft:trim_materials; Tinkers armor takes trims through tconstruct:armor_trim_modifier). No new plating modifier asked")
 
 # ------------------------------------------------------------ boss blocks, eggs, technical ids (after the gear globs)
+R(T + "brazier", 7, "keep", kind="block", notes="Kept (wave 3): structure-only final-castle block, no recipe; irons_spellbooks:brazier is the craftable one (magic)")
 R(T + "*_trophy", 4, "keep", kind="block", notes="Boss trophies: furniture (exile/furniture/twilightforest.json); activate the stronghold trophy pedestal")
 R(T + "*_wall_trophy", 4, "keep", kind="block")
 for b, a in (("naga", 4), ("lich", 4), ("minoshroom", 5), ("hydra", 5), ("knight_phantom", 5), ("ur_ghast", 6), ("alpha_yeti", 6), ("snow_queen", 6), ("quest_ram", 4)):
     R(T + b + "_*trophy", a, "keep", kind="block", nm=name(T + b + "_trophy"))
-    R(T + b + "_banner_pattern", a, "keep", kind="item", station="exile:loom", skill="tailoring", notes="Boss banner pattern (needs the trophy)")
+    R(T + b + "_banner_pattern", a, "keep", kind="item", station="exile:loom", skill="tailoring", notes="Boss banner pattern (needs the trophy). Kept (wave 3): each is a different pattern")
 R(T + "*_boss_spawner", 4, "hide", kind="block", notes="Boss spawner blocks in structures")
 R(T + "*_spawn_egg", 4, "hide", kind="item", notes="Creative only")
 R(T + "*_miniature_structure", 4, "hide", kind="item", notes="Locked-biome toast icons; creative only")
@@ -273,7 +301,9 @@ R("mechanic:twilightforest:oreberries", "-", "cut", kind="mechanic", rep="datapa
 R("mechanic:twilightforest:traveller_modifiers", 5, "hook", kind="mechanic", rep="magic accessories (magic.md)", notes="travellers_gear_modifier recipes kept except auto_repair (XP bottle, rule 8)", nm="Traveller's gear modifiers")
 R("mechanic:twilightforest:tree_felling", 4, "keep", kind="mechanic", gate="Any axe",
   notes="Recorded exception (nature, wave 2): no Dynamic Trees addon exists for TF on 1.21.1, so TF trees fell block by block. TF wood is still finite: saplings come from loot and leaves, the dimension does not regrow", nm="TF trees are not dynamic")
-R("recipe:twilightforest:stonecutting/*/hollow_*", 0, "hide", gate="Not offered", kind="recipe", rep="quark:hollow_*", notes="The 10 vanilla-wood hollow log stonecutting recipes removed; TF-wood ones kept")
+for vw in ("acacia_log", "birch_log", "cherry_log", "crimson_stem", "dark_oak_log", "jungle_log", "mangrove_log", "oak_log", "spruce_log", "warped_stem"):
+    R(f"recipe:twilightforest:stonecutting/{vw}/hollow_*", 0, "recipe", gate="Stonecutter on the vanilla log", kind="recipe", station="minecraft:stonecutter",
+      rep="", notes="Boot test (wave 3): Every Compat templates on these, so they are retargeted, not disabled: the vanilla log now cuts to Quark's hollow log (quark:hollow_*); TF mangrove's hollow log cuts to quark:hollow_mangrove_log")
 R("recipe:twilightforest:relinquish_keepsakes", "-", "cut", kind="recipe", rep="gravestone:gravestone", notes="Uncrafting recipe for the cut keepsake casket")
 R("recipe:twilightforest:add_modifier_to_travellers_gear/travellers_vest/arrow_magnetism_modifier", "-", "cut", kind="recipe", rep="Tinkers ammo modifiers", notes="Needed the cut ore magnet")
 R("recipe:twilightforest:exile/wrought_iron_bar", 5, "recipe", kind="recipe", station="exile:forge", skill="smithing", notes="New: 2 #c:ingots/iron + #c:nuggets/cobalt -> 2 wrought iron bars")
@@ -331,6 +361,17 @@ R("recipe:twilightforest:rope", "-", "cut", kind="recipe", rep="supplementaries:
 R("recipe:twilightforest:carminite_reactor", "-", "cut", kind="recipe", rep="minecraft:tnt")
 R("recipe:twilightforest:add_modifier_to_travellers_gear/*/auto_repair_modifier*", "-", "cut", kind="recipe", rep="Repair at the forge", notes="Needed an experience bottle (rule 8)")
 R("recipe:twilightforest:material/raw_ironwood", 4, "recipe", kind="recipe", station="exile:forge", skill="smithing", notes="#c:raw_materials/iron")
+R("recipe:twilightforest:wood/*chest", "-", "cut", kind="recipe", rep="minecraft:chest", notes="Wave 3: the 16 TF wood chest and trapped chest recipes")
+R("recipe:twilightforest:wood/mangrove_*", "-", "cut", kind="recipe", rep="minecraft:mangrove_planks (vanilla mangrove recipes)", notes="Wave 3: TF mangrove set merged")
+for rp in ("mangrove_boat", "mangrove_chest_boat"):
+    R("recipe:twilightforest:" + rp, "-", "cut", kind="recipe", rep="minecraft:" + rp)
+for rp in ("compressed_blocks/maze_slime", "compressed_blocks/reversed/maze_slime_block", "lead_maze_ver", "magma_cream_maze_ver", "sticky_piston_maze_ver", "gelatinous_maze_slime_drop"):
+    R("recipe:twilightforest:" + rp, "-", "cut", kind="recipe", rep="minecraft:slime_ball (vanilla recipes)", notes="Wave 3: maze slime merged into slime")
+for rp in ("compressed_blocks/arctic_fur_block", "compressed_blocks/reversed/arctic_fur_block"):
+    R("recipe:twilightforest:" + rp, "-", "cut", kind="recipe", rep="minecraft:leather")
+R("recipe:twilightforest:tannin", "-", "cut", kind="recipe", rep="recipe:twilightforest:treated_leather", notes="Wave 3 fold")
+R("recipe:twilightforest:treated_leather", 4, "recipe", kind="recipe", station="exile:loom", skill="tailoring", notes="Wave 3: tannin's four ingredients plus #c:leathers")
+R("recipe:twilightforest:add_modifier_to_travellers_gear/travellers_boots/water_walk_modifier", 5, "recipe", kind="recipe", notes="Wave 3: #c:slime_balls for the maze slime ball")
 R("recipe:twilightforest:mason_jar", 4, "recipe", kind="recipe", station="exile:workbench", notes="#c:glass_blocks/colorless")
 LN = "Gear (vanilla and TF), XP bottles, potions, brewing stands, charms, uncrafting tables, ore magnets and ender chests removed; emeralds to coins; diamonds below Act 6 to coins"
 for path, act in json.load(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "loot_changed.json"))).items():

@@ -178,7 +178,7 @@
               "function": "minecraft:set_count"
             }
           ],
-          "name": "twilightforest:mangrove_sapling",
+          "name": "minecraft:mangrove_propagule",
           "type": "minecraft:item"
         },
         {

@@ -268,6 +268,83 @@ run from the repo root). The older `vanilla-family-x7/` copy there is superseded
 - decor, gear and magic write their mods' minecraft-namespaced recipes there. I left those files alone, and every
   file I wrote is a vanilla id.
 
+## Wave 3 (consolidation)
+
+`consolidate.py` gave vanilla 101 look-alikes, 1 dead end and 5 chains. Vanilla survives every tie, so no vanilla item
+merges away. The work is checking that each loser really does vanilla's job, then asking the loser's family to merge
+it. Every line is handled below. A re-run of the script still lists the request lines until those families write
+their rows.
+
+**Merges into vanilla (requests, 49 lines, about 55 items)**
+- **twilight (23 lines):** the TF mangrove set merges into `minecraft:mangrove_*`. That is log, wood, stripped log
+  and wood, planks, stairs, slab, fence, gate, door, trapdoor, plate, button, signs, hanging signs, boats, leaves,
+  roots, sapling and potted sapling. It is one wood under one name, only with a different texture. TF's chest, trapped
+  chest, banister and drying rack retarget to the vanilla planks. TF's mangrove trees and leaves tables should drop the
+  vanilla ids.
+- **quark (11 lines):** Quark's tuff family duplicates 1.21 vanilla's. Hide `quark:tuff_slab/stairs/wall`,
+  `tuff_bricks`, `tuff_bricks_slab/stairs/wall`, `chiseled_tuff_bricks` and `polished_tuff(_slab/_stairs)`, with the
+  vanilla id as replaced_by. Keep Quark's extras that vanilla lacks (pillars, vertical slabs).
+- **decor (15 lines):**
+  - Hide Chipped's exact copies with the vanilla block as replaced_by: `chipped:crying_obsidian`, `end_stone_bricks`,
+    `mud_bricks`, `muddy_mangrove_roots`, `polished_andesite`, `polished_basalt`, `polished_blackstone`,
+    `polished_deepslate`, `polished_diorite`, `polished_granite`, `polished_tuff`, `prismarine_bricks` and
+    `tuff_bricks`.
+  - Turn off Bits 'n' Bobs' `tiles` feature or hide its four deepslate tile pieces in favour of vanilla's.
+- **gear:** `tconstruct:mud_bricks` (and its slab, stairs and wall, if offered) merge into `minecraft:mud_bricks`.
+
+**Kept: different job (52 lines)**
+- **TFMG's 16 coloured concretes.** I checked the vanilla side of this. TFMG concrete is poured: liquid concrete sets
+  in place through TFMG's fluid code. It comes as slabs, stairs and walls at Act 1. Vanilla concrete is the Act 0
+  powder-and-water block. A merge would need a fork, because the liquid sets into the TFMG id. Both stay.
+  - Request to materials: drop the "vanilla powder should become this" note.
+  - Also for materials: judge whether TFMG's crafting route (8 concrete and a dye) duplicates its own dyed liquid
+    concrete route.
+- **Create Dragons Plus' 16 dyes** are fluids for the mixer and fan catalysts, not items. Its dragon's breath and
+  Garnished's are fluids too.
+- **FD's `pumpkin_pie`** is the placed pie block of the vanilla item. Only the vanilla pie item exists, made on FD's
+  crust (Wave 2).
+- **Fluids and placed forms:**
+  - Tinkers' beetroot, mushroom and rabbit stew fluids.
+  - Supplementaries' placed stick, blaze rod, breeze rod and gunpowder trail.
+- **Other different jobs:**
+  - `chemlib:lead` (the element) against the leash.
+  - `chemlib:water` (a compound item) against the water block.
+  - Supplementaries' ashen basalt (its own block).
+  - TF's maze slime block (non-bouncy maze wall) and TF's smoker (a smoke-jet puzzle block).
+  - Create's copper door (a sliding train door).
+  - Complicated Bees' bee nest. It holds genetic bees, and nature's `mechanic:vanilla_bees` hook decides the vanilla
+    nest.
+- **Distinct collectibles (one line each in the list):** banner patterns, music discs (different songs, mostly boss
+  drops), disc fragments, and smithing templates (different trims; gear's).
+
+**Dead end, kept:** `minecraft:glow_item_frame` is a placed decoration, an end product like any block.
+
+**Chains, kept (5)**
+- The beehive is the Act 1 skep, and Apothic's beeshelf uses it.
+- Cracked deepslate tiles are a decor block fired in a furnace.
+- The decorated pot, lodestone and snow layer are placed blocks; Tinkers only melts them back.
+- None is a craft step that adds no verb.
+
+**Beyond the script**
+- **Two looms for one job:** `minecraft:loom` is now a hook. Banner patterns fold into the `exile:loom` station (#20),
+  then the vanilla loom is hidden.
+  - What: the loom's pattern screen moves to Exile Core's loom.
+  - Why: one tailoring station.
+  - Where: Exile Core's loom (#20).
+  - Done when: the exile loom applies banner patterns and the vanilla loom row reads hide.
+- **Three cooking routes at Act 0:** the furnace, smoker and campfire cook the same raw foods.
+  - What: when the kitchen lands, the furnace's food smelting recipes are disabled. The campfire stays the camp route
+    and the smoker becomes the kitchen's oven (`mechanic:food_cooking_routes`, hook).
+  - Why: rule 1.
+  - Where: Exile Core's kitchen (food family's table).
+  - Done when: raw food has one route per station.
+- **Brewing ingredients:** with brewing cut, I checked fermented spider eye, glistering melon, magma cream, rabbit
+  foot, phantom membrane, blaze powder, ghast tear, scutes, nautilus shell, heart of the sea, echo shard, breeze rod,
+  wind charge and dragon's breath. Each is still used (Tinkers modifiers, Exile Core's alchemy roster, Iron's, Apothic
+  shelves), so none is a dead end.
+- **Already settled:** emeralds, XP bottles, the brewing stand and the crafter (hook 2). The stonecutter (R8) and the
+  crafting and cartography tables are hooks onto stations.
+
 ## Design calls
 
 1. **When trial chambers open.**

@@ -183,6 +183,14 @@ r(B,"mechanic:bee_genetics","Diploid genetics, Ledger odds","mechanic",2,"Apiary
 r(B,"mechanic:gene_lab","Gene lab (sample and imprint alleles)","mechanic",7,"Oritech fork","hook","fork",rb="Oritech fork gene lab (#54)")
 r(B,"mechanic:bee_effects","Hive effects (aggressive, venomous, flaming, beatific, explorer, tribute, resurrection...)","mechanic",2,"Species","keep","none",notes="Check in the fork that tribute and resurrection make no gear or ore")
 r(B,"mechanic:vanilla_bees","Vanilla bees and hives","mechanic",0,"Wild hives robbed for honeycomb and honey; the crafted beehive is the Act 1 skep","hook","fork",rb="Vanilla bees become Complicated Bees' common wild species in the fork (#54)",notes="Wave 2 decision: vanilla bees stay as the Act 0-1 wild honey source; the vanilla family keeps their rows")
+r(B,"complicated_bees:pearl_shard","Pearl shard","item","-","Mysterious combs","cut","datapack",rb="minecraft:ender_pearl",notes="Wave 3 fold: pressing a mysterious comb gives the pearl at a quarter of the shard chance")
+r(B,"recipe:complicated_bees:shard_to_pearl","Shards to ender pearl","recipe","-","-","cut","datapack",rb="recipe:complicated_bees:pressing/mysterious_comb")
+r(B,"complicated_bees:woven_mesh","Woven mesh","item","-","Nine silk wisps","cut","datapack",rb="complicated_bees:silk_wisp",notes="Wave 3 fold: its last use (silky upgrade) takes silk wisps; apiarist armor is cut")
+r(B,"complicated_bees:waxed_frame","Waxed frame","item",2,"Waxed sticks","merge","datapack",rb="complicated_bees:frame",notes="Wave 3: a production tier of the frame (rule 2); climate and effect frames stay")
+r(B,"complicated_bees:honeyed_frame","Honeyed frame","item",2,"Honeyed sticks","merge","datapack",rb="complicated_bees:frame",notes="Wave 3: a production tier of the frame (rule 2)")
+r(B,"complicated_bees:honeyed_stick","Honeyed stick","item",2,"Honey and a stick","merge","datapack",rb="complicated_bees:waxed_stick",notes="Wave 3: the soothing frame now uses waxed sticks; one frame stick")
+r(B,"complicated_bees:soothing_frame","Soothing frame","item",2,"Waxed sticks and royal jelly","recipe","datapack",skill="farming",level=15)
+r(B,"complicated_bees:silky_upgrade","Silky upgrade","item",2,"Basic upgrade, silk wisps, propolis","recipe","datapack",skill="farming",level=15)
 r(B,"config:complicated_bees-common","Item switches","config",0,"-","keep","none",notes="All frames, foods and the staff stay on; nothing to change")
 
 # ---------------- Serene Seasons ----------------

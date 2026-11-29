@@ -55,6 +55,10 @@ for rid in [
  'createbigcannons:compacting/iron_to_cast_iron_ingot',
  'createbigcannons:compacting/iron_to_cast_iron_block',     # cast iron from the smeltery (materials)
  'createbigcannons:cutting/spring_wire_iron',               # recoil springs need steel: autocannons at Act 4
+ # wave 3 folds: one-recipe steps with no verb of their own
+ 'createbigcannons:empty_powder_charge',                    # folded into powder_charge
+ 'createbigcannons:hardened_nitro',                         # smelting step folded: millstone takes congealed nitro
+ 'createbigcannons:pair_of_cannon_wheels',                  # folded into cannon_carriage
 ]: remove(rid)
 
 ABSENT=['biomesoplenty','byg','tfc','blue_skies','natures_spirit','hexcasting','create_dd']
@@ -76,7 +80,7 @@ def jet(r):
     r['key']['E']={"item":"create:propeller"}; r['key']['P']={"tag":"c:plates/steel"}; r['key']['X']={"item":"create:fluid_tank"}
 replace('create_jetpack:jetpack', jet)
 replace('createornithopterglider:wing_mesh', key('P',{"tag":"c:leathers"}))
-for rid in ['createbigcannons:cannon_mount','createbigcannons:fixed_cannon_mount','createbigcannons:pair_of_cannon_wheels']:
+for rid in ['createbigcannons:cannon_mount','createbigcannons:fixed_cannon_mount']:
     replace(rid, swaptag('c:plates/iron','c:plates/bronze'))
 for rid in ['createbigcannons:he_shell','createbigcannons:ap_shell','createbigcannons:ap_shot','createbigcannons:shrapnel_shell','createbigcannons:fluid_shell']:
     replace(rid, swaptag('c:ingots/iron','c:ingots/steel'))
@@ -85,6 +89,13 @@ for m in ['steel','nethersteel']:
         replace(f'createbigcannons:melting/melt_{m}_{f}', lambda r: r.__setitem__('heat_requirement','superheated'))
 replace('pantographsandwires:mechanical_crafting/pantograph', key('I',{"tag":"c:ingots/nickel"}))
 replace('pantographsandwires:mechanical_crafting/tensioning_device', key('S',{"tag":"c:ingots/nickel"}))
+# wave 3 folds
+replace('createbigcannons:powder_charge', lambda r: r.__setitem__('ingredients',[{"item":"createbigcannons:packed_gunpowder"},{"item":"minecraft:string"},{"item":"minecraft:string"},{"tag":"minecraft:wool"}]))
+replace('createbigcannons:milling/nitropowder', lambda r: r.__setitem__('ingredients',[{"item":"createbigcannons:congealed_nitro"}]))
+def carriage(r):
+    r['pattern']=[" SP","PPP","BLB"]; del r['key']['W']
+    r['key']['B']={"tag":"c:plates/bronze"}; r['key']['L']={"tag":"minecraft:logs"}
+replace('createbigcannons:cannon_carriage', carriage)
 def eng(r):
     r['results']=[x if x['id']!='minecraft:iron_helmet' else {"id":"minecraft:iron_ingot"} for x in r['results']]
 replace('simulated:sequenced_assembly/engine_assembly', eng)

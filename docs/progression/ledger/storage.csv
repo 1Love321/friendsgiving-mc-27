@@ -24,7 +24,6 @@ ae2,ae2:calculation_processor_press,Inscriber Calculation Press,,1,Found in a St
 ae2,ae2:engineering_processor_press,Inscriber Engineering Press,,1,Found in a Starfall crater cube; copied in the Act 7 inscriber,exile:engineering_bench,engineering,46,keep,none,,
 ae2,ae2:logic_processor_press,Inscriber Logic Press,,1,Found in a Starfall crater cube; copied in the Act 7 inscriber,exile:engineering_bench,engineering,46,keep,none,,
 ae2,ae2:silicon_press,Inscriber Silicon Press,,1,Found in a Starfall crater cube; copied in the Act 7 inscriber,exile:engineering_bench,engineering,46,keep,none,,
-ae2,ae2:name_press,Inscriber Name Press,,7,"Act 7 inscriber, cut with the certus knife",exile:engineering_bench,engineering,46,keep,none,,
 ae2,structure:ae2:meteorite,,structure,0,World generation: AE2 meteorites spawn in every ring,,,,hook,core-hook,Exile Frontier Starfall craters,"Keep until Frontier's crater places sky stone, the press cube and no budding certus; then empty #ae2:has_meteorites"
 ae2,ae2:*budding_quartz,,,7,Seeded by a Nether Star in Liquid Resonance; meteorites still carry one until the Starfall craters replace them,exile:engineering_bench,engineering,46,recipe,datapack,,New ae2:transform/budding_certus_from_nether_star; budding steps now need Liquid Resonance (#c:experience) instead of water
 ae2,ae2:*quartz_bud,,block,7,Grows on budding certus (Act 7),,,,keep,none,,
@@ -55,7 +54,7 @@ ae2,dimension:ae2:spatial_storage,,dimension,9,Spatial IO (Act 9),,,,keep,none,,
 ae2,ae2:crank,Wooden Crank,,-,Cut,,,,cut,datapack,ae2:energy_acceptor,AE2 runs on the one FE network
 ae2,ae2:vibration_chamber,Vibration Chamber,,-,Cut,,,,cut,datapack,ae2:energy_acceptor,"Fuel generators are Oritech's (one FE network, one fuel table)"
 ae2,ae2:crystal_resonance_generator,Crystal Resonance Generator,,-,Cut,,,,cut,datapack,ae2:energy_acceptor,Free power; FE comes from Oritech
-ae2,ae2:creative_energy_cell,Creative Energy Cell,,-,Cut,,,,cut,datapack,ae2:dense_energy_cell,Creative only
+ae2,ae2:creative_energy_cell,Creative Energy Cell,,-,Cut,,,,cut,datapack,ae2:energy_cell,Creative only
 ae2,ae2:creative_storage_cell,Creative ME Storage Cell,,-,Cut,,,,cut,datapack,ae2:item_storage_cell_4k,Creative only
 ae2,ae2:energy_acceptor,Energy Acceptor,,7,AE2 parts: certus and fluix (Act 7 growth) and processors from the Act 7 inscriber,exile:engineering_bench,engineering,46,keep,none,,Takes FE from the Oritech cable network
 ae2,ae2:fe_p2p_tunnel,Energy P2P Tunnel,,-,Cut,,,,cut,datapack,oritech energy cables,FE transport is Oritech cables; attunement tag emptied
@@ -164,15 +163,11 @@ extendedae,extendedae:wireless_connector_upgrade,Wireless Connector Upgrade,,9,W
 extendedae,mechanic:crystal_assembler_inscribes_processors,,mechanic,-,Switched off in config,,,,cut,config,ae2:inscriber,enable_crystal_assembler_inscribe_processors=false: one recipe per processor
 megacells,megacells:*,,,8,"Accumulation processor (singularity, Act 8)",exile:engineering_bench,engineering,55,keep,none,,Default; rows below override
 megacells,megacells:sky_steel_*,,,8,"Charged certus, iron and sky stone in water",exile:engineering_bench,engineering,55,keep,none,,MEGA's own alloy (Materials tab row)
-megacells,megacells:sky_bronze_*,,,8,"Charged certus, copper and sky stone in water",exile:engineering_bench,engineering,55,keep,none,,MEGA's own alloy (Materials tab row)
 megacells,megacells:sky_osmium_*,,,8,Hidden: not offered,,,,hide,datapack,,Only for chemical cells (Mekanism is not in the pack)
 megacells,megacells:bulk_cell_component,MEGA Bulk Storage Component,,8,Resonium component replaces the 1M component,exile:engineering_bench,engineering,55,recipe,datapack,,
 megacells,megacells:bulk_item_cell,MEGA Bulk Item Storage Cell,,8,Netherite ingot by tag,exile:engineering_bench,engineering,55,recipe,datapack,,"Verb: one item type, no count limit, with compression"
 megacells,megacells:compression_card,Compression Card,,8,Matter ball (Act 8),exile:engineering_bench,engineering,55,keep,none,,Verb: compression (ingot <-> block)
 megacells,megacells:decompression_module,MEGA Decompression Module,,8,Accumulation processor,exile:engineering_bench,engineering,55,keep,none,,
-megacells,megacells:cell_dock,ME Cell Dock,,7,"Copper, iron and a glass cable",exile:engineering_bench,engineering,46,keep,none,,"Verb: one cell on a cable, no drive"
-megacells,megacells:portable_cell_workbench,Portable Cell Workbench,,8,Singularity,exile:engineering_bench,engineering,55,keep,none,,
-megacells,megacells:mega_item_cell_housing,MEGA Item Cell Housing,,8,Sky steel,exile:engineering_bench,engineering,55,keep,none,,Kept for the portable cell workbench
 megacells,megacells:item_storage_cell_*m,,,8,Merged into its replacement,,,,merge,datapack,ae2:item_storage_cell_4k; megacells:bulk_item_cell,Bytes only (verbs rule)
 megacells,megacells:portable_item_cell_*m,,,8,Merged into its replacement,,,,merge,datapack,ae2:item_storage_cell_4k; megacells:bulk_item_cell,Bytes only (verbs rule)
 megacells,megacells:cell_component_*m,,,8,Merged into its replacement,,,,merge,datapack,ae2:item_storage_cell_4k; megacells:bulk_item_cell,Bytes only (verbs rule)
@@ -181,7 +176,7 @@ megacells,megacells:portable_fluid_cell_*m,,,8,Merged into its replacement,,,,me
 megacells,megacells:mega_fluid_cell_housing,MEGA Fluid Cell Housing,,8,Merged into its replacement,,,,merge,datapack,ae2:fluid_storage_cell_1k,Bytes only (verbs rule)
 megacells,megacells:*m_crafting_storage,,,8,Merged into its replacement,,,,merge,datapack,ae2:1k_crafting_storage,Bytes only
 megacells,megacells:mega_crafting_*,,,8,Merged into its replacement,,,,merge,datapack,ae2:crafting_unit,Bigger CPU blocks: numbers only
-megacells,megacells:mega_energy_cell,Superdense Energy Cell,,8,Merged into its replacement,,,,merge,datapack,ae2:dense_energy_cell,Bigger battery: numbers only
+megacells,megacells:mega_energy_cell,Superdense Energy Cell,,8,Merged into its replacement,,,,merge,datapack,ae2:energy_cell,Bigger battery: numbers only
 megacells,megacells:greater_energy_card,Greater Energy Card,,8,Merged into its replacement,,,,merge,datapack,ae2:energy_card,Numbers only
 megacells,megacells:mega_interface,MEGA Interface,,8,Merged into its replacement,,,,merge,datapack,extendedae:ex_interface,Bigger interfaces done twice; ExtendedAE keeps them
 megacells,megacells:cable_mega_interface,MEGA Interface,,8,Merged into its replacement,,,,merge,datapack,extendedae:ex_interface,Bigger interfaces done twice; ExtendedAE keeps them
@@ -297,3 +292,11 @@ createcontraptionterminals,mechanic:contraption_terminal,,mechanic,4,Retooled on
 curios,mechanic:curios_slots,,mechanic,0,"Accessory slots: 3 generic, growing to 6 (Keeper's Crucible, Ender Dragon, implant)",,,,hook,core-hook,,Data pack sets curio=3 and back=1 for players; Frontier grows curio to 6 by modifier
 curios,mechanic:curios_back_slot,,mechanic,1,The worn backpack,,,,keep,none,,Sophisticated Backpacks' Curios integration
 polymorph,mechanic:polymorph_recipe_picker,,mechanic,0,Always on,,,,keep,none,,Settles recipe conflicts unification leaves
+ae2,ae2:ender_dust,Ender Dust,,7,Merged into its replacement,,,,merge,datapack,garnished:crushed_ender_pearl,Wave 3 consolidation: one item per job. Both are #c:dusts/ender_pearl; Garnished mills it on a Create millstone. AE2 recipes use the tag
+ae2,ae2:dense_energy_cell,Dense Energy Cell,,7,Merged into its replacement,,,,merge,datapack,ae2:energy_cell,Wave 3 consolidation: one item per job. A bigger battery is numbers only; the network buffer grows by placing more energy cells
+ae2,ae2:smooth_sky_stone_chest,Sky Stone Block Chest,,1,Merged into its replacement,,,,merge,datapack,ae2:sky_stone_chest,Wave 3 consolidation: one item per job. One sky stone chest
+ae2,ae2:name_press,Inscriber Name Press,,-,Cut,,,,cut,datapack,minecraft:anvil,Wave 3 consolidation: one item per job. Renaming is the anvil's job
+megacells,megacells:cell_dock,ME Cell Dock,,7,Merged into its replacement,,,,merge,datapack,ae2:drive,Wave 3 consolidation: one item per job. Holding cells on the network is the drive's job
+megacells,megacells:portable_cell_workbench,Portable Cell Workbench,,8,Merged into its replacement,,,,merge,datapack,ae2:cell_workbench,Wave 3 consolidation: one item per job. The cell workbench is the one place to configure a cell
+megacells,megacells:mega_item_cell_housing,MEGA Item Cell Housing,,8,Merged into its replacement,,,,merge,datapack,ae2:item_cell_housing,Wave 3 consolidation: one item per job. Its only use left was the portable workbench
+megacells,megacells:sky_bronze_*,,,-,Cut,,,,cut,datapack,megacells:sky_steel_ingot,"Wave 3 consolidation: one item per job. Dead end: only MEGA fluid cells and housings used it, and those are merged"

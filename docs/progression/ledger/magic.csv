@@ -22,7 +22,7 @@ irons_spellbooks,irons_spellbooks:scroll_forge,Scroll Forge,block,1,brass sheet 
 irons_spellbooks,irons_spellbooks:arcane_anvil,Arcane Anvil,block,-,removed,,,,cut,datapack,tconstruct:modifier_worktable (combining) and the inscription table (spells),"Upgrades, imbuing and merging are numbers or foci"
 irons_spellbooks,irons_spellbooks:alchemist_cauldron,Alchemist Cauldron,block,1,"iron, essences",exile:alchemy_bench,alchemy,5,hook,core-hook,"exile_core:alchemist_cauldron (#63, PR #87)","Ink moved to the Create mixer now; elixirs, blood vials, recycling ride here until #87 merges"
 irons_spellbooks,irons_spellbooks:blood_cauldron,Blood Cauldron,block,5,catacombs; blood school,,,,hook,core-hook,exile_core:alchemist_cauldron (#63),Fills blood vials from mobs killed beside it; blood focus Act 5
-irons_spellbooks,irons_spellbooks:pedestal,Pedestal,block,0,stone bricks,exile:masonry_table,construction,1,keep,none,,
+irons_spellbooks,irons_spellbooks:pedestal,Pedestal,block,0,merged,,,,merge,datapack,supplementaries:pedestal,"Wave 3: same display pedestal from stone bricks; recipe off, the block drops Supplementaries' pedestal"
 irons_spellbooks,irons_spellbooks:iron_spell_book,Ironbound Tome (Field tome stand-in),item,2,"silver, leather, arcane cloth; Tailoring 10",exile:loom,tailoring,10,hook,datapack,"Exile Tinkers tomes (Field tome / Grimoire / Codex, Magic tab, #89)",Recipe rewritten to silver; the Act 2 tome
 irons_spellbooks,irons_spellbooks:diamond_spell_book,Enchanted Spell Book (Grimoire stand-in),item,5,cobalt + the Ironbound Tome; Tailoring 30,exile:loom,tailoring,30,hook,datapack,"Exile Tinkers tomes (Field tome / Grimoire / Codex, Magic tab, #89)",Recipe rewritten: rebinds the Act 2 tome
 irons_spellbooks,irons_spellbooks:netherite_spell_book,Ancient Codex (Codex stand-in),item,8,platinum + the Grimoire; Tailoring 55,exile:loom,tailoring,55,hook,datapack,"Exile Tinkers tomes (Field tome / Grimoire / Codex, Magic tab, #89)",Recipe rewritten: rebinds the Act 5 tome
@@ -62,12 +62,12 @@ irons_spellbooks,irons_spellbooks:epic_ink,Epic Ink,item,5,Create mixer (superhe
 irons_spellbooks,irons_spellbooks:legendary_ink,Legendary Ink,item,7,Create mixer (superheated): epic ink + certus quartz; Arcana 46,create:mechanical_mixer,arcana,46,recipe,datapack,,Charged in a machine (Ink Charging); bottled by a spout. Cauldron brew removed
 irons_spellbooks,irons_spellbooks:arcane_essence,Arcane Essence,item,1,loot and mage drops,,,,hook,core-hook,"Resonium salts / Resonance (Exile Core, Act 3, #81)",The one Iron's reagent kept; becomes Resonance once Resonium exists
 irons_spellbooks,irons_spellbooks:magic_cloth,Arcane Cloth,item,1,wool + arcane essence; Tailoring 5,exile:loom,tailoring,5,gate,none,,
-irons_spellbooks,irons_spellbooks:cinder_essence,Cinder Essence,item,4,"blazes, citadel",,,,keep,none,,"Fireward ring, cauldron, soulcaller"
+irons_spellbooks,irons_spellbooks:cinder_essence,Cinder Essence,item,4,merged,,,,merge,datapack,minecraft:blaze_powder,Wave 3: the same blaze-drop fire reagent; recipes and loot now use blaze powder
 irons_spellbooks,irons_spellbooks:lightning_bottle,Bottle o' Lightning,item,1,lightning; lightning focus,,,,keep,none,,
 irons_spellbooks,irons_spellbooks:frozen_bone,Frozen Bone,item,2,"strays, ice spider dens",,,,keep,none,,ice focus
 irons_spellbooks,irons_spellbooks:permafrost_shard,Permafrost Shard,item,2,impaled icebreaker,,,,keep,none,,
-irons_spellbooks,irons_spellbooks:icy_fang,Icy Fang,item,2,ice spiders,,,,keep,none,,
-irons_spellbooks,irons_spellbooks:ice_venom_vial,Ice Venom Vial,item,2,ice spider den,,,,hook,core-hook,Exile Core coating (#63),
+irons_spellbooks,irons_spellbooks:icy_fang,Icy Fang,item,-,removed,,,,cut,datapack,Exile Core coatings (#63),"Wave 3: only brewed ice venom, which fed cut items"
+irons_spellbooks,irons_spellbooks:ice_venom_vial,Ice Venom Vial,item,-,removed,,,,cut,datapack,Exile Core coatings (#63),Wave 3: a dead end once the boreal blade and ice book are cut
 irons_spellbooks,irons_spellbooks:ice_spider_pheromones,Ice Spider Pheromones,item,2,ice spiders,,,,keep,none,,
 irons_spellbooks,irons_spellbooks:divine_pearl,Divine Pearl,item,2,gold + amethyst; holy focus,,,,keep,none,,
 irons_spellbooks,irons_spellbooks:blood_vial,Blood Vial,item,5,blood cauldron; blood focus,,,,keep,none,,
@@ -208,10 +208,10 @@ irons_spellbooks,irons_spellbooks:music_disc_whispers_of_ice,Music disc,item,2,s
 irons_spellbooks,irons_spellbooks:disc_fragment_flame_still_burns,Music disc,item,5,structure loot,,,,keep,none,,
 irons_spellbooks,irons_spellbooks:bone_vault,Bone Vault,block,5,catacombs (bone key),,,,hide,datapack,,structure block
 irons_spellbooks,irons_spellbooks:cinderous_vault,Cinderous Vault,block,5,citadel (decrepit key),,,,hide,datapack,,structure block
-irons_spellbooks,irons_spellbooks:book_stack,Book Stack,block,0,books,exile:workbench,construction,1,keep,none,,furniture
-irons_spellbooks,irons_spellbooks:brazier,Brazier,block,1,campfire + iron nuggets,exile:workbench,construction,5,keep,none,,
+irons_spellbooks,irons_spellbooks:book_stack,Book Stack,block,0,merged,,,,merge,datapack,supplementaries:book_pile,"Wave 3: placed books do the job; recipe off, the block drops books"
+irons_spellbooks,irons_spellbooks:brazier,Brazier,block,1,campfire + iron nuggets,exile:workbench,construction,5,keep,none,,Kept: the craftable brazier; Twilight's is a structure-only block (Act 7)
 irons_spellbooks,irons_spellbooks:brazier_soul,Soul Brazier,block,4,soul campfire,exile:workbench,construction,22,keep,none,,
-irons_spellbooks,irons_spellbooks:firefly_jar,Firefly Jar,block,1,glass + lantern + essence,exile:workbench,construction,5,keep,none,,
+irons_spellbooks,irons_spellbooks:firefly_jar,Firefly Jar,block,1,merged,,,,merge,datapack,twilightforest:firefly_jar,"Wave 3: Twilight owns fireflies (a caught firefly in a jar); recipe off, the block drops Twilight's jar"
 irons_spellbooks,irons_spellbooks:nether_brick_pillar,Nether Brick Pillar,block,4,stonecutter,exile:masonry_table,construction,22,keep,none,,
 irons_spellbooks,irons_spellbooks:tyros_statue,Tyros Statue,block,5,pyrium trophy,,,,keep,none,,trophy furniture
 irons_spellbooks,irons_spellbooks:portal_frame,Portal Frame,block,8,platinum + electrum + ender pearls; Arcana 55,exile:arcana_bench,arcana,55,recipe,datapack,,Ender school verb; mithril/arcane ingot out

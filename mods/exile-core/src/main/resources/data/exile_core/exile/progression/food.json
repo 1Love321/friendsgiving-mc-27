@@ -81,26 +81,17 @@
     {
       "id": "create_confectionery:black_chocolate_candy_1",
       "act": 3,
-      "change": "keep",
-      "skill": "cooking",
-      "level": 20,
-      "station": "exile:kitchen"
+      "change": "merge"
     },
     {
       "id": "create_confectionery:black_chocolate_candy_2",
       "act": 3,
-      "change": "keep",
-      "skill": "cooking",
-      "level": 20,
-      "station": "exile:kitchen"
+      "change": "merge"
     },
     {
       "id": "create_confectionery:black_chocolate_candy_3",
-      "act": 8,
-      "change": "keep",
-      "skill": "cooking",
-      "level": 60,
-      "station": "exile:kitchen"
+      "act": 3,
+      "change": "merge"
     },
     {
       "id": "create_confectionery:black_chocolate_glazed_berries",
@@ -247,26 +238,17 @@
     {
       "id": "create_confectionery:chocolate_candy_1",
       "act": 3,
-      "change": "keep",
-      "skill": "cooking",
-      "level": 20,
-      "station": "exile:kitchen"
+      "change": "merge"
     },
     {
       "id": "create_confectionery:chocolate_candy_2",
       "act": 3,
-      "change": "keep",
-      "skill": "cooking",
-      "level": 20,
-      "station": "exile:kitchen"
+      "change": "merge"
     },
     {
       "id": "create_confectionery:chocolate_candy_3",
-      "act": 8,
-      "change": "keep",
-      "skill": "cooking",
-      "level": 60,
-      "station": "exile:kitchen"
+      "act": 3,
+      "change": "merge"
     },
     {
       "id": "create_confectionery:chocolate_glazed_marshmallow",
@@ -308,18 +290,12 @@
     {
       "id": "create_confectionery:dark_chocolate_candy",
       "act": 3,
-      "change": "keep",
-      "skill": "cooking",
-      "level": 15,
-      "station": "exile:kitchen"
+      "change": "hide"
     },
     {
       "id": "create_confectionery:dark_chocolate_glazed_berries",
       "act": 3,
-      "change": "keep",
-      "skill": "cooking",
-      "level": 15,
-      "station": "exile:kitchen"
+      "change": "hide"
     },
     {
       "id": "create_confectionery:full_black_chocolate_bar",
@@ -519,26 +495,17 @@
     {
       "id": "create_confectionery:ruby_chocolate_candy_1",
       "act": 8,
-      "change": "keep",
-      "skill": "cooking",
-      "level": 60,
-      "station": "exile:kitchen"
+      "change": "merge"
     },
     {
       "id": "create_confectionery:ruby_chocolate_candy_2",
       "act": 8,
-      "change": "keep",
-      "skill": "cooking",
-      "level": 60,
-      "station": "exile:kitchen"
+      "change": "merge"
     },
     {
       "id": "create_confectionery:ruby_chocolate_candy_3",
       "act": 8,
-      "change": "keep",
-      "skill": "cooking",
-      "level": 60,
-      "station": "exile:kitchen"
+      "change": "merge"
     },
     {
       "id": "create_confectionery:ruby_chocolate_glazed_berries",
@@ -617,26 +584,17 @@
     {
       "id": "create_confectionery:white_chocolate_candy_1",
       "act": 3,
-      "change": "keep",
-      "skill": "cooking",
-      "level": 20,
-      "station": "exile:kitchen"
+      "change": "merge"
     },
     {
       "id": "create_confectionery:white_chocolate_candy_2",
       "act": 3,
-      "change": "keep",
-      "skill": "cooking",
-      "level": 20,
-      "station": "exile:kitchen"
+      "change": "merge"
     },
     {
       "id": "create_confectionery:white_chocolate_candy_3",
-      "act": 8,
-      "change": "keep",
-      "skill": "cooking",
-      "level": 60,
-      "station": "exile:kitchen"
+      "act": 3,
+      "change": "merge"
     },
     {
       "id": "create_confectionery:white_chocolate_glazed_berries",
@@ -1358,18 +1316,12 @@
     {
       "id": "createcafe:melted_sugar",
       "act": 3,
-      "change": "keep",
-      "skill": "cooking",
-      "level": 15,
-      "station": "exile:kitchen"
+      "change": "merge"
     },
     {
       "id": "createcafe:melted_sugar_bucket",
       "act": 3,
-      "change": "keep",
-      "skill": "cooking",
-      "level": 15,
-      "station": "exile:kitchen"
+      "change": "merge"
     },
     {
       "id": "createcafe:mint_iced_coffee",
@@ -4956,9 +4908,7 @@
     {
       "id": "garnished:crushed_ender_pearl",
       "act": 5,
-      "change": "keep",
-      "skill": "cooking",
-      "level": 30
+      "change": "keep"
     },
     {
       "id": "garnished:crushed_salt",
@@ -5817,12 +5767,12 @@
     {
       "id": "garnished:dragon_breath",
       "act": 8,
-      "change": "keep"
+      "change": "merge"
     },
     {
       "id": "garnished:dragon_breath_bucket",
-      "act": 3,
-      "change": "keep"
+      "act": 8,
+      "change": "merge"
     },
     {
       "id": "garnished:dragon_stone",
@@ -7344,75 +7294,48 @@
     },
     {
       "id": "garnished:melted_cinder_almond",
-      "act": 3,
-      "change": "keep",
-      "skill": "cooking",
-      "level": 15,
-      "station": "exile:kitchen"
+      "act": -1,
+      "change": "cut"
     },
     {
       "id": "garnished:melted_cinder_cashew",
-      "act": 3,
-      "change": "keep",
-      "skill": "cooking",
-      "level": 15,
-      "station": "exile:kitchen"
+      "act": -1,
+      "change": "cut"
     },
     {
       "id": "garnished:melted_cinder_chestnut",
-      "act": 3,
-      "change": "keep",
-      "skill": "cooking",
-      "level": 15,
-      "station": "exile:kitchen"
+      "act": -1,
+      "change": "cut"
     },
     {
       "id": "garnished:melted_cinder_hazelnut",
-      "act": 3,
-      "change": "keep",
-      "skill": "cooking",
-      "level": 15,
-      "station": "exile:kitchen"
+      "act": -1,
+      "change": "cut"
     },
     {
       "id": "garnished:melted_cinder_macadamia",
-      "act": 3,
-      "change": "keep",
-      "skill": "cooking",
-      "level": 15,
-      "station": "exile:kitchen"
+      "act": -1,
+      "change": "cut"
     },
     {
       "id": "garnished:melted_cinder_peanut",
-      "act": 3,
-      "change": "keep",
-      "skill": "cooking",
-      "level": 15,
-      "station": "exile:kitchen"
+      "act": -1,
+      "change": "cut"
     },
     {
       "id": "garnished:melted_cinder_pecan",
-      "act": 3,
-      "change": "keep",
-      "skill": "cooking",
-      "level": 15,
-      "station": "exile:kitchen"
+      "act": -1,
+      "change": "cut"
     },
     {
       "id": "garnished:melted_cinder_pistachio",
-      "act": 3,
-      "change": "keep",
-      "skill": "cooking",
-      "level": 15,
-      "station": "exile:kitchen"
+      "act": -1,
+      "change": "cut"
     },
     {
       "id": "garnished:melted_cinder_walnut",
-      "act": 3,
-      "change": "keep",
-      "skill": "cooking",
-      "level": 15,
-      "station": "exile:kitchen"
+      "act": -1,
+      "change": "cut"
     },
     {
       "id": "garnished:merry_treat",
@@ -9425,50 +9348,32 @@
     {
       "id": "garnished:slime_drop_blue",
       "act": 3,
-      "change": "keep",
-      "skill": "cooking",
-      "level": 15,
-      "station": "exile:kitchen"
+      "change": "merge"
     },
     {
       "id": "garnished:slime_drop_green",
       "act": 3,
-      "change": "keep",
-      "skill": "cooking",
-      "level": 15,
-      "station": "exile:kitchen"
+      "change": "merge"
     },
     {
       "id": "garnished:slime_drop_orange",
       "act": 3,
-      "change": "keep",
-      "skill": "cooking",
-      "level": 15,
-      "station": "exile:kitchen"
+      "change": "merge"
     },
     {
       "id": "garnished:slime_drop_purple",
       "act": 3,
-      "change": "keep",
-      "skill": "cooking",
-      "level": 15,
-      "station": "exile:kitchen"
+      "change": "merge"
     },
     {
       "id": "garnished:slime_drop_red",
       "act": 3,
-      "change": "keep",
-      "skill": "cooking",
-      "level": 15,
-      "station": "exile:kitchen"
+      "change": "merge"
     },
     {
       "id": "garnished:slime_drop_yellow",
       "act": 3,
-      "change": "keep",
-      "skill": "cooking",
-      "level": 15,
-      "station": "exile:kitchen"
+      "change": "merge"
     },
     {
       "id": "garnished:small_abyssal_stone_brick_slab",
@@ -11007,82 +10912,52 @@
     {
       "id": "garnished:sweetened_almond",
       "act": 3,
-      "change": "keep",
-      "skill": "cooking",
-      "level": 15,
-      "station": "exile:kitchen"
+      "change": "merge"
     },
     {
       "id": "garnished:sweetened_cashew",
       "act": 3,
-      "change": "keep",
-      "skill": "cooking",
-      "level": 15,
-      "station": "exile:kitchen"
+      "change": "merge"
     },
     {
       "id": "garnished:sweetened_chestnut",
       "act": 3,
-      "change": "keep",
-      "skill": "cooking",
-      "level": 15,
-      "station": "exile:kitchen"
+      "change": "merge"
     },
     {
       "id": "garnished:sweetened_hazelnut",
       "act": 3,
-      "change": "keep",
-      "skill": "cooking",
-      "level": 15,
-      "station": "exile:kitchen"
+      "change": "merge"
     },
     {
       "id": "garnished:sweetened_macadamia",
       "act": 3,
-      "change": "keep",
-      "skill": "cooking",
-      "level": 15,
-      "station": "exile:kitchen"
+      "change": "merge"
     },
     {
       "id": "garnished:sweetened_nut_mix",
       "act": 3,
-      "change": "keep",
-      "skill": "cooking",
-      "level": 15,
-      "station": "exile:kitchen"
+      "change": "merge"
     },
     {
       "id": "garnished:sweetened_peanut",
       "act": 3,
-      "change": "keep",
-      "skill": "cooking",
-      "level": 15,
-      "station": "exile:kitchen"
+      "change": "merge"
     },
     {
       "id": "garnished:sweetened_pecan",
       "act": 3,
-      "change": "keep",
-      "skill": "cooking",
-      "level": 15,
-      "station": "exile:kitchen"
+      "change": "merge"
     },
     {
       "id": "garnished:sweetened_pistachio",
       "act": 3,
-      "change": "keep",
-      "skill": "cooking",
-      "level": 15,
-      "station": "exile:kitchen"
+      "change": "merge"
     },
     {
       "id": "garnished:sweetened_walnut",
       "act": 3,
-      "change": "keep",
-      "skill": "cooking",
-      "level": 15,
-      "station": "exile:kitchen"
+      "change": "merge"
     },
     {
       "id": "garnished:terminite_hatchet",
@@ -11313,34 +11188,22 @@
     {
       "id": "garnished:venerable_delicacy_blue",
       "act": 3,
-      "change": "keep",
-      "skill": "cooking",
-      "level": 20,
-      "station": "exile:kitchen"
+      "change": "merge"
     },
     {
       "id": "garnished:venerable_delicacy_green",
       "act": 3,
-      "change": "keep",
-      "skill": "cooking",
-      "level": 20,
-      "station": "exile:kitchen"
+      "change": "merge"
     },
     {
       "id": "garnished:venerable_delicacy_orange",
       "act": 3,
-      "change": "keep",
-      "skill": "cooking",
-      "level": 20,
-      "station": "exile:kitchen"
+      "change": "merge"
     },
     {
       "id": "garnished:venerable_delicacy_purple",
       "act": 3,
-      "change": "keep",
-      "skill": "cooking",
-      "level": 20,
-      "station": "exile:kitchen"
+      "change": "merge"
     },
     {
       "id": "garnished:venerable_delicacy_red",
@@ -11353,10 +11216,7 @@
     {
       "id": "garnished:venerable_delicacy_yellow",
       "act": 3,
-      "change": "keep",
-      "skill": "cooking",
-      "level": 20,
-      "station": "exile:kitchen"
+      "change": "merge"
     },
     {
       "id": "garnished:venerable_dough",

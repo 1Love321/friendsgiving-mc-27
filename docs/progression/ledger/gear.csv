@@ -48,7 +48,7 @@ tconstruct,structure:tconstruct:end_slime_island,Ender slime island,structure,8,
 tconstruct,tconstruct:*frame,Item frames,item,1,By metal,exile:workbench,construction,5,keep,,,
 tconstruct,tconstruct:*_platform,Platforms,block,1,By metal,exile:workbench,construction,5,keep,,,
 tconstruct,tconstruct:pattern,Pattern,item,0,Sticks at the workbench,exile:workbench,smithing,1,keep,,,
-tconstruct,tconstruct:crafting_station,Crafting Station,block,0,A pattern on a workbench or log,exile:workbench,construction,1,keep,,,
+tconstruct,tconstruct:crafting_station,Crafting Station,block,-,A second crafting table,,,,cut,datapack,minecraft:crafting_table,wave 3: one crafting table; the crafting-table leggings modifier takes a crafting table
 tconstruct,tconstruct:part_builder,Part Builder,block,0,Patterns and planks; the early game starts here with flint and stone,exile:workbench,smithing,1,keep,,,
 tconstruct,tconstruct:tinker_station,Tinker Station,block,0,Patterns and planks; assembles every tool,exile:workbench,smithing,1,keep,,,
 tconstruct,tconstruct:tinkers_chest,Tinkers' Chest,block,0,Wood,exile:workbench,construction,1,keep,,,
@@ -66,7 +66,9 @@ tconstruct,tconstruct:scorched_*,Scorched foundry blocks,block,4,"Nether grout (
 tconstruct,tconstruct:*scorched*,Scorched stone family,block,4,Nether grout,tconstruct:foundry_controller,smithing,22,keep,,,
 tconstruct,tconstruct:nether_grout,Nether Grout,item,4,"Soul sand, magma cream, gravel",exile:workbench,smithing,22,keep,,,
 tconstruct,tconstruct:foundry_controller,Foundry Controller,block,4,Scorched bricks with obsidian; the foundry and quench are Act 4,tconstruct:foundry_controller,smithing,22,keep,,,
-tconstruct,tconstruct:mud_bricks,Mud Bricks,block,0,Mud,exile:masonry_table,construction,1,keep,,,
+tconstruct,tconstruct:mud_bricks,Mud Bricks (Tinkers),block,0,Vanilla's mud bricks; no recipe makes Tinkers',,,,merge,none,minecraft:mud_bricks,wave 3 consolidation
+tconstruct,tconstruct:mud_bricks_slab,Mud Bricks Slab (Tinkers),block,0,Vanilla's,,,,merge,none,minecraft:mud_brick_slab,wave 3 consolidation
+tconstruct,tconstruct:mud_bricks_stairs,Mud Bricks Stairs (Tinkers),block,0,Vanilla's,,,,merge,none,minecraft:mud_brick_stairs,wave 3 consolidation
 tconstruct,tconstruct:flint_and_brick,Flint and Brick,item,1,Flint with a seared brick; replaces flint and steel,exile:workbench,smithing,5,keep,,,
 tconstruct,tconstruct:*_cast,Gold casts,item,2,Reusable casts need molten gold (Act 2),tconstruct:smeltery_controller,smithing,10,gate,,,
 tconstruct,tconstruct:*_sand_cast,Sand casts,item,1,Sand on the casting table: single-use casts for the Act 1 smeltery,tconstruct:smeltery_controller,smithing,5,keep,,,
@@ -150,12 +152,15 @@ tconstruct,tconstruct:slimy_chestplate,Slime Chestplate,item,4,Slimesuit,tconstr
 tconstruct,tconstruct:slime_leggings,Slime Leggings,item,4,Slimesuit,tconstruct:foundry_controller,smithing,22,keep,,,
 tconstruct,tconstruct:slime_boots,Slime Boots,item,4,Slimesuit,tconstruct:foundry_controller,smithing,22,keep,,,
 tconstruct,tconstruct:slime_wings,Slime Wings,item,8,Basin-cast over an elytra from the End ships: the Tinkers wings that replace the elytra,tconstruct:foundry_controller,smithing,55,keep,,,
-tconstruct,tconstruct:copper_nugget,Copper Nugget,item,0,Copper,,,,keep,,,Almost Unified picks the one copper nugget (materials family)
+tconstruct,tconstruct:copper_nugget,Copper Nugget (Tinkers),item,0,One copper nugget: Create's (more recipes),,,,merge,datapack,create:copper_nugget,wave 3 consolidation
 tconstruct,tconstruct:rose_gold_*,Rose Gold storage,item,2,rose gold: Act 2 on the Materials tab,tconstruct:smeltery_controller,smithing,10,keep,,,
 tconstruct,tconstruct:amethyst_bronze_*,Amethyst Bronze storage,item,3,amethyst bronze: Act 3 on the Materials tab,tconstruct:smeltery_controller,smithing,15,keep,,,
 tconstruct,tconstruct:slimesteel_*,Slimesteel storage,item,1,slimesteel: Act 1 on the Materials tab,tconstruct:smeltery_controller,smithing,5,keep,,,
-tconstruct,tconstruct:steel_*,Steel storage,item,4,steel: Act 4 on the Materials tab,tconstruct:foundry_controller,smithing,22,keep,,,
-tconstruct,tconstruct:cobalt_*,Cobalt storage,item,5,cobalt: Act 5 on the Materials tab,tconstruct:foundry_controller,smithing,30,keep,,,
+tconstruct,tconstruct:steel_ingot,Steel Ingot (Tinkers),item,4,One steel: Alloyed's (materials); Tinkers casts it,,,,merge,datapack,alloyed:steel_ingot,wave 3 consolidation
+tconstruct,tconstruct:steel_nugget,Steel Nugget (Tinkers),item,4,One steel nugget,,,,merge,datapack,alloyed:steel_nugget,wave 3 consolidation
+tconstruct,tconstruct:steel_block,Block of Steel (Tinkers),block,4,One steel block,,,,merge,datapack,alloyed:steel_block,wave 3 consolidation
+tconstruct,tconstruct:steel_cluster,Steel Cluster,block,8,Ender geode; melts to molten steel,,,,keep,,,"wave 3: kept, a melt source, not a storage form"
+tconstruct,tconstruct:cobalt_*,Cobalt storage,item,5,cobalt: Act 5 on the Materials tab,tconstruct:foundry_controller,smithing,30,keep,,,"kept: Tinkers survives (smeltery metal, full ore-to-block family); asks materials to merge chemlib:cobalt_ingot, _nugget, _metal_block here"
 tconstruct,tconstruct:manyullyn_*,Manyullyn storage,item,5,manyullyn: Act 5 on the Materials tab,tconstruct:foundry_controller,smithing,30,keep,,,
 tconstruct,tconstruct:hepatizon_*,Hepatizon storage,item,5,hepatizon: Act 5 on the Materials tab,tconstruct:foundry_controller,smithing,30,keep,,,
 tconstruct,tconstruct:queens_slime_*,Queens Slime storage,item,5,queens slime: Act 5 on the Materials tab,tconstruct:foundry_controller,smithing,30,keep,,,
@@ -164,7 +169,7 @@ tconstruct,tconstruct:steel_shard,Steel Shard,item,4,Steel,,,,keep,,,
 tconstruct,tconstruct:cobalt_ore,Cobalt Ore,block,5,Tinkers' own cobalt ore generation is off; the Nether rework places cobalt,,,,worldgen,datapack,,neoforge/biome_modifier/cobalt_ore -> neoforge:none
 tconstruct,tconstruct:raw_cobalt*,Raw Cobalt,item,5,From cobalt ore in the reworked Nether,,mining,30,keep,,,
 tconstruct,tconstruct:cobalt_shard,Cobalt Shard,item,5,Cobalt,,,,keep,,,
-tconstruct,tconstruct:netherite_nugget,Netherite Nugget,item,5,Netherite: 4 scrap with 4 gold in the foundry (one recipe; the cheap alloy is off),tconstruct:foundry_controller,smithing,30,keep,,,
+tconstruct,tconstruct:netherite_nugget,Netherite Nugget,item,5,Netherite: 4 scrap with 4 gold in the foundry (one recipe; the cheap alloy is off),tconstruct:foundry_controller,smithing,30,keep,,,kept: Tinkers survives (smeltery metal); asks decor to merge createdeco:netherite_nugget here
 tconstruct,tconstruct:debris_nugget,Debris Nugget,item,5,Ancient debris,tconstruct:foundry_controller,smithing,30,keep,,,
 tconstruct,tconstruct:pig_iron_*,Pig Iron storage,item,1,Pig iron is replaced by cast iron (iron with coal),,,,merge,datapack,#c:ingots/cast_iron,pig iron material now reads #c:ingots/cast_iron and c:molten_cast_iron; cast iron is cast in the smeltery over coal
 tconstruct,tconstruct:knightmetal_*,Knightmetal storage (Tinkers copy),item,5,Twilight Forest metal,,,,merge,datapack,#c:ingots/knightmetal (Almost Unified),
@@ -231,10 +236,11 @@ tconstruct,tconstruct:molten_emerald_[bf]*,Molten Emerald,fluid,1,Melted in the 
 tconstruct,tconstruct:seared_stone_[bf]*,Seared Stone,fluid,1,Melted in the smeltery,,,,keep,,,
 tconstruct,tconstruct:scorched_stone_[bf]*,Scorched Stone,fluid,4,Melted in the foundry,,,,keep,,,
 tconstruct,tconstruct:meat_soup_[bf]*,Meat Soup,fluid,0,Melted in the smeltery,,,,keep,,,
-tconstruct,tconstruct:beetroot_soup_[bf]*,Beetroot Soup,fluid,0,Melted in the smeltery,,,,keep,,,
-tconstruct,tconstruct:mushroom_stew_[bf]*,Mushroom Stew,fluid,0,Melted in the smeltery,,,,keep,,,
-tconstruct,tconstruct:rabbit_stew_[bf]*,Rabbit Stew,fluid,0,Melted in the smeltery,,,,keep,,,
-tconstruct,tconstruct:honey_[bf]*,Honey,fluid,0,Melted in the smeltery,,,,keep,,,
+tconstruct,tconstruct:beetroot_soup_[bf]*,Beetroot Soup,fluid,0,Melted in the smeltery,,,,keep,,,"kept: different job, the fluid form of the stew for smeltery melting and bowl casting"
+tconstruct,tconstruct:mushroom_stew_[bf]*,Mushroom Stew,fluid,0,Melted in the smeltery,,,,keep,,,"kept: different job, the fluid form of the stew for smeltery melting and bowl casting"
+tconstruct,tconstruct:rabbit_stew_[bf]*,Rabbit Stew,fluid,0,Melted in the smeltery,,,,keep,,,"kept: different job, the fluid form of the stew for smeltery melting and bowl casting"
+tconstruct,tconstruct:honey_fluid,Honey (Tinkers fluid),fluid,0,One honey fluid: Create's; Tinkers melts honey into create:honey,,,,merge,datapack,create:honey,wave 3 consolidation
+tconstruct,tconstruct:honey_bucket,Honey Bucket (Tinkers),item,0,One honey bucket,,,,merge,datapack,create:honey_bucket,wave 3 consolidation
 tconstruct,tconstruct:earth_slime_[bf]*,Earth Slime,fluid,0,Melted in the smeltery,,,,keep,,,
 tconstruct,tconstruct:sky_slime_[bf]*,Sky Slime,fluid,1,Melted in the smeltery,,,,keep,,,
 tconstruct,tconstruct:ichor_[bf]*,Ichor,fluid,4,Melted in the foundry,,,,keep,,,
@@ -282,14 +288,14 @@ tconstruct,tconstruct:husk_head,Husk Head,item,0,Mob drop; slime skull casting,,
 tconstruct,tconstruct:husk_wall_head,Husk Head (wall),block,0,Mob drop,,,,keep,,,
 tconstruct,tconstruct:piglin_brute_head,Piglin Brute Head,item,4,Mob drop; slime skull casting,,,,keep,,,
 tconstruct,tconstruct:piglin_brute_wall_head,Piglin Brute Head (wall),block,4,Mob drop,,,,keep,,,
-tconstruct,tconstruct:spider_head,Spider Head,item,0,Mob drop; slime skull casting,,,,keep,,,
+tconstruct,tconstruct:spider_head,Spider Head,item,0,Mob drop; slime skull casting,,,,keep,,,kept: Tinkers is the head family (slime skull material); asks quark to merge supplementaries:spider_head here
 tconstruct,tconstruct:spider_wall_head,Spider Head (wall),block,0,Mob drop,,,,keep,,,
 tconstruct,tconstruct:stray_head,Stray Head,item,0,Mob drop; slime skull casting,,,,keep,,,
 tconstruct,tconstruct:stray_wall_head,Stray Head (wall),block,0,Mob drop,,,,keep,,,
 tconstruct,tconstruct:zombified_piglin_head,Zombified Piglin Head,item,4,Mob drop; slime skull casting,,,,keep,,,
 tconstruct,tconstruct:zombified_piglin_wall_head,Zombified Piglin Head (wall),block,4,Mob drop,,,,keep,,,
 tconstruct,tconstruct:*armor_stand,Armor stands,item,0,"Wood, bone, bamboo, glass",exile:workbench,construction,1,keep,,,
-tconstruct,tconstruct:gold_bars,Gold Bars,block,2,Gold,,,,keep,,,
+tconstruct,tconstruct:gold_bars,Gold Bars (Tinkers),block,2,One gold bars: Quark's (quark family's call); scorched table and casting retargeted,,,,merge,datapack,quark:gold_bars,wave 3 consolidation
 tconstruct,tconstruct:punji,Punji Sticks,block,0,Sugar cane,,,,keep,,,
 tconstruct,tconstruct:piggy_backpack,Piggy Backpack,item,0,Saddle,,,,keep,,,
 tconstruct,tconstruct:efln_ball,EFLN,item,1,Gunpowder and flint,,,,keep,,,
@@ -360,7 +366,7 @@ apotheosis,apotheosis:sigil_of_supremacy,Sigil of Supremacy,item,8,Sigil; Act 8,
 apotheosis,apotheosis:vial_of_*,Vials,item,3,"Gem extraction, expulsion, unnaming",exile:alchemy_bench,alchemy,15,keep,,,
 apotheosis,apotheosis:lucky_foot,Lucky Rabbit's Foot,item,1,Loot,,,,keep,,,
 apotheosis,apotheosis:star_cube,Star Cube,item,7,Loot,,,,keep,,,
-apotheosis,apotheosis:ender_lead,Ender Lead,item,8,Carries a mob,,,,keep,,,
+apotheosis,apotheosis:ender_lead,Ender Lead (Apotheosis),item,8,Legacy copy; no recipe makes it,,,,merge,none,apothic_enchanting:ender_lead,wave 3 consolidation
 apotheosis,apotheosis:music_disc_*,Apotheosis music discs,item,4,Boss loot,,,,keep,,,
 apotheosis,apotheosis:potion_charm*,Potion Charm,item,-,Potion charms are cut (decision),,,,cut,datapack,exile_core:flask,
 apotheosis,apotheosis:*spawner_rune,Spawner runes,item,-,The spawner module is cut (decision),,,,cut,datapack,fixed spawners (no spawner modification),
@@ -456,7 +462,6 @@ create_sa,create_sa:chains,Chains,item,1,Gadget part,,,,hide,,,
 create_sa,create_sa:brass_cube,Brass Cube,block,1,Decorative,exile:masonry_table,construction,5,keep,,,
 create_sa,create_sa:propeller_render_prop,Propeller prop,block,1,Render helper,,,,hide,,,
 create_sa,create_sa:heap_of_experience,Heap of Experience,item,-,Vanilla XP is gone,,,,cut,datapack,Resonance,
-create_sa,create_sa:block_picker,Block Picker,item,-,Gravity-gun gadget,,,,cut,datapack,create:wrench and Create contraptions,
 create_sa,mechanic:create_sa:enchantments,"Digging, Impact, Gravity Gun, Hellfire, Chunk Eater, Above the Clouds",mechanic,-,Enchantments for the cut gadgets,,,,cut,config,Tinkers modifiers,
 create_sa,recipe:create_sa:*,Create SA conversions,recipe,-,"Cut: netherrack and deepslate from nothing, slime to magma cream, quartz to XP, books and cobwebs by assembly, vanilla armor haunting, vault component",,,,cut,datapack,"each output's own recipe (books, Apothic cobweb, Nether netherrack)",
 create_sa,recipe:create_sa:*_coral_revive,Coral revival,recipe,3,Filling dead coral with healing potion; kept,create:spout,alchemy,15,keep,,,
@@ -483,9 +488,9 @@ firstaid,firstaid:adrenaline_injector,Adrenaline Injector,item,2,Golden apple an
 firstaid,firstaid:defibrillator,Defibrillator,item,3,"Bronze, electrum, redstone block: electricity opens at Act 3",exile:engineering_bench,engineering,15,recipe,datapack,,
 parcool,mechanic:parcool:moves,Parkour moves,mechanic,0,"The base of Agility. Agility 1 rolls (breakfall, dodge) and ledge climbs (hang on, climb up); 20 wall run; 30 slide; 40 wall jump; 45 dash (fast run, long jump); 60 swing (grapple, zipline); the rest at Agility 10",,agility,1,hook,core-hook,"Exile Core grants ParCool actions by Agility level, then ParCool's own skill tree UI is turned off",config can't gate per player; ParCool's learning stays until the hook
 parcool,parcool:traceur_gloves,Traceur's Gloves,item,1,Leather and iron nuggets; a Curios accessory that saves wall-slide damage,exile:loom,tailoring,5,keep,,,
-parcool,parcool:traceur_boots,Traceur's Boots,item,1,Leather and iron nuggets; a Curios accessory,exile:loom,tailoring,5,keep,,,
-parcool,parcool:grappling_hook*,Grappling Hook,item,1,Iron and string; Agility 60 to swing,exile:workbench,agility,60,gate,,,
-parcool,parcool:hook,Hook,item,1,Iron,exile:workbench,agility,5,keep,,,
+parcool,parcool:traceur_boots,Traceur's Boots,item,-,"Boots: all armor is Tinkers (Ian, wave 3)",,,,cut,datapack,tconstruct:travelers_boots (feather falling),"wave 3: recipe off; the gloves stay (hand Curios, no Tinkers piece does it)"
+parcool,parcool:grappling_hook*,Grappling Hook,item,1,"Four iron ingots, two nuggets and string (the hook step folded in); Agility 60 to swing",exile:workbench,agility,60,gate,,,
+parcool,parcool:hook,Hook,item,-,A one-use step with no verb,,,,cut,datapack,parcool:grappling_hook,"wave 3: folded, the grappling hook takes its 3 iron ingots directly"
 parcool,parcool:*zipline*,Ziplines,item,1,"Iron, chain, string",exile:workbench,agility,60,gate,,,
 parcool,parcool:parcool_guide,ParCool Guide,item,0,Guide books are hidden,,,,hide,datapack,,recipe and join grant removed
 gravestone,gravestone:gravestone,Grave,block,0,Placed on death and holds your items,exile:masonry_table,construction,1,keep,,,
@@ -590,3 +595,4 @@ tconstruct,mechanic:tconstruct:material/bronze,Tinkers bronze material,mechanic,
 tconstruct,mechanic:tconstruct:material/steel,Tinkers steel material,mechanic,4,#c:ingots/steel; Materials tab act 4,tconstruct:foundry_controller,smithing,22,keep,,,wave2: materials request (cast iron is mechanic:tconstruct:cast_iron)
 tconstruct,mechanic:tconstruct:withering,Withering modifier,mechanic,7,"A witherite ingot (cataclysm:witherite_ingot, the Harbinger) at the worktable",tconstruct:modifier_worktable,smithing,46,hook,fork,,"wave2: R3; Exile Tinkers modifier, wither on hit (#6)"
 tconstruct,mechanic:tconstruct:mining_tier_8,Act 8 mining tier,mechanic,8,"A Tinkers tier above netherite for platinum, ilmenite and spodumene",,mining,55,hook,fork,,wave2: vanilla and late-tech request; Exile Tinkers tier tag (#6)
+tconstruct,mechanic:tconstruct:mod_metals,Every kept mod metal as a Tinkers material,mechanic,1,"Zinc and andesite alloy (1), tin (1), wrought iron (4), nethersteel (5), pyrium (5), nickel, aluminum, invar (6), sky steel, biosteel, energite, prometheum (7), titanium, titanium alloy, tungsten (8), iridium (9) with traits",,,,hook,fork,,wave 3 (Ian): each mod's metals become Tinkers materials; Exile Tinkers materials (#6); merged metals ride their survivor

@@ -84,7 +84,8 @@ r(ISS, i("alchemist_cauldron"), "Alchemist Cauldron", "block", 1, "iron, essence
   mech="core-hook", rep="exile_core:alchemist_cauldron (#63, PR #87)", notes="Ink moved to the Create mixer now; elixirs, blood vials, recycling ride here until #87 merges")
 r(ISS, i("blood_cauldron"), "Blood Cauldron", "block", 5, "catacombs; blood school", "hook", mech="core-hook",
   rep="exile_core:alchemist_cauldron (#63)", notes="Fills blood vials from mobs killed beside it; blood focus Act 5")
-r(ISS, i("pedestal"), "Pedestal", "block", 0, "stone bricks", "keep", station="exile:masonry_table", skill="construction", mech="none")
+r(ISS, i("pedestal"), "Pedestal", "block", 0, "merged", "merge", mech="datapack", rep="supplementaries:pedestal",
+  notes="Wave 3: same display pedestal from stone bricks; recipe off, the block drops Supplementaries' pedestal")
 
 # ======================================================================= spellbooks
 r(ISS, i("iron_spell_book"), "Ironbound Tome (Field tome stand-in)", "item", 2, "silver, leather, arcane cloth; Tailoring 10",
@@ -124,12 +125,13 @@ for p, a, n, mat, heat in [("common_ink", 1, "Common Ink", "ink sac + redstone +
 r(ISS, i("arcane_essence"), "Arcane Essence", "item", 1, "loot and mage drops", "hook", mech="core-hook",
   rep="Resonium salts / Resonance (Exile Core, Act 3, #81)", notes="The one Iron's reagent kept; becomes Resonance once Resonium exists")
 r(ISS, i("magic_cloth"), "Arcane Cloth", "item", 1, "wool + arcane essence; Tailoring 5", "gate", station="exile:loom", skill="tailoring", mech="none")
-r(ISS, i("cinder_essence"), "Cinder Essence", "item", 4, "blazes, citadel", "keep", mech="none", notes="Fireward ring, cauldron, soulcaller")
+r(ISS, i("cinder_essence"), "Cinder Essence", "item", 4, "merged", "merge", mech="datapack", rep="minecraft:blaze_powder",
+  notes="Wave 3: the same blaze-drop fire reagent; recipes and loot now use blaze powder")
 r(ISS, i("lightning_bottle"), "Bottle o' Lightning", "item", 1, "lightning; lightning focus", "keep", mech="none")
 r(ISS, i("frozen_bone"), "Frozen Bone", "item", 2, "strays, ice spider dens", "keep", mech="none", notes="ice focus")
 r(ISS, i("permafrost_shard"), "Permafrost Shard", "item", 2, "impaled icebreaker", "keep", mech="none")
-r(ISS, i("icy_fang"), "Icy Fang", "item", 2, "ice spiders", "keep", mech="none")
-r(ISS, i("ice_venom_vial"), "Ice Venom Vial", "item", 2, "ice spider den", "hook", mech="core-hook", rep="Exile Core coating (#63)")
+cut(ISS, i("icy_fang"), "Icy Fang", "item", "Exile Core coatings (#63)", "Wave 3: only brewed ice venom, which fed cut items")
+cut(ISS, i("ice_venom_vial"), "Ice Venom Vial", "item", "Exile Core coatings (#63)", "Wave 3: a dead end once the boreal blade and ice book are cut")
 r(ISS, i("ice_spider_pheromones"), "Ice Spider Pheromones", "item", 2, "ice spiders", "keep", mech="none")
 r(ISS, i("divine_pearl"), "Divine Pearl", "item", 2, "gold + amethyst; holy focus", "keep", mech="none")
 r(ISS, i("blood_vial"), "Blood Vial", "item", 5, "blood cauldron; blood focus", "keep", mech="none")
@@ -248,10 +250,12 @@ r(ISS, i("bone_vault"), "Bone Vault", "block", 5, "catacombs (bone key)", "hide"
 r(ISS, i("cinderous_vault"), "Cinderous Vault", "block", 5, "citadel (decrepit key)", "hide", mech="datapack", notes="structure block")
 
 # ======================================================================= decor blocks
-r(ISS, i("book_stack"), "Book Stack", "block", 0, "books", "keep", station="exile:workbench", skill="construction", mech="none", notes="furniture")
-r(ISS, i("brazier"), "Brazier", "block", 1, "campfire + iron nuggets", "keep", station="exile:workbench", skill="construction", mech="none")
+r(ISS, i("book_stack"), "Book Stack", "block", 0, "merged", "merge", mech="datapack", rep="supplementaries:book_pile",
+  notes="Wave 3: placed books do the job; recipe off, the block drops books")
+r(ISS, i("brazier"), "Brazier", "block", 1, "campfire + iron nuggets", "keep", notes="Kept: the craftable brazier; Twilight's is a structure-only block (Act 7)", station="exile:workbench", skill="construction", mech="none")
 r(ISS, i("brazier_soul"), "Soul Brazier", "block", 4, "soul campfire", "keep", station="exile:workbench", skill="construction", mech="none")
-r(ISS, i("firefly_jar"), "Firefly Jar", "block", 1, "glass + lantern + essence", "keep", station="exile:workbench", skill="construction", mech="none")
+r(ISS, i("firefly_jar"), "Firefly Jar", "block", 1, "merged", "merge", mech="datapack", rep="twilightforest:firefly_jar",
+  notes="Wave 3: Twilight owns fireflies (a caught firefly in a jar); recipe off, the block drops Twilight's jar")
 r(ISS, i("nether_brick_pillar"), "Nether Brick Pillar", "block", 4, "stonecutter", "keep", station="exile:masonry_table", skill="construction", mech="none")
 r(ISS, i("tyros_statue"), "Tyros Statue", "block", 5, "pyrium trophy", "keep", mech="none", notes="trophy furniture")
 r(ISS, i("portal_frame"), "Portal Frame", "block", 8, "platinum + electrum + ender pearls; Arcana 55", "recipe", station="exile:arcana_bench",

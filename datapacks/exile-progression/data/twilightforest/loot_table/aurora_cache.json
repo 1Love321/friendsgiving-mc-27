@@ -183,7 +183,7 @@
               "function": "minecraft:set_count"
             }
           ],
-          "name": "twilightforest:arctic_fur",
+          "name": "minecraft:leather",
           "type": "minecraft:item"
         }
       ],
@@ -204,7 +204,7 @@
               "function": "minecraft:set_count"
             }
           ],
-          "name": "twilightforest:arctic_fur",
+          "name": "minecraft:leather",
           "type": "minecraft:item",
           "weight": 75
         },

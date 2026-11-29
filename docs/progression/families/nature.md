@@ -1,6 +1,6 @@
 # Nature family: Dynamic Trees, DT Plus, DT Quark, DT Terralith, Complicated Bees, Serene Seasons
 
-Audit of 29 Nov 2026, wave 2 the same day. Ledger: `ledger/nature.csv` (163 rows; every item and block of the six namespaces covered,
+Audit of 29 Nov 2026, wave 2 the same day. Ledger: `ledger/nature.csv` (171 rows; every item and block of the six namespaces covered,
 `build.py --check --coverage nature` clean). Sources: the content index for the six jars, the installed default
 configs, design.md "Climate, soil and living things" and "Bees and genetics", the flora tab, docs/wiring.md.
 
@@ -166,6 +166,33 @@ sets for the woods below. **Gaps (no species exists):**
 - `check_holes.py --family nature`: 0. The first-pass `minecraft:gyrofuge_panel` leak is closed (vanilla removed it).
 - Generators saved in `tools/progression/generators/nature/` (`nature_ledger.py`, `nature_datapack.py`).
 
+## Wave 3: consolidation
+
+Every line of `consolidate/nature.md` judged, plus a pass beyond it. Counts: 3 merges, 2 cuts (folds), 0 new cuts of
+whole systems.
+
+| Line | Verdict |
+| --- | --- |
+| Lookalike: `complicated_bees:bee_nest` / `minecraft:bee_nest` | Kept: different job for now. The vanilla nest is the Act 0 wild honey source (honeycomb, honey bottles, vanilla bees); the Complicated Bees nest yields princesses and drones with genes. They become one when vanilla bees join the genome (hook 8) |
+| Chain: analyzer -> autolyzer | Kept: the autolyzer is its own machine (automation of analysis). Both go together when the Breeder's Loupe lands (hook 1) |
+| Chain: pearl shard -> ender pearl | **Folded.** Pressing a mysterious comb gives `minecraft:ender_pearl` at a quarter of the old shard chance; `pearl_shard` and `shard_to_pearl` cut |
+| Chain: woven mesh -> silky upgrade | **Folded.** With apiarist armor cut, the mesh's only use was the silky upgrade, which now takes silk wisps; `woven_mesh` cut |
+| Chain: calendar -> season sensor | Kept: the calendar is an item in its own right (hung in an item frame, the in-world season surface) |
+
+Beyond the script:
+- **Frames merged.** The waxed and honeyed frames are production tiers of the frame (rule 2: numbers, no verb), so both
+  merge into `complicated_bees:frame`; the climate and effect frames (icy, dry, wet, hot, twisting, restrictive,
+  soothing, deadly) stay, each a verb. Their effects are inferred from Complicated Bees' Forestry model: the jar has no
+  frame data in the index, so the fork should confirm (hook 7).
+- **One frame stick.** The honeyed stick merges into the waxed stick (the soothing frame now uses waxed sticks).
+- Kept, checked: honey droplet (the pressing product; bottles and Create honey are filled from it, not a second
+  route), honeyed planks (intermediate for two recipes), the wax decor set (decor), the meter (already hooked to the
+  Ledger as a second meter), the Dynamic Trees dirt bucket and mega seeds (verbs), the analyzer and microscope (hooked).
+- Apiary upgrades: waxed and honeyed upgrades may be pure rate tiers too; left for the fork to check (hook 7), since
+  the upgrades' effects aren't in the index.
+
+Requests: none new. Old worlds: none exist yet, so no conversion recipes for the merged frames.
+
 ## Design calls
 
 1. **Redwood and Dynamic Trees.** Our redwoods grow 1x1 to 7x7 trunks from GregTech-style squares, and elders are
@@ -178,3 +205,4 @@ sets for the woods below. **Gaps (no species exists):**
    design's "few Resonant bees" allow. Recommend cutting now and adding one Resonant line in the fork.
 3. **The apiary's act gate.** Silver (Act 2, applied) as a stand-in for the Royal Comb. Recommend the Royal Comb once
    Frontier ships the Thrummother.
+- Integration (boot test): the six three-output comb recipes (stringy, royal, silky, mysterious, simmering, rotten) became create:milling, because Create pressing allows only two outputs. Carry this into the nature generator before re-running it.

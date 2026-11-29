@@ -22,7 +22,7 @@ configs were read for every key set. Curios, Polymorph and Contraption Terminals
 | 4 | Riveted backpack (18 slots); drawer and backpack void upgrades; illumination | steel, Keeper's Crucible, obsidian |
 | 6 | Drawer density tier II; advanced backpack upgrades | echo shards, diamond |
 | 7 | AE2: certus growth, charger, inscriber, controller, drives, 1k item cells, Resonium cell (4k, holds blocks), 1k fluid cells, buses, terminals, autocrafting; drawer tier III; Nether Star backpack (27 slots) | nickel, Nether Star, Liquid Resonance |
-| 8 | Matter condenser, singularities; ExtendedAE (crystal assembler, circuit cutter, fixer, Assembler Matrix, faster buses and providers); MEGA bulk cell, compression, sky steel and sky bronze | platinum |
+| 8 | Matter condenser, singularities; ExtendedAE (crystal assembler, circuit cutter, fixer, Assembler Matrix, faster buses and providers); MEGA bulk cell, compression, sky steel | platinum |
 | 9 | Wireless (access points, terminals, universal terminal, ExtendedAE connectors), quantum rings and bridge card, spatial IO; space backpack (36 slots) | prometheum |
 
 ## What the data pack, configs and Core data change
@@ -173,8 +173,8 @@ chamber and spatial anchor.
 
 - **materials:** the tags these recipes use must exist: `#c:dusts/resonium` (Resonium salts, Act 3; rename here if
   you pick another form), `#c:ingots/nickel` (Act 7), `#c:ingots/platinum` (Act 8), `#c:ingots/prometheum` (Act 9),
-  `#c:ingots/steel`, `#c:ingots/bronze`, `#c:ingots/brass`, `#c:plates/brass`. Sky steel and sky bronze are MEGA's own
-  alloys at Act 8 and need Materials tab rows. If your one silicon recipe isn't quartz plus carbon, remove
+  `#c:ingots/steel`, `#c:ingots/bronze`, `#c:ingots/brass`, `#c:plates/brass`. Sky steel is MEGA's own
+  alloy at Act 8 and needs a Materials tab row. If your one silicon recipe isn't quartz plus carbon, remove
   `extendedae:smelting/quartz_blend` and `blasting/quartz_blend` too.
 - **magic:** Liquid Resonance must be tagged `#c:experience` and placeable as a source block (AE2 checks the fluid in
   the world for its transforms).
@@ -214,3 +214,50 @@ chamber and spatial anchor.
   Sophisticated `backpack_upgrade` type for the netherite tier are written from the mods' formats, not tested in game.
 - Recipes that need tags nobody fills yet (`#c:dusts/resonium`, `#c:ingots/prometheum`) are uncraftable until the
   materials family adds them; that is the gate, not a hole, since nothing earlier depends on them.
+
+## Wave 3: consolidation
+
+I judged every line of `consolidate/storage.md`, then looked past it. The results are 6 merges and 2 cuts (sky bronze
+counts its ingot and block), with no folds. Six recipes were retargeted. `machine_xp/megacells.json` is gone, because
+nothing in it is left.
+
+**Merged or cut**
+- `ae2:ender_dust` merges into `garnished:crushed_ender_pearl`. Both are `#c:dusts/ender_pearl`, and the Create
+  millstone makes Garnished's. AE2's inscriber recipe is disabled, and every AE2 recipe uses the tag.
+- `ae2:dense_energy_cell` merges into `ae2:energy_cell`. A bigger battery is numbers only. The energy card, both AE2
+  wireless terminals, the two ae2wtlib pattern terminals and ExtendedAE's wireless pattern terminal now take an energy cell.
+- `megacells:cell_dock` merges into `ae2:drive`: one block holds cells on the network.
+- `megacells:portable_cell_workbench` merges into `ae2:cell_workbench`, and `megacells:mega_item_cell_housing` into
+  `ae2:item_cell_housing` (the workbench was its last use).
+- `ae2:smooth_sky_stone_chest` merges into `ae2:sky_stone_chest`: one sky stone chest.
+- `ae2:name_press` is cut, replaced by the anvil: renaming is the anvil's job.
+- `megacells:sky_bronze_ingot` and `sky_bronze_block` are cut. They were a dead end once the MEGA fluid cells merged.
+
+**Kept: different job**
+- Silicon (`ae2:silicon` against `chemlib:silicon`). Materials made AE2's the `#c:silicon` survivor, and ChemLib's is
+  the Chemist's Chart element. Merging two of materials' items is their call (request below).
+- Void upgrades. The drawer's voids overflow in a block, and the backpack's voids what you pick up.
+- Chains, all kept:
+  - The energy acceptor and the toggle buses are block and part forms of one thing.
+  - The pattern encoding terminal and the wireless booster are products in their own right.
+  - The entro seed grows in water, which is an in-world verb.
+  - The bulk component swaps between housings, as every AE2 component does. It can't fold, because its inputs and
+    the cell's don't fit one 3x3 grid.
+  - The compression card is an upgrade card.
+  - The remote upgrade works by itself.
+- Also checked:
+  - ExtendedAE's crystal assembler transforms take the same inputs as AE2's in-world transforms at the same ratio, so
+    it is a faster machine (allowed). The same holds for the circuit cutter against the inscriber.
+  - Entro is ExtendedAE's own Act 8 crystal line.
+  - Illuminated panels, cable looks, key buttons (in-world switches) and half or full drawers are looks and shapes.
+
+**Requests**
+- **create-core:** disable `create:milling/compat/ae2/ender_pearl`. It mills the merged AE2 ender dust, so the same
+  millstone job is done twice.
+- **late-tech:** `oritech:centrifuge/compat/ae2/endericcompound` uses `ae2:ender_dust`. Retarget it to
+  `#c:dusts/ender_pearl`.
+- **materials:** decide `chemlib:silicon` against `ae2:silicon`: one item per element, or a note that the chart element
+  and the processor silicon are different jobs.
+
+**Checks:** `build.py --check --coverage storage` is clean, and `check_datapacks.py` is OK. `check_holes.py` lists 5
+lines, all the `#c:experience` fluid-tag false positive from wave 2.

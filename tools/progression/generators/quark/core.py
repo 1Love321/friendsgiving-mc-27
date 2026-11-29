@@ -60,7 +60,7 @@ for i in s:
     elif n in('present',) or (n.startswith('present_')):
         fs[i]={"category":"decor","value":1,"room":"any","act":0}
     elif n in('spider_head','enderman_head'):
-        if n=='spider_head': fs[i]={"category":"trophy","value":2,"room":"any","act":0}
+        pass  # wave 3: spider head merged into tconstruct's; enderman head cut
     elif n in('urn',):
         fs[i]={"category":"decor","value":1,"room":"any","act":0}
     elif n in('copper_sconce','stone_lamp','deepslate_lamp','blackstone_lamp','end_stone_lamp','sconce_glow','sconce_green','sconce_ender','sconce_nether_brass'):
@@ -68,6 +68,8 @@ for i in s:
         fs[i]={"category":"lamp","value":2,"room":"any","act":act}
     elif n in('rope_chandelier','rope_glow_chandelier','rope_soul_chandelier','rope_ender_chandelier'):
         pass
+for gone in ('supplementaries:item_shelf','supplementaries:spider_head'):   # wave 3: cut / merged
+    fs.pop(gone,None)
 dump(p, fs)
 fa={}
 for i in a:

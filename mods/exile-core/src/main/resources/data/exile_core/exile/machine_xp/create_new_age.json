@@ -4,21 +4,5 @@
   },
   "create_new_age:heat_pipe": {
     "build": 3
-  },
-  "create_new_age:reactor_casing": {
-    "build": 6
-  },
-  "create_new_age:reactor_rod": {
-    "build": 20,
-    "first_run": 15
-  },
-  "create_new_age:reactor_heat_vent": {
-    "build": 10
-  },
-  "create_new_age:reactor_fuel_acceptor": {
-    "build": 10
-  },
-  "create_new_age:reactor_glass": {
-    "build": 6
   }
 }

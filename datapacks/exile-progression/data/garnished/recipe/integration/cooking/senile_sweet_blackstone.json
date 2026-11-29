@@ -1,29 +1,7 @@
 {
-  "container": {
-    "id": "minecraft:blackstone"
-  },
-  "cookingtime": 200,
-  "experience": 1.0,
-  "ingredients": [
-    {
-      "tag": "c:dusts/sodium_chloride"
-    },
-    {
-      "item": "garnished:garnish_powder"
-    },
-    {
-      "item": "garnished:senile_spread"
-    }
-  ],
   "neoforge:conditions": [
     {
-      "modid": "farmersdelight",
-      "type": "neoforge:mod_loaded"
+      "type": "neoforge:false"
     }
-  ],
-  "recipe_book_tab": "misc",
-  "result": {
-    "id": "garnished:senile_sweet_blackstone"
-  },
-  "type": "farmersdelight:cooking"
+  ]
 }

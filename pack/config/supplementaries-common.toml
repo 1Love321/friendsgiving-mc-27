@@ -132,6 +132,14 @@
 		# The lever sconce is a redstone switch.
 		sconce_lever = false
 
+	[building.spider_head]
+		# One spider head: Tinkers' (wave 3; gear's request). Spiders drop tconstruct:spider_head.
+		enabled = false
+
+	[building.item_shelf]
+		# One wall shelf: Handcrafted's shelves (Handcrafted owns furniture; wave 3).
+		enabled = false
+
 [general]
 	# The red merchant sells bombs and cannon parts for emeralds: trading is Exile Commons' shop counters and coins.
 	red_merchant_spawn_multiplier = 0.0

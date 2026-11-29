@@ -29,7 +29,7 @@ network, only for trains.
 
 ## What the data pack, configs and Core data change
 
-- **Data pack** (`datapacks/exile-progression/data/<ns>/`): 270 recipes removed (242 of them tracks for wood mods not in the pack), 28 rewritten or restored, 3 tags. Rewrites put
+- **Data pack** (`datapacks/exile-progression/data/<ns>/`): 273 recipes removed (242 of them tracks for wood mods not in the pack, 3 wave 3 folds), 30 rewritten or restored, 3 tags. Rewrites put
   each rung on its act material: physics assembler +bronze sheet; tires dried kelp -> `#c:ingots/rubber`; borehead,
   rock cutting wheel and hot-air burner -> steel sheet; jetpack elytra -> propeller, brass -> steel; wing mesh elytra
   piece -> leather; cannon mounts and wheels iron -> bronze sheet; HE, AP, shrapnel, fluid shells and AP shot iron ->
@@ -153,3 +153,47 @@ helmet -> the turret. Creative physics staff.
 - **R1** (oil) doesn't touch us: no vehicle mod makes fuel; engines burn what the fuel table lists.
 - **Generator**: `tools/progression/generators/vehicles/gen_dp.py` (with `ci.py`) writes every data pack file. The
   ledger generator was overwritten in the shared scratch folder, so `ledger/vehicles.csv` is now maintained by hand.
+
+## Wave 3
+
+Consolidation against `consolidate/vehicles.md` (re-run after the changes: 3 lookalikes, 3 deadends, 6 chains left, every one handled below). Totals: 0 merges inside vehicles, 3 cuts by fold, 3 recipes rewritten, 2 merges requested from other families.
+
+**Folds (one-recipe steps with no verb of their own; recipes disabled, ledger `cut` rows with `replaced_by`):**
+
+- `createbigcannons:empty_powder_charge` into `createbigcannons:powder_charge`: the charge is now shapeless packed gunpowder, two string and a wool. The empty bag was a crafting-grid step with no machine.
+- `createbigcannons:hardened_nitro` into `createbigcannons:milling/nitropowder`: the furnace step added nothing; the millstone grinds congealed nitro straight to nitropowder (same yield, 2).
+- `createbigcannons:pair_of_cannon_wheels` into `createbigcannons:cannon_carriage`: the bottom row is now bronze sheet, log, bronze sheet. My wave 1 bronze override of the wheels is replaced by this, so the carriage stays an Act 3 bronze item.
+
+**Lookalikes:**
+
+- Music discs: kept. Each disc is a different song, so a different job.
+- Throttle lever: request to decor (below). Vehicles keeps `simulated:throttle_lever`.
+- Track buffer: request to create-core (below). Vehicles keeps `railways:buffer`.
+
+**Deadends (all kept, each has a use outside recipes):**
+
+- `createbigcannons:quickfiring_mechanism`: kept. It is applied in the world to a sliding breech to make a quick-firing breech.
+- `createbigcannons:ram_rod`: kept. It is the hand tool that loads and clears a cannon.
+- `pantographsandwires:wire_coil`: kept. It is the tool that strings catenary wire between poles.
+
+**Chains kept:**
+
+- `aeronautics:end_stone_powder`: kept, because crushing is a machine step.
+- `createbigcannons:packed_gunpowder`: kept, because compacting is a machine step and it is also the cannon's loose charge block.
+- `createbigcannons:spring_wire`: kept. It is cut on a saw and then feeds a sequenced assembly.
+- `simulated:engine_assembly`: kept. It is the sequenced assembly's own product.
+- `pantographsandwires:empty_wire_coil`: kept. It is the coil's empty state; it is filled with wire to make the wire coil.
+- `simulated:rope_coupling`: kept. It is a placed block that couples ropes between assemblies, and the plunger launcher also takes it.
+
+**Beyond the script, kept as different jobs:**
+
+- Honey glue (Aeronautics, marks a physics assembly) vs Create super glue (contraptions): different machines read them.
+- Symmetric sails: these are shape variants of Create's sails, not a second windmill.
+- CBC basin melting: this is the same metal-to-fluid job as the Tinkers smeltery, but it feeds cannon casts. I checked that no route reaches steel or nethersteel earlier this way: steel and nethersteel melting needs superheat (wave 1).
+- Conductor whistle vs create-core's portable whistle: these do different jobs. The conductor whistle calls a train's conductor, while the portable whistle only plays a sound.
+- One mounted gun, one envelope heater, one rope, one coke, one wire and one rod were already settled in wave 1.
+
+**Requests (Wave 3):**
+
+- create-core: merge `create_things_and_misc:train_stop` into `railways:buffer`. They do the same job (a track-end stop). Steam 'n' Rails has the fuller family: narrow, wide and mono buffers, and headstocks. Disable train_stop's recipe and add a `merge` row with `replaced_by` `railways:buffer`.
+- decor: merge `bits_n_bobs:throttle_lever` into `simulated:throttle_lever`, if the Bits 'n' Bobs lever only sets a redstone or kinetic level. Simulated's lever is the one that drives vehicle engines, and vehicles owns vehicle controls. If the Bits 'n' Bobs lever does something Simulated's cannot, keep both with a note.

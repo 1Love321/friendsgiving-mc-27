@@ -164,7 +164,24 @@ CHEM_MERGE = {
     "chemlib:iron_plate": "create:iron_sheet", "chemlib:copper_plate": "create:copper_sheet",
     "chemlib:gold_plate": "create:golden_sheet", "chemlib:zinc_ingot": "create:zinc_ingot",
     "chemlib:zinc_nugget": "create:zinc_nugget", "chemlib:zinc_metal_block": "create:zinc_block",
+    # Wave 3: one cobalt (Tinkers' smeltery metal, its ore and its tool material), so nothing opens early on a second one
+    "chemlib:cobalt_ingot": "tconstruct:cobalt_ingot", "chemlib:cobalt_nugget": "tconstruct:cobalt_nugget",
+    "chemlib:cobalt_metal_block": "tconstruct:cobalt_block",
+    # Wave 3: one fluid each, from the mod whose machine makes it
+    "chemlib:ethanol_bucket": "createdieselgenerators:ethanol_bucket",
+    "chemlib:sulfuric_acid_bucket": "oritech:still_sulfuric_acid_bucket",
+    # Wave 3: one silicon (AE2's, the #c:silicon survivor)
+    "chemlib:silicon": "ae2:silicon",
 }
+# Wave 3: ChemLib is a library; its element and compound items have no recipe in this pack. A form is kept only when
+# something in the pack makes it (directly, or a sibling Almost Unified folds into it): chem_sources.py writes the list.
+SOURCED = {i for i, (src, _) in json.load(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "chem_sources.json"))).items() if src}
+SOURCED |= {"chemlib:sulfur_dust"}  # made by the rewritten tfmg:crushing/sulfur below
+CANON = {"water": "minecraft:water_bucket", "carbon": "minecraft:coal", "copper": "minecraft:copper_ingot",
+         "iron": "minecraft:iron_ingot", "gold": "minecraft:gold_ingot", "zinc": "create:zinc_ingot",
+         "cobalt": "tconstruct:cobalt_ingot", "sulfur": "chemlib:sulfur_dust", "silicon_dioxide": "minecraft:quartz",
+         "calcium_carbonate": "create:limestone", "kaolinite": "minecraft:clay_ball", "sucrose": "minecraft:sugar",
+         "ethanol": "createdieselgenerators:ethanol_bucket", "sulfuric_acid": "oritech:still_sulfuric_acid_bucket"}
 
 chem_ids = set(i for i in J["chemlib"]["items"] + J["chemlib"]["blocks"])
 R("chemlib", "chemlib:*", "ChemLib elements and compounds outside the Chemist's Chart set", "item", 0,
@@ -177,8 +194,19 @@ for name, (act, why) in list(ELEMENTS.items()) + list(COMPOUNDS.items()):
         if i in chem_ids:
             keep_chem.append(i)
             if i in CHEM_MERGE:
-                R("chemlib", i, "", "item", act, f"Almost Unified picks {CHEM_MERGE[i]}", "merge",
-                  mech="config", repl=CHEM_MERGE[i], notes="ChemLib form loses to the Create item")
+                keep_chem.remove(i)
+                R("chemlib", i, "", "item", act, f"one item: {CHEM_MERGE[i]}", "merge",
+                  mech="config", repl=CHEM_MERGE[i], notes="the other mod's item does this job (wave 3)")
+            elif f == "" or i not in SOURCED:
+                keep_chem.remove(i)
+                rep = CANON.get(name, "") if f == "" else ""
+                if not rep:
+                    for g in ("_ingot", "_dust"):
+                        if f"chemlib:{name}{g}" in SOURCED:
+                            rep = f"chemlib:{name}{g}"; break
+                R("chemlib", i, "", "item", act, "no recipe makes it in this pack", "hide", mech="datapack",
+                  repl=rep or "exile_core Chemist's Chart entry (#34)",
+                  notes="Chemist's Chart entry (#34) shows it by formula" if f == "" else "no source: hidden (wave 3)")
             else:
                 kind = "block" if f == "_metal_block" else "fluid" if f == "_bucket" else "item"
                 gate = f"isolated at Act {act}: {why}" if f == "" else f"made from {name} (Act {act})"
@@ -337,11 +365,14 @@ R(T, "tfmg:concrete_mixture", "Concrete Mixture", "item", 1, "sand, cement and g
   station="create:mechanical_mixer", skill="construction")
 R(T, "tfmg:liquid_concrete*", "Liquid Concrete", "fluid", 1, "concrete mixture with water", "keep",
   station="create:mechanical_mixer", notes="poured, it sets into concrete")
-for c in COLORS:
-    R(T, f"tfmg:liquid_{c}_concrete*", f"Liquid {c} Concrete", "fluid", 1, "liquid concrete with dye, mixed", "recipe",
-      station="create:mechanical_mixer", notes="dyeing moved from the cut vat to the mixer")
 R(T, "tfmg:*concrete*", "Concrete blocks (16 colours, slabs, stairs, walls)", "block", 1, "set liquid concrete",
-  "keep", skill="construction", notes="the pack's concrete; vanilla concrete powder should become this (request: vanilla)")
+  "keep", skill="construction",
+  notes="structural concrete, poured and reinforced; vanilla keeps its powder concrete as decor (different job)")
+# Wave 3: one dyeing route. TFMG's own 8-concrete-plus-dye crafting stays; the dyed liquid concretes (their vat recipe
+# was cut) go, so there is no second route to the same block at the same act.
+for c in COLORS:
+    R(T, f"tfmg:liquid_{c}_concrete*", f"Liquid {c} Concrete", "fluid", 1, "second dyeing route", "cut",
+      repl=f"tfmg:{c}_concrete (dye 8 set concrete)", notes="wave 3: second dyeing route")
 R(T, "tfmg:*rebar_concrete*", "Rebar concrete", "block", 4, "concrete with steel rebar", "keep", skill="construction")
 for i in ["rebar", "rebar_block", "rebar_floor", "rebar_pile", "rebar_pillar", "rebar_stairs", "rebar_wall"]:
     R(T, f"tfmg:{i}", "", "block", 4, "steel (Act 4)", "keep", skill="construction")
@@ -658,7 +689,23 @@ for rid, r in J["tfmg"]["recipes"].items():
         kill = True
     if kill:
         disable(rid)
-disable("tfmg:crafting/materials/concrete_hose")  # hose cut: pour liquid concrete by bucket or spout
+disable("tfmg:crafting/materials/concrete_hose")
+# Wave 3: the sulfur deposit crushes to the one sulfur dust (gunpowder needs it); was 20% + 10% of TFMG's merged dust
+put("tfmg/recipe/crushing/sulfur.json", {"type": "create:crushing", "ingredients": [{"item": "tfmg:sulfur"}],
+    "results": [{"id": "chemlib:sulfur_dust", "count": 1}, {"id": "chemlib:sulfur_dust", "chance": 0.5}]})
+# Wave 3 folds: the cinderblock and cinderflourblock items were one-use steps with no verb of their own
+disable("tfmg:cinderblock_from_concrete_stonecutting")
+disable("tfmg:compacting/cinderflourblock")
+put("tfmg/recipe/crafting/materials/cinder_block.json", {"type": "minecraft:crafting_shaped", "category": "building",
+    "pattern": ["BBB", "RCR", "BBB"], "key": {"B": {"item": "tfmg:concrete"}, "R": {"item": "tfmg:rebar"},
+    "C": {"item": "tfmg:liquid_concrete_bucket"}}, "result": {"id": "tfmg:cinder_block", "count": 8}})
+put("tfmg/recipe/crafting/materials/cinderflour_block.json", {"type": "minecraft:crafting_shaped", "category": "building",
+    "pattern": ["BBB", "RCR", "BBB"], "key": {"B": {"item": "create:cinder_flour"}, "R": {"item": "tfmg:rebar"},
+    "C": {"item": "minecraft:nether_wart_block"}}, "result": {"id": "tfmg:cinderflour_block", "count": 8}})
+R("tfmg", "tfmg:cinderblock", "Cinderblock (item)", "item", 4, "folded", "cut", repl="tfmg:cinder_block",
+  notes="wave 3 fold: concrete goes straight into the cinder block recipe")
+R("tfmg", "tfmg:cinderflourblock", "Cinderflourblock (item)", "item", 4, "folded", "cut", repl="tfmg:cinderflour_block",
+  notes="wave 3 fold: cinder flour goes straight into the cinderflour block recipe")  # hose cut: pour liquid concrete by bucket or spout
 # R7: Create's experience nugget is cut; ore crushing keeps its ore and stone outputs only
 for rid in ["tfmg:crushing/lead_ore", "tfmg:crushing/deepslate_lead_ore", "tfmg:crushing/nickel_ore", "tfmg:crushing/deepslate_nickel_ore"]:
     r = json.loads(json.dumps(J["tfmg"]["recipes"][rid]))
@@ -669,11 +716,7 @@ for rid in ["tfmg:crushing/lead_ore", "tfmg:crushing/deepslate_lead_ore", "tfmg:
 put("tfmg/recipe/smelting/coal_coke_from_coal.json", {
     "type": "minecraft:smelting", "category": "misc", "cookingtime": 200, "experience": 0.0,
     "ingredient": {"item": "minecraft:coal"}, "result": {"id": "tfmg:coal_coke", "count": 1}})
-for c in COLORS:
-    put(f"tfmg/recipe/mixing/liquid_{c}_concrete.json", {
-        "type": "create:mixing",
-        "ingredients": [{"tag": f"c:dyes/{c}"}, {"type": "neoforge:single", "fluid": "tfmg:liquid_concrete", "amount": 1000}],
-        "results": [{"id": f"tfmg:liquid_{c}_concrete", "amount": 1000}]})
+# (wave 3: the dyed liquid concrete mixer recipes are gone; dye set concrete by hand)
 
 # ---------------------------------------------------------------- Alloyed recipes
 for rid in J["alloyed"]["recipes"]:
@@ -758,6 +801,28 @@ if __name__ == "__main__":
         else:
             out.append(r)
     ROWS[:] = out
+    last = {}
+    for n, r in enumerate(ROWS):
+        if not any(c in r["item"] for c in "*?["):
+            last[r["item"]] = n
+    ROWS[:] = [r for n, r in enumerate(ROWS) if any(c in r["item"] for c in "*?[") or last[r["item"]] == n]
+    # a merge must point at a visible survivor: follow replaced_by through this family's own hidden ids
+    final = {}
+    for r in ROWS:
+        if ":" in r["item"] and not r["item"].startswith(build.PREFIXES):
+            for i in build.expand(r["item"], bidx):
+                final[i] = r
+    def visible(t, seen=()):
+        r = final.get(t)
+        if r is None or r["change"] not in ("hide", "merge", "cut") or t in seen:
+            return t
+        nxt = r.get("replaced_by", "")
+        if not re.fullmatch(r"[a-z0-9_]+:[a-z0-9_/]+", nxt):
+            return t
+        return visible(nxt, seen + (t,))
+    for r in ROWS:
+        if r["change"] == "merge" and re.fullmatch(r"[a-z0-9_]+:[a-z0-9_/]+", r.get("replaced_by", "")):
+            r["replaced_by"] = visible(r["replaced_by"])
     # write ledger
     with open(REPO + "/docs/progression/ledger/materials.csv", "w", newline="", encoding="utf-8") as f:
         w = csv.DictWriter(f, fieldnames=COLS)

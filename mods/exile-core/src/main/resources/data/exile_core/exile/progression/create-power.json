@@ -2068,11 +2068,8 @@
     },
     {
       "id": "createaddition:diamond_grit_sandpaper",
-      "act": 6,
-      "change": "keep",
-      "skill": "engineering",
-      "level": 38,
-      "station": "create:crushing_wheel"
+      "act": -1,
+      "change": "cut"
     },
     {
       "id": "createaddition:digital_adapter",
@@ -2312,10 +2309,7 @@
     {
       "id": "createaddition:zinc_sheet",
       "act": 1,
-      "change": "keep",
-      "skill": "engineering",
-      "level": 5,
-      "station": "create:mechanical_press"
+      "change": "merge"
     },
     {
       "id": "createbiomass:bio_charged_cake",
@@ -3254,18 +3248,12 @@
     {
       "id": "light_bulb_addon_create_crafts_and__addions:andesite_catwalk",
       "act": 1,
-      "change": "recipe",
-      "skill": "construction",
-      "level": 5,
-      "station": "exile:workbench"
+      "change": "merge"
     },
     {
       "id": "light_bulb_addon_create_crafts_and__addions:andesite_catwalk_stairs",
       "act": 1,
-      "change": "recipe",
-      "skill": "construction",
-      "level": 5,
-      "station": "exile:workbench"
+      "change": "merge"
     },
     {
       "id": "light_bulb_addon_create_crafts_and__addions:asphalt",
@@ -3407,18 +3395,12 @@
     {
       "id": "light_bulb_addon_create_crafts_and__addions:catwalk",
       "act": 1,
-      "change": "recipe",
-      "skill": "construction",
-      "level": 5,
-      "station": "exile:workbench"
+      "change": "merge"
     },
     {
       "id": "light_bulb_addon_create_crafts_and__addions:catwalk_stairs",
       "act": 1,
-      "change": "recipe",
-      "skill": "construction",
-      "level": 5,
-      "station": "exile:workbench"
+      "change": "merge"
     },
     {
       "id": "light_bulb_addon_create_crafts_and__addions:ceiling_light",
@@ -3497,18 +3479,12 @@
     {
       "id": "light_bulb_addon_create_crafts_and__addions:copper_catwalk",
       "act": 1,
-      "change": "recipe",
-      "skill": "construction",
-      "level": 5,
-      "station": "exile:workbench"
+      "change": "merge"
     },
     {
       "id": "light_bulb_addon_create_crafts_and__addions:copper_catwalk_stairs",
       "act": 1,
-      "change": "recipe",
-      "skill": "construction",
-      "level": 5,
-      "station": "exile:workbench"
+      "change": "merge"
     },
     {
       "id": "light_bulb_addon_create_crafts_and__addions:cpu",
@@ -4091,18 +4067,12 @@
     {
       "id": "light_bulb_addon_create_crafts_and__addions:steel_door",
       "act": 4,
-      "change": "recipe",
-      "skill": "construction",
-      "level": 22,
-      "station": "exile:workbench"
+      "change": "merge"
     },
     {
       "id": "light_bulb_addon_create_crafts_and__addions:steel_hatch",
       "act": 4,
-      "change": "recipe",
-      "skill": "construction",
-      "level": 22,
-      "station": "exile:workbench"
+      "change": "merge"
     },
     {
       "id": "light_bulb_addon_create_crafts_and__addions:street_lamp",

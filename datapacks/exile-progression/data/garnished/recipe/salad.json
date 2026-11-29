@@ -1,26 +1,7 @@
 {
-  "ingredients": [
+  "neoforge:conditions": [
     {
-      "tag": "minecraft:leaves"
-    },
-    {
-      "item": "garnished:pistachio"
-    },
-    {
-      "tag": "c:dusts/sodium_chloride"
-    },
-    {
-      "item": "minecraft:carrot"
-    },
-    {
-      "item": "minecraft:carrot"
-    },
-    {
-      "tag": "garnished:berries"
+      "type": "neoforge:false"
     }
-  ],
-  "result": {
-    "id": "garnished:salad"
-  },
-  "type": "minecraft:crafting_shapeless"
+  ]
 }

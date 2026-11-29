@@ -2,8 +2,8 @@
 
 Neo Tinkers' (`tconstruct`) and Mantle, Apotheosis, Apothic Enchanting, Apothic Attributes, Apothic Spawners, Create
 Stuff 'N Additions (`create_sa`), Create Goggles, Better Combat, First Aid, ParCool, GraveStone, FTB Ultimine, and
-vanilla's tools, weapons and armor. Ledger: `ledger/gear.csv` (591 rows). Audited 29 Nov 2026; wave 2 the same day. Generators:
-`tools/progression/generators/gear/` (`ids.py`, `gen_gear.py`, `gen_ledger.py`, then `wave2_datapack.py` and `wave2_ledger.py`).
+vanilla's tools, weapons and armor. Ledger: `ledger/gear.csv` (597 rows). Audited 29 Nov 2026; wave 2 the same day. Generators:
+`tools/progression/generators/gear/` (`ids.py`, `gen_gear.py`, `gen_ledger.py`, then `wave2_datapack.py`, `wave2_ledger.py`, `wave3_datapack.py`, `wave3_ledger.py`).
 
 ## What was checked
 
@@ -214,3 +214,75 @@ Wave 2 (holes, R3, R12):
    moves now. Recommend keep. Applied: kept.
 7. **Lure modifier input (wave 2).** Cheese is cut. Options: spider eyes, a raw fish, or cut Lure. Applied: 3 spider eyes.
 8. **Ender-geode knightmetal (wave 2).** Options: cut the cluster, or keep it as late knightmetal. Applied: kept at Act 8.
+
+## Wave 3 (consolidation)
+
+Counts: 11 merges, 2 cuts, 1 fold; 13 recipes off, 13 retargeted to the survivor (`generators/gear/wave3_*.py`).
+
+Merged (loser -> survivor; the loser's recipes are off and Tinkers casting gives the survivor by id):
+- `tconstruct:steel_ingot`, `_nugget`, `_block` -> `alloyed:steel_*` (materials' canonical steel). Six Tinkers
+  compaction and nugget smelting recipes off; five steel casting recipes give Alloyed's items.
+- `tconstruct:copper_nugget` -> `create:copper_nugget` (more recipes); two compaction recipes off, nugget casts retargeted.
+- `tconstruct:gold_bars` -> `quark:gold_bars` (quark's "one gold bars"); Tinkers' crafting recipe off, bar casting,
+  bar melting and the scorched table use Quark's.
+- `tconstruct:honey_fluid` and `honey_bucket` -> `create:honey` and `create:honey_bucket`; Tinkers melts honey into
+  Create's fluid, the blood cake takes Create's bucket.
+- `tconstruct:mud_bricks`, `_slab`, `_stairs` -> vanilla's (also vanilla's wave 3 request; nothing makes Tinkers').
+- `apotheosis:ender_lead` -> `apothic_enchanting:ender_lead` (a legacy copy that no recipe makes).
+
+Cut: `tconstruct:crafting_station` (a second crafting table; the crafting-table leggings modifier now takes a vanilla
+crafting table) and `parcool:traceur_boots` (Ian: all armor is Tinkers; Tinkers boots with Feather Falling). Folded:
+`parcool:hook` (the grappling hook takes four iron ingots, two nuggets and string directly).
+
+Kept, each one checked:
+- Cobalt (`tconstruct:cobalt_*` against ChemLib's): Tinkers survives, because the smeltery makes the metal and Tinkers
+  has the whole family (ore, raw, ingot, nugget, block, shard, reinforcement). Request below.
+- Netherite nugget: Tinkers' survives (smeltery metal). Request to decor below.
+- Spider head: Tinkers has the whole head family, and the heads are slime-skull materials. Request to quark below.
+- Beetroot soup, mushroom stew and rabbit stew fluids: they do a different job, the stew as a fluid for smeltery melting
+  and bowl casting.
+- Infused dragon's breath: CEI's is the fluid form of Apothic's item (1:1 filling and emptying), so this is one item
+  in two states.
+- Music discs and smithing templates: different songs and different patterns.
+- Clear item frame (dead end): a placeable decor frame, not an intermediate.
+- Chains:
+  - God-fused pearl: a rarity loot material.
+  - Sigil of socketing: the sigil is the item the player uses.
+  - Ender leads (flimsy, infusion, ender lead): the infusion is the enchanting verb.
+  - Morphine: usable on its own, and hook 11 moves it to Core.
+  - Blazing bone: casting is the smeltery verb.
+  - Diamond, manyullyn and netherite item frames: decor end items.
+  - Jeweled apple: edible.
+  - Magma bottle: the damaging station's product.
+
+Ian's sweep:
+- Every mod's tools, weapons and armor are cut to Tinkers. The last gear verdict, `parcool:traceur_boots`, is cut;
+  `parcool:traceur_gloves` stays (a hands Curios, no Tinkers piece does that job).
+- `twilightforest:stronghold_shield` is the knight stronghold's barrier block, not a shield item, so it needs no merge.
+- Horse and wolf armor stay as loot (R12).
+- Every kept mod metal has a Tinkers row or a hook. Ledger rows exist for the Materials-tab metals, cast iron, lead,
+  bronze and steel. Brass, bellbronze, verdigris, scorchsteel, starsteel, adamant, duratium, Ignitium, Enderite,
+  witherite and Cursium are hooks 2 to 4. The new `mechanic:tconstruct:mod_metals` row covers zinc, andesite alloy,
+  tin, wrought iron, nethersteel, pyrium, nickel, aluminum, invar, sky steel, biosteel, energite, prometheum,
+  titanium, titanium alloy, tungsten and iridium.
+- Merged metals ride on their survivor. Cut metals (mithril, obdurium, the Creating Space alloys, sky bronze,
+  knightslime, soulsteel) have no source left.
+- Not metals for tools: ChemLib's reactive or hidden elements, graphite, rubber, plastic and silicon.
+
+Requests (wave 3):
+- **materials**: point Almost Unified at `tconstruct:cobalt_*` for cobalt and merge `chemlib:cobalt_ingot`,
+  `_nugget` and `_metal_block` into them. Confirm `alloyed:steel_*` and `create:copper_nugget` as the survivors gear
+  used. Point netherite nuggets at `tconstruct:netherite_nugget`. Materials owns these tags, so if it keeps ChemLib's
+  cobalt, gear's cobalt rows flip to merges.
+- **decor**: merge `createdeco:netherite_nugget` into `tconstruct:netherite_nugget`.
+- **quark**: merge `supplementaries:spider_head` into `tconstruct:spider_head`.
+
+`check_holes.py --family gear` leaves 4 lines, all false positives, because the checker reads ids in a result as items:
+- the `tconstruct:pig_iron` material id;
+- the `tconstruct:lure` and `tconstruct:crafting_table` modifier ids;
+- the gold-bar melting's `c:molten_gold` fluid-tag output.
+
+9. **Crafting station (wave 3).** Options: keep it (it shows nearby chests) or cut it as a second crafting table.
+   Applied: cut.
+10. **Cobalt survivor (wave 3).** Options: Tinkers' (the smeltery family) or ChemLib's (materials' earlier canonical
+    form). Applied on gear's side: Tinkers', with the request above.

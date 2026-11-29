@@ -154,6 +154,36 @@ Each: title line, then what, why, where, done when.
 - Materials confirmed the tags resolve and that pyrium stays an Iron's item (as done). `soak_crying_obsidian` stays (vanilla).
 - Generators saved in `tools/progression/generators/magic/` (`magic_gen.py`, `magic_ledger.py`; run with `python3 -I`).
 
+## Wave 3: consolidation (29 Nov 2026)
+
+Merges (4), cuts (2), folds (0):
+
+- **Cinder essence into blaze powder** (merge). Both are the Act 4 blaze-drop fire reagent. The fireward ring, citadel
+  map, cinderous soulcaller and alchemist cauldron recipes now take `minecraft:blaze_powder`, and the five loot tables
+  that dropped essence (Tyros, Ancient Knight, citadel spawner, battleground burial) drop blaze powder.
+- **Pedestal into `supplementaries:pedestal`** (merge). The same stone-brick display block. Iron's recipe is off and its
+  block (still in Iron's structures) drops Supplementaries' pedestal.
+- **Firefly jar into `twilightforest:firefly_jar`** (merge). Twilight owns fireflies, and its jar holds a caught one;
+  Iron's was a crafted copy. Recipe off; the block drops Twilight's jar. The Act 1 decor light goes; plenty of lamps remain.
+- **Book stack into `supplementaries:book_pile`** (merge). Placing books does the job. Recipe off; the block drops books.
+- **Icy fang and ice venom vial** (cut). They only fed the cut boreal blade and Frostbranded book; coatings are Exile
+  Core's (#63). Their five cauldron and Create fill/empty recipes are off; the ice spider and den no longer drop them.
+- Furniture data drops the three merged blocks.
+
+Kept, each with a different job:
+- Brazier: Iron's is the craftable one (Act 1); `twilightforest:brazier` is a structure block with no recipe (Act 7).
+- Disc fragment and the music discs: each makes or plays its own song.
+- Infused dragon's breath: CEI's fluid is the liquid form of `apothic_enchanting:infused_breath`; the spout and drain
+  convert between them.
+- Enchanting template (listed as a dead end): it isn't a recipe input, but the Blaze Enchanter takes it in-world to
+  set what it enchants.
+- Beyond the script: the printer (written-book copying), mechanical grindstone (disenchanting) and blaze enchanter
+  (Apothic table) each automate a by-hand job faster. Rule 1 allows a faster machine for the same recipe.
+
+The bosses family's Dead King and Tyros pools (necrotic and blazing bone, gold coins) are kept in
+`tools/progression/generators/magic/boss_pools.json`. The generator appends them, so a re-run no longer drops them.
+Twilight wired `lich_scrolls` into the Lich.
+
 ## Design calls
 
 1. **Spell levels.** Iron's spells have levels set by ink rarity, which is "a stronger copy" (the Magic tab says a later

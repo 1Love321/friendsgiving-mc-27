@@ -13,6 +13,9 @@ recipes=idx["recipes"]
 remove=["centrifuge","furnace_generator","honey_generator","candle","patchouli_book",
         "apiarist_boots","apiarist_chestplate","apiarist_helmet","apiarist_leggings"]
 remove+=[k.split(":")[1] for k in recipes if k.startswith(CB+":gyrofuge_")]
+# wave 3 consolidation: pearl shards fold into the comb pressing, woven mesh into the silky upgrade, the waxed and
+# honeyed frames (production tiers of the frame) merge into the frame, the honeyed stick into the waxed stick
+remove+=["shard_to_pearl","woven_mesh","waxed_frame","honeyed_frame","honeyed_stick"]
 remove+=[k.split(":")[1] for k in recipes if k.startswith(CB+":centrifuge/")]
 remove+=[k.split(":")[1] for k in recipes if k.startswith(CB+":honey_generator/")]
 remove+=[k.split(":")[1] for k in recipes if k.startswith(CB+":mutation/metallic/") or k.startswith(CB+":mutation/mineral/")]
@@ -30,6 +33,8 @@ for k,v in recipes.items():
     if name=="bottle_to_droplet": continue   # Create drains honey bottles already
     outs=[]
     for o in v["outputs"]:
+        if o["item"]=="complicated_bees:pearl_shard":   # wave 3: four shards made a pearl; press straight to the pearl
+            outs.append({"id":"minecraft:ender_pearl","chance":round(o.get("chance",1)/4,4)}); continue
         if not o["item"].startswith(CB+":") and name.replace("_comb","") in ore: continue
         e={"id":o["item"]}
         if o.get("count",1)!=1: e["count"]=o["count"]
@@ -57,6 +62,8 @@ shaped("microscope",[" GI"," GI","SSS"],{"G":T("c:glass_panes"),"I":T("c:ingots/
 shaped("apid_library",["IGI","PWP","III"],{"I":T("c:ingots/silver"),"G":T("c:glass_panes"),"P":I("complicated_bees:propolis"),"W":I("complicated_bees:wax_block")},"complicated_bees:apid_library")
 shaped("autolyzer",["III","IAI","WWW"],{"I":T("c:ingots/bronze"),"A":I("complicated_bees:analyzer"),"W":I("minecraft:smooth_stone")},"complicated_bees:autolyzer")
 shaped("bee_sorter",["WIW","PCP","WDW"],{"W":I("complicated_bees:honeyed_planks"),"I":T("c:ingots/bronze"),"P":I("complicated_bees:propolis"),"C":T("c:plates/brass"),"D":T("c:plates/bronze")},"complicated_bees:bee_sorter")
+shaped("silky_upgrade",["PRP","RBR","PRP"],{"P":I("complicated_bees:propolis"),"R":I("complicated_bees:silk_wisp"),"B":I("complicated_bees:basic_upgrade")},"complicated_bees:silky_upgrade")
+shaped("soothing_frame",["OOO","OXO","OOO"],{"O":I("complicated_bees:waxed_stick"),"X":I("complicated_bees:royal_jelly")},"complicated_bees:soothing_frame")
 M=I("complicated_bees:mellarium_panel"); BASE=I("complicated_bees:mellarium_base")
 shaped("mellarium_energy_cell",["#C#","RAR","#R#"],{"#":M,"A":BASE,"C":T("c:wires/copper"),"R":T("c:ingots/bronze")},"complicated_bees:mellarium_energy_cell")
 shaped("mellarium_frame_housing_1",["###","CAC","###"],{"#":M,"A":BASE,"C":T("c:ingots/bronze")},"complicated_bees:mellarium_frame_housing_1")

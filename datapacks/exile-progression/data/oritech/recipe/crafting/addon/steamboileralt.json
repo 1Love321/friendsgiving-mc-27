@@ -1,27 +1,7 @@
 {
-  "category": "misc",
-  "key": {
-    "b": {
-      "tag": "c:silicon"
-    },
-    "c": {
-      "tag": "c:plates/copper"
-    },
-    "f": {
-      "tag": "c:dusts/coal"
-    },
-    "s": {
-      "item": "oritech:adamant_ingot"
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:false"
     }
-  },
-  "pattern": [
-    "fff",
-    "fcf",
-    "sbs"
-  ],
-  "result": {
-    "count": 1,
-    "id": "oritech:steam_boiler_addon"
-  },
-  "type": "minecraft:crafting_shaped"
+  ]
 }

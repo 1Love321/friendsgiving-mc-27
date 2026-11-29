@@ -1,198 +1,198 @@
 mod,item,name,kind,act,gate,station,skill,level,change,mechanism,replaced_by,notes
 chemlib,chemlib:*,ChemLib elements and compounds outside the Chemist's Chart set,item,0,not obtainable: hidden so the chart never shows a dead square,,,,hide,datapack,,About 750 of 814 ids; the chart keeps 32 elements and 35 compounds (families/materials.md)
-chemlib,chemlib:hydrogen,,item,3,"isolated at Act 3: H, from electrolysis of water (first electricity)",,arcana,15,keep,none,,Chemist's Chart element
-chemlib,chemlib:hydrogen_bucket,,fluid,3,made from hydrogen (Act 3),,,,keep,none,,canonical form (Almost Unified)
-chemlib,chemlib:helium,,item,9,"isolated at Act 9: He, fusion product (CelesTech star power)",,arcana,65,keep,none,,Chemist's Chart element
-chemlib,chemlib:helium_bucket,,fluid,9,made from helium (Act 9),,,,keep,none,,canonical form (Almost Unified)
-chemlib,chemlib:lithium,,item,3,"isolated at Act 3: Li, from brine (evaporation tower)",,arcana,15,keep,none,,Chemist's Chart element
+chemlib,chemlib:hydrogen,,item,3,no recipe makes it in this pack,,,,hide,datapack,exile_core Chemist's Chart entry (#34),Chemist's Chart entry (#34) shows it by formula
+chemlib,chemlib:hydrogen_bucket,,item,3,no recipe makes it in this pack,,,,hide,datapack,exile_core Chemist's Chart entry (#34),no source: hidden (wave 3)
+chemlib,chemlib:helium,,item,9,no recipe makes it in this pack,,,,hide,datapack,exile_core Chemist's Chart entry (#34),Chemist's Chart entry (#34) shows it by formula
+chemlib,chemlib:helium_bucket,,item,9,no recipe makes it in this pack,,,,hide,datapack,exile_core Chemist's Chart entry (#34),no source: hidden (wave 3)
+chemlib,chemlib:lithium,,item,3,no recipe makes it in this pack,,,,hide,datapack,chemlib:lithium_ingot,Chemist's Chart entry (#34) shows it by formula
 chemlib,chemlib:lithium_dust,,item,3,made from lithium (Act 3),,,,keep,none,,canonical form (Almost Unified)
 chemlib,chemlib:lithium_ingot,,item,3,made from lithium (Act 3),,,,keep,none,,canonical form (Almost Unified)
-chemlib,chemlib:lithium_nugget,,item,3,made from lithium (Act 3),,,,keep,none,,canonical form (Almost Unified)
-chemlib,chemlib:lithium_plate,,item,3,made from lithium (Act 3),,,,keep,none,,canonical form (Almost Unified)
-chemlib,chemlib:lithium_metal_block,,block,3,made from lithium (Act 3),,,,keep,none,,canonical form (Almost Unified)
-chemlib,chemlib:carbon,,item,0,"isolated at Act 0: C, coal and charcoal",,arcana,1,keep,none,,Chemist's Chart element
-chemlib,chemlib:carbon_dust,,item,0,made from carbon (Act 0),,,,keep,none,,canonical form (Almost Unified)
-chemlib,chemlib:nitrogen,,item,7,"isolated at Act 7: N, the Haber line",,arcana,46,keep,none,,Chemist's Chart element
-chemlib,chemlib:nitrogen_bucket,,fluid,7,made from nitrogen (Act 7),,,,keep,none,,canonical form (Almost Unified)
-chemlib,chemlib:oxygen,,item,3,"isolated at Act 3: O, from electrolysis of water",,arcana,15,keep,none,,Chemist's Chart element
-chemlib,chemlib:oxygen_bucket,,fluid,3,made from oxygen (Act 3),,,,keep,none,,canonical form (Almost Unified)
-chemlib,chemlib:sodium,,item,3,"isolated at Act 3: Na, brine electrolysis",,arcana,15,keep,none,,Chemist's Chart element
-chemlib,chemlib:sodium_dust,,item,3,made from sodium (Act 3),,,,keep,none,,canonical form (Almost Unified)
-chemlib,chemlib:sodium_ingot,,item,3,made from sodium (Act 3),,,,keep,none,,canonical form (Almost Unified)
-chemlib,chemlib:sodium_nugget,,item,3,made from sodium (Act 3),,,,keep,none,,canonical form (Almost Unified)
-chemlib,chemlib:sodium_plate,,item,3,made from sodium (Act 3),,,,keep,none,,canonical form (Almost Unified)
-chemlib,chemlib:sodium_metal_block,,block,3,made from sodium (Act 3),,,,keep,none,,canonical form (Almost Unified)
-chemlib,chemlib:aluminum,,item,9,"isolated at Act 9: Al, space ores and engine bronze",,arcana,65,keep,none,,Chemist's Chart element
-chemlib,chemlib:aluminum_dust,,item,9,made from aluminum (Act 9),,,,keep,none,,canonical form (Almost Unified)
+chemlib,chemlib:lithium_nugget,,item,3,no recipe makes it in this pack,,,,hide,datapack,chemlib:lithium_ingot,no source: hidden (wave 3)
+chemlib,chemlib:lithium_plate,,item,3,no recipe makes it in this pack,,,,hide,datapack,chemlib:lithium_ingot,no source: hidden (wave 3)
+chemlib,chemlib:lithium_metal_block,,item,3,no recipe makes it in this pack,,,,hide,datapack,chemlib:lithium_ingot,no source: hidden (wave 3)
+chemlib,chemlib:carbon,,item,0,no recipe makes it in this pack,,,,hide,datapack,minecraft:coal,Chemist's Chart entry (#34) shows it by formula
+chemlib,chemlib:carbon_dust,,item,0,no recipe makes it in this pack,,,,hide,datapack,exile_core Chemist's Chart entry (#34),no source: hidden (wave 3)
+chemlib,chemlib:nitrogen,,item,7,no recipe makes it in this pack,,,,hide,datapack,exile_core Chemist's Chart entry (#34),Chemist's Chart entry (#34) shows it by formula
+chemlib,chemlib:nitrogen_bucket,,item,7,no recipe makes it in this pack,,,,hide,datapack,exile_core Chemist's Chart entry (#34),no source: hidden (wave 3)
+chemlib,chemlib:oxygen,,item,3,no recipe makes it in this pack,,,,hide,datapack,exile_core Chemist's Chart entry (#34),Chemist's Chart entry (#34) shows it by formula
+chemlib,chemlib:oxygen_bucket,,item,3,no recipe makes it in this pack,,,,hide,datapack,exile_core Chemist's Chart entry (#34),no source: hidden (wave 3)
+chemlib,chemlib:sodium,,item,3,no recipe makes it in this pack,,,,hide,datapack,exile_core Chemist's Chart entry (#34),Chemist's Chart entry (#34) shows it by formula
+chemlib,chemlib:sodium_dust,,item,3,no recipe makes it in this pack,,,,hide,datapack,exile_core Chemist's Chart entry (#34),no source: hidden (wave 3)
+chemlib,chemlib:sodium_ingot,,item,3,no recipe makes it in this pack,,,,hide,datapack,exile_core Chemist's Chart entry (#34),no source: hidden (wave 3)
+chemlib,chemlib:sodium_nugget,,item,3,no recipe makes it in this pack,,,,hide,datapack,exile_core Chemist's Chart entry (#34),no source: hidden (wave 3)
+chemlib,chemlib:sodium_plate,,item,3,no recipe makes it in this pack,,,,hide,datapack,exile_core Chemist's Chart entry (#34),no source: hidden (wave 3)
+chemlib,chemlib:sodium_metal_block,,item,3,no recipe makes it in this pack,,,,hide,datapack,exile_core Chemist's Chart entry (#34),no source: hidden (wave 3)
+chemlib,chemlib:aluminum,,item,9,no recipe makes it in this pack,,,,hide,datapack,chemlib:aluminum_ingot,Chemist's Chart entry (#34) shows it by formula
+chemlib,chemlib:aluminum_dust,,item,9,no recipe makes it in this pack,,,,hide,datapack,chemlib:aluminum_ingot,no source: hidden (wave 3)
 chemlib,chemlib:aluminum_ingot,,item,9,made from aluminum (Act 9),,,,keep,none,,canonical form (Almost Unified)
 chemlib,chemlib:aluminum_nugget,,item,9,made from aluminum (Act 9),,,,keep,none,,canonical form (Almost Unified)
 chemlib,chemlib:aluminum_plate,,item,9,made from aluminum (Act 9),,,,keep,none,,canonical form (Almost Unified)
 chemlib,chemlib:aluminum_metal_block,,block,9,made from aluminum (Act 9),,,,keep,none,,canonical form (Almost Unified)
-chemlib,chemlib:silicon,,item,7,"isolated at Act 7: Si, reduced from quartz",,arcana,46,keep,none,,Chemist's Chart element
-chemlib,chemlib:silicon_dust,,item,7,made from silicon (Act 7),,,,keep,none,,canonical form (Almost Unified)
-chemlib,chemlib:phosphorus,,item,3,"isolated at Act 3: P, bone ash refined",,arcana,15,keep,none,,Chemist's Chart element
-chemlib,chemlib:phosphorus_dust,,item,3,made from phosphorus (Act 3),,,,keep,none,,canonical form (Almost Unified)
-chemlib,chemlib:sulfur,,item,1,"isolated at Act 1: S, roasting sulfide ores; sulfur deposits",,arcana,5,keep,none,,Chemist's Chart element
+chemlib,chemlib:silicon,,item,7,one item: ae2:silicon,,,,merge,config,ae2:silicon,the other mod's item does this job (wave 3)
+chemlib,chemlib:silicon_dust,,item,7,no recipe makes it in this pack,,,,hide,datapack,exile_core Chemist's Chart entry (#34),no source: hidden (wave 3)
+chemlib,chemlib:phosphorus,,item,3,no recipe makes it in this pack,,,,hide,datapack,exile_core Chemist's Chart entry (#34),Chemist's Chart entry (#34) shows it by formula
+chemlib,chemlib:phosphorus_dust,,item,3,no recipe makes it in this pack,,,,hide,datapack,exile_core Chemist's Chart entry (#34),no source: hidden (wave 3)
+chemlib,chemlib:sulfur,,item,1,no recipe makes it in this pack,,,,hide,datapack,chemlib:sulfur_dust,Chemist's Chart entry (#34) shows it by formula
 chemlib,chemlib:sulfur_dust,,item,1,made from sulfur (Act 1),,,,keep,none,,canonical form (Almost Unified)
-chemlib,chemlib:chlorine,,item,3,"isolated at Act 3: Cl, brine electrolysis",,arcana,15,keep,none,,Chemist's Chart element
-chemlib,chemlib:chlorine_bucket,,fluid,3,made from chlorine (Act 3),,,,keep,none,,canonical form (Almost Unified)
-chemlib,chemlib:potassium,,item,1,"isolated at Act 1: K, potash from wood ash",,arcana,5,keep,none,,Chemist's Chart element
-chemlib,chemlib:potassium_dust,,item,1,made from potassium (Act 1),,,,keep,none,,canonical form (Almost Unified)
-chemlib,chemlib:potassium_ingot,,item,1,made from potassium (Act 1),,,,keep,none,,canonical form (Almost Unified)
-chemlib,chemlib:potassium_nugget,,item,1,made from potassium (Act 1),,,,keep,none,,canonical form (Almost Unified)
-chemlib,chemlib:potassium_plate,,item,1,made from potassium (Act 1),,,,keep,none,,canonical form (Almost Unified)
-chemlib,chemlib:potassium_metal_block,,block,1,made from potassium (Act 1),,,,keep,none,,canonical form (Almost Unified)
-chemlib,chemlib:calcium,,item,1,"isolated at Act 1: Ca, lime and bone ash",,arcana,5,keep,none,,Chemist's Chart element
-chemlib,chemlib:calcium_dust,,item,1,made from calcium (Act 1),,,,keep,none,,canonical form (Almost Unified)
-chemlib,chemlib:calcium_ingot,,item,1,made from calcium (Act 1),,,,keep,none,,canonical form (Almost Unified)
-chemlib,chemlib:calcium_nugget,,item,1,made from calcium (Act 1),,,,keep,none,,canonical form (Almost Unified)
-chemlib,chemlib:calcium_plate,,item,1,made from calcium (Act 1),,,,keep,none,,canonical form (Almost Unified)
-chemlib,chemlib:calcium_metal_block,,block,1,made from calcium (Act 1),,,,keep,none,,canonical form (Almost Unified)
-chemlib,chemlib:titanium,,item,8,"isolated at Act 8: Ti, space metals",,arcana,65,keep,none,,Chemist's Chart element; Integration: Act 8 (CelesTech's Act 8 shipyard needs titanium plates; ore is Cosmonautics' Overworld titanium)
-chemlib,chemlib:titanium_dust,,item,8,made from titanium (Act 8),,,,keep,none,,canonical form (Almost Unified); Integration: Act 8 (CelesTech's Act 8 shipyard needs titanium plates; ore is Cosmonautics' Overworld titanium)
-chemlib,chemlib:titanium_ingot,,item,8,made from titanium (Act 8),,,,keep,none,,canonical form (Almost Unified); Integration: Act 8 (CelesTech's Act 8 shipyard needs titanium plates; ore is Cosmonautics' Overworld titanium)
-chemlib,chemlib:titanium_nugget,,item,8,made from titanium (Act 8),,,,keep,none,,canonical form (Almost Unified); Integration: Act 8 (CelesTech's Act 8 shipyard needs titanium plates; ore is Cosmonautics' Overworld titanium)
-chemlib,chemlib:titanium_plate,,item,8,made from titanium (Act 8),,,,keep,none,,canonical form (Almost Unified); Integration: Act 8 (CelesTech's Act 8 shipyard needs titanium plates; ore is Cosmonautics' Overworld titanium)
-chemlib,chemlib:titanium_metal_block,,block,8,made from titanium (Act 8),,,,keep,none,,canonical form (Almost Unified); Integration: Act 8 (CelesTech's Act 8 shipyard needs titanium plates; ore is Cosmonautics' Overworld titanium)
-chemlib,chemlib:iron,,item,1,isolated at Act 1: Fe,,arcana,5,keep,none,,Chemist's Chart element
+chemlib,chemlib:chlorine,,item,3,no recipe makes it in this pack,,,,hide,datapack,exile_core Chemist's Chart entry (#34),Chemist's Chart entry (#34) shows it by formula
+chemlib,chemlib:chlorine_bucket,,item,3,no recipe makes it in this pack,,,,hide,datapack,exile_core Chemist's Chart entry (#34),no source: hidden (wave 3)
+chemlib,chemlib:potassium,,item,1,no recipe makes it in this pack,,,,hide,datapack,exile_core Chemist's Chart entry (#34),Chemist's Chart entry (#34) shows it by formula
+chemlib,chemlib:potassium_dust,,item,1,no recipe makes it in this pack,,,,hide,datapack,exile_core Chemist's Chart entry (#34),no source: hidden (wave 3)
+chemlib,chemlib:potassium_ingot,,item,1,no recipe makes it in this pack,,,,hide,datapack,exile_core Chemist's Chart entry (#34),no source: hidden (wave 3)
+chemlib,chemlib:potassium_nugget,,item,1,no recipe makes it in this pack,,,,hide,datapack,exile_core Chemist's Chart entry (#34),no source: hidden (wave 3)
+chemlib,chemlib:potassium_plate,,item,1,no recipe makes it in this pack,,,,hide,datapack,exile_core Chemist's Chart entry (#34),no source: hidden (wave 3)
+chemlib,chemlib:potassium_metal_block,,item,1,no recipe makes it in this pack,,,,hide,datapack,exile_core Chemist's Chart entry (#34),no source: hidden (wave 3)
+chemlib,chemlib:calcium,,item,1,no recipe makes it in this pack,,,,hide,datapack,exile_core Chemist's Chart entry (#34),Chemist's Chart entry (#34) shows it by formula
+chemlib,chemlib:calcium_dust,,item,1,no recipe makes it in this pack,,,,hide,datapack,exile_core Chemist's Chart entry (#34),no source: hidden (wave 3)
+chemlib,chemlib:calcium_ingot,,item,1,no recipe makes it in this pack,,,,hide,datapack,exile_core Chemist's Chart entry (#34),no source: hidden (wave 3)
+chemlib,chemlib:calcium_nugget,,item,1,no recipe makes it in this pack,,,,hide,datapack,exile_core Chemist's Chart entry (#34),no source: hidden (wave 3)
+chemlib,chemlib:calcium_plate,,item,1,no recipe makes it in this pack,,,,hide,datapack,exile_core Chemist's Chart entry (#34),no source: hidden (wave 3)
+chemlib,chemlib:calcium_metal_block,,item,1,no recipe makes it in this pack,,,,hide,datapack,exile_core Chemist's Chart entry (#34),no source: hidden (wave 3)
+chemlib,chemlib:titanium,,item,9,no recipe makes it in this pack,,,,hide,datapack,chemlib:titanium_ingot,Chemist's Chart entry (#34) shows it by formula
+chemlib,chemlib:titanium_dust,,item,9,no recipe makes it in this pack,,,,hide,datapack,chemlib:titanium_ingot,no source: hidden (wave 3)
+chemlib,chemlib:titanium_ingot,,item,9,made from titanium (Act 9),,,,keep,none,,canonical form (Almost Unified)
+chemlib,chemlib:titanium_nugget,,item,9,made from titanium (Act 9),,,,keep,none,,canonical form (Almost Unified)
+chemlib,chemlib:titanium_plate,,item,9,made from titanium (Act 9),,,,keep,none,,canonical form (Almost Unified)
+chemlib,chemlib:titanium_metal_block,,block,9,made from titanium (Act 9),,,,keep,none,,canonical form (Almost Unified)
+chemlib,chemlib:iron,,item,1,no recipe makes it in this pack,,,,hide,datapack,minecraft:iron_ingot,Chemist's Chart entry (#34) shows it by formula
 chemlib,chemlib:iron_dust,,item,1,made from iron (Act 1),,,,keep,none,,canonical form (Almost Unified)
-chemlib,chemlib:iron_plate,,item,1,Almost Unified picks create:iron_sheet,,,,merge,config,create:iron_sheet,ChemLib form loses to the Create item
-chemlib,chemlib:cobalt,,item,5,"isolated at Act 5: Co, cobaltite in the Nether",,arcana,30,keep,none,,Chemist's Chart element
-chemlib,chemlib:cobalt_dust,,item,5,made from cobalt (Act 5),,,,keep,none,,canonical form (Almost Unified)
-chemlib,chemlib:cobalt_ingot,,item,5,made from cobalt (Act 5),,,,keep,none,,canonical form (Almost Unified)
-chemlib,chemlib:cobalt_nugget,,item,5,made from cobalt (Act 5),,,,keep,none,,canonical form (Almost Unified)
-chemlib,chemlib:cobalt_plate,,item,5,made from cobalt (Act 5),,,,keep,none,,canonical form (Almost Unified)
-chemlib,chemlib:cobalt_metal_block,,block,5,made from cobalt (Act 5),,,,keep,none,,canonical form (Almost Unified)
-chemlib,chemlib:nickel,,item,7,"isolated at Act 7: Ni, pentlandite",,arcana,46,keep,none,,Chemist's Chart element
+chemlib,chemlib:iron_plate,,item,1,one item: create:iron_sheet,,,,merge,config,create:iron_sheet,the other mod's item does this job (wave 3)
+chemlib,chemlib:cobalt,,item,5,no recipe makes it in this pack,,,,hide,datapack,tconstruct:cobalt_ingot,Chemist's Chart entry (#34) shows it by formula
+chemlib,chemlib:cobalt_dust,,item,5,no recipe makes it in this pack,,,,hide,datapack,chemlib:cobalt_ingot,no source: hidden (wave 3)
+chemlib,chemlib:cobalt_ingot,,item,5,one item: tconstruct:cobalt_ingot,,,,merge,config,tconstruct:cobalt_ingot,the other mod's item does this job (wave 3)
+chemlib,chemlib:cobalt_nugget,,item,5,one item: tconstruct:cobalt_nugget,,,,merge,config,tconstruct:cobalt_nugget,the other mod's item does this job (wave 3)
+chemlib,chemlib:cobalt_plate,,item,5,no recipe makes it in this pack,,,,hide,datapack,chemlib:cobalt_ingot,no source: hidden (wave 3)
+chemlib,chemlib:cobalt_metal_block,,item,5,one item: tconstruct:cobalt_block,,,,merge,config,tconstruct:cobalt_block,the other mod's item does this job (wave 3)
+chemlib,chemlib:nickel,,item,7,no recipe makes it in this pack,,,,hide,datapack,chemlib:nickel_ingot,Chemist's Chart entry (#34) shows it by formula
 chemlib,chemlib:nickel_dust,,item,7,made from nickel (Act 7),,,,keep,none,,canonical form (Almost Unified)
 chemlib,chemlib:nickel_ingot,,item,7,made from nickel (Act 7),,,,keep,none,,canonical form (Almost Unified)
 chemlib,chemlib:nickel_nugget,,item,7,made from nickel (Act 7),,,,keep,none,,canonical form (Almost Unified)
 chemlib,chemlib:nickel_plate,,item,7,made from nickel (Act 7),,,,keep,none,,canonical form (Almost Unified)
 chemlib,chemlib:nickel_metal_block,,block,7,made from nickel (Act 7),,,,keep,none,,canonical form (Almost Unified)
-chemlib,chemlib:copper,,item,0,isolated at Act 0: Cu,,arcana,1,keep,none,,Chemist's Chart element
+chemlib,chemlib:copper,,item,0,no recipe makes it in this pack,,,,hide,datapack,minecraft:copper_ingot,Chemist's Chart entry (#34) shows it by formula
 chemlib,chemlib:copper_dust,,item,0,made from copper (Act 0),,,,keep,none,,canonical form (Almost Unified)
-chemlib,chemlib:copper_plate,,item,0,Almost Unified picks create:copper_sheet,,,,merge,config,create:copper_sheet,ChemLib form loses to the Create item
-chemlib,chemlib:zinc,,item,1,"isolated at Act 1: Zn, sphalerite",,arcana,5,keep,none,,Chemist's Chart element
-chemlib,chemlib:zinc_dust,,item,1,made from zinc (Act 1),,,,keep,none,,canonical form (Almost Unified)
-chemlib,chemlib:zinc_ingot,,item,1,Almost Unified picks create:zinc_ingot,,,,merge,config,create:zinc_ingot,ChemLib form loses to the Create item
-chemlib,chemlib:zinc_nugget,,item,1,Almost Unified picks create:zinc_nugget,,,,merge,config,create:zinc_nugget,ChemLib form loses to the Create item
+chemlib,chemlib:copper_plate,,item,0,one item: create:copper_sheet,,,,merge,config,create:copper_sheet,the other mod's item does this job (wave 3)
+chemlib,chemlib:zinc,,item,1,no recipe makes it in this pack,,,,hide,datapack,create:zinc_ingot,Chemist's Chart entry (#34) shows it by formula
+chemlib,chemlib:zinc_dust,,item,1,no recipe makes it in this pack,,,,hide,datapack,chemlib:zinc_ingot,no source: hidden (wave 3)
+chemlib,chemlib:zinc_ingot,,item,1,one item: create:zinc_ingot,,,,merge,config,create:zinc_ingot,the other mod's item does this job (wave 3)
+chemlib,chemlib:zinc_nugget,,item,1,one item: create:zinc_nugget,,,,merge,config,create:zinc_nugget,the other mod's item does this job (wave 3)
 chemlib,chemlib:zinc_plate,,item,1,made from zinc (Act 1),,,,keep,none,,canonical form (Almost Unified)
-chemlib,chemlib:zinc_metal_block,,item,1,Almost Unified picks create:zinc_block,,,,merge,config,create:zinc_block,ChemLib form loses to the Create item
-chemlib,chemlib:arsenic,,item,5,"isolated at Act 5: As, roasting cobaltite and sperrylite (toxic)",,arcana,30,keep,none,,Chemist's Chart element
-chemlib,chemlib:arsenic_dust,,item,5,made from arsenic (Act 5),,,,keep,none,,canonical form (Almost Unified)
-chemlib,chemlib:silver,,item,2,"isolated at Act 2: Ag, refining galena and gold",,arcana,10,keep,none,,Chemist's Chart element
-chemlib,chemlib:silver_dust,,item,2,made from silver (Act 2),,,,keep,none,,canonical form (Almost Unified)
+chemlib,chemlib:zinc_metal_block,,item,1,one item: create:zinc_block,,,,merge,config,create:zinc_block,the other mod's item does this job (wave 3)
+chemlib,chemlib:arsenic,,item,5,no recipe makes it in this pack,,,,hide,datapack,exile_core Chemist's Chart entry (#34),Chemist's Chart entry (#34) shows it by formula
+chemlib,chemlib:arsenic_dust,,item,5,no recipe makes it in this pack,,,,hide,datapack,exile_core Chemist's Chart entry (#34),no source: hidden (wave 3)
+chemlib,chemlib:silver,,item,2,no recipe makes it in this pack,,,,hide,datapack,chemlib:silver_ingot,Chemist's Chart entry (#34) shows it by formula
+chemlib,chemlib:silver_dust,,item,2,no recipe makes it in this pack,,,,hide,datapack,chemlib:silver_ingot,no source: hidden (wave 3)
 chemlib,chemlib:silver_ingot,,item,2,made from silver (Act 2),,,,keep,none,,canonical form (Almost Unified)
 chemlib,chemlib:silver_nugget,,item,2,made from silver (Act 2),,,,keep,none,,canonical form (Almost Unified)
 chemlib,chemlib:silver_plate,,item,2,made from silver (Act 2),,,,keep,none,,canonical form (Almost Unified)
 chemlib,chemlib:silver_metal_block,,block,2,made from silver (Act 2),,,,keep,none,,canonical form (Almost Unified)
-chemlib,chemlib:tin,,item,1,"isolated at Act 1: Sn, cassiterite",,arcana,5,keep,none,,Chemist's Chart element
-chemlib,chemlib:tin_dust,,item,1,made from tin (Act 1),,,,keep,none,,canonical form (Almost Unified)
+chemlib,chemlib:tin,,item,1,no recipe makes it in this pack,,,,hide,datapack,chemlib:tin_ingot,Chemist's Chart entry (#34) shows it by formula
+chemlib,chemlib:tin_dust,,item,1,no recipe makes it in this pack,,,,hide,datapack,chemlib:tin_ingot,no source: hidden (wave 3)
 chemlib,chemlib:tin_ingot,,item,1,made from tin (Act 1),,,,keep,none,,canonical form (Almost Unified)
 chemlib,chemlib:tin_nugget,,item,1,made from tin (Act 1),,,,keep,none,,canonical form (Almost Unified)
 chemlib,chemlib:tin_plate,,item,1,made from tin (Act 1),,,,keep,none,,canonical form (Almost Unified)
 chemlib,chemlib:tin_metal_block,,block,1,made from tin (Act 1),,,,keep,none,,canonical form (Almost Unified)
-chemlib,chemlib:tungsten,,item,9,"isolated at Act 9: W, drill carbide (second-wave hangars)",,arcana,65,keep,none,,Chemist's Chart element
-chemlib,chemlib:tungsten_dust,,item,9,made from tungsten (Act 9),,,,keep,none,,canonical form (Almost Unified)
+chemlib,chemlib:tungsten,,item,9,no recipe makes it in this pack,,,,hide,datapack,chemlib:tungsten_ingot,Chemist's Chart entry (#34) shows it by formula
+chemlib,chemlib:tungsten_dust,,item,9,no recipe makes it in this pack,,,,hide,datapack,chemlib:tungsten_ingot,no source: hidden (wave 3)
 chemlib,chemlib:tungsten_ingot,,item,9,made from tungsten (Act 9),,,,keep,none,,canonical form (Almost Unified)
 chemlib,chemlib:tungsten_nugget,,item,9,made from tungsten (Act 9),,,,keep,none,,canonical form (Almost Unified)
-chemlib,chemlib:tungsten_plate,,item,9,made from tungsten (Act 9),,,,keep,none,,canonical form (Almost Unified)
+chemlib,chemlib:tungsten_plate,,item,9,no recipe makes it in this pack,,,,hide,datapack,chemlib:tungsten_ingot,no source: hidden (wave 3)
 chemlib,chemlib:tungsten_metal_block,,block,9,made from tungsten (Act 9),,,,keep,none,,canonical form (Almost Unified)
-chemlib,chemlib:iridium,,item,9,"isolated at Act 9: Ir, CelesTech plates",,arcana,65,keep,none,,Chemist's Chart element
-chemlib,chemlib:iridium_dust,,item,9,made from iridium (Act 9),,,,keep,none,,canonical form (Almost Unified)
-chemlib,chemlib:iridium_ingot,,item,9,made from iridium (Act 9),,,,keep,none,,canonical form (Almost Unified)
-chemlib,chemlib:iridium_nugget,,item,9,made from iridium (Act 9),,,,keep,none,,canonical form (Almost Unified)
+chemlib,chemlib:iridium,,item,9,no recipe makes it in this pack,,,,hide,datapack,exile_core Chemist's Chart entry (#34),Chemist's Chart entry (#34) shows it by formula
+chemlib,chemlib:iridium_dust,,item,9,no recipe makes it in this pack,,,,hide,datapack,exile_core Chemist's Chart entry (#34),no source: hidden (wave 3)
+chemlib,chemlib:iridium_ingot,,item,9,no recipe makes it in this pack,,,,hide,datapack,exile_core Chemist's Chart entry (#34),no source: hidden (wave 3)
+chemlib,chemlib:iridium_nugget,,item,9,no recipe makes it in this pack,,,,hide,datapack,exile_core Chemist's Chart entry (#34),no source: hidden (wave 3)
 chemlib,chemlib:iridium_plate,,item,9,made from iridium (Act 9),,,,keep,none,,canonical form (Almost Unified)
-chemlib,chemlib:iridium_metal_block,,block,9,made from iridium (Act 9),,,,keep,none,,canonical form (Almost Unified)
-chemlib,chemlib:platinum,,item,8,"isolated at Act 8: Pt, sperrylite in the End",,arcana,55,keep,none,,Chemist's Chart element
+chemlib,chemlib:iridium_metal_block,,item,9,no recipe makes it in this pack,,,,hide,datapack,exile_core Chemist's Chart entry (#34),no source: hidden (wave 3)
+chemlib,chemlib:platinum,,item,8,no recipe makes it in this pack,,,,hide,datapack,chemlib:platinum_ingot,Chemist's Chart entry (#34) shows it by formula
 chemlib,chemlib:platinum_dust,,item,8,made from platinum (Act 8),,,,keep,none,,canonical form (Almost Unified)
 chemlib,chemlib:platinum_ingot,,item,8,made from platinum (Act 8),,,,keep,none,,canonical form (Almost Unified)
 chemlib,chemlib:platinum_nugget,,item,8,made from platinum (Act 8),,,,keep,none,,canonical form (Almost Unified)
-chemlib,chemlib:platinum_plate,,item,8,made from platinum (Act 8),,,,keep,none,,canonical form (Almost Unified)
+chemlib,chemlib:platinum_plate,,item,8,no recipe makes it in this pack,,,,hide,datapack,chemlib:platinum_ingot,no source: hidden (wave 3)
 chemlib,chemlib:platinum_metal_block,,block,8,made from platinum (Act 8),,,,keep,none,,canonical form (Almost Unified)
-chemlib,chemlib:gold,,item,2,isolated at Act 2: Au,,arcana,10,keep,none,,Chemist's Chart element
+chemlib,chemlib:gold,,item,2,no recipe makes it in this pack,,,,hide,datapack,minecraft:gold_ingot,Chemist's Chart entry (#34) shows it by formula
 chemlib,chemlib:gold_dust,,item,2,made from gold (Act 2),,,,keep,none,,canonical form (Almost Unified)
-chemlib,chemlib:gold_plate,,item,2,Almost Unified picks create:golden_sheet,,,,merge,config,create:golden_sheet,ChemLib form loses to the Create item
-chemlib,chemlib:mercury,,item,2,"isolated at Act 2: Hg, roasting cinnabar (toxic)",,arcana,10,keep,none,,Chemist's Chart element
-chemlib,chemlib:mercury_bucket,,fluid,2,made from mercury (Act 2),,,,keep,none,,canonical form (Almost Unified)
-chemlib,chemlib:lead,,item,2,"isolated at Act 2: Pb, galena",,arcana,10,keep,none,,Chemist's Chart element
-chemlib,chemlib:lead_dust,,item,2,made from lead (Act 2),,,,keep,none,,canonical form (Almost Unified)
+chemlib,chemlib:gold_plate,,item,2,one item: create:golden_sheet,,,,merge,config,create:golden_sheet,the other mod's item does this job (wave 3)
+chemlib,chemlib:mercury,,item,2,no recipe makes it in this pack,,,,hide,datapack,exile_core Chemist's Chart entry (#34),Chemist's Chart entry (#34) shows it by formula
+chemlib,chemlib:mercury_bucket,,item,2,no recipe makes it in this pack,,,,hide,datapack,exile_core Chemist's Chart entry (#34),no source: hidden (wave 3)
+chemlib,chemlib:lead,,item,2,no recipe makes it in this pack,,,,hide,datapack,chemlib:lead_ingot,Chemist's Chart entry (#34) shows it by formula
+chemlib,chemlib:lead_dust,,item,2,no recipe makes it in this pack,,,,hide,datapack,chemlib:lead_ingot,no source: hidden (wave 3)
 chemlib,chemlib:lead_ingot,,item,2,made from lead (Act 2),,,,keep,none,,canonical form (Almost Unified)
 chemlib,chemlib:lead_nugget,,item,2,made from lead (Act 2),,,,keep,none,,canonical form (Almost Unified)
 chemlib,chemlib:lead_plate,,item,2,made from lead (Act 2),,,,keep,none,,canonical form (Almost Unified)
 chemlib,chemlib:lead_metal_block,,block,2,made from lead (Act 2),,,,keep,none,,canonical form (Almost Unified)
-chemlib,chemlib:uranium,,item,8,"isolated at Act 8: U, Oritech's reactor",,arcana,55,keep,none,,Chemist's Chart element
+chemlib,chemlib:uranium,,item,8,no recipe makes it in this pack,,,,hide,datapack,chemlib:uranium_ingot,Chemist's Chart entry (#34) shows it by formula
 chemlib,chemlib:uranium_dust,,item,8,made from uranium (Act 8),,,,keep,none,,canonical form (Almost Unified)
 chemlib,chemlib:uranium_ingot,,item,8,made from uranium (Act 8),,,,keep,none,,canonical form (Almost Unified)
 chemlib,chemlib:uranium_nugget,,item,8,made from uranium (Act 8),,,,keep,none,,canonical form (Almost Unified)
 chemlib,chemlib:uranium_plate,,item,8,made from uranium (Act 8),,,,keep,none,,canonical form (Almost Unified)
 chemlib,chemlib:uranium_metal_block,,block,8,made from uranium (Act 8),,,,keep,none,,canonical form (Almost Unified)
-chemlib,chemlib:plutonium,,item,8,"isolated at Act 8: Pu, spent fuel",,arcana,55,keep,none,,Chemist's Chart element
-chemlib,chemlib:promethium,,item,9,"isolated at Act 9: Pm, Oritech's prometheum (atomic forge)",,arcana,65,keep,none,,Chemist's Chart element
-chemlib,chemlib:water,,item,0,"isolated at Act 0: H2O, solvent and quench",,arcana,1,keep,none,,Chemist's Chart compound
-chemlib,chemlib:sodium_chloride,,item,0,"isolated at Act 0: NaCl, salt",,arcana,1,keep,none,,Chemist's Chart compound
+chemlib,chemlib:plutonium,,item,8,no recipe makes it in this pack,,,,hide,datapack,exile_core Chemist's Chart entry (#34),Chemist's Chart entry (#34) shows it by formula
+chemlib,chemlib:promethium,,item,9,no recipe makes it in this pack,,,,hide,datapack,exile_core Chemist's Chart entry (#34),Chemist's Chart entry (#34) shows it by formula
+chemlib,chemlib:water,,item,0,no recipe makes it in this pack,,,,hide,datapack,minecraft:water_bucket,Chemist's Chart entry (#34) shows it by formula
+chemlib,chemlib:sodium_chloride,,item,0,no recipe makes it in this pack,,,,hide,datapack,chemlib:sodium_chloride_dust,Chemist's Chart entry (#34) shows it by formula
 chemlib,chemlib:sodium_chloride_dust,,item,0,made from sodium_chloride (Act 0),,,,keep,none,,canonical form (Almost Unified)
-chemlib,chemlib:hydroxylapatite,,item,0,"isolated at Act 0: bone ash, Ca5(PO4)3OH: fertilizer, cupels",,arcana,1,keep,none,,Chemist's Chart compound
-chemlib,chemlib:calcium_carbonate,,item,0,"isolated at Act 0: CaCO3, limestone and calcite",,arcana,1,keep,none,,Chemist's Chart compound
-chemlib,chemlib:calcium_carbonate_dust,,item,0,made from calcium_carbonate (Act 0),,,,keep,none,,canonical form (Almost Unified)
-chemlib,chemlib:silicon_dioxide,,item,0,"isolated at Act 0: SiO2, sand, quartz, Starglass",,arcana,1,keep,none,,Chemist's Chart compound
-chemlib,chemlib:kaolinite,,item,0,isolated at Act 0: clay,,arcana,1,keep,none,,Chemist's Chart compound
-chemlib,chemlib:cellulose,,item,0,"isolated at Act 0: wood pulp, paper",,arcana,1,keep,none,,Chemist's Chart compound
-chemlib,chemlib:cellulose_dust,,item,0,made from cellulose (Act 0),,,,keep,none,,canonical form (Almost Unified)
-chemlib,chemlib:starch,,item,0,isolated at Act 0: carbohydrate (nutrition),,arcana,1,keep,none,,Chemist's Chart compound
-chemlib,chemlib:starch_dust,,item,0,made from starch (Act 0),,,,keep,none,,canonical form (Almost Unified)
-chemlib,chemlib:sucrose,,item,0,"isolated at Act 0: sugar, fermentation feed",,arcana,1,keep,none,,Chemist's Chart compound
-chemlib,chemlib:sucrose_dust,,item,0,made from sucrose (Act 0),,,,keep,none,,canonical form (Almost Unified)
-chemlib,chemlib:protein,,item,0,isolated at Act 0: nutrition,,arcana,1,keep,none,,Chemist's Chart compound
-chemlib,chemlib:triglyceride,,item,0,isolated at Act 0: fat (nutrition),,arcana,1,keep,none,,Chemist's Chart compound
-chemlib,chemlib:triglyceride_dust,,item,0,made from triglyceride (Act 0),,,,keep,none,,canonical form (Almost Unified)
-chemlib,chemlib:beta_carotene,,item,0,isolated at Act 0: vitamin (nutrition),,arcana,1,keep,none,,Chemist's Chart compound
-chemlib,chemlib:beta_carotene_dust,,item,0,made from beta_carotene (Act 0),,,,keep,none,,canonical form (Almost Unified)
-chemlib,chemlib:carbon_dioxide,,item,0,"isolated at Act 0: CO2, burning; pollution",,arcana,1,keep,none,,Chemist's Chart compound
-chemlib,chemlib:carbon_dioxide_bucket,,fluid,0,made from carbon_dioxide (Act 0),,,,keep,none,,canonical form (Almost Unified)
-chemlib,chemlib:carbon_monoxide,,item,1,"isolated at Act 1: CO, reducing iron with coke",,arcana,5,keep,none,,Chemist's Chart compound
-chemlib,chemlib:carbon_monoxide_bucket,,fluid,1,made from carbon_monoxide (Act 1),,,,keep,none,,canonical form (Almost Unified)
-chemlib,chemlib:potassium_carbonate,,item,1,isolated at Act 1: potash,,arcana,5,keep,none,,Chemist's Chart compound
-chemlib,chemlib:potassium_carbonate_dust,,item,1,made from potassium_carbonate (Act 1),,,,keep,none,,canonical form (Almost Unified)
-chemlib,chemlib:potassium_hydroxide,,item,1,isolated at Act 1: lye,,arcana,5,keep,none,,Chemist's Chart compound
+chemlib,chemlib:hydroxylapatite,,item,0,no recipe makes it in this pack,,,,hide,datapack,exile_core Chemist's Chart entry (#34),Chemist's Chart entry (#34) shows it by formula
+chemlib,chemlib:calcium_carbonate,,item,0,no recipe makes it in this pack,,,,hide,datapack,create:limestone,Chemist's Chart entry (#34) shows it by formula
+chemlib,chemlib:calcium_carbonate_dust,,item,0,no recipe makes it in this pack,,,,hide,datapack,exile_core Chemist's Chart entry (#34),no source: hidden (wave 3)
+chemlib,chemlib:silicon_dioxide,,item,0,no recipe makes it in this pack,,,,hide,datapack,minecraft:quartz,Chemist's Chart entry (#34) shows it by formula
+chemlib,chemlib:kaolinite,,item,0,no recipe makes it in this pack,,,,hide,datapack,minecraft:clay_ball,Chemist's Chart entry (#34) shows it by formula
+chemlib,chemlib:cellulose,,item,0,no recipe makes it in this pack,,,,hide,datapack,exile_core Chemist's Chart entry (#34),Chemist's Chart entry (#34) shows it by formula
+chemlib,chemlib:cellulose_dust,,item,0,no recipe makes it in this pack,,,,hide,datapack,exile_core Chemist's Chart entry (#34),no source: hidden (wave 3)
+chemlib,chemlib:starch,,item,0,no recipe makes it in this pack,,,,hide,datapack,exile_core Chemist's Chart entry (#34),Chemist's Chart entry (#34) shows it by formula
+chemlib,chemlib:starch_dust,,item,0,no recipe makes it in this pack,,,,hide,datapack,exile_core Chemist's Chart entry (#34),no source: hidden (wave 3)
+chemlib,chemlib:sucrose,,item,0,no recipe makes it in this pack,,,,hide,datapack,minecraft:sugar,Chemist's Chart entry (#34) shows it by formula
+chemlib,chemlib:sucrose_dust,,item,0,no recipe makes it in this pack,,,,hide,datapack,exile_core Chemist's Chart entry (#34),no source: hidden (wave 3)
+chemlib,chemlib:protein,,item,0,no recipe makes it in this pack,,,,hide,datapack,exile_core Chemist's Chart entry (#34),Chemist's Chart entry (#34) shows it by formula
+chemlib,chemlib:triglyceride,,item,0,no recipe makes it in this pack,,,,hide,datapack,exile_core Chemist's Chart entry (#34),Chemist's Chart entry (#34) shows it by formula
+chemlib,chemlib:triglyceride_dust,,item,0,no recipe makes it in this pack,,,,hide,datapack,exile_core Chemist's Chart entry (#34),no source: hidden (wave 3)
+chemlib,chemlib:beta_carotene,,item,0,no recipe makes it in this pack,,,,hide,datapack,exile_core Chemist's Chart entry (#34),Chemist's Chart entry (#34) shows it by formula
+chemlib,chemlib:beta_carotene_dust,,item,0,no recipe makes it in this pack,,,,hide,datapack,exile_core Chemist's Chart entry (#34),no source: hidden (wave 3)
+chemlib,chemlib:carbon_dioxide,,item,0,no recipe makes it in this pack,,,,hide,datapack,exile_core Chemist's Chart entry (#34),Chemist's Chart entry (#34) shows it by formula
+chemlib,chemlib:carbon_dioxide_bucket,,item,0,no recipe makes it in this pack,,,,hide,datapack,exile_core Chemist's Chart entry (#34),no source: hidden (wave 3)
+chemlib,chemlib:carbon_monoxide,,item,1,no recipe makes it in this pack,,,,hide,datapack,exile_core Chemist's Chart entry (#34),Chemist's Chart entry (#34) shows it by formula
+chemlib,chemlib:carbon_monoxide_bucket,,item,1,no recipe makes it in this pack,,,,hide,datapack,exile_core Chemist's Chart entry (#34),no source: hidden (wave 3)
+chemlib,chemlib:potassium_carbonate,,item,1,no recipe makes it in this pack,,,,hide,datapack,exile_core Chemist's Chart entry (#34),Chemist's Chart entry (#34) shows it by formula
+chemlib,chemlib:potassium_carbonate_dust,,item,1,no recipe makes it in this pack,,,,hide,datapack,exile_core Chemist's Chart entry (#34),no source: hidden (wave 3)
+chemlib,chemlib:potassium_hydroxide,,item,1,no recipe makes it in this pack,,,,hide,datapack,chemlib:potassium_hydroxide_dust,Chemist's Chart entry (#34) shows it by formula
 chemlib,chemlib:potassium_hydroxide_dust,,item,1,made from potassium_hydroxide (Act 1),,,,keep,none,,canonical form (Almost Unified)
-chemlib,chemlib:potassium_nitrate,,item,1,isolated at Act 1: saltpeter,,arcana,5,keep,none,,Chemist's Chart compound
+chemlib,chemlib:potassium_nitrate,,item,1,no recipe makes it in this pack,,,,hide,datapack,chemlib:potassium_nitrate_dust,Chemist's Chart entry (#34) shows it by formula
 chemlib,chemlib:potassium_nitrate_dust,,item,1,made from potassium_nitrate (Act 1),,,,keep,none,,canonical form (Almost Unified)
-chemlib,chemlib:calcium_oxide,,item,1,"isolated at Act 1: quicklime, flux",,arcana,5,keep,none,,Chemist's Chart compound
-chemlib,chemlib:calcium_oxide_dust,,item,1,made from calcium_oxide (Act 1),,,,keep,none,,canonical form (Almost Unified)
-chemlib,chemlib:calcium_hydroxide,,item,1,"isolated at Act 1: slaked lime, mortar",,arcana,5,keep,none,,Chemist's Chart compound
-chemlib,chemlib:calcium_hydroxide_dust,,item,1,made from calcium_hydroxide (Act 1),,,,keep,none,,canonical form (Almost Unified)
-chemlib,chemlib:sulfur_dioxide,,item,1,"isolated at Act 1: SO2, roasting sulfides; pollution",,arcana,5,keep,none,,Chemist's Chart compound
-chemlib,chemlib:sulfur_dioxide_bucket,,fluid,1,made from sulfur_dioxide (Act 1),,,,keep,none,,canonical form (Almost Unified)
-chemlib,chemlib:mercury_sulfide,,item,1,"isolated at Act 1: cinnabar, the redstone mineral",,arcana,5,keep,none,,Chemist's Chart compound
-chemlib,chemlib:mercury_sulfide_dust,,item,1,made from mercury_sulfide (Act 1),,,,keep,none,,canonical form (Almost Unified)
-chemlib,chemlib:iron_oxide,,item,1,isolated at Act 1: hematite,,arcana,5,keep,none,,Chemist's Chart compound
-chemlib,chemlib:iron_oxide_dust,,item,1,made from iron_oxide (Act 1),,,,keep,none,,canonical form (Almost Unified)
-chemlib,chemlib:iron_disulfide,,item,1,"isolated at Act 1: pyrite, stands in for chalcopyrite",,arcana,5,keep,none,,Chemist's Chart compound
-chemlib,chemlib:iron_disulfide_dust,,item,1,made from iron_disulfide (Act 1),,,,keep,none,,canonical form (Almost Unified)
-chemlib,chemlib:zinc_sulfide,,item,1,isolated at Act 1: sphalerite,,arcana,5,keep,none,,Chemist's Chart compound
-chemlib,chemlib:zinc_sulfide_dust,,item,1,made from zinc_sulfide (Act 1),,,,keep,none,,canonical form (Almost Unified)
-chemlib,chemlib:tin_oxide,,item,1,isolated at Act 1: cassiterite,,arcana,5,keep,none,,Chemist's Chart compound
+chemlib,chemlib:calcium_oxide,,item,1,no recipe makes it in this pack,,,,hide,datapack,exile_core Chemist's Chart entry (#34),Chemist's Chart entry (#34) shows it by formula
+chemlib,chemlib:calcium_oxide_dust,,item,1,no recipe makes it in this pack,,,,hide,datapack,exile_core Chemist's Chart entry (#34),no source: hidden (wave 3)
+chemlib,chemlib:calcium_hydroxide,,item,1,no recipe makes it in this pack,,,,hide,datapack,exile_core Chemist's Chart entry (#34),Chemist's Chart entry (#34) shows it by formula
+chemlib,chemlib:calcium_hydroxide_dust,,item,1,no recipe makes it in this pack,,,,hide,datapack,exile_core Chemist's Chart entry (#34),no source: hidden (wave 3)
+chemlib,chemlib:sulfur_dioxide,,item,1,no recipe makes it in this pack,,,,hide,datapack,exile_core Chemist's Chart entry (#34),Chemist's Chart entry (#34) shows it by formula
+chemlib,chemlib:sulfur_dioxide_bucket,,item,1,no recipe makes it in this pack,,,,hide,datapack,exile_core Chemist's Chart entry (#34),no source: hidden (wave 3)
+chemlib,chemlib:mercury_sulfide,,item,1,no recipe makes it in this pack,,,,hide,datapack,exile_core Chemist's Chart entry (#34),Chemist's Chart entry (#34) shows it by formula
+chemlib,chemlib:mercury_sulfide_dust,,item,1,no recipe makes it in this pack,,,,hide,datapack,exile_core Chemist's Chart entry (#34),no source: hidden (wave 3)
+chemlib,chemlib:iron_oxide,,item,1,no recipe makes it in this pack,,,,hide,datapack,exile_core Chemist's Chart entry (#34),Chemist's Chart entry (#34) shows it by formula
+chemlib,chemlib:iron_oxide_dust,,item,1,no recipe makes it in this pack,,,,hide,datapack,exile_core Chemist's Chart entry (#34),no source: hidden (wave 3)
+chemlib,chemlib:iron_disulfide,,item,1,no recipe makes it in this pack,,,,hide,datapack,exile_core Chemist's Chart entry (#34),Chemist's Chart entry (#34) shows it by formula
+chemlib,chemlib:iron_disulfide_dust,,item,1,no recipe makes it in this pack,,,,hide,datapack,exile_core Chemist's Chart entry (#34),no source: hidden (wave 3)
+chemlib,chemlib:zinc_sulfide,,item,1,no recipe makes it in this pack,,,,hide,datapack,exile_core Chemist's Chart entry (#34),Chemist's Chart entry (#34) shows it by formula
+chemlib,chemlib:zinc_sulfide_dust,,item,1,no recipe makes it in this pack,,,,hide,datapack,exile_core Chemist's Chart entry (#34),no source: hidden (wave 3)
+chemlib,chemlib:tin_oxide,,item,1,no recipe makes it in this pack,,,,hide,datapack,chemlib:tin_oxide_dust,Chemist's Chart entry (#34) shows it by formula
 chemlib,chemlib:tin_oxide_dust,,item,1,made from tin_oxide (Act 1),,,,keep,none,,canonical form (Almost Unified)
-chemlib,chemlib:lead_sulfide,,item,2,isolated at Act 2: galena,,arcana,10,keep,none,,Chemist's Chart compound
-chemlib,chemlib:lead_sulfide_dust,,item,2,made from lead_sulfide (Act 2),,,,keep,none,,canonical form (Almost Unified)
-chemlib,chemlib:ethanol,,item,2,isolated at Act 2: fermentation; solvent and fuel,,arcana,10,keep,none,,Chemist's Chart compound
-chemlib,chemlib:ethanol_bucket,,fluid,2,made from ethanol (Act 2),,,,keep,none,,canonical form (Almost Unified)
-chemlib,chemlib:copper_carbonate,,item,3,isolated at Act 3: verdigris,,arcana,15,keep,none,,Chemist's Chart compound
-chemlib,chemlib:copper_carbonate_dust,,item,3,made from copper_carbonate (Act 3),,,,keep,none,,canonical form (Almost Unified)
-chemlib,chemlib:sulfuric_acid,,item,3,"isolated at Act 3: H2SO4, from scrubbed SO2",,arcana,15,keep,none,,Chemist's Chart compound
-chemlib,chemlib:sulfuric_acid_bucket,,fluid,3,made from sulfuric_acid (Act 3),,,,keep,none,,canonical form (Almost Unified)
-chemlib,chemlib:sodium_hydroxide,,item,3,"isolated at Act 3: NaOH, brine electrolysis",,arcana,15,keep,none,,Chemist's Chart compound
-chemlib,chemlib:sodium_hydroxide_dust,,item,3,made from sodium_hydroxide (Act 3),,,,keep,none,,canonical form (Almost Unified)
-chemlib,chemlib:arsenic_sulfide,,item,5,isolated at Act 5: stands in for cobaltite,,arcana,30,keep,none,,Chemist's Chart compound
-chemlib,chemlib:nickel_sulfide,,item,7,isolated at Act 7: pentlandite,,arcana,46,keep,none,,Chemist's Chart compound
-chemlib,chemlib:nickel_sulfide_dust,,item,7,made from nickel_sulfide (Act 7),,,,keep,none,,canonical form (Almost Unified)
-chemlib,chemlib:hydrochloric_acid,,item,7,"isolated at Act 7: HCl, ore leaching",,arcana,46,keep,none,,Chemist's Chart compound
-chemlib,chemlib:hydrochloric_acid_bucket,,fluid,7,made from hydrochloric_acid (Act 7),,,,keep,none,,canonical form (Almost Unified)
-chemlib,chemlib:ammonia,,item,7,"isolated at Act 7: NH3, the Haber line",,arcana,46,keep,none,,Chemist's Chart compound
-chemlib,chemlib:ammonia_bucket,,fluid,7,made from ammonia (Act 7),,,,keep,none,,canonical form (Almost Unified)
-chemlib,chemlib:ethylene,,item,7,"isolated at Act 7: C2H4, cracking crude oil",,arcana,46,keep,none,,Chemist's Chart compound
-chemlib,chemlib:ethylene_bucket,,fluid,7,made from ethylene (Act 7),,,,keep,none,,canonical form (Almost Unified)
+chemlib,chemlib:lead_sulfide,,item,2,no recipe makes it in this pack,,,,hide,datapack,exile_core Chemist's Chart entry (#34),Chemist's Chart entry (#34) shows it by formula
+chemlib,chemlib:lead_sulfide_dust,,item,2,no recipe makes it in this pack,,,,hide,datapack,exile_core Chemist's Chart entry (#34),no source: hidden (wave 3)
+chemlib,chemlib:ethanol,,item,2,no recipe makes it in this pack,,,,hide,datapack,createdieselgenerators:ethanol_bucket,Chemist's Chart entry (#34) shows it by formula
+chemlib,chemlib:ethanol_bucket,,item,2,one item: createdieselgenerators:ethanol_bucket,,,,merge,config,createdieselgenerators:ethanol_bucket,the other mod's item does this job (wave 3)
+chemlib,chemlib:copper_carbonate,,item,3,no recipe makes it in this pack,,,,hide,datapack,exile_core Chemist's Chart entry (#34),Chemist's Chart entry (#34) shows it by formula
+chemlib,chemlib:copper_carbonate_dust,,item,3,no recipe makes it in this pack,,,,hide,datapack,exile_core Chemist's Chart entry (#34),no source: hidden (wave 3)
+chemlib,chemlib:sulfuric_acid,,item,3,no recipe makes it in this pack,,,,hide,datapack,oritech:still_sulfuric_acid_bucket,Chemist's Chart entry (#34) shows it by formula
+chemlib,chemlib:sulfuric_acid_bucket,,item,3,one item: oritech:still_sulfuric_acid_bucket,,,,merge,config,oritech:still_sulfuric_acid_bucket,the other mod's item does this job (wave 3)
+chemlib,chemlib:sodium_hydroxide,,item,3,no recipe makes it in this pack,,,,hide,datapack,exile_core Chemist's Chart entry (#34),Chemist's Chart entry (#34) shows it by formula
+chemlib,chemlib:sodium_hydroxide_dust,,item,3,no recipe makes it in this pack,,,,hide,datapack,exile_core Chemist's Chart entry (#34),no source: hidden (wave 3)
+chemlib,chemlib:arsenic_sulfide,,item,5,no recipe makes it in this pack,,,,hide,datapack,exile_core Chemist's Chart entry (#34),Chemist's Chart entry (#34) shows it by formula
+chemlib,chemlib:nickel_sulfide,,item,7,no recipe makes it in this pack,,,,hide,datapack,exile_core Chemist's Chart entry (#34),Chemist's Chart entry (#34) shows it by formula
+chemlib,chemlib:nickel_sulfide_dust,,item,7,no recipe makes it in this pack,,,,hide,datapack,exile_core Chemist's Chart entry (#34),no source: hidden (wave 3)
+chemlib,chemlib:hydrochloric_acid,,item,7,no recipe makes it in this pack,,,,hide,datapack,exile_core Chemist's Chart entry (#34),Chemist's Chart entry (#34) shows it by formula
+chemlib,chemlib:hydrochloric_acid_bucket,,item,7,no recipe makes it in this pack,,,,hide,datapack,exile_core Chemist's Chart entry (#34),no source: hidden (wave 3)
+chemlib,chemlib:ammonia,,item,7,no recipe makes it in this pack,,,,hide,datapack,exile_core Chemist's Chart entry (#34),Chemist's Chart entry (#34) shows it by formula
+chemlib,chemlib:ammonia_bucket,,item,7,no recipe makes it in this pack,,,,hide,datapack,exile_core Chemist's Chart entry (#34),no source: hidden (wave 3)
+chemlib,chemlib:ethylene,,item,7,no recipe makes it in this pack,,,,hide,datapack,exile_core Chemist's Chart entry (#34),Chemist's Chart entry (#34) shows it by formula
+chemlib,chemlib:ethylene_bucket,,item,7,no recipe makes it in this pack,,,,hide,datapack,exile_core Chemist's Chart entry (#34),no source: hidden (wave 3)
 chemlib,chemlib:periodic_table,Periodic Table of the Elements,item,0,the Chemist's Chart (Core reskin),,,,hook,core-hook,exile_core Chemist's Chart (#34),stays usable until the wall chart lands; then hidden
 chemlib,mechanic:element_abbreviations,Element symbols on items,mechanic,0,none,,,,keep,none,,chemlib-common.toml default kept: symbols on element items only
 tfmg,tfmg:fire_extinguisher/item,TFMG electrical network and remaining machine parts,item,-,cut: a third electricity system beside Crafts and Additions and the Oritech FE network,,,,cut,datapack,createaddition (Act 3 electricity) and the FE network (Act 7),"rule 1; recipes removed; covers cables, motors, generators, circuits, lamps, meters"
@@ -481,23 +481,23 @@ tfmg,tfmg:limesand,Limesand,item,1,crushed limestone,create:crushing_wheel,,,kee
 tfmg,tfmg:cement,Cement,item,1,"clay with limesand, mixed",create:mechanical_mixer,construction,5,keep,none,,
 tfmg,tfmg:concrete_mixture,Concrete Mixture,item,1,"sand, cement and gravel",create:mechanical_mixer,construction,5,keep,none,,
 tfmg,tfmg:liquid_concrete*,Liquid Concrete,fluid,1,concrete mixture with water,create:mechanical_mixer,,,keep,none,,"poured, it sets into concrete"
-tfmg,tfmg:liquid_white_concrete*,Liquid white Concrete,fluid,1,"liquid concrete with dye, mixed",create:mechanical_mixer,,,recipe,datapack,,dyeing moved from the cut vat to the mixer
-tfmg,tfmg:liquid_orange_concrete*,Liquid orange Concrete,fluid,1,"liquid concrete with dye, mixed",create:mechanical_mixer,,,recipe,datapack,,dyeing moved from the cut vat to the mixer
-tfmg,tfmg:liquid_magenta_concrete*,Liquid magenta Concrete,fluid,1,"liquid concrete with dye, mixed",create:mechanical_mixer,,,recipe,datapack,,dyeing moved from the cut vat to the mixer
-tfmg,tfmg:liquid_light_blue_concrete*,Liquid light_blue Concrete,fluid,1,"liquid concrete with dye, mixed",create:mechanical_mixer,,,recipe,datapack,,dyeing moved from the cut vat to the mixer
-tfmg,tfmg:liquid_yellow_concrete*,Liquid yellow Concrete,fluid,1,"liquid concrete with dye, mixed",create:mechanical_mixer,,,recipe,datapack,,dyeing moved from the cut vat to the mixer
-tfmg,tfmg:liquid_lime_concrete*,Liquid lime Concrete,fluid,1,"liquid concrete with dye, mixed",create:mechanical_mixer,,,recipe,datapack,,dyeing moved from the cut vat to the mixer
-tfmg,tfmg:liquid_pink_concrete*,Liquid pink Concrete,fluid,1,"liquid concrete with dye, mixed",create:mechanical_mixer,,,recipe,datapack,,dyeing moved from the cut vat to the mixer
-tfmg,tfmg:liquid_gray_concrete*,Liquid gray Concrete,fluid,1,"liquid concrete with dye, mixed",create:mechanical_mixer,,,recipe,datapack,,dyeing moved from the cut vat to the mixer
-tfmg,tfmg:liquid_light_gray_concrete*,Liquid light_gray Concrete,fluid,1,"liquid concrete with dye, mixed",create:mechanical_mixer,,,recipe,datapack,,dyeing moved from the cut vat to the mixer
-tfmg,tfmg:liquid_cyan_concrete*,Liquid cyan Concrete,fluid,1,"liquid concrete with dye, mixed",create:mechanical_mixer,,,recipe,datapack,,dyeing moved from the cut vat to the mixer
-tfmg,tfmg:liquid_purple_concrete*,Liquid purple Concrete,fluid,1,"liquid concrete with dye, mixed",create:mechanical_mixer,,,recipe,datapack,,dyeing moved from the cut vat to the mixer
-tfmg,tfmg:liquid_blue_concrete*,Liquid blue Concrete,fluid,1,"liquid concrete with dye, mixed",create:mechanical_mixer,,,recipe,datapack,,dyeing moved from the cut vat to the mixer
-tfmg,tfmg:liquid_brown_concrete*,Liquid brown Concrete,fluid,1,"liquid concrete with dye, mixed",create:mechanical_mixer,,,recipe,datapack,,dyeing moved from the cut vat to the mixer
-tfmg,tfmg:liquid_green_concrete*,Liquid green Concrete,fluid,1,"liquid concrete with dye, mixed",create:mechanical_mixer,,,recipe,datapack,,dyeing moved from the cut vat to the mixer
-tfmg,tfmg:liquid_red_concrete*,Liquid red Concrete,fluid,1,"liquid concrete with dye, mixed",create:mechanical_mixer,,,recipe,datapack,,dyeing moved from the cut vat to the mixer
-tfmg,tfmg:liquid_black_concrete*,Liquid black Concrete,fluid,1,"liquid concrete with dye, mixed",create:mechanical_mixer,,,recipe,datapack,,dyeing moved from the cut vat to the mixer
-tfmg,tfmg:*concrete*,"Concrete blocks (16 colours, slabs, stairs, walls)",block,1,set liquid concrete,,construction,5,keep,none,,the pack's concrete; vanilla concrete powder should become this (request: vanilla)
+tfmg,tfmg:*concrete*,"Concrete blocks (16 colours, slabs, stairs, walls)",block,1,set liquid concrete,,construction,5,keep,none,,"structural concrete, poured and reinforced; vanilla keeps its powder concrete as decor (different job)"
+tfmg,tfmg:liquid_white_concrete*,Liquid white Concrete,fluid,-,second dyeing route,,,,cut,datapack,tfmg:white_concrete (dye 8 set concrete),wave 3: second dyeing route
+tfmg,tfmg:liquid_orange_concrete*,Liquid orange Concrete,fluid,-,second dyeing route,,,,cut,datapack,tfmg:orange_concrete (dye 8 set concrete),wave 3: second dyeing route
+tfmg,tfmg:liquid_magenta_concrete*,Liquid magenta Concrete,fluid,-,second dyeing route,,,,cut,datapack,tfmg:magenta_concrete (dye 8 set concrete),wave 3: second dyeing route
+tfmg,tfmg:liquid_light_blue_concrete*,Liquid light_blue Concrete,fluid,-,second dyeing route,,,,cut,datapack,tfmg:light_blue_concrete (dye 8 set concrete),wave 3: second dyeing route
+tfmg,tfmg:liquid_yellow_concrete*,Liquid yellow Concrete,fluid,-,second dyeing route,,,,cut,datapack,tfmg:yellow_concrete (dye 8 set concrete),wave 3: second dyeing route
+tfmg,tfmg:liquid_lime_concrete*,Liquid lime Concrete,fluid,-,second dyeing route,,,,cut,datapack,tfmg:lime_concrete (dye 8 set concrete),wave 3: second dyeing route
+tfmg,tfmg:liquid_pink_concrete*,Liquid pink Concrete,fluid,-,second dyeing route,,,,cut,datapack,tfmg:pink_concrete (dye 8 set concrete),wave 3: second dyeing route
+tfmg,tfmg:liquid_gray_concrete*,Liquid gray Concrete,fluid,-,second dyeing route,,,,cut,datapack,tfmg:gray_concrete (dye 8 set concrete),wave 3: second dyeing route
+tfmg,tfmg:liquid_light_gray_concrete*,Liquid light_gray Concrete,fluid,-,second dyeing route,,,,cut,datapack,tfmg:light_gray_concrete (dye 8 set concrete),wave 3: second dyeing route
+tfmg,tfmg:liquid_cyan_concrete*,Liquid cyan Concrete,fluid,-,second dyeing route,,,,cut,datapack,tfmg:cyan_concrete (dye 8 set concrete),wave 3: second dyeing route
+tfmg,tfmg:liquid_purple_concrete*,Liquid purple Concrete,fluid,-,second dyeing route,,,,cut,datapack,tfmg:purple_concrete (dye 8 set concrete),wave 3: second dyeing route
+tfmg,tfmg:liquid_blue_concrete*,Liquid blue Concrete,fluid,-,second dyeing route,,,,cut,datapack,tfmg:blue_concrete (dye 8 set concrete),wave 3: second dyeing route
+tfmg,tfmg:liquid_brown_concrete*,Liquid brown Concrete,fluid,-,second dyeing route,,,,cut,datapack,tfmg:brown_concrete (dye 8 set concrete),wave 3: second dyeing route
+tfmg,tfmg:liquid_green_concrete*,Liquid green Concrete,fluid,-,second dyeing route,,,,cut,datapack,tfmg:green_concrete (dye 8 set concrete),wave 3: second dyeing route
+tfmg,tfmg:liquid_red_concrete*,Liquid red Concrete,fluid,-,second dyeing route,,,,cut,datapack,tfmg:red_concrete (dye 8 set concrete),wave 3: second dyeing route
+tfmg,tfmg:liquid_black_concrete*,Liquid black Concrete,fluid,-,second dyeing route,,,,cut,datapack,tfmg:black_concrete (dye 8 set concrete),wave 3: second dyeing route
 tfmg,tfmg:*rebar_concrete*,Rebar concrete,block,4,concrete with steel rebar,,construction,22,keep,none,,
 tfmg,tfmg:rebar,,block,4,steel (Act 4),,construction,22,keep,none,,
 tfmg,tfmg:rebar_block,,block,4,steel (Act 4),,construction,22,keep,none,,
@@ -506,9 +506,7 @@ tfmg,tfmg:rebar_pile,,block,4,steel (Act 4),,construction,22,keep,none,,
 tfmg,tfmg:rebar_pillar,,block,4,steel (Act 4),,construction,22,keep,none,,
 tfmg,tfmg:rebar_stairs,,block,4,steel (Act 4),,construction,22,keep,none,,
 tfmg,tfmg:rebar_wall,,block,4,steel (Act 4),,construction,22,keep,none,,
-tfmg,tfmg:cinderblock,,block,4,concrete or cinder flour with rebar,,construction,22,keep,none,,
 tfmg,tfmg:cinder_block,,block,4,concrete or cinder flour with rebar,,construction,22,keep,none,,
-tfmg,tfmg:cinderflourblock,,block,4,concrete or cinder flour with rebar,,construction,22,keep,none,,
 tfmg,tfmg:cinderflour_block,,block,4,concrete or cinder flour with rebar,,construction,22,keep,none,,
 tfmg,tfmg:debug_cinderblock,,block,0,debug,,,,hide,datapack,,
 tfmg,tfmg:*caution_block,Caution blocks,block,1,decor,,construction,5,keep,none,,
@@ -541,8 +539,6 @@ tfmg,tfmg:brass_ladder,brass ladder,block,1,brass (Act 1),,construction,5,keep,n
 tfmg,tfmg:brass_bars,brass bars,block,1,brass (Act 1),,construction,5,keep,none,,metal decor family
 tfmg,tfmg:steel_frame,steel frame,block,4,steel (Act 4),,construction,22,keep,none,,metal decor family
 tfmg,tfmg:steel_truss,steel truss,block,4,steel (Act 4),,construction,22,keep,none,,metal decor family
-tfmg,tfmg:steel_ladder,steel ladder,block,4,steel (Act 4),,construction,22,keep,none,,metal decor family
-tfmg,tfmg:steel_bars,steel bars,block,4,steel (Act 4),,construction,22,keep,none,,metal decor family
 tfmg,tfmg:nickel_frame,nickel frame,block,7,nickel (Act 7),,construction,46,keep,none,,metal decor family
 tfmg,tfmg:nickel_truss,nickel truss,block,7,nickel (Act 7),,construction,46,keep,none,,metal decor family
 tfmg,tfmg:nickel_ladder,nickel ladder,block,7,nickel (Act 7),,construction,46,keep,none,,metal decor family
@@ -575,10 +571,9 @@ tfmg,tfmg:aluminum_nugget,,item,9,Almost Unified picks chemlib:aluminum_nugget,,
 tfmg,tfmg:aluminum_block,,item,9,Almost Unified picks chemlib:aluminum_metal_block,,,,merge,config,chemlib:aluminum_metal_block,one item per element/alloy
 tfmg,tfmg:aluminum_sheet,,item,9,Almost Unified picks chemlib:aluminum_plate,,,,merge,config,chemlib:aluminum_plate,one item per element/alloy
 tfmg,tfmg:lithium_ingot,,item,3,Almost Unified picks chemlib:lithium_ingot,,,,merge,config,chemlib:lithium_ingot,one item per element/alloy
-tfmg,tfmg:lithium_nugget,,item,3,Almost Unified picks chemlib:lithium_nugget,,,,merge,config,chemlib:lithium_nugget,one item per element/alloy
-tfmg,tfmg:lithium_block,,item,3,Almost Unified picks chemlib:lithium_metal_block,,,,merge,config,chemlib:lithium_metal_block,one item per element/alloy
+tfmg,tfmg:lithium_nugget,,item,3,Almost Unified picks chemlib:lithium_nugget,,,,merge,config,chemlib:lithium_ingot,one item per element/alloy
+tfmg,tfmg:lithium_block,,item,3,Almost Unified picks chemlib:lithium_metal_block,,,,merge,config,chemlib:lithium_ingot,one item per element/alloy
 tfmg,tfmg:steel_ingot,,item,4,Almost Unified picks alloyed:steel_ingot,,,,merge,config,alloyed:steel_ingot,one item per element/alloy
-tfmg,tfmg:steel_nugget,,item,4,Almost Unified picks alloyed:steel_nugget,,,,merge,config,alloyed:steel_nugget,one item per element/alloy
 tfmg,tfmg:steel_block,,item,4,Almost Unified picks alloyed:steel_block,,,,merge,config,alloyed:steel_block,one item per element/alloy
 tfmg,tfmg:steel_nugget,,item,4,Almost Unified,,,,merge,config,alloyed:steel_nugget,
 tfmg,tfmg:constantan_ingot,Constantan,item,-,Cu-Ni resistance alloy,,,,cut,datapack,createaddition electrum and copper wire,only fed TFMG's cut resistors and spools
@@ -702,12 +697,12 @@ createmetallurgy,createmetallurgy:coke_block,,item,1,duplicate,,,,merge,datapack
 createmetallurgy,createmetallurgy:copper_dust,,item,1,duplicate,,,,merge,config,chemlib:copper_dust,one item per material
 createmetallurgy,createmetallurgy:iron_dust,,item,1,duplicate,,,,merge,config,chemlib:iron_dust,one item per material
 createmetallurgy,createmetallurgy:gold_dust,,item,1,duplicate,,,,merge,config,chemlib:gold_dust,one item per material
-createmetallurgy,createmetallurgy:zinc_dust,,item,1,duplicate,,,,merge,config,chemlib:zinc_dust,one item per material
+createmetallurgy,createmetallurgy:zinc_dust,,item,1,duplicate,,,,merge,config,create:zinc_ingot,one item per material
 createmetallurgy,createmetallurgy:tungsten_ingot,,item,1,duplicate,,,,merge,config,chemlib:tungsten_ingot,one item per material
 createmetallurgy,createmetallurgy:tungsten_nugget,,item,-,duplicate,,,,cut,datapack,chemlib:tungsten_nugget,one item per material
 createmetallurgy,createmetallurgy:tungsten_block,,item,1,duplicate,,,,merge,datapack,chemlib:tungsten_metal_block,one item per material
 createmetallurgy,createmetallurgy:tungsten_sheet,,item,-,duplicate,,,,cut,datapack,chemlib:tungsten_plate,one item per material
-createmetallurgy,createmetallurgy:tungsten_dust,,item,1,duplicate,,,,merge,config,chemlib:tungsten_dust,one item per material
+createmetallurgy,createmetallurgy:tungsten_dust,,item,1,duplicate,,,,merge,config,chemlib:tungsten_ingot,one item per material
 createmetallurgy,createmetallurgy:slag,,item,-,duplicate,,,,cut,datapack,tfmg:slag,one item per material
 createmetallurgy,createmetallurgy:slag_block,,item,-,duplicate,,,,cut,datapack,tfmg:slag_block,one item per material
 createmetallurgy,createmetallurgy:refractory_mortar,,item,-,duplicate,,,,cut,datapack,tfmg:fireproof_bricks,one item per material
@@ -977,6 +972,8 @@ createoreexcavation,createoreexcavation:vein_finder,Ore Vein Finder,item,8,ameth
 createoreexcavation,createoreexcavation:vein_atlas,Ore Vein Atlas,item,8,map and book,exile:survey_desk,exploration,55,keep,none,,
 createoreexcavation,mechanic:createoreexcavation_veins,Endless veins,mechanic,8,"copper, iron, zinc, lead and water only; tin when its ore exists",,,,recipe,datapack,,"coal, gold, nether gold, redstone, lapis, glowstone, quartz, diamond, emerald and netherite veins removed"
 almostunified,mechanic:almost_unified,Almost Unified: one item per element and alloy,config,0,pack/config/almostunified,,,,config,config,,priorities and overrides in families/materials.md (canonical table); recipe viewer hiding and loot unification on
+tfmg,tfmg:cinderblock,Cinderblock (item),item,-,folded,,,,cut,datapack,tfmg:cinder_block,wave 3 fold: concrete goes straight into the cinder block recipe
+tfmg,tfmg:cinderflourblock,Cinderflourblock (item),item,-,folded,,,,cut,datapack,tfmg:cinderflour_block,wave 3 fold: cinder flour goes straight into the cinderflour block recipe
 chemlib,recipe:chemlib:milling/cassiterite_from_sand,Cassiterite from sand (interim tin),recipe,1,create:millstone,create:millstone,smithing,5,recipe,datapack,,"R9: no tin ore exists; 12% tin oxide per sand, smelted to tin. Remove when world generation places a tin ore (#7)"
 chemlib,recipe:chemlib:smelting/tin_ingot_from_cassiterite,Tin from cassiterite,recipe,1,minecraft:furnace,minecraft:furnace,smithing,5,recipe,datapack,,
 chemlib,mechanic:tin_ore,Tin ore (planned),hook,1,world generation (#7),,,,hook,core-hook,,"the real tin source; when it lands, drop the sand milling recipe"

@@ -1,7 +1,10 @@
 {
-  "neoforge:conditions": [
-    {
-      "type": "neoforge:false"
-    }
-  ]
+  "ingredient": {
+    "item": "minecraft:crimson_stem"
+  },
+  "result": {
+    "count": 1,
+    "id": "quark:hollow_crimson_stem"
+  },
+  "type": "minecraft:stonecutting"
 }

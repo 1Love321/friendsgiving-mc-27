@@ -92,10 +92,7 @@
     {
       "id": "create:andesite_encased_fluid_pipe",
       "act": 1,
-      "change": "keep",
-      "skill": "engineering",
-      "level": 5,
-      "station": "exile:engineering_bench"
+      "change": "merge"
     },
     {
       "id": "create:andesite_encased_large_cogwheel",
@@ -443,10 +440,7 @@
     {
       "id": "create:brass_encased_fluid_pipe",
       "act": 1,
-      "change": "keep",
-      "skill": "engineering",
-      "level": 5,
-      "station": "exile:engineering_bench"
+      "change": "merge"
     },
     {
       "id": "create:brass_encased_large_cogwheel",
@@ -942,7 +936,7 @@
     {
       "id": "create:chromatic_compound",
       "act": 7,
-      "change": "hide"
+      "change": "keep"
     },
     {
       "id": "create:chute",
@@ -1095,26 +1089,17 @@
     {
       "id": "create:copper_encased_cogwheel",
       "act": 0,
-      "change": "keep",
-      "skill": "engineering",
-      "level": 1,
-      "station": "exile:engineering_bench"
+      "change": "merge"
     },
     {
       "id": "create:copper_encased_large_cogwheel",
       "act": 0,
-      "change": "keep",
-      "skill": "engineering",
-      "level": 1,
-      "station": "exile:engineering_bench"
+      "change": "merge"
     },
     {
       "id": "create:copper_encased_shaft",
       "act": 0,
-      "change": "keep",
-      "skill": "engineering",
-      "level": 1,
-      "station": "exile:engineering_bench"
+      "change": "merge"
     },
     {
       "id": "create:copper_ladder",
@@ -4664,34 +4649,22 @@
     {
       "id": "create:railway_encased_cogwheel",
       "act": 5,
-      "change": "keep",
-      "skill": "engineering",
-      "level": 30,
-      "station": "exile:engineering_bench"
+      "change": "merge"
     },
     {
       "id": "create:railway_encased_fluid_pipe",
       "act": 5,
-      "change": "keep",
-      "skill": "engineering",
-      "level": 30,
-      "station": "exile:engineering_bench"
+      "change": "merge"
     },
     {
       "id": "create:railway_encased_large_cogwheel",
       "act": 5,
-      "change": "keep",
-      "skill": "engineering",
-      "level": 30,
-      "station": "exile:engineering_bench"
+      "change": "merge"
     },
     {
       "id": "create:railway_encased_shaft",
       "act": 5,
-      "change": "keep",
-      "skill": "engineering",
-      "level": 30,
-      "station": "exile:engineering_bench"
+      "change": "merge"
     },
     {
       "id": "create:rare_creeper_package",
@@ -4851,12 +4824,12 @@
     {
       "id": "create:refined_radiance",
       "act": 7,
-      "change": "hide"
+      "change": "keep"
     },
     {
       "id": "create:refined_radiance_casing",
       "act": 7,
-      "change": "hide"
+      "change": "keep"
     },
     {
       "id": "create:repackager",
@@ -5029,12 +5002,12 @@
     {
       "id": "create:shadow_steel",
       "act": 7,
-      "change": "hide"
+      "change": "keep"
     },
     {
       "id": "create:shadow_steel_casing",
       "act": 7,
-      "change": "hide"
+      "change": "keep"
     },
     {
       "id": "create:shaft",
@@ -6380,10 +6353,7 @@
     {
       "id": "create_connected:brass_gearbox",
       "act": 2,
-      "change": "keep",
-      "skill": "engineering",
-      "level": 10,
-      "station": "exile:engineering_bench"
+      "change": "merge"
     },
     {
       "id": "create_connected:brown_fan_dyeing_catalyst",
@@ -7234,10 +7204,7 @@
     {
       "id": "create_connected:vertical_brass_gearbox",
       "act": 2,
-      "change": "keep",
-      "skill": "engineering",
-      "level": 10,
-      "station": "exile:engineering_bench"
+      "change": "merge"
     },
     {
       "id": "create_connected:vertical_parallel_gearbox",
@@ -8171,1227 +8138,768 @@
     },
     {
       "id": "create_mixed_casing:acacia_casing_plank",
-      "act": 0,
-      "change": "keep",
-      "skill": "construction",
-      "level": 1,
-      "station": "exile:masonry_table"
+      "act": -1,
+      "change": "cut"
     },
     {
       "id": "create_mixed_casing:andesite_acacia_casing",
-      "act": 0,
-      "change": "keep",
-      "skill": "construction",
-      "level": 1,
-      "station": "exile:masonry_table"
+      "act": -1,
+      "change": "cut"
     },
     {
       "id": "create_mixed_casing:andesite_acacia_encased_cogwheel",
-      "act": 0,
-      "change": "keep",
-      "skill": "construction",
-      "level": 1,
-      "station": "exile:masonry_table"
+      "act": -1,
+      "change": "cut"
     },
     {
       "id": "create_mixed_casing:andesite_acacia_encased_fluid_pipe",
-      "act": 0,
-      "change": "keep",
-      "skill": "construction",
-      "level": 1,
-      "station": "exile:masonry_table"
+      "act": -1,
+      "change": "cut"
     },
     {
       "id": "create_mixed_casing:andesite_acacia_encased_large_cogwheel",
-      "act": 0,
-      "change": "keep",
-      "skill": "construction",
-      "level": 1,
-      "station": "exile:masonry_table"
+      "act": -1,
+      "change": "cut"
     },
     {
       "id": "create_mixed_casing:andesite_acacia_encased_shaft",
-      "act": 0,
-      "change": "keep",
-      "skill": "construction",
-      "level": 1,
-      "station": "exile:masonry_table"
+      "act": -1,
+      "change": "cut"
     },
     {
       "id": "create_mixed_casing:andesite_acacia_gearbox",
-      "act": 0,
-      "change": "keep",
-      "skill": "construction",
-      "level": 1,
-      "station": "exile:masonry_table"
+      "act": -1,
+      "change": "cut"
     },
     {
       "id": "create_mixed_casing:andesite_cherry_casing",
-      "act": 0,
-      "change": "keep",
-      "skill": "construction",
-      "level": 1,
-      "station": "exile:masonry_table"
+      "act": -1,
+      "change": "cut"
     },
     {
       "id": "create_mixed_casing:andesite_cherry_encased_cogwheel",
-      "act": 0,
-      "change": "keep",
-      "skill": "construction",
-      "level": 1,
-      "station": "exile:masonry_table"
+      "act": -1,
+      "change": "cut"
     },
     {
       "id": "create_mixed_casing:andesite_cherry_encased_fluid_pipe",
-      "act": 0,
-      "change": "keep",
-      "skill": "construction",
-      "level": 1,
-      "station": "exile:masonry_table"
+      "act": -1,
+      "change": "cut"
     },
     {
       "id": "create_mixed_casing:andesite_cherry_encased_large_cogwheel",
-      "act": 0,
-      "change": "keep",
-      "skill": "construction",
-      "level": 1,
-      "station": "exile:masonry_table"
+      "act": -1,
+      "change": "cut"
     },
     {
       "id": "create_mixed_casing:andesite_cherry_encased_shaft",
-      "act": 0,
-      "change": "keep",
-      "skill": "construction",
-      "level": 1,
-      "station": "exile:masonry_table"
+      "act": -1,
+      "change": "cut"
     },
     {
       "id": "create_mixed_casing:andesite_cherry_gearbox",
-      "act": 0,
-      "change": "keep",
-      "skill": "construction",
-      "level": 1,
-      "station": "exile:masonry_table"
+      "act": -1,
+      "change": "cut"
     },
     {
       "id": "create_mixed_casing:andesite_dark_oak_casing",
-      "act": 0,
-      "change": "keep",
-      "skill": "construction",
-      "level": 1,
-      "station": "exile:masonry_table"
+      "act": -1,
+      "change": "cut"
     },
     {
       "id": "create_mixed_casing:andesite_dark_oak_encased_cogwheel",
-      "act": 0,
-      "change": "keep",
-      "skill": "construction",
-      "level": 1,
-      "station": "exile:masonry_table"
+      "act": -1,
+      "change": "cut"
     },
     {
       "id": "create_mixed_casing:andesite_dark_oak_encased_fluid_pipe",
-      "act": 0,
-      "change": "keep",
-      "skill": "construction",
-      "level": 1,
-      "station": "exile:masonry_table"
+      "act": -1,
+      "change": "cut"
     },
     {
       "id": "create_mixed_casing:andesite_dark_oak_encased_large_cogwheel",
-      "act": 0,
-      "change": "keep",
-      "skill": "construction",
-      "level": 1,
-      "station": "exile:masonry_table"
+      "act": -1,
+      "change": "cut"
     },
     {
       "id": "create_mixed_casing:andesite_dark_oak_encased_shaft",
-      "act": 0,
-      "change": "keep",
-      "skill": "construction",
-      "level": 1,
-      "station": "exile:masonry_table"
+      "act": -1,
+      "change": "cut"
     },
     {
       "id": "create_mixed_casing:andesite_dark_oak_gearbox",
-      "act": 0,
-      "change": "keep",
-      "skill": "construction",
-      "level": 1,
-      "station": "exile:masonry_table"
+      "act": -1,
+      "change": "cut"
     },
     {
       "id": "create_mixed_casing:andesite_mixed_casing",
-      "act": 0,
-      "change": "keep",
-      "skill": "construction",
-      "level": 1,
-      "station": "exile:masonry_table"
+      "act": -1,
+      "change": "cut"
     },
     {
       "id": "create_mixed_casing:andesite_mixed_encased_cogwheel",
-      "act": 0,
-      "change": "keep",
-      "skill": "construction",
-      "level": 1,
-      "station": "exile:masonry_table"
+      "act": -1,
+      "change": "cut"
     },
     {
       "id": "create_mixed_casing:andesite_mixed_encased_fluid_pipe",
-      "act": 0,
-      "change": "keep",
-      "skill": "construction",
-      "level": 1,
-      "station": "exile:masonry_table"
+      "act": -1,
+      "change": "cut"
     },
     {
       "id": "create_mixed_casing:andesite_mixed_encased_large_cogwheel",
-      "act": 0,
-      "change": "keep",
-      "skill": "construction",
-      "level": 1,
-      "station": "exile:masonry_table"
+      "act": -1,
+      "change": "cut"
     },
     {
       "id": "create_mixed_casing:andesite_mixed_encased_shaft",
-      "act": 0,
-      "change": "keep",
-      "skill": "construction",
-      "level": 1,
-      "station": "exile:masonry_table"
+      "act": -1,
+      "change": "cut"
     },
     {
       "id": "create_mixed_casing:andesite_mixed_gearbox",
-      "act": 0,
-      "change": "keep",
-      "skill": "construction",
-      "level": 1,
-      "station": "exile:masonry_table"
+      "act": -1,
+      "change": "cut"
     },
     {
       "id": "create_mixed_casing:brass_acacia_casing",
-      "act": 1,
-      "change": "keep",
-      "skill": "construction",
-      "level": 5,
-      "station": "exile:masonry_table"
+      "act": -1,
+      "change": "cut"
     },
     {
       "id": "create_mixed_casing:brass_acacia_encased_cogwheel",
-      "act": 1,
-      "change": "keep",
-      "skill": "construction",
-      "level": 5,
-      "station": "exile:masonry_table"
+      "act": -1,
+      "change": "cut"
     },
     {
       "id": "create_mixed_casing:brass_acacia_encased_fluid_pipe",
-      "act": 1,
-      "change": "keep",
-      "skill": "construction",
-      "level": 5,
-      "station": "exile:masonry_table"
+      "act": -1,
+      "change": "cut"
     },
     {
       "id": "create_mixed_casing:brass_acacia_encased_large_cogwheel",
-      "act": 1,
-      "change": "keep",
-      "skill": "construction",
-      "level": 5,
-      "station": "exile:masonry_table"
+      "act": -1,
+      "change": "cut"
     },
     {
       "id": "create_mixed_casing:brass_acacia_encased_shaft",
-      "act": 1,
-      "change": "keep",
-      "skill": "construction",
-      "level": 5,
-      "station": "exile:masonry_table"
+      "act": -1,
+      "change": "cut"
     },
     {
       "id": "create_mixed_casing:brass_acacia_gearbox",
-      "act": 1,
-      "change": "keep",
-      "skill": "construction",
-      "level": 5,
-      "station": "exile:masonry_table"
+      "act": -1,
+      "change": "cut"
     },
     {
       "id": "create_mixed_casing:brass_cherry_casing",
-      "act": 1,
-      "change": "keep",
-      "skill": "construction",
-      "level": 5,
-      "station": "exile:masonry_table"
+      "act": -1,
+      "change": "cut"
     },
     {
       "id": "create_mixed_casing:brass_cherry_encased_cogwheel",
-      "act": 1,
-      "change": "keep",
-      "skill": "construction",
-      "level": 5,
-      "station": "exile:masonry_table"
+      "act": -1,
+      "change": "cut"
     },
     {
       "id": "create_mixed_casing:brass_cherry_encased_fluid_pipe",
-      "act": 1,
-      "change": "keep",
-      "skill": "construction",
-      "level": 5,
-      "station": "exile:masonry_table"
+      "act": -1,
+      "change": "cut"
     },
     {
       "id": "create_mixed_casing:brass_cherry_encased_large_cogwheel",
-      "act": 1,
-      "change": "keep",
-      "skill": "construction",
-      "level": 5,
-      "station": "exile:masonry_table"
+      "act": -1,
+      "change": "cut"
     },
     {
       "id": "create_mixed_casing:brass_cherry_encased_shaft",
-      "act": 1,
-      "change": "keep",
-      "skill": "construction",
-      "level": 5,
-      "station": "exile:masonry_table"
+      "act": -1,
+      "change": "cut"
     },
     {
       "id": "create_mixed_casing:brass_cherry_gearbox",
-      "act": 1,
-      "change": "keep",
-      "skill": "construction",
-      "level": 5,
-      "station": "exile:masonry_table"
+      "act": -1,
+      "change": "cut"
     },
     {
       "id": "create_mixed_casing:brass_gearbox",
       "act": 1,
-      "change": "keep",
-      "skill": "construction",
-      "level": 5,
-      "station": "exile:masonry_table"
+      "change": "merge"
     },
     {
       "id": "create_mixed_casing:brass_mixed_casing",
-      "act": 1,
-      "change": "keep",
-      "skill": "construction",
-      "level": 5,
-      "station": "exile:masonry_table"
+      "act": -1,
+      "change": "cut"
     },
     {
       "id": "create_mixed_casing:brass_mixed_encased_cogwheel",
-      "act": 1,
-      "change": "keep",
-      "skill": "construction",
-      "level": 5,
-      "station": "exile:masonry_table"
+      "act": -1,
+      "change": "cut"
     },
     {
       "id": "create_mixed_casing:brass_mixed_encased_fluid_pipe",
-      "act": 1,
-      "change": "keep",
-      "skill": "construction",
-      "level": 5,
-      "station": "exile:masonry_table"
+      "act": -1,
+      "change": "cut"
     },
     {
       "id": "create_mixed_casing:brass_mixed_encased_large_cogwheel",
-      "act": 1,
-      "change": "keep",
-      "skill": "construction",
-      "level": 5,
-      "station": "exile:masonry_table"
+      "act": -1,
+      "change": "cut"
     },
     {
       "id": "create_mixed_casing:brass_mixed_encased_shaft",
-      "act": 1,
-      "change": "keep",
-      "skill": "construction",
-      "level": 5,
-      "station": "exile:masonry_table"
+      "act": -1,
+      "change": "cut"
     },
     {
       "id": "create_mixed_casing:brass_mixed_gearbox",
-      "act": 1,
-      "change": "keep",
-      "skill": "construction",
-      "level": 5,
-      "station": "exile:masonry_table"
+      "act": -1,
+      "change": "cut"
     },
     {
       "id": "create_mixed_casing:brass_spruce_casing",
-      "act": 1,
-      "change": "keep",
-      "skill": "construction",
-      "level": 5,
-      "station": "exile:masonry_table"
+      "act": -1,
+      "change": "cut"
     },
     {
       "id": "create_mixed_casing:brass_spruce_encased_cogwheel",
-      "act": 1,
-      "change": "keep",
-      "skill": "construction",
-      "level": 5,
-      "station": "exile:masonry_table"
+      "act": -1,
+      "change": "cut"
     },
     {
       "id": "create_mixed_casing:brass_spruce_encased_fluid_pipe",
-      "act": 1,
-      "change": "keep",
-      "skill": "construction",
-      "level": 5,
-      "station": "exile:masonry_table"
+      "act": -1,
+      "change": "cut"
     },
     {
       "id": "create_mixed_casing:brass_spruce_encased_large_cogwheel",
-      "act": 1,
-      "change": "keep",
-      "skill": "construction",
-      "level": 5,
-      "station": "exile:masonry_table"
+      "act": -1,
+      "change": "cut"
     },
     {
       "id": "create_mixed_casing:brass_spruce_encased_shaft",
-      "act": 1,
-      "change": "keep",
-      "skill": "construction",
-      "level": 5,
-      "station": "exile:masonry_table"
+      "act": -1,
+      "change": "cut"
     },
     {
       "id": "create_mixed_casing:brass_spruce_gearbox",
-      "act": 1,
-      "change": "keep",
-      "skill": "construction",
-      "level": 5,
-      "station": "exile:masonry_table"
+      "act": -1,
+      "change": "cut"
     },
     {
       "id": "create_mixed_casing:cherry_casing_plank",
-      "act": 0,
-      "change": "keep",
-      "skill": "construction",
-      "level": 1,
-      "station": "exile:masonry_table"
+      "act": -1,
+      "change": "cut"
     },
     {
       "id": "create_mixed_casing:copper_cherry_casing",
-      "act": 1,
-      "change": "keep",
-      "skill": "construction",
-      "level": 5,
-      "station": "exile:masonry_table"
+      "act": -1,
+      "change": "cut"
     },
     {
       "id": "create_mixed_casing:copper_cherry_encased_cogwheel",
-      "act": 1,
-      "change": "keep",
-      "skill": "construction",
-      "level": 5,
-      "station": "exile:masonry_table"
+      "act": -1,
+      "change": "cut"
     },
     {
       "id": "create_mixed_casing:copper_cherry_encased_fluid_pipe",
-      "act": 1,
-      "change": "keep",
-      "skill": "construction",
-      "level": 5,
-      "station": "exile:masonry_table"
+      "act": -1,
+      "change": "cut"
     },
     {
       "id": "create_mixed_casing:copper_cherry_encased_large_cogwheel",
-      "act": 1,
-      "change": "keep",
-      "skill": "construction",
-      "level": 5,
-      "station": "exile:masonry_table"
+      "act": -1,
+      "change": "cut"
     },
     {
       "id": "create_mixed_casing:copper_cherry_encased_shaft",
-      "act": 1,
-      "change": "keep",
-      "skill": "construction",
-      "level": 5,
-      "station": "exile:masonry_table"
+      "act": -1,
+      "change": "cut"
     },
     {
       "id": "create_mixed_casing:copper_cherry_gearbox",
-      "act": 1,
-      "change": "keep",
-      "skill": "construction",
-      "level": 5,
-      "station": "exile:masonry_table"
+      "act": -1,
+      "change": "cut"
     },
     {
       "id": "create_mixed_casing:copper_dark_oak_casing",
-      "act": 1,
-      "change": "keep",
-      "skill": "construction",
-      "level": 5,
-      "station": "exile:masonry_table"
+      "act": -1,
+      "change": "cut"
     },
     {
       "id": "create_mixed_casing:copper_dark_oak_encased_cogwheel",
-      "act": 1,
-      "change": "keep",
-      "skill": "construction",
-      "level": 5,
-      "station": "exile:masonry_table"
+      "act": -1,
+      "change": "cut"
     },
     {
       "id": "create_mixed_casing:copper_dark_oak_encased_fluid_pipe",
-      "act": 1,
-      "change": "keep",
-      "skill": "construction",
-      "level": 5,
-      "station": "exile:masonry_table"
+      "act": -1,
+      "change": "cut"
     },
     {
       "id": "create_mixed_casing:copper_dark_oak_encased_large_cogwheel",
-      "act": 1,
-      "change": "keep",
-      "skill": "construction",
-      "level": 5,
-      "station": "exile:masonry_table"
+      "act": -1,
+      "change": "cut"
     },
     {
       "id": "create_mixed_casing:copper_dark_oak_encased_shaft",
-      "act": 1,
-      "change": "keep",
-      "skill": "construction",
-      "level": 5,
-      "station": "exile:masonry_table"
+      "act": -1,
+      "change": "cut"
     },
     {
       "id": "create_mixed_casing:copper_dark_oak_gearbox",
-      "act": 1,
-      "change": "keep",
-      "skill": "construction",
-      "level": 5,
-      "station": "exile:masonry_table"
+      "act": -1,
+      "change": "cut"
     },
     {
       "id": "create_mixed_casing:copper_encased_fluid_pipe",
-      "act": 1,
-      "change": "keep",
-      "skill": "construction",
-      "level": 5,
-      "station": "exile:masonry_table"
+      "act": -1,
+      "change": "cut"
     },
     {
       "id": "create_mixed_casing:copper_gearbox",
       "act": 1,
-      "change": "keep",
-      "skill": "construction",
-      "level": 5,
-      "station": "exile:masonry_table"
+      "change": "merge"
     },
     {
       "id": "create_mixed_casing:copper_mixed_casing",
-      "act": 1,
-      "change": "keep",
-      "skill": "construction",
-      "level": 5,
-      "station": "exile:masonry_table"
+      "act": -1,
+      "change": "cut"
     },
     {
       "id": "create_mixed_casing:copper_mixed_encased_cogwheel",
-      "act": 1,
-      "change": "keep",
-      "skill": "construction",
-      "level": 5,
-      "station": "exile:masonry_table"
+      "act": -1,
+      "change": "cut"
     },
     {
       "id": "create_mixed_casing:copper_mixed_encased_fluid_pipe",
-      "act": 1,
-      "change": "keep",
-      "skill": "construction",
-      "level": 5,
-      "station": "exile:masonry_table"
+      "act": -1,
+      "change": "cut"
     },
     {
       "id": "create_mixed_casing:copper_mixed_encased_large_cogwheel",
-      "act": 1,
-      "change": "keep",
-      "skill": "construction",
-      "level": 5,
-      "station": "exile:masonry_table"
+      "act": -1,
+      "change": "cut"
     },
     {
       "id": "create_mixed_casing:copper_mixed_encased_shaft",
-      "act": 1,
-      "change": "keep",
-      "skill": "construction",
-      "level": 5,
-      "station": "exile:masonry_table"
+      "act": -1,
+      "change": "cut"
     },
     {
       "id": "create_mixed_casing:copper_mixed_gearbox",
-      "act": 1,
-      "change": "keep",
-      "skill": "construction",
-      "level": 5,
-      "station": "exile:masonry_table"
+      "act": -1,
+      "change": "cut"
     },
     {
       "id": "create_mixed_casing:copper_spruce_casing",
-      "act": 1,
-      "change": "keep",
-      "skill": "construction",
-      "level": 5,
-      "station": "exile:masonry_table"
+      "act": -1,
+      "change": "cut"
     },
     {
       "id": "create_mixed_casing:copper_spruce_encased_cogwheel",
-      "act": 1,
-      "change": "keep",
-      "skill": "construction",
-      "level": 5,
-      "station": "exile:masonry_table"
+      "act": -1,
+      "change": "cut"
     },
     {
       "id": "create_mixed_casing:copper_spruce_encased_fluid_pipe",
-      "act": 1,
-      "change": "keep",
-      "skill": "construction",
-      "level": 5,
-      "station": "exile:masonry_table"
+      "act": -1,
+      "change": "cut"
     },
     {
       "id": "create_mixed_casing:copper_spruce_encased_large_cogwheel",
-      "act": 1,
-      "change": "keep",
-      "skill": "construction",
-      "level": 5,
-      "station": "exile:masonry_table"
+      "act": -1,
+      "change": "cut"
     },
     {
       "id": "create_mixed_casing:copper_spruce_encased_shaft",
-      "act": 1,
-      "change": "keep",
-      "skill": "construction",
-      "level": 5,
-      "station": "exile:masonry_table"
+      "act": -1,
+      "change": "cut"
     },
     {
       "id": "create_mixed_casing:copper_spruce_gearbox",
-      "act": 1,
-      "change": "keep",
-      "skill": "construction",
-      "level": 5,
-      "station": "exile:masonry_table"
+      "act": -1,
+      "change": "cut"
     },
     {
       "id": "create_mixed_casing:dark_oak_casing_plank",
-      "act": 0,
-      "change": "keep",
-      "skill": "construction",
-      "level": 1,
-      "station": "exile:masonry_table"
+      "act": -1,
+      "change": "cut"
     },
     {
       "id": "create_mixed_casing:iron_acacia_casing",
-      "act": 1,
-      "change": "keep",
-      "skill": "construction",
-      "level": 5,
-      "station": "exile:masonry_table"
+      "act": -1,
+      "change": "cut"
     },
     {
       "id": "create_mixed_casing:iron_acacia_encased_cogwheel",
-      "act": 1,
-      "change": "keep",
-      "skill": "construction",
-      "level": 5,
-      "station": "exile:masonry_table"
+      "act": -1,
+      "change": "cut"
     },
     {
       "id": "create_mixed_casing:iron_acacia_encased_fluid_pipe",
-      "act": 1,
-      "change": "keep",
-      "skill": "construction",
-      "level": 5,
-      "station": "exile:masonry_table"
+      "act": -1,
+      "change": "cut"
     },
     {
       "id": "create_mixed_casing:iron_acacia_encased_large_cogwheel",
-      "act": 1,
-      "change": "keep",
-      "skill": "construction",
-      "level": 5,
-      "station": "exile:masonry_table"
+      "act": -1,
+      "change": "cut"
     },
     {
       "id": "create_mixed_casing:iron_acacia_encased_shaft",
-      "act": 1,
-      "change": "keep",
-      "skill": "construction",
-      "level": 5,
-      "station": "exile:masonry_table"
+      "act": -1,
+      "change": "cut"
     },
     {
       "id": "create_mixed_casing:iron_acacia_gearbox",
-      "act": 1,
-      "change": "keep",
-      "skill": "construction",
-      "level": 5,
-      "station": "exile:masonry_table"
+      "act": -1,
+      "change": "cut"
     },
     {
       "id": "create_mixed_casing:iron_casing",
-      "act": 1,
-      "change": "keep",
-      "skill": "construction",
-      "level": 5,
-      "station": "exile:masonry_table"
+      "act": -1,
+      "change": "cut"
     },
     {
       "id": "create_mixed_casing:iron_dark_oak_casing",
-      "act": 1,
-      "change": "keep",
-      "skill": "construction",
-      "level": 5,
-      "station": "exile:masonry_table"
+      "act": -1,
+      "change": "cut"
     },
     {
       "id": "create_mixed_casing:iron_dark_oak_encased_cogwheel",
-      "act": 1,
-      "change": "keep",
-      "skill": "construction",
-      "level": 5,
-      "station": "exile:masonry_table"
+      "act": -1,
+      "change": "cut"
     },
     {
       "id": "create_mixed_casing:iron_dark_oak_encased_fluid_pipe",
-      "act": 1,
-      "change": "keep",
-      "skill": "construction",
-      "level": 5,
-      "station": "exile:masonry_table"
+      "act": -1,
+      "change": "cut"
     },
     {
       "id": "create_mixed_casing:iron_dark_oak_encased_large_cogwheel",
-      "act": 1,
-      "change": "keep",
-      "skill": "construction",
-      "level": 5,
-      "station": "exile:masonry_table"
+      "act": -1,
+      "change": "cut"
     },
     {
       "id": "create_mixed_casing:iron_dark_oak_encased_shaft",
-      "act": 1,
-      "change": "keep",
-      "skill": "construction",
-      "level": 5,
-      "station": "exile:masonry_table"
+      "act": -1,
+      "change": "cut"
     },
     {
       "id": "create_mixed_casing:iron_dark_oak_gearbox",
-      "act": 1,
-      "change": "keep",
-      "skill": "construction",
-      "level": 5,
-      "station": "exile:masonry_table"
+      "act": -1,
+      "change": "cut"
     },
     {
       "id": "create_mixed_casing:iron_encased_cogwheel",
-      "act": 1,
-      "change": "keep",
-      "skill": "construction",
-      "level": 5,
-      "station": "exile:masonry_table"
+      "act": -1,
+      "change": "cut"
     },
     {
       "id": "create_mixed_casing:iron_encased_fluid_pipe",
-      "act": 1,
-      "change": "keep",
-      "skill": "construction",
-      "level": 5,
-      "station": "exile:masonry_table"
+      "act": -1,
+      "change": "cut"
     },
     {
       "id": "create_mixed_casing:iron_encased_large_cogwheel",
-      "act": 1,
-      "change": "keep",
-      "skill": "construction",
-      "level": 5,
-      "station": "exile:masonry_table"
+      "act": -1,
+      "change": "cut"
     },
     {
       "id": "create_mixed_casing:iron_encased_shaft",
-      "act": 1,
-      "change": "keep",
-      "skill": "construction",
-      "level": 5,
-      "station": "exile:masonry_table"
+      "act": -1,
+      "change": "cut"
     },
     {
       "id": "create_mixed_casing:iron_gearbox",
-      "act": 1,
-      "change": "keep",
-      "skill": "construction",
-      "level": 5,
-      "station": "exile:masonry_table"
+      "act": -1,
+      "change": "cut"
     },
     {
       "id": "create_mixed_casing:iron_mixed_casing",
-      "act": 1,
-      "change": "keep",
-      "skill": "construction",
-      "level": 5,
-      "station": "exile:masonry_table"
+      "act": -1,
+      "change": "cut"
     },
     {
       "id": "create_mixed_casing:iron_mixed_encased_cogwheel",
-      "act": 1,
-      "change": "keep",
-      "skill": "construction",
-      "level": 5,
-      "station": "exile:masonry_table"
+      "act": -1,
+      "change": "cut"
     },
     {
       "id": "create_mixed_casing:iron_mixed_encased_fluid_pipe",
-      "act": 1,
-      "change": "keep",
-      "skill": "construction",
-      "level": 5,
-      "station": "exile:masonry_table"
+      "act": -1,
+      "change": "cut"
     },
     {
       "id": "create_mixed_casing:iron_mixed_encased_large_cogwheel",
-      "act": 1,
-      "change": "keep",
-      "skill": "construction",
-      "level": 5,
-      "station": "exile:masonry_table"
+      "act": -1,
+      "change": "cut"
     },
     {
       "id": "create_mixed_casing:iron_mixed_encased_shaft",
-      "act": 1,
-      "change": "keep",
-      "skill": "construction",
-      "level": 5,
-      "station": "exile:masonry_table"
+      "act": -1,
+      "change": "cut"
     },
     {
       "id": "create_mixed_casing:iron_mixed_gearbox",
-      "act": 1,
-      "change": "keep",
-      "skill": "construction",
-      "level": 5,
-      "station": "exile:masonry_table"
+      "act": -1,
+      "change": "cut"
     },
     {
       "id": "create_mixed_casing:iron_spruce_casing",
-      "act": 1,
-      "change": "keep",
-      "skill": "construction",
-      "level": 5,
-      "station": "exile:masonry_table"
+      "act": -1,
+      "change": "cut"
     },
     {
       "id": "create_mixed_casing:iron_spruce_encased_cogwheel",
-      "act": 1,
-      "change": "keep",
-      "skill": "construction",
-      "level": 5,
-      "station": "exile:masonry_table"
+      "act": -1,
+      "change": "cut"
     },
     {
       "id": "create_mixed_casing:iron_spruce_encased_fluid_pipe",
-      "act": 1,
-      "change": "keep",
-      "skill": "construction",
-      "level": 5,
-      "station": "exile:masonry_table"
+      "act": -1,
+      "change": "cut"
     },
     {
       "id": "create_mixed_casing:iron_spruce_encased_large_cogwheel",
-      "act": 1,
-      "change": "keep",
-      "skill": "construction",
-      "level": 5,
-      "station": "exile:masonry_table"
+      "act": -1,
+      "change": "cut"
     },
     {
       "id": "create_mixed_casing:iron_spruce_encased_shaft",
-      "act": 1,
-      "change": "keep",
-      "skill": "construction",
-      "level": 5,
-      "station": "exile:masonry_table"
+      "act": -1,
+      "change": "cut"
     },
     {
       "id": "create_mixed_casing:iron_spruce_gearbox",
-      "act": 1,
-      "change": "keep",
-      "skill": "construction",
-      "level": 5,
-      "station": "exile:masonry_table"
+      "act": -1,
+      "change": "cut"
     },
     {
       "id": "create_mixed_casing:mixed_casing_plank",
-      "act": 0,
-      "change": "keep",
-      "skill": "construction",
-      "level": 1,
-      "station": "exile:masonry_table"
+      "act": -1,
+      "change": "cut"
     },
     {
       "id": "create_mixed_casing:railway_andesite_casing",
-      "act": 5,
-      "change": "keep",
-      "skill": "construction",
-      "level": 30,
-      "station": "exile:masonry_table"
+      "act": -1,
+      "change": "cut"
     },
     {
       "id": "create_mixed_casing:railway_andesite_encased_cogwheel",
-      "act": 5,
-      "change": "keep",
-      "skill": "construction",
-      "level": 30,
-      "station": "exile:masonry_table"
+      "act": -1,
+      "change": "cut"
     },
     {
       "id": "create_mixed_casing:railway_andesite_encased_fluid_pipe",
-      "act": 5,
-      "change": "keep",
-      "skill": "construction",
-      "level": 30,
-      "station": "exile:masonry_table"
+      "act": -1,
+      "change": "cut"
     },
     {
       "id": "create_mixed_casing:railway_andesite_encased_large_cogwheel",
-      "act": 5,
-      "change": "keep",
-      "skill": "construction",
-      "level": 30,
-      "station": "exile:masonry_table"
+      "act": -1,
+      "change": "cut"
     },
     {
       "id": "create_mixed_casing:railway_andesite_encased_shaft",
-      "act": 5,
-      "change": "keep",
-      "skill": "construction",
-      "level": 30,
-      "station": "exile:masonry_table"
+      "act": -1,
+      "change": "cut"
     },
     {
       "id": "create_mixed_casing:railway_andesite_gearbox",
-      "act": 5,
-      "change": "keep",
-      "skill": "construction",
-      "level": 30,
-      "station": "exile:masonry_table"
+      "act": -1,
+      "change": "cut"
     },
     {
       "id": "create_mixed_casing:railway_casing_plate",
-      "act": 5,
-      "change": "keep",
-      "skill": "construction",
-      "level": 30,
-      "station": "exile:masonry_table"
+      "act": -1,
+      "change": "cut"
     },
     {
       "id": "create_mixed_casing:railway_copper_casing",
-      "act": 5,
-      "change": "keep",
-      "skill": "construction",
-      "level": 30,
-      "station": "exile:masonry_table"
+      "act": -1,
+      "change": "cut"
     },
     {
       "id": "create_mixed_casing:railway_copper_encased_cogwheel",
-      "act": 5,
-      "change": "keep",
-      "skill": "construction",
-      "level": 30,
-      "station": "exile:masonry_table"
+      "act": -1,
+      "change": "cut"
     },
     {
       "id": "create_mixed_casing:railway_copper_encased_fluid_pipe",
-      "act": 5,
-      "change": "keep",
-      "skill": "construction",
-      "level": 30,
-      "station": "exile:masonry_table"
+      "act": -1,
+      "change": "cut"
     },
     {
       "id": "create_mixed_casing:railway_copper_encased_large_cogwheel",
-      "act": 5,
-      "change": "keep",
-      "skill": "construction",
-      "level": 30,
-      "station": "exile:masonry_table"
+      "act": -1,
+      "change": "cut"
     },
     {
       "id": "create_mixed_casing:railway_copper_encased_shaft",
-      "act": 5,
-      "change": "keep",
-      "skill": "construction",
-      "level": 30,
-      "station": "exile:masonry_table"
+      "act": -1,
+      "change": "cut"
     },
     {
       "id": "create_mixed_casing:railway_copper_gearbox",
-      "act": 5,
-      "change": "keep",
-      "skill": "construction",
-      "level": 30,
-      "station": "exile:masonry_table"
+      "act": -1,
+      "change": "cut"
     },
     {
       "id": "create_mixed_casing:railway_gearbox",
       "act": 5,
-      "change": "keep",
-      "skill": "construction",
-      "level": 30,
-      "station": "exile:masonry_table"
+      "change": "merge"
     },
     {
       "id": "create_mixed_casing:railway_iron_casing",
-      "act": 5,
-      "change": "keep",
-      "skill": "construction",
-      "level": 30,
-      "station": "exile:masonry_table"
+      "act": -1,
+      "change": "cut"
     },
     {
       "id": "create_mixed_casing:railway_iron_encased_cogwheel",
-      "act": 5,
-      "change": "keep",
-      "skill": "construction",
-      "level": 30,
-      "station": "exile:masonry_table"
+      "act": -1,
+      "change": "cut"
     },
     {
       "id": "create_mixed_casing:railway_iron_encased_fluid_pipe",
-      "act": 5,
-      "change": "keep",
-      "skill": "construction",
-      "level": 30,
-      "station": "exile:masonry_table"
+      "act": -1,
+      "change": "cut"
     },
     {
       "id": "create_mixed_casing:railway_iron_encased_large_cogwheel",
-      "act": 5,
-      "change": "keep",
-      "skill": "construction",
-      "level": 30,
-      "station": "exile:masonry_table"
+      "act": -1,
+      "change": "cut"
     },
     {
       "id": "create_mixed_casing:railway_iron_encased_shaft",
-      "act": 5,
-      "change": "keep",
-      "skill": "construction",
-      "level": 30,
-      "station": "exile:masonry_table"
+      "act": -1,
+      "change": "cut"
     },
     {
       "id": "create_mixed_casing:railway_iron_gearbox",
-      "act": 5,
-      "change": "keep",
-      "skill": "construction",
-      "level": 30,
-      "station": "exile:masonry_table"
+      "act": -1,
+      "change": "cut"
     },
     {
       "id": "create_mixed_casing:spruce_casing_plank",
-      "act": 0,
-      "change": "keep",
-      "skill": "construction",
-      "level": 1,
-      "station": "exile:masonry_table"
+      "act": -1,
+      "change": "cut"
     },
     {
       "id": "create_mixed_casing:vertical_andesite_acacia_gearbox",
-      "act": 0,
-      "change": "keep",
-      "skill": "construction",
-      "level": 1,
-      "station": "exile:masonry_table"
+      "act": -1,
+      "change": "cut"
     },
     {
       "id": "create_mixed_casing:vertical_andesite_cherry_gearbox",
-      "act": 0,
-      "change": "keep",
-      "skill": "construction",
-      "level": 1,
-      "station": "exile:masonry_table"
+      "act": -1,
+      "change": "cut"
     },
     {
       "id": "create_mixed_casing:vertical_andesite_dark_oak_gearbox",
-      "act": 0,
-      "change": "keep",
-      "skill": "construction",
-      "level": 1,
-      "station": "exile:masonry_table"
+      "act": -1,
+      "change": "cut"
     },
     {
       "id": "create_mixed_casing:vertical_andesite_mixed_gearbox",
-      "act": 0,
-      "change": "keep",
-      "skill": "construction",
-      "level": 1,
-      "station": "exile:masonry_table"
+      "act": -1,
+      "change": "cut"
     },
     {
       "id": "create_mixed_casing:vertical_brass_acacia_gearbox",
-      "act": 1,
-      "change": "keep",
-      "skill": "construction",
-      "level": 5,
-      "station": "exile:masonry_table"
+      "act": -1,
+      "change": "cut"
     },
     {
       "id": "create_mixed_casing:vertical_brass_cherry_gearbox",
-      "act": 1,
-      "change": "keep",
-      "skill": "construction",
-      "level": 5,
-      "station": "exile:masonry_table"
+      "act": -1,
+      "change": "cut"
     },
     {
       "id": "create_mixed_casing:vertical_brass_gearbox",
       "act": 1,
-      "change": "keep",
-      "skill": "construction",
-      "level": 5,
-      "station": "exile:masonry_table"
+      "change": "merge"
     },
     {
       "id": "create_mixed_casing:vertical_brass_mixed_gearbox",
-      "act": 1,
-      "change": "keep",
-      "skill": "construction",
-      "level": 5,
-      "station": "exile:masonry_table"
+      "act": -1,
+      "change": "cut"
     },
     {
       "id": "create_mixed_casing:vertical_brass_spruce_gearbox",
-      "act": 1,
-      "change": "keep",
-      "skill": "construction",
-      "level": 5,
-      "station": "exile:masonry_table"
+      "act": -1,
+      "change": "cut"
     },
     {
       "id": "create_mixed_casing:vertical_copper_cherry_gearbox",
-      "act": 1,
-      "change": "keep",
-      "skill": "construction",
-      "level": 5,
-      "station": "exile:masonry_table"
+      "act": -1,
+      "change": "cut"
     },
     {
       "id": "create_mixed_casing:vertical_copper_dark_oak_gearbox",
-      "act": 1,
-      "change": "keep",
-      "skill": "construction",
-      "level": 5,
-      "station": "exile:masonry_table"
+      "act": -1,
+      "change": "cut"
     },
     {
       "id": "create_mixed_casing:vertical_copper_gearbox",
       "act": 1,
-      "change": "keep",
-      "skill": "construction",
-      "level": 5,
-      "station": "exile:masonry_table"
+      "change": "merge"
     },
     {
       "id": "create_mixed_casing:vertical_copper_mixed_gearbox",
-      "act": 1,
-      "change": "keep",
-      "skill": "construction",
-      "level": 5,
-      "station": "exile:masonry_table"
+      "act": -1,
+      "change": "cut"
     },
     {
       "id": "create_mixed_casing:vertical_copper_spruce_gearbox",
-      "act": 1,
-      "change": "keep",
-      "skill": "construction",
-      "level": 5,
-      "station": "exile:masonry_table"
+      "act": -1,
+      "change": "cut"
     },
     {
       "id": "create_mixed_casing:vertical_iron_acacia_gearbox",
-      "act": 1,
-      "change": "keep",
-      "skill": "construction",
-      "level": 5,
-      "station": "exile:masonry_table"
+      "act": -1,
+      "change": "cut"
     },
     {
       "id": "create_mixed_casing:vertical_iron_dark_oak_gearbox",
-      "act": 1,
-      "change": "keep",
-      "skill": "construction",
-      "level": 5,
-      "station": "exile:masonry_table"
+      "act": -1,
+      "change": "cut"
     },
     {
       "id": "create_mixed_casing:vertical_iron_gearbox",
-      "act": 1,
-      "change": "keep",
-      "skill": "construction",
-      "level": 5,
-      "station": "exile:masonry_table"
+      "act": -1,
+      "change": "cut"
     },
     {
       "id": "create_mixed_casing:vertical_iron_mixed_gearbox",
-      "act": 1,
-      "change": "keep",
-      "skill": "construction",
-      "level": 5,
-      "station": "exile:masonry_table"
+      "act": -1,
+      "change": "cut"
     },
     {
       "id": "create_mixed_casing:vertical_iron_spruce_gearbox",
-      "act": 1,
-      "change": "keep",
-      "skill": "construction",
-      "level": 5,
-      "station": "exile:masonry_table"
+      "act": -1,
+      "change": "cut"
     },
     {
       "id": "create_mixed_casing:vertical_railway_andesite_gearbox",
-      "act": 5,
-      "change": "keep",
-      "skill": "construction",
-      "level": 30,
-      "station": "exile:masonry_table"
+      "act": -1,
+      "change": "cut"
     },
     {
       "id": "create_mixed_casing:vertical_railway_copper_gearbox",
-      "act": 5,
-      "change": "keep",
-      "skill": "construction",
-      "level": 30,
-      "station": "exile:masonry_table"
+      "act": -1,
+      "change": "cut"
     },
     {
       "id": "create_mixed_casing:vertical_railway_gearbox",
       "act": 5,
-      "change": "keep",
-      "skill": "construction",
-      "level": 30,
-      "station": "exile:masonry_table"
+      "change": "merge"
     },
     {
       "id": "create_mixed_casing:vertical_railway_iron_gearbox",
-      "act": 5,
-      "change": "keep",
-      "skill": "construction",
-      "level": 30,
-      "station": "exile:masonry_table"
+      "act": -1,
+      "change": "cut"
     },
     {
       "id": "create_mobile_packages:bee_port",
@@ -9675,11 +9183,8 @@
     },
     {
       "id": "create_things_and_misc:crushed_magma",
-      "act": 4,
-      "change": "keep",
-      "skill": "engineering",
-      "level": 22,
-      "station": "exile:engineering_bench"
+      "act": -1,
+      "change": "cut"
     },
     {
       "id": "create_things_and_misc:dark_oak_sail",
@@ -9728,11 +9233,8 @@
     },
     {
       "id": "create_things_and_misc:glue_packaging",
-      "act": 1,
-      "change": "keep",
-      "skill": "engineering",
-      "level": 5,
-      "station": "exile:engineering_bench"
+      "act": -1,
+      "change": "cut"
     },
     {
       "id": "create_things_and_misc:green_sing",
@@ -10031,11 +9533,8 @@
     },
     {
       "id": "create_things_and_misc:sprinkler_head",
-      "act": 0,
-      "change": "keep",
-      "skill": "engineering",
-      "level": 1,
-      "station": "exile:engineering_bench"
+      "act": -1,
+      "change": "cut"
     },
     {
       "id": "create_things_and_misc:sprinkleron",
@@ -10194,10 +9693,7 @@
     {
       "id": "create_things_and_misc:train_stop",
       "act": 4,
-      "change": "keep",
-      "skill": "engineering",
-      "level": 22,
-      "station": "exile:engineering_bench"
+      "change": "merge"
     },
     {
       "id": "create_things_and_misc:vibration_mechanism",
@@ -10727,10 +10223,7 @@
     {
       "id": "createcasing:andesite_sheet",
       "act": 1,
-      "change": "keep",
-      "skill": "engineering",
-      "level": 5,
-      "station": "create:mechanical_press"
+      "change": "merge"
     },
     {
       "id": "createcasing:andesite_smart_fluid_pipe",
@@ -13775,357 +13268,357 @@
     {
       "id": "createcasing:refined_radiance_adjustable_chain_gearshift",
       "act": 7,
-      "change": "hide"
+      "change": "keep"
     },
     {
       "id": "createcasing:refined_radiance_automatic_clutch",
       "act": 7,
-      "change": "hide"
+      "change": "keep"
     },
     {
       "id": "createcasing:refined_radiance_chain_conveyor",
       "act": 7,
-      "change": "hide"
+      "change": "keep"
     },
     {
       "id": "createcasing:refined_radiance_clutch",
       "act": 7,
-      "change": "hide"
+      "change": "keep"
     },
     {
       "id": "createcasing:refined_radiance_configurable_gearbox",
       "act": 7,
-      "change": "hide"
+      "change": "keep"
     },
     {
       "id": "createcasing:refined_radiance_deployer",
       "act": 7,
-      "change": "hide"
+      "change": "keep"
     },
     {
       "id": "createcasing:refined_radiance_depot",
       "act": 7,
-      "change": "hide"
+      "change": "keep"
     },
     {
       "id": "createcasing:refined_radiance_encased_acacia_cogwheel",
       "act": 7,
-      "change": "hide"
+      "change": "keep"
     },
     {
       "id": "createcasing:refined_radiance_encased_acacia_large_cogwheel",
       "act": 7,
-      "change": "hide"
+      "change": "keep"
     },
     {
       "id": "createcasing:refined_radiance_encased_acacia_shaft",
       "act": 7,
-      "change": "hide"
+      "change": "keep"
     },
     {
       "id": "createcasing:refined_radiance_encased_andesite_cogwheel",
       "act": 7,
-      "change": "hide"
+      "change": "keep"
     },
     {
       "id": "createcasing:refined_radiance_encased_andesite_fluid_pipe",
       "act": 7,
-      "change": "hide"
+      "change": "keep"
     },
     {
       "id": "createcasing:refined_radiance_encased_andesite_large_cogwheel",
       "act": 7,
-      "change": "hide"
+      "change": "keep"
     },
     {
       "id": "createcasing:refined_radiance_encased_bamboo_cogwheel",
       "act": 7,
-      "change": "hide"
+      "change": "keep"
     },
     {
       "id": "createcasing:refined_radiance_encased_bamboo_large_cogwheel",
       "act": 7,
-      "change": "hide"
+      "change": "keep"
     },
     {
       "id": "createcasing:refined_radiance_encased_bamboo_shaft",
       "act": 7,
-      "change": "hide"
+      "change": "keep"
     },
     {
       "id": "createcasing:refined_radiance_encased_birch_cogwheel",
       "act": 7,
-      "change": "hide"
+      "change": "keep"
     },
     {
       "id": "createcasing:refined_radiance_encased_birch_large_cogwheel",
       "act": 7,
-      "change": "hide"
+      "change": "keep"
     },
     {
       "id": "createcasing:refined_radiance_encased_birch_shaft",
       "act": 7,
-      "change": "hide"
+      "change": "keep"
     },
     {
       "id": "createcasing:refined_radiance_encased_brass_cogwheel",
       "act": 7,
-      "change": "hide"
+      "change": "keep"
     },
     {
       "id": "createcasing:refined_radiance_encased_brass_fluid_pipe",
       "act": 7,
-      "change": "hide"
+      "change": "keep"
     },
     {
       "id": "createcasing:refined_radiance_encased_brass_large_cogwheel",
       "act": 7,
-      "change": "hide"
+      "change": "keep"
     },
     {
       "id": "createcasing:refined_radiance_encased_brass_shaft",
       "act": 7,
-      "change": "hide"
+      "change": "keep"
     },
     {
       "id": "createcasing:refined_radiance_encased_chain_drive",
       "act": 7,
-      "change": "hide"
+      "change": "keep"
     },
     {
       "id": "createcasing:refined_radiance_encased_cherry_cogwheel",
       "act": 7,
-      "change": "hide"
+      "change": "keep"
     },
     {
       "id": "createcasing:refined_radiance_encased_cherry_large_cogwheel",
       "act": 7,
-      "change": "hide"
+      "change": "keep"
     },
     {
       "id": "createcasing:refined_radiance_encased_cherry_shaft",
       "act": 7,
-      "change": "hide"
+      "change": "keep"
     },
     {
       "id": "createcasing:refined_radiance_encased_cogwheel",
       "act": 7,
-      "change": "hide"
+      "change": "keep"
     },
     {
       "id": "createcasing:refined_radiance_encased_copper_cogwheel",
       "act": 7,
-      "change": "hide"
+      "change": "keep"
     },
     {
       "id": "createcasing:refined_radiance_encased_copper_large_cogwheel",
       "act": 7,
-      "change": "hide"
+      "change": "keep"
     },
     {
       "id": "createcasing:refined_radiance_encased_copper_shaft",
       "act": 7,
-      "change": "hide"
+      "change": "keep"
     },
     {
       "id": "createcasing:refined_radiance_encased_crimson_cogwheel",
       "act": 7,
-      "change": "hide"
+      "change": "keep"
     },
     {
       "id": "createcasing:refined_radiance_encased_crimson_large_cogwheel",
       "act": 7,
-      "change": "hide"
+      "change": "keep"
     },
     {
       "id": "createcasing:refined_radiance_encased_crimson_shaft",
       "act": 7,
-      "change": "hide"
+      "change": "keep"
     },
     {
       "id": "createcasing:refined_radiance_encased_dark_oak_cogwheel",
       "act": 7,
-      "change": "hide"
+      "change": "keep"
     },
     {
       "id": "createcasing:refined_radiance_encased_dark_oak_large_cogwheel",
       "act": 7,
-      "change": "hide"
+      "change": "keep"
     },
     {
       "id": "createcasing:refined_radiance_encased_dark_oak_shaft",
       "act": 7,
-      "change": "hide"
+      "change": "keep"
     },
     {
       "id": "createcasing:refined_radiance_encased_fan",
       "act": 7,
-      "change": "hide"
+      "change": "keep"
     },
     {
       "id": "createcasing:refined_radiance_encased_fluid_pipe",
       "act": 7,
-      "change": "hide"
+      "change": "keep"
     },
     {
       "id": "createcasing:refined_radiance_encased_glass_shaft",
       "act": 7,
-      "change": "hide"
+      "change": "keep"
     },
     {
       "id": "createcasing:refined_radiance_encased_jungle_cogwheel",
       "act": 7,
-      "change": "hide"
+      "change": "keep"
     },
     {
       "id": "createcasing:refined_radiance_encased_jungle_large_cogwheel",
       "act": 7,
-      "change": "hide"
+      "change": "keep"
     },
     {
       "id": "createcasing:refined_radiance_encased_jungle_shaft",
       "act": 7,
-      "change": "hide"
+      "change": "keep"
     },
     {
       "id": "createcasing:refined_radiance_encased_large_cogwheel",
       "act": 7,
-      "change": "hide"
+      "change": "keep"
     },
     {
       "id": "createcasing:refined_radiance_encased_mangrove_cogwheel",
       "act": 7,
-      "change": "hide"
+      "change": "keep"
     },
     {
       "id": "createcasing:refined_radiance_encased_mangrove_large_cogwheel",
       "act": 7,
-      "change": "hide"
+      "change": "keep"
     },
     {
       "id": "createcasing:refined_radiance_encased_mangrove_shaft",
       "act": 7,
-      "change": "hide"
+      "change": "keep"
     },
     {
       "id": "createcasing:refined_radiance_encased_mldeg_shaft",
       "act": 7,
-      "change": "hide"
+      "change": "keep"
     },
     {
       "id": "createcasing:refined_radiance_encased_oak_cogwheel",
       "act": 7,
-      "change": "hide"
+      "change": "keep"
     },
     {
       "id": "createcasing:refined_radiance_encased_oak_large_cogwheel",
       "act": 7,
-      "change": "hide"
+      "change": "keep"
     },
     {
       "id": "createcasing:refined_radiance_encased_oak_shaft",
       "act": 7,
-      "change": "hide"
+      "change": "keep"
     },
     {
       "id": "createcasing:refined_radiance_encased_shaft",
       "act": 7,
-      "change": "hide"
+      "change": "keep"
     },
     {
       "id": "createcasing:refined_radiance_encased_spruce_shaft",
       "act": 7,
-      "change": "hide"
+      "change": "keep"
     },
     {
       "id": "createcasing:refined_radiance_encased_warped_cogwheel",
       "act": 7,
-      "change": "hide"
+      "change": "keep"
     },
     {
       "id": "createcasing:refined_radiance_encased_warped_large_cogwheel",
       "act": 7,
-      "change": "hide"
+      "change": "keep"
     },
     {
       "id": "createcasing:refined_radiance_encased_warped_shaft",
       "act": 7,
-      "change": "hide"
+      "change": "keep"
     },
     {
       "id": "createcasing:refined_radiance_encased_zinc_cogwheel",
       "act": 7,
-      "change": "hide"
+      "change": "keep"
     },
     {
       "id": "createcasing:refined_radiance_encased_zinc_fluid_pipe",
       "act": 7,
-      "change": "hide"
+      "change": "keep"
     },
     {
       "id": "createcasing:refined_radiance_encased_zinc_large_cogwheel",
       "act": 7,
-      "change": "hide"
+      "change": "keep"
     },
     {
       "id": "createcasing:refined_radiance_encased_zinc_shaft",
       "act": 7,
-      "change": "hide"
+      "change": "keep"
     },
     {
       "id": "createcasing:refined_radiance_gearbox",
       "act": 7,
-      "change": "hide"
+      "change": "keep"
     },
     {
       "id": "createcasing:refined_radiance_gearshift",
       "act": 7,
-      "change": "hide"
+      "change": "keep"
     },
     {
       "id": "createcasing:refined_radiance_mechanical_drill",
       "act": 7,
-      "change": "hide"
+      "change": "keep"
     },
     {
       "id": "createcasing:refined_radiance_mechanical_harvester",
       "act": 7,
-      "change": "hide"
+      "change": "keep"
     },
     {
       "id": "createcasing:refined_radiance_mechanical_plough",
       "act": 7,
-      "change": "hide"
+      "change": "keep"
     },
     {
       "id": "createcasing:refined_radiance_mechanical_roller",
       "act": 7,
-      "change": "hide"
+      "change": "keep"
     },
     {
       "id": "createcasing:refined_radiance_mechanical_saw",
       "act": 7,
-      "change": "hide"
+      "change": "keep"
     },
     {
       "id": "createcasing:refined_radiance_mixer",
       "act": 7,
-      "change": "hide"
+      "change": "keep"
     },
     {
       "id": "createcasing:refined_radiance_portable_storage_interface",
       "act": 7,
-      "change": "hide"
+      "change": "keep"
     },
     {
       "id": "createcasing:refined_radiance_press",
       "act": 7,
-      "change": "hide"
+      "change": "keep"
     },
     {
       "id": "createcasing:refined_radiance_sheet",
       "act": 7,
-      "change": "hide"
+      "change": "keep"
     },
     {
       "id": "createcasing:refined_radiance_slicer",
@@ -14135,357 +13628,357 @@
     {
       "id": "createcasing:shadow_steel_adjustable_chain_gearshift",
       "act": 7,
-      "change": "hide"
+      "change": "keep"
     },
     {
       "id": "createcasing:shadow_steel_automatic_clutch",
       "act": 7,
-      "change": "hide"
+      "change": "keep"
     },
     {
       "id": "createcasing:shadow_steel_chain_conveyor",
       "act": 7,
-      "change": "hide"
+      "change": "keep"
     },
     {
       "id": "createcasing:shadow_steel_clutch",
       "act": 7,
-      "change": "hide"
+      "change": "keep"
     },
     {
       "id": "createcasing:shadow_steel_configurable_gearbox",
       "act": 7,
-      "change": "hide"
+      "change": "keep"
     },
     {
       "id": "createcasing:shadow_steel_deployer",
       "act": 7,
-      "change": "hide"
+      "change": "keep"
     },
     {
       "id": "createcasing:shadow_steel_depot",
       "act": 7,
-      "change": "hide"
+      "change": "keep"
     },
     {
       "id": "createcasing:shadow_steel_encased_acacia_cogwheel",
       "act": 7,
-      "change": "hide"
+      "change": "keep"
     },
     {
       "id": "createcasing:shadow_steel_encased_acacia_large_cogwheel",
       "act": 7,
-      "change": "hide"
+      "change": "keep"
     },
     {
       "id": "createcasing:shadow_steel_encased_acacia_shaft",
       "act": 7,
-      "change": "hide"
+      "change": "keep"
     },
     {
       "id": "createcasing:shadow_steel_encased_andesite_cogwheel",
       "act": 7,
-      "change": "hide"
+      "change": "keep"
     },
     {
       "id": "createcasing:shadow_steel_encased_andesite_fluid_pipe",
       "act": 7,
-      "change": "hide"
+      "change": "keep"
     },
     {
       "id": "createcasing:shadow_steel_encased_andesite_large_cogwheel",
       "act": 7,
-      "change": "hide"
+      "change": "keep"
     },
     {
       "id": "createcasing:shadow_steel_encased_bamboo_cogwheel",
       "act": 7,
-      "change": "hide"
+      "change": "keep"
     },
     {
       "id": "createcasing:shadow_steel_encased_bamboo_large_cogwheel",
       "act": 7,
-      "change": "hide"
+      "change": "keep"
     },
     {
       "id": "createcasing:shadow_steel_encased_bamboo_shaft",
       "act": 7,
-      "change": "hide"
+      "change": "keep"
     },
     {
       "id": "createcasing:shadow_steel_encased_birch_cogwheel",
       "act": 7,
-      "change": "hide"
+      "change": "keep"
     },
     {
       "id": "createcasing:shadow_steel_encased_birch_large_cogwheel",
       "act": 7,
-      "change": "hide"
+      "change": "keep"
     },
     {
       "id": "createcasing:shadow_steel_encased_birch_shaft",
       "act": 7,
-      "change": "hide"
+      "change": "keep"
     },
     {
       "id": "createcasing:shadow_steel_encased_brass_cogwheel",
       "act": 7,
-      "change": "hide"
+      "change": "keep"
     },
     {
       "id": "createcasing:shadow_steel_encased_brass_fluid_pipe",
       "act": 7,
-      "change": "hide"
+      "change": "keep"
     },
     {
       "id": "createcasing:shadow_steel_encased_brass_large_cogwheel",
       "act": 7,
-      "change": "hide"
+      "change": "keep"
     },
     {
       "id": "createcasing:shadow_steel_encased_brass_shaft",
       "act": 7,
-      "change": "hide"
+      "change": "keep"
     },
     {
       "id": "createcasing:shadow_steel_encased_chain_drive",
       "act": 7,
-      "change": "hide"
+      "change": "keep"
     },
     {
       "id": "createcasing:shadow_steel_encased_cherry_cogwheel",
       "act": 7,
-      "change": "hide"
+      "change": "keep"
     },
     {
       "id": "createcasing:shadow_steel_encased_cherry_large_cogwheel",
       "act": 7,
-      "change": "hide"
+      "change": "keep"
     },
     {
       "id": "createcasing:shadow_steel_encased_cherry_shaft",
       "act": 7,
-      "change": "hide"
+      "change": "keep"
     },
     {
       "id": "createcasing:shadow_steel_encased_cogwheel",
       "act": 7,
-      "change": "hide"
+      "change": "keep"
     },
     {
       "id": "createcasing:shadow_steel_encased_copper_cogwheel",
       "act": 7,
-      "change": "hide"
+      "change": "keep"
     },
     {
       "id": "createcasing:shadow_steel_encased_copper_large_cogwheel",
       "act": 7,
-      "change": "hide"
+      "change": "keep"
     },
     {
       "id": "createcasing:shadow_steel_encased_copper_shaft",
       "act": 7,
-      "change": "hide"
+      "change": "keep"
     },
     {
       "id": "createcasing:shadow_steel_encased_crimson_cogwheel",
       "act": 7,
-      "change": "hide"
+      "change": "keep"
     },
     {
       "id": "createcasing:shadow_steel_encased_crimson_large_cogwheel",
       "act": 7,
-      "change": "hide"
+      "change": "keep"
     },
     {
       "id": "createcasing:shadow_steel_encased_crimson_shaft",
       "act": 7,
-      "change": "hide"
+      "change": "keep"
     },
     {
       "id": "createcasing:shadow_steel_encased_dark_oak_cogwheel",
       "act": 7,
-      "change": "hide"
+      "change": "keep"
     },
     {
       "id": "createcasing:shadow_steel_encased_dark_oak_large_cogwheel",
       "act": 7,
-      "change": "hide"
+      "change": "keep"
     },
     {
       "id": "createcasing:shadow_steel_encased_dark_oak_shaft",
       "act": 7,
-      "change": "hide"
+      "change": "keep"
     },
     {
       "id": "createcasing:shadow_steel_encased_fan",
       "act": 7,
-      "change": "hide"
+      "change": "keep"
     },
     {
       "id": "createcasing:shadow_steel_encased_fluid_pipe",
       "act": 7,
-      "change": "hide"
+      "change": "keep"
     },
     {
       "id": "createcasing:shadow_steel_encased_glass_shaft",
       "act": 7,
-      "change": "hide"
+      "change": "keep"
     },
     {
       "id": "createcasing:shadow_steel_encased_jungle_cogwheel",
       "act": 7,
-      "change": "hide"
+      "change": "keep"
     },
     {
       "id": "createcasing:shadow_steel_encased_jungle_large_cogwheel",
       "act": 7,
-      "change": "hide"
+      "change": "keep"
     },
     {
       "id": "createcasing:shadow_steel_encased_jungle_shaft",
       "act": 7,
-      "change": "hide"
+      "change": "keep"
     },
     {
       "id": "createcasing:shadow_steel_encased_large_cogwheel",
       "act": 7,
-      "change": "hide"
+      "change": "keep"
     },
     {
       "id": "createcasing:shadow_steel_encased_mangrove_cogwheel",
       "act": 7,
-      "change": "hide"
+      "change": "keep"
     },
     {
       "id": "createcasing:shadow_steel_encased_mangrove_large_cogwheel",
       "act": 7,
-      "change": "hide"
+      "change": "keep"
     },
     {
       "id": "createcasing:shadow_steel_encased_mangrove_shaft",
       "act": 7,
-      "change": "hide"
+      "change": "keep"
     },
     {
       "id": "createcasing:shadow_steel_encased_mldeg_shaft",
       "act": 7,
-      "change": "hide"
+      "change": "keep"
     },
     {
       "id": "createcasing:shadow_steel_encased_oak_cogwheel",
       "act": 7,
-      "change": "hide"
+      "change": "keep"
     },
     {
       "id": "createcasing:shadow_steel_encased_oak_large_cogwheel",
       "act": 7,
-      "change": "hide"
+      "change": "keep"
     },
     {
       "id": "createcasing:shadow_steel_encased_oak_shaft",
       "act": 7,
-      "change": "hide"
+      "change": "keep"
     },
     {
       "id": "createcasing:shadow_steel_encased_shaft",
       "act": 7,
-      "change": "hide"
+      "change": "keep"
     },
     {
       "id": "createcasing:shadow_steel_encased_spruce_shaft",
       "act": 7,
-      "change": "hide"
+      "change": "keep"
     },
     {
       "id": "createcasing:shadow_steel_encased_warped_cogwheel",
       "act": 7,
-      "change": "hide"
+      "change": "keep"
     },
     {
       "id": "createcasing:shadow_steel_encased_warped_large_cogwheel",
       "act": 7,
-      "change": "hide"
+      "change": "keep"
     },
     {
       "id": "createcasing:shadow_steel_encased_warped_shaft",
       "act": 7,
-      "change": "hide"
+      "change": "keep"
     },
     {
       "id": "createcasing:shadow_steel_encased_zinc_cogwheel",
       "act": 7,
-      "change": "hide"
+      "change": "keep"
     },
     {
       "id": "createcasing:shadow_steel_encased_zinc_fluid_pipe",
       "act": 7,
-      "change": "hide"
+      "change": "keep"
     },
     {
       "id": "createcasing:shadow_steel_encased_zinc_large_cogwheel",
       "act": 7,
-      "change": "hide"
+      "change": "keep"
     },
     {
       "id": "createcasing:shadow_steel_encased_zinc_shaft",
       "act": 7,
-      "change": "hide"
+      "change": "keep"
     },
     {
       "id": "createcasing:shadow_steel_gearbox",
       "act": 7,
-      "change": "hide"
+      "change": "keep"
     },
     {
       "id": "createcasing:shadow_steel_gearshift",
       "act": 7,
-      "change": "hide"
+      "change": "keep"
     },
     {
       "id": "createcasing:shadow_steel_mechanical_drill",
       "act": 7,
-      "change": "hide"
+      "change": "keep"
     },
     {
       "id": "createcasing:shadow_steel_mechanical_harvester",
       "act": 7,
-      "change": "hide"
+      "change": "keep"
     },
     {
       "id": "createcasing:shadow_steel_mechanical_plough",
       "act": 7,
-      "change": "hide"
+      "change": "keep"
     },
     {
       "id": "createcasing:shadow_steel_mechanical_roller",
       "act": 7,
-      "change": "hide"
+      "change": "keep"
     },
     {
       "id": "createcasing:shadow_steel_mechanical_saw",
       "act": 7,
-      "change": "hide"
+      "change": "keep"
     },
     {
       "id": "createcasing:shadow_steel_mixer",
       "act": 7,
-      "change": "hide"
+      "change": "keep"
     },
     {
       "id": "createcasing:shadow_steel_portable_storage_interface",
       "act": 7,
-      "change": "hide"
+      "change": "keep"
     },
     {
       "id": "createcasing:shadow_steel_press",
       "act": 7,
-      "change": "hide"
+      "change": "keep"
     },
     {
       "id": "createcasing:shadow_steel_sheet",
       "act": 7,
-      "change": "hide"
+      "change": "keep"
     },
     {
       "id": "createcasing:shadow_steel_slicer",
@@ -14540,12 +14033,12 @@
     {
       "id": "createcasing:vertical_refined_radiance_gearbox",
       "act": 7,
-      "change": "hide"
+      "change": "keep"
     },
     {
       "id": "createcasing:vertical_shadow_steel_gearbox",
       "act": 7,
-      "change": "hide"
+      "change": "keep"
     },
     {
       "id": "createcasing:vertical_weathered_iron_gearbox",
@@ -15819,10 +15312,7 @@
     {
       "id": "createcasing:zinc_sheet",
       "act": 1,
-      "change": "keep",
-      "skill": "engineering",
-      "level": 5,
-      "station": "create:mechanical_press"
+      "change": "merge"
     },
     {
       "id": "createcasing:zinc_slicer",
@@ -15879,35 +15369,23 @@
     },
     {
       "id": "extendedwrenches:extended_wrench",
-      "act": 1,
-      "change": "keep",
-      "skill": "engineering",
-      "level": 5,
-      "station": "exile:engineering_bench"
+      "act": -1,
+      "change": "cut"
     },
     {
       "id": "extendedwrenches:extended_wrench/gear",
-      "act": 1,
-      "change": "keep",
-      "skill": "engineering",
-      "level": 5,
-      "station": "exile:engineering_bench"
+      "act": -1,
+      "change": "cut"
     },
     {
       "id": "extendedwrenches:extended_wrench/item",
-      "act": 1,
-      "change": "keep",
-      "skill": "engineering",
-      "level": 5,
-      "station": "exile:engineering_bench"
+      "act": -1,
+      "change": "cut"
     },
     {
       "id": "extendedwrenches:incomplete_wrench_head_augment",
-      "act": 1,
-      "change": "keep",
-      "skill": "engineering",
-      "level": 5,
-      "station": "exile:engineering_bench"
+      "act": -1,
+      "change": "cut"
     },
     {
       "id": "extendedwrenches:nope_fake_wrench_name_i_hate_you_registrate",
@@ -15916,43 +15394,28 @@
     },
     {
       "id": "extendedwrenches:wrench_axis_augment",
-      "act": 1,
-      "change": "keep",
-      "skill": "engineering",
-      "level": 5,
-      "station": "exile:engineering_bench"
+      "act": -1,
+      "change": "cut"
     },
     {
       "id": "extendedwrenches:wrench_cog_augment",
-      "act": 1,
-      "change": "keep",
-      "skill": "engineering",
-      "level": 5,
-      "station": "exile:engineering_bench"
+      "act": -1,
+      "change": "cut"
     },
     {
       "id": "extendedwrenches:wrench_handle_augment",
-      "act": 1,
-      "change": "keep",
-      "skill": "engineering",
-      "level": 5,
-      "station": "exile:engineering_bench"
+      "act": -1,
+      "change": "cut"
     },
     {
       "id": "extendedwrenches:wrench_head_augment",
-      "act": 1,
-      "change": "keep",
-      "skill": "engineering",
-      "level": 5,
-      "station": "exile:engineering_bench"
+      "act": -1,
+      "change": "cut"
     },
     {
       "id": "gnkinetics:andesite_cogwheel",
       "act": 1,
-      "change": "keep",
-      "skill": "engineering",
-      "level": 5,
-      "station": "exile:engineering_bench"
+      "change": "merge"
     },
     {
       "id": "gnkinetics:brass_gear",
@@ -16100,10 +15563,7 @@
     {
       "id": "gnkinetics:shaftless_andesite_cogwheel",
       "act": 1,
-      "change": "keep",
-      "skill": "engineering",
-      "level": 5,
-      "station": "exile:engineering_bench"
+      "change": "merge"
     },
     {
       "id": "gnkinetics:shaftless_brass_gear",
@@ -16596,10 +16056,7 @@
     {
       "id": "petrolsparts:brass_depot",
       "act": 1,
-      "change": "keep",
-      "skill": "engineering",
-      "level": 5,
-      "station": "exile:engineering_bench"
+      "change": "merge"
     },
     {
       "id": "petrolsparts:brass_encased_assemblage",
@@ -16732,10 +16189,7 @@
     {
       "id": "petrolsparts:large_shaftless_cogwheel",
       "act": 0,
-      "change": "keep",
-      "skill": "engineering",
-      "level": 1,
-      "station": "exile:engineering_bench"
+      "change": "merge"
     },
     {
       "id": "petrolsparts:movement",
@@ -16793,10 +16247,7 @@
     {
       "id": "petrolsparts:shaftless_cogwheel",
       "act": 0,
-      "change": "keep",
-      "skill": "engineering",
-      "level": 1,
-      "station": "exile:engineering_bench"
+      "change": "merge"
     },
     {
       "id": "petrolsparts:single_shaft_assemblage",

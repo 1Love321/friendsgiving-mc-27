@@ -10,7 +10,9 @@ SCR = os.path.join(os.path.dirname(os.path.abspath(__file__)), "loot_changed.jso
 def act_of(path):
     if path.startswith(("labyrinth", "stronghold", "entities/minoshroom", "entities/minotaur", "entities/hydra", "entities/knight_phantom", "entities/maze_slime")):
         return 5
-    if path.startswith(("aurora", "darktower", "entities/ur_ghast", "entities/alpha_yeti", "entities/snow_queen")):
+    if path.startswith(("blocks/dark_", "blocks/maze_slime")):
+        return 5
+    if path.startswith(("aurora", "darktower", "entities/ur_ghast", "entities/alpha_yeti", "entities/snow_queen", "entities/yeti", "entities/winter_wolf")):
         return 6
     if path.startswith(("troll", "entities/giant_miner", "entities/armored_giant", "entities/troll")):
         return 7
@@ -24,6 +26,26 @@ DROP = {"minecraft:experience_bottle", "minecraft:potion", "minecraft:splash_pot
         "minecraft:ender_chest", "twilightforest:uncrafting_table", "twilightforest:ore_magnet", "twilightforest:charm_of_keeping_1",
         "twilightforest:charm_of_keeping_2", "twilightforest:charm_of_keeping_3", "twilightforest:charm_of_life_1", "twilightforest:charm_of_life_2",
         "twilightforest:brittle_potion_flask", "twilightforest:greater_potion_flask"}
+
+# wave 3 merges and cuts: loot and block drops give the survivor (old worlds and TF structures still hold the loser)
+REPL = {"twilightforest:maze_slime_ball": "minecraft:slime_ball", "twilightforest:maze_slime_block": "minecraft:slime_block",
+        "twilightforest:gelatinous_maze_slime_drop": "twilightforest:gelatinous_slime_drop",
+        "twilightforest:arctic_fur": "minecraft:leather", "twilightforest:alpha_yeti_fur": "minecraft:leather",
+        "twilightforest:arctic_fur_block": "minecraft:white_wool",
+        "twilightforest:mangrove_sapling": "minecraft:mangrove_propagule", "twilightforest:mangrove_root": "minecraft:mangrove_roots",
+        "twilightforest:mangrove_chest": "minecraft:chest", "twilightforest:mangrove_trapped_chest": "minecraft:trapped_chest",
+        "twilightforest:mangrove_banister": "twilightforest:vangrove_banister", "twilightforest:mangrove_drying_rack": "twilightforest:vangrove_drying_rack",
+        "twilightforest:hollow_mangrove_log": "quark:hollow_mangrove_log", "twilightforest:hollow_mangrove_log_vertical": "quark:hollow_mangrove_log",
+        "twilightforest:hollow_mangrove_log_horizontal": "quark:hollow_mangrove_log", "twilightforest:hollow_mangrove_log_climbable": "quark:hollow_mangrove_log"}
+for _p in ("log", "wood", "planks", "stairs", "slab", "fence", "fence_gate", "door", "trapdoor", "pressure_plate", "button", "sign", "hanging_sign",
+           "boat", "chest_boat", "leaves"):
+    REPL["twilightforest:mangrove_" + _p] = "minecraft:mangrove_" + _p
+REPL["twilightforest:stripped_mangrove_log"] = "minecraft:stripped_mangrove_log"
+REPL["twilightforest:stripped_mangrove_wood"] = "minecraft:stripped_mangrove_wood"
+for _w in ("twilight_oak", "canopy", "dark", "time", "transformation", "mining", "sorting"):
+    REPL[f"twilightforest:{_w}_chest"] = "minecraft:chest"
+    REPL[f"twilightforest:{_w}_trapped_chest"] = "minecraft:trapped_chest"
+DROP.add("twilightforest:tannin")  # folded into treated leather
 
 def coin(act):
     return "exile_commons:silver_coin" if act <= 4 else "exile_commons:gold_coin"
@@ -40,7 +62,10 @@ def fix_entries(entries, act, path, log):
                 if not e[k]:
                     log.append("empty group"); continue
         n = e.get("name")
-        if e.get("type") == "minecraft:item" and isinstance(n, str):
+        if e.get("type") == "minecraft:item" and n in REPL:
+            log.append(f"{n}>{REPL[n]}")
+            n = e["name"] = REPL[n]
+        if e.get("type") == "minecraft:item" and isinstance(n, str) and not path.startswith("blocks/"):
             if GEAR.match(n) or n in DROP:
                 log.append("-" + n); continue
             if path == "entities/helmet_crab" and n == "twilightforest:armor_shard":
@@ -87,7 +112,7 @@ def special(path, t, log):
 changed = {}
 for rid, t in sorted(LT.items()):
     path = rid.split(":", 1)[1]
-    if path.startswith("blocks/") or t is None:
+    if t is None:
         continue
     act = act_of(path)
     log = []
@@ -107,6 +132,8 @@ for rid, t in sorted(LT.items()):
         # magic family (wave 2): the Lich drops Iron's Spells scrolls in place of the cut scepters
         new["pools"].append({"rolls": 1, "bonus_rolls": 0.0, "entries": [{"type": "minecraft:loot_table", "value": "irons_spellbooks:entities/lich_scrolls"}]})
         log.append("+irons_spellbooks:entities/lich_scrolls")
+    if path.startswith("blocks/") and not any(">" in x for x in log):
+        continue  # block tables are rewritten only for wave 3 merges
     if log:
         out = os.path.join(DP, path + ".json")
         os.makedirs(os.path.dirname(out), exist_ok=True)

@@ -114,7 +114,6 @@ row("ae2", "ae2:mysterious_cube", 1, "Found in Starfall craters (AE2 meteorites 
 for p in ["calculation", "engineering", "logic"]:
     row("ae2", f"ae2:{p}_processor_press", 1, "Found in a Starfall crater cube; copied in the Act 7 inscriber", "keep", EB, ENG, level=46)
 row("ae2", "ae2:silicon_press", 1, "Found in a Starfall crater cube; copied in the Act 7 inscriber", "keep", EB, ENG, level=46)
-row("ae2", "ae2:name_press", 7, "Act 7 inscriber, cut with the certus knife", "keep", EB, ENG)
 row("ae2", "structure:ae2:meteorite", 0, "World generation: AE2 meteorites spawn in every ring", "hook", kind="structure",
     mechanism="core-hook", replaced_by="Exile Frontier Starfall craters",
     notes="Keep until Frontier's crater places sky stone, the press cube and no budding certus; then empty #ae2:has_meteorites")
@@ -153,7 +152,7 @@ row("ae2", "dimension:ae2:spatial_storage", 9, "Spatial IO (Act 9)", "keep", kin
 row("ae2", "ae2:crank", "-", "cut", "cut", replaced_by="ae2:energy_acceptor", notes="AE2 runs on the one FE network")
 row("ae2", "ae2:vibration_chamber", "-", "cut", "cut", replaced_by="ae2:energy_acceptor", notes="Fuel generators are Oritech's (one FE network, one fuel table)")
 row("ae2", "ae2:crystal_resonance_generator", "-", "cut", "cut", replaced_by="ae2:energy_acceptor", notes="Free power; FE comes from Oritech")
-row("ae2", "ae2:creative_energy_cell", "-", "cut", "cut", replaced_by="ae2:dense_energy_cell", notes="Creative only")
+row("ae2", "ae2:creative_energy_cell", "-", "cut", "cut", replaced_by="ae2:energy_cell", notes="Creative only")
 row("ae2", "ae2:creative_storage_cell", "-", "cut", "cut", replaced_by="ae2:item_storage_cell_4k", notes="Creative only")
 row("ae2", "ae2:energy_acceptor", 7, A7, "keep", EB, ENG, notes="Takes FE from the Oritech cable network")
 row("ae2", "ae2:fe_p2p_tunnel", "-", "cut", "cut", replaced_by="oritech energy cables", notes="FE transport is Oritech cables; attunement tag emptied")
@@ -240,22 +239,18 @@ row("extendedae", "mechanic:crystal_assembler_inscribes_processors", "-", "confi
 # ================================================================== MEGA Cells
 row("megacells", "megacells:*", 8, "Accumulation processor (singularity, Act 8)", "keep", EB, ENG, notes="Default; rows below override")
 row("megacells", "megacells:sky_steel_*", 8, "Charged certus, iron and sky stone in water", "keep", EB, ENG, notes="MEGA's own alloy (Materials tab row)")
-row("megacells", "megacells:sky_bronze_*", 8, "Charged certus, copper and sky stone in water", "keep", EB, ENG, notes="MEGA's own alloy (Materials tab row)")
 row("megacells", "megacells:sky_osmium_*", "-", "hide", "hide", notes="Only for chemical cells (Mekanism is not in the pack)")
 row("megacells", "megacells:bulk_cell_component", 8, "Resonium component replaces the 1M component", "recipe", EB, ENG)
 row("megacells", "megacells:bulk_item_cell", 8, "Netherite ingot by tag", "recipe", EB, ENG, notes="Verb: one item type, no count limit, with compression")
 row("megacells", "megacells:compression_card", 8, "Matter ball (Act 8)", "keep", EB, ENG, notes="Verb: compression (ingot <-> block)")
 row("megacells", "megacells:decompression_module", 8, "Accumulation processor", "keep", EB, ENG)
-row("megacells", "megacells:cell_dock", 7, "Copper, iron and a glass cable", "keep", EB, ENG, notes="Verb: one cell on a cable, no drive")
-row("megacells", "megacells:portable_cell_workbench", 8, "Singularity", "keep", EB, ENG)
-row("megacells", "megacells:mega_item_cell_housing", 8, "Sky steel", "keep", EB, ENG, notes="Kept for the portable cell workbench")
 for g in ["megacells:item_storage_cell_*m", "megacells:portable_item_cell_*m", "megacells:cell_component_*m"]:
     row("megacells", g, "-", "merge", "merge", replaced_by="ae2:item_storage_cell_4k; megacells:bulk_item_cell", notes="Bytes only (verbs rule)")
 for g in ["megacells:fluid_storage_cell_*m", "megacells:portable_fluid_cell_*m", "megacells:mega_fluid_cell_housing"]:
     row("megacells", g, "-", "merge", "merge", replaced_by="ae2:fluid_storage_cell_1k", notes="Bytes only (verbs rule)")
 row("megacells", "megacells:*m_crafting_storage", "-", "merge", "merge", replaced_by="ae2:1k_crafting_storage", notes="Bytes only")
 row("megacells", "megacells:mega_crafting_*", "-", "merge", "merge", replaced_by="ae2:crafting_unit", notes="Bigger CPU blocks: numbers only")
-row("megacells", "megacells:mega_energy_cell", "-", "merge", "merge", replaced_by="ae2:dense_energy_cell", notes="Bigger battery: numbers only")
+row("megacells", "megacells:mega_energy_cell", "-", "merge", "merge", replaced_by="ae2:energy_cell", notes="Bigger battery: numbers only")
 row("megacells", "megacells:greater_energy_card", "-", "merge", "merge", replaced_by="ae2:energy_card", notes="Numbers only")
 for g in ["megacells:mega_interface", "megacells:cable_mega_interface"]:
     row("megacells", g, "-", "merge", "merge", replaced_by="extendedae:ex_interface", notes="Bigger interfaces done twice; ExtendedAE keeps them")
@@ -388,6 +383,22 @@ row("curios", "mechanic:curios_slots", 0, "Accessory slots: 3 generic, growing t
 row("curios", "mechanic:curios_back_slot", 1, "The worn backpack", "keep", kind="mechanic", notes="Sophisticated Backpacks' Curios integration")
 row("polymorph", "mechanic:polymorph_recipe_picker", 0, "Always on", "keep", kind="mechanic", notes="Settles recipe conflicts unification leaves")
 
+# ================================================================== Wave 3: consolidation (Ian, 2026-11-29)
+W3 = "Wave 3 consolidation: one item per job"
+row("ae2", "ae2:ender_dust", 7, "merge", "merge", replaced_by="garnished:crushed_ender_pearl",
+    notes=W3 + ". Both are #c:dusts/ender_pearl; Garnished mills it on a Create millstone. AE2 recipes use the tag")
+row("ae2", "ae2:dense_energy_cell", 7, "merge", "merge", replaced_by="ae2:energy_cell",
+    notes=W3 + ". A bigger battery is numbers only; the network buffer grows by placing more energy cells")
+row("ae2", "ae2:smooth_sky_stone_chest", 1, "merge", "merge", replaced_by="ae2:sky_stone_chest", notes=W3 + ". One sky stone chest")
+row("ae2", "ae2:name_press", "-", "cut", "cut", replaced_by="minecraft:anvil", notes=W3 + ". Renaming is the anvil's job")
+row("megacells", "megacells:cell_dock", 7, "merge", "merge", replaced_by="ae2:drive", notes=W3 + ". Holding cells on the network is the drive's job")
+row("megacells", "megacells:portable_cell_workbench", 8, "merge", "merge", replaced_by="ae2:cell_workbench",
+    notes=W3 + ". The cell workbench is the one place to configure a cell")
+row("megacells", "megacells:mega_item_cell_housing", 8, "merge", "merge", replaced_by="ae2:item_cell_housing",
+    notes=W3 + ". Its only use left was the portable workbench")
+row("megacells", "megacells:sky_bronze_*", "-", "cut", "cut", replaced_by="megacells:sky_steel_ingot",
+    notes=W3 + ". Dead end: only MEGA fluid cells and housings used it, and those are merged")
+
 # ------------------------------------------------------------------ resolve per-id decision (later rows win)
 PER = {}
 for r in ROWS:
@@ -440,6 +451,12 @@ o["pools"][0]["entries"] = [{"type": "minecraft:item", "name": "ae2:sky_stone_bl
 write("ae2/loot_table/gameplay/hero_of_the_village/fluix_researcher_gifts.json", o)
 write("ae2/tags/item/p2p_attunements/fe_p2p_tunnel.json", {"replace": True, "values": []})
 write("ae2/tags/item/p2p_attunements/fluid_p2p_tunnel.json", {"replace": True, "values": []})
+# Wave 3: the dense energy cell is merged into the energy cell
+for rid in ["ae2:materials/cardenergy", "ae2:network/wireless_crafting_terminal", "ae2:network/wireless_terminal",
+            "ae2wtlib:pattern_access/wireless_pattern_access_terminal", "ae2wtlib:pattern_encoding/wireless_pattern_encoding_terminal",
+            "extendedae:wireless_ex_pat"]:
+    o = json.loads(json.dumps(R[rid]).replace('"ae2:dense_energy_cell"', '"ae2:energy_cell"'))
+    put(rid, o)
 # ExtendedAE
 for rid in ["extendedae:machine_frame", "extendedae:machine_frame_mirror"]:
     edit_key(rid, {"C": T("c:ingots/platinum")})
@@ -551,7 +568,9 @@ cwrite("machine_xp/extendedae.json", {
     "extendedae:assembler_matrix_glass": {"build": 4}, "extendedae:assembler_matrix_crafter": {"build": 10},
     "extendedae:assembler_matrix_pattern": {"build": 10}, "extendedae:assembler_matrix_speed": {"build": 10},
     "extendedae:wireless_connect": {"build": 10}, "extendedae:wireless_hub": {"build": 12}})
-cwrite("machine_xp/megacells.json", {"megacells:cell_dock": {"build": 4}, "megacells:portable_cell_workbench": {"build": 4}})
+# Wave 3: MEGA's only machines (cell dock, portable workbench) are merged, so it has no machine XP file
+if os.path.exists(os.path.join(CORE, "machine_xp/megacells.json")):
+    os.remove(os.path.join(CORE, "machine_xp/megacells.json"))
 cwrite("machine_xp/storagedrawers.json", {"storagedrawers:controller": {"build": 4}, "storagedrawers:controller_io": {"build": 4}})
 
 print(f"rows {len(ROWS)}; replaced {len(REPLACED)}; removed {len(REMOVED)}; files {len(WRITTEN)}; gone ids {len(GONE)}")

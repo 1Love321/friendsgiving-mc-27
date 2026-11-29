@@ -1,25 +1,7 @@
 {
-  "key": {
-    "1": {
-      "item": "create:andesite_casing"
-    },
-    "3": {
-      "item": "create:metal_girder"
-    },
-    "4": {
-      "item": "create:track"
-    },
-    "5": {
-      "item": "create:metal_girder"
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:false"
     }
-  },
-  "pattern": [
-    " 1 ",
-    "345"
-  ],
-  "result": {
-    "id": "create_things_and_misc:train_stop",
-    "count": 2
-  },
-  "type": "minecraft:crafting_shaped"
+  ]
 }

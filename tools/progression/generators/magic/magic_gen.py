@@ -64,6 +64,10 @@ ISS_OFF += [
     "alchemist_cauldron/empty_timeless_slurry", "alchemist_cauldron/fill_timeless_slurry",
     "create_compat/create_empty_timeless_slurry", "create_compat/create_fill_timeless_slurry",
     "alchemist_cauldron/brew_invisibility_elixir", "hogskin_to_leather",
+    # wave 3 consolidation: merged into the survivor, or dead once ice venom is cut
+    "book_stack", "pedestal", "firefly_jar",
+    "alchemist_cauldron/brew_ice_venom", "alchemist_cauldron/empty_ice_venom_vial", "alchemist_cauldron/fill_ice_venom_vial",
+    "create_compat/create_empty_ice_venom_vial", "create_compat/create_fill_ice_venom_vial",
 ]
 for p in sorted(set(ISS_OFF)):
     off("irons_spellbooks", p, ISS)
@@ -84,7 +88,7 @@ REW = {
     "inscription_table": shaped([" GB", "TTT", "L L"], {"G": T("c:ingots/brass"), "B": I("minecraft:book"), "T": T("minecraft:wooden_slabs"), "L": T("minecraft:wooden_fences")}, "irons_spellbooks:inscription_table"),
     "scroll_forge": shaped(["DDD", " G ", "OOO"], {"D": T("c:plates/brass"), "G": T("c:glass_blocks"), "O": I("minecraft:polished_deepslate")}, "irons_spellbooks:scroll_forge"),
     # verb accessories: mithril scrap becomes silver (Act 2)
-    "fireward_ring": shaped([" M ", "MXM", " M "], {"M": I("irons_spellbooks:cinder_essence"), "X": T("c:ingots/silver")}, "irons_spellbooks:fireward_ring"),
+    "fireward_ring": shaped([" M ", "MXM", " M "], {"M": I("minecraft:blaze_powder"), "X": T("c:ingots/silver")}, "irons_spellbooks:fireward_ring"),
     "frostward_ring": shaped(["M ", " X"], {"M": I("irons_spellbooks:permafrost_shard"), "X": T("c:ingots/silver")}, "irons_spellbooks:frostward_ring"),
     "poisonward_ring": shaped(["M ", " X"], {"M": T("irons_spellbooks:nature_focus"), "X": T("c:ingots/silver")}, "irons_spellbooks:poisonward_ring"),
     "visibility_ring": shaped(["M ", " X"], {"M": I("minecraft:spyglass"), "X": T("c:ingots/silver")}, "irons_spellbooks:visibility_ring"),
@@ -93,6 +97,9 @@ REW = {
     "chronicle": {"type": "minecraft:crafting_shapeless", "ingredients": [I("minecraft:book"), T("c:ingots/gold"), T("c:ingots/electrum")], "result": {"id": "irons_spellbooks:chronicle", "count": 1}},
     "portal_frame": shaped(["MEM", "I I", "I I"], {"E": T("c:ender_pearls"), "I": T("c:ingots/electrum"), "M": T("c:ingots/platinum")}, "irons_spellbooks:portal_frame", 2),
 }
+# wave 3: cinder essence merges into blaze powder (the same blaze-drop fire reagent at Act 4)
+for p in ("citadel_map", "cinderous_soulcaller", "alchemist_cauldron"):
+    REW[p] = json.loads(json.dumps(ISS["recipes"]["irons_spellbooks:" + p]).replace('"irons_spellbooks:cinder_essence"', '"minecraft:blaze_powder"'))
 for p, r in REW.items():
     assert "irons_spellbooks:" + p in ISS["recipes"], p
     w(f"irons_spellbooks/recipe/{p}.json", r)
@@ -158,7 +165,9 @@ autoloader_crossbow keeper_flamberge legionnaire_flamberge decrepit_scythe hellr
 ice_staff lightning_rod pyrium_staff staff_of_the_nines hither_thither_wand magehunter spellbreaker amethyst_rapier claymore
 misery truthseeker boreal_blade twilight_gale firebrand fiery_dagger dreadsword obsidian_katana stone_scythe
 evocation_rune fire_rune ice_rune lightning_rune holy_rune ender_rune blood_rune nature_rune arcane_rune protection_rune cooldown_rune
-shriving_stone timeless_slurry lesser_spell_slot_upgrade""".split()}
+shriving_stone timeless_slurry lesser_spell_slot_upgrade icy_fang ice_venom_vial""".split()}
+MERGE = {"irons_spellbooks:cinder_essence": "minecraft:blaze_powder", "irons_spellbooks:pedestal": "supplementaries:pedestal",
+         "irons_spellbooks:firefly_jar": "twilightforest:firefly_jar", "irons_spellbooks:book_stack": "minecraft:book"}
 for s in ["blood", "cooldown", "ender", "evocation", "fire", "holy", "ice", "lightning", "mana", "nature", "protection"]:
     CUT.add(f"irons_spellbooks:{s}_upgrade_orb")
 VANILLA_GEAR = re.compile(r"minecraft:(.*_(sword|axe|pickaxe|shovel|hoe|helmet|chestplate|leggings|boots)|bow|crossbow|trident|shield|mace|experience_bottle)$")
@@ -230,6 +239,9 @@ def fix_entry(e, act, changes):
     if t != "minecraft:item":
         return [e]
     n = e.get("name", "")
+    if n in MERGE:
+        e = dict(e); e["name"] = MERGE[n]; changes.append(f"{n} -> {MERGE[n]}")
+        return [e]
     if n in CUT or VANILLA_GEAR.match(n):
         changes.append(f"cut {n}"); return []
     if n == "minecraft:emerald" or (n == "minecraft:diamond" and act < 6):
@@ -277,6 +289,9 @@ def fix_entry(e, act, changes):
     return [e]
 
 LOOT_LOG = {}
+BOSS_POOLS = json.load(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "boss_pools.json")))["pools"]
+for b in ("pedestal", "firefly_jar", "book_stack"):
+    TABLE_ACT["irons_spellbooks:blocks/" + b] = 0
 for t, lt in sorted(ISS["loot_tables"].items()):
     act = TABLE_ACT.get(t)
     if act is None or t.startswith("irons_spellbooks:test/"):
@@ -307,6 +322,8 @@ for t, lt in sorted(ISS["loot_tables"].items()):
             {"type": "minecraft:item", "name": "irons_spellbooks:lightning_bottle"},
             {"type": "minecraft:item", "name": "minecraft:spore_blossom"}]}]}
         changes = ["only Act 1-2 school reagents"]
+    if t in BOSS_POOLS:
+        new["pools"] += BOSS_POOLS[t]; changes.append("bosses family pools appended")
     if changes:
         w(f"irons_spellbooks/loot_table/{t.split(':', 1)[1]}.json", new)
         LOOT_LOG[t] = (act, sorted(set(changes)))

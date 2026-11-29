@@ -386,11 +386,8 @@
     },
     {
       "id": "cataclysm:blackstone_pillar",
-      "act": 4,
-      "change": "keep",
-      "skill": "construction",
-      "level": 22,
-      "station": "exile:masonry_table"
+      "act": 0,
+      "change": "merge"
     },
     {
       "id": "cataclysm:blazing_bone",
@@ -644,12 +641,12 @@
     {
       "id": "cataclysm:crystallized_coral",
       "act": 6,
-      "change": "keep"
+      "change": "merge"
     },
     {
       "id": "cataclysm:crystallized_coral_fragments",
       "act": 6,
-      "change": "keep"
+      "change": "merge"
     },
     {
       "id": "cataclysm:cursed_bow",
@@ -954,11 +951,8 @@
     },
     {
       "id": "cataclysm:end_stone_pillar",
-      "act": 8,
-      "change": "keep",
-      "skill": "construction",
-      "level": 55,
-      "station": "exile:masonry_table"
+      "act": 0,
+      "change": "merge"
     },
     {
       "id": "cataclysm:end_stone_teleport_trap_bricks",
@@ -1359,11 +1353,8 @@
     },
     {
       "id": "cataclysm:obsidian_pillar",
-      "act": 4,
-      "change": "keep",
-      "skill": "construction",
-      "level": 22,
-      "station": "exile:masonry_table"
+      "act": 0,
+      "change": "merge"
     },
     {
       "id": "cataclysm:octohost_spawn_egg",
@@ -1476,10 +1467,7 @@
     {
       "id": "cataclysm:polished_sandstone",
       "act": 0,
-      "change": "keep",
-      "skill": "construction",
-      "level": 1,
-      "station": "exile:masonry_table"
+      "change": "merge"
     },
     {
       "id": "cataclysm:prismarine_brick_fence",
@@ -1639,42 +1627,27 @@
     {
       "id": "cataclysm:stone_pillar",
       "act": 0,
-      "change": "keep",
-      "skill": "construction",
-      "level": 1,
-      "station": "exile:masonry_table"
+      "change": "merge"
     },
     {
       "id": "cataclysm:stone_tile_slab",
       "act": 0,
-      "change": "keep",
-      "skill": "construction",
-      "level": 1,
-      "station": "exile:masonry_table"
+      "change": "merge"
     },
     {
       "id": "cataclysm:stone_tile_stairs",
       "act": 0,
-      "change": "keep",
-      "skill": "construction",
-      "level": 1,
-      "station": "exile:masonry_table"
+      "change": "merge"
     },
     {
       "id": "cataclysm:stone_tile_wall",
       "act": 0,
-      "change": "keep",
-      "skill": "construction",
-      "level": 1,
-      "station": "exile:masonry_table"
+      "change": "merge"
     },
     {
       "id": "cataclysm:stone_tiles",
       "act": 0,
-      "change": "keep",
-      "skill": "construction",
-      "level": 1,
-      "station": "exile:masonry_table"
+      "change": "merge"
     },
     {
       "id": "cataclysm:storm_eye",

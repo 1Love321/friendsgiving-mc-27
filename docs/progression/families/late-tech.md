@@ -1,7 +1,7 @@
 # Late tech: Oritech, CelesTech, Creating Space, Cosmonautics
 
 Family `late-tech` (namespaces `oritech`, `celestech`, `creatingspace`, `rocketnautics`). Ledger:
-`docs/progression/ledger/late-tech.csv` (687 rows; every one of the 1,013 item and block ids is covered).
+`docs/progression/ledger/late-tech.csv` (711 rows; every one of the 1,013 item and block ids is covered).
 Audited 29 Nov 2026 against the content index (Oritech 1.2.14, CelesTech 0.1.10 alpha, Creating Space 1.7.23,
 Cosmonautics 26.08.307). Our fork is Oritech 1.2.15 (`mods/oritech`); the index is one patch behind.
 
@@ -41,7 +41,7 @@ titanium plates (materials, please confirm or move both).
 
 ## What the data pack changes (`datapacks/exile-progression/data/{oritech,celestech,creatingspace,rocketnautics}/`)
 
-- **518 recipes removed** (`neoforge:false`): every Creating Space recipe (248); Oritech's cut gear, pipes, augment
+- **552 recipes removed** (wave 3 added 34; see Wave 3) (`neoforge:false`): every Creating Space recipe (248); Oritech's cut gear, pipes, augment
   stations, enchanter, spawner, drone port, nukes and all 29 `oritech:augment/*` definitions; Oritech's by-hand alloys,
   its Create mixing/crushing/washing compat (including `mixing/compat/create/electrum`), its Iron's Spells raw-mithril
   grinder and pulverizer recipes (mithril is cut by magic), nine particle collisions that conjured other acts'
@@ -52,7 +52,7 @@ titanium plates (materials, please confirm or move both).
   1:1 netherite foundry recipe; CelesTech's ore crushing and dust smelting, its steel, nickel, silicon and plate
   recipes, cables, item tubes, water pump, charger, thermoelectric generator, kinetic transducers and the implanted
   pocket; Cosmonautics' jetpack and leg thrusters.
-- **33 recipes rewritten**: Oritech's fluxite inputs to `#c:gems/fluix`, fluxite byproducts dropped; recipes that took
+- **39 recipes rewritten** (wave 3 added 6): Oritech's fluxite inputs to `#c:gems/fluix`, fluxite byproducts dropped; recipes that took
   Oritech pipes take a hopper or `#c:plates/copper`; electrum is gold with silver; foundry brass takes `#c:ingots/zinc`.
   Wave 2: the assembler takes a crafting table instead of the crafter (vanilla's request); the hunter addon and tree
   feller take `#c:ingots/steel` instead of an iron sword and axe; the quarry and silk-touch addons take
@@ -142,6 +142,17 @@ CelesTech). Cosmonautics: jetpack and leg thrusters (wings).
     Age generators). Why: one electric network after Act 7. Where: the cable network code in `mods/oritech`. Done when a
     CA alternator powers an Oritech machine through Oritech cables.
 
+13. **One sulfuric acid, ChemLib's** (data, after a jar check).
+    What: confirm ChemLib's sulfuric-acid fluid id, then change Oritech's refinery outputs (`refinery/oilbase`,
+    `oilalt`, `heavyoil`, `lava`, `lavaalt`) from `oritech:still_sulfuric_acid` to it and cut Oritech's acid. Why: one
+    acid. Oritech's leach already takes `#c:sulfuric_acid`. Where: late-tech's generator (`FLUID_SUBS`, plus the
+    output side). Done when no recipe makes Oritech's acid and the leach runs on ChemLib's.
+14. **Create's wrench works on CelesTech machines** (CelesTech fork).
+    What: `celestech:wrench` is merged into `create:wrench` and its recipe is off. Check whether CelesTech's code reads
+    its own wrench (to rotate or dismantle machines), and if so make it accept `#c:tools/wrench`. Why: Create's wrench
+    is the pack's wrench. Where: CelesTech's wrench handling. Done when Create's wrench rotates and dismantles CelesTech
+    machines.
+
 ## Requests to other families
 
 - **materials**: tag CelesTech's real ids (`celestech:nickel_ingot`, `titanium_ingot`, `titanium_plate`, `steel_ingot`,
@@ -187,7 +198,16 @@ CelesTech). Cosmonautics: jetpack and leg thrusters (wings).
    create-power recommends New Age's at Act 8 and Oritech's cut or moved later. The Materials tab and the Audit put
    Oritech's reactor at Act 8, and its uranium and particle accelerator hang on it. Options: (a) both, two fuels at Act
    8 (thorium heats boilers, uranium makes FE); (b) New Age only, cut Oritech's reactor and uranium; (c) Oritech's at
-   Act 9. **Applied: (a), left as is**, so nothing is cut before the coordinator rules.
+   Act 9. **Ruled by Ian (wave 3): Oritech's uranium reactor is the one reactor, Act 8; New Age's is cut (create-power).**
+   The reactor rows are final: controller, rods, ports, walls, vents and reflectors at Act 8 (Engineering 55), the
+   mechanic row carries the ruling, and radiation stays hook 4.
+9. **Oritech's fuel-burning generators against Create's steam** (new in wave 3). Oritech's basic and lava generators
+   make FE from solid fuel and lava at Act 7; Create's boiler, steam engine and the CA alternator do the same from Act
+   2. Options: keep them (direct FE, no rotation loss, and the basic generator is a part of the bio generator); or cut
+   both and rebuild the bio generator on another part. **Applied: kept.**
+10. **Two assembling machines** (new in wave 3). CelesTech's fabricator (tiers I-V, multi-step) and Oritech's assembler
+    both assemble parts, in Act 8-9 and Act 7. Each makes only its own mod's parts, so both stay; the fork could move
+    CelesTech's tier I recipes onto the assembler. **Applied: kept.**
 
 ## Wave 2
 
@@ -209,3 +229,52 @@ CelesTech). Cosmonautics: jetpack and leg thrusters (wings).
 - **Holes**: `check_holes.py --family late-tech` reports none (the mithril recipes are removed; the hunter, tree feller,
   quarry and silk-touch addons are rewritten).
 - **Generator**: `tools/progression/generators/late-tech/gen.py` writes the ledger and this family's data pack files.
+
+## Wave 3 (consolidation)
+
+`consolidate.py` was re-run, and every remaining line is handled below. Totals: **8 merges, 8 item cuts, 2 folds, 1
+hook** (acid), with 34 more recipes removed and 6 more rewritten.
+
+- **One steel**: biosteel ingot, block and dust merge into `#c:ingots/steel` (Alloyed). Molten biosteel is cut. The
+  bio generator takes steel. Biosteel (iron with biopolymer) did steel's job, and its other uses were cut gear and
+  augments.
+- **One biomass line (Create: Biomass, create-power)**:
+  - `oritech:biomass` merges into `createbiomass:biomass_powder`, and `solid_biofuel` into `createbiomass:bio_pellet`.
+  - `biomass_block` is cut for CA's pellet pallet, and `packed_wheat` for the hay block.
+  - Oritech's six biomass-making recipes and its solid-biofuel assembler recipe are off.
+  - Recipes that took `#c:fuels/bio` take biomass powder: the bio generator, dirt and camo paint.
+  - Biopolymer is now made only from bio-pellets. It stays for the weed killer and as a bio-generator fuel.
+- **One steam engine**: Oritech's steam engine and steam boiler addon are cut for Create's boiler and steam engine with
+  the CA alternator. Steam stays a refinery byproduct for the cooler. Core's `machine_xp` drops the steam engine.
+- **One wrench**: Oritech's pipe wrench is cut, since its pipes are gone. CelesTech's wrench merges into
+  `create:wrench` (create-core's request); nothing in the index shows a job Create's can't do. Hook 14 covers code
+  that might read it.
+- **One sulfuric acid**: Oritech's acid leach takes `#c:sulfuric_acid`. Its own acid is a hook (13) until ChemLib's
+  fluid id is checked.
+- **Folds**: CelesTech's security chip and security core were crafting-table parts used once by another crafting-table
+  recipe. The chip bank and security console now take the basic circuit directly. If the fork finds code that reads
+  either item, restore it.
+- **Second route**: the structure assembler's fabricator recipe is cut. The crafting-table recipe with platinum is the
+  bootstrap.
+- **Dead loop**: small uranium dust is cut with both its recipes. It only round-tripped with uranium dust once the
+  redstone-to-uranium recipes were gone.
+- **One ceiling light** (create-power's request): Oritech's industrial light and hanging light are plain decor (steel
+  and glowstone, no power), so both merge into Advanced Electricity's ceiling light. Their two recipes are off.
+- **Storage's request**: done. `centrifuge/compat/ae2/endericcompound` takes `#c:dusts/ender_pearl`.
+- **Kept, because each does a different job**:
+  - CelesTech's iridium plate is rolled from its iridium alloy; ChemLib's is the element.
+  - CelesTech's foundry core belongs to the stellar foundry (Act 9).
+  - CelesTech's superconductor is a crafting part; Oritech's is a cable block.
+  - `rocketnautics:music_disc_space` is unique, and its home is Moon loot (hook 10).
+- **Chains kept**:
+  - The neural visor is wearable tier I.
+  - The unfired crucible is fired in a furnace, which is a verb.
+  - The ion thruster is the assembler's own product.
+  - The silicon wafer: the atomic forge has three slots, and folding it would need seven.
+  - The small iron clump is the grinder's byproduct, packed nine to one like nuggets.
+- **Requests**:
+  - materials:
+    - Take `celestech:iridium_plate` out of `#c:plates/iridium`.
+    - Tag ChemLib's sulfuric-acid fluid into the fluid tag `c:sulfuric_acid`.
+    - Take `oritech:biosteel_ingot` out of `#c:ingots/steel`.
+  - create-power: put `createbiomass:biomass_powder` in `#c:fuels/bio` for other mods' recipes.

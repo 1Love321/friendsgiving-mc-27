@@ -18,18 +18,6 @@
     {
       "entries": [
         {
-          "name": "irons_spellbooks:ice_venom_vial",
-          "type": "minecraft:item"
-        }
-      ],
-      "rolls": {
-        "max": 2,
-        "min": 0
-      }
-    },
-    {
-      "entries": [
-        {
           "functions": [
             {
               "count": {

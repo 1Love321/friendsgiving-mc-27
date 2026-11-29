@@ -15,8 +15,10 @@ t(I, "plates/steel", ["celestech:steel_plate"])
 # Celestech's own tags point at Spanish ids that do not exist; tag the real ids
 for m in ["nickel", "lithium", "titanium", "invar"]:
     t(I, f"ingots/{m}", [f"celestech:{m}_ingot"])
-for m in ["nickel", "titanium", "iridium"]:
+for m in ["nickel", "titanium"]:
     t(I, f"plates/{m}", [f"celestech:{m}_plate"])
+# wave 3: late-tech merges celestech:iridium_plate into chemlib:iridium_plate, so it leaves the c: tag
+t(I, "plates/iridium", [], remove=["celestech:iridium_plate"])
 t(I, "plates/solar_alloy", ["celestech:solar_alloy_plate"])
 t(I, "plates/degenerate_matter", ["celestech:degenerate_plate"])
 for m, ore in [("nickel", "pentlandite"), ("lithium", "spodumene"), ("titanium", "ilmenite")]:
@@ -79,4 +81,6 @@ t(I, "asphalt", ["createdieselgenerators:asphalt_block"])
 t(I, "flours/nut", ["garnished:nut_flour"])
 t(I, "dusts/ilmenite", ["celestech:ilmenite_dust"])
 t(I, "dusts/salt", ["chemlib:sodium_chloride_dust"])
+# wave 3 (late-tech): ChemLib's sulfuric acid joins the fluid tag Oritech and TFMG already fill
+t("fluid", "sulfuric_acid", ["chemlib:sulfuric_acid", "chemlib:sulfuric_acid_flowing"])
 print("ok2")

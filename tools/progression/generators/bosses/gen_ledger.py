@@ -33,13 +33,21 @@ R(C, c("*end_stone*"), "End stone pillar, polished and chiseled end stone", "blo
 R(C, c("*purpur*"), "Purpur tiles, walls, pillars", "block", 8, "purpur (Act 8) at the Masonry table", "keep", station="exile:masonry_table", skill="construction")
 R(C, c("chorus_*"), "Chorus wood (stem, planks, slab, stairs, fence, trapdoor)", "block", 8, "chorus fruit (Act 8) at the Carpentry bench", "keep", station="exile:carpentry_bench", skill="construction",
   notes="incomplete wood set (no door, sign, boat): logical completion gap for the decor family (#88)")
-for i, n in [("stone_tiles", "Stone Tiles"), ("stone_tile_slab", "Stone Tile Slab"), ("stone_tile_stairs", "Stone Tile Stairs"), ("stone_tile_wall", "Stone Tile Wall"),
-             ("stone_pillar", "Stone Pillar"), ("chiseled_stone_brick_pillar", "Chiseled Stone Brick Pillar"), ("polished_sandstone", "Polished Sandstone")]:
-    R(C, c(i), n, "block", 0, "stone at the Masonry table", "keep", station="exile:masonry_table", skill="construction")
+R(C, c("chiseled_stone_brick_pillar"), "Chiseled Stone Brick Pillar", "block", 0, "stone at the Masonry table", "keep", station="exile:masonry_table", skill="construction", notes="no twin: Chipped has no stone-brick pillar")
 R(C, c("prismarine_brick_*"), "Prismarine brick fence and wall", "block", 3, "prismarine (Act 3) at the Masonry table", "keep", station="exile:masonry_table", skill="construction")
 R(C, c("quartz_brick_wall"), "Quartz Brick Wall", "block", 4, "Nether quartz (Act 4) at the Masonry table", "keep", station="exile:masonry_table", skill="construction")
-R(C, c("blackstone_pillar"), "Blackstone Pillar", "block", 4, "blackstone (Act 4) at the Masonry table", "keep", station="exile:masonry_table", skill="construction")
 R(C, c("void_*"), "Void stone, void lantern, void crystal, void-infused bricks", "block", 8, "End structures (ruined citadel)", "keep", station="exile:masonry_table", skill="construction")
+# Wave 3 consolidation: lone Cataclysm decor blocks merge into the fuller family elsewhere (block drops give the survivor)
+for i, n, rb, why in [("blackstone_pillar", "Blackstone Pillar", "chipped:blackstone_pillar", "Chipped's pillar set (pillar, top, curly, fine, ornate)"),
+                      ("end_stone_pillar", "End Stone Pillar", "chipped:end_stone_pillar", "Chipped's pillar set"),
+                      ("obsidian_pillar", "Obsidian Pillar", "chipped:obsidian_pillar", "Chipped's pillar set"),
+                      ("stone_pillar", "Stone Pillar", "chipped:stone_pillar", "Chipped's pillar set"),
+                      ("polished_sandstone", "Polished Sandstone", "chipped:polished_sandstone", "Chipped's sandstone variants; structure-only here"),
+                      ("stone_tiles", "Stone Tiles", "supplementaries:stone_tile", "same four-block set; Supplementaries' is in more recipes (bricks to tiles)"),
+                      ("stone_tile_slab", "Stone Tile Slab", "supplementaries:stone_tile_slab", "as above"),
+                      ("stone_tile_stairs", "Stone Tile Stairs", "supplementaries:stone_tile_stairs", "as above"),
+                      ("stone_tile_wall", "Stone Tile Wall", "supplementaries:stone_tile_wall", "as above")]:
+    R(C, c(i), n, "block", 0, "merged (wave 3)", "merge", "datapack", rb=rb, notes=why + "; recipes off; block drops give the survivor")
 # structure-only blocks: exist for the structures, never offered
 for i, n in [("altar_of_abyss", "Altar of Abyss"), ("altar_of_amethyst", "Altar of Amethyst"), ("altar_of_fire", "Altar of Fire"), ("altar_of_void", "Altar of Void"),
              ("cursed_tombstone", "Cursed Tombstone"), ("door_of_seal", "Door of Seal"), ("door_of_seal_part", "Door of Seal Part"), ("dungeon_block", "Dungeon Block"),
@@ -104,9 +112,7 @@ CORES = [
  ("void_jaw", "Void Jaw", 8, "Endermaptera drop", "Void Scatter Arrow"),
  ("void_scatter_arrow", "Void Scatter Arrow", 8, "Void Jaw and spectral arrows", "ammunition, not a weapon"),
  ("chitin_claw", "Chitin Claw", 6, "Clawdian drop", ""),
- ("coral_chunk", "Coral Chunk", 6, "Coralssus drop", "Leviathan's summon"),
- ("crystallized_coral", "Crystallized Coral", 6, "Coral Golem fragments", "Leviathan's summon"),
- ("crystallized_coral_fragments", "Crystallized Coral Fragments", 6, "Coral Golem drop", ""),
+ ("coral_chunk", "Coral Chunk", 6, "Coralssus drop; Coral Golem 1 in 4", "Leviathan's summon (the one coral route)"),
  ("dying_ember", "Dying Ember", 5, "Ignited Berserker drop (Nether)", "four make Burning Ashes"),
  ("burning_ashes", "Burning Ashes", 5, "four Dying Embers", "Ignis's summon at the Altar of Fire"),
  ("koboleton_bone", "Koboleton Bone", 1, "Koboleton drop (savanna, desert, badlands)", "bone meal"),
@@ -133,6 +139,11 @@ CORES = [
 for i, n, a, gate, note in CORES:
     ch = "recipe" if i in ("monstrous_eye", "desert_eye", "cursed_eye", "storm_eye", "mech_eye", "abyss_eye", "abyssal_sacrifice", "netherite_effigy") else "keep"
     R(C, c(i), n, "item", a, gate, ch, "datapack" if ch != "keep" else "none", notes=note)
+# Wave 3 coral fold: one route to the Leviathan's summon (abyssal_sacrifice2, Coral Chunk); the crystallized route is off
+R(C, c("crystallized_coral"), "Crystallized Coral", "item", 6, "merged (wave 3)", "merge", "datapack", rb="cataclysm:coral_chunk",
+  notes="its 4-fragment recipe now makes a Coral Chunk; old Crystallized Coral converts 1:1")
+R(C, c("crystallized_coral_fragments"), "Crystallized Coral Fragments", "item", 6, "merged (wave 3)", "merge", "datapack", rb="cataclysm:coral_chunk",
+  notes="Coral Golem now drops a Coral Chunk 1 time in 4 (looting raises it); old fragments: 4 make a chunk")
 ACCS = [("belt_of_beginner", "Belt of Beginner", 1, "iron and leather at the Loom", "recipe"), ("sticky_gloves", "Sticky Gloves", 1, "leather, hide, slime, string at the Loom", "keep"),
         ("blazing_grips", "Blazing Grips", 6, "Ignitium at the Forge", "keep"), ("berserker_soul_amulet", "Berserker Soul Amulet", 5, "Frosted Prison loot", "keep"),
         ("ring_of_grudged", "Ring of Grudged", 5, "Frosted Prison loot", "keep"), ("chain_of_soul_binding", "Chain of Soul Binding", 5, "Cataclysm structure loot", "keep"),

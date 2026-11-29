@@ -74,7 +74,7 @@
               "function": "minecraft:set_count"
             }
           ],
-          "name": "irons_spellbooks:cinder_essence",
+          "name": "minecraft:blaze_powder",
           "type": "minecraft:item"
         }
       ],

@@ -722,10 +722,7 @@
     {
       "id": "ae2:dense_energy_cell",
       "act": 7,
-      "change": "keep",
-      "skill": "engineering",
-      "level": 46,
-      "station": "exile:engineering_bench"
+      "change": "merge"
     },
     {
       "id": "ae2:display_base",
@@ -743,10 +740,7 @@
     {
       "id": "ae2:ender_dust",
       "act": 7,
-      "change": "keep",
-      "skill": "engineering",
-      "level": 46,
-      "station": "exile:engineering_bench"
+      "change": "merge"
     },
     {
       "id": "ae2:energy_acceptor",
@@ -1629,11 +1623,8 @@
     },
     {
       "id": "ae2:name_press",
-      "act": 7,
-      "change": "keep",
-      "skill": "engineering",
-      "level": 46,
-      "station": "exile:engineering_bench"
+      "act": -1,
+      "change": "cut"
     },
     {
       "id": "ae2:nether_quartz_axe",
@@ -2443,10 +2434,7 @@
     {
       "id": "ae2:smooth_sky_stone_chest",
       "act": 1,
-      "change": "keep",
-      "skill": "construction",
-      "level": 5,
-      "station": "exile:masonry_table"
+      "change": "merge"
     },
     {
       "id": "ae2:smooth_sky_stone_slab",
@@ -3537,10 +3525,7 @@
     {
       "id": "megacells:cell_dock",
       "act": 7,
-      "change": "keep",
-      "skill": "engineering",
-      "level": 46,
-      "station": "exile:engineering_bench"
+      "change": "merge"
     },
     {
       "id": "megacells:chemical_storage_cell_16m",
@@ -3736,10 +3721,7 @@
     {
       "id": "megacells:mega_item_cell_housing",
       "act": 8,
-      "change": "keep",
-      "skill": "engineering",
-      "level": 55,
-      "station": "exile:engineering_bench"
+      "change": "merge"
     },
     {
       "id": "megacells:mega_mana_cell_housing",
@@ -3764,10 +3746,7 @@
     {
       "id": "megacells:portable_cell_workbench",
       "act": 8,
-      "change": "keep",
-      "skill": "engineering",
-      "level": 55,
-      "station": "exile:engineering_bench"
+      "change": "merge"
     },
     {
       "id": "megacells:portable_chemical_cell_16m",
@@ -3939,19 +3918,13 @@
     },
     {
       "id": "megacells:sky_bronze_block",
-      "act": 8,
-      "change": "keep",
-      "skill": "engineering",
-      "level": 55,
-      "station": "exile:engineering_bench"
+      "act": -1,
+      "change": "cut"
     },
     {
       "id": "megacells:sky_bronze_ingot",
-      "act": 8,
-      "change": "keep",
-      "skill": "engineering",
-      "level": 55,
-      "station": "exile:engineering_bench"
+      "act": -1,
+      "change": "cut"
     },
     {
       "id": "megacells:sky_osmium_block",

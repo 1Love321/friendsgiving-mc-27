@@ -23,7 +23,7 @@ Five electricity addons became one line. For each job there is one system, and e
 | 3 | First electricity: alternator, electric motor, connectors and copper/gold/electrum spools, accumulator, tesla coil, capacitor. Fuses, breakers, lamps, switches, wooden utility poles, electric fence. Liquid-fuel burner, bulk fermenter | CA (bronze in every machine), Advanced Electricity, Diesel | Rotation to FE and back, wires that overheat past their rating, overload protection |
 | 4 | High voltage: steel pylons (128-block spans), transformers (2% loss), HV battery; steel doors | Advanced Electricity | A new place: long lines between bases |
 | 7 | Solar heating plate (sunlight heats a Create boiler; nickel); diesel engine and modular engine (steel pistons, plastic) on Oritech's refined diesel or Diesel's biodiesel; asphalt from Oritech heavy oil; Oritech cables join the same FE network | New Age, Diesel | A new fuel (sunlight, refined oil); free power waits for Act 7 |
-| 8 | Thorium fission: reactor casing (lead, platinum), rods (platinum plates), heat vents into Create boilers; radiation | New Age | A new fuel and the hazards rule's radiation |
+| 8 | Fission is Oritech's uranium reactor (late-tech; Ian 2026-11-29). New Age's thorium reactor, fuel and ore are cut | Oritech | — |
 
 Units: 1 FE = 100 J (1 FE/t = 2 kW), 1 su = 10 W. Crafts & Additions shipped free power (an alternator took 164 kW of
 rotation and gave 720 kW). With `fe_at_max_rpm = 96`, the alternator gives 144 kW from 164 kW (88%) and the motor draws
@@ -33,8 +33,8 @@ instead of 240 kW.
 Kept per job: **wire** CA connectors and spools; **alternator and motor** CA; **battery** CA modular accumulator (Act 3),
 Advanced Electricity HV battery (Act 4, HV only); **charger** CA tesla coil; **lamps and fittings** Advanced
 Electricity; **solar** New Age basic solar heating plate; **wind** Create's windmill bearing into a CA alternator;
-**liquid-fuel heater** Diesel's burner; **combustion engine** Diesel's engine and modular engine; **fission** New Age's
-thorium reactor; **solid biofuel** Create: Biomass; **ethanol, plant oil, biodiesel** Diesel; **crude oil, refining,
+**liquid-fuel heater** Diesel's burner; **combustion engine** Diesel's engine and modular engine; **fission** Oritech's
+uranium reactor (late-tech); **solid biofuel** Create: Biomass; **ethanol, plant oil, biodiesel** Diesel; **crude oil, refining,
 diesel** Oritech (late-tech, Act 7 finite wells; ruling R1); **asphalt** Diesel's (bound with Oritech heavy oil);
 **concrete** TFMG (materials). No gasoline: the one refinery makes none.
 
@@ -42,9 +42,8 @@ diesel** Oritech (late-tech, Act 7 finite wells; ruling R1); **asphalt** Diesel'
 
 - **Data pack** (`datapacks/exile-progression/data/<ns>/`): 622 recipes removed, 106 rewritten, 2 added
   (`createdieselgenerators:crafting/sheet_metal_panel`, since compression molding is cut; `createaddition:crafting/straw_to_farmersdelight_straw`). Rewrites: bronze (Act 3) in
-  the alternator, motor, connectors and capacitor; nickel (Act 7) in the solar plate and heat pipe; lead and platinum
-  (Act 8) in reactor casing, rods and fuel; steel (Act 4) in engine pistons, pylons, transformers, HV battery, steel
-  doors; plastic (Act 7) in diesel engines; thorium crushing no longer gives XP nuggets; every kept Advanced
+  the alternator, motor, connectors and capacitor; nickel (Act 7) in the solar plate and heat pipe; steel (Act 4) in engine pistons, pylons, transformers, HV battery, steel
+  doors; plastic (Act 7) in diesel engines; every kept Advanced
   Electricity recipe moved from item ids to `c:` tags. Wave 2: Diesel's burner and diesel engine and Advanced
   Electricity's flare stack take `minecraft:flint` instead of the cut flint and steel; asphalt (crafting and heated
   mixing) takes gravel, `#c:sands` and Oritech heavy oil; Advanced Electricity's road-line blocks use Diesel's asphalt. Biome modifiers set to `neoforge:none`: New Age magnetite, Better
@@ -55,8 +54,8 @@ diesel** Oritech (late-tech, Act 7 finite wells; ruling R1); **asphalt** Diesel'
   loading off; no Power Grid push target), `pack/config/create_stats-common.toml` (route chunk loading and login nag
   off), `pack/defaultconfigs/createdieselgenerators-server.toml` (huge engine off; all oil chunks off, including the
   infinite ones: Oritech's wells are the one crude).
-- **Exile Core data**: `skill_xp/create_new_age.json` now pays Mining by block id (`create_new_age:thorium_ore`; the
-  mod has no `c:ores/thorium` tag, so the old entry never matched). New `machine_xp/` files for createaddition,
+- **Exile Core data**: `skill_xp/create_new_age.json` pays Mining for `create_new_age:thorium_ore` (no longer placed;
+  only old worlds hold it). `machine_xp/create_new_age.json` lost its reactor entries in Wave 3. New `machine_xp/` files for createaddition,
   create_new_age, createdieselgenerators and Advanced Electricity; `furniture/light_bulb_addon_create_crafts_and__addions.json`
   (lamps, signs, extinguisher, power meter).
 
@@ -68,7 +67,8 @@ diesel** Oritech (late-tech, Act 7 finite wells; ruling R1); **asphalt** Diesel'
   network, a kitchen (crops, cakes, toasters), vehicle autopilots, chunk loaders and security blocks, each of which
   another system already does.
 - **New Age**: energisers, motors and extensions, generator coil, magnets, wires, connectors, circuits, heater, heat
-  pump, Stirling engine, lamps, advanced solar plate, thorium-from-stone mixing.
+  pump, Stirling engine, lamps, advanced solar plate, thorium-from-stone mixing, and (Ian's fission ruling) the thorium reactor, rods, casing,
+  fuel, thorium and its ore (biome modifier set to none); corium hidden.
 - **Crafts & Additions**: liquid blaze burner (its straw merges into Farmer's Delight straw, 1:1 recipe), biomass, pellets, bioethanol, seed oil (one line each in
   Biomass and Diesel), gold-to-electrum charging, book-to-enchanted-book charging, Tinkers alloy mixing, amulet.
 - **Diesel**: huge engine, turbocharger, distillation tower and distilling (Oritech's refinery is the one refinery),
@@ -88,14 +88,8 @@ diesel** Oritech (late-tech, Act 7 finite wells; ruling R1); **asphalt** Diesel'
    ethanol 12, plant oil 10, biodiesel 18, diesel 24 (crude oil is not an engine fuel). Why: Diesel's burner and engines,
    Biomass and furnaces must agree on energy. Where: `exile/fuels` (#35) and Diesel Generators' fuel data (how it reads
    fuel types is unverified; may need a data file or a mixin). Done when an engine's burn time per bucket follows the table.
-2. **Radiation from New Age's reactor**
-   What: read New Age's reactor radiation as the pack's radiation; the lead-lining Tinkers modifier is the protection.
-   Why: New Age's `hazmat_suit` tag is leather plus goggles, which the gear rule cuts. Where: Exile Core hazards and Exile
-   Tinkers. Done when a lead-lined Tinkers set protects at a reactor and nothing else does.
-3. **Thorium in the Act 8 band**
-   What: place thorium (thorianite ThO₂) in an Act 8 band, then set `create_new_age:neoforge/biome_modifier/thorium_ore`
-   to none. Why: New Age still places it in the Overworld at y 20 to 120 (kept so the reactor has fuel). Where: the ore
-   data pack (#7). Done when thorium is found only in the Act 8 ring.
+2. (Removed: New Age radiation; fission and its radiation are Oritech's, late-tech's hook.)
+3. (Removed: thorium placement; thorium is cut.)
 4. **J and W on every power readout**
    What: show joules and watts everywhere. Why: Advanced Electricity now shows W but stores Wh; CA's goggle tooltips
    still say FE. Where: Core UI kit (#35), CA tooltips. Done when both show J and W.
@@ -130,9 +124,9 @@ diesel** Oritech (late-tech, Act 7 finite wells; ruling R1); **asphalt** Diesel'
   `still_diesel` the one diesel; Diesel's fluids merge into them; keep `oritech:still_heavy_oil` (asphalt binder) and
   `#c:fluid/diesel`. (2) Cut `oritech:fuel_generator_block` for Diesel's engine plus a CA alternator (design call 6),
   and Oritech's centrifuge biofuel line (biodiesel is Diesel's). (3) Cut `oritech:mixing/compat/create/electrum`.
-  (4) Oritech's uranium reactor against New Age's thorium (design call 4). (5) Oritech cables accept CA FE.
+  (5) Oritech cables accept CA FE.
 - **gear**: CA's amulet, Advanced Electricity's diving suit and oxygen tanks, Power Grid's tools, Diesel's chemical
-  sprayer and Stats & Power's helmets are cut. Ideas: an air-supply helmet modifier, and lead lining (hook 2).
+  sprayer and Stats & Power's helmets are cut. Ideas: an air-supply helmet modifier, and lead lining (for Oritech's reactor).
 - **food**: add Crafts & Additions' honey and chocolate cakes to the food table.
 - **vehicles**: Stats & Power's autopilots and flight computer are cut; check Diesel's Track Layer's Bag against the
   trains' act; the canister is the one portable fuel can.
@@ -151,8 +145,8 @@ diesel** Oritech (late-tech, Act 7 finite wells; ruling R1); **asphalt** Diesel'
    Diesel's (scales by building it longer, Create-native, burns any fuel by tag). Default applied: Diesel's kept at Act
    7; TFMG's cut by materials.
 4. **Fission.** Options: New Age's thorium reactor (heat into Create boilers, stays on the rotation path), Oritech's
-   uranium reactor (FE direct), or both as two fuels. Recommend New Age's at Act 8 and Oritech's cut or moved later.
-   Default applied: New Age's kept at Act 8.
+   uranium reactor (FE direct), or both as two fuels. **Ruled by Ian (2026-11-29): Oritech's uranium reactor.** New
+   Age's reactor, fuel and thorium are cut.
 5. **Solar.** Options: New Age's solar heating plate (sunlight heats a boiler) or an FE panel (Advanced Electricity,
    Power Grid, Stats). Recommend the plate: it keeps sunlight lossy through the alternator. Default applied: the plate,
    at Act 7 with free power.
@@ -169,3 +163,45 @@ diesel** Oritech (late-tech, Act 7 finite wells; ruling R1); **asphalt** Diesel'
 
 Diesel Generators' fuel data (whether its engines take any `c:fluid/diesel` member, i.e. Oritech's diesel) and the exact
 CA efficiency formula are from config comments, not code. Check both in game.
+
+## Wave 3: consolidation
+
+Worked `consolidate/create-power.md` (13 lookalikes, 3 chains, 0 deadends) and looked beyond it with a name scan of
+every create-power id against all jars. Totals: **11 merges, 1 cut, 0 folds** (plus the fission cut already applied
+by the coordinator, now carried in the generator). Each merge disables the loser's recipe and adds a 1:1 conversion
+recipe so old stock becomes the survivor.
+
+Merges and cuts:
+- **Zinc sheet**: `createaddition:zinc_sheet` merges into `chemlib:zinc_plate` (ChemLib is the canonical
+  `c:plates/zinc`, materials ledger); CA's `pressing/zinc_ingot` removed; Power Grid's sheet re-pointed there too. CA's
+  capacitor already reads `#c:plates/zinc`.
+- **Catwalks (6)**: Advanced Electricity's andesite, iron and copper catwalks and stairs merge into Create Deco's
+  (`createdeco:<metal>_catwalk(_stairs)`): Create Deco is the decor mod with the full metal set. Stats & Power's grating
+  and railing now point at Create Deco's iron catwalk.
+- **Steel door and hatch**: Advanced Electricity's merge into `alloyed:steel_door` and `alloyed:steel_trapdoor` (the
+  one steel decor set; AE's were iron sheets labelled steel).
+- **Diamond grit sandpaper**: cut for `create:sand_paper` (more uses is a number, not a verb). Diamond grit itself stays
+  as `#c:dusts/diamond`, which Oritech and Tinkers recipes read.
+
+Kept, with reasons:
+- **Ethanol** (`createdieselgenerators:ethanol` vs `chemlib:ethanol`): Diesel's fluid stays the fuel; its burner and
+  engines read it through `fuel_type/ethanol` and `#c:fluid/ethanol`, and fermenting is the Act 1 verb. Materials merged `chemlib:ethanol_bucket` into it (createmadlab's is cut).
+- **Industrial lamp** (`dndecor` vs Advanced Electricity): different job. AE's draws power from the CA network; D&D's
+  is a decor light.
+- **Biomass pallet** vs `oritech:biomass_block`: they store different items (Create: Biomass pellets vs Oritech
+  biomass). Late-tech merged `oritech:biomass` into Create: Biomass and cut its block for CA's pallet.
+- **Chains**: biomass powder is a fuel (0.5 MJ) as well as a fertilizer input, and crushing is its verb. Breaker 16 A
+  into the arc-fault breaker and fuse 125 A into breaker 125 A: fuses and breakers are working parts of the fuse box
+  (overload protection), not steps.
+- **Beyond the script**: `key` (AE vs Supplementaries): AE's opens only AE's security doors. `iron_rod` (CA vs Quark):
+  Quark's is a decor block. Electrum: CA's full set (ingot to spool) is the survivor; Oritech's already merges to the
+  tag. Duplicates of TFMG, Power Grid, Stats and New Age were cut in waves 1 and 2.
+
+Wave 3 requests:
+- **late-tech**: merge `oritech:ceiling_light` into Advanced Electricity's
+  `ceiling_light` if it is plain decor; `creatingspace:flow_meter` into AE's `flow_meter`. Oritech's big solar panel
+  (Act 8, FE) next to New Age's heating plate (Act 7) is a different act and verb, so it can stay.
+- **decor**: merge `dndecor`'s three catwalks into Create Deco's (AE's already go there).
+
+Design calls: none new. Fission was settled by Ian's ruling.
+

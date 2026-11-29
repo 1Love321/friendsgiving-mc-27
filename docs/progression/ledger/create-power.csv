@@ -33,8 +33,9 @@ createaddition,createaddition:gold_goblet,Gold Goblet (unused name),item,1,"Lang
 createaddition,createaddition:bronze_rod,Bronze Rod (unused name),item,3,"Lang key only, no item",,,,hide,none,,
 createaddition,createaddition:liquid_blaze_burner,Blaze Burner with Straw,block,-,Cut: second liquid-fuel heater,,,,cut,datapack,createdieselgenerators:burner,"One liquid-fuel heater (Diesel's burner, Act 3); blaze heat stays create:blaze_burner. Its liquid_burning fuel list goes with it"
 createaddition,createaddition:straw,Straw,item,1,Merged into Farmer's Delight straw (one straw),,,,merge,datapack,farmersdelight:straw,Converts 1:1 into FD straw (new shapeless recipe); create:rolling/bamboo and paper still roll it (create namespace)
-createaddition,createaddition:zinc_sheet,Zinc Sheet,item,1,Zinc (Act 1) on the press,create:mechanical_press,engineering,5,keep,none,,"c:plates/zinc; Almost Unified picks one of CA, Power Grid, Create Deco (materials family)"
-createaddition,createaddition:diamond_grit*,"Diamond Grit, Diamond Grit Sand Paper",item,6,Diamond (Act 6) crushed,create:crushing_wheel,engineering,38,keep,none,,Long-lasting sandpaper for hard gems
+createaddition,createaddition:zinc_sheet,Zinc Sheet,item,1,Merged into ChemLib's zinc plate (the c:plates/zinc survivor),,,,merge,datapack,chemlib:zinc_plate,"Wave 3: one zinc plate. CA's pressing/zinc_ingot removed (Create Deco's press recipe stays, unified to chemlib); 1:1 conversion recipe for old stock"
+createaddition,createaddition:diamond_grit,Diamond Grit,item,6,Diamond (Act 6) crushed,create:crushing_wheel,engineering,38,keep,none,,The c:dusts/diamond (Oritech and Tinkers recipes read the tag)
+createaddition,createaddition:diamond_grit_sandpaper,Diamond Grit Sand Paper,item,-,"Cut: a longer-lasting sandpaper is a number, not a verb",,,,cut,datapack,create:sand_paper,Wave 3
 createaddition,createaddition:cake_base*,"Cake Base, Baked Cake Base",item,1,"Dough, egg, sugar in the compactor; smoker",exile:kitchen,cooking,5,keep,none,,Food family: add to the food table
 createaddition,createaddition:*_cake,"Chocolate Cake, Honey Cake",block,1,Baked cake base filled with chocolate or honey,exile:kitchen,cooking,5,keep,none,,Food family: add to the food table
 createaddition,createaddition:biomass,Biomass,item,-,Cut: second biomass line,,,,cut,datapack,createbiomass:biomass_powder,One biomass line (Create: Biomass)
@@ -143,7 +144,12 @@ createdieselgenerators,recipe:createdieselgenerators:crushing/wood_chip_*,Wood c
 createdieselgenerators,mechanic:createdieselgenerators_oil_chunks,Oil chunks (incl. infinite ones),mechanic,-,Cut: an infinite oil source and a second oil system,,,,cut,config,Oritech's finite wells (R1),Config: Disable normal oil chunks and Disable high oil chunks = true
 createdieselgenerators,mechanic:createdieselgenerators_fuel_types,Engine fuel values,mechanic,7,Fuels come from the one fuel table,,,,hook,core-hook,exile/fuels (#35),"Diesel 24, biodiesel 18, ethanol 12, plant oil 10 MJ per bucket; Core should drive the engines' burn rate from the table (unverified how the mod reads fuel types)"
 light_bulb_addon_create_crafts_and__addions,light_bulb_addon_create_crafts_and__addions:*,Advanced Electricity (rest),block,3,Act 3 electricity: CA copper wire and connectors,exile:engineering_bench,engineering,15,recipe,datapack,,Fallback row. Every kept recipe now uses c: tags. Display unit set to W (config)
-light_bulb_addon_create_crafts_and__addions,light_bulb_addon_create_crafts_and__addions:*catwalk*,"Catwalks and catwalk stairs (andesite, iron, copper)",block,1,"Andesite alloy, iron or copper sheets",exile:workbench,construction,5,recipe,datapack,,
+light_bulb_addon_create_crafts_and__addions,light_bulb_addon_create_crafts_and__addions:andesite_catwalk,Andesite Catwalk,block,1,Merged into Create Deco's catwalks (one catwalk set),,,,merge,datapack,createdeco:andesite_catwalk,Wave 3: 1:1 conversion recipe for old stock
+light_bulb_addon_create_crafts_and__addions,light_bulb_addon_create_crafts_and__addions:andesite_catwalk_stairs,Andesite Catwalk Stairs,block,1,Merged into Create Deco's catwalks (one catwalk set),,,,merge,datapack,createdeco:andesite_catwalk_stairs,Wave 3: 1:1 conversion recipe for old stock
+light_bulb_addon_create_crafts_and__addions,light_bulb_addon_create_crafts_and__addions:catwalk,Catwalk,block,1,Merged into Create Deco's catwalks (one catwalk set),,,,merge,datapack,createdeco:iron_catwalk,Wave 3: 1:1 conversion recipe for old stock
+light_bulb_addon_create_crafts_and__addions,light_bulb_addon_create_crafts_and__addions:catwalk_stairs,Catwalk Stairs,block,1,Merged into Create Deco's catwalks (one catwalk set),,,,merge,datapack,createdeco:iron_catwalk_stairs,Wave 3: 1:1 conversion recipe for old stock
+light_bulb_addon_create_crafts_and__addions,light_bulb_addon_create_crafts_and__addions:copper_catwalk,Copper Catwalk,block,1,Merged into Create Deco's catwalks (one catwalk set),,,,merge,datapack,createdeco:copper_catwalk,Wave 3: 1:1 conversion recipe for old stock
+light_bulb_addon_create_crafts_and__addions,light_bulb_addon_create_crafts_and__addions:copper_catwalk_stairs,Copper Catwalk Stairs,block,1,Merged into Create Deco's catwalks (one catwalk set),,,,merge,datapack,createdeco:copper_catwalk_stairs,Wave 3: 1:1 conversion recipe for old stock
 light_bulb_addon_create_crafts_and__addions,light_bulb_addon_create_crafts_and__addions:*barrier*,"Road, chain, crowd and concrete barriers, barrier tape",block,1,"Iron, dyes, stone",exile:workbench,construction,5,recipe,datapack,,
 light_bulb_addon_create_crafts_and__addions,light_bulb_addon_create_crafts_and__addions:bollard,Bollard,block,1,Iron and stone (Act 1),exile:workbench,construction,5,recipe,datapack,,Decor of the electric era
 light_bulb_addon_create_crafts_and__addions,light_bulb_addon_create_crafts_and__addions:construction_fence,Construction Fence,block,1,Iron and stone (Act 1),exile:workbench,construction,5,recipe,datapack,,Decor of the electric era
@@ -166,7 +172,8 @@ light_bulb_addon_create_crafts_and__addions,light_bulb_addon_create_crafts_and__
 light_bulb_addon_create_crafts_and__addions,light_bulb_addon_create_crafts_and__addions:flare_stack*,Flare Stack and pipe,block,1,"Fluid tank, pipes, flint",exile:workbench,engineering,5,hook,core-hook,Exile Core pollution (#16),Burns off gas: should add CO2 to the region's air
 light_bulb_addon_create_crafts_and__addions,light_bulb_addon_create_crafts_and__addions:asphalt,Asphalt,block,-,Cut: second asphalt,,,,cut,datapack,createdieselgenerators:asphalt_block,
 light_bulb_addon_create_crafts_and__addions,light_bulb_addon_create_crafts_and__addions:asphalt_line_*,Asphalt with white and yellow lines,block,7,Diesel asphalt (Act 7) and dye,exile:workbench,construction,46,recipe,datapack,,Kept as the road-marking variants of the one asphalt
-light_bulb_addon_create_crafts_and__addions,light_bulb_addon_create_crafts_and__addions:steel_*,"Steel Door, Steel Hatch",block,4,Steel plates (Act 4),exile:workbench,construction,22,recipe,datapack,,
+light_bulb_addon_create_crafts_and__addions,light_bulb_addon_create_crafts_and__addions:steel_door,Steel Door,block,4,Merged into Alloyed's steel door (the one steel decor set),,,,merge,datapack,alloyed:steel_door,Wave 3; AE's recipe used iron sheets. 1:1 conversion recipe
+light_bulb_addon_create_crafts_and__addions,light_bulb_addon_create_crafts_and__addions:steel_hatch,Steel Hatch,block,4,Merged into Alloyed's steel trapdoor,,,,merge,datapack,alloyed:steel_trapdoor,Wave 3; 1:1 conversion recipe
 light_bulb_addon_create_crafts_and__addions,light_bulb_addon_create_crafts_and__addions:blast_door*,Blast Door,block,4,Obsidian and iron blocks (Act 4),exile:workbench,construction,22,recipe,datapack,,
 light_bulb_addon_create_crafts_and__addions,light_bulb_addon_create_crafts_and__addions:blast_door_part,Blast door part (internal),block,4,Internal block,,,,hide,none,,
 light_bulb_addon_create_crafts_and__addions,light_bulb_addon_create_crafts_and__addions:tab_icon,Tab icon,item,0,Creative tab icon,,,,hide,none,,
@@ -272,7 +279,7 @@ powergrid,powergrid:fuse_holder,Fuse Holder,block,-,Cut: second fuses,,,,cut,dat
 powergrid,powergrid:copper_plating*,"Copper plating, slab, stairs",block,-,Cut with the mod,,,,cut,datapack,minecraft:cut_copper (decor),
 powergrid,powergrid:acid*,Blazing acid,fluid,-,Cut with circuit etching,,,,cut,datapack,ChemLib acids (materials family),
 powergrid,powergrid:growth_lamp,Growth Lamp,item,-,Cut: crops grow by sunlight and soil,,,,cut,datapack,Exile Core soil and climate (#21),
-powergrid,powergrid:zinc_sheet,Zinc Sheet,item,-,Cut: second zinc sheet,,,,cut,datapack,createaddition:zinc_sheet,
+powergrid,powergrid:zinc_sheet,Zinc Sheet,item,-,Cut: second zinc sheet,,,,cut,datapack,chemlib:zinc_plate,
 powergrid,mechanic:powergrid_circuits,"Circuit design, logic parts, punch cards",mechanic,-,"Cut: logic is redstone, then Exile Core wiring",,,,cut,datapack,redstone and Create logistics (Exile Core wiring #22 later),
 create_stats,create_stats:*,Stats & Power,block,-,"Cut: its displays speak RPM, su and FE (no unit setting), and it brings a third power network",,,,cut,datapack,createaddition and Advanced Electricity (power); create:display_link and create:display_board (readouts),Recommend dropping the jar
 create_stats,create_stats:*wire*,Wires,block,-,Cut with Stats & Power,,,,cut,datapack,createaddition:copper_spool,
@@ -388,8 +395,8 @@ create_stats,create_stats:conduit_junction_box,Conduit Junction Box,block,-,Cut 
 create_stats,create_stats:contactor,Contactor,block,-,Cut with Stats & Power,,,,cut,datapack,light_bulb_addon_create_crafts_and__addions:main_switch,
 create_stats,create_stats:isolator_switch,Isolator Switch,block,-,Cut with Stats & Power,,,,cut,datapack,light_bulb_addon_create_crafts_and__addions:main_switch,
 create_stats,create_stats:wire_terminal_junction,Wire Terminal Junction,block,-,Cut with Stats & Power,,,,cut,datapack,light_bulb_addon_create_crafts_and__addions:terminal_strip,
-create_stats,create_stats:floor_grating,Floor Grating,block,-,Cut with Stats & Power,,,,cut,datapack,light_bulb_addon_create_crafts_and__addions:catwalk,
-create_stats,create_stats:guard_railing,Guard Railing,block,-,Cut with Stats & Power,,,,cut,datapack,light_bulb_addon_create_crafts_and__addions:catwalk,
+create_stats,create_stats:floor_grating,Floor Grating,block,-,Cut with Stats & Power,,,,cut,datapack,createdeco:iron_catwalk,
+create_stats,create_stats:guard_railing,Guard Railing,block,-,Cut with Stats & Power,,,,cut,datapack,createdeco:iron_catwalk,
 create_stats,create_stats:hazard_trim,Hazard Trim,block,-,Cut with Stats & Power,,,,cut,datapack,light_bulb_addon_create_crafts_and__addions:hazard_concrete,
 create_stats,create_stats:fluid_pump_*,FE fluid pumps,block,-,Cut with Stats & Power,,,,cut,datapack,createaddition:electric_pump,
 create_stats,create_stats:kinetic_flywheel,Kinetic Flywheel,block,-,Cut with Stats & Power,,,,cut,datapack,create:flywheel,

@@ -35,9 +35,13 @@ MISSING = []
 def remove(rid):
     if recipe(rid) is None: MISSING.append(rid); return
     wj(rpath(rid), {"neoforge:conditions": [{"type": "neoforge:false"}]})
+CUR = {}
 def replace(rid, obj):
     if recipe(rid) is None: MISSING.append(rid); return
+    CUR[rid] = obj
     wj(rpath(rid), obj)
+def cur_r(rid):  # the recipe as this run leaves it so far
+    return copy.deepcopy(CUR.get(rid, recipe(rid)))
 def add(rid, obj):  # new recipe in our own path
     assert recipe(rid) is None, rid
     wj(rpath(rid), obj)
@@ -472,6 +476,83 @@ for mod, rows_ in OTHER.items():
     for k, v in rows_.items(): cur.setdefault(k, v)
     wj(path, cur)
 
+# ---------------------------------------------------------------- wave 3: consolidation
+W3 = []   # (item, act, gate, change, repl, notes)
+def rw(rid, pairs):
+    t = json.dumps(cur_r(rid))
+    for a_, b_ in pairs: t = t.replace(a_, b_)
+    replace(rid, json.loads(t))
+# 1 sweetened nuts are garnished nuts (two sugar coats for one job)
+for n_ in F.NUTS:
+    remove(f"garnished:sweetened_{n_}"); remove(f"garnished:deploying/sweetened_{n_}_from_application")
+    W3.append((f"garnished:sweetened_{n_}", 3, "merge", f"garnished:{n_}", "Sugar-coated nut; the garnish coat is already sugar. Recipes removed"))
+remove("garnished:sweetened_nut_mix"); remove("garnished:sweetened_nut_mix_from_regular_nut_mix")
+W3.append(("garnished:sweetened_nut_mix", 3, "merge", "garnished:nut_mix", "Recipes removed"))
+wj(DP + "garnished/tags/item/sweetened_nuts.json", {"replace": True, "values": ["#garnished:garnished_nuts"]})
+# 2 melted cinder nuts only fed the (removed) effect nuts
+for n_ in F.NUTS:
+    remove(f"garnished:mixing/melted_cinder_{n_}")
+    W3.append((f"garnished:melted_cinder_{n_}", "-", "cut", f"garnished:cinder_{n_}", "Dead end once the effect nuts went; its mixing recipe removed"))
+# 3 colour variants of one dish or candy
+for c_ in ["blue", "green", "orange", "purple", "yellow"]:
+    remove(f"garnished:sequenced_assembly/venerable_delicacy/{c_}")
+    W3.append((f"garnished:venerable_delicacy_{c_}", 3, "merge", "garnished:venerable_delicacy_red", "Colour variant of one dish; the one sequence takes any coloured mastic paste"))
+rw("garnished:sequenced_assembly/venerable_delicacy/red", [('{"item": "garnished:mastic_paste_red"}', '{"tag": "garnished:coloured_mastic_paste"}')])
+for c_ in ["blue", "green", "orange", "purple", "red", "yellow"]:
+    remove(f"garnished:deploying/slime_drops/{c_}")
+    W3.append((f"garnished:slime_drop_{c_}", 3, "merge", "garnished:slime_drop", "Mastic-coated colour variant used by nothing; deploying recipe removed"))
+for base in ["chocolate", "black_chocolate", "white_chocolate", "ruby_chocolate"]:
+    for k_ in ("1", "2", "3"):
+        remove(f"create_confectionery:{base}_candy_{k_}_recipe")
+        W3.append((f"create_confectionery:{base}_candy_{k_}", 8 if base == "ruby_chocolate" else 3, "merge", f"create_confectionery:{base}_candy",
+                   "Same chocolate shell on a different bar; one candy per chocolate (filled on caramel)"))
+for s_ in ["dark_chocolate_candy", "dark_chocolate_glazed_berries"]:
+    W3.append((f"create_confectionery:{s_}", 3, "hide", "", "Legacy 'dark' chocolate (black chocolate is the dark one); no recipe"))
+# 4 one molten sugar: Cafe's melted sugar is Confectionery caramel
+n_ms = 0
+for rid, r in IX[CF]["recipes"].items():
+    if "createcafe:melted_sugar" in json.dumps(r) and rid != "createcafe:mixing/sugar_melting" and rid != "createcafe:mixing/syrups/caramel_syrup_mixing":
+        rw(rid, [("createcafe:melted_sugar", "create_confectionery:caramel")]); n_ms += 1
+remove("createcafe:mixing/sugar_melting")
+W3.append(("createcafe:melted_sugar", 3, "merge", "create_confectionery:caramel", f"Heated sugar, the same fluid; {n_ms} Cafe recipes retargeted, melting recipe removed"))
+W3.append(("createcafe:melted_sugar_bucket", 3, "merge", "create_confectionery:caramel_bucket", ""))
+# 5 one dragon's breath fluid, one ender dust
+remove("garnished:emptying/dragon_breath"); remove("garnished:filling/dragon_breath")
+W3.append(("garnished:dragon_breath", 8, "merge", "create_dragons_plus:dragon_breath", "Dragons Plus fluid fills and empties bottles; Garnished recipes read #c:dragon_breath"))
+W3.append(("garnished:dragon_breath_bucket", 8, "merge", "create_dragons_plus:dragon_breath_bucket", ""))
+for rid, r in GR.items():
+    if '"item": "garnished:crushed_ender_pearl"' in json.dumps(cur_r(rid)):
+        rw(rid, [('{"item": "garnished:crushed_ender_pearl"}', '{"tag": "c:dusts/ender_pearl"}')])
+rw("garnished:milling/crushed_ender_pearl", [('"id": "garnished:crushed_ender_pearl"', '"id": "ae2:ender_dust"')])
+W3.append(("garnished:crushed_ender_pearl", 5, "merge", "ae2:ender_dust", "Milling ender pearls now gives AE2 ender dust; Garnished recipes take #c:dusts/ender_pearl"))
+# 6 one route per Garnished dish: the kitchen pot, unless Create is the point
+def rtype(r): return r.get("type", "").split(":")[-1]
+n_pot = n_craft = 0
+byout = {}
+for rid, r in GR.items():
+    for o in re.findall(r'"id": "([^"]+)"', json.dumps(r.get("result", r.get("results", "")))): byout.setdefault(o, []).append(rid)
+for rid in sorted(GR):
+    if not rid.startswith("garnished:integration/cooking/"): continue
+    o = re.findall(r'"id": "([^"]+)"', json.dumps(GR[rid].get("result", GR[rid].get("results", ""))))[0]
+    if rid == "garnished:integration/cooking/illuminating_cocktail":   # mod bug: the pot made grim stew
+        rw(rid, [('"id": "garnished:grim_stew"', '"id": "garnished:illuminating_cocktail"')]); o = "garnished:illuminating_cocktail"
+    others = [x for x in byout.get(o, []) if not x.startswith("garnished:integration/cooking/")]
+    crafts = [x for x in others if rtype(GR[x]) in ("crafting_shaped", "crafting_shapeless")]
+    creates = [x for x in others if x not in crafts]
+    if creates:
+        remove(rid); n_pot += 1
+    for x in crafts:
+        if x not in CUR or "neoforge:false" not in json.dumps(CUR[x]):
+            remove(x); CUR[x] = {"neoforge:conditions": [{"type": "neoforge:false"}]}; n_craft += 1
+L(G, "mechanic:garnished_one_route_per_dish", 3, "Each Garnished dish has one route", "recipe", station="exile:kitchen", skill="cooking", level=15,
+  mech="datapack", kind="mechanic", nm="One route per Garnished dish",
+  notes=f"Wave 3: {n_craft} crafting-table duplicates of cooking-pot dishes removed (the pot is the kitchen); {n_pot} pot duplicates of Create-built dishes "
+        "(mechanical crafting, sequenced assembly) removed (Create is the point). The pot recipe for illuminating cocktail made grim stew (mod bug): fixed")
+W3_COUNTS = dict(pot=n_pot, craft=n_craft, melted_sugar=n_ms)
+for item, act, ch, repl, nt in W3:
+    mod = item.split(":")[0]
+    L(mod, item, act, "Wave 3 consolidation", ch, mech="datapack" if ch != "hide" else "none", repl=repl, notes="Wave 3: " + nt)
+
 # ---------------------------------------------------------------- Exile Core: foods
 def clean(d):
     o = {k: d[k] for k in ("calories", "carbs", "protein", "fat", "vitamins", "tier", "group")}
@@ -557,4 +638,4 @@ COLS = ["mod", "item", "name", "kind", "act", "gate", "station", "skill", "level
 with open(REPO + "/docs/progression/ledger/food.csv", "w", newline="") as f:
     w = csv.DictWriter(f, COLS); w.writeheader(); w.writerows(out)
 print("rows", len(out), "files", len(WRITTEN), "missing recipes", MISSING)
-print("freezing kept", nfz_keep, "removed", nfz_rm, "loot fixed", fixed)
+print("w3", W3_COUNTS, len(W3)); print("freezing kept", nfz_keep, "removed", nfz_rm, "loot fixed", fixed)

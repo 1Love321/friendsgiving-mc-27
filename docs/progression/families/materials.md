@@ -40,7 +40,7 @@ Ledger: `ledger/materials.csv`, 988 rows (wave 2: cut globs that later rows over
 | Act | Materials |
 | --- | --- |
 | 0 | Copper and carbon (ChemLib elements: Chart only). Copper metal decor (TFMG). Chart compounds: water, salt, cellulose, starch, sucrose, protein, lime, silica, kaolinite. |
-| 1 | **Cast iron** (TFMG: Fe + C, press, replaces pig iron). **Coke**: smelt coal by hand, or the TFMG coke oven (Create tier, recovers creosote). **Concrete**: limesand, cement, mixture, liquid concrete poured with bucket or spout, 16 dyed colours in the mixer. Fireclay and fireproof bricks (the refractory). Smokestacks, factory floor, caution blocks. Sulfur block (mined). Gunpowder from KNO3 + S + C. Iron, tin, zinc, sulfur, potassium and calcium on the Chart. |
+| 1 | **Cast iron** (TFMG: Fe + C, press, replaces pig iron). **Coke**: smelt coal by hand, or the TFMG coke oven (Create tier, recovers creosote). **Concrete**: limesand, cement, mixture, liquid concrete poured with bucket or spout, dyed by hand (8 set concrete + dye). Fireclay and fireproof bricks (the refractory). Smokestacks, factory floor, caution blocks. Sulfur block (mined). Gunpowder from KNO3 + S + C. Iron, tin, zinc, sulfur, potassium and calcium on the Chart. |
 | 2 | **Lead** (`tfmg:lead_ore`, raw lead; ChemLib lead ingot, plate and block). Lead decor. Silver, gold and mercury on the Chart. |
 | 3 | **Bronze** (Alloyed: 3 Cu + 1 Sn, heated mixer; Tinkers alloying the same ratio). Bronze decor, casing and bell. H, Li, O, Na, P and Cl; sulfuric acid and lye on the Chart. |
 | 4 | **Steel** (Alloyed: Fe + coke, superheated mixer, Blazing; Tinkers foundry the same). Steel decor and casing, rebar concrete, cinder blocks. Chromatic compound (mixer). |
@@ -63,7 +63,12 @@ it, in recipes, loot and world generation, and hides the copies in the recipe vi
 | Iron, copper, gold | dust | chemlib | priority |
 | Zinc | ingot, nugget, block, ore, raw | create | priority; ChemLib's zinc merges |
 | Zinc | plate, dust | chemlib | priority (Create has no zinc sheet) |
-| Tin, lead, nickel, aluminium, lithium, platinum, silver, cobalt, titanium, tungsten, uranium | ingot, nugget, block, plate, dust | chemlib | priority |
+| Tin, lead, nickel, aluminium, lithium, platinum, silver, titanium, tungsten, uranium | ingot, nugget, block, plate, dust (where something makes it) | chemlib | priority |
+| Cobalt | ingot, nugget, block | tconstruct | priority_overrides (wave 3: one cobalt) |
+| Ethanol | fluid | createdieselgenerators | ChemLib bucket merged (wave 3) |
+| Sulfuric acid | fluid | oritech | ChemLib bucket merged (wave 3) |
+| Andesite alloy sheet | sheet | createdeco | priority (wave 3 placeholder) |
+| Biomass block | block | createaddition | priority (wave 3 placeholder) |
 | Lead | ore, raw | tfmg | only source |
 | Nickel, platinum, uranium | ore, raw, raw block | oritech | priority_overrides |
 | Cobalt | ore, raw, raw block | tconstruct | priority_overrides |
@@ -116,7 +121,6 @@ files under `c/`.
 - **30 recipes written:**
   - TFMG:
     - Hand-tier coke: smelting `tfmg:smelting/coal_coke_from_coal`.
-    - 16 dyed liquid concretes in the mixer, replacing the cut vat.
   - Alloyed:
     - Bronze: heated, 3 `c:ingots/copper` + `c:ingots/tin` gives 4.
     - Steel: superheated, `c:ingots/iron` + `c:coal_coke`.
@@ -263,7 +267,8 @@ The full list is in `ledger/materials.csv` and in the generated `docs/progressio
      (rows noted "Chemist's Chart").
    - Done when: the chart lists those ids by act, and the periodic_table row in this family's ledger moves to `hide`.
 2. **Element-isolated firsts for Arcana XP (#34).**
-   - What: the first time a player obtains each kept element, they get Arcana XP. The ledger rows carry `skill=arcana`
+   - What: the first time a player obtains each Chart element's canonical material (the ingot, dust or item in the
+     Canonical table, since ChemLib's own element items are hidden in wave 3), they get Arcana XP. The ledger rows carry `skill=arcana`
      and the act level.
    - Where: Core skill events, read from `exile_core/progression/materials.json`.
    - Done when: each element gives XP once per player.
@@ -325,7 +330,6 @@ The full list is in `ledger/materials.csv` and in the generated `docs/progressio
 - **vanilla:**
   - Disable `minecraft:netherite_drill_smithing`. Ore Excavation ships it in the minecraft namespace, and its drill is
     cut.
-  - Make vanilla concrete powder and concrete TFMG's concrete.
 - **create-power:**
   - TFMG's electricity and engines are cut, as you asked.
   - Cut Diesel Generators' cement and concrete buckets in favour of TFMG's concrete.
@@ -407,7 +411,7 @@ The full list is in `ledger/materials.csv` and in the generated `docs/progressio
      - (b) Act 5, from bauxite.
    - Recommend (a): the material table has no Earth bauxite, and the bauxite family is cut.
    - Default applied: Act 9.
-6. **Cobalt ingot.**
+6. **Cobalt ingot.** Superseded in wave 3: Tinkers' cobalt is the one cobalt (see Wave 3).
    - Options:
      - (a) ChemLib's, by the one-element rule.
      - (b) Tinkers'.
@@ -467,6 +471,91 @@ The full list is in `ledger/materials.csv` and in the generated `docs/progressio
 
 **Generator:** `tools/progression/generators/materials/gen.py` (ledger and recipes) and `tags.py` (c: tags). The AU
 config files were written once by hand from the installed defaults.
+
+## Wave 3: consolidation
+
+`consolidate.py` listed 39 look-alikes and 8 chains. Each line, and everything found beyond the script, is now merged,
+cut, folded or kept with a reason. A re-run leaves 19 look-alikes and 6 chains, all explained below.
+
+**One ChemLib form per job: 132 ids hidden.**
+- ChemLib is a library: none of its element or compound items has a recipe in this pack.
+- `tools/progression/generators/materials/chem_sources.py` finds every ChemLib id that something in the pack makes,
+  directly or through a sibling that Almost Unified (AU) folds into it. ChemLib's own nugget, ingot and block
+  conversions don't count; they are circular.
+- Only those 49 forms stay: the metals' ingots, nuggets, blocks and plates, a few dusts, and the salt, lye, saltpeter
+  and cassiterite dusts.
+- The 67 Chart element and compound items are hidden. Each has `replaced_by` set to its canonical material. The
+  Chemist's Chart (#34) shows them by formula, and hook 2 now keys on the canonical material.
+- Dusts with no source are hidden too, for example calcium, cobalt and lead dust. Tinkers melting recipes for them
+  stay, but they can never run.
+- Cadmium, chromium and osmium count as made only through Tinkers' casting into tags, and nothing in the pack makes
+  their molten metals. They stay hidden.
+- Gunpowder needed `c:dusts/sulfur`. `tfmg:crushing/sulfur` now gives 1 `chemlib:sulfur_dust`, plus 50% for a second.
+
+**Merges (9 new):**
+- ChemLib's cobalt ingot, nugget and block merge into Tinkers' cobalt. Tinkers is the smeltery metal and has the ore
+  and the tool material. create-core asked for one cobalt so trains can't open early. AU overrides
+  `c:{ingots,nuggets,storage_blocks}/cobalt` → tconstruct.
+- `chemlib:ethanol_bucket` → `createdieselgenerators:ethanol_bucket`.
+- `chemlib:sulfuric_acid_bucket` → `oritech:still_sulfuric_acid_bucket`.
+- `chemlib:silicon` → `ae2:silicon`, for storage: one silicon, AE2's.
+- Merges whose target this family hides now point at the visible end of the chain:
+  - Metallurgy's tungsten dust → `chemlib:tungsten_ingot`.
+  - Metallurgy's zinc dust → `create:zinc_ingot`.
+  - TFMG's lithium nugget and block → `chemlib:lithium_ingot`.
+
+**Cuts and folds (18):**
+- The 16 dyed liquid concretes are cut. TFMG's own "8 set concrete + dye" crafting is the one dyeing route, and my
+  wave 1 mixer recipes are deleted. This answers vanilla's question: it was a second route.
+- The `tfmg:cinderblock` and `tfmg:cinderflourblock` items are folded away. They were one-use steps with no verb.
+  Each block recipe now takes concrete or cinder flour directly (6 + 2 rebar + liquid concrete or a nether wart block
+  makes 8).
+
+**Kept, with the reason:**
+- **TFMG concrete against vanilla concrete (16 colours):** different jobs. TFMG's is poured, reinforced structural
+  concrete; vanilla's is powder decor. My earlier request to vanilla is withdrawn.
+- **Steel ingot (Alloyed, Oritech biosteel, Tinkers):** Alloyed wins. Gear merged Tinkers' steel into it.
+  late-tech merges `oritech:biosteel_ingot` into steel in its own ledger. Here it stays out of `c:ingots/steel` and
+  on AU's ignore list, so AU doesn't fold it a second time.
+- **Name-only look-alikes:** `tfmg:sulfur` is the mined deposit block, while ChemLib's sulfur is the hidden element.
+  `minecraft:lead` (the leash) and `chemlib:water` are name clashes only.
+- **Diamond & Factory chain:** every step is a different Create machine (filling, blasting, sandpaper, crushing,
+  superheated mixing). The chain is the mod's verb.
+- **Fireproof brick:** follows vanilla's clay-ball-to-brick-to-bricks pattern.
+- **Slag:** the Reduce step's byproduct (hook 4), and its reuse in concrete is a verb.
+
+**Who survives (confirming the coordinator's list):**
+- Alloyed steel, Create's copper nugget and Tinkers' netherite nugget. The netherite nugget follows AU priority:
+  tconstruct before createdeco.
+- ChemLib's zinc and iridium plates. Create has no zinc or andesite sheet, so ChemLib's zinc plate and Create Deco's
+  andesite sheet are the survivors; Create's own items cannot win. This answers create-core's question.
+- Create Deco's andesite sheet, and Crafts & Additions' biomass block.
+
+**Tags (late-tech's request):**
+- `celestech:iridium_plate` is removed from `c:plates/iridium`; ChemLib's plate is the survivor.
+- New fluid tag `c:sulfuric_acid` (`data/c/tags/fluid/sulfuric_acid.json`, beside the auditor's `experience.json`):
+  `chemlib:sulfuric_acid` and its flowing form, both `required: false`. Oritech's and TFMG's jars already fill it.
+
+**Requests (wave 3):**
+- **create-core:** set `create:refined_radiance`, `create:shadow_steel` and `create:chromatic_compound` back to keep:
+  Act 7, 8 and 4, made by the rewritten Chromatic Return mixer recipes.
+  - Also set back to keep the radiance and shadow casings, whose Create recipes use them.
+  - AU already picks Create's copies. Chromatic Return's own three items merge into them.
+  - Until you change those rows, `check_merges.py` reports these three chains. The other way round would make the
+    Chromatic Return jar required for Create's own items.
+- **late-tech:**
+  - Merge `celestech:iridium_plate` → `chemlib:iridium_plate`.
+  - Merge Celestech's steel, nickel and titanium plates, and its metal dusts, into the canonical table's items.
+  - Merge `oritech:steel_ingot` and `steel_block` → Alloyed's, and Oritech's metal dusts → ChemLib's.
+  - Merge `oritech:biomass` block → `createaddition`'s.
+- **decor:**
+  - Merge `createdeco:zinc_sheet` → `chemlib:zinc_plate`.
+  - Merge `createdeco:netherite_nugget` → `tconstruct:netherite_nugget`.
+  - Merge `createcasing:zinc_sheet` and `createcasing` andesite sheet → `chemlib:zinc_plate` and
+    `createdeco:andesite_sheet`.
+- **create-power:**
+  - Merge `createaddition:zinc_sheet` and `powergrid:zinc_sheet` → `chemlib:zinc_plate`.
+  - Merge the light bulb addon's `steel_door` → `alloyed:steel_door`.
 
 ## Unverified
 

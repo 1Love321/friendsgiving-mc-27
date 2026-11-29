@@ -1545,11 +1545,8 @@
     },
     {
       "id": "createbigcannons:empty_powder_charge",
-      "act": 3,
-      "change": "keep",
-      "skill": "engineering",
-      "level": 15,
-      "station": "exile:engineering_bench"
+      "act": -1,
+      "change": "cut"
     },
     {
       "id": "createbigcannons:filled_autocannon_cartridge",
@@ -1627,11 +1624,8 @@
     },
     {
       "id": "createbigcannons:hardened_nitro",
-      "act": 4,
-      "change": "keep",
-      "skill": "engineering",
-      "level": 22,
-      "station": "create:mechanical_mixer"
+      "act": -1,
+      "change": "cut"
     },
     {
       "id": "createbigcannons:he_shell",
@@ -1977,11 +1971,8 @@
     },
     {
       "id": "createbigcannons:pair_of_cannon_wheels",
-      "act": 3,
-      "change": "recipe",
-      "skill": "engineering",
-      "level": 15,
-      "station": "exile:engineering_bench"
+      "act": -1,
+      "change": "cut"
     },
     {
       "id": "createbigcannons:partial_bronze_autocannon_breech_extractor",

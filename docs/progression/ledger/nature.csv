@@ -153,6 +153,14 @@ complicated_bees,mechanic:bee_genetics,"Diploid genetics, Ledger odds",mechanic,
 complicated_bees,mechanic:gene_lab,Gene lab (sample and imprint alleles),mechanic,7,Oritech fork,,,,hook,fork,Oritech fork gene lab (#54),
 complicated_bees,mechanic:bee_effects,"Hive effects (aggressive, venomous, flaming, beatific, explorer, tribute, resurrection...)",mechanic,2,Species,,,,keep,none,,Check in the fork that tribute and resurrection make no gear or ore
 complicated_bees,mechanic:vanilla_bees,Vanilla bees and hives,mechanic,0,Wild hives robbed for honeycomb and honey; the crafted beehive is the Act 1 skep,,,,hook,fork,Vanilla bees become Complicated Bees' common wild species in the fork (#54),Wave 2 decision: vanilla bees stay as the Act 0-1 wild honey source; the vanilla family keeps their rows
+complicated_bees,complicated_bees:pearl_shard,Pearl shard,item,-,Mysterious combs,,,,cut,datapack,minecraft:ender_pearl,Wave 3 fold: pressing a mysterious comb gives the pearl at a quarter of the shard chance
+complicated_bees,recipe:complicated_bees:shard_to_pearl,Shards to ender pearl,recipe,-,-,,,,cut,datapack,recipe:complicated_bees:pressing/mysterious_comb,
+complicated_bees,complicated_bees:woven_mesh,Woven mesh,item,-,Nine silk wisps,,,,cut,datapack,complicated_bees:silk_wisp,Wave 3 fold: its last use (silky upgrade) takes silk wisps; apiarist armor is cut
+complicated_bees,complicated_bees:waxed_frame,Waxed frame,item,2,Waxed sticks,,,,merge,datapack,complicated_bees:frame,Wave 3: a production tier of the frame (rule 2); climate and effect frames stay
+complicated_bees,complicated_bees:honeyed_frame,Honeyed frame,item,2,Honeyed sticks,,,,merge,datapack,complicated_bees:frame,Wave 3: a production tier of the frame (rule 2)
+complicated_bees,complicated_bees:honeyed_stick,Honeyed stick,item,2,Honey and a stick,,,,merge,datapack,complicated_bees:waxed_stick,Wave 3: the soothing frame now uses waxed sticks; one frame stick
+complicated_bees,complicated_bees:soothing_frame,Soothing frame,item,2,Waxed sticks and royal jelly,,farming,15,recipe,datapack,,
+complicated_bees,complicated_bees:silky_upgrade,Silky upgrade,item,2,"Basic upgrade, silk wisps, propolis",,farming,15,recipe,datapack,,
 complicated_bees,config:complicated_bees-common,Item switches,config,0,-,,,,keep,none,,"All frames, foods and the staff stay on; nothing to change"
 sereneseasons,mechanic:seasons,"Seasons (8-day sub-seasons, a 96-day year)",mechanic,0,Always on in the Overworld,,,,keep,none,,The season input to Exile Core's climate layer (#21)
 sereneseasons,mechanic:crop_fertility,Seasonal crop fertility,mechanic,0,Every crop tagged with its seasons,,farming,1,retag,datapack,,"Tags now cover Farmer's Delight, Supplementaries, Garnished, Create Cafe, Create Stats, Broken Bad, Mad Lab, Oritech and our redwood; out of season grows slowly (behaviour 0 kept)"

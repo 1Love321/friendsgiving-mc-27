@@ -4,7 +4,7 @@ Mods: L_Ender's Cataclysm 3.33 (`cataclysm`), Mowzie's Mobs 1.8.2 (`mowziesmobs`
 Nullscape 1.2.14, Terralith 2.6.2, Tectonic 3.0.28, Lithostitched 1.8.1, the YUNG's set (Better Dungeons, Mineshafts,
 Strongholds, Desert Temples, Jungle Temples, Ocean Monuments, Witch Huts, Nether Fortresses, End Island, Bridges, Extras),
 Create: Let The Adventure Begin 4.1.1 (`create_ltab`), Lootr 1.11.38, Immersive Portals 6.0.7. Ledger:
-`docs/progression/ledger/bosses.csv` (359 rows; every Cataclysm, Mowzie's, Lootr, Immersive Portals, Incendium and LTAB
+`docs/progression/ledger/bosses.csv` (361 rows; every Cataclysm, Mowzie's, Lootr, Immersive Portals, Incendium and LTAB
 id covered, `build.py --check --coverage bosses` clean).
 
 ## What was checked
@@ -33,7 +33,7 @@ needs act N-1's material, and its core is what act N's tech (or the next boss's 
 | 5 | Ancient Remnant | Cursed Pyramid, Hardlands deserts | Eye of Desert (steel) | Sandstorm in a Bottle (accessory), cobalt |
 | 5 | Maledictus | Frosted Prison, Hardlands snow | Eye of Curse (steel), Cursed Tombstone | Cursium: gear's Cursed modifier |
 | 5 | The Dead King (Iron's Spells) | Catacombs | the phylactery | necrotic bone (Tinkers material); core and trophy part are hooks |
-| 5 | Echo of Tyros (Iron's Spells) | the Citadel, Nether | the Cinderous Soulcaller | blazing bone (Tinkers material), pyrium trophy metal, cinder essence |
+| 5 | Echo of Tyros (Iron's Spells) | the Citadel, Nether | the Cinderous Soulcaller | blazing bone (Tinkers material), pyrium trophy metal; core by hook 1 (cinder essence is now blaze powder) |
 | 5 | Elder Guardian (vanilla) | ocean monuments | none | the vanilla family's drops; monuments are an Act 5 structure here |
 | 5 | Frostmaw | Hardlands open snow | wake it | cobalt, blue ice, disc; core is a hook |
 | 5 | Umvuthi, the Sunbird | Umvuthana Grove, Hardlands savannas | enter the grove; Sun's Blessing for 7 gold coins | gold, cobalt; core is a hook |
@@ -52,7 +52,7 @@ on, so a group of four can each refight a boss; Lootr keeps chests per player.
 ## What the data pack, configs and Core data change
 
 Data pack `datapacks/exile-progression/data/<ns>/`:
-- **179 loot tables** (wave 2 added Mowzie's thatch block, which now drops Quark's thatch) (cataclysm 27, mowziesmobs 14, incendium 85, betterdungeons 7, betterdeserttemples 9,
+- **189 loot tables** (wave 2 added Mowzie's thatch block, which now drops Quark's thatch; wave 3 added 9 merged decor block drops and the Coral Golem) (cataclysm 27, mowziesmobs 14, incendium 85, betterdungeons 7, betterdeserttemples 9,
   betterjungletemples 3, betterfortresses 7, betterstrongholds 9, yungsextras 2, create_ltab 14, lootr 1). One rule set for
   all of them: every vanilla, Cataclysm and Mowzie's tool, weapon, armor piece, horse armor, fishing rod, trim and
   netherite template becomes the table's act material (a `c:` tag entry, so Almost Unified picks the item); emeralds become
@@ -62,7 +62,7 @@ Data pack `datapacks/exile-progression/data/<ns>/`:
   Act per table: Cataclysm prison and pyramid 5, acropolis 6, amethyst nest 2; Incendium 4 (villages, pipeline, kitchens)
   and 5 (labs, reactor, sanctum, castle, treasure, artifacts); dungeons, witch huts 1; desert and jungle temples, YUNG's
   extras 3; fortresses and strongholds 4 (matching vanilla's tables in the same structures); LTAB 0 to 4 by tier and biome.
-- **67 recipes removed** (Mowzie's thatch since wave 2): Cataclysm gear, smithing templates, weapon fusion and its anvil, gear-to-nugget smelting, black
+- **80 recipes removed** (Mowzie's thatch since wave 2; 13 more in wave 3): Cataclysm gear, smithing templates, weapon fusion and its anvil, gear-to-nugget smelting, black
   steel and ancient metal conversions; Mowzie's blowgun, dart, spear, Naga dagger and the grottol-to-diamond smelt and
   blast; Terralith's six alternate redstone and slab recipes; Incendium's elytra upgrade.
 - **12 recipes rewritten** to act materials: the six locator eyes above, both Abyssal Sacrifice recipes, the Netherite
@@ -217,7 +217,8 @@ Settling rings, with the Second Starfall (Act 9) allowed to drop them anywhere, 
     `{"rolls":1,"entries":[{"type":"minecraft:item","name":"tconstruct:blazing_bone","functions":[{"function":"minecraft:set_count","count":{"min":4,"max":8}}]}]}`,
     `{"rolls":1,"entries":[{"type":"minecraft:item","name":"irons_spellbooks:pyrium_ingot","functions":[{"function":"minecraft:set_count","count":{"min":2,"max":4}}]}]}`,
     `{"rolls":1,"entries":[{"type":"minecraft:item","name":"exile_commons:gold_coin","functions":[{"function":"minecraft:set_count","count":{"min":8,"max":14}}]}]}`;
-    keep `betrayer_signet` and `cinder_essence` (the interim core).
+    keep `betrayer_signet`. No interim core: magic merged cinder essence into blaze powder in wave 3, and blaze powder is
+    an Act 4 commodity, not a trophy, so Tyros's core waits on hook 1 (boss cores) like the Dead King's.
 - **Holes:** `check_holes.py --family bosses` reports zero.
 - **Generator:** `tools/progression/generators/bosses/` (`gen_loot.py`, `gen_recipes.py`, `gen_ledger.py`, `lt.py`); run
   gen_loot, gen_recipes, gen_ledger from the repository root.
@@ -240,3 +241,55 @@ For `mods/exile-wilderness/src/main/resources/data/exile_wilderness/rings/overwo
    `cataclysm:sunken_city` outlands; `cataclysm:acropolis` hardlands; `cataclysm:amethyst_nest` settling;
    `minecraft:monument` and YUNG's monuments hardlands; strongholds frontier (Act 4, matching vanilla's tables);
    `mowziesmobs:wrought_chamber` frontier; `cataclysm:ancient_factory` outlands.
+
+## Wave 3: consolidation
+
+`consolidate.py` listed 13 lookalikes and 1 chain for bosses; after this wave it lists 4 lookalikes, 0 chains, 0 deadends,
+and each is handled below. Generators: `gen_loot.py` (`DECOR_MERGE`, Coral Golem), `gen_recipes.py`, `gen_ledger.py`.
+
+**Merged (11).**
+- Cataclysm's lone pillars go into Chipped's pillar sets (pillar, top, curly, fine, ornate): `blackstone_pillar`,
+  `end_stone_pillar`, `obsidian_pillar`, `stone_pillar`. `polished_sandstone` (structure-only, no recipe) goes into
+  `chipped:polished_sandstone`. Chipped owns chisel variants and has the fuller family.
+- Cataclysm's stone tiles set (`stone_tiles`, `_slab`, `_stairs`, `_wall`) goes into Supplementaries'
+  (`supplementaries:stone_tile*`). It is the same four-block set; Supplementaries' is in more recipes (bricks to tiles at the
+  stonecutter).
+- For all 9 decor merges: the recipes that make the loser are off (12 recipes), and the block drops give the survivor
+  (slabs drop 2 when double), so Cataclysm structures and old worlds hand out the survivor.
+- Crystallized Coral and Crystallized Coral Fragments go into the Coral Chunk (the coral fold below).
+
+**Folded (1 chain, 2 routes into 1).** The Leviathan's summon had two recipes: one with Coralssus's Coral Chunk, and one
+with Crystallized Coral (4 Coral Golem fragments). That is one job with two routes at one act, and the craft step adds no
+verb. Now:
+- `abyssal_sacrifice2` (Coral Chunk) is the one recipe; `abyssal_sacrifice` is off.
+- The Coral Golem drops a Coral Chunk 1 time in 4 (the same rate as four fragments), and looting raises it.
+- For old items, the fragment recipe now makes a Coral Chunk from 4 fragments, and 1 Crystallized Coral converts to 1 Coral
+  Chunk.
+
+**Cut (0).** Wave 1 already cut every Cataclysm and Mowzie's gear piece, the templates and the fusion anvil, and wave 2 cut
+Mowzie's thatch.
+
+**Kept, with reasons.**
+- `cataclysm:obsidian_bricks`, `polished_obsidian`, `polished_end_stone`: same name as Chipped's, but Cataclysm's are the
+  fuller family. Each has slab, stairs and wall (obsidian bricks also chiseled and trap bricks), and Cataclysm's
+  structures place them. Chipped's are lone blocks. Request below.
+- Music discs: each is a different song and a boss trophy (9 Cataclysm, 1 Mowzie's). Same name, different job.
+- `cataclysm:quartz_brick_wall` against `ae2:quartz_brick_wall`: AE2's is certus quartz bricks, a different stone and look.
+- `cataclysm:chiseled_stone_brick_pillar`, `purpur_wall`, `purpur_tiles*`, `chiseled_purpur_block`, `prismarine_brick_fence`
+  and `_wall`, the chorus wood set, frosted stone bricks and the Azure Seastone family: no twin anywhere in the pack; they
+  complete vanilla families or are boss-structure stone.
+- Lootr's suspicious sand and gravel share the names Sand and Gravel. They are Lootr's per-player archaeology blocks, a
+  different job, and are never offered.
+- Mowzie's five Elokosa paws: one charm per moon phase, each active only on its own phase. They are a set, not duplicates.
+- Terralith adds no blocks or items (the index has none), so there is no Terralith decor to merge; its 6 recipes are already
+  off. Incendium, Nullscape, Amplified Nether, Tectonic, Lithostitched and YUNG's add no decor blocks.
+- Beyond the script I found no second wrench, meter or guide book, and no other two-route recipe, in these mods.
+
+**Requests.**
+- **decor (Chipped):** hide `chipped:obsidian_bricks`, `chipped:polished_obsidian` and `chipped:polished_end_stone`, with
+  `cataclysm:obsidian_bricks`, `cataclysm:polished_obsidian` and `cataclysm:polished_end_stone` as replaced_by (the WAVE3
+  rule that hides Chipped copies of other blocks; Cataclysm has the fuller family). Also consider merging
+  `dndecor:stone_pillar` and `dndecor:blackstone_pillar` into Chipped's, as bosses did with Cataclysm's.
+- **decor (Supplementaries):** none needed; its stone tiles stay as the survivor.
+- **magic:** noted: Tyros has no interim core now that cinder essence is blaze powder. Hook 1 gives both of Iron's bosses
+  their cores.

@@ -180,6 +180,60 @@ skip on empty tags), Cafe blood orange, mana berries, black coffee, FD debug pie
 - Generator: `tools/progression/generators/food/build_food.py` with `foods.py` (the older copies at
   `generators/build_food.py`, `generators/foods.py` and `generators/food/gen/` are first-pass scratch).
 
+## Wave 3: consolidation (29 Nov 2026)
+
+Worked `docs/progression/consolidate/food.md` and looked beyond it at the dishes, drinks, glazes, fluids and pastes of the
+four food mods. Counts: 49 rows (38 merges, 9 cuts, 2 hides) plus one mechanic row for recipe routes, 47
+duplicate dish recipes removed, 112 Cafe recipes retargeted.
+
+Merges and cuts:
+- **One molten sugar:** `createcafe:melted_sugar` (+ bucket) merged into `create_confectionery:caramel` (both are sugar
+  heated in a basin); 112 Cafe tea, syrup and coffee recipes now take caramel; Cafe's sugar-melting recipe removed.
+- **One route per Garnished dish:** Garnished shipped every dish twice (a crafting-table or Create recipe plus a cooking
+  pot copy). The cooking pot (the kitchen) keeps the 35 dishes that were also crafted by hand (crafting copies
+  removed); the 12 built by Create machines (mechanical crafting, sequenced assembly: blazing delight, ghandercken,
+  grim stew, galvanic haunting, tangles, senile sweets) lose their pot copy. Garnished's pot recipe for illuminating
+  cocktail made grim stew (mod bug): fixed.
+- **Sweetened nuts are garnished nuts:** 9 sugar-coated nuts and the sweetened nut mix merged into the garnished
+  (garnish-coated, already sugar) nut of the same kind; `garnished:sweetened_nuts` now points at `#garnished:garnished_nuts`
+  so nutty melody still assembles.
+- **Melted cinder nuts (9) cut:** they fed only the effect nuts removed in wave 1 (replaced by the cinder nut).
+- **Chocolate candies 16 to 4:** the `_1/_2/_3` candies (the same chocolate shell on a chocolate, white or ruby bar)
+  merged into the one candy per chocolate, filled on caramel; 12 recipes removed. Legacy dark chocolate candy and
+  glazed berries hidden (black chocolate is the dark one).
+- **Colour variants:** 5 venerable delicacy colours merged into one (`_red`, the sequence takes any coloured mastic
+  paste); 6 mastic-coated slime drops merged into the plain slime drop.
+- **Lookalikes:** `garnished:dragon_breath` (+ bucket) merged into Create: Dragons Plus' fluid (Garnished's own bottle
+  filling and emptying removed; its recipes read `#c:dragon_breath`). `garnished:crushed_ender_pearl` merged into
+  `ae2:ender_dust` (`#c:dusts/ender_pearl`): Garnished's pearl milling now gives ender dust, its recipes take the tag.
+
+Kept, with reasons (every remaining consolidate line):
+- Pumpkin Pie: `farmersdelight:pumpkin_pie` is the placed block of vanilla's item (different job: a pie on a table).
+- Chains kept because each step is a different machine or the point of the recipe: cocoa crushing then pressing
+  (Confectionery), raw boba compacting then mixing, iced-coffee cup deploying then filling, oreo dough pressing, then
+  smoking, then the oreo sequenced assembly (Cafe), bristled flour crushing then the tortilla press, coral wrapping
+  pressing, fiendish spore, nut nacho and yam-o-glow compacting, hollowed chorus milling, wheat graze mixing (each feeds a
+  pot dish), glow ink roll and pecan pie (whole and slice: the slice is the serving), nut boat to chest boat (vanilla
+  pattern).
+- Glazed berries and marshmallows per chocolate (Confectionery's chocolate matrix) and Garnished's garnished, honeyed and
+  chocolate nut coats stay: each is a different glaze verb, and the food table's `variety` key already counts each
+  family as one flavour.
+- Create-automated FD items (FD's own Create pie crust and chocolate pie, Garnished's mixer cider and Confectionery's
+  hot chocolate bottled as FD drinks) stay as the Create rung of a kitchen item, at a later act.
+
+Checks: `build.py --check --coverage food` 0 food errors, 0 uncovered (other families' rows had errors mid-wave);
+`check_datapacks.py` OK. `check_holes.py --family food` lists 7 lines that are not holes: 6 "empty-tag #c:milk" are
+fluid-tag ingredients (`neoforge:tag` fluid, filled by NeoForge's `c:milk` fluid tag; the checker reads them as item
+tags), and the lavender tea recipe names `biomesoplenty:lavender` under a `mod_loaded` condition (it never loads).
+
+Requests: **storage (AE2):** `ae2:ender_dust` now also comes from Create milling of ender pearls (Act 5), beside the
+inscriber. **create-core:** Dragons Plus' dragon's breath fluid is the one; tag `variety: chocolate_bar` on
+`create:bar_of_chocolate` and `variety: glazed_berries` on `create:chocolate_glazed_berries` in `foods/create.json`.
+
+Design call: **Garnished dishes in the pot or by hand.** Options: keep both routes; keep the crafting table; keep the pot.
+Recommend the pot (the kitchen station, Cooking skill, skeuomorphic), except where Create assembly is the dish's point.
+Default applied: pot.
+
 ## Food family gaps (logical completion)
 
 - Fruit: apples have no dried apple, jam or tart; sweet/glow berries no juice, jam or dried; melon no dried or jam;
@@ -210,3 +264,5 @@ skip on empty tags), Cafe blood orange, mana berries, black coffee, FD debug pie
 - Food rows for hidden Cafe milk teas stay in the table (harmless).
 - Recipe rewrites were checked against the index, not loaded in game; Dragons Plus freezing's `count`/`chance`
   fields follow Create 6's processing output format.
+- Integration: the ender dust merge cycle is resolved for Garnished's crushed ender pearl (storage's direction). Food's milling rewrite to ae2:ender_dust is removed. Carry this into the food generator before re-running it.
+- Integration (wave 3, quark's request): the garnished:dye_blowing/quark/* recipes are off, because Quark's framed glass is merged into Create Framed's.

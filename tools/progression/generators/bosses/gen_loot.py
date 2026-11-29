@@ -291,6 +291,13 @@ for m in "bliss faith fear fury misery rage".split():
     CUSTOM["mowziesmobs:entities/umvuthana_" + m] = {"type": "minecraft:entity", "pools": [
         pool([it("minecraft:feather", 0, 2)], cond=False), pool([it(coin(5), 1, 2)], name="coins")]}
 
+# Wave 3: Cataclysm decor that copies a fuller family elsewhere (lone pillars into Chipped's pillar sets, stone tiles into Supplementaries')
+DECOR_MERGE = {"cataclysm:blackstone_pillar": "chipped:blackstone_pillar", "cataclysm:end_stone_pillar": "chipped:end_stone_pillar",
+               "cataclysm:obsidian_pillar": "chipped:obsidian_pillar", "cataclysm:stone_pillar": "chipped:stone_pillar",
+               "cataclysm:polished_sandstone": "chipped:polished_sandstone", "cataclysm:stone_tiles": "supplementaries:stone_tile",
+               "cataclysm:stone_tile_slab": "supplementaries:stone_tile_slab", "cataclysm:stone_tile_stairs": "supplementaries:stone_tile_stairs",
+               "cataclysm:stone_tile_wall": "supplementaries:stone_tile_wall"}
+
 def main():
     total = 0
     for ns, jar in JARS.items():
@@ -319,6 +326,21 @@ def main():
     W("mowziesmobs/loot_table/blocks/thatch_block.json", {"type": "minecraft:block", "pools": [{"rolls": 1, "entries": [{"type": "minecraft:item", "name": "quark:thatch"}],
         "conditions": [{"condition": "minecraft:survives_explosion"}]}]})
     written["loot"].append("mowziesmobs:blocks/thatch_block"); total += 1
+    # Wave 3 consolidation: merged Cataclysm decor drops the survivor where structures still hold the old block
+    for loser, survivor in DECOR_MERGE.items():
+        e = {"type": "minecraft:item", "name": survivor}
+        if loser.endswith("_slab"):
+            e["functions"] = [{"function": "minecraft:set_count", "count": 2, "add": False,
+                               "conditions": [{"condition": "minecraft:block_state_property", "block": loser, "properties": {"type": "double"}}]},
+                              {"function": "minecraft:explosion_decay"}]
+        W(f"cataclysm/loot_table/blocks/{loser.split(':')[1]}.json", {"type": "minecraft:block", "pools": [{"rolls": 1, "entries": [e],
+            "conditions": [{"condition": "minecraft:survives_explosion"}]}]})
+        written["loot"].append(loser.replace("cataclysm:", "cataclysm:blocks/")); total += 1
+    # Coral fold: the Coral Golem's four-fragment route to the Leviathan's summon becomes a 1-in-4 Coral Chunk (Coralssus's drop)
+    W("cataclysm/loot_table/entities/coral_golem.json", {"type": "minecraft:entity", "pools": [{"rolls": 1, "entries": [{"type": "minecraft:item", "name": "cataclysm:coral_chunk"}],
+        "conditions": [{"condition": "minecraft:random_chance_with_enchanted_bonus", "enchantment": "minecraft:looting", "unenchanted_chance": 0.25,
+                        "enchanted_chance": {"type": "minecraft:linear", "base": 0.35, "per_level_above_first": 0.1}}]}]})
+    written["loot"].append("cataclysm:entities/coral_golem"); total += 1
     print("loot overrides:", total)
 
 if __name__ == "__main__":

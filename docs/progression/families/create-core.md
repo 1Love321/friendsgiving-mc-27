@@ -212,3 +212,80 @@ New design call:
 8. **The train material.** Options: cobalt (Act 5's Nether ore, already a Tinkers metal); netherite (5, but scarce for
    bulk track); the obsidian sheet with a higher skill only. Recommend cobalt: a real Act 5 trip, and a nugget per
    track keeps lines affordable. Applied: cobalt.
+
+## Wave 3: consolidation (29 Nov 2026)
+
+Script: `tools/progression/generators/create-core/wave3.py` (idempotent; run after `wave2.py`). It removes 421 recipes,
+retargets 3 and folds 1. All three checks are clean, and `consolidate.py` was re-run; every line left in
+`consolidate/create-core.md` is handled below.
+
+Merges (26 rows):
+
+- **Create: Mixed Casing into Create Encased.** Its 153 blocks repeat Encased's casing parts (encased shafts, cogwheels,
+  pipes, gearboxes) in two-material looks, and cover four woods where Encased covers every wood. The whole mod is cut,
+  its 331 recipes are off and `machine_xp/create_mixed_casing.json` is deleted. Its 9 blocks registered in `create:`
+  (`copper_encased_*`, `railway_encased_*`, `andesite_` and `brass_encased_fluid_pipe`) and its 6 same-named gearboxes
+  are `merge` rows onto `createcasing:` ids.
+- **Gearboxes:** Create: Connected's brass and vertical brass gearboxes merge into Create Encased's
+  (`features.brass_gearbox = false` in `pack/config/create_connected-common.toml`).
+- **Cogwheels:** Gears n' Kinetics' andesite cogwheel merges into Encased's, and its shaftless andesite cogwheel into
+  its own shaftless cogwheel. Petrol's shaftless and large shaftless cogwheels merge into Gears n' Kinetics' (the full
+  shaftless set). Petrol's differential and coaxial-cogwheel recipes now take those.
+- **Petrol's brass depot** merges into Encased's (which has a depot per casing).
+- **Sheets:** Encased's zinc sheet (into `chemlib:zinc_plate`) and andesite sheet (into `createdeco:andesite_sheet`),
+  following Almost Unified's priority.
+- **Track buffer:** Things and Misc's train stop merges into `railways:buffer` (vehicles asked for this).
+
+Cuts:
+
+- **Extended Wrenches:** the whole mod. It is a second wrench (cosmetic parts, augments and 70 swap recipes), and
+  Create's wrench is the one.
+- **Things and Misc second routes:** crushed magma (a second magma-cream route) and glue packaging (a second super-glue
+  route).
+- **storage's request:** `create:milling/compat/ae2/ender_pearl` is off, because ender dust is Garnished's crushed ender
+  pearl.
+
+Fold: Things and Misc's sprinkler head (copper ingot over dried kelp, used only by the sprinkler). The sprinkler now
+takes copper ingots in its place.
+
+Kept, each a different job:
+
+- **Chains:**
+  - The control chip is a sequenced assembly.
+  - The rose quartz sheet is a press step.
+  - Petrol's bevel cogwheel is a working block.
+  - The vertical gearboxes and the linked transmitter are placement forms, the same pattern as Create's own vertical
+    gearbox.
+- **Look-alikes:**
+  - Create's andesite, brass and copper doors slide and open for trains; the vanilla copper door swings.
+  - `create:rope` is the rope pulley's block, not an item.
+  - Oritech's steam engine makes FE; Create's makes rotation.
+  - Dragons Plus's dyes and dragon's breath are fluids; vanilla's are items.
+  - Both copycat bases are internal.
+  - Music discs are collectibles.
+  - The Things and Misc magnifying glass goes with the goggles (hook 2).
+
+Requests to other families:
+
+- **decor:**
+  - Merge Create Deco's andesite, brass and copper bars, and its industrial iron window and pane, into Create's.
+  - Check whether Create Deco's doors are swing doors (keep them) or repeat Create's sliding doors (merge them).
+  - Merge Bits 'n' Bobs' industrial iron and weathered iron encased shafts and cogwheels into Create Encased's, the
+    fuller family.
+  - Keep one fluid hatch (Dragons Plus's; cut DnDesires').
+  - Keep one cog crank and large cog crank (Gears n' Kinetics'; cut DnDesires').
+  - Check `dndecor:belt` against Create's belt.
+  - Chipped's pillar and small-brick copies of Create's palette blocks are hidden, with Create's as replaced_by.
+- **quark:**
+  - Hide Quark's andesite, calcite, diorite, granite, dripstone and tuff pillars, and its framed glass and pane, in
+    favour of Create's fuller palette.
+  - Cut `supplementaries:speedometer` if it is a second speed readout.
+- **late-tech and decor:** `celestech:wrench` and `chiselsandbits:wrench` should merge into `create:wrench` unless each
+  does a job Create's can't.
+- **materials:** zinc and andesite sheets rely on Almost Unified (ChemLib and Create Deco). Say so if the canonical
+  plate should be Create's instead.
+
+Design call 9: **Create: Mixed Casing goes.** Options were to keep it as decor or cut it. I recommend cutting it,
+because the same jobs are done by Encased's full wood set, and its two-material looks do not justify 153 blocks without
+logical completion. Applied: cut.
+- Integration (wave 3, materials' request): Create's chromatic compound, refined radiance, shadow steel and their casings (including Create Casing's) are kept as the survivors, made by Chromatic Return's mixer recipes. Carry this into the create-core generator.

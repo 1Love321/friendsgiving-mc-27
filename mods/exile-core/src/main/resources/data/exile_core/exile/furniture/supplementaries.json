@@ -1,10 +1,4 @@
 {
-  "supplementaries:item_shelf": {
-    "category": "shelf",
-    "value": 2,
-    "room": "any",
-    "act": 0
-  },
   "supplementaries:book_pile": {
     "category": "decor",
     "value": 1,
@@ -682,12 +676,6 @@
     "value": 2,
     "room": "any",
     "act": 4
-  },
-  "supplementaries:spider_head": {
-    "category": "trophy",
-    "value": 2,
-    "room": "any",
-    "act": 0
   },
   "supplementaries:stone_lamp": {
     "category": "lamp",

@@ -13,17 +13,19 @@ cataclysm,cataclysm:*obsidian*,"Obsidian bricks, polished obsidian, pillars, fen
 cataclysm,cataclysm:*end_stone*,"End stone pillar, polished and chiseled end stone",block,8,End stone (Act 8) at the Masonry table,exile:masonry_table,construction,55,keep,none,,
 cataclysm,cataclysm:*purpur*,"Purpur tiles, walls, pillars",block,8,purpur (Act 8) at the Masonry table,exile:masonry_table,construction,55,keep,none,,
 cataclysm,cataclysm:chorus_*,"Chorus wood (stem, planks, slab, stairs, fence, trapdoor)",block,8,chorus fruit (Act 8) at the Carpentry bench,exile:carpentry_bench,construction,55,keep,none,,"incomplete wood set (no door, sign, boat): logical completion gap for the decor family (#88)"
-cataclysm,cataclysm:stone_tiles,Stone Tiles,block,0,stone at the Masonry table,exile:masonry_table,construction,1,keep,none,,
-cataclysm,cataclysm:stone_tile_slab,Stone Tile Slab,block,0,stone at the Masonry table,exile:masonry_table,construction,1,keep,none,,
-cataclysm,cataclysm:stone_tile_stairs,Stone Tile Stairs,block,0,stone at the Masonry table,exile:masonry_table,construction,1,keep,none,,
-cataclysm,cataclysm:stone_tile_wall,Stone Tile Wall,block,0,stone at the Masonry table,exile:masonry_table,construction,1,keep,none,,
-cataclysm,cataclysm:stone_pillar,Stone Pillar,block,0,stone at the Masonry table,exile:masonry_table,construction,1,keep,none,,
-cataclysm,cataclysm:chiseled_stone_brick_pillar,Chiseled Stone Brick Pillar,block,0,stone at the Masonry table,exile:masonry_table,construction,1,keep,none,,
-cataclysm,cataclysm:polished_sandstone,Polished Sandstone,block,0,stone at the Masonry table,exile:masonry_table,construction,1,keep,none,,
+cataclysm,cataclysm:chiseled_stone_brick_pillar,Chiseled Stone Brick Pillar,block,0,stone at the Masonry table,exile:masonry_table,construction,1,keep,none,,no twin: Chipped has no stone-brick pillar
 cataclysm,cataclysm:prismarine_brick_*,Prismarine brick fence and wall,block,3,prismarine (Act 3) at the Masonry table,exile:masonry_table,construction,15,keep,none,,
 cataclysm,cataclysm:quartz_brick_wall,Quartz Brick Wall,block,4,Nether quartz (Act 4) at the Masonry table,exile:masonry_table,construction,22,keep,none,,
-cataclysm,cataclysm:blackstone_pillar,Blackstone Pillar,block,4,blackstone (Act 4) at the Masonry table,exile:masonry_table,construction,22,keep,none,,
 cataclysm,cataclysm:void_*,"Void stone, void lantern, void crystal, void-infused bricks",block,8,End structures (ruined citadel),exile:masonry_table,construction,55,keep,none,,
+cataclysm,cataclysm:blackstone_pillar,Blackstone Pillar,block,0,merged (wave 3),,,,merge,datapack,chipped:blackstone_pillar,"Chipped's pillar set (pillar, top, curly, fine, ornate); recipes off; block drops give the survivor"
+cataclysm,cataclysm:end_stone_pillar,End Stone Pillar,block,0,merged (wave 3),,,,merge,datapack,chipped:end_stone_pillar,Chipped's pillar set; recipes off; block drops give the survivor
+cataclysm,cataclysm:obsidian_pillar,Obsidian Pillar,block,0,merged (wave 3),,,,merge,datapack,chipped:obsidian_pillar,Chipped's pillar set; recipes off; block drops give the survivor
+cataclysm,cataclysm:stone_pillar,Stone Pillar,block,0,merged (wave 3),,,,merge,datapack,chipped:stone_pillar,Chipped's pillar set; recipes off; block drops give the survivor
+cataclysm,cataclysm:polished_sandstone,Polished Sandstone,block,0,merged (wave 3),,,,merge,datapack,chipped:polished_sandstone,Chipped's sandstone variants; structure-only here; recipes off; block drops give the survivor
+cataclysm,cataclysm:stone_tiles,Stone Tiles,block,0,merged (wave 3),,,,merge,datapack,supplementaries:stone_tile,same four-block set; Supplementaries' is in more recipes (bricks to tiles); recipes off; block drops give the survivor
+cataclysm,cataclysm:stone_tile_slab,Stone Tile Slab,block,0,merged (wave 3),,,,merge,datapack,supplementaries:stone_tile_slab,as above; recipes off; block drops give the survivor
+cataclysm,cataclysm:stone_tile_stairs,Stone Tile Stairs,block,0,merged (wave 3),,,,merge,datapack,supplementaries:stone_tile_stairs,as above; recipes off; block drops give the survivor
+cataclysm,cataclysm:stone_tile_wall,Stone Tile Wall,block,0,merged (wave 3),,,,merge,datapack,supplementaries:stone_tile_wall,as above; recipes off; block drops give the survivor
 cataclysm,cataclysm:altar_of_abyss,Altar of Abyss,block,5,found in its boss structure only,,,,hide,datapack,,"structure piece: altar, seal or trap; no recipe offered"
 cataclysm,cataclysm:altar_of_amethyst,Altar of Amethyst,block,5,found in its boss structure only,,,,hide,datapack,,"structure piece: altar, seal or trap; no recipe offered"
 cataclysm,cataclysm:altar_of_fire,Altar of Fire,block,5,found in its boss structure only,,,,hide,datapack,,"structure piece: altar, seal or trap; no recipe offered"
@@ -125,9 +127,7 @@ cataclysm,cataclysm:void_shard,Void Shard,item,8,Ender Golem and Ender Guardian 
 cataclysm,cataclysm:void_jaw,Void Jaw,item,8,Endermaptera drop,,,,keep,none,,Void Scatter Arrow
 cataclysm,cataclysm:void_scatter_arrow,Void Scatter Arrow,item,8,Void Jaw and spectral arrows,,,,keep,none,,"ammunition, not a weapon"
 cataclysm,cataclysm:chitin_claw,Chitin Claw,item,6,Clawdian drop,,,,keep,none,,
-cataclysm,cataclysm:coral_chunk,Coral Chunk,item,6,Coralssus drop,,,,keep,none,,Leviathan's summon
-cataclysm,cataclysm:crystallized_coral,Crystallized Coral,item,6,Coral Golem fragments,,,,keep,none,,Leviathan's summon
-cataclysm,cataclysm:crystallized_coral_fragments,Crystallized Coral Fragments,item,6,Coral Golem drop,,,,keep,none,,
+cataclysm,cataclysm:coral_chunk,Coral Chunk,item,6,Coralssus drop; Coral Golem 1 in 4,,,,keep,none,,Leviathan's summon (the one coral route)
 cataclysm,cataclysm:dying_ember,Dying Ember,item,5,Ignited Berserker drop (Nether),,,,keep,none,,four make Burning Ashes
 cataclysm,cataclysm:burning_ashes,Burning Ashes,item,5,four Dying Embers,,,,keep,none,,Ignis's summon at the Altar of Fire
 cataclysm,cataclysm:koboleton_bone,Koboleton Bone,item,1,"Koboleton drop (savanna, desert, badlands)",,,,keep,none,,bone meal
@@ -150,6 +150,8 @@ cataclysm,cataclysm:amethyst_crab_meat,Amethyst Crab Meat,item,2,Amethyst Crab (
 cataclysm,cataclysm:blessed_amethyst_crab_meat,Blessed Amethyst Crab Meat,item,2,crab meat blessed at the Altar of Amethyst,,,,keep,none,,food
 cataclysm,cataclysm:amethyst_crab_shell,Amethyst Crab Shell,item,2,Amethyst Crab drop,,,,keep,none,,its armor recipe is cut; no Tinkers material (gear: amethyst bronze covers it); an alchemy ingredient
 cataclysm,cataclysm:lionfish,Lionfish,item,3,Lionfish (warm ocean),,,,keep,none,,fish: food and fishing families
+cataclysm,cataclysm:crystallized_coral,Crystallized Coral,item,6,merged (wave 3),,,,merge,datapack,cataclysm:coral_chunk,its 4-fragment recipe now makes a Coral Chunk; old Crystallized Coral converts 1:1
+cataclysm,cataclysm:crystallized_coral_fragments,Crystallized Coral Fragments,item,6,merged (wave 3),,,,merge,datapack,cataclysm:coral_chunk,Coral Golem now drops a Coral Chunk 1 time in 4 (looting raises it); old fragments: 4 make a chunk
 cataclysm,cataclysm:belt_of_beginner,Belt of Beginner,item,1,iron and leather at the Loom,exile:loom,tailoring,5,recipe,datapack,,accessory in a Curios slot (allowed by the gear rule); Exile Core counts it against the act's slot limit (#19)
 cataclysm,cataclysm:sticky_gloves,Sticky Gloves,item,1,"leather, hide, slime, string at the Loom",exile:loom,tailoring,5,keep,none,,accessory in a Curios slot (allowed by the gear rule); Exile Core counts it against the act's slot limit (#19)
 cataclysm,cataclysm:blazing_grips,Blazing Grips,item,6,Ignitium at the Forge,,,,keep,none,,accessory in a Curios slot (allowed by the gear rule); Exile Core counts it against the act's slot limit (#19)

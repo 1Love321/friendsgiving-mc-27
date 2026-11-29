@@ -5213,7 +5213,7 @@
     {
       "id": "minecraft:loom",
       "act": 0,
-      "change": "keep",
+      "change": "hook",
       "skill": "tailoring",
       "level": 1,
       "station": "exile:loom"

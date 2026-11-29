@@ -250,7 +250,8 @@ R("bundle", "Bundle", "item", 1, "Experimental in 1.21.1: no recipe in the game"
 R("bookshelf", "Bookshelf", "block", 0, "Planks and books", CARP, "construction")
 R("chiseled_bookshelf", "Chiseled Bookshelf", "block", 0, "Planks and slabs", CARP, "construction")
 R("lectern", "Lectern", "block", 0, "Slabs and a bookshelf", CARP, "construction")
-R("loom", "Loom", "block", 0, "Planks and string; banner patterns", LOOM, "tailoring", notes="exile:loom is the Tailoring station (#20); the vanilla loom does patterns")
+R("loom", "Loom", "block", 0, "Planks and string; banner patterns", LOOM, "tailoring", change="hook", mech="core-hook", rep="exile:loom (#20)",
+  notes="Wave 3: two looms for one job; banner patterns fold into the exile:loom station, then the vanilla loom is hidden")
 R("cartography_table", "Cartography Table", "block", 0, "Paper and planks", SURV, "exploration", change="hook", mech="core-hook",
   rep="exile:survey_desk and the Ledger map (#51)")
 R("fletching_table", "Fletching Table", "block", 0, "Flint and planks; the fletcher's work block", CARP, "construction")
@@ -567,6 +568,7 @@ MECH = [
  ("totem", 2, "Cheats death once", "keep", "none", "", "Stays (twilight's question); the charms of life were cut for it"),
  ("wither_summon", 6, "Soul sand and three wither skulls", "hook", "core-hook", "Exile Core: the summoning frame also needs Ignitium (Ignis, Act 6)", "Bosses family's request: Act 6 hands on to Act 7; issue to open"),
  ("beacon_effects", 7, "Beacon pyramids", "keep", "none", "", ""),
+ ("food_cooking_routes", 0, "Furnace, smoker and campfire all cook the same raw foods", "hook", "core-hook", "the exile:kitchen food table (food family)", "Wave 3: one way per job per act; when the kitchen lands, the furnace food recipes go, the campfire stays the camp route and the smoker is the kitchen's oven"),
  ("sleep", 0, "Sleeping skips the night", "keep", "none", "", "Fatigue folds into the home multiplier (#16)"),
  ("villages", 0, "Generated villages", "worldgen", "datapack", "", "Commons-ready pools (#44): world generation's"),
  ("iron_golem_farms", "-", "Villagers summon golems", "hook", "core-hook", "Commons guards only (#25)", ""),

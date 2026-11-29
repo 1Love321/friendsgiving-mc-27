@@ -62,7 +62,7 @@ swap("cataclysm:storm_eye", {"minecraft:diamond": T("c:ingots/cobalt")})        
 swap("cataclysm:mech_eye", {"minecraft:iron_ingot": {"item": "minecraft:echo_shard"}})                                     # Harbinger, Act 7
 swap("cataclysm:abyss_eye", {"minecraft:crying_obsidian": {"item": "cataclysm:witherite_ingot"}})                          # Leviathan, Act 8
 # flame_eye (Ignis, Act 6: blaze, netherite scrap, soul sand = Act 5 materials) and void_eye (End blocks) already fit
-for rid in ("cataclysm:abyssal_sacrifice", "cataclysm:abyssal_sacrifice2"):                                                # Leviathan's summon, Act 8
+for rid in ("cataclysm:abyssal_sacrifice2",):                                                # Leviathan's summon, Act 8
     swap(rid, {"cataclysm:athame": {"item": "cataclysm:lacrima"}, "minecraft:emerald_block": T("c:ingots/platinum"),
                "minecraft:diamond_block": T("c:storage_blocks/diamond"), "minecraft:iron_block": {"item": "cataclysm:witherite_ingot"},
                "minecraft:gold_block": T("c:storage_blocks/gold"), "minecraft:amethyst_block": {"item": "minecraft:amethyst_block"}})
@@ -80,6 +80,18 @@ for rid in ter: off(rid)
 # ---- Incendium: elytra upgrade (elytra is cut; wings are Exile Tinkers)
 off("incendium:upgrade_elytra")
 
+# ---- Wave 3 consolidation
+# merged decor: the recipes that make the losers (block drops give the survivor: gen_loot DECOR_MERGE)
+for rid, r in sorted(cata.items()):
+    if (result_id(r) or "") in g.DECOR_MERGE:
+        off(rid)
+# coral fold: one route to the Leviathan's summon (Coral Chunk); Crystallized Coral and its fragments merge into it
+off("cataclysm:abyssal_sacrifice")
+new("cataclysm:crystallized_coral", {"type": "minecraft:crafting_shaped", "category": "misc", "pattern": ["##", "##"],
+    "key": {"#": {"item": "cataclysm:crystallized_coral_fragments"}}, "result": {"id": "cataclysm:coral_chunk", "count": 1}})
+new("cataclysm:coral_chunk_from_crystallized_coral", {"type": "minecraft:crafting_shapeless", "category": "misc",
+    "ingredients": [{"item": "cataclysm:crystallized_coral"}], "result": {"id": "cataclysm:coral_chunk", "count": 1}})
+
 # ---- Cataclysm structures into the act rings (docs/worldgen.md "The world in rings"; review in families/bosses.md)
 BT = "cataclysm/tags/worldgen/biome/has_structure/"
 def btag(name, values):
@@ -89,7 +101,7 @@ def btag(name, values):
 btag("cursed_pyramid_biomes", ["terralith:ancient_sands", "terralith:desert_spires", "terralith:desert_canyon", "terralith:gravel_desert"])
 # Maledictus: snowy plains already sits in the Hardlands ring; add the Hardlands snow biomes
 btag("frosted_prison_biomes", ["minecraft:snowy_plains", "terralith:wintry_lowlands", "terralith:snowy_shield"])
-# Harbinger: the Reaches ring (Act 7), not every cave in the world
+# Harbinger: the Outlands ring (Act 7), not every cave in the world
 btag("ancient_factory_biomes", ["terralith:volcanic_crater", "terralith:volcanic_peaks", "terralith:caldera", "terralith:yellowstone",
                                 "terralith:haze_mountain", "terralith:glacial_chasm", "terralith:amethyst_canyon", "terralith:cloud_forest"])
 # Ignis and the Monstrosity: Incendium's Nether keeps the vanilla biomes; add its own fire biomes

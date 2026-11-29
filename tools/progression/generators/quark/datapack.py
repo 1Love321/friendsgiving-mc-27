@@ -62,3 +62,18 @@ w('supplementaries/recipe/blackboard.json', bb)
 for c in ('potato','carrot','beetroot'):
     for sfx in ('', 'uncompress'):
         w(f'quark/recipe/building/crafting/compressed/{c}_crate{sfx}.json', OFF)
+# --- wave 3: consolidation ---
+# Pillars merged into Create's palette, mud pieces into Chipped, vertical planks (vanilla woods) into Chipped.
+W3=[f'quark/recipe/building/crafting/stonevariants/{s}_pillar.json' for s in ('andesite','calcite','diorite','granite','dripstone')]
+W3+=[f'quark/recipe/building/stonecutting/stonevariants/{s}_pillar_stonecutter.json' for s in ('andesite','calcite','diorite','granite','dripstone')]
+W3+=['quark/recipe/building/crafting/mud_pillar.json','quark/recipe/building/stonecutting/mud_pillar_stonecutter.json',
+     'quark/recipe/building/crafting/carved_mud_bricks.json','quark/recipe/building/stonecutting/carved_mud_bricks_stonecutter.json']
+for wd in ('oak','spruce','birch','jungle','acacia','dark_oak','mangrove','cherry','bamboo','crimson','warped'):
+    W3+=[f'quark/recipe/building/crafting/vertplanks/vertical_{wd}_planks.json', f'quark/recipe/building/crafting/vertplanks/vertical_{wd}_planks_revert.json']
+for rid in W3: w(rid, OFF)
+# Quark's tuff duplicates merge into vanilla's: the two vertical-slab stonecutting recipes take vanilla polished tuff.
+QR=json.load(open('/home/user/content-index/Quark-4.1-489.json'))['recipes']
+for rid in ('quark:building/stonecutting/vertslabs/polished_tuff_vertical_slab_stonecutter',
+            'quark:building/stonecutting/stonevariants/tuff_brick_vertical_slab_polished_stonecutting'):
+    r=copy.deepcopy(QR[rid]); r['ingredient']={"item":"minecraft:polished_tuff"}
+    w('quark/recipe/'+rid.split(':',1)[1]+'.json', r)

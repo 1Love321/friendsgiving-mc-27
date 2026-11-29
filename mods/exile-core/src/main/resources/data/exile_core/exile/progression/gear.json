@@ -65,7 +65,7 @@
     {
       "id": "apotheosis:ender_lead",
       "act": 8,
-      "change": "keep"
+      "change": "merge"
     },
     {
       "id": "apotheosis:frontier_spawner_upgrade_rune",
@@ -2043,11 +2043,8 @@
     },
     {
       "id": "parcool:hook",
-      "act": 1,
-      "change": "keep",
-      "skill": "agility",
-      "level": 5,
-      "station": "exile:workbench"
+      "act": -1,
+      "change": "cut"
     },
     {
       "id": "parcool:iron_zipline_hook",
@@ -2064,11 +2061,8 @@
     },
     {
       "id": "parcool:traceur_boots",
-      "act": 1,
-      "change": "keep",
-      "skill": "tailoring",
-      "level": 5,
-      "station": "exile:loom"
+      "act": -1,
+      "change": "cut"
     },
     {
       "id": "parcool:traceur_gloves",
@@ -3153,7 +3147,7 @@
     {
       "id": "tconstruct:copper_nugget",
       "act": 0,
-      "change": "keep"
+      "change": "merge"
     },
     {
       "id": "tconstruct:copper_platform",
@@ -3165,11 +3159,8 @@
     },
     {
       "id": "tconstruct:crafting_station",
-      "act": 0,
-      "change": "keep",
-      "skill": "construction",
-      "level": 1,
-      "station": "exile:workbench"
+      "act": -1,
+      "change": "cut"
     },
     {
       "id": "tconstruct:creative_slot",
@@ -3777,7 +3768,7 @@
     {
       "id": "tconstruct:gold_bars",
       "act": 2,
-      "change": "keep"
+      "change": "merge"
     },
     {
       "id": "tconstruct:gold_frame",
@@ -4053,12 +4044,12 @@
     {
       "id": "tconstruct:honey_bucket",
       "act": 0,
-      "change": "keep"
+      "change": "merge"
     },
     {
       "id": "tconstruct:honey_fluid",
       "act": 0,
-      "change": "keep"
+      "change": "merge"
     },
     {
       "id": "tconstruct:husk_head",
@@ -5191,20 +5182,17 @@
     {
       "id": "tconstruct:mud_bricks",
       "act": 0,
-      "change": "keep",
-      "skill": "construction",
-      "level": 1,
-      "station": "exile:masonry_table"
+      "change": "merge"
     },
     {
       "id": "tconstruct:mud_bricks_slab",
-      "act": 1,
-      "change": "keep"
+      "act": 0,
+      "change": "merge"
     },
     {
       "id": "tconstruct:mud_bricks_stairs",
-      "act": 1,
-      "change": "keep"
+      "act": 0,
+      "change": "merge"
     },
     {
       "id": "tconstruct:mushroom_stew_bucket",
@@ -6892,34 +6880,22 @@
     {
       "id": "tconstruct:steel_block",
       "act": 4,
-      "change": "keep",
-      "skill": "smithing",
-      "level": 22,
-      "station": "tconstruct:foundry_controller"
+      "change": "merge"
     },
     {
       "id": "tconstruct:steel_cluster",
-      "act": 4,
-      "change": "keep",
-      "skill": "smithing",
-      "level": 22,
-      "station": "tconstruct:foundry_controller"
+      "act": 8,
+      "change": "keep"
     },
     {
       "id": "tconstruct:steel_ingot",
       "act": 4,
-      "change": "keep",
-      "skill": "smithing",
-      "level": 22,
-      "station": "tconstruct:foundry_controller"
+      "change": "merge"
     },
     {
       "id": "tconstruct:steel_nugget",
       "act": 4,
-      "change": "keep",
-      "skill": "smithing",
-      "level": 22,
-      "station": "tconstruct:foundry_controller"
+      "change": "merge"
     },
     {
       "id": "tconstruct:steel_shard",

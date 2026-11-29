@@ -527,7 +527,7 @@
     {
       "id": "celestech:foundry_core",
       "act": 9,
-      "change": "gate",
+      "change": "keep",
       "skill": "engineering",
       "level": 65
     },
@@ -1813,7 +1813,7 @@
     {
       "id": "celestech:iridium_plate",
       "act": 9,
-      "change": "gate",
+      "change": "keep",
       "skill": "engineering",
       "level": 65
     },
@@ -2430,10 +2430,8 @@
     },
     {
       "id": "celestech:security_chip",
-      "act": 9,
-      "change": "gate",
-      "skill": "engineering",
-      "level": 65
+      "act": -1,
+      "change": "cut"
     },
     {
       "id": "celestech:security_console",
@@ -2444,10 +2442,8 @@
     },
     {
       "id": "celestech:security_core",
-      "act": 9,
-      "change": "gate",
-      "skill": "engineering",
-      "level": 65
+      "act": -1,
+      "change": "cut"
     },
     {
       "id": "celestech:silicon",
@@ -2733,7 +2729,7 @@
     {
       "id": "celestech:superconductor",
       "act": 9,
-      "change": "gate",
+      "change": "keep",
       "skill": "engineering",
       "level": 65
     },
@@ -2901,10 +2897,7 @@
     {
       "id": "celestech:wrench",
       "act": 8,
-      "change": "gate",
-      "skill": "engineering",
-      "level": 55,
-      "station": "exile:engineering_bench"
+      "change": "merge"
     },
     {
       "id": "celestech:yield_chip_1",
@@ -4104,42 +4097,27 @@
     {
       "id": "oritech:biomass",
       "act": 7,
-      "change": "gate",
-      "skill": "engineering",
-      "level": 46,
-      "station": "exile:engineering_bench"
+      "change": "merge"
     },
     {
       "id": "oritech:biomass_block",
-      "act": 7,
-      "change": "gate",
-      "skill": "engineering",
-      "level": 46,
-      "station": "exile:engineering_bench"
+      "act": -1,
+      "change": "cut"
     },
     {
       "id": "oritech:biosteel_block",
       "act": 7,
-      "change": "gate",
-      "skill": "engineering",
-      "level": 46,
-      "station": "exile:engineering_bench"
+      "change": "merge"
     },
     {
       "id": "oritech:biosteel_dust",
       "act": 7,
-      "change": "gate",
-      "skill": "engineering",
-      "level": 46,
-      "station": "exile:engineering_bench"
+      "change": "merge"
     },
     {
       "id": "oritech:biosteel_ingot",
       "act": 7,
-      "change": "gate",
-      "skill": "engineering",
-      "level": 46,
-      "station": "exile:engineering_bench"
+      "change": "merge"
     },
     {
       "id": "oritech:black_hole_block",
@@ -4237,18 +4215,12 @@
     {
       "id": "oritech:ceiling_light",
       "act": 7,
-      "change": "gate",
-      "skill": "engineering",
-      "level": 46,
-      "station": "exile:engineering_bench"
+      "change": "merge"
     },
     {
       "id": "oritech:ceiling_light_hanging",
       "act": 7,
-      "change": "gate",
-      "skill": "engineering",
-      "level": 46,
-      "station": "exile:engineering_bench"
+      "change": "merge"
     },
     {
       "id": "oritech:centrifuge_block",
@@ -5213,8 +5185,8 @@
     },
     {
       "id": "oritech:packed_wheat",
-      "act": 1,
-      "change": "keep"
+      "act": -1,
+      "change": "cut"
     },
     {
       "id": "oritech:particle_collector_block",
@@ -5831,10 +5803,8 @@
     },
     {
       "id": "oritech:small_uranium_dust",
-      "act": 8,
-      "change": "gate",
-      "skill": "engineering",
-      "level": 55
+      "act": -1,
+      "change": "cut"
     },
     {
       "id": "oritech:small_uranium_pellet",
@@ -5846,10 +5816,7 @@
     {
       "id": "oritech:solid_biofuel",
       "act": 7,
-      "change": "gate",
-      "skill": "engineering",
-      "level": 46,
-      "station": "exile:engineering_bench"
+      "change": "merge"
     },
     {
       "id": "oritech:spawner_cage_block",
@@ -5863,19 +5830,13 @@
     },
     {
       "id": "oritech:steam_boiler_addon",
-      "act": 7,
-      "change": "gate",
-      "skill": "engineering",
-      "level": 46,
-      "station": "exile:engineering_bench"
+      "act": -1,
+      "change": "cut"
     },
     {
       "id": "oritech:steam_engine_block",
-      "act": 7,
-      "change": "gate",
-      "skill": "engineering",
-      "level": 46,
-      "station": "exile:engineering_bench"
+      "act": -1,
+      "change": "cut"
     },
     {
       "id": "oritech:steel_block",
@@ -5984,19 +5945,13 @@
     },
     {
       "id": "oritech:still_molten_biosteel_block",
-      "act": 7,
-      "change": "keep",
-      "skill": "engineering",
-      "level": 46,
-      "station": "oritech:refinery_block"
+      "act": -1,
+      "change": "cut"
     },
     {
       "id": "oritech:still_molten_biosteel_bucket",
-      "act": 7,
-      "change": "keep",
-      "skill": "engineering",
-      "level": 46,
-      "station": "oritech:refinery_block"
+      "act": -1,
+      "change": "cut"
     },
     {
       "id": "oritech:still_molten_duratium_block",
@@ -6137,7 +6092,7 @@
     {
       "id": "oritech:still_sulfuric_acid_block",
       "act": 7,
-      "change": "keep",
+      "change": "hook",
       "skill": "engineering",
       "level": 46,
       "station": "oritech:refinery_block"
@@ -6145,7 +6100,7 @@
     {
       "id": "oritech:still_sulfuric_acid_bucket",
       "act": 7,
-      "change": "keep",
+      "change": "hook",
       "skill": "engineering",
       "level": 46,
       "station": "oritech:refinery_block"
@@ -6320,11 +6275,8 @@
     },
     {
       "id": "oritech:wrench",
-      "act": 7,
-      "change": "gate",
-      "skill": "engineering",
-      "level": 46,
-      "station": "exile:engineering_bench"
+      "act": -1,
+      "change": "cut"
     },
     {
       "id": "rocketnautics:booster_thruster",

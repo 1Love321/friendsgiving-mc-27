@@ -22,12 +22,12 @@ one of the mod's 1115 item and block ids covered).
 | 0 | 1 | Nothing in the dimension. Overworld-craftable TF pieces: drying racks and banisters for every vanilla wood, hollow logs, TF stone decor, jerky | none | The drying rack (Act 0 camp station) |
 | 4 | 22-30 | Portal; TF surface (hollow hills, hedge maze, quest grove, camps, ruins); **Naga**; **Lich** | Portal: Foundry Keeper slain (`twilightforest:exile/keeper_slain`), and a **Scorchsteel ingot** tossed into the flower-ringed pool (was diamond, which is Act 6) | Ironwood and steeleaf (Tinkers materials); naga scale; exanimate essence |
 | 5 | 30-38 | Swamp: Labyrinth, **Minoshroom**; fire swamp: **Hydra**; dark forest: Knight Stronghold, **Knight Phantoms** | Lich (TF) for swamp and dark forest; the stroganoff for the fire swamp | Knightmetal (Tinkers), fiery (Tinkers, cast at Blazing heat from Hydra blood) |
-| 6 | 38-46 | Dark forest centre: Dark Tower, **Ur-Ghast**; snowy forest: **Alpha Yeti**; glacier: Aurora Palace, **Snow Queen** | TF chain **plus the Warden slain** (`exile/warden_slain`) | Carminite; arctic and alpha yeti fur (fur lining, asked of gear) |
+| 6 | 38-46 | Dark forest centre: Dark Tower, **Ur-Ghast**; snowy forest: **Alpha Yeti**; glacier: Aurora Palace, **Snow Queen** | TF chain **plus the Warden slain** (`exile/warden_slain`) | Carminite (arctic and alpha yeti fur cut in wave 3: yetis drop leather) |
 | 7 | 46-55 | Highlands (troll caves, Lamp of Cinders), thornlands, final plateau, final castle; giants | Hydra, Ur-Ghast and Snow Queen (TF) **plus the Wither slain or a Nether Star held** (`exile/wither_slain`) | Giant blocks, uberous soil, magic beans; the end of TF's ladder (4.8 has no final boss) |
 
 Bosses: Naga 26, Lich 30, Minoshroom 32, Hydra 36, Knight Phantoms 36, Alpha Yeti 40, Ur-Ghast 42, Snow Queen 46.
 
-## What the data pack changes (`datapacks/exile-progression/data/twilightforest/`, 139 files)
+## What the data pack changes (`datapacks/exile-progression/data/twilightforest/`, 244 files after wave 3)
 
 - **Portal and locks.** `tags/item/portal/activator.json` (replace: Scorchsteel). `advancement/exile/`: `keeper_slain`, `warden_slain`,
   `wither_slain`, and five composite gates (`gate_act6_lich`, `gate_act6_knights`, `gate_act6_yeti`, `gate_act7_merge`,
@@ -64,7 +64,7 @@ dial, candelabra); `exile/skill_xp/twilightforest.json` (Mining: liveroot, deadr
 
 | Cut | Replaced by |
 | --- | --- |
-| All TF gear: ironwood, steeleaf, knightmetal, fiery, arctic, yeti, phantom, naga armor and tools; ice, ender, triple and seeker bows; ice and glass swords; giant sword and pickaxe; mazebreaker; minotaur axes; block and chain; knightmetal shield and ring; cube of annihilation | Tinkers (ironwood, steeleaf, knightmetal, fiery materials; fur lining modifier asked of gear) |
+| All TF gear: ironwood, steeleaf, knightmetal, fiery, arctic, yeti, phantom, naga armor and tools; ice, ender, triple and seeker bows; ice and glass swords; giant sword and pickaxe; mazebreaker; minotaur axes; block and chain; knightmetal shield and ring; cube of annihilation | Tinkers (ironwood, steeleaf, knightmetal, fiery materials; naga scale stays as a trim material) |
 | The four Lich scepters | Iron's Spells (Magic Missile, Blood Siphon, Raise Dead, Fortify) |
 | Charms of keeping, keepsake caskets | `gravestone:gravestone` |
 | Charms of life | `minecraft:totem_of_undying` (design call) |
@@ -137,7 +137,7 @@ gaps:
   I disabled `relinquish_keepsakes`, because it uncrafts the cut casket. I also disabled the traveller's vest `arrow_magnetism_modifier`, because it needs the cut ore magnet;
   that one modifier is lost.
 - **Quark (one hollow log per vanilla wood).** TF's ten vanilla-wood hollow logs are now `hide` (replaced by `quark:hollow_*`), and their
-  stonecutting recipes are removed. TF structures still place them. TF-wood hollow logs stay as TF's.
+  stonecutting recipes are removed. TF structures still place them. TF-wood hollow logs stay as TF's. (Wave 3: the recipes now cut the vanilla log into Quark's hollow log instead of being off; see below.)
 - **Materials (wrought iron).** `twilightforest:wrought_iron_bar` stays its own item. A new Act 5 recipe,
   `twilightforest:exile/wrought_iron_bar` (2 `#c:ingots/iron` + `#c:nuggets/cobalt` makes 2), means the candelabra and the wrought
   iron fence can be made. Both are now Act 5.
@@ -150,11 +150,45 @@ gaps:
 - **Generators.** Saved in `tools/progression/generators/twilight/`: `gen_ledger.py`, `gen_loot.py`, `gen_recipes.py` and `gen_data.py`, with TF's
   upstream restriction and stalactite JSON in `upstream/`.
 
+## Wave 3: consolidation (29 Nov 2026)
+
+`consolidate/twilight.md` went from 31 lookalikes and 4 chains to 6 and 3, and every remaining line is explained below.
+Counts: **48 merges** (31 TF mangrove ids, the 14 chests and trapped chests of the other seven woods, 3 maze slime items), **4 cuts** (arctic fur,
+arctic fur block, alpha yeti fur, tannin), **1 fold** (tannin into treated leather) and **1 hide** (stronghold shield). 32 more recipes are off (123 in all),
+13 are rewritten (the 11 hollow-log stonecutting recipes, treated leather, water walk), and 47 more loot tables are overridden (88 in all, 44 of them block drops).
+The data pack now holds 244 files.
+
+- **TF mangrove into vanilla mangrove (vanilla's request).** These are the log, wood, stripped log and wood, planks, stairs, slab, fence, gate, door, trapdoor,
+  plate, button, the four signs, leaves, sapling (to the propagule), potted sapling, root (to `mangrove_roots`), boat, chest boat, chest and trapped chest.
+  The banister and drying rack go to TF's own `vangrove_*`, and the four hollow logs to `quark:hollow_mangrove_log`. They have the same name and do the same job,
+  so vanilla wins. TF's swamp trees still generate with the TF look, but every block drops the vanilla id. All `wood/mangrove_*` recipes and both boats are off.
+- **Chests.** All 16 TF chests and trapped chests merge into `minecraft:chest` and `minecraft:trapped_chest`, the same ruling as Quark's
+  variant chests. The 16 recipes are off and the blocks drop the vanilla chest. TF chest boats take `#c:chests/wooden`, so they still craft.
+- **Maze slime into slime.** `maze_slime_ball` merges into `minecraft:slime_ball` (it was already `#c:slime_balls`), `maze_slime_block` into
+  `minecraft:slime_block`, and `gelatinous_maze_slime_drop` into `gelatinous_slime_drop`. These recipes are off: the block, the drying, and three alternate routes to vanilla items
+  (lead, sticky piston, magma cream). Maze slimes drop slime balls, and the water walk modifier takes `#c:slime_balls`.
+- **Arctic fur and naga scale (gear's ask).** Arctic fur, its block and alpha yeti fur are **cut**. They fed only the cut armor, and the
+  pack has no cold system that a fur lining would serve. Yetis and winter wolves drop leather, the Alpha Yeti 6 leather plus extra per player, and a placed
+  fur block drops white wool. Naga scale is **kept** as a modifier input: it is a trim material (`#minecraft:trim_materials`), and Tinkers armor takes
+  trims through `tconstruct:armor_trim_modifier`. Gear's hook 3 needs no new modifier from Twilight.
+- **Chain folds.** Tannin is cut. Its ingredients (a water bottle, a twilight oak sapling, a root strand and twilight oak leaves) go straight into treated leather
+  with `#c:leathers`, and it is gone from camp loot. Treated leather to tanned leather stays, because drying is a new verb. The magic map focus to magic map
+  and maze map to ore map chains stay as hooks: they are cut whole when the Ledger's drawn map lands (Exile Core #19).
+- **Vanilla's ask: `stronghold_shield`.** It is not a shield. It is the Knight Stronghold's unbreakable wall cover: it has no recipe and drops nothing.
+  It is now hidden, with nothing to merge into the Tinkers shield.
+- **Boot test (hollow logs).** Every Compat uses `stonecutting/birch_log/hollow_birch_log` as a template, so the ten vanilla-wood
+  hollow-log stonecutting recipes are no longer `neoforge:false`. Each now cuts the vanilla log into the right `quark:hollow_*`, with vangrove going to
+  `quark:hollow_mangrove_log`. TF mangrove's own hollow-log recipe does the same.
+- **Kept: different job, or a different thing.** The banner patterns and music discs are each a different pattern or song. The brazier is a structure-only block in the final castle;
+  Iron's is the craftable one (magic). TF's smoker is a swamp particle vent and the encased smoker's part, not a cooking block. TF's iron ladder is the one
+  iron ladder: Quark's is cut, and `createdeco:iron_ladder` is a request to decor. The firefly jar is TF's (magic merged Iron's into it).
+- **Risk for the boot test.** If Every Compat also uses `wood/twilight_oak_chest` as a template, its generated woods lose their chest
+  recipes. That is the intended result (one chest), but watch the log for template errors.
+
 ## Requests to other families
 
 - **gear:** (a) keep `tconstruct:ironwood`, `steeleaf`, `knightmetal` and `fiery` as the Tinkers carriers of the TF metals, at Acts 4, 4, 5 and 5;
-  (b) a fur lining armor modifier from `twilightforest:arctic_fur`, and a stronger one from `alpha_yeti_fur`; (c) a scale modifier
-  or plating from `twilightforest:naga_scale`; (d) TF's enchantments (fire_react, chill_aura, renewal, destruction) with
+  (b, c) withdrawn in wave 3: arctic and alpha yeti fur are cut, and naga scale stays only as a trim material; (d) TF's enchantments (fire_react, chill_aura, renewal, destruction) with
   Apothic Enchanting; (e) check whether `mystic_crown` gives armor; (f) Tinkers' own ender-geode knightmetal (Act 8) is a second knightmetal source.
   Cut it, or accept it as late knightmetal.
 - **magic:** done in wave 2: the Lich's loot pulls `irons_spellbooks:entities/lich_scrolls`. The peacock feather fan and the traveller's gear may
@@ -168,8 +202,12 @@ gaps:
   meat.
 - **vanilla:** add `#twilightforest:dark_logs` to `minecraft:logs_that_burn` (darkwood is the only TF wood missing). Is the totem of
   undying staying? The charms of life were cut in its favour.
-- **quark:** TF's iron ladder and Quark's iron ladder do the same job, so keep one.
+- **quark:** done: Quark's iron ladder is cut into TF's.
 - **food:** check whether jerky needs salt (TF's drying recipes use meat alone). Decide the uberous soil's place in the soil model.
+- **decor (wave 3):** merge `createdeco:iron_ladder` into `twilightforest:iron_ladder` (Act 1, iron bars and nuggets), or tell twilight to merge
+  the other way. Every Compat's TF module may also generate TF-style chests for other woods. If it does, hide them into `minecraft:chest`.
+- **gear (wave 3):** settled. Arctic fur and alpha yeti fur are cut and naga scale is a trim material, so no fur lining or plating modifier is needed. Your Tinkers recycling
+  for TF arctic and yeti armor stays off.
 - **Exile Core alchemy:** ingredient rows for TF reagents: torchberries, stingberry, duskberry, blightberry, mushgloom,
   liveroot, fiery blood and tears, borer essence, exanimate essence, raven feather, firefly, moonworm.
 
@@ -190,6 +228,11 @@ gaps:
    totem, the charm of life is the better-themed one to keep.
 6. **Hollow hill ore stalactites.** Options: remove them all, under a strict one ore table; keep them as finite structure treasure.
    **Applied: kept, without diamond and emerald.** They are TF's signature and finite.
+7. **TF mangrove (wave 3).** Options: merge it into vanilla mangrove; keep it as an eighth TF look, renamed "Twilight Mangrove". TF's planks look
+   different from vanilla's, but the name is the same and so is the job. **Applied: merged.** The TF look survives on the trees in the world. To undo it, drop the mangrove
+   rows in `gen_ledger.py` and the `wood/mangrove_` match in `gen_recipes.py`.
+8. **Arctic fur (wave 3).** Options: cut; keep it for a fur lining modifier. With no cold system, the lining would have no job. **Applied: cut**, and the yetis drop
+   leather. If a temperature system ever joins the pack, restore the fur as the lining input.
 
 Unverified: whether the questing ram places its reward-block table as blocks (if it does, the coin entries do nothing);
 what the pocket watch and mystic crown do; and whether Every Compat's TF module covers every mod listed above. None of the files

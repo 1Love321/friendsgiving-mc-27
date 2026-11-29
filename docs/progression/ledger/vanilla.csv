@@ -384,7 +384,7 @@ minecraft,minecraft:bundle,Bundle,item,1,Experimental in 1.21.1: no recipe in th
 minecraft,minecraft:bookshelf,Bookshelf,block,0,Planks and books,exile:carpentry_bench,construction,1,keep,none,,
 minecraft,minecraft:chiseled_bookshelf,Chiseled Bookshelf,block,0,Planks and slabs,exile:carpentry_bench,construction,1,keep,none,,
 minecraft,minecraft:lectern,Lectern,block,0,Slabs and a bookshelf,exile:carpentry_bench,construction,1,keep,none,,
-minecraft,minecraft:loom,Loom,block,0,Planks and string; banner patterns,exile:loom,tailoring,1,keep,none,,exile:loom is the Tailoring station (#20); the vanilla loom does patterns
+minecraft,minecraft:loom,Loom,block,0,Planks and string; banner patterns,exile:loom,tailoring,1,hook,core-hook,exile:loom (#20),"Wave 3: two looms for one job; banner patterns fold into the exile:loom station, then the vanilla loom is hidden"
 minecraft,minecraft:cartography_table,Cartography Table,block,0,Paper and planks,exile:survey_desk,exploration,1,hook,core-hook,exile:survey_desk and the Ledger map (#51),
 minecraft,minecraft:fletching_table,Fletching Table,block,0,Flint and planks; the fletcher's work block,exile:carpentry_bench,construction,1,keep,none,,
 minecraft,minecraft:smithing_table,Smithing Table,block,1,Iron and planks; trims only,exile:forge,smithing,5,keep,none,,Netherite upgrades removed by the gear family
@@ -825,6 +825,7 @@ minecraft,mechanic:elytra_flight,Elytra flight,mechanic,8,Gliding,,,,hook,core-h
 minecraft,mechanic:totem,Totem,mechanic,2,Cheats death once,,,,keep,none,,Stays (twilight's question); the charms of life were cut for it
 minecraft,mechanic:wither_summon,Wither summon,mechanic,6,Soul sand and three wither skulls,,,,hook,core-hook,"Exile Core: the summoning frame also needs Ignitium (Ignis, Act 6)",Bosses family's request: Act 6 hands on to Act 7; issue to open
 minecraft,mechanic:beacon_effects,Beacon effects,mechanic,7,Beacon pyramids,,,,keep,none,,
+minecraft,mechanic:food_cooking_routes,Food cooking routes,mechanic,0,"Furnace, smoker and campfire all cook the same raw foods",,,,hook,core-hook,the exile:kitchen food table (food family),"Wave 3: one way per job per act; when the kitchen lands, the furnace food recipes go, the campfire stays the camp route and the smoker is the kitchen's oven"
 minecraft,mechanic:sleep,Sleep,mechanic,0,Sleeping skips the night,,,,keep,none,,Fatigue folds into the home multiplier (#16)
 minecraft,mechanic:villages,Villages,mechanic,0,Generated villages,,,,worldgen,datapack,,Commons-ready pools (#44): world generation's
 minecraft,mechanic:iron_golem_farms,Iron golem farms,mechanic,0,Villagers summon golems,,,,hook,core-hook,Commons guards only (#25),

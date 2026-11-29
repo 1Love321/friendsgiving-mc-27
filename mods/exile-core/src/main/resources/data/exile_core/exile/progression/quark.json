@@ -988,7 +988,7 @@
     {
       "id": "quark:andesite_pillar",
       "act": 0,
-      "change": "keep",
+      "change": "merge",
       "skill": "construction",
       "level": 1,
       "station": "exile:masonry_table"
@@ -1443,18 +1443,18 @@
     {
       "id": "quark:black_framed_glass",
       "act": 1,
-      "change": "keep",
+      "change": "merge",
       "skill": "construction",
       "level": 5,
-      "station": "exile:workbench"
+      "station": "exile:masonry_table"
     },
     {
       "id": "quark:black_framed_glass_pane",
       "act": 1,
-      "change": "keep",
+      "change": "merge",
       "skill": "construction",
       "level": 5,
-      "station": "exile:workbench"
+      "station": "exile:masonry_table"
     },
     {
       "id": "quark:black_shard",
@@ -1829,18 +1829,18 @@
     {
       "id": "quark:blue_framed_glass",
       "act": 1,
-      "change": "keep",
+      "change": "merge",
       "skill": "construction",
       "level": 5,
-      "station": "exile:workbench"
+      "station": "exile:masonry_table"
     },
     {
       "id": "quark:blue_framed_glass_pane",
       "act": 1,
-      "change": "keep",
+      "change": "merge",
       "skill": "construction",
       "level": 5,
-      "station": "exile:workbench"
+      "station": "exile:masonry_table"
     },
     {
       "id": "quark:blue_nether_bricks",
@@ -1988,18 +1988,18 @@
     {
       "id": "quark:brown_framed_glass",
       "act": 1,
-      "change": "keep",
+      "change": "merge",
       "skill": "construction",
       "level": 5,
-      "station": "exile:workbench"
+      "station": "exile:masonry_table"
     },
     {
       "id": "quark:brown_framed_glass_pane",
       "act": 1,
-      "change": "keep",
+      "change": "merge",
       "skill": "construction",
       "level": 5,
-      "station": "exile:workbench"
+      "station": "exile:masonry_table"
     },
     {
       "id": "quark:brown_shard",
@@ -2097,7 +2097,7 @@
     {
       "id": "quark:calcite_pillar",
       "act": 0,
-      "change": "keep",
+      "change": "merge",
       "skill": "construction",
       "level": 1,
       "station": "exile:masonry_table"
@@ -2142,7 +2142,7 @@
     {
       "id": "quark:carved_mud_bricks",
       "act": 0,
-      "change": "keep",
+      "change": "merge",
       "skill": "construction",
       "level": 1,
       "station": "exile:masonry_table"
@@ -2296,7 +2296,7 @@
     {
       "id": "quark:chiseled_tuff_bricks",
       "act": 0,
-      "change": "keep",
+      "change": "merge",
       "skill": "construction",
       "level": 1,
       "station": "exile:masonry_table"
@@ -2592,18 +2592,18 @@
     {
       "id": "quark:cyan_framed_glass",
       "act": 1,
-      "change": "keep",
+      "change": "merge",
       "skill": "construction",
       "level": 5,
-      "station": "exile:workbench"
+      "station": "exile:masonry_table"
     },
     {
       "id": "quark:cyan_framed_glass_pane",
       "act": 1,
-      "change": "keep",
+      "change": "merge",
       "skill": "construction",
       "level": 5,
-      "station": "exile:workbench"
+      "station": "exile:masonry_table"
     },
     {
       "id": "quark:cyan_shard",
@@ -2713,18 +2713,18 @@
     },
     {
       "id": "quark:dark_prismarine_slab",
-      "act": 2,
+      "act": 3,
       "change": "keep",
       "skill": "construction",
-      "level": 10,
+      "level": 15,
       "station": "exile:masonry_table"
     },
     {
       "id": "quark:dark_prismarine_vertical_slab",
-      "act": 2,
+      "act": 3,
       "change": "keep",
       "skill": "construction",
-      "level": 10,
+      "level": 15,
       "station": "exile:masonry_table"
     },
     {
@@ -2799,7 +2799,7 @@
     {
       "id": "quark:diorite_pillar",
       "act": 0,
-      "change": "keep",
+      "change": "merge",
       "skill": "construction",
       "level": 1,
       "station": "exile:masonry_table"
@@ -2955,7 +2955,7 @@
     {
       "id": "quark:dripstone_pillar",
       "act": 0,
-      "change": "keep",
+      "change": "merge",
       "skill": "construction",
       "level": 1,
       "station": "exile:masonry_table"
@@ -3167,19 +3167,19 @@
     },
     {
       "id": "quark:framed_glass",
-      "act": 1,
-      "change": "keep",
+      "act": 0,
+      "change": "merge",
       "skill": "construction",
-      "level": 5,
-      "station": "exile:workbench"
+      "level": 1,
+      "station": "exile:masonry_table"
     },
     {
       "id": "quark:framed_glass_pane",
-      "act": 1,
-      "change": "keep",
+      "act": 0,
+      "change": "merge",
       "skill": "construction",
-      "level": 5,
-      "station": "exile:workbench"
+      "level": 1,
+      "station": "exile:masonry_table"
     },
     {
       "id": "quark:glass_item_frame",
@@ -3305,7 +3305,7 @@
     {
       "id": "quark:granite_pillar",
       "act": 0,
-      "change": "keep",
+      "change": "merge",
       "skill": "construction",
       "level": 1,
       "station": "exile:masonry_table"
@@ -3361,18 +3361,18 @@
     {
       "id": "quark:gray_framed_glass",
       "act": 1,
-      "change": "keep",
+      "change": "merge",
       "skill": "construction",
       "level": 5,
-      "station": "exile:workbench"
+      "station": "exile:masonry_table"
     },
     {
       "id": "quark:gray_framed_glass_pane",
       "act": 1,
-      "change": "keep",
+      "change": "merge",
       "skill": "construction",
       "level": 5,
-      "station": "exile:workbench"
+      "station": "exile:masonry_table"
     },
     {
       "id": "quark:gray_shard",
@@ -3478,18 +3478,18 @@
     {
       "id": "quark:green_framed_glass",
       "act": 1,
-      "change": "keep",
+      "change": "merge",
       "skill": "construction",
       "level": 5,
-      "station": "exile:workbench"
+      "station": "exile:masonry_table"
     },
     {
       "id": "quark:green_framed_glass_pane",
       "act": 1,
-      "change": "keep",
+      "change": "merge",
       "skill": "construction",
       "level": 5,
-      "station": "exile:workbench"
+      "station": "exile:masonry_table"
     },
     {
       "id": "quark:green_shard",
@@ -3959,18 +3959,18 @@
     {
       "id": "quark:light_blue_framed_glass",
       "act": 1,
-      "change": "keep",
+      "change": "merge",
       "skill": "construction",
       "level": 5,
-      "station": "exile:workbench"
+      "station": "exile:masonry_table"
     },
     {
       "id": "quark:light_blue_framed_glass_pane",
       "act": 1,
-      "change": "keep",
+      "change": "merge",
       "skill": "construction",
       "level": 5,
-      "station": "exile:workbench"
+      "station": "exile:masonry_table"
     },
     {
       "id": "quark:light_blue_shard",
@@ -4036,18 +4036,18 @@
     {
       "id": "quark:light_gray_framed_glass",
       "act": 1,
-      "change": "keep",
+      "change": "merge",
       "skill": "construction",
       "level": 5,
-      "station": "exile:workbench"
+      "station": "exile:masonry_table"
     },
     {
       "id": "quark:light_gray_framed_glass_pane",
       "act": 1,
-      "change": "keep",
+      "change": "merge",
       "skill": "construction",
       "level": 5,
-      "station": "exile:workbench"
+      "station": "exile:masonry_table"
     },
     {
       "id": "quark:light_gray_shard",
@@ -4113,18 +4113,18 @@
     {
       "id": "quark:lime_framed_glass",
       "act": 1,
-      "change": "keep",
+      "change": "merge",
       "skill": "construction",
       "level": 5,
-      "station": "exile:workbench"
+      "station": "exile:masonry_table"
     },
     {
       "id": "quark:lime_framed_glass_pane",
       "act": 1,
-      "change": "keep",
+      "change": "merge",
       "skill": "construction",
       "level": 5,
-      "station": "exile:workbench"
+      "station": "exile:masonry_table"
     },
     {
       "id": "quark:lime_shard",
@@ -4345,18 +4345,18 @@
     {
       "id": "quark:magenta_framed_glass",
       "act": 1,
-      "change": "keep",
+      "change": "merge",
       "skill": "construction",
       "level": 5,
-      "station": "exile:workbench"
+      "station": "exile:masonry_table"
     },
     {
       "id": "quark:magenta_framed_glass_pane",
       "act": 1,
-      "change": "keep",
+      "change": "merge",
       "skill": "construction",
       "level": 5,
-      "station": "exile:workbench"
+      "station": "exile:masonry_table"
     },
     {
       "id": "quark:magenta_shard",
@@ -4613,7 +4613,7 @@
     {
       "id": "quark:mud_pillar",
       "act": 0,
-      "change": "keep",
+      "change": "merge",
       "skill": "construction",
       "level": 1,
       "station": "exile:masonry_table"
@@ -4993,18 +4993,18 @@
     {
       "id": "quark:orange_framed_glass",
       "act": 1,
-      "change": "keep",
+      "change": "merge",
       "skill": "construction",
       "level": 5,
-      "station": "exile:workbench"
+      "station": "exile:masonry_table"
     },
     {
       "id": "quark:orange_framed_glass_pane",
       "act": 1,
-      "change": "keep",
+      "change": "merge",
       "skill": "construction",
       "level": 5,
-      "station": "exile:workbench"
+      "station": "exile:masonry_table"
     },
     {
       "id": "quark:orange_shard",
@@ -5213,18 +5213,18 @@
     {
       "id": "quark:pink_framed_glass",
       "act": 1,
-      "change": "keep",
+      "change": "merge",
       "skill": "construction",
       "level": 5,
-      "station": "exile:workbench"
+      "station": "exile:masonry_table"
     },
     {
       "id": "quark:pink_framed_glass_pane",
       "act": 1,
-      "change": "keep",
+      "change": "merge",
       "skill": "construction",
       "level": 5,
-      "station": "exile:workbench"
+      "station": "exile:masonry_table"
     },
     {
       "id": "quark:pink_shard",
@@ -5531,7 +5531,7 @@
     {
       "id": "quark:polished_tuff",
       "act": 0,
-      "change": "keep",
+      "change": "merge",
       "skill": "construction",
       "level": 1,
       "station": "exile:masonry_table"
@@ -5539,7 +5539,7 @@
     {
       "id": "quark:polished_tuff_slab",
       "act": 0,
-      "change": "keep",
+      "change": "merge",
       "skill": "construction",
       "level": 1,
       "station": "exile:masonry_table"
@@ -5547,7 +5547,7 @@
     {
       "id": "quark:polished_tuff_stairs",
       "act": 0,
-      "change": "keep",
+      "change": "merge",
       "skill": "construction",
       "level": 1,
       "station": "exile:masonry_table"
@@ -5847,18 +5847,18 @@
     },
     {
       "id": "quark:prismarine_brick_slab",
-      "act": 2,
+      "act": 3,
       "change": "keep",
       "skill": "construction",
-      "level": 10,
+      "level": 15,
       "station": "exile:masonry_table"
     },
     {
       "id": "quark:prismarine_brick_vertical_slab",
-      "act": 2,
+      "act": 3,
       "change": "keep",
       "skill": "construction",
-      "level": 10,
+      "level": 15,
       "station": "exile:masonry_table"
     },
     {
@@ -5868,18 +5868,18 @@
     },
     {
       "id": "quark:prismarine_slab",
-      "act": 2,
+      "act": 3,
       "change": "keep",
       "skill": "construction",
-      "level": 10,
+      "level": 15,
       "station": "exile:masonry_table"
     },
     {
       "id": "quark:prismarine_vertical_slab",
-      "act": 2,
+      "act": 3,
       "change": "keep",
       "skill": "construction",
-      "level": 10,
+      "level": 15,
       "station": "exile:masonry_table"
     },
     {
@@ -5901,18 +5901,18 @@
     {
       "id": "quark:purple_framed_glass",
       "act": 1,
-      "change": "keep",
+      "change": "merge",
       "skill": "construction",
       "level": 5,
-      "station": "exile:workbench"
+      "station": "exile:masonry_table"
     },
     {
       "id": "quark:purple_framed_glass_pane",
       "act": 1,
-      "change": "keep",
+      "change": "merge",
       "skill": "construction",
       "level": 5,
-      "station": "exile:workbench"
+      "station": "exile:masonry_table"
     },
     {
       "id": "quark:purple_shard",
@@ -6212,18 +6212,18 @@
     {
       "id": "quark:red_framed_glass",
       "act": 1,
-      "change": "keep",
+      "change": "merge",
       "skill": "construction",
       "level": 5,
-      "station": "exile:workbench"
+      "station": "exile:masonry_table"
     },
     {
       "id": "quark:red_framed_glass_pane",
       "act": 1,
-      "change": "keep",
+      "change": "merge",
       "skill": "construction",
       "level": 5,
-      "station": "exile:workbench"
+      "station": "exile:masonry_table"
     },
     {
       "id": "quark:red_nether_brick_slab",
@@ -7386,7 +7386,7 @@
     {
       "id": "quark:tuff_bricks",
       "act": 0,
-      "change": "keep",
+      "change": "merge",
       "skill": "construction",
       "level": 1,
       "station": "exile:masonry_table"
@@ -7394,7 +7394,7 @@
     {
       "id": "quark:tuff_bricks_slab",
       "act": 0,
-      "change": "keep",
+      "change": "merge",
       "skill": "construction",
       "level": 1,
       "station": "exile:masonry_table"
@@ -7402,7 +7402,7 @@
     {
       "id": "quark:tuff_bricks_stairs",
       "act": 0,
-      "change": "keep",
+      "change": "merge",
       "skill": "construction",
       "level": 1,
       "station": "exile:masonry_table"
@@ -7410,7 +7410,7 @@
     {
       "id": "quark:tuff_bricks_wall",
       "act": 0,
-      "change": "keep",
+      "change": "merge",
       "skill": "construction",
       "level": 1,
       "station": "exile:masonry_table"
@@ -7418,7 +7418,7 @@
     {
       "id": "quark:tuff_pillar",
       "act": 0,
-      "change": "keep",
+      "change": "merge",
       "skill": "construction",
       "level": 1,
       "station": "exile:masonry_table"
@@ -7426,7 +7426,7 @@
     {
       "id": "quark:tuff_slab",
       "act": 0,
-      "change": "keep",
+      "change": "merge",
       "skill": "construction",
       "level": 1,
       "station": "exile:masonry_table"
@@ -7434,7 +7434,7 @@
     {
       "id": "quark:tuff_stairs",
       "act": 0,
-      "change": "keep",
+      "change": "merge",
       "skill": "construction",
       "level": 1,
       "station": "exile:masonry_table"
@@ -7450,7 +7450,7 @@
     {
       "id": "quark:tuff_wall",
       "act": 0,
-      "change": "keep",
+      "change": "merge",
       "skill": "construction",
       "level": 1,
       "station": "exile:masonry_table"
@@ -7458,7 +7458,7 @@
     {
       "id": "quark:vertical_acacia_planks",
       "act": 0,
-      "change": "keep",
+      "change": "merge",
       "skill": "construction",
       "level": 1,
       "station": "exile:carpentry_bench"
@@ -7482,7 +7482,7 @@
     {
       "id": "quark:vertical_bamboo_planks",
       "act": 0,
-      "change": "keep",
+      "change": "merge",
       "skill": "construction",
       "level": 1,
       "station": "exile:carpentry_bench"
@@ -7490,7 +7490,7 @@
     {
       "id": "quark:vertical_birch_planks",
       "act": 0,
-      "change": "keep",
+      "change": "merge",
       "skill": "construction",
       "level": 1,
       "station": "exile:carpentry_bench"
@@ -7506,7 +7506,7 @@
     {
       "id": "quark:vertical_cherry_planks",
       "act": 0,
-      "change": "keep",
+      "change": "merge",
       "skill": "construction",
       "level": 1,
       "station": "exile:carpentry_bench"
@@ -7514,7 +7514,7 @@
     {
       "id": "quark:vertical_crimson_planks",
       "act": 4,
-      "change": "keep",
+      "change": "merge",
       "skill": "construction",
       "level": 22,
       "station": "exile:carpentry_bench"
@@ -7522,7 +7522,7 @@
     {
       "id": "quark:vertical_dark_oak_planks",
       "act": 0,
-      "change": "keep",
+      "change": "merge",
       "skill": "construction",
       "level": 1,
       "station": "exile:carpentry_bench"
@@ -7530,7 +7530,7 @@
     {
       "id": "quark:vertical_jungle_planks",
       "act": 0,
-      "change": "keep",
+      "change": "merge",
       "skill": "construction",
       "level": 1,
       "station": "exile:carpentry_bench"
@@ -7538,7 +7538,7 @@
     {
       "id": "quark:vertical_mangrove_planks",
       "act": 0,
-      "change": "keep",
+      "change": "merge",
       "skill": "construction",
       "level": 1,
       "station": "exile:carpentry_bench"
@@ -7546,7 +7546,7 @@
     {
       "id": "quark:vertical_oak_planks",
       "act": 0,
-      "change": "keep",
+      "change": "merge",
       "skill": "construction",
       "level": 1,
       "station": "exile:carpentry_bench"
@@ -7554,7 +7554,7 @@
     {
       "id": "quark:vertical_spruce_planks",
       "act": 0,
-      "change": "keep",
+      "change": "merge",
       "skill": "construction",
       "level": 1,
       "station": "exile:carpentry_bench"
@@ -7562,7 +7562,7 @@
     {
       "id": "quark:vertical_warped_planks",
       "act": 4,
-      "change": "keep",
+      "change": "merge",
       "skill": "construction",
       "level": 22,
       "station": "exile:carpentry_bench"
@@ -7828,18 +7828,18 @@
     {
       "id": "quark:white_framed_glass",
       "act": 1,
-      "change": "keep",
+      "change": "merge",
       "skill": "construction",
       "level": 5,
-      "station": "exile:workbench"
+      "station": "exile:masonry_table"
     },
     {
       "id": "quark:white_framed_glass_pane",
       "act": 1,
-      "change": "keep",
+      "change": "merge",
       "skill": "construction",
       "level": 5,
-      "station": "exile:workbench"
+      "station": "exile:masonry_table"
     },
     {
       "id": "quark:white_shard",
@@ -7982,18 +7982,18 @@
     {
       "id": "quark:yellow_framed_glass",
       "act": 1,
-      "change": "keep",
+      "change": "merge",
       "skill": "construction",
       "level": 5,
-      "station": "exile:workbench"
+      "station": "exile:masonry_table"
     },
     {
       "id": "quark:yellow_framed_glass_pane",
       "act": 1,
-      "change": "keep",
+      "change": "merge",
       "skill": "construction",
       "level": 5,
-      "station": "exile:workbench"
+      "station": "exile:masonry_table"
     },
     {
       "id": "quark:yellow_shard",
@@ -8332,7 +8332,7 @@
     {
       "id": "supplementaries:blaze_rod",
       "act": 4,
-      "change": "keep"
+      "change": "hide"
     },
     {
       "id": "supplementaries:block_generator",
@@ -8376,11 +8376,8 @@
     },
     {
       "id": "supplementaries:breeze_rod",
-      "act": 0,
-      "change": "keep",
-      "skill": "construction",
-      "level": 1,
-      "station": "exile:workbench"
+      "act": 3,
+      "change": "hide"
     },
     {
       "id": "supplementaries:brittlestone",
@@ -9486,7 +9483,7 @@
     {
       "id": "supplementaries:gunpowder",
       "act": 0,
-      "change": "keep"
+      "change": "hide"
     },
     {
       "id": "supplementaries:handheld",
@@ -9538,11 +9535,8 @@
     },
     {
       "id": "supplementaries:item_shelf",
-      "act": 0,
-      "change": "keep",
-      "skill": "construction",
-      "level": 1,
-      "station": "exile:carpentry_bench"
+      "act": -1,
+      "change": "cut"
     },
     {
       "id": "supplementaries:jar",
@@ -10272,93 +10266,63 @@
     },
     {
       "id": "supplementaries:speedometer",
-      "act": 1,
-      "change": "keep",
-      "skill": "exploration",
-      "level": 5,
-      "station": "exile:survey_desk"
+      "act": -1,
+      "change": "cut"
     },
     {
       "id": "supplementaries:speedometer_1",
-      "act": 1,
-      "change": "keep",
-      "skill": "exploration",
-      "level": 5,
-      "station": "exile:survey_desk"
+      "act": -1,
+      "change": "cut"
     },
     {
       "id": "supplementaries:speedometer_2",
-      "act": 1,
-      "change": "keep",
-      "skill": "exploration",
-      "level": 5,
-      "station": "exile:survey_desk"
+      "act": -1,
+      "change": "cut"
     },
     {
       "id": "supplementaries:speedometer_3",
-      "act": 1,
-      "change": "keep",
-      "skill": "exploration",
-      "level": 5,
-      "station": "exile:survey_desk"
+      "act": -1,
+      "change": "cut"
     },
     {
       "id": "supplementaries:speedometer_4",
-      "act": 1,
-      "change": "keep",
-      "skill": "exploration",
-      "level": 5,
-      "station": "exile:survey_desk"
+      "act": -1,
+      "change": "cut"
     },
     {
       "id": "supplementaries:speedometer_5",
-      "act": 1,
-      "change": "keep",
-      "skill": "exploration",
-      "level": 5,
-      "station": "exile:survey_desk"
+      "act": -1,
+      "change": "cut"
     },
     {
       "id": "supplementaries:speedometer_6",
-      "act": 1,
-      "change": "keep",
-      "skill": "exploration",
-      "level": 5,
-      "station": "exile:survey_desk"
+      "act": -1,
+      "change": "cut"
     },
     {
       "id": "supplementaries:speedometer_7",
-      "act": 1,
-      "change": "keep",
-      "skill": "exploration",
-      "level": 5,
-      "station": "exile:survey_desk"
+      "act": -1,
+      "change": "cut"
     },
     {
       "id": "supplementaries:speedometer_8",
-      "act": 1,
-      "change": "keep",
-      "skill": "exploration",
-      "level": 5,
-      "station": "exile:survey_desk"
+      "act": -1,
+      "change": "cut"
     },
     {
       "id": "supplementaries:speedometer_9",
-      "act": 1,
-      "change": "keep",
-      "skill": "exploration",
-      "level": 5,
-      "station": "exile:survey_desk"
+      "act": -1,
+      "change": "cut"
     },
     {
       "id": "supplementaries:spider_head",
       "act": 0,
-      "change": "keep"
+      "change": "merge"
     },
     {
       "id": "supplementaries:spider_wall_head",
       "act": 0,
-      "change": "keep"
+      "change": "merge"
     },
     {
       "id": "supplementaries:spring_launcher",
@@ -10391,7 +10355,7 @@
     {
       "id": "supplementaries:stick",
       "act": 0,
-      "change": "keep"
+      "change": "hide"
     },
     {
       "id": "supplementaries:stick_tomatoes",

@@ -49,7 +49,7 @@
               "function": "minecraft:enchanted_count_increase"
             }
           ],
-          "name": "twilightforest:maze_slime_ball",
+          "name": "minecraft:slime_ball",
           "type": "minecraft:item"
         },
         {
@@ -70,7 +70,7 @@
               "function": "minecraft:set_count"
             }
           ],
-          "name": "twilightforest:maze_slime_ball",
+          "name": "minecraft:slime_ball",
           "type": "minecraft:item"
         }
       ],
