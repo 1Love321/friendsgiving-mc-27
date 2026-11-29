@@ -45,6 +45,8 @@ neoForge {
             server()
             programArgument '--nogui'
             systemProperty 'neoforge.enabledGameTestNamespaces', project.mod_id
+            // /test runall on a real dev world (the GameTest server's world is flat, with no TerraBlender biomes).
+            systemProperty 'neoforge.enableGameTest', 'true'
         }
         gameTestServer {
             type = 'gameTestServer'

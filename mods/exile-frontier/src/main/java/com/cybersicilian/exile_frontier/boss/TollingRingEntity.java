@@ -83,6 +83,11 @@ public class TollingRingEntity extends Monster {
         targetSelector.addGoal(1, new NearestAttackableTargetGoal<>(this, Player.class, false));
     }
 
+    /** The boss bar, for tests. */
+    ServerBossEvent bossBar() {
+        return bossEvent;
+    }
+
     public int phase() {
         return entityData.get(PHASE);
     }

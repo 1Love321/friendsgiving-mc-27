@@ -32,6 +32,14 @@ Java 21. Always from the repo root, because Exile Core comes from the composite 
 `./gradlew :exile-frontier:runServer`, `./gradlew :exile-frontier:runClient` (Exile Core and TerraBlender are on the dev runtime classpath).
 Running Gradle from inside `mods/exile-frontier` builds outside the composite and can't find `exile_core`.
 
+GameTests (#9's playtest, headless): `./gradlew --offline :exile-frontier:runGameTestServer` runs the Tolling Ring
+(fork at night, boss bar, tolls hit the grounded and miss the airborne, four bells at half health), the Nether
+portal lockout, the Wake Hall spawn and first pod, and the Archivist → Keeper → Crucible → Descent chain. The Keeper
+test kills the Keeper for good, so delete `mods/exile-frontier/run/world` before a rerun. The GameTest world is flat,
+so for biomes use `runServer` (which also enables `/test runall` on its real world) and `/locate biome
+exile_frontier:verdigris_wilds`. Test players are `gametest/TestPlayers` (FakePlayers that can be hurt and that
+record the teleports a connection-less player can't make); vanilla's mock player waits on #243.
+
 ## Data you can add without code
 
 - A resident: `data/<namespace>/residents/<name>.json` with `name`, `order`, `arrival`
