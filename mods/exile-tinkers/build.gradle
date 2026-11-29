@@ -112,6 +112,7 @@ dependencies {
     // composite build; Frontier needs Exile Core and Exile Commons at runtime.
     compileOnly "com.cybersicilian.exile_frontier:exile_frontier:0.1.0"
     localRuntime "com.cybersicilian.exile_frontier:exile_frontier:0.1.0"
+    // Frontier requires Exile Commons at runtime (its townsfolk), and localRuntime is not transitive.
     localRuntime "com.cybersicilian.exile_commons:exile_commons:0.1.0"
     localRuntime "com.cybersicilian.exile_core:exile_core:0.1.0"
     // Exile Lens (dev only), for unattended tours of this client: only with -PlensTour, never in the jar.
