@@ -51,6 +51,8 @@ Prior work and decisions also sit in Ian's Engineering Journal (Composite), jour
 
 ## Current state — 2026-11-28
 
+#37 partial on `claude/broken-not-gone`: Exile Core preserves vanilla `hurtAndBreak` items, marks them broken and offers initial anvil material repair. Pure rules tests, Core build and a headless shield break/repair game test pass. This does not yet satisfy #37: see its triage item before merging.
+
 The repo was restructured on `user/Ian` from the old Forge 26.3 starter into the layout above. The rules library
 (`libs/exile-rules`) is written and its 28 tests pass. Exile Core's first slice (#5) compiles and a dev server reaches Done on Ian's Mac (3694b4f). It has not been played in a client yet: player data as an attachment, vanilla XP removed,
 block-break and combat XP through one award path (meals x home multiplier, no calories means no XP), calorie
@@ -81,6 +83,7 @@ The design document is also bound as the Artificer's Compendium (`tools/encyclop
 ## Triage
 
 Agents:
+- #37 large: complete broken-gear system: data-driven skill-gated stations and materials, Curios and custom damage/effect paths, armor/interaction coverage, crack overlay and repair-bypass prevention; verify a shield and Curios accessory in a client. The current anvil path is a partial prototype.
 - #77 then #78, #82, #83, #85, #87 (review and merge, Ian): the Exile Core slices; done when merged and a dev client plays each system once.
 - #57 medium: compile the third-draft skills rework (branch claude/project-thread-t54dpi) on the Mac, then write the hooks it leaves open: table-effect gameplay (steady_hands, green_thumb, taut_line, warm_belly, sure_foot, keen_nose), flask combat verbs (fury, steadfast, fletch, heft), perk verbs, feat verbs, and XP sources for Channeling, Summoning and Tailoring; done when it compiles and each hook has an issue or lands.
 - #81 large: wiring follow-ups (Create/AE2/Oritech first-run mixins, Resonance bridge, placed-block XP); done when each item is wired or decided.
@@ -153,7 +156,7 @@ the pack ships as a packwiz export (`cd pack && packwiz modrinth export`). Serve
 - #49 Redundancy audit: nothing done two ways (table in the bible)
 - #38 Surfaces: in-world interfaces instead of menus
 - #39 Second wave of mods
-- #37 Broken, not gone: repairable broken items
+- #37 Broken, not gone: partial vanilla break interception and anvil prototype; complete other stations, mod integrations, UI and client acceptance
 - #40 World gen: configure Terralith, YUNG's and Let The Adventure Begin to the look and the lore
 - #41 World gen: the reworked Nether on Incendium and Amplified Nether
 - #42 World gen: keep the world centre clear for the Sunken Foundry
