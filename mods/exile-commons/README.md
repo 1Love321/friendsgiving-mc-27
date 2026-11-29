@@ -15,5 +15,7 @@ Design: the pack plan's "Villages and the economy" section.
 
 `./gradlew :exile-commons:test` runs the logic tests; `./gradlew build` copies the jar to `dist/exile_commons.jar`.
 
-Playtest until the Charter and room scanner land: `/commons found <name>`, `/commons set rooms <type> <n>`,
+The Charter founds a settlement when placed (rename the item to name it); the town hall requires a Town Hall Ledger fixture. Commodity and profession rows reload from `data/<namespace>/exile/economy/*.json`; commodity item tags are resolved at use time. A Trade Post accepts tagged items in slot 0 and exposes four coin output slots via the item capability, selling to the nearest town in its dimension when the treasury can pay. Its storage is abstract market stock, not a physical Core stockpile. The market counter, townsperson interaction, Create package integration, and player Ledger refusal pages are still open under #26/#51. Textures and recipes are placeholders.
+
+For playtesting before the room scanner is wired: `/commons found <name>`, `/commons set rooms <type> <n>`,
 `/commons set bedrooms <n>`, `/commons set stock <commodity> <amount>`, `/commons step`, `/commons info`.

@@ -60,6 +60,8 @@ Progression ledger (PR #113, 2026-11-29): 8,430 rows across 16 families cover al
 #37 partial on `claude/broken-not-gone`: Exile Core preserves vanilla `hurtAndBreak` items, marks them broken and offers initial anvil material repair. Pure rules tests, Core build and a headless shield break/repair game test pass. This does not yet satisfy #37: see its triage item before merging.
 **Last updated:** 2026-11-28 18:09 MST, by codex-mcp-client: Partial #90/#31: family inventory and runtime registry GameTest, offline source/tag audit with focused forbidden-mod and resident checks; current audit fails on unresolved entries. Earlier hand-offs are under Deltas and in `ej handoff log`.
 Pack audit work on `claude/pack-tests`: #90/#31 remain open. An initial family inventory, local Python audit and Exile Core registry GameTest report unresolved members and selected redundancy conflicts; the inventory is incomplete and does not establish that unlisted items are absent. See `tools/pack-audit/README.md` for limitations and commands. The full pack audit is not green (1,086 source findings, mostly unlisted members). Python regression tests pass; `:exile-core:build --offline` succeeds using a writable copy of the Gradle cache. The Core-only GameTest server ran: congruency passed; the family test failed with 1,104 findings, including redwood items because Wilderness was not loaded. Full-pack runtime verification remains open.
+**Last updated:** 2026-11-28 18:07 MST, by codex-mcp-client: Partial #26/#28: Charter, town hall fixture, reloadable economy tables, Trade Post item capability, refusal persistence; Commons build passes offline. Earlier hand-offs are under Deltas and in `ej handoff log`.
+On `claude/commons-market`, #26/#28 are partial: Charter placement, a town hall fixture, reloadable economy tables and a Trade Post item capability are implemented; Commons builds offline with the copied Gradle cache. Player counter trading and refusal pages remain unimplemented because this branch has neither the townsperson entity being developed separately (#24/#25) nor Core's player Ledger (#51). The Trade Post uses abstract commodity stock, not Core stockpiles, and has not been exercised in a running world. Keep both issues open pending integration and playtest.
 
 The repo was restructured on `user/Ian` from the old Forge 26.3 starter into the layout above. The rules library
 (`libs/exile-rules`) is written and its 28 tests pass. Exile Core's first slice (#5) compiles and a dev server reaches Done on Ian's Mac (3694b4f). It has not been played in a client yet: player data as an attachment, vanilla XP removed,
@@ -90,6 +92,9 @@ Engineering Journal page "Friendsgiving 2027 design log" (a copy is in `docs/jou
 The design document is also bound as the Artificer's Compendium (`tools/encyclopedia/`, published 2026-11-28 from that day's six tabs). It must be regenerated after the skill-tree rework and cryopod intro land (#68). The Starfall Wiki (`tools/wiki/`, first published 2026-11-29) reads the same exports plus the repo's data: about 1,700 pages and 820 recipes. Vanilla sprites (#109), the ledger (#110, not merged yet) and boss portraits (#111) are still to come.
 
 ## Triage
+
+- Agents: [#26](https://github.com/cybersicilian/friendsgiving-mc-27/issues/26) large — integrate the other branch's townsperson with a physical market counter, coin/change, service gates and the single Ledger's refusal objectives; test player trades and factory automation in a world.
+- Agents: [#28](https://github.com/cybersicilian/friendsgiving-mc-27/issues/28) medium — playtest Charter, town hall and datapack reload; replace placeholder assets/recipes and verify the item act/input/output requirements.
 
 Agents:
 - #114-#128 and #139 (progression hooks, one per family): the code each ledger `hook` row waits on; most fold into the Core, Tinkers and wiring issues they name. Start with #122 (register Resonium, Starglass and Shardglass and remove the stand-ins) and #119 (Exile Tinkers bridge). Done when each box is ticked and its row is no longer `hook`.
@@ -142,6 +147,9 @@ Rules tests: `cd libs/exile-rules && ../../gradlew test` (plain Java, runs anywh
 the pack ships as a packwiz export (`cd pack && packwiz modrinth export`). Server boot test: `pack/tools/boot-test.sh` (Mac; needs packwiz and network). Client: import the `.mrpack` from `packwiz modrinth export` into Prism Launcher, or point a Prism instance's pre-launch command at packwiz-installer-bootstrap with `pack/pack.toml`. Server hosting is not chosen.
 
 ## Open work
+
+- [#26](https://github.com/cybersicilian/friendsgiving-mc-27/issues/26): counter and Ledger integration, physical stockpile/automation and live verification remain.
+- [#28](https://github.com/cybersicilian/friendsgiving-mc-27/issues/28): native verification and final assets/recipes remain.
 
 - #3 Create the dev instance and register it in Modlab
 - #4 Pack manifest: first wave of third-party mods (roster pinned in PR #64; done when the exported .mrpack launches)
