@@ -323,6 +323,12 @@ function rail(cur) {
 function route() {
   let s = decodeURIComponent(location.hash.slice(1)) || "main";
   if (s === "random") { const p = PAGES[Math.floor(Math.random() * PAGES.length)]; location.replace("#" + p.s); return; }
+  // #id/<namespace>:<path>, from the game's look-up key (Exile Core WikiLookup): the page that holds that id.
+  if (s.startsWith("id/")) {
+    const rid = s.slice(3), p = BYID.get(rid), it = W.items[rid], slug = p ? p.s : (it && it.s) || (W.ids || {})[rid];
+    if (slug) { location.replace("#" + slug); return; }
+    s = itemInfo(rid).t.toLowerCase().replace(/\s+/g, "-");
+  }
   cyclers.length = 0;
   const v = $("#view"); let h, title = "Starfall Wiki";
   const pg = BYSLUG.get(s);

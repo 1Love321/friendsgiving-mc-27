@@ -133,10 +133,14 @@ public final class Ledger {
         public Type<? extends CustomPacketPayload> type() { return TYPE; }
     }
 
-    /** Server to client: a new note was written in the Ledger (a first-steps hint); the HUD shows the quill. */
-    public record Noted() implements CustomPacketPayload {
+    /**
+     * Server to client: a new note was written in the Ledger (a first-steps hint, or with {@code place} a newly
+     * discovered place on the Places page); the HUD shows the quill.
+     */
+    public record Noted(boolean place) implements CustomPacketPayload {
         public static final Type<Noted> TYPE = new Type<>(id("ledger_noted"));
-        public static final StreamCodec<FriendlyByteBuf, Noted> CODEC = StreamCodec.unit(new Noted());
+        public static final StreamCodec<FriendlyByteBuf, Noted> CODEC = StreamCodec.of(
+                (buf, n) -> buf.writeBoolean(n.place), buf -> new Noted(buf.readBoolean()));
 
         @Override
         public Type<? extends CustomPacketPayload> type() { return TYPE; }
@@ -159,7 +163,7 @@ public final class Ledger {
     public static volatile Consumer<Pages> onPages = p -> {};
     public static volatile Consumer<Gain> onGain = g -> {};
     public static volatile Consumer<Hud> onHud = h -> {};
-    public static volatile Runnable onNoted = () -> {};
+    public static volatile Consumer<Noted> onNoted = n -> {};
     public static volatile Consumer<Led> onLed = l -> {};
 
     private static final Map<UUID, Hud> SENT = new HashMap<>();
@@ -175,10 +179,12 @@ public final class Ledger {
                 .playToClient(Pages.TYPE, Pages.CODEC, (msg, ctx) -> ctx.enqueueWork(() -> onPages.accept(msg)))
                 .playToClient(Gain.TYPE, Gain.CODEC, (msg, ctx) -> ctx.enqueueWork(() -> onGain.accept(msg)))
                 .playToClient(Hud.TYPE, Hud.CODEC, (msg, ctx) -> ctx.enqueueWork(() -> onHud.accept(msg)))
-                .playToClient(Noted.TYPE, Noted.CODEC, (msg, ctx) -> ctx.enqueueWork(() -> onNoted.run()))
+                .playToClient(Noted.TYPE, Noted.CODEC, (msg, ctx) -> ctx.enqueueWork(() -> onNoted.accept(msg)))
                 .playToClient(Led.TYPE, Led.CODEC, (msg, ctx) -> ctx.enqueueWork(() -> onLed.accept(msg))));
         NeoForge.EVENT_BUS.addListener((PlayerTickEvent.Post e) -> {
-            if (e.getEntity() instanceof ServerPlayer p && p.tickCount % 40 == 0) syncHud(p, false);
+            if (!(e.getEntity() instanceof ServerPlayer p) || p.tickCount % 40 != 0) return;
+            syncHud(p, false);
+            LedgerPlaces.watch(p);
         });
         NeoForge.EVENT_BUS.addListener((PlayerEvent.PlayerLoggedInEvent e) -> {
             if (e.getEntity() instanceof ServerPlayer p) syncHud(p, true);
@@ -189,7 +195,12 @@ public final class Ledger {
     /** A note was written in the book: a quiet scratch of the quill, and the HUD's quill mark. */
     public static void noted(ServerPlayer player) {
         player.playNotifySound(SoundEvents.BOOK_PAGE_TURN, SoundSource.PLAYERS, 0.35f, 1.4f);
-        PacketDistributor.sendToPlayer(player, new Noted());
+        PacketDistributor.sendToPlayer(player, new Noted(false));
+    }
+
+    /** A place was discovered and written on the Places page (#348); its own bell already rang, so only the quill. */
+    public static void placed(ServerPlayer player) {
+        PacketDistributor.sendToPlayer(player, new Noted(true));
     }
 
     /** The Leads changed: a quill scratch for a small change (closing has its own sound), and the HUD's quill. */

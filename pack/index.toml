@@ -290,7 +290,7 @@ hash = "1673b1e9ca60de26cb0c6c246e7d9a37819469f3e0e56bbc4137b15d0b50dcb7"
 
 [[files]]
 file = "config/defaultoptions/keybindings.txt"
-hash = "9a9ac93c2621739e1b28733d0044fed8670d8f4b947cb16ae051865d853e97be"
+hash = "afa520ff7325867f6fb9c9e4c40df682be9a948dd8b1fefee3abd104e8330a89"
 
 [[files]]
 file = "config/drippyloadingscreen/options.txt"
@@ -343,6 +343,10 @@ hash = "bfdd0756e83d3696b9afd556d6177dc2ff458b513b78ddfd159d91a79412e6ad"
 [[files]]
 file = "config/farmersdelight-common.toml"
 hash = "a0316f4935c5d7139246d87ba8cd951db6bd74b3e30f65f0d34da84c792813df"
+
+[[files]]
+file = "config/firstaid-client.toml"
+hash = "01fcc9998866c514830b7e7b64bf1b249421f289e49f56091110120613ea2bcd"
 
 [[files]]
 file = "config/firstaid-server.toml"

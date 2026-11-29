@@ -2529,7 +2529,10 @@ def export() -> dict:
             if s.get("fl"):
                 fluids[s["fl"]] = W.name(s["fl"])
     navs = build_navs()
-    return {"pages": out_pages, "recipes": W.recipes, "items": items, "tags": tags, "fluids": fluids,
+    # Every other id a page holds (variants, material forms), for the game's look-up key: #id/<id> lands on its page.
+    ids = {rid: W.pages[key]["slug"] for rid, key in W.by_id.items()
+           if key in W.pages and rid not in items and W.pages[key].get("id") != rid}
+    return {"pages": out_pages, "recipes": W.recipes, "items": items, "ids": ids, "tags": tags, "fluids": fluids,
             "acts": {str(k): v for k, v in sorted(ACT_NAMES.items())}, "navs": navs,
             "mods": {k: v["name"] for k, v in MODS.items()}}
 
