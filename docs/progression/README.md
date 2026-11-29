@@ -187,7 +187,7 @@ configs are in `/home/user/pack-configs/server/config/`. Vanilla's data is `serv
 | `materials` | chemlib, tfmg, createmetallurgy, alloyed, create_mechanical_extruder, create_diamond_factory, createbb, createmadlab, createchromaticreturn, better_material, createoreexcavation, almostunified; createbb is Broken Bad; owns every `#c:` material tag |
 | `vehicles` | aeronautics, sable, simulated, offroad, ballastmod, createornithopterglider, create_jetpack, railways, create_train_parts, bellsandwhistles, create_bb, railwaysuntold, createtrackmap, createrailwaysnavigator, pantographsandwires, createbigcannons, creategbd |
 | `food` | farmersdelight, garnished, create_confectionery, createcafe, rightclickharvest |
-| `nature` | dynamictrees, dynamictreesplus, dtquark, dtterralith, complicated_bees, sereneseasons |
+| `nature` | dynamictrees, dynamictreesplus, dtquark, dtterralith, complicated_bees, sereneseasons, weather2, coroutil |
 | `storage` | ae2, ae2wtlib, megacells, extendedae, storagedrawers, sophisticatedbackpacks, sophisticatedcore, toms_storage, createcontraptionterminals, curios, polymorph |
 | `gear` | tconstruct, mantle, apotheosis, apothic_enchanting, apothic_attributes, apothic_spawners, create_sa, creategoggles, bettercombat, firstaid, parcool, gravestone, ftbultimine; and every tool, weapon and armor item in every other mod |
 | `late-tech` | oritech, celestech, creatingspace, rocketnautics; Oritech is our fork in mods/oritech, Cosmonautics is rocketnautics |

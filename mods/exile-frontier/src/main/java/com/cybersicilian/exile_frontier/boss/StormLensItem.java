@@ -1,5 +1,6 @@
 package com.cybersicilian.exile_frontier.boss;
 
+import com.cybersicilian.exile_core.world.weather.Sky;
 import com.cybersicilian.exile_core.cue.Cue;
 import com.cybersicilian.exile_frontier.registry.FrontierRegistries;
 import net.minecraft.core.BlockPos;
@@ -41,7 +42,7 @@ public class StormLensItem extends Item {
             fizzle(player, false);
             return InteractionResultHolder.fail(stack);
         }
-        if (!server.isThundering()) {
+        if (!Sky.thunderingAt(server, player.blockPosition())) {
             fizzle(player, false);
             return InteractionResultHolder.fail(stack);
         }

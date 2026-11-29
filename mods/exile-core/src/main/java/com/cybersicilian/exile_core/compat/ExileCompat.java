@@ -23,6 +23,10 @@ public final class ExileCompat {
     public static final String ENDERIO = "enderio";
     /** Curios: the accessory slots, and the ammo slots (compat/curios, gear/AmmoSlots). */
     public static final String CURIOS = "curios";
+    /** Weather, Storms &amp; Tornadoes: the weather engine behind Core's {@code Sky} (compat/weather2). */
+    public static final String WEATHER2 = "weather2";
+    /** Serene Seasons: the season, for the weather rules (compat/sereneseasons). */
+    public static final String SERENE_SEASONS = "sereneseasons";
 
     private ExileCompat() {}
 
@@ -42,6 +46,8 @@ public final class ExileCompat {
         if (mods.isLoaded(TINKERS)) TinkersCompat.init(game);
         if (mods.isLoaded(CURIOS)) com.cybersicilian.exile_core.compat.curios.CuriosAmmo.init();
         if (mods.isLoaded(ENDERIO)) com.cybersicilian.exile_core.compat.enderio.EnergyWires.init(modBus);
+        if (mods.isLoaded(WEATHER2)) com.cybersicilian.exile_core.compat.weather2.Weather2Compat.init(modBus, game);
+        if (mods.isLoaded(SERENE_SEASONS)) com.cybersicilian.exile_core.compat.sereneseasons.Seasons.init();
         ExileCore.LOGGER.info("Exile Core compat: machine namespaces {}", MachineBuilding.watched());
     }
 }

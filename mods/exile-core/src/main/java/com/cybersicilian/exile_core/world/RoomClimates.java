@@ -1,5 +1,6 @@
 package com.cybersicilian.exile_core.world;
 
+import com.cybersicilian.exile_core.world.weather.Sky;
 import com.cybersicilian.exile.rules.BlockGrid;
 import com.cybersicilian.exile.rules.Pos;
 import com.cybersicilian.exile.rules.RoomClimate;
@@ -69,7 +70,7 @@ public final class RoomClimates {
         Biome biome = level.getBiome(pos).value();
         Biome.ClimateSettings climate = biome.getModifiedClimateSettings();
         double humidity = climate.downfall();
-        if (level.isRaining() && biome.hasPrecipitation()) humidity += 0.2;
+        if (Sky.precipitating(level, pos)) humidity += 0.2;
         return new RoomClimate.Outdoor(RoomClimate.celsiusAt(climate.temperature(), pos.getY()), Math.min(1.0, humidity));
     }
 

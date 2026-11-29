@@ -1,6 +1,6 @@
 # Handoff
 
-**Last updated:** 2026-11-29 10:04 MST, by local-agent-mode-eng-journal: Compatibility matrix: 113 content mods split into 264 subsystems with pillar, act, role and 780 typed links, in docs/progression/matrix/<family>.json; tools/progression/check_matrix.py checks them against the effective… Earlier hand-offs are under Deltas and in `ej handoff log`.
+**Last updated:** 2026-11-29 11:17 MST, by local-agent-mode-eng-journal: Weather (branch claude/weather, uncommitted): Weather, Storms & Tornadoes 2.8.7 + CoroUtil added as the weather engine. Earlier hand-offs are under Deltas and in `ej handoff log`.
 
 ## Handoff policy
 
@@ -56,6 +56,8 @@ Prior work and decisions also sit in Ian's Engineering Journal (Composite), jour
 - Ian's local checkout: `~/Documents/Projects/friendsgiving-mc-27`. Modlab workspace: `~/Documents/Projects/modlab`.
 
 ## Current state
+
+Weather and natural disasters (2026-11-29, branch `claude/weather`, uncommitted at writing; #480, #481, #482): Weather, Storms & Tornadoes is the engine behind Core's `world/weather/Sky`; Core adds wildfire, flash floods, blizzard and sandstorm exposure, ring-capped funnels and a forecast. Tests pass; nothing seen in a client. Detail: [docs/weather.md](docs/weather.md).
 
 Ammo slots (2026-11-29, `main`, most of it in sweep commit `21be136d`, the rest uncommitted at writing; [#460](https://github.com/cybersicilian/friendsgiving-mc-27/issues/460)): dedicated worn ammo slots outside the 18-slot bag, 1 to start, +1 each for the Quivers and Pouches perks, 3 at most (`libs/exile-rules` `Ammo`). Detail: [docs/handoff/pack-state.md](docs/handoff/pack-state.md).
 
@@ -138,6 +140,9 @@ Exile Frontier (2026-11-29; detail in [docs/handoff/frontier.md](docs/handoff/fr
 
 ## Triage
 
+- Agents: #481 medium: mods that read vanilla rain see none under WS&T; done when a `-PwithWeather2` GameTest shows `isRainingAt` follows WS&T storms.
+- Agents: #480 medium (client): boot with WS&T, tour each storm, spark-profile one; done when the boot test passes and particle rates are set.
+
 - Agents: [#452](https://github.com/cybersicilian/friendsgiving-mc-27/issues/452) small (client): first look at townsfolk and merchants in a world with a village (conversion, day and beds, guards, merchant circuits and trades); done when every box on the issue is ticked or split off.
 - Agents: [#425](https://github.com/cybersicilian/friendsgiving-mc-27/issues/425) small: the full-manifest client crashes entering any world (Immersive Portals 6.0.7 vs Sodium 0.8.13); blocks every client check below. Done when a full-manifest client enters a singleplayer world and the roster row says which way it went.
 - Agents: [#443](https://github.com/cybersicilian/friendsgiving-mc-27/issues/443) medium (client): finish the 8 GB memory budget (fresh-terrain flight, an e4mc host with friends, a client on a server); done when `docs/memory-budget.md` has all three rows with 2 GB free or a lever applied.
@@ -187,6 +192,8 @@ Rules tests: `cd libs/exile-rules && ../../gradlew test` (plain Java, runs anywh
 the pack ships as a packwiz export (`cd pack && packwiz modrinth export`). Server boot test: `pack/tools/boot-test.sh` (Mac; needs packwiz and network). Client: import the `.mrpack` from `packwiz modrinth export` into Prism Launcher, or point a Prism instance's pre-launch command at packwiz-installer-bootstrap with `pack/pack.toml`. Server hosting is not chosen.
 
 ## Open work
+
+- Weather (docs/weather.md): #480 boot and client check; #481 mods that read vanilla rain; #482 disasters in the Chronicle and town mood.
 
 - [#452](https://github.com/cybersicilian/friendsgiving-mc-27/issues/452): townsfolk and merchants, first look in a client. [#453](https://github.com/cybersicilian/friendsgiving-mc-27/issues/453): village biome accents on outfits. [#454](https://github.com/cybersicilian/friendsgiving-mc-27/issues/454): specialists' personal names.
 - [#451](https://github.com/cybersicilian/friendsgiving-mc-27/issues/451): Ian's verdicts on the late-game holes wave (docs/inspiration/2026-11-29-late-game-holes.md).
@@ -286,6 +293,7 @@ the pack ships as a packwiz export (`cd pack && packwiz modrinth export`). Serve
 
 ## Known issues and gotchas
 
+- Weather: with WS&T loaded `level.isRaining()` is nearly always false; ask `world/weather/Sky` (#481). WS&T loads in Core's GameTests only with `-PwithWeather2`. Tests in a batch run side by side: one FakePlayer profile each.
 - Exile Core `storage/StockpileService` sorts with lambdas, not `BlockPos::getY` references: since `BlockPos.getY(long)` came in with another session's work the references are ambiguous and Core would not compile. A Lens run that starts while another session rebuilds a jar it loads crashes with a `ClassNotFoundException` (seen with `Purse`); run it again. Lens shots came out as the pause menu until `pauseOnLostFocus:false` was set in `mods/exile-lens/run/options.txt` (the run folder is local); set it on a fresh checkout.
 - `tools/pack-audit/keeps_state.py` skips any path containing `.claude`, so it reports "All 0 block entities" when run from an agent worktree. Copy `mods/*/src/main/java` and the script out of the worktree to get a real result.
 - Stockpiles: only axis-aligned rectangles form. A pile added by using a block on a block flickers on the client until the server corrects it. The rope a player is holding is lost on restart (#228).
@@ -335,14 +343,12 @@ A temporary Java 25 runtime at `/private/tmp/friendsgiving-jdk25/Contents/Home` 
 
 ## Decisions
 
+- 2026-11-29 (weather, Ian chose WS&T as the engine and all four disasters): WS&T owns what the weather is, Core what it does; everything asks `Sky`, never `level.isRaining()`. Full: [docs/decisions.md](docs/decisions.md).
 - 2026-11-29 (townsfolk, Ian: "absorb all the vanilla villager types too into this system", "soldiers / guards"): vanilla villagers are converted on join, not run beside townsfolk, so there is one kind of villager and one economy; guards are a duty outside the job market (a job needs a product), drafted by town size and guardhouses. Looks are layers chosen by UUID, not saved, so a mod adds outfits by data. Merchants are lasting people on `Traveler` legs, a stay being a leg that starts and ends at the square, so the walker machinery needed no second path; they replace the wandering trader rather than compete with it.
 - 2026-11-29 (world size, Ian: "expand it out to about 10,000 blocks radius, and set a world border"; "not every biome has to generate in that radius as long as no meaningful content is gated, but I'd like structures that are story relevant to generate"): rings scale ×2 to 10,000 with a square border there; only gating biomes get anchor cells; our landmarks are placed in code inside their ring, so they always generate, and other mods' story structures are checked under #158.
 - 2026-11-29 (starting kit): the Survivalist's Guide is a vanilla written book, not a Patchouli book (Patchouli stays hidden under the no-menus rule, #38) and not a Ledger page (Ian asked for an item in the inventory). Its pages are translation keys, so text fixes reach books already handed out. Server configs live in `pack/config/`, never `pack/defaultconfigs/`.
 - 2026-11-29 (keys, Ian: "keybinds need to be parsed out and used contextually and smartly"): context before relocation. A shared key is fine when a situation decides who gets it (holding a tool, riding, falling, a screen); only two always-live bindings on one key get a new default. Specific beats general: riding beats holding, one named item beats a mod's tool family, a rule beats no rule. Rules never take walking, chat, inventory or the hotbar. The rules are client resources read by Exile Core, not a separate mod, so they ship with the pack and stay rebindable in Controls.
 - 2026-11-29 (industry weave; Ian asked for the industry mods to be "seamlessly woven" and to "build on each other"): the weave goes through keystone parts, not every machine. Each tier's few signature parts (Oritech's cores, coil, motor and processing unit; AE2's inscriber, charger and energy acceptor; CelesTech's structure assembler) take the earlier tier's signature parts, so every machine built from them inherits the hand-off and few recipes change. A hand-off counts only when it uses a part one mod makes, never a shared `#c:` material. The spine is data (`weave.json`) checked by `check_weave.py`, so later recipe passes can't quietly cut a seam.
-- 2026-11-29 (material roles, Ian: "every material should have a specific unique role to play overall in terms of mechanics"): each material brings one signature verb no other has (Tinkers trait, machine part, reagent or world job); the swap test decides merges. README rule 11; covers recipe ingredients too (each material is the ingredient for one kind of part, never an act gate); role table, ingredient roles and calls C1-C10 in `docs/progression/material-roles.md`, tracked in #404 (recommendations only, nothing applied).
-- 2026-11-29 (redstone, Ian: "redstone blocks are either removed or powered by electricity"; "single use batteries"): power is gated at the switch, not per actuator: a switch or sensor emits only while a power source touches it, which covers every vanilla and modded actuator at once and leaves #22's wiring as the carrier. The cell decays by random ticks with a chance proportional to its charge (a true half-life, sampled only in loaded chunks). Ian chose: decay plus mild sickness; cut pistons, dispenser, dropper, observer, lamp and bulbs for Create's machines; keep the C&A motor as the electric input to Create machines (no per-machine FE input).
-- 2026-11-29 (wiring, Ian: "EnderIO should be used specifically for energy conduit" and "support the 4 different wire colors ... per tile"): Ender IO carries energy only. Each colour is its own conduit type, because a bundle holds one conduit per type. Items, fluids and gases go through Create; signal wiring stays Exile Core's (#22). One wire speed, not Ender IO's three tiers (rule 2). Create's wrench, not the Yeta wrench. A bench recipe paints facades in place of the Painting Machine. Core's dev run loads Ender IO only with `-PwithEnderIO`, because without the pack's data pack its machines skew the congruency audit.
 - 2026-11-29 (GregTech, Ian: "I don't just want to add gregtech for the sake of gregtech; I'd like it to weave"; "use this as idea to flesh out industrial and automation content"): GregTech CEu is not installed. Its materials, EU, machine line and voltage tiers break rules 1, 2 and 11 and the one unit system. Three of its multiblock verbs are woven instead, through one shell rule in `libs/exile-rules` that existing multiblocks (Tinkers, IE, Oritech, CelesTech) read: Pyrrhium coils make fuel-free heat (Pyrrhium's designed verb, not graphite's or tungsten's), ports have roles, and a clean room is a room type. Its mega multiblocks are the four Act 10 Reach gates, each built from one factory pillar and run on CelesTech's Act 9 outputs, so CelesTech feeds more than its own implants and drones ([#447](https://github.com/cybersicilian/friendsgiving-mc-27/issues/447)).
 - Earlier and settled decisions: [docs/decisions.md](docs/decisions.md).
 
@@ -350,7 +356,9 @@ A temporary Java 25 runtime at `/private/tmp/friendsgiving-jdk25/Contents/Home` 
 
 <!-- composite:deltas · newest first; Composite rewrites this block on every merge (ej handoff merge / merge_handoff) -->
 - _Older hand-offs, a line each; `ej handoff log` has them whole:_
-- **2026-11-29 10:04 MST** · local-agent-mode-eng-journal · `h-502515` — Compatibility matrix: 113 content mods split into 264 subsystems with pillar, act, role and 780 typed links, in docs/progression/matrix/<family>.json; tools/progression/check_matrix.py checks them against the effective recipes (112 part links OK, 0 orphans, e… **Next:** #431 (set-aside holes: titanium ore, throttle lever, blaze balloon, ballast), Ian's calls on #432 (15 rule-1 overlaps), the small weaves #427-#430, #433 (index vanilla's jar), #434 (Acts 10-11 empty). **Issues:** opened #427, #428, #429, #430, #431, #432, #433, #434.
+- **2026-11-29 11:17 MST** · local-agent-mode-eng-journal · `h-26af0d` — Weather (branch claude/weather, uncommitted): Weather, Storms & Tornadoes 2.8.7 + CoroUtil added as the weather engine. **Next:** #481 first: other mods read vanilla rain (recommended fix is a Core mixin on Level.isRainingAt that asks Sky). **Issues:** opened #480, #481, #482.
+- **2026-11-29 11:14 MST** · local-agent-mode-eng-journal · `h-ba3889` — Named geography for the overworld (#485, uncommitted on main). **Next:** #485: on a fresh dev world, check the Places: log lines, /exile_wilderness places, and the titles shown when walking into a region and across a river. **Issues:** opened #485.
+- **2026-11-29 11:11 MST** · local-agent-mode-eng-journal · `h-82ca2f` — Drying racks tan hides from Act 0: animals drop exile_core:raw_hide instead of leather (Exile Tinkers mantle:replace_item, entity loot); raw hide + 2 bark strips = barked hide on the stump, dried on TF's rack to leather; bare raw hide dries to 3 rawhide strip… **Next:** Playtest the tanning boxes on #164; #484 (fauna generator carries the two recipe-cut rows); commit by explicit path (shared checkout). **Issues:** opened #484.
 <!-- /composite:deltas -->
 
 - 2026-11-29: roped stockpiles on `claude/stockpile-view` (uncompiled): stick posts and cordage replace stakes, live height, piles of 8, rope cordon, floor and tally slate, corner-post view, old stakes convert; pack-wide ghost-icon helper. Opens #226, #228. (Written by hand: the eng-journal merge_handoff tool was not reachable from this session.)
