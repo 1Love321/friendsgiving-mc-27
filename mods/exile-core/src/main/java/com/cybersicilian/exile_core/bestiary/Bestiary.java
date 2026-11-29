@@ -14,6 +14,8 @@ import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.network.chat.Component;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.server.level.ServerPlayer;
+import net.minecraft.sounds.SoundEvents;
+import net.minecraft.sounds.SoundSource;
 import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.ai.attributes.Attributes;
@@ -51,7 +53,7 @@ public final class Bestiary {
 
     /**
      * Records {@code n} studies of an entity type. Each stage newly reached pays its first (once per player and page
-     * stage, however the stage was reached) and the action bar says so. Returns false when the entity has no page.
+     * stage, however the stage was reached) with a page-turn sound. Returns false when the entity has no page.
      */
     public static boolean study(ServerPlayer player, ResourceLocation entity, int n) {
         BestiaryEntry entry = BestiaryBook.get(entity).orElse(null);
@@ -64,9 +66,8 @@ public final class Bestiary {
             String key = BestiaryEntry.firstKey(entry.entity(), stage);
             if (!ExileXp.of(player).progress().seen(key)) ExileXp.awardFirst(player, Skill.EXPLORATION, BestiaryConfig.studyXp(), key);
         }
-        if (after > before) {
-            player.displayClientMessage(Component.translatable("exile_core.bestiary.stage", name(entity), after, entry.stages().size()), true);
-        }
+        // A new stage is a page written: the quill's sound, no text (the Ledger shows what was learned).
+        if (after > before) player.playNotifySound(SoundEvents.BOOK_PAGE_TURN, SoundSource.PLAYERS, 0.5f, 1.1f);
         return true;
     }
 

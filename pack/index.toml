@@ -1099,6 +1099,11 @@ hash = "2245e143a7f25789d22a1807aeb0b240aba3bf542fe280d5759de9c49c48c564"
 metafile = true
 
 [[files]]
+file = "mods/entitytexturefeatures.pw.toml"
+hash = "d4d15ce3e1672fcab304cf971524023e3c099f86d67073921adffb6e2ac0d5d0"
+metafile = true
+
+[[files]]
 file = "mods/every-compat.pw.toml"
 hash = "0058933d8c4f7f49bffee81799feb68d557e3b805dcbd48a0263c81acd707a11"
 metafile = true

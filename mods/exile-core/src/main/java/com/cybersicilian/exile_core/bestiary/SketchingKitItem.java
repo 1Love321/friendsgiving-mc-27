@@ -1,7 +1,6 @@
 package com.cybersicilian.exile_core.bestiary;
 
 import net.minecraft.core.registries.BuiltInRegistries;
-import net.minecraft.network.chat.Component;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.InteractionHand;
 import net.minecraft.world.InteractionResultHolder;
@@ -35,7 +34,6 @@ public final class SketchingKitItem extends Item {
         if (!(player instanceof ServerPlayer sp)) return InteractionResultHolder.pass(stack);
         LivingEntity target = target(sp);
         if (target == null || !Bestiary.study(sp, BuiltInRegistries.ENTITY_TYPE.getKey(target.getType()), 1)) {
-            sp.displayClientMessage(Component.translatable("exile_core.bestiary.nothing_to_sketch"), true);
             return InteractionResultHolder.fail(stack);
         }
         sp.getCooldowns().addCooldown(this, BestiaryConfig.sketchCooldown());
