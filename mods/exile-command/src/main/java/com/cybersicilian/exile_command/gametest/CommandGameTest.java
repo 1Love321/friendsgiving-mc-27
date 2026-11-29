@@ -1,5 +1,6 @@
 package com.cybersicilian.exile_command.gametest;
 
+import com.cybersicilian.exile_command.CommandConfig;
 import com.cybersicilian.exile_command.CommandRegistries;
 import com.cybersicilian.exile_command.ExileCommand;
 import com.cybersicilian.exile_command.order.OrderKind;
@@ -38,15 +39,28 @@ public final class CommandGameTest {
         return Orders.issue(h.getLevel(), h.absolutePos(postRel), RANGE, p, List.of(unit), kind, h.absolutePos(targetRel), target);
     }
 
+    /**
+     * The elevation wiring: the post is measured against the land on the sample ring, not the tower under it, and the
+     * threshold falls exactly at {@code minElevation}. The ring reaches 16 blocks out, past this test's field, onto
+     * whatever terrain and neighbouring tests surround it (#468), so the test reads that land first and places its
+     * posts relative to it; the median itself is unit-tested on fixed heights ({@code LogicTest}).
+     */
     @GameTest(template = "field")
     public static void postNeedsHeight(GameTestHelper h) {
-        BlockPos low = h.absolutePos(new BlockPos(5, 0, 5));
-        BlockPos high = h.absolutePos(new BlockPos(5, 14, 5));
-        int lowAbove = PostRules.elevation(h.getLevel(), low), highAbove = PostRules.elevation(h.getLevel(), high);
-        if (PostRules.elevationProblem(h.getLevel(), low).isEmpty()) {
-            h.fail("A post " + lowAbove + " blocks over the land was accepted");
-        } else if (PostRules.elevationProblem(h.getLevel(), high).isPresent()) {
-            h.fail("A post " + highAbove + " blocks over the land was refused");
+        var level = h.getLevel();
+        BlockPos at = h.absolutePos(new BlockPos(5, 1, 5));
+        int ground = at.getY() - PostRules.elevation(level, at);
+        int need = CommandConfig.minElevation();
+        BlockPos low = at.atY(ground + need - 1), high = at.atY(ground + need);
+        // A tower under the post: the ring must not sample it, so neither answer may change.
+        for (int y = at.getY(); y < high.getY(); y++) level.setBlockAndUpdate(at.atY(y), Blocks.STONE.defaultBlockState());
+        int lowAbove = PostRules.elevation(level, low), highAbove = PostRules.elevation(level, high);
+        if (highAbove != need) {
+            h.fail("A post " + need + " blocks over the ring's median ground measured " + highAbove);
+        } else if (PostRules.elevationProblem(level, low).isEmpty()) {
+            h.fail("A post " + lowAbove + " blocks over the land was accepted (needs " + need + ")");
+        } else if (PostRules.elevationProblem(level, high).isPresent()) {
+            h.fail("A post " + highAbove + " blocks over the land was refused (needs " + need + ")");
         } else {
             h.succeed();
         }
