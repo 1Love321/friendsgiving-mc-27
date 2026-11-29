@@ -44,6 +44,7 @@ Prior work and decisions also sit in Ian's Engineering Journal (Composite), jour
 - `datapacks/exile-world/`: the world's rules and shape (finite fluids, structure spacing; later ruins and village pieces).
 - `docs/worldgen.md`: the world generation spec (stack, ores, structures, storytelling and lore books, villages).
 - `mods/exile-wilderness/`: redwoods (wood set, 1x1 to 7x7 saplings, grove biome via TerraBlender, hollow elders), #71.
+- `mods/exile-compat/`: `exile_compat`, compat patches between third-party mods, each active only when every mod it touches is loaded (`CompatPatch`). Now: Immersive Portals x Sable collision and entity tracking (#107), through MixinSquared nested in the jar. Required in any instance that has both mods. See its README.
 - `mods/exile-lens/`: dev-only client mod that makes a world, flies a camera tour and saves screenshots (not in the pack).
 - Remote: https://github.com/cybersicilian/friendsgiving-mc-27 (private). Working branch `user/Ian`; `main` still holds the old Forge 26.3 starter.
 - `tools/wiki/`: the Starfall Wiki, a Terraria-wiki-style site generated from the repo (mods, data packs, Exile data, recipes, tags, loot), the design document's tables (via `tools/encyclopedia/src`), the progression ledger (`docs/progression/ledger`) and the pack manifest. Published at https://claude.ai/artifact/1sJisFTpNyRpw1MKppP9h4 and, once Pages and DNS are set up, at https://starfall.iancaltabiano.com (`.github/workflows/wiki.yml` rebuilds and deploys on each push to user/Ian). `python3 tools/wiki/build.py`; see its README.
@@ -70,7 +71,7 @@ Exile Frontier: slice 1 (PR #15) and slice 2, the Sunken Foundry, Foundry Keeper
 - The Foundry's guardian roster is data (`exile/foundry_spawns/{upper,deep}.json`), still vanilla stand-ins until #56's own mobs land. The see-through Descent doorway (#48) waits on the Immersive Portals jar and a Mac test.
 
 The flat four-level maze is gone. New Frontier content is paused until things look good. Per the redundancy audit (#49) Frontier is moving onto Core's room rule and Commons' townsperson.
-Pack manifest (PR #64): the whole roster is pinned, about 166 Modrinth mods with dependencies resolved, plus Storage Drawers, Every Compat, Chipped (Rechiseled removed), Sophisticated Backpacks and RightClickHarvest added on Ian's calls. CurseForge-only mods (Neo Tinkers', Twilight Forest, ChemLib, ExtendedAE, FTB Ultimine, CelesTech, Chisels & Bits) are added on the Mac. The server boot test reaches Done on the Mac with every mod except Immersive Portals, which clashes with Sable (Create Aeronautics, #107); see `pack/BOOT-TEST.md` and #108 for the leftovers. No client boot yet.
+Pack manifest (PR #64): the whole roster is pinned, about 166 Modrinth mods with dependencies resolved, plus Storage Drawers, Every Compat, Chipped (Rechiseled removed), Sophisticated Backpacks and RightClickHarvest added on Ian's calls. CurseForge-only mods (Neo Tinkers', Twilight Forest, ChemLib, ExtendedAE, FTB Ultimine, CelesTech, Chisels & Bits) are added on the Mac. The server boot test reaches Done on the Mac with every mod, Immersive Portals and Sable included, once `exile_compat.jar` is in mods (run 12 ticked 9+ minutes, #107); the pack also ships `config/spark/config.json` (Java profiler engine) because spark's async profiler segfaulted the JVM on the Mac. Create: Advanced Electricity downloads directly from the CurseForge CDN (`mediafilez.forgecdn.net/files/9482/843/...`, sha1 matches). See `pack/BOOT-TEST.md` and #108 for the leftovers. In-play checks of portals with ships are #150. No client boot yet.
 
 World generation (merged from PR #46): the worldgen stack is pinned in `pack/mods/` (19 mods), the ore
 data pack places eight ores from one table and passes `datapacks/tools/check_datapacks.py`, `exile-world` makes water
@@ -110,12 +111,14 @@ Agents:
 - #109 small: build the wiki with the 1.21.1 client jar on the Mac for vanilla sprites; done when only entities and planned content lack sprites.
 - #111 medium: boss and mob portraits for the wiki (Exile Lens renders).
 - #9-#15: Exile Frontier work, claimed by the Terraria-track thread.
+- #149 small: boot-test.sh's BOOT_HOLD stop never reaches the console; done when `BOOT_HOLD=60` stops the server by itself.
 
 Human (Ian):
 - small: turn on the wiki website: DNS CNAME `starfall` → `cybersicilian.github.io`; repo Settings → Pages → Source GitHub Actions, custom domain `starfall.iancaltabiano.com`; Settings → Environments → github-pages, allow branch `user/Ian`. Done when the Starfall Wiki workflow deploys green and the domain serves it.
 - #80 small: approve the sickness cures (restorative flask, good-home bed, medicinal dish, town healer).
 - #84 small: approve the food draft numbers.
 - #3 small: make the Prism instance and register it in Modlab.
+- #150 small: play-test Immersive Portals with Sable ships and Create contraptions in the first-look client (exile_compat, Immersive Portals and the spark config in the instance); done when each check in the issue is noted in BOOT-TEST.md.
 - #57 small: review the third skills draft (21 skills in three areas of seven, verb perks, feats; Skills and perks tab); PR #77 encodes it.
 - #89 small: review the Magic tab (one magic system on Iron's Spells, foci, constructs, accessories).
 - #58 small: review the flora, fauna and food draft.
@@ -139,7 +142,9 @@ the pack ships as a packwiz export (`cd pack && packwiz modrinth export`). Serve
 - #91 Chipped: variants for our woods and stones
 - #95 Sophisticated Backpacks: accessory slot, act-gated tiers, upgrade rulings
 - #101 RightClickHarvest: works with every crop, Farming XP, soil
-- #107 Immersive Portals vs Sable: server won't boot with both (compat mixin)
+- #107 Immersive Portals vs Sable: fixed server side by `mods/exile-compat` (close on merge)
+- #149 boot-test.sh BOOT_HOLD stop does not reach the console
+- #150 Play-test Immersive Portals with Sable ships and Create contraptions
 - #108 Boot-test leftovers: Broken Bad duplicate (Ian's call), Advanced Electricity manual download, broken recipes and loot tables
 - #5 Exile Core: first slice (stats, skills, room scanner)
 - #6 Exile Tinkers: first slice (bridge, spear, hammer, wings, rod)
@@ -195,6 +200,8 @@ the pack ships as a packwiz export (`cd pack && packwiz modrinth export`). Serve
 - A mod that compiles `libs/exile-rules` in and also loads exile_core at runtime fails runServer with "Modules exile_frontier and exile_core export package com.cybersicilian.exile.rules" (dev runs load build/classes, so jar excludes don't help). Take the rules through `compileOnly` plus `localRuntime` exile_core, as Frontier does; Commons needs the same once Core is on its runtime.
 - The root gradle.properties turns the configuration cache on; build scripts must not read project properties inside task actions (copyToDist did; fixed 2026-11-28).
 - Third-draft perk ids replaced most second-draft ones. `AlchemyPlayers` still asks for `alchemy.wide_nodes`, `alchemy.deep_pot` and `alchemy.clean_seal`, which no longer exist (always false); `alchemy.steady_paddle`, `alchemy.compound_lore` and `alchemy.fourth_finish` still match. The roster's `fury` flask is still +10% damage, not the tab's "attacks can't be interrupted" (#86).
+- Immersive Portals plus Sable without `exile_compat.jar` crashes at load (collision redirect) or on the first tick (entity tracking). Our own mods are not in the packwiz manifest yet, so the jar goes in by hand or through Modlab (`mods/exile-compat/dist/exile_compat.jar`).
+- Boot tests stop at Done unless `BOOT_HOLD` is set; lazily loaded classes (entity tracking) only apply their mixins once the world ticks, so hold at least a minute when testing mixin fixes.
 - Add later decisions to the journal page "Friendsgiving 2027 design log" (the journal is sometimes unreachable from cloud sessions; then append to `docs/journal/`).
 
 ## Decisions
@@ -226,6 +233,7 @@ the pack ships as a packwiz export (`cd pack && packwiz modrinth export`). Serve
 - 2026-11-28: logical completion (Ian): a new material gets its full block family. Wood: the vanilla set in our mod, other mods' families via Every Compat (data-driven, no per-mod work). Stone: our own generator (#88); Core's congruency audit checks the families (#90).
 - 2026-11-28: congruency (Ian: every piece works with every system its siblings do, unless there is a very good reason). Exile Core audits 25 families (logs, ores, ingots, foods and others) for shared tags, recipe types, fuel, compost, food table, skill XP and furniture, using `libs/exile-rules` CongruencyAudit. A game test fails on any gap. Exceptions are globs in `data/exile_core/exile/congruency/pack.json`, each with its reason. `/exile audit [family]` and `logs/exile-congruency.txt` list the gaps.
 - 2026-11-29: the Starfall Wiki is generated, never hand-edited: every page comes from repo data, the design document's tables, or the progression ledger, and a data page merges with a design row of the same name. Own look (the pack's UI kit), not Terraria branding.
+- 2026-11-29: Immersive Portals and Sable are reconciled in our own compat mod (`exile_compat`, MixinSquared nested) rather than a patched Immersive Portals jar or the IPSable fork: it touches one redirect and one Sable mixin, keeps both upstream jars unmodified, and applies only when both are loaded. IPSable (r2smith141/IPSable, an Immersive Portals fork for Sable 2.0.3) is the fallback if play-testing (#150) shows ships and portals need more.
 - Detailed design decisions are in the plan doc's "Open questions and decisions".
 
 ## Deltas

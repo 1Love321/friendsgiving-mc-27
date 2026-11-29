@@ -201,7 +201,7 @@ Dependencies pulled in automatically are listed under the mod that needs them. P
 
 | Mod | Slug | Version | License | Notes |
 |---|---|---|---|---|
-| Immersive Portals for (Neo)Forge | `immersive-portals-neoforge` | 6.0.7 | Apache-2.0 | Known conflict with Create to fix |
+| Immersive Portals for (Neo)Forge | `immersive-portals-neoforge` | 6.0.7 | Apache-2.0 | Needs our `exile_compat` alongside Sable (#107); boots with Create; in-play checks #150 |
 
 ## Multiplayer and server
 
@@ -274,7 +274,7 @@ These have no NeoForge 1.21.1 build on Modrinth. `tools/add-curseforge.sh` adds 
 | FTB Library | `ftb-library-forge` (404465) | 2101.1.40 | Library for FTB Ultimine |
 | CelesTech | `celestech` (1797008) | 0.1.10-alpha | ARR alpha; upstream jar for compat only, private fork later, never published |
 | Chisels & Bits | `chisels-bits` (231095) | 21.1.40 | |
-| Create: Advanced Electricity | `create-advanced-electricity-addon` (1743391) | 1.0.10 | Author excludes it from the CurseForge API: packwiz-installer cannot fetch it, download by hand (see BOOT-TEST.md) |
+| Create: Advanced Electricity | `create-advanced-electricity-addon` (1743391) | 1.0.10 | Author excludes it from the CurseForge API: packwiz-installer cannot fetch it. The CDN serves it directly: `curl -fLO https://mediafilez.forgecdn.net/files/9482/843/create_advanced_electricity-neoforge-1.21.1_1.0.10.jar` (sha1 matches the .pw.toml) |
 | Create: Mad Lab | `create-mad-lab` (1366352) | 3.2 | Needs Create: Broken Bad |
 | Create: Broken Bad | `create-broken-bad` (635620) | 4.1.0 | Pulled in by Mad Lab. Same mod id (`createbb`) as Broken Bad ReBroken from Modrinth: only 4.1.0 loads; pick one (BOOT-TEST.md) |
 

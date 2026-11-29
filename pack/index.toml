@@ -1,6 +1,10 @@
 hash-format = "sha256"
 
 [[files]]
+file = "config/spark/config.json"
+hash = "4cd2f78d82e1d431ec9e05f2e318299ea73e40cf88eb74a5f4897b2de52e8a9b"
+
+[[files]]
 file = "defaultconfigs/create-server.toml"
 hash = "4ba17af1756c2176bc0758734a1de1e1c9fe8dfae0c729eb44070b2a6c0d2fb6"
 
