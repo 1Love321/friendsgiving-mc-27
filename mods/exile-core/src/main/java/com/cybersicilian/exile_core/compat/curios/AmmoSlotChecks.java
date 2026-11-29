@@ -123,11 +123,11 @@ final class AmmoSlotChecks {
             helper.fail("Other ammo went somewhere other than the bag");
             return;
         }
-        int full = new ItemStack(Items.ARROW).getMaxStackSize();   // x4 stacks (#386): 256, not 64
+        int full = new ItemStack(Items.ARROW).getMaxStackSize();   // the pack's stack size (#386), not vanilla's 64
         ammo(p, new ItemStack(Items.ARROW, full - 1));
         boolean took = p.getInventory().add(new ItemStack(Items.ARROW, 3));
         if (!took || AmmoSlots.stacks(p, ARROWS).get(0).getCount() != full || p.getInventory().countItem(Items.ARROW) != 2) {
-            helper.fail("3 arrows into a slot one short of full left " + AmmoSlots.stacks(p, ARROWS).get(0) + " and "
+            helper.fail("3 arrows into a slot one short of " + full + " left " + AmmoSlots.stacks(p, ARROWS).get(0) + " and "
                     + p.getInventory().countItem(Items.ARROW) + " in the bag (add returned " + took + ")");
             return;
         }

@@ -120,7 +120,7 @@ public final class AmmoStoreGameTest {
             return;
         }
         // A held slot tops up with more of the same, and never takes the plain arrows.
-        int full = new ItemStack(Items.SPECTRAL_ARROW).getMaxStackSize();   // x4 stacks (#386): 256, not 64
+        int full = held.getMaxStackSize();   // the pack's stack size (#386), not vanilla's 64
         rack.setItem(1, new ItemStack(Items.SPECTRAL_ARROW, full - 30 + 6));
         AmmoRefills.fromStore(p, Ammo.Kind.ARROWS, rack);
         held = AmmoSlots.stacks(p, Ammo.Kind.ARROWS).get(0);
