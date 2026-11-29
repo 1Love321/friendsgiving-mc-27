@@ -17,7 +17,7 @@ A Terraria-wiki-style site for the Friendsgiving 2027 pack: a page per item, blo
 | Exile Frontier `exile/bestiary`, `exile/foundry_spawns`, `residents`, `worldgen/biome` | Bosses and mobs (lore, behaviour, bestiary tiers, weaknesses), Foundry spawns, town folk (arrival, shop, quotes), biomes (climate, colours) |
 | `datapacks/exile-ores/.../ore_table.json` | Ore heights, vein sizes and acts |
 | Design document export, `tools/encyclopedia/src/*.md` (shared with the Compendium) | Planned content from the tables listed in `wiki.json` → `tables`, the 12 acts, and the guide pages in `wiki.json` → `guides` |
-| Progression ledger, `docs/progression/ledger/*.csv` | Act, gate, change, station, skill, replaced-by for every item it lists; stub pages for third-party items; "Cut from the pack" |
+| Progression ledger, `docs/progression/ledger/*.csv` (+ Core's expanded `exile/progression/*.json`, `datapacks/exile-progression`) | Act, gate, change, station, skill and level for every id; pages for third-party items, mobs, structures and mechanics; glob rows as Set pages with their members; family notes and design calls as guides. Rows whose change is cut, hide or merge, and ids in `c:hidden_from_recipe_viewers`, get no page: they are listed on "Removed content" with their replacement |
 | `pack/mods/*.pw.toml` | A page per third-party mod in the manifest |
 | `wiki.json` → `art` | Approved concept art from the Art Gallery, shown in infoboxes |
 
@@ -30,12 +30,16 @@ python3 tools/wiki/build.py            # writes tools/wiki/dist/{index.html,data
 python3 tools/wiki/build.py --check    # report only
 python3 tools/wiki/build.py --inline   # also dist/wiki-inline.html, one file you can open locally
 python3 tools/wiki/build.py --vanilla ~/path/to/client.jar   # vanilla sprites and names (otherwise vanilla items show as glyphs)
+python3 tools/wiki/build.py --ledger-root ../other-checkout   # read the ledger (and exile-progression data pack) from another checkout, e.g. an unmerged branch
 ```
 
 Python 3.12+, no packages. `dist/` is gitignored.
 
 ## Publish
 
+**Website.** `.github/workflows/wiki.yml` rebuilds the wiki on every push to `user/Ian` that touches content and deploys it to GitHub Pages at https://starfall.iancaltabiano.com (DNS: a `CNAME` record `starfall` → `cybersicilian.github.io`; repo Settings → Pages → Source: GitHub Actions, custom domain `starfall.iancaltabiano.com`; Settings → Environments → github-pages must allow the `user/Ian` branch).
+
+**Artifact.** 
 Publish `tools/wiki/dist/index.html` with the Artifact tool, passing `files: {"data/wiki.json": "tools/wiki/dist/data/wiki.json", "data/sprites.json": "tools/wiki/dist/data/sprites.json"}` and the wiki's `url` so the link stays the same.
 
 ## Refresh the design document first

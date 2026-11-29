@@ -141,6 +141,16 @@ table.wt { border-collapse: collapse; font-size: var(--step--1); min-width: 50%;
 .recipes td { vertical-align: middle; }
 .recipes .ings { display: flex; flex-direction: column; gap: 4px; }
 .recipes .st { white-space: nowrap; }
+.cui { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; padding: 8px; background: var(--slot); border: 2px solid var(--slot-edge); border-radius: 4px; width: max-content; max-width: 100%; }
+.cgrid { display: grid; gap: 2px; }
+.cins { display: flex; flex-wrap: wrap; gap: 2px; max-width: 230px; }
+.couts { display: flex; flex-direction: column; gap: 4px; }
+.cui .slot { width: 36px; height: 36px; }
+.cui .slot.big { width: 48px; height: 48px; }
+.cui .gs { display: inline-flex; }
+.cui a.gs:hover .slot { border-color: var(--brass-hi); }
+.arrow { width: 26px; height: 18px; flex: none; background: var(--slot-in); clip-path: polygon(0 35%, 60% 35%, 60% 0, 100% 50%, 60% 100%, 60% 65%, 0 65%); }
+.recipes .sub { margin-top: 4px; }
 .grid3 { display: inline-grid; grid-template-columns: repeat(3, 28px); gap: 2px; padding: 4px; background: var(--panel-2); border: 1px solid var(--rule); border-radius: 3px; margin-top: 4px; }
 .grid3 .slot { width: 28px; height: 28px; border-width: 1px; }
 details.rg summary { cursor: pointer; color: var(--ink-faint); font-size: .85em; }
@@ -250,11 +260,13 @@ const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": 
 const slugify = s => String(s).toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "");
 const TYPE = { item: "Items", block: "Blocks", mob: "Mobs", boss: "Bosses", biome: "Biomes", npc: "Town folk", potion: "Potions",
   food: "Food", skill: "Skills", perk: "Perks", feat: "Feats", background: "Backgrounds", material: "Materials", species: "Flora and fauna",
-  ingredient: "Alchemy ingredients", station: "Crafting stations", vehicle: "Vehicles", room: "Rooms", act: "Acts", mod: "Mods", chest: "Loot chests" };
+  ingredient: "Alchemy ingredients", station: "Crafting stations", vehicle: "Vehicles", room: "Rooms", act: "Acts", mod: "Mods", chest: "Loot chests",
+  set: "Sets", structure: "Structures", mechanic: "Mechanics" };
 const ONE = { item: "Item", block: "Block", mob: "Mob", boss: "Boss", biome: "Place", npc: "Town folk", potion: "Brew", food: "Food",
   skill: "Skill", perk: "Perk", feat: "Feat", background: "Background", material: "Material", species: "Species", ingredient: "Ingredient",
-  station: "Station", vehicle: "Vehicle", room: "Room", act: "Act", mod: "Mod", chest: "Loot chest", guide: "Guide" };
-const BROWSE = ["item", "block", "material", "mob", "boss", "biome", "npc", "potion", "ingredient", "food", "species", "skill", "perk", "feat", "background", "station", "vehicle", "room", "chest", "mod"];
+  station: "Station", vehicle: "Vehicle", room: "Room", act: "Act", mod: "Mod", chest: "Loot chest", guide: "Guide",
+  set: "Set", structure: "Structure", mechanic: "Mechanic" };
+const BROWSE = ["item", "block", "material", "mob", "boss", "biome", "npc", "potion", "ingredient", "food", "species", "skill", "perk", "feat", "background", "station", "vehicle", "room", "set", "structure", "mechanic", "chest", "mod"];
 
 /* ------------------------------------------------ sprites */
 const imgCache = new Map();
@@ -314,7 +326,7 @@ function glyph(title, k) {
 }
 function slotHTML(sp, title, k, n, cls = "") {
   const id = "s" + Math.random().toString(36).slice(2, 9);
-  if (sp) queueMicrotask(() => spriteURL(sp).then(u => { const el = document.getElementById(id); if (el && u) el.innerHTML = `<img alt="" src="${u}">`; }));
+  if (sp) queueMicrotask(() => spriteURL(sp).then(u => { const el = document.getElementById(id); if (el && u) { const k = el.querySelector(".n"); el.innerHTML = `<img alt="" src="${u}">` + (k ? k.outerHTML : ""); } }));
   return `<span class="slot ${cls}" id="${id}">${glyph(title, k)}${n && n != 1 ? `<span class="n">${esc(n)}</span>` : ""}</span>`;
 }
 
@@ -357,8 +369,9 @@ setInterval(() => {
     const el = document.getElementById(c.id); if (!el) continue;
     c.i = (c.i + 1) % c.mem.length; const inf = itemInfo(c.mem[c.i]);
     const slot = el.querySelector(".slot");
-    if (inf.sp) spriteURL(inf.sp).then(u => { if (u && slot) slot.innerHTML = `<img alt="" src="${u}">`; });
-    else if (slot) slot.innerHTML = glyph(inf.t, "item");
+    const keep = slot && slot.querySelector(".n"), tail = keep ? keep.outerHTML : "";
+    if (inf.sp) spriteURL(inf.sp).then(u => { if (u && slot) slot.innerHTML = `<img alt="" src="${u}">` + tail; });
+    else if (slot) slot.innerHTML = glyph(inf.t, "item") + tail;
     slot && (slot.title = inf.t);
   }
 }, 1200);
@@ -380,21 +393,43 @@ function stationLink(name) {
   const p = BYTITLE.get(String(name).toLowerCase()) || BYTITLE.get(String(name).replace(/^(Oritech|Create|Core) /, "").toLowerCase());
   return p ? `<a href="#${p.s}">${esc(name)}</a>` : esc(name);
 }
+function uiSlot(s, big) {
+  // one slot of a crafting UI: sprite, count, hover name, link, and cycling for tags
+  if (!s) return `<span class="slot${big ? " big" : ""}"></span>`;
+  if (s.fl) { const n = W.fluids[s.fl] || s.fl; return `<span class="slot${big ? " big" : ""}" title="${esc(n)}${s.n ? " · " + esc(s.n) + " mB" : ""}">${glyph(n, "potion")}</span>`; }
+  const mem = s.o || [];
+  const inf = mem[0] ? itemInfo(mem[0]) : { t: s.tag || "?", k: "item" };
+  const id = "g" + Math.random().toString(36).slice(2, 9);
+  if (mem.length > 1) cyclers.push({ id, mem, i: 0 });
+  const label = s.tag ? `Any ${tagName(s.tag)}` : inf.t;
+  const inner = slotHTML(inf.sp, inf.t, inf.k, s.n, big ? "big" : "");
+  return inf.s && mem.length === 1 ? `<a class="gs" id="${id}" href="#${inf.s}" title="${esc(label)}">${inner}</a>` : `<span class="gs il" id="${id}" title="${esc(label)}">${inner}</span>`;
+}
+function craftUI(r) {
+  const outs = r.out.map(o => uiSlot(o, true)).join("");
+  const arrow = `<span class="arrow" aria-hidden="true"></span>`;
+  if (r.g) {
+    const h = r.g.length, w = Math.max(...r.g.map(row => row.length));
+    const isTable = /crafting grid/i.test(r.st);
+    const W2 = isTable ? Math.max(3, w) : w, H2 = isTable ? Math.max(3, h) : h;
+    let cells = "";
+    for (let y = 0; y < H2; y++) for (let x = 0; x < W2; x++) cells += uiSlot(r.g[y] && r.g[y][x]);
+    return `<div class="cui"><div class="cgrid" style="grid-template-columns:repeat(${W2}, 36px)">${cells}</div>${arrow}<div class="couts">${outs}</div></div>`;
+  }
+  const shapeless = /crafting_shapeless/.test(r.ty);
+  const ins = r.in.map(s => uiSlot(s)).join("");
+  return `<div class="cui"><div class="cins">${ins}</div>${arrow}<div class="couts">${outs}</div></div>${shapeless ? `<div class="sub">Shapeless: any arrangement</div>` : ""}`;
+}
 function recipeTable(ids, title) {
   if (!ids || !ids.length) return "";
   const rows = ids.slice(0, 120).map(i => {
     const r = W.recipes[i];
     const outs = r.out.map(slotFor).join("<br>");
-    const ins = `<div class="ings">${r.in.map(slotFor).join("")}</div>`;
-    const grid = r.g ? `<details class="rg"><summary>Grid</summary><div class="grid3">${[0, 1, 2].map(y => [0, 1, 2].map(x => {
-      const s = r.g[y] && r.g[y][x]; if (!s) return `<span class="slot"></span>`;
-      const inf = s.o && s.o[0] ? itemInfo(s.o[0]) : { t: s.tag || "?", k: "item" };
-      return slotHTML(inf.sp, inf.t, inf.k, null);
-    }).join("")).join("")}</div></details>` : "";
-    return `<tr><td>${outs}</td><td>${ins}${grid}</td><td class="st">${stationLink(r.st)}${r.time ? `<div class="sub">${esc(r.time)}${/s$/.test(r.time) ? "" : " ticks"}</div>` : ""}</td></tr>`;
+    const names = `<div class="ings">${r.in.map(slotFor).join("")}</div>`;
+    return `<tr><td>${outs}</td><td>${craftUI(r)}<details class="rg"><summary>Ingredients</summary>${names}</details></td><td class="st">${stationLink(r.st)}${r.time ? `<div class="sub">${esc(r.time)}${/s$/.test(r.time) ? "" : " ticks"}</div>` : ""}</td></tr>`;
   }).join("");
   const more = ids.length > 120 ? `<p class="note">Showing 120 of ${ids.length} recipes.</p>` : "";
-  return `<h2>${esc(title)}</h2><div class="tw"><table class="wt recipes"><thead><tr><th>Result</th><th>Ingredients</th><th>Crafting station</th></tr></thead><tbody>${rows}</tbody></table></div>${more}`;
+  return `<h2>${esc(title)}</h2><div class="tw"><table class="wt recipes"><thead><tr><th>Result</th><th>Recipe</th><th>Station</th></tr></thead><tbody>${rows}</tbody></table></div>${more}`;
 }
 function dropsTable(dr, title = "Drops") {
   if (!dr || !dr.length) return "";
@@ -505,6 +540,7 @@ function viewPage(p) {
   h += recipeTable(p.ru, "Used in");
   if (p.usedby && p.usedby.length) h += `<h2>Used in brews</h2>${cards(p.usedby.map(s => BYSLUG.get(s)).filter(Boolean), pageSub)}`;
   if (p.path) h += pathDiagram(p.path);
+  if (p.mem && p.mem.length) h += `<h2>Members</h2><p class="meta">${p.memn} entr${p.memn === 1 ? "y" : "ies"} match <code>${esc(p.pat || "")}</code> and share this row of the ledger${p.memn > p.mem.length ? `; the first ${p.mem.length} are shown` : ""}.</p><div class="cards">${p.mem.map(id => { const i = itemInfo(id); return `<${i.s ? `a href="#${i.s}"` : "span"} class="card">${slotHTML(i.sp, i.t, i.k)}<span>${esc(i.t)}<small>${esc(id)}</small></span></${i.s ? "a" : "span"}>`; }).join("")}</div>`;
   h += `</div>`;
   h += navsFor(p);
   h += `<div class="cats"><b>Categories:</b>${(p.c || []).map(c => `<a href="#${catSlug(c)}">${esc(c)}</a>`).join("")}</div>`;
@@ -574,7 +610,7 @@ function viewGuide(g) {
   let h = `<div class="crumbs"><a href="#main">Starfall Wiki</a> › Guides</div><h1>${esc(g.t)}</h1><div class="body">`;
   if (g.gen === "progression" || g.gen === "start") h += progressionTable(g.gen === "start");
   h += g.html + `</div>`;
-  h += `<details class="navbox" open><summary>Guides</summary><div class="nb-row"><b>Guides</b><div>${W.guides.map(x => `<a href="#${x.s}"${x.s === g.s ? ' class="cur"' : ""}>${esc(x.t)}</a>`).join("")}</div></div></details>`;
+  h += `<details class="navbox" open><summary>Guides</summary><div class="nb-row"><b>${g.grp ? "Ledger notes" : "Guides"}</b><div>${W.guides.filter(x => (x.grp || "") === (g.grp || "")).map(x => `<a href="#${x.s}"${x.s === g.s ? ' class="cur"' : ""}>${esc(x.t)}</a>`).join("")}</div></div></details>`;
   return h;
 }
 function progressionTable(startOnly) {
@@ -608,7 +644,7 @@ function viewMain() {
   h += `<section class="box"><h2>Browse</h2><div class="in"><div class="tiles">${BROWSE.filter(k => cnt(k)).map(k => `<a class="tile" href="#${catSlug(TYPE[k])}">${esc(TYPE[k])}<span>${cnt(k)}</span></a>`).join("")}</div></div></section>`;
   h += `<section class="box"><h2>Bosses</h2><div class="in">${cards(bosses, p => p.a !== undefined ? "Act " + p.a : "")}</div></section>`;
   h += `</div><div style="display:grid;gap:18px;align-content:start;min-width:0">`;
-  h += `<section class="box"><h2>Guides</h2><div class="in guides">${W.guides.map(g => `<a href="#${g.s}">${esc(g.t)}<small>${esc(g.blurb)}</small></a>`).join("")}</div></section>`;
+  h += `<section class="box"><h2>Guides</h2><div class="in guides">${W.guides.filter(g => !g.grp).map(g => `<a href="#${g.s}">${esc(g.t)}<small>${esc(g.blurb)}</small></a>`).join("")}</div></section>`;
   if (qp) h += `<section class="box"><h2>Overheard</h2><div class="in"><p class="quote">“${esc(qt)}”</p><div>The <a href="#${qp.s}">${esc(qp.t)}</a></div></div></section>`;
   h += `<section class="box"><h2>About this wiki</h2><div class="in meta"><p>Pages regenerate from the repository whenever content changes, so they never drift from the game. Planned content comes from the <a href="${esc(m.design_doc)}" target="_blank" rel="noopener">design document</a>; the long-form version is <a href="${esc(m.compendium)}" target="_blank" rel="noopener">The Artificer's Compendium</a>; art is reviewed in the <a href="${esc(m.gallery)}" target="_blank" rel="noopener">Art Gallery</a>.</p>
   <p>Built ${esc(m.built)}${m.rev ? ` from <code>${esc(m.rev)}</code>` : ""}. ${m.ledger_rows ? `${m.ledger_rows} progression ledger rows.` : "The progression ledger is not merged yet."} ${m.vanilla ? "" : "Vanilla sprites show as glyphs until the build is given a client jar."}</p>
@@ -664,7 +700,8 @@ function rail(cur) {
   const a = (href, t, n) => `<a href="#${href}"${href === cur ? ' class="on"' : ""}>${esc(t)}${n !== undefined ? `<span>${n}</span>` : ""}</a>`;
   $("#rail").innerHTML = `<h4>Wiki</h4>${a("main", "Main page")}${W.guides.slice(0, 4).map(g => a(g.s, g.t)).join("")}
   <h4>Browse</h4>${BROWSE.filter(k => cnt(k)).map(k => a(catSlug(TYPE[k]), TYPE[k], cnt(k))).join("")}
-  <h4>More guides</h4>${W.guides.slice(4).map(g => a(g.s, g.t)).join("")}
+  <h4>More guides</h4>${W.guides.filter(g => !g.grp).slice(4).map(g => a(g.s, g.t)).join("")}
+  ${W.guides.some(g => g.grp === "ledger") ? `<h4>Progression ledger</h4>${W.guides.filter(g => g.grp === "ledger").map(g => a(g.s, g.t)).join("")}` : ""}
   <h4>Tools</h4>${a("random", "Random page")}${a("all", "All categories")}`;
 }
 

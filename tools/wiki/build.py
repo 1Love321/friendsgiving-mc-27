@@ -44,6 +44,7 @@ TYPE_LABEL = {
     "feat": "Feats", "background": "Backgrounds", "material": "Materials", "species": "Flora and fauna",
     "ingredient": "Alchemy ingredients", "station": "Crafting stations", "vehicle": "Vehicles",
     "room": "Rooms", "act": "Acts", "mod": "Mods", "chest": "Loot chests", "guide": "Guides",
+    "set": "Sets", "structure": "Structures", "mechanic": "Mechanics",
 }
 ACT_NAMES: dict[int, str] = {}
 
@@ -582,7 +583,7 @@ def slot_from(ing) -> dict | None:
     elif "tag" in ing:
         s = {"tag": ing["tag"], "o": tag_members(ing["tag"])}
     elif "item" in ing:
-        s = {"o": [full(ing["item"])]}
+        s = slot_from(ing["item"]) if not isinstance(ing["item"], str) else {"o": [full(ing["item"])]}
     elif "items" in ing and isinstance(ing["items"], (list, str)):
         s = slot_from(ing["items"])
     elif "id" in ing and isinstance(ing["id"], str):
@@ -699,7 +700,10 @@ def read_recipes(roots):
         if isinstance(j, dict):
             if j.get("type") == "neoforge:conditional" and j.get("recipes"):
                 j = j["recipes"][0].get("recipe", {})
-            add_recipe(rid, j, ns)
+            try:
+                add_recipe(rid, j, ns)
+            except Exception as e:  # odd recipe shapes should not stop the build
+                WARN.append(f"recipe {rid}: {e!r}")
 
 
 # ---------------------------------------------------------------- loot tables
@@ -1195,39 +1199,102 @@ BOSS_ACT = {1: 1, 2: 2, 3: 3, 4: 4, 5: 5, 6: 6, 7: 7, 8: 8, 9: 9, 10: 11}
 
 # ---------------------------------------------------------------- ledger and pack
 
+LEDGER_ROOT: Path = ROOT
+
+
+def ledger_station(st: str) -> str:
+    if not st:
+        return ""
+    if ":" in st:
+        ns, pth = st.split(":", 1)
+        if ns != "exile" and (f"block.{ns}.{pth}" in W.lang or f"{ns}:{pth}" in W.by_id):
+            return W.ilink(st)
+        return esc(pretty(pth))
+    return esc(st)
+
+
+def mod_name(ns: str) -> str:
+    return MODS.get(ns, {}).get("name") or LEDGER_MODS.get(ns) or pretty(ns)
+
+
+LEDGER_MODS: dict[str, str] = {}
+
+
 def read_ledger():
     """The progression ledger: docs/progression/ledger/<family>.csv (schema in docs/progression/README.md).
 
     Columns: mod,item,name,kind,act,gate,station,skill,level,change,mechanism,replaced_by,notes.
-    item is an id, a mob: id, or a glob/tag/structure:/loot:/recipe:/mechanic: row (not a page; skipped).
+      * an id row becomes (or enriches) that item's page;
+      * a glob or tag row becomes a set page listing its members (from Core's expanded per-id JSON);
+      * mob:, structure: and mechanic: rows become mob, structure and mechanic pages;
+      * recipe:, loot: and config rows are listed as changes on their mod's page.
     act is 0-11, or "-" for a cut row.
     """
     rows = []
     for rel in CONF.get("ledger", []):
-        d = (ROOT / rel)
-        files = sorted(d.glob("*.csv")) + sorted(d.glob("*.json")) if d.is_dir() else []
-        for f in files:
-            if f.suffix == ".csv":
-                with f.open(newline="", encoding="utf-8") as fh:
-                    rows += [dict(r, _family=f.stem) for r in csv.DictReader(fh)]
-            else:
-                j = jload(f)
-                rows += [dict(r, _family=f.stem) for r in (j if isinstance(j, list) else (j or {}).get("rows", []))]
+        d = LEDGER_ROOT / rel
+        if not d.is_dir():
+            continue
+        for f in sorted(d.glob("*.csv")):
+            with f.open(newline="", encoding="utf-8") as fh:
+                rows += [dict(r, _family=f.stem) for r in csv.DictReader(fh)]
+    if not rows:
+        return 0
+    expanded: dict[str, list[str]] = defaultdict(list)
+    pdir = LEDGER_ROOT / "mods/exile-core/src/main/resources/data/exile_core/exile/progression"
+    if pdir.is_dir():
+        for f in pdir.glob("*.json"):
+            expanded[f.stem] = [e["id"] for e in (jload(f) or {}).get("entries", []) if e.get("id")]
+    # mod names from catch-all rows ("cataclysm:*", "Cataclysm (anything not listed below)")
+    for r in rows:
+        it, nm = (r.get("item") or "").strip(), (r.get("name") or "").strip()
+        if it.endswith(":*") and nm and not it.startswith(("loot:", "structure:", "recipe:", "mob:")):
+            LEDGER_MODS.setdefault(it[:-2], re.sub(r"\s*\(.*$", "", nm).strip())
+    singles = {(r.get("item") or "").strip() for r in rows}
+    globs_by_family: dict[str, list] = defaultdict(list)
     used = 0
     for r in rows:
         r = {str(k).strip().lower(): (v.strip() if isinstance(v, str) else v) for k, v in r.items() if k}
-        iid = r.get("item") or r.get("id") or ""
-        kind = (r.get("kind") or "").lower() or None
-        if iid.startswith("mob:"):
-            iid, kind = iid[4:], "mob"
-        if not iid or iid.startswith(("#", "structure:", "loot:", "recipe:", "mechanic:")) or "*" in iid or iid.count(":") != 1:
+        iid, kind = r.get("item") or "", (r.get("kind") or "").lower()
+        fam, mod = r.get("_family", ""), r.get("mod") or ns_of(iid)
+        if not iid:
             continue
-        if kind not in (None, "item", "block", "mob", "boss", "food", "material"):
-            kind = None
-        p = W.item_page(iid, kind)
+        pre = iid.split(":", 1)[0] if iid.count(":") >= 2 or iid.startswith(("mechanic:", "#")) else ""
+        if iid.startswith("#"):
+            pre = "tag"
+        if pre in ("recipe", "loot") or kind == "config" or (pre == "" and "*" not in iid and iid.count(":") != 1):
+            LEDGER_CHANGES[mod].append(r)
+            continue
         used += 1
-        if r.get("name") and p.get("auto_t", True):
+        if pre == "mob" and "*" not in iid:
+            p = W.item_page(iid[4:], "boss" if kind in ("boss", "miniboss") else "mob")
+            if kind in ("boss", "miniboss") and p["k"] == "mob":
+                p["k"] = "boss"
+            if kind == "miniboss":
+                p["sub"] = "Miniboss"
+        elif pre in ("structure", "mechanic", "mob") or "*" in iid or pre == "tag":
+            k = {"structure": "structure", "mechanic": "mechanic"}.get(pre, "set")
+            if pre == "mob":
+                k = "set"
+            title = r.get("name") or pretty(iid.split(":")[-1].replace("*", "all"))
+            title = re.sub(r"\s*\(anything not listed[^)]*\)", "", title).strip() or pretty(mod)
+            p = W.page(f"{k}:{iid}", t=title, k=k, m=mod)
+            p["pattern"] = iid
+            if k == "set" and "*" in iid and pre == "":
+                globs_by_family[fam].append((iid, p))
+            if p.get("t") and not p.get("d"):
+                what = {"structure": "a structure", "mechanic": "a mechanic", "set": "a set of related entries"}[k]
+                p["d"] = f"<p><b>{esc(p['t'])}</b> is {what} from {esc(mod_name(mod))}, placed by the progression ledger.</p>"
+        else:
+            if kind not in ("item", "block", "boss", "food", "fluid", "effect", "enchantment", "dimension"):
+                kind = None
+            p = W.item_page(iid, kind if kind in ("item", "block") else None)
+            if kind in ("fluid", "effect", "enchantment", "dimension") and p["k"] in ("item", "block"):
+                p["k"] = {"dimension": "biome"}.get(kind, "item")
+                p["sub"] = pretty(kind)
+        if r.get("name") and (p.get("auto_t", False) or p["t"] == pretty(path_of(iid))):
             p["t"] = r["name"]
+            p.pop("auto_t", None)
         act = r.get("act")
         if act == "-" or (r.get("change") or "").lower() == "cut":
             p["cut"] = True
@@ -1235,15 +1302,35 @@ def read_ledger():
             n = first_int(act)
             if n is not None:
                 p["a"] = n
-        for k in ("gate", "change", "notes", "station", "skill", "level", "mechanism", "replaced_by"):
+        led = p.setdefault("led", {})
+        for k in ("gate", "change", "notes", "skill", "level", "mechanism", "replaced_by"):
             if r.get(k) and r[k] != "-":
-                p.setdefault("led", {})[k] = r[k]
-        if r.get("_family"):
-            p.setdefault("led", {})["family"] = r["_family"]
+                led[k] = r[k]
+        if r.get("station"):
+            led["station"] = ledger_station(r["station"])
+        led["family"] = fam
         p["ledger"] = True
-        if r.get("mod") and not p.get("m"):
-            p["m"] = r["mod"]
+        if not p.get("m") or p.get("m") == "minecraft" and mod != "minecraft":
+            p["m"] = mod
+    # members of each glob row: expanded ids not claimed by a single row or a more specific glob
+    import fnmatch
+    for fam, globs in globs_by_family.items():
+        ids = expanded.get(fam, [])
+        globs.sort(key=lambda g: -len(g[0].replace("*", "")))
+        for gid in ids:
+            if gid in singles:
+                continue
+            for pat, p in globs:
+                if fnmatch.fnmatchcase(gid, pat):
+                    p.setdefault("members", []).append(gid)
+                    break
+    for ns, name in LEDGER_MODS.items():
+        if ns not in MODS:
+            MODS[ns] = {"name": name, "short": name}
     return used
+
+
+LEDGER_CHANGES: dict[str, list] = defaultdict(list)
 
 
 def read_pack():
@@ -1264,6 +1351,22 @@ def read_pack():
         if mr:
             W.add_ib(p, "Modrinth", f"<a href='https://modrinth.com/mod/{esc(mr.group(1))}' target='_blank' rel='noopener'>{esc(mr.group(1))}</a>")
         p["d"] = f"<p><b>{esc(nm)}</b> is a third-party mod pinned in the pack manifest.</p>"
+
+
+def ledger_mod_pages():
+    for ns in sorted(set(LEDGER_MODS) | set(LEDGER_CHANGES)):
+        name = mod_name(ns)
+        p = W.pages.get(f"mod:{ns}") or W.find(name)
+        if p is None or p["k"] != "mod":
+            p = W.page(f"mod:{ns}", t=name, k="mod")
+            p["d"] = f"<p><b>{esc(name)}</b> is a mod in the pack. Its place on the act ladder is set by the progression ledger.</p>"
+        p["m"] = ns
+        p.setdefault("sub", "In the pack")
+        W.add_ib(p, "Namespace", f"<code>{esc(ns)}</code>")
+        ch = LEDGER_CHANGES.get(ns)
+        if ch:
+            rows = "".join(f"<tr><td><code>{esc(r.get('item'))}</code>{f'<div class=sub>{esc(r.get(chr(110)+chr(97)+chr(109)+chr(101)))}</div>' if r.get('name') else ''}</td><td class='num'>{esc(r.get('act', ''))}</td><td>{esc(r.get('change', ''))}</td><td>{esc(r.get('gate', ''))}</td><td>{esc(r.get('notes', ''))}</td></tr>" for r in ch[:200])
+            W.add_sec(p, "Recipe, loot and config changes", f"<p>Rows of the progression ledger that change this mod's recipes, loot or config rather than one item.</p><div class='tw'><table class='wt'><thead><tr><th>What</th><th>Act</th><th>Change</th><th>Gate</th><th>Notes</th></tr></thead><tbody>{rows}</tbody></table></div>")
 
 
 def read_our_mods():
@@ -1311,7 +1414,59 @@ def read_lang_entries():
 
 # ---------------------------------------------------------------- finalize
 
+REMOVED: list[dict] = []
+REMOVE_CHANGES = {"cut", "hide", "merge"}
+
+
+def drop_removed():
+    """Cut, hidden and merged entries (ledger change words, or c:hidden_from_recipe_viewers) are not content:
+    they leave the wiki and are listed on the "Removed content" page with what replaced them."""
+    hidden = set(tag_members("c:hidden_from_recipe_viewers"))
+    gone = set()
+    for key, p in list(W.pages.items()):
+        ch = (p.get("led") or {}).get("change", "").lower()
+        if p.get("cut") or ch in REMOVE_CHANGES or (p.get("id") in hidden and p["k"] not in ("mod",)):
+            if p["k"] in ("mod", "act", "skill", "perk"):
+                continue
+            led = p.get("led") or {}
+            REMOVED.append({"t": p["t"], "id": p.get("id") or p.get("pattern") or "", "m": p.get("m", ""),
+                            "ch": ch or ("hide" if p.get("id") in hidden else "cut"), "by": led.get("replaced_by", ""),
+                            "notes": led.get("notes", ""), "fam": led.get("family", "")})
+            gone.add(key)
+            if p.get("id"):
+                gone.add(p["id"])
+            del W.pages[key]
+    for rid in list(W.by_id):
+        if W.by_id[rid] not in W.pages:
+            del W.by_id[rid]
+    for k in list(W.by_norm):
+        if W.by_norm[k] not in W.pages:
+            del W.by_norm[k]
+    W.recipes = [r for r in W.recipes if not all(o in gone for s in r["out"] for o in s.get("o", [])[:1])]
+    for p in W.pages.values():
+        for k in ("hab", "mobs", "usedby"):
+            if p.get(k):
+                p[k] = [x for x in p[k] if x in W.pages]
+        if p.get("from"):
+            p["from"] = [f for f in p["from"] if f[1] not in gone]
+
+
+def removed_html() -> str:
+    if not REMOVED:
+        return "<p>Nothing is cut yet.</p>"
+    rows = []
+    for r in sorted(REMOVED, key=lambda r: (mod_name(r["m"]).lower(), r["t"].lower())):
+        by = r["by"]
+        byh = (W.ilink(by) if re.fullmatch(r"[a-z0-9_.-]+:[a-z0-9_/.-]+", by or "") else esc(by))
+        rows.append(f"<tr><td>{esc(r['t'])}<div class='sub'><code>{esc(r['id'])}</code></div></td><td>{esc(mod_name(r['m']))}</td><td>{esc(r['ch'])}</td><td>{byh}</td><td>{esc(r['notes'])}</td></tr>")
+    return (f"<p>{len(REMOVED)} entries from the pack's mods are cut, hidden or merged by the progression ledger, so they have no page. "
+            "Each row says what does the job instead. <b>cut</b>: removed from play. <b>hide</b>: still exists for another mod or a structure, but has no recipe and is hidden. "
+            "<b>merge</b>: unified into another item.</p>"
+            f"<div class='tw'><table class='wt'><thead><tr><th>Entry</th><th>Mod</th><th>Change</th><th>Replaced by</th><th>Notes</th></tr></thead><tbody>{''.join(rows)}</tbody></table></div>")
+
+
 def finalize(doc: Doc, vanilla_ok: bool):
+    drop_removed()
     # Recipes -> crafted-from / used-in.
     for i, r in enumerate(W.recipes):
         for s in r["out"]:
@@ -1464,7 +1619,8 @@ def summary_for(p: dict) -> str:
     kind = {"item": "an item", "block": "a block", "mob": "a mob", "boss": "a boss", "biome": "a place",
             "npc": "a town folk resident", "potion": "a brew", "food": "a food", "material": "a material",
             "species": "a species", "ingredient": "an alchemy ingredient", "station": "a crafting station",
-            "vehicle": "a vehicle", "room": "a room type", "chest": "a loot chest", "mod": "a mod"}.get(p["k"], "a page")
+            "vehicle": "a vehicle", "room": "a room type", "chest": "a loot chest", "mod": "a mod",
+            "set": "a set", "structure": "a structure", "mechanic": "a mechanic"}.get(p["k"], "a page")
     src = MODS.get(p.get("m", ""), {}).get("name")
     sub = f" ({esc(p['sub'].lower())})" if p.get("sub") and p["k"] not in ("item",) else ""
     if p.get("mod_hint") == "design" and not p.get("id"):
@@ -1527,6 +1683,11 @@ def export() -> dict:
             rec["skill"] = W.pages[p["skill"]]["slug"]
         if p.get("quotes"):
             rec["q"] = p["quotes"]
+        if p.get("members"):
+            rec["mem"] = p["members"][:400]
+            rec["memn"] = len(p["members"])
+        if p.get("pattern"):
+            rec["pat"] = p["pattern"]
         out_pages.append(rec)
     # Items referenced by recipes, drops and links need names and sprites even without pages.
     items = {}
@@ -1545,6 +1706,8 @@ def export() -> dict:
     for p in W.pages.values():
         for e in p.get("drops", []):
             need(e["id"])
+        for m in p.get("members", [])[:400]:
+            need(m)
         if p.get("id"):
             need(p["id"])
     for rec in out_pages:
@@ -1608,7 +1771,7 @@ def build_navs() -> dict:
         navs[sk["slug"]] = {"t": f"{sk['t']} perks", "g": [[b, [[x["slug"], x["t"]] for x in v]] for b, v in g.items()]}
     for ns, m in MODS.items():
         mem = [p for p in W.pages.values() if p.get("m") == ns and p["k"] in ("item", "block", "mob", "boss", "food", "biome", "npc")]
-        if mem and ns != "minecraft":
+        if mem and ns != "minecraft" and len(mem) <= 250:
             g = defaultdict(list)
             for p in mem:
                 g[TYPE_LABEL[p["k"]]].append([p["slug"], p["t"]])
@@ -1632,6 +1795,21 @@ def guides(doc: Doc) -> list[dict]:
             body.append(f"<h2>{esc(heading)}</h2>" + md_block(sec))
         out.append({"s": g["slug"], "t": g["title"], "k": "guide", "blurb": g.get("blurb", ""), "gen": g.get("generated"),
                     "html": "\n".join(body)})
+    out.append({"s": "removed-content", "t": "Removed content", "k": "guide", "blurb": "What the pack cuts, hides or merges, and what replaces each",
+                "html": resolve_tokens(removed_html())})
+    fam_dir = LEDGER_ROOT / "docs/progression/families"
+    if fam_dir.is_dir():
+        for f in sorted(fam_dir.glob("*.md")):
+            txt = f.read_text(encoding="utf-8")
+            m = re.match(r"#\s+(.*)", txt)
+            title = m.group(1).split(":", 1)[-1].strip() if m else pretty(f.stem)
+            body = re.sub(r"^#\s.*\n", "", txt, count=1)
+            out.append({"s": "ledger-" + slugify(f.stem), "t": title[:1].upper() + title[1:], "k": "guide", "grp": "ledger",
+                        "blurb": f"Progression ledger notes: {f.stem}", "html": md_block(body)})
+    dc = LEDGER_ROOT / "docs/progression/DESIGN-CALLS.md"
+    if dc.is_file():
+        out.append({"s": "ledger-design-calls", "t": "Design calls", "k": "guide", "grp": "ledger",
+                    "blurb": "Calls the ledger made with a default, for Ian to confirm", "html": md_block(re.sub(r"^#\s.*\n", "", dc.read_text(encoding="utf-8"), count=1))})
     title_re = build_title_re()
     for g in out:
         g["html"] = autolink(g["html"], title_re, "", set())
@@ -1655,15 +1833,23 @@ def main() -> int:
     ap.add_argument("--check", action="store_true")
     ap.add_argument("--inline", action="store_true", help="also write dist/wiki-inline.html with the data embedded")
     ap.add_argument("--vanilla", default=CONF.get("vanilla_assets"))
+    ap.add_argument("--ledger-root", help="a checkout whose docs/progression ledger (and exile-progression data pack) to read, e.g. an unmerged branch")
     a = ap.parse_args()
 
+    global LEDGER_ROOT
+    if a.ledger_root:
+        LEDGER_ROOT = Path(a.ledger_root).resolve()
     ALL_ROOTS.extend(all_roots())
+    extra = LEDGER_ROOT / "datapacks" / "exile-progression"
+    if LEDGER_ROOT != ROOT and extra.is_dir():
+        ALL_ROOTS.append(("exile-progression", extra))
     read_assets(ALL_ROOTS)
     read_vanilla(a.vanilla)
     read_tags(ALL_ROOTS)
     doc = Doc((HERE / CONF["design_src"]).resolve())
     read_lang_entries()
     read_our_mods()
+    n_ledger = read_ledger()
     read_recipes(ALL_ROOTS)
     read_loot(ALL_ROOTS)
     read_skills()
@@ -1674,7 +1860,7 @@ def main() -> int:
     read_machine_xp()
     read_design_tables(doc)
     read_pack()
-    n_ledger = read_ledger()
+    ledger_mod_pages()
     finalize(doc, bool(a.vanilla))
     data = export()
     data["guides"] = guides(doc)
