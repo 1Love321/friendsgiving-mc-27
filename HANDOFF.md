@@ -63,7 +63,10 @@ and redundancy audit, chemistry, what the pack removes, vehicles, multiblocks, t
 Exile Frontier: slice 1 (PR #15) and slice 2, the Sunken Foundry, Foundry Keeper and the Descent (PR #23, stacked), both build and start a server cleanly on the Mac; the Foundry had a visual pass on 2026-11-28 after Ian found the first look too plain. Later that day Ian reshaped it:
 - The surface gatehouse is now the Wake Hall, the world spawn, where every player first wakes from a cryopod.
 - Below the Keeper's Hall is an irregular 3D labyrinth with the Descent at its far end.
-- The walls are Foundry stone, which is blast-proof and nearly unbreakable without a post-dungeon tool (tier still to be decided, #65).
+- The walls are Foundry stone, which is blast-proof and nearly unbreakable without a post-dungeon tool (the first Nether-side Tinkers metal, Ian's call; wiring it waits on Tinkers, #65).
+- Cryopods are block entities with a door animation, sounds and an Iteration counter per death. A first wake ends with a wake log on a lectern by the door, two hints and starter barrels (#67).
+- No other structure starts within 32 chunks of (0,0) in the overworld (`FoundryClearing` and Frontier's first mixin, exempt tag `exile_frontier:allowed_near_foundry`, #47).
+- The Foundry's guardian roster is data (`exile/foundry_spawns/{upper,deep}.json`), still vanilla stand-ins until #56's own mobs land. The see-through Descent doorway (#48) waits on the Immersive Portals jar and a Mac test.
 
 The flat four-level maze is gone. New Frontier content is paused until things look good. Per the redundancy audit (#49) Frontier is moving onto Core's room rule and Commons' townsperson.
 World generation (merged from PR #46): the worldgen stack is pinned in `pack/mods/` (19 mods), the ore
@@ -200,6 +203,7 @@ the pack ships as a packwiz export (`cd pack && packwiz modrinth export`). Serve
 - 2026-11-28: skill progress lives in exile-rules `Progress`; Exile Core reads skills through `ExileSkills` and writes XP only through `ExileXp.award`/`awardFirst`/`grantLevel`. Felling pays per tree (sqrt, capped at 400 logs) so giant redwoods can't level Logging alone. Perk spending is by typing until the Ledger's star pages exist (#38).
 - 2026-11-28: world generation is judged by eye first (Ian: make it pretty before adding more); every worldgen change lands with an Exile Lens tour. Stack: Tectonic + Lithostitched, Terralith, TerraBlender, Incendium + Amplified Nether, Nullscape, YUNG's set, Create: Let The Adventure Begin. Out: When Dungeons Arise and village packs (second style, licences, room rules). Vanilla villages are replaced by Commons-ready pools, not reskinned. Lore books are logged in the Ledger; treatises raise a skill one level once (#45). Exile Core's jar carries the data packs as built-in, always-on packs instead of a loader mod (agreed with the plan thread, #7).
 - 2026-11-28: logical completion (Ian): a new material gets its full block family. Wood: the vanilla set in our mod, other mods' families via Every Compat (data-driven, no per-mod work). Stone: our own generator (#88); Core's congruency audit checks the families (#90).
+- 2026-11-28: congruency (Ian: every piece works with every system its siblings do, unless there is a very good reason). Exile Core audits 25 families (logs, ores, ingots, foods and others) for shared tags, recipe types, fuel, compost, food table, skill XP and furniture, using `libs/exile-rules` CongruencyAudit. A game test fails on any gap. Exceptions are globs in `data/exile_core/exile/congruency/pack.json`, each with its reason. `/exile audit [family]` and `logs/exile-congruency.txt` list the gaps.
 - Detailed design decisions are in the plan doc's "Open questions and decisions".
 
 ## Deltas

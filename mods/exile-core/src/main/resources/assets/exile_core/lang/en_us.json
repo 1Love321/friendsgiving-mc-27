@@ -373,6 +373,7 @@
   "exile_core.cmd.not_legendary": "%s must be at 99 to become Legendary",
   "exile_core.cmd.flaw_off": "Your flaw is bought off for 3 perk points",
   "exile_core.cmd.flaw_kept": "You need a background and 3 free perk points",
+  "exile_core.audit.summary": "Congruency audit: %s gaps (full list in logs/exile-congruency.txt)",
   "exile_core.alchemy.added": "%s goes in",
   "exile_core.alchemy.added_ground": "%s goes in, ground %s%%",
   "exile_core.alchemy.bottled": "Bottled: %s",

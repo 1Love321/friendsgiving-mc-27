@@ -35,6 +35,9 @@ public class CryopodBlockEntity extends BlockEntity {
     static final int VENT = 22;
     static final int UNSEAL = 46;
     static final int DONE = 70;
+    /** On a first wake, the cycle runs on past {@link #DONE} with a hint every this many ticks. */
+    static final int HINT_GAP = 80;
+    static final int HINTS = 2;
 
     @Nullable
     private UUID sleeper;
@@ -134,13 +137,23 @@ public class CryopodBlockEntity extends BlockEntity {
                     fz + out.getStepZ() * 0.5, 24, 0.3, 0.6, 0.3, 0.04);
         }
         if (t >= DONE) {
-            pod.cycle = -1;
+            boolean first = pod.iteration == 1;
             ServerPlayer player = pod.sleeper == null ? null : server.getServer().getPlayerList().getPlayer(pod.sleeper);
-            if (player != null) {
-                player.displayClientMessage(Component.translatable(
-                        pod.iteration == 1 ? "exile_frontier.cryo.open.first" : "exile_frontier.cryo.open"), true);
+            int after = t - DONE;
+            if (player != null && after % HINT_GAP == 0) {
+                int n = after / HINT_GAP;
+                if (n == 0) {
+                    player.displayClientMessage(Component.translatable(
+                            first ? "exile_frontier.cryo.open.first" : "exile_frontier.cryo.open"), true);
+                } else if (first) {
+                    // A first wake walks the newcomer through the hall: the log, the barrels, the stair.
+                    player.displayClientMessage(Component.translatable("exile_frontier.cryo.hint." + n), true);
+                }
             }
-            pod.setChanged();
+            if (!first || after >= HINTS * HINT_GAP) {
+                pod.cycle = -1;
+                pod.setChanged();
+            }
         }
     }
 
