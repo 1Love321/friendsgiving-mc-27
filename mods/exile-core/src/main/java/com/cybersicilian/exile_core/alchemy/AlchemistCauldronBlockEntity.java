@@ -75,9 +75,14 @@ public class AlchemistCauldronBlockEntity extends BlockEntity implements KeepsSt
         if (cauldron == null) {
             AlchemyTables.MapEntry entry = AlchemyTables.map(mapId);
             if (entry == null) return null;
-            cauldron = AlchemyCauldron.replay(entry.map(), AlchemyEffects.CFG, brewer, savedSteps, AlchemyTables::ingredient);
+            cauldron = AlchemyCauldron.replay(map(entry), AlchemyEffects.CFG, brewer, savedSteps, AlchemyTables::ingredient);
         }
         return cauldron;
+    }
+
+    /** The base's map as this vessel reaches it: a clay cauldron only reaches the middle. */
+    private AlchemyMap map(AlchemyTables.MapEntry entry) {
+        return AlchemistCauldronBlock.vessel(getBlockState()).map(entry.map());
     }
 
     // --- actions (server) ------------------------------------------------------------------------------------
@@ -285,7 +290,7 @@ public class AlchemistCauldronBlockEntity extends BlockEntity implements KeepsSt
         brewerLocked = true;
         see(player);
         AlchemyTables.MapEntry entry = AlchemyTables.map(mapId);
-        cauldron = rc.repeat(entry.map(), AlchemyEffects.CFG, brewer, AlchemyTables::ingredient);
+        cauldron = rc.repeat(map(entry), AlchemyEffects.CFG, brewer, AlchemyTables::ingredient);
         fromCard = true;
         changed();
         return cauldron.result().isPresent() ? null : Component.translatable("exile_core.alchemy.card_failed");

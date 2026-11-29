@@ -79,5 +79,10 @@
     "trigger": "respawn",
     "text": "exile_core.hint.first_death",
     "delay": 60
+  },
+  "first_clay_cauldron": {
+    "trigger": "place",
+    "match": "exile_core:clay_cauldron",
+    "text": "exile_core.hint.first_clay_cauldron"
   }
 }

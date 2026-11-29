@@ -57,13 +57,19 @@ public final class AlchemyRegistry {
             AlchemyBenchBlock::new, BlockBehaviour.Properties.of().mapColor(MapColor.WOOD)
                     .strength(2.5f).sound(SoundType.WOOD));
 
+    /** The Act 0 vessel: formed from clay, fired in the pit kiln, set over a campfire; water and basic draughts only. */
+    public static final DeferredBlock<AlchemistCauldronBlock> CLAY_CAULDRON = BLOCKS.registerBlock("clay_cauldron",
+            p -> new AlchemistCauldronBlock(p, AlchemistCauldronBlock.CLAY), BlockBehaviour.Properties.of()
+                    .mapColor(MapColor.TERRACOTTA_ORANGE).strength(0.8f).sound(SoundType.DECORATED_POT).noOcclusion());
+
     public static final Supplier<BlockEntityType<AlchemistCauldronBlockEntity>> CAULDRON_BE =
             BLOCK_ENTITIES.register("alchemist_cauldron",
-                    () -> BlockEntityType.Builder.of(AlchemistCauldronBlockEntity::new, CAULDRON.get()).build(null));
+                    () -> BlockEntityType.Builder.of(AlchemistCauldronBlockEntity::new, CAULDRON.get(), CLAY_CAULDRON.get()).build(null));
 
     // --- items ---
     public static final DeferredItem<BlockItem> CAULDRON_ITEM = ITEMS.registerSimpleBlockItem(CAULDRON);
     public static final DeferredItem<BlockItem> BENCH_ITEM = ITEMS.registerSimpleBlockItem(BENCH);
+    public static final DeferredItem<BlockItem> CLAY_CAULDRON_ITEM = ITEMS.registerSimpleBlockItem(CLAY_CAULDRON);
 
     public static final DeferredItem<BrewItem> FLASK = ITEMS.register("flask",
             () -> new BrewItem(BrewKind.FLASK, new Item.Properties().stacksTo(1)));

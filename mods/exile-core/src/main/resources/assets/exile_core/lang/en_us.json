@@ -527,5 +527,9 @@
   "tag.item.exile_core.cordage": "Cordage",
   "tag.item.exile_core.hides": "Hides",
   "exile_core.hint.first_container": "This holds loose things only. Anything you can place goes in a stockpile.",
-  "exile_core.hint.first_hide": "A hide. Three of them and some cordage make a Hide Sack, which you can pick up with everything still inside."
+  "exile_core.hint.first_hide": "A hide. Three of them and some cordage make a Hide Sack, which you can pick up with everything still inside.",
+  "block.exile_core.clay_cauldron": "Clay Cauldron",
+  "item.exile_core.unfired_clay_cauldron": "Unfired Clay Cauldron",
+  "exile_core.alchemy.clay_water_only": "A clay cauldron only holds water",
+  "exile_core.hint.first_clay_cauldron": "Set the clay cauldron over a lit campfire and fill it with water. Herbs you add push the brew across the scheme; stir with a paddle, then work the bellows when it sits on a draught. Only the middle of the map is in reach of clay."
 }

@@ -1,8 +1,10 @@
 package com.cybersicilian.exile_core.alchemy;
 
+import com.cybersicilian.exile.rules.alchemy.AlchemyMap;
 import com.cybersicilian.exile.rules.alchemy.BrewKind;
 import com.cybersicilian.exile_core.ExileCore;
 import com.mojang.serialization.MapCodec;
+import java.util.Set;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.particles.ParticleTypes;
 import net.minecraft.core.registries.Registries;
@@ -41,32 +43,71 @@ import net.minecraft.world.phys.shapes.VoxelShape;
  * brew map. Everything is done with things in hand: an ingredient (used, or dropped in), the paddle to stir, the
  * ladle, a salt, the bellows to heat, a vial or flask body to bottle, paper to write a recipe card, a recipe card to
  * repeat one. Sneak with an empty hand to tip it out.
+ *
+ * <p>Two vessels share this block (Ian, 29 Nov 2026: "a clay cauldron for basic alchemy"): the clay cauldron of Act 0,
+ * shaped on the clay forming table and fired in the pit kiln, holds only water, sits over a campfire and reaches only
+ * the middle of the water map (the basic draughts); the alchemist's cauldron reaches every base's whole map.
  */
 public class AlchemistCauldronBlock extends BaseEntityBlock {
     public static final MapCodec<AlchemistCauldronBlock> CODEC = simpleCodec(AlchemistCauldronBlock::new);
+    public static final MapCodec<AlchemistCauldronBlock> CLAY_CODEC = simpleCodec(p -> new AlchemistCauldronBlock(p, CLAY));
     /** Blocks that heat the cauldron from below (campfires must be lit). */
     public static final TagKey<Block> HEAT_SOURCES =
             TagKey.create(Registries.BLOCK, ResourceLocation.fromNamespaceAndPath(ExileCore.MODID, "alchemy_heat_sources"));
-    private static final VoxelShape INSIDE = box(2, 4, 2, 14, 16, 14);
-    private static final VoxelShape SHAPE = Shapes.join(Shapes.block(), INSIDE, BooleanOp.ONLY_FIRST);
+    /** What heats a clay cauldron: a lit campfire, nothing hotter (it would crack). */
+    public static final TagKey<Block> CLAY_HEAT_SOURCES =
+            TagKey.create(Registries.BLOCK, ResourceLocation.fromNamespaceAndPath(ExileCore.MODID, "alchemy_clay_heat_sources"));
 
-    public AlchemistCauldronBlock(Properties props) { super(props); }
+    /**
+     * A vessel: what heats it, how far across the map its marker can go (0 is the whole map), which bases it holds
+     * (empty is every base), and where its liquid sits (block-local height and radius, in sixteenths).
+     */
+    public record Vessel(String id, TagKey<Block> heat, double reach, Set<String> bases, float surface,
+                         float radius, VoxelShape shape) {
+        public boolean holds(String base) { return bases.isEmpty() || bases.contains(base); }
+
+        public AlchemyMap map(AlchemyMap full) {
+            return reach > 0 ? full.within(reach) : full;
+        }
+    }
+
+    public static final Vessel ALCHEMIST = new Vessel("alchemist", HEAT_SOURCES, 0, Set.of(), 14, 6,
+            Shapes.join(Shapes.block(), box(2, 4, 2, 14, 16, 14), BooleanOp.ONLY_FIRST));
+    /** Reach 6.5 of the water map's 10: the eight basic draughts nearest the centre; the life flask is out of reach. */
+    public static final Vessel CLAY = new Vessel("clay", CLAY_HEAT_SOURCES, 6.5, Set.of("water"), 12.5f, 4,
+            Shapes.join(box(2, 0, 2, 14, 13.5, 14), box(4, 10, 4, 12, 16, 12), BooleanOp.ONLY_FIRST));
+
+    private final Vessel vessel;
+
+    public AlchemistCauldronBlock(Properties props) { this(props, ALCHEMIST); }
+
+    public AlchemistCauldronBlock(Properties props, Vessel vessel) {
+        super(props);
+        this.vessel = vessel;
+    }
+
+    public Vessel vessel() { return vessel; }
+
+    /** The vessel of the cauldron at this block state (the alchemist's for anything else). */
+    public static Vessel vessel(BlockState state) {
+        return state.getBlock() instanceof AlchemistCauldronBlock b ? b.vessel : ALCHEMIST;
+    }
 
     @Override
-    protected MapCodec<? extends BaseEntityBlock> codec() { return CODEC; }
+    protected MapCodec<? extends BaseEntityBlock> codec() { return vessel == CLAY ? CLAY_CODEC : CODEC; }
 
     @Override
     protected RenderShape getRenderShape(BlockState state) { return RenderShape.MODEL; }
 
     @Override
-    protected VoxelShape getShape(BlockState state, BlockGetter level, BlockPos pos, CollisionContext ctx) { return SHAPE; }
+    protected VoxelShape getShape(BlockState state, BlockGetter level, BlockPos pos, CollisionContext ctx) { return vessel.shape(); }
 
     @Override
     public BlockEntity newBlockEntity(BlockPos pos, BlockState state) { return new AlchemistCauldronBlockEntity(pos, state); }
 
     public static boolean heated(Level level, BlockPos pos) {
         BlockState below = level.getBlockState(pos.below());
-        if (!below.is(HEAT_SOURCES)) return false;
+        if (!below.is(vessel(level.getBlockState(pos)).heat())) return false;
         return !below.hasProperty(BlockStateProperties.LIT) || below.getValue(BlockStateProperties.LIT);
     }
 
@@ -84,6 +125,10 @@ public class AlchemistCauldronBlock extends BaseEntityBlock {
         if (!be.hasLiquid()) {
             AlchemyTables.MapEntry base = AlchemyTables.mapFilledBy(stack);
             if (base == null) return ItemInteractionResult.PASS_TO_DEFAULT_BLOCK_INTERACTION;
+            if (!vessel.holds(base.map().base())) {
+                player.displayClientMessage(Component.translatable("exile_core.alchemy.clay_water_only"), true);
+                return ItemInteractionResult.SUCCESS;
+            }
             be.fill(base, sp);
             if (!player.getAbilities().instabuild) {
                 if (stack.getItem() instanceof BucketItem) player.setItemInHand(hand, new ItemStack(Items.BUCKET));
