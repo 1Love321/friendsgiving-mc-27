@@ -36,7 +36,7 @@ Prior work and decisions also sit in Ian's Engineering Journal (Composite), jour
   Exile Core compiles these sources into its jar (`srcDir` in its `build.gradle`).
 - `mods/exile-commons/`: settlements, market, coins, townspeople, chunk keeping (see its README). First slice merged
   2026-11-28: builds and passes 25 tests on the Mac; not yet run in a server (#24).
-- `mods/oritech/`: our private Oritech fork (upstream 1.2.15, CC0), its own Gradle build: `cd mods/oritech && ./gradlew :neoforge:build`. See its FORK.md.
+- `mods/oritech/`: our private Oritech fork (upstream 1.2.15, CC0), its own Gradle build: `cd mods/oritech && ./gradlew :neoforge:build` (about 5 min warm; `:neoforge:runServer` boots in about 3 min, run dir `neoforge/run`, gitignored). FORK.md lists every pack change. Recipe cuts for Oritech live in `user/Ian`'s `datapacks/exile-progression`, not in the fork.
 - `mods/exile-frontier/`: the Terraria-track mod (bosses, biomes, the Sunken Foundry); see its README. Gradle project `:exile-frontier`.
 - `settings.gradle` (root): Gradle composite, `includeBuild` per mod; `build.gradle` has `buildMods` and `cleanMods`.
 - `pack/`: packwiz manifest. `pack/mods/` pins every third-party mod to a NeoForge 1.21.1 build (one `.pw.toml` each); `pack/ROSTER.md` lists them by role with version, license and notes; `pack/tools/add-curseforge.sh` adds the CurseForge-only mods; `pack/tools/boot-test.sh` installs into `pack-run/` (gitignored) and boots a server; results in `pack/BOOT-TEST.md`.
@@ -83,6 +83,8 @@ The starter on `main` has no gameplay registries, furniture/material/price table
 
 The active NeoForge pack is on `origin/user/Ian` (6155ce89 when checked); `main` remains the separate Forge starter. Issue [#20](https://github.com/cybersicilian/friendsgiving-mc-27/issues/20) must be continued on the pack baseline, not reimplemented here. Its issue comment revises the original no-grid requirement: inventory is 1x1 and station grids expand by purchased cells. Act 0 crafting is already present on that branch; the full overhaul remains open.
 
+Oritech fork (2026-11-29, #8): the fork in `mods/oritech` now has its first pack changes, on `main` (24f62b77, 72244945; list in `mods/oritech/FORK.md`): recipe viewers show counted ingredients and the foundry runs netherite as 4 scrap + 4 gold; all energy text is J/W (`util/EnergyUnits`); cables pull from pure FE sources; clumps and gems are renamed Washed X Grit and X Concentrate. `:neoforge:build` passes, and the dev server reached Done with no errors. Nothing has been checked in a client, and the cable pull has not been run against a Crafts and Additions alternator (#120). `user/Ian` still has the unchanged fork, and its progression pack switches off the foundry netherite (#267).
+
 Exile Frontier (2026-11-29; detail in [docs/handoff/frontier.md](docs/handoff/frontier.md)):
 - Slices 1 and 2 are on `user/Ian`: the Sunken Foundry, Wake Hall and cryopods, the Keeper and the Descent.
 - Bestiary: #18 is closed. #236 covers the Legends mobs that still have no pages.
@@ -114,7 +116,7 @@ Agents:
 - #16 large: Exile Core world systems (no vanilla XP, stockpiles, inventory growth, finite world, pollution, garbage).
 - #19 large: Exile Core combat skills, Agility, bestiary, map, body, implants.
 - #20 large: Exile Core crafting overhaul (stations, menu, craft from nearby).
-- #8 large: Oritech fork as the multiblock tier; the unchanged fork builds and its server reaches Done on the Mac (392e5a4, 22 min build). Next: the reshaping and the recipe changes in the #8 comments; done when it fits the design document.
+- #8 large: Oritech fork as the multiblock tier. First pass is on `main` (24f62b77): ingredient counts (4 + 4 netherite), J/W units, cables carry any FE, ore chain names. The recipe cuts live in `user/Ian`'s progression data pack. Next: #267 small (bring the fork to `user/Ian` and drop the netherite stub; done when EMI shows 4 + 4 and the foundry crafts it), #266 medium (Roast step, about 2.5 per ore), #268 large (retexture).
 - #54 large: bees and genetics (one genome in exile-rules, Complicated Bees fork); done when two bee species cross with Ledger odds the tests verify.
 - #90 large: logical completion: the `exile/families` manifest, a pack test and gap fill (Design tab rules 5 and 6); done when the test is green.
 - #59 medium: split the Abiotic Factor verdicts into owner-mod work (bench attachments into #20, research into #22, hazards, raids).
@@ -167,7 +169,7 @@ the pack ships as a packwiz export (`cd pack && packwiz modrinth export`). Serve
 - #141 Exile Tinkers: forging step; #142 Resonance pays enchanting and anvil costs; #143 Curios slot group and accessory affixes; #144 own tool and material art; #145 remove vanilla gear; #146 bridge sync hooks and game test
 - #65 Foundry stone breaker: wired from Exile Tinkers (cobalt-family heads); Frontier owner to check in a dev world
 - #7 The one ore data pack
-- #8 Oritech: fork and fit it as the multiblock tier
+- #8 Oritech: fork and fit it as the multiblock tier; #266 Roast step and chain yields; #267 the fork on `user/Ian` and the 4 + 4 netherite; #268 retexture to the pack look
 - #9, #11, #13, #14 Exile Frontier (client playtest, town folk into Exile Commons, rest of the first wave, art); #53, #55 its new bosses
 - #16 Exile Core: world systems
 - #17 Later: dynamic content hooks for AI-generated content
