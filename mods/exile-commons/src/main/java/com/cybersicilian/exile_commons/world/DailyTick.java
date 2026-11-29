@@ -1,6 +1,8 @@
 package com.cybersicilian.exile_commons.world;
 
+import com.cybersicilian.exile.rules.automata.Automaton;
 import com.cybersicilian.exile_commons.ExileCommons;
+import com.cybersicilian.exile_core.automata.Automata;
 import com.cybersicilian.exile_commons.economy.Coins;
 import com.cybersicilian.exile_commons.economy.CommodityRegistry;
 import com.cybersicilian.exile_commons.keeping.ChunkKeeping;
@@ -80,6 +82,7 @@ public final class DailyTick {
     public static void runDay(MinecraftServer server, SettlementData data, long day) {
         for (SettlementData.Town town : data.towns()) {
             Optional<ServerLevel> world = level(server, town.dimension);
+            world.ifPresent(l -> town.settlement.guards = guards(l, town));
             Settlement.DayReport report = town.settlement.step(goods, professions, UUID::randomUUID,
                     () -> world.flatMap(l -> specialistArrival(l, town)));
             world.ifPresent(l -> {
@@ -95,6 +98,15 @@ public final class DailyTick {
         data.stepLinks();
         upkeep(server, data);
         data.setDirty();
+    }
+
+    /** Powered guard golems standing in town (loaded ones only; an unloaded town keeps no watch). */
+    static int guards(ServerLevel level, SettlementData.Town town) {
+        if (!level.hasChunkAt(town.center)) return 0;
+        return level.getEntitiesOfClass(net.minecraft.world.entity.Mob.class,
+                new net.minecraft.world.phys.AABB(town.center).inflate(SettlementData.TOWN_RADIUS),
+                m -> town.contains(level, m.blockPosition()) && Automata.powered(m)
+                        && Automata.duty(m).orElse(null) == Automaton.Duty.GUARD).size();
     }
 
     private static Optional<String> specialistArrival(ServerLevel level, SettlementData.Town town) {

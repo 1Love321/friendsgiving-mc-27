@@ -73,6 +73,13 @@ public final class ExileCompat {
         // Liquid Resonance is CEI's fluid, so the faces need it too (compat/resonance).
         boolean resonance = mods.isLoaded(com.cybersicilian.exile_core.compat.resonance.LiquidResonance.MOD);
         if (resonance && mods.isLoaded(BOTANIA)) com.cybersicilian.exile_core.compat.botania.ManaPools.init(modBus);
+        // Golem automata (automata/): Friends&Foes' tuff and copper golems as bodies; Iron's mana winds cells.
+        if (mods.isLoaded(com.cybersicilian.exile_core.compat.friendsandfoes.FriendsAndFoesGolems.MODID)) {
+            com.cybersicilian.exile_core.compat.friendsandfoes.FriendsAndFoesGolems.init(modBus);
+        }
+        if (mods.isLoaded(com.cybersicilian.exile_core.compat.irons.IronsMana.MODID)) {
+            com.cybersicilian.exile_core.compat.irons.IronsMana.init();
+        }
         ExileCore.LOGGER.info("Exile Core compat: machine namespaces {}", MachineBuilding.watched());
     }
 }

@@ -172,6 +172,15 @@ dependencies {
     // whose API classes are byte-identical to this jar. Soft: only compat/portals/ImmersivePortalsBridge names its
     // classes, behind ModList.isLoaded("immersive_portals_core"); mixin/PortalGateMixin is a @Pseudo mixin.
     compileOnly 'maven.modrinth:zf4Szzx2:HbBv6YVB'
+    // Golem automata (automata/). Friends&Foes neoforge-5.0.5 (project BOCJKD49, version SHNibBGE; CC-BY-NC-ND-4.0):
+    // its tuff and copper golems are bodies. Soft: only compat/friendsandfoes names its classes. In the dev run only with
+    // -PwithFriendsAndFoes (it needs Resourceful Lib 3.0.12, project G1hIVOrD, version x99nCLTm).
+    compileOnly 'maven.modrinth:BOCJKD49:SHNibBGE'
+    if (project.hasProperty('withFriendsAndFoes')) {
+        localRuntime 'maven.modrinth:BOCJKD49:SHNibBGE'
+        localRuntime 'maven.modrinth:G1hIVOrD:x99nCLTm'
+    }
+    // Iron's Spells (compileOnly above) also winds a Resonance cell from its mana bar (compat/irons).
 }
 
 var generateModMetadata = tasks.register('generateModMetadata', ProcessResources) {

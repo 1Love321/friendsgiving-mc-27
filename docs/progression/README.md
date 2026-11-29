@@ -226,3 +226,4 @@ writes one `<jar>.json` per jar listing its mods, items, blocks, en_us names (`l
 | `wiring` | enderio, endercore; Ender IO is kept only for its energy conduits, as Exile Core's four wire colours (`docs/wiring-conduits.md`) |
 | `brewing` | brewinandchewin; the keg ferments drinks, cheese and preserves, and every drink is also a fluid (`docs/guns-and-brewing.md`) |
 | `guns` | irons_artifice, cgs, ntgl; guns are built on Exile Tinkers' assembly bench (docs/guns-and-brewing.md) |
+| `automata` | friendsandfoes; Exile Core's golem automata and the Resonance cell (`docs/automata.md`). Friends&Foes' other mobs still need rows |
