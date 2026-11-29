@@ -6,7 +6,8 @@
   "compatibilityLevel": "JAVA_21",
   "mixins": [
     "pack.BackpackOpenPayloadMixin",
-    "pack.BackpackContextItemAccess"
+    "pack.BackpackContextItemAccess",
+    "pack.TransferLockedRowsMixin"
   ],
   "client": [
     "pack.client.StorageScreenBandMixin"

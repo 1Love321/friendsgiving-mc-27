@@ -2,7 +2,9 @@
 """Pixel mock of the pack's inventory (inventory/client/ExileInventoryScreen.java), side by side in two states: the
 start of the game (nothing on your back, one row of your own, your own grid one cell), and later (the elytra worn on
 the back, which carries nothing, so the pack rows stay blocked; both pocket perks and both carpentry perks taken, so
-three rows of your own and a 3x3 grid). Both show the accessory column (the back slot, the pool of 3, 3 more blocked).
+three rows of your own and a 3x3 grid, with a boat being crafted by hand: the arrow half filled with brass, the boat
+faded until it's done). Both show the accessory column (the back slot, the pool of 3, 3 more blocked, an eye beside each
+open one, one shut) and the kit controls: sort right of your rows, return-the-grid under the arrow (kit_controls.py).
 
 Reads the textures kit_textures.py writes and the layout numbers of inventory/InventoryLayout.java; the vanilla item
 art (the elytra) comes from the client jar. Text is Minecraft's own font (mcfont.py).
@@ -15,6 +17,7 @@ from pathlib import Path
 
 from PIL import Image
 
+import kit_controls as kit
 from kit_textures import CLIENT_JAR
 
 ROOT = Path(__file__).resolve().parents[2]
@@ -26,7 +29,9 @@ BLOCKED = ASSETS / "exile_core/textures/gui/sprites/inventory/blocked.png"
 WIDTH, HEIGHT, SLOT, LEFT = 176, 242, 18, 8
 CRAFT_X, CRAFT_Y, CRAFT_SIZE, PACK_Y, PACK_ROWS, PACK_MAX = 80, 8, 3, 84, 4, 36
 OWN_Y = 160
+RESULT_X, RESULT_Y, ARROW_X, ARROW_Y = 152, 26, 134, 28   # ExileInventoryScreen's arrow
 COLUMN_X, COLUMN_Y, COLUMN_INSET, CAP = -21, 8, 8, 7
+EYE_LEFT = 7 + 9                     # CuriosCompat.EYE_LEFT
 ICONS = {   # slot (x, y) -> its empty icon
     (8, 8): "minecraft/textures/item/empty_armor_slot_helmet.png",
     (8, 26): "minecraft/textures/item/empty_armor_slot_chestplate.png",
@@ -46,12 +51,13 @@ def icon(im, img, x, y):
     im.alpha_composite(img.convert("RGBA"), (x, y))
 
 
-def screen(pack, back_item=None, own=1, ring=1):
-    """One state of the screen, with room on the left for the column."""
+def screen(pack, back_item=None, own=1, ring=1, craft=None):
+    """One state of the screen, with room on the left for the column and on the right for the sort stud. craft is
+    (cell image, cells, result image, progress) for a recipe being worked in your own grid."""
     tex = Image.open(TEX).convert("RGBA")
     blocked = Image.open(BLOCKED).convert("RGBA")
-    left = COLUMN_INSET - COLUMN_X
-    im = Image.new("RGBA", (left + WIDTH, HEIGHT), (0, 0, 0, 0))
+    left = EYE_LEFT - COLUMN_X   # room for the column and the eyes beside it
+    im = Image.new("RGBA", (left + WIDTH + kit.SIZE + 3, HEIGHT), (0, 0, 0, 0))
     cx = left + COLUMN_X - COLUMN_INSET   # the column, under the panel
     im.alpha_composite(tex.crop((176, 0, 208, CAP)), (cx, 0))
     for k in range(len(COLUMN)):
@@ -78,13 +84,30 @@ def screen(pack, back_item=None, own=1, ring=1):
     for row in range(3 - own):   # your own rows open from the hotbar up
         for c in range(9):
             icon(im, blocked, left + LEFT + c * SLOT - 1, OWN_Y + row * SLOT - 1)
+    if craft:
+        cell, cells, made, progress = craft
+        for r, c in cells:
+            icon(im, cell, left + CRAFT_X + c * SLOT, CRAFT_Y + r * SLOT)
+        icon(im, made, left + RESULT_X, RESULT_Y)
+        kit.work_arrow(im, left + ARROW_X, ARROW_Y, progress)
+        if progress < 1:
+            kit.veil(im, left + RESULT_X, RESULT_Y)
+    kit.stud(im, left + WIDTH + 2, OWN_Y - 1, "sort")
+    kit.stud(im, left + ARROW_X + (16 - kit.SIZE) // 2, CRAFT_Y + (CRAFT_SIZE - 1) * SLOT + 3, "empty_grid")   # under the arrow
+    for n, (kind, open_) in enumerate(COLUMN):   # CuriosCompat: an eye left of each open accessory
+        if open_:
+            x, y = left + COLUMN_X, COLUMN_Y + n * SLOT
+            kit.stud(im, x - EYE_LEFT, y + 4, "eye_shut" if n == 2 else "eye", kit.SMALL)
     return im
 
 
 def main(out):
     with zipfile.ZipFile(CLIENT_JAR) as z:
         elytra = Image.open(io.BytesIO(z.read("assets/minecraft/textures/item/elytra.png")))
-    states = [screen(0), screen(0, elytra, own=3, ring=3)]
+        planks = Image.open(io.BytesIO(z.read("assets/minecraft/textures/block/oak_planks.png")))
+        boat = Image.open(io.BytesIO(z.read("assets/minecraft/textures/item/oak_boat.png")))
+    boat_cells = [(1, 0), (1, 2), (2, 0), (2, 1), (2, 2)]
+    states = [screen(0), screen(0, elytra, own=3, ring=3, craft=(planks, boat_cells, boat, 0.55))]
     w = sum(s.width for s in states) + 8 * (len(states) + 1)
     sheet = Image.new("RGBA", (w, HEIGHT + 16), (34, 30, 26, 255))
     x = 8

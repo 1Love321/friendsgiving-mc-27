@@ -24,7 +24,7 @@ import net.neoforged.neoforge.items.SlotItemHandler;
  * vanilla's inventory ({@link ExileInventory#open}), unless the worn pack hosts the inventory in its own menu (a
  * Sophisticated backpack, {@code compat/pack}); vanilla's menu stays the player's own.
  */
-public final class ExileInventoryMenu extends AbstractContainerMenu {
+public final class ExileInventoryMenu extends AbstractContainerMenu implements HandGrid.Host {
     public static final int RESULT = 0, CRAFT = 1, ARMOR = 10, OFFHAND = 14, OWN = 15, HOTBAR = 42, PACK = 51;
     public static final int ACCESSORIES = PACK + PackRows.MAX;
 
@@ -55,7 +55,7 @@ public final class ExileInventoryMenu extends AbstractContainerMenu {
             if (slot != null) addSlot(slot);
         }
         addDataSlot(packSize);
-        addDataSlot(grid.ring());
+        grid.dataSlots().forEach(this::addDataSlot);
         measure();
     }
 
@@ -71,13 +71,22 @@ public final class ExileInventoryMenu extends AbstractContainerMenu {
     public int packSize() { return packSize.get(); }
 
     /** Your own grid's ring: the top-left {@code ring x ring} cells are yours, the rest show blocked. */
-    public int handRing() { return grid.ring().get(); }
+    public int handRing() { return grid.ringNow(); }
 
-    /** The server's counts: the worn pack's slots and your own grid's ring. */
+    @Override
+    public HandGrid handGrid() { return grid; }
+
+    @Override
+    public Slot handResult() { return slots.get(RESULT); }
+
+    @Override
+    public List<Slot> handCells() { return slots.subList(CRAFT, CRAFT + CRAFT_SIZE * CRAFT_SIZE); }
+
+    /** Each server tick: the worn pack's slots, your own grid's ring and its work. */
     private void measure() {
         if (!(player instanceof ServerPlayer sp)) return;
         packSize.set(PackRows.size(sp));
-        grid.measure();
+        grid.tick();
     }
 
     @Override
@@ -112,6 +121,7 @@ public final class ExileInventoryMenu extends AbstractContainerMenu {
         ItemStack stack = slot.getItem();
         ItemStack before = stack.copy();
         if (index == RESULT) {
+            if (!slot.mayPickup(p)) return ItemStack.EMPTY;   // still being worked
             stack.getItem().onCraftedBy(stack, p.level(), p);
             if (!move(stack, true, HOTBAR, PACK, OWN, HOTBAR, PACK, ACCESSORIES)) return ItemStack.EMPTY;
             slot.onQuickCraft(stack, before);

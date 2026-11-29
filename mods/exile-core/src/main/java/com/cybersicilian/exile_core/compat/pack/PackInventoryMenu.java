@@ -26,7 +26,7 @@ import net.p3pp3rf1y.sophisticatedbackpacks.common.gui.BackpackContext;
  * which would reset them after the super constructor) and handed back on every rebuild. Extra slots carry no
  * position: {@code PackInventoryScreen} places them, since where the band sits depends on the storage rows shown.
  */
-public final class PackInventoryMenu extends BackpackContainer {
+public final class PackInventoryMenu extends BackpackContainer implements HandGrid.Host {
     /** The worn pack's context: the Curios back slot, opened as the inventory (not "from the inventory"). */
     public static BackpackContext worn() {
         return new BackpackContext.Item(PackHosting.CURIOS_HANDLER, PackHosting.BACK, 0);
@@ -45,8 +45,8 @@ public final class PackInventoryMenu extends BackpackContainer {
     public PackInventoryMenu(int id, Player player, BackpackContext context, List<AccessorySlots.Place> column) {
         super(id, stash(player, column), context);
         COLUMN.remove();
-        addDataSlot(grid.ring());
-        grid.measure();
+        grid.dataSlots().forEach(this::addDataSlot);
+        grid.tick();
     }
 
     /** The client's menu: the column first, then Sophisticated's context. */
@@ -113,11 +113,20 @@ public final class PackInventoryMenu extends BackpackContainer {
 
     public int accessories() { return places.length; }
 
-    public int handRing() { return grid.ring().get(); }
+    public int handRing() { return grid.ringNow(); }
+
+    @Override
+    public HandGrid handGrid() { return grid; }
+
+    @Override
+    public Slot handResult() { return result; }
+
+    @Override
+    public List<Slot> handCells() { return body.subList(CELLS, ARMOUR); }
 
     @Override
     public void broadcastChanges() {
-        grid.measure();
+        grid.tick();
         super.broadcastChanges();
     }
 
@@ -156,7 +165,7 @@ public final class PackInventoryMenu extends BackpackContainer {
     }
 
     private ItemStack craftOut(Player player) {
-        if (!result.hasItem()) return ItemStack.EMPTY;
+        if (!result.hasItem() || !result.mayPickup(player)) return ItemStack.EMPTY;
         ItemStack stack = result.getItem();
         ItemStack before = stack.copy();
         stack.getItem().onCraftedBy(stack, player.level(), player);

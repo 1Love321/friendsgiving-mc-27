@@ -7,10 +7,12 @@ import com.google.gson.JsonElement;
 import com.google.gson.JsonObject;
 import java.util.ArrayList;
 import java.util.HashMap;
+import java.util.HashSet;
 import java.util.List;
 import java.util.Locale;
 import java.util.Map;
 import java.util.Optional;
+import java.util.Set;
 import javax.annotation.Nullable;
 import net.minecraft.core.HolderLookup;
 import net.minecraft.core.registries.Registries;
@@ -36,9 +38,10 @@ import net.minecraft.world.level.Level;
  *   "cell_costs": { "3": { "tag": "exile_core:coins/copper", "count": 3 } }, "default": true,
  *   "recipes": ["minecraft:stick", "exile_core:crafting_stump/*"], "mods": ["minecraft"], "output_tags": ["minecraft:planks"] }</pre>
  * A recipe id wins over an id ending in {@code *}, which wins over an output tag, which wins over a mod; a recipe
- * nothing names goes to the {@code "default": true} station. A recipe crafts only at its station, with two
- * allowances: any station also does what your own grid ({@link #HAND}) does, and your own grid does any one-ingredient
- * recipe no file names.
+ * nothing names goes to the {@code "default": true} station. A recipe crafts only at its station, with three
+ * allowances: any station also does what your own grid ({@link #HAND}) does; your own grid does any one-ingredient
+ * recipe no file names; and a station's {@code "also": [station...]} makes those stations' recipes too (your own grid
+ * makes the stump's, the table's, Ian 2026-11-29; a later workbench or bench keeps its own).
  */
 public final class StationAssignments extends SimpleJsonResourceReloadListener {
     public static final StationAssignments INSTANCE = new StationAssignments();
@@ -63,6 +66,8 @@ public final class StationAssignments extends SimpleJsonResourceReloadListener {
     private final List<Map.Entry<String, ResourceLocation>> byPrefix = new ArrayList<>();
     private final List<Map.Entry<TagKey<Item>, ResourceLocation>> byOutputTag = new ArrayList<>();
     private final Map<String, ResourceLocation> byMod = new HashMap<>();
+    /** Station -> the other stations whose recipes it also makes. */
+    private final Map<ResourceLocation, Set<ResourceLocation>> also = new HashMap<>();
     private ResourceLocation fallback = STUMP;
 
     private StationAssignments() { super(new Gson(), "exile/stations"); }
@@ -74,6 +79,7 @@ public final class StationAssignments extends SimpleJsonResourceReloadListener {
         byPrefix.clear();
         byOutputTag.clear();
         byMod.clear();
+        also.clear();
         fallback = STUMP;
         files.forEach((file, json) -> {
             try {
@@ -101,6 +107,9 @@ public final class StationAssignments extends SimpleJsonResourceReloadListener {
                     byOutputTag.add(Map.entry(TagKey.create(Registries.ITEM, ResourceLocation.parse(e.getAsString())), id));
                 }
                 if (o.has("mods")) for (JsonElement e : o.getAsJsonArray("mods")) byMod.put(e.getAsString(), id);
+                if (o.has("also")) for (JsonElement e : o.getAsJsonArray("also")) {
+                    also.computeIfAbsent(id, k -> new HashSet<>()).add(ResourceLocation.parse(e.getAsString()));
+                }
             } catch (RuntimeException ex) {
                 ExileCore.LOGGER.error("Bad station file {}: {}", file, ex.getMessage());
             }
@@ -134,6 +143,7 @@ public final class StationAssignments extends SimpleJsonResourceReloadListener {
     public boolean allows(ResourceLocation station, RecipeHolder<?> holder, HolderLookup.Provider registries) {
         Assignment a = assign(holder, registries);
         if (a.station().equals(station) || a.station().equals(HAND)) return true;
+        if (also.getOrDefault(station, Set.of()).contains(a.station())) return true;
         return station.equals(HAND) && !a.named() && ingredients(holder) == 1;
     }
 

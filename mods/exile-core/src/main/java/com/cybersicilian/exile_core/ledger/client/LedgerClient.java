@@ -62,7 +62,7 @@ public final class LedgerClient {
     static final int RIBBON_W = 18, RIBBON_H = 16;
 
     static int[] ribbonAt(AbstractContainerScreen<?> s) {
-        return new int[] {s.getGuiLeft() + s.getXSize() - RIBBON_W - 8, s.getGuiTop() - RIBBON_H + 3};
+        return new int[] {s.getGuiLeft() + s.getXSize() - RIBBON_W - 8, InventoryViews.top(s) - RIBBON_H + 3};
     }
 
     static void ribbon(ScreenEvent.Render.Post e) {
