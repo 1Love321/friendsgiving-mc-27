@@ -262,11 +262,11 @@ hash = "476cf01bddc074534d273113c372c5106f249780c6812d2d65e1d471c192dae2"
 
 [[files]]
 file = "config/everycomp-entries.toml"
-hash = "18e38c701413550f485e6d600e0aa2a2c09c9dcf640c3bd14720cdd38a3fb94e"
+hash = "e262d96927bd38d560e8b5dc3732090047822cab0589edaef3c3e148639c40c2"
 
 [[files]]
 file = "config/everycomp-hazardous.toml"
-hash = "09e041318eb64a788dde57fd411c10156de005b1e5c70be1cdf0b3f66a5f1555"
+hash = "f302701d20cddab587936ffed568d1fe30fa6f08eb3a93c7eff4dee8e284733e"
 
 [[files]]
 file = "config/extendedae-common.toml"
