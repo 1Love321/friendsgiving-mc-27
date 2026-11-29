@@ -502,8 +502,9 @@ final class LensClient {
     private static void cursor(Minecraft mc, double x, double y) {
         var window = mc.getWindow();
         double[] o = origin(mc);
-        double scale = window.getGuiScale();
-        double px = (o[0] + x) * scale, py = (o[1] + y) * scale;
+        // GLFW cursor positions are window coordinates, which are not framebuffer pixels on a Retina screen.
+        double px = (o[0] + x) * window.getScreenWidth() / window.getGuiScaledWidth();
+        double py = (o[1] + y) * window.getScreenHeight() / window.getGuiScaledHeight();
         org.lwjgl.glfw.GLFW.glfwSetCursorPos(window.getWindow(), px, py);
         // An unfocused window gets no cursor callback, so hand the move to the mouse handler directly (dev names).
         try {

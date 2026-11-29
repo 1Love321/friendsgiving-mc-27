@@ -55,7 +55,9 @@ its README. No Reign of Nether code is carried over, so the mod can link Commons
   down, pans anywhere within the post's range, turns all the way round, tilts and zooms. Everything the post can't
   see is covered: a dark cap over each patch of ground no ray from the post reaches, and mobs standing there aren't
   drawn. So the picture is the post's line of sight seen from above, and what is uncovered is what can be ordered.
-  The player's body stays at the post; taking damage, Escape or walking away ends it.
+  The player's body stays at the post; taking damage, Escape or walking away ends it. Line of sight has a foot:
+  the post room's floor hides the ground near the tower (about 25 blocks out from a 13-high post), so a glass floor
+  or a balcony is worth building.
 - **Several commanders**: any number of players can use one post at once, each with their own camera and selection.
   A unit follows whoever ordered it last.
 - **Everyone else plays normally**: the view belongs to the players using a post, only while they use it.
