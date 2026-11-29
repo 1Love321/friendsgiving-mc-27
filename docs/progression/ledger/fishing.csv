@@ -120,9 +120,9 @@ tide,tide:iron_line,Iron Line,item,1,Tide's recipe,,,,hook,fork,,Line: changes t
 tide,tide:golden_line,Golden Line,item,1,Tide's recipe,,,,hook,fork,,Line: changes the minigame. Becomes a Tinkers rod part (#349)
 tide,tide:diamond_line,Diamond Line,item,5,Tide's recipe,,,,hook,fork,,Line: changes the minigame. Becomes a Tinkers rod part (#349)
 tide,tide:*_bobber,Bobbers,item,0,Tide's recipes (dyes and trims),,,,keep,none,,Cosmetic; move onto the Tinkers rod with #349
-tide,tide:bait,Bait,item,0,Tide's recipe,,fishing,1,keep,none,,Fishing 15 moves bait to Create mixers (#353)
-tide,tide:lucky_bait,Lucky Bait,item,1,Tide's recipe,,fishing,,keep,none,,#353
-tide,tide:magnetic_bait,Magnetic Bait,item,1,Tide's recipe,,fishing,,keep,none,,#353
+tide,tide:bait,Bait,item,1,"Create mixer (bait plants, rotten flesh, seeds, bone meal)",create:mechanical_mixer,fishing,15,recipe,datapack,,Fishing 15: bait from Create mixers (#353); Tide's crafting recipe replaced by create:mixing in datapacks/exile-progression/data/tide/recipe/
+tide,tide:lucky_bait,Lucky Bait,item,1,"Create mixer (8 bait, a rabbit's foot)",create:mechanical_mixer,fishing,15,recipe,datapack,,Fishing 15: bait from Create mixers (#353); Tide's crafting recipe replaced by create:mixing in datapacks/exile-progression/data/tide/recipe/
+tide,tide:magnetic_bait,Magnetic Bait,item,3,"Create mixer (bait, lapis, redstone, iron nuggets, prismarine)",create:mechanical_mixer,fishing,15,recipe,datapack,,Fishing 15: bait from Create mixers (#353); Tide's crafting recipe replaced by create:mixing in datapacks/exile-progression/data/tide/recipe/
 tide,tide:abyss_bait,Abyss Bait,item,8,Tide's recipe,,fishing,,keep,none,,From the pale clubfish (void)
 tide,tide:incandescent_bait,Incandescent Bait,item,8,Tide's recipe,,fishing,,keep,none,,From the incandescent larva (void)
 tide,tide:wooden_crate,Wooden Crate,block,0,Pulled up in water,,fishing,,keep,none,,A crate pays Fishing XP; its loot is #354

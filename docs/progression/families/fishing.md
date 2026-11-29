@@ -34,6 +34,21 @@ Fishing XP (`FishingRules`): a fish pays by its water (river 4, sea 8, lava 14, 
 60), a species' first catch five times; a crate 6; anything else 2. Through `ExileXp`, so meals x home and calories
 apply, and machines train nothing.
 
+Fishing bonuses on the hook (#353): at cast, Tide's hook takes `fishing.power` as luck (one level per 10 power, so
+Luck of the Sea III at 99) and `fishing.bite_speed` as lure speed (0.3 at 99 is about one level, a wait some 30%
+shorter), through the fork's `CatchGates` (FORK.md, change 4; `FishingRules.luck` and `lure`).
+
+The Fishing table on Tide (#353):
+
+| Unlock or node | State |
+| --- | --- |
+| 1 river and lake, 30 sea, 60 lava, 75 night and storm, 99 legendary; Abyssal (void) | Catch gates (#322) |
+| 15 bait from Create mixers | Bait, lucky and magnetic bait are `create:mixing` recipes (data pack), ledger level 15 |
+| 45 size on the line, release small fish | Not yet: needs its own issue (Tide's fish length is there) |
+| Bonuses: power, bite speed | Luck and lure speed at cast |
+| Tide Reader (Deepwater 30) | The Ledger's Fishing page (#350) |
+| Angler, Netter and the other Deepwater nodes | Not yet: need their own issues |
+
 ## What the data pack and configs change
 
 - `pack/config/tide/tide_server.json`: `giveJournal=false` (the journal is a screen; the Ledger instead, #350).
@@ -53,4 +68,4 @@ apply, and machines train nothing.
   and gets vanilla loot (#349).
 - Renaming Tide's off-style fish (the planet names: Neptune Koi, Pluto Snail, Saturn Cuttlefish, Uranias Pisces,
   Marstilus, Sun Emblem; and others) waits for Ian's list (#351). New Frontier species need item art.
-- Bait from Create mixers, size and release, the bonuses and perk nodes (#353).
+- Size and release (Fishing 45) and the perk nodes other than Abyssal and Tide Reader (#353 follow-ups).

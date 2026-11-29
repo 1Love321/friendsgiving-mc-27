@@ -57,6 +57,10 @@ Every pack change is marked `Friendsgiving fork (FORK.md, change N)` in the sour
    `LayeredDataLoader` now ranks `mod/tide` lowest too, so Exile Frontier's per-biome copies of Tide's fish
    (`data/tide/fishing/fish/`, #351) always replace Tide's.
 
+4. **Cast bonuses.** `CatchGates` also takes `"luck_bonus"` and `"lure_bonus"` (`ToIntFunction<Player>`), summed into
+   the hook's luck and lure speed when `TideFishingHook` is cast. Exile Core sends the Fishing skill's
+   `fishing.power` and `fishing.bite_speed` bonuses (#353; `FishingRules.luck` and `lure`).
+
 Configuration instead of code: `pack/config/tide/tide_server.json` turns off the fishing journal (`giveJournal=false`;
 a screen, against the no-menus rule; the Ledger gets a Fishing page instead, #350). Recipe cuts (journal, fishy notes,
 satchel, Starlight Bow, Dragonfin Boots, the fish-to-ore conversions) are in the progression data pack
@@ -70,4 +74,4 @@ treasure loot is overridden there too (`data/tide/loot_table/`, from `tools/fish
 - #350: the Ledger's Fishing page.
 - #351: Frontier's per-biome fish data is in (`tools/fishing/gen_frontier_fish.py`); the renames wait for Ian.
 - #352: Create: Integrated Farming's net as the trawler (river fish only).
-- #353: the rest of the Fishing skill on Tide (bait from mixers, size and release, bonuses, perk nodes).
+- #353: bait from mixers and the bonuses are in; size and release and the perk nodes are still to do.

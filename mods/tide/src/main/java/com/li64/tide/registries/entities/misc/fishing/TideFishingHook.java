@@ -127,7 +127,8 @@ public class TideFishingHook extends Projectile {
 
     public TideFishingHook(EntityType<? extends TideFishingHook> hookType, Player player, Level level,
                            int luck, int lureSpeed, float charge, ItemStack rod) {
-        this(hookType, level, luck, lureSpeed, rod);
+        // Friendsgiving fork (FORK.md, change 4): another mod's luck and lure bonuses for this angler, asked at cast.
+        this(hookType, level, luck + CatchGates.luckBonus(player), lureSpeed + CatchGates.lureBonus(player), rod);
         this.setOwner(player);
         this.lavaGate = CatchGates.allowsMedium(player, Tide.resource("lava"));
         this.voidGate = CatchGates.allowsMedium(player, Tide.resource("void"));
