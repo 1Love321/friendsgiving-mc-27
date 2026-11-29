@@ -193,6 +193,7 @@ Dependencies pulled in automatically are listed under the mod that needs them. P
 | Farmer's Delight | `farmers-delight` | 1.21.1-1.3.4 | MIT | Comfort and Nourishment cut by config |
 | Colorful Hearts | `colorful-hearts` | 10.5.9 | MIT |  |
 | Complicated Bees | `complicated-bees` | 1.21.1-3.6.2 | MIT | Upstream for now; private fork planned (#54) |
+| Bok's Banging Butterflies | `boks-butterflies` | 7.10.12 | MIT on Modrinth; its jar's mods.toml says All Rights Reserved | Bug collecting (#314): net, bottled critters as decor 2, jar_catchable for Supplementaries jars; peacemaker lair loose of gear and XP (nature ledger) |
 | Carry On | `carry-on` | 2.2.6 | LGPL-3.0-only | Blocks only (entity whitelist empty), Lootr containers forbidden; Construction gates the weight (#298) |
 | Just Mob Heads | `just-mob-heads` | 1.21.1-9.7 | ARR | Random drops off (chance 0); heads drop every 50 kills as hunt trophies that ward towns (#299) |
 | Toni's Immersive Lanterns | `immersive-lanterns` | 1.0.6 | Custom | Lanterns and the Davy lamp worn on the belt. Needs Accessories; the Accessories Compatibility Layer puts Curios items on Accessories' one screen. Loads on the server; client check open (#274) |

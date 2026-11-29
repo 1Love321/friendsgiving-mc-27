@@ -28,10 +28,11 @@ with everything except Immersive Portals, and run 9 showed Immersive Portals boo
 | 11 | `exile_compat` also patches entity tracking; `BOOT_HOLD=90` | **Done**, world ticked about 70 s, then the JVM died: SIGSEGV in spark's async-profiler (`ThreadFilter::accept`, conflict 7) |
 | 12 | as 11, spark on its Java profiler engine (`config/spark/config.json`), `BOOT_HOLD=180` | **Done**, ticked 9+ minutes cleanly. The hold's `stop` never reached the console (#149), so I stopped the server with SIGTERM; it saved and exited |
 | 13 | `exile_compat` also patches Sable's stand-up check (conflict 1c); booted straight from `pack-run/server` (no reinstall), held 75 s | **Done**, ticked 75 s; `Cancelled mixin ...TrackedEntityMixin` as before, error count as run 12. `echo stop > console.fifo` from a fresh writer stopped it cleanly. The patch is client-side, so this only shows the refactored canceller still works; the client boot is still to run (#179) |
-| 14 | `claude/inspiration-mods` (2026-11-29): Carry On, Diagonal Fences/Walls/Windows, Just Mob Heads, Immersive Lanterns, Dynamic FPS, Controlling and their libraries | mod loading failed: Accessories needs owo-lib, which Modrinth does not list |
-| 15 | as 14, plus owo-lib | every mod constructs; then `Failed to load datapacks`: Create `SequencedRecipe.initFromSequencedAssembly` IndexOutOfBounds (#308) |
-| 16 | control: as 15 with the new mods set aside (`BOOT_SKIP`) | same datapack failure, so #308 is already on `main` (395552eb) |
-| 17 | as 15, plus the Accessories Compatibility Layer | every mod constructs, no Accessories or Curios errors (833 errors vs 832 in the control); stops at #308 |
+| 14 (2026-11-29) | `main` plus Bok's Banging Butterflies 7.10.12 (#314); install cloned from the earlier pack-run, synced by packwiz, port 25611 | Butterfly Mod loaded with no errors of its own; then `Failed to load datapacks` at Create's sequenced-assembly parser (IndexOutOfBounds, the #308 failure already on `main`), so no world. Data packs are not in this boot, so the jar tag and loot override were not exercised |
+| 15 | `claude/inspiration-mods` (2026-11-29): Carry On, Diagonal Fences/Walls/Windows, Just Mob Heads, Immersive Lanterns, Dynamic FPS, Controlling and their libraries | mod loading failed: Accessories needs owo-lib, which Modrinth does not list |
+| 16 | as 15, plus owo-lib | every mod constructs; then `Failed to load datapacks`: Create `SequencedRecipe.initFromSequencedAssembly` IndexOutOfBounds (#308) |
+| 17 | control: as 16 with the new mods set aside (`BOOT_SKIP`) | same datapack failure, so #308 is already on `main` (395552eb) |
+| 18 | as 16, plus the Accessories Compatibility Layer | every mod constructs, no Accessories or Curios errors (833 errors vs 832 in the control); stops at #308 |
 
 ## Fixes made
 
