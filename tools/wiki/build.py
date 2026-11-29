@@ -14,6 +14,7 @@ dist/data/sprites.json (textures as data URIs).
     python3 tools/wiki/build.py --check          # build and print a report, write nothing
     python3 tools/wiki/build.py --inline         # one self-contained HTML file (for local viewing)
     python3 tools/wiki/build.py --vanilla PATH   # a Minecraft client jar or extracted assets dir, for vanilla sprites
+    python3 tools/wiki/build.py --jars DIR       # the pack's mod jars (fetch_jars.py), for third-party sprites
 
 No third-party packages. See README.md.
 """
@@ -397,26 +398,42 @@ def read_assets(roots):
                     W.tex[f"{ns}:{f.relative_to(tx).with_suffix('').as_posix()}"] = f
 
 
+def read_jar(p: Path, override: bool = False) -> None:
+    """Assets from a mod or client jar: lang, item/block models, blockstates and textures.
+    Read after the repository's own assets, so the pack's art (which replaces mods' models) wins."""
+    try:
+        z = zipfile.ZipFile(p)
+    except (zipfile.BadZipFile, OSError) as e:
+        WARN.append(f"{p.name}: {e}")
+        return
+    for n in z.namelist():
+        m = re.match(r"assets/([a-z0-9_.-]+)/(textures|models|blockstates|lang)/(.+)\.(png|json)$", n)
+        if not m:
+            continue
+        ns, kind, rel, ext = m.groups()
+        try:
+            if kind == "textures" and ext == "png" and re.match(r"(item|block|entity|mob_effect)/", rel):
+                if override or f"{ns}:{rel}" not in W.tex:
+                    W.tex[f"{ns}:{rel}"] = z.read(n)
+            elif kind == "models" and ext == "json" and re.match(r"(item|block)/", rel):
+                if override or f"{ns}:{rel}" not in W.models:
+                    W.models[f"{ns}:{rel}"] = json.loads(z.read(n))
+            elif kind == "blockstates" and ext == "json":
+                W.blockstates.add(f"{ns}:{rel}")
+            elif kind == "lang" and rel == "en_us" and ext == "json":
+                for k, v in json.loads(z.read(n)).items():
+                    if isinstance(v, str):
+                        W.lang.setdefault(k, v)
+        except (ValueError, KeyError, zipfile.BadZipFile):
+            continue
+
+
 def read_vanilla(path: str | None):
     if not path:
         return
     p = Path(path).expanduser()
     if p.is_file() and p.suffix == ".jar":
-        z = zipfile.ZipFile(p)
-        for n in z.namelist():
-            m = re.match(r"assets/minecraft/textures/((?:item|block)/.+)\.png$", n)
-            if m:
-                W.tex.setdefault("minecraft:" + m.group(1), z.read(n))
-            m = re.match(r"assets/minecraft/models/((?:item|block)/.+)\.json$", n)
-            if m:
-                W.models.setdefault("minecraft:" + m.group(1), json.loads(z.read(n)))
-            m = re.match(r"assets/minecraft/blockstates/(.+)\.json$", n)
-            if m:
-                W.blockstates.add("minecraft:" + m.group(1))
-        lang = "assets/minecraft/lang/en_us.json"
-        if lang in z.namelist():
-            for k, v in json.loads(z.read(lang)).items():
-                W.lang.setdefault(k, v)
+        read_jar(p)
     elif p.is_dir():
         base = p / "assets" / "minecraft" if (p / "assets").is_dir() else p
         for f in (base / "textures").rglob("*.png"):
@@ -428,6 +445,30 @@ def read_vanilla(path: str | None):
             W.blockstates.add("minecraft:" + f.stem)
     else:
         WARN.append(f"--vanilla {path}: not a jar or directory")
+
+
+def read_art_packs() -> int:
+    """The art pipeline's finished art (wiki.json -> art_packs: zips in resource-pack layout). It replaces
+    placeholder models and textures, the repository's own included, as the art PR will in game."""
+    n = 0
+    for rel in CONF.get("art_packs", []):
+        f = (HERE / rel).resolve()
+        if f.is_file():
+            read_jar(f, override=True)
+            n += 1
+        else:
+            WARN.append(f"art pack {rel} missing")
+    return n
+
+
+def read_jars(path: str | None) -> int:
+    """Every jar under a folder (the pack's mods, as tools/wiki/fetch_jars.py downloads them)."""
+    if not path:
+        return 0
+    jars = sorted(f for f in Path(path).expanduser().rglob("*") if f.suffix in (".jar", ".zip"))
+    for j in jars:
+        read_jar(j)
+    return len(jars)
 
 
 def model_textures(mid: str, depth=0) -> dict:
@@ -483,8 +524,36 @@ def sprite_for(rid: str):
     for cand in (f"{ns}:item/{pth}", f"{ns}:block/{pth}"):
         if cand in W.tex:
             return {"i": cand} if ":item/" in cand else {"b": [cand, cand]}
-    if ns == "minecraft":
-        return {"i": f"minecraft:item/{pth}"} if f"minecraft:item/{pth}" in W.tex else None
+    if ns == "minecraft" and f"minecraft:item/{pth}" in W.tex:
+        return {"i": f"minecraft:item/{pth}"}
+    return guess_sprite(ns, pth)
+
+
+_BY_NS: dict[str, tuple[list, list]] = {}
+
+
+def guess_sprite(ns: str, pth: str):
+    """Last resort for blocks drawn by code or with state-named models (crops, fluids, multipart machines):
+    a model or texture whose name starts with the id (cabbages_stage3, crude_oil_still, fluid/steam_still)."""
+    if ns not in _BY_NS:
+        _BY_NS[ns] = (sorted(k for k in W.models if k.startswith(ns + ":")), sorted(k for k in W.tex if k.startswith(ns + ":")))
+    models, texes = _BY_NS[ns]
+    stem = pth.rstrip("s")
+    def hit(k):
+        name = k.split(":", 1)[1].split("/", 1)[1] if "/" in k else ""
+        leaf = name.rsplit("/", 1)[-1]
+        return name.startswith(pth) or leaf.startswith(pth) or (len(stem) > 3 and leaf.startswith(stem))
+    for k in sorted((k for k in models if hit(k)), key=lambda k: (":block/" in k, len(k), k)):
+        tx = model_textures(k)
+        if ":item/" in k and "layer0" in tx:
+            t = resolve_ref(tx, tx["layer0"])
+            if t:
+                return {"i": t}
+        sp = block_sprite(k)
+        if sp:
+            return sp
+    for k in sorted((k for k in texes if hit(k) and re.search(r":(item|block)/", k)), key=lambda k: (":block/" in k, "still" not in k, len(k))):
+        return {"i": k}
     return None
 
 
@@ -1250,6 +1319,12 @@ def read_ledger():
         it, nm = (r.get("item") or "").strip(), (r.get("name") or "").strip()
         if it.endswith(":*") and nm and not it.startswith(("loot:", "structure:", "recipe:", "mob:")):
             LEDGER_MODS.setdefault(it[:-2], re.sub(r"\s*\(.*$", "", nm).strip())
+    last: dict[str, dict] = {}
+    for r in rows:  # an id listed twice: the later row wins (consolidation rows come after the originals)
+        it = (r.get("item") or "").strip()
+        last.pop(it, None)
+        last[it] = r
+    rows = list(last.values())
     singles = {(r.get("item") or "").strip() for r in rows}
     globs_by_family: dict[str, list] = defaultdict(list)
     used = 0
@@ -1455,7 +1530,13 @@ def drop_removed():
     for k in list(W.by_norm):
         if W.by_norm[k] not in W.pages:
             del W.by_norm[k]
-    W.recipes = [r for r in W.recipes if not all(o in gone for s in r["out"] for o in s.get("o", [])[:1])]
+    keep = [i for i, r in enumerate(W.recipes) if not all(o in gone for s in r["out"] for o in s.get("o", [])[:1])]
+    remap = {old: new for new, old in enumerate(keep)}
+    W.recipes = [W.recipes[i] for i in keep]
+    for p in W.pages.values():  # recipe links were made before filtering: renumber them
+        for k in ("rc", "ru"):
+            if p.get(k):
+                p[k] = [remap[i] for i in p[k] if i in remap]
     for p in W.pages.values():
         for k in ("hab", "mobs", "usedby"):
             if p.get(k):
@@ -1537,11 +1618,15 @@ def common_name(names: list[str]) -> str:
     return t[:1].upper() + t[1:] if t else ""
 
 
-def _merge_cluster(ns: str, ck: str, members: list, title: str | None = None) -> None:
+def _merge_cluster(ns: str, ck: str, members: list, title: str | None = None, head: dict | None = None) -> None:
     members.sort(key=lambda p: (path_of(p["id"]) != ck, len(p["id"]), p["id"]))
-    head = members[0]
-    exact = path_of(head["id"]) == ck
-    if not exact:
+    exact = head is None and path_of(members[0]["id"]) == ck
+    if head is not None:
+        pass
+    elif exact:
+        head = members[0]
+    else:
+        head = members[0]
         head = dict(head)
         nm = W.name(f"{ns}:{ck}") if (f"item.{ns}.{ck}" in W.lang or f"block.{ns}.{ck}" in W.lang) else (common_name([p["t"] for p in members]) or pretty(ck))
         head.update({"key": f"cluster:{ns}:{ck}", "t": title or nm, "cat": set(head["cat"]),
@@ -1570,12 +1655,78 @@ def _merge_cluster(ns: str, ck: str, members: list, title: str | None = None) ->
         W.by_id[p["id"]] = head["key"]
     if not exact and not head.get("s"):
         head["s"] = sprite_for(members[0]["id"])
-    head["var"] = var
+    head["var"] = head.get("var", []) + var
     W.by_norm[norm(head["t"])] = head["key"]
 
 
 # Words that name siblings of one family without being materials (Tinkers' slime types).
 KIN_WORDS = {"earth", "sky", "ichor", "blood", "ender", "magma", "slime"}
+
+
+# Every form of one material (ore, raw, dust, ingot, nugget, block, plate...) shares the material's page, across mods.
+MAT_FORMS = MATERIAL_FORMS | set("""
+deepslate nether end stone storage pellet crushed dirty purified chunk fragment scrap powder plates gears rods ingots
+nuggets dusts crystal shard clump gem sheet molten bucket nugget small tiny pile cluster ore ores raw block blocks
+""".split())
+MAT_MULTI = {"ancient_debris": "ancient_debris", "lapis_lazuli": "lapis", "black_quartz": "black_quartz",
+             "certus_quartz": "certus_quartz", "nether_quartz": "quartz", "rose_gold": "rose_gold", "cast_iron": "cast_iron"}
+MAT_SKIP = {"black", "ancient", "debris", "echo", "carbon", "sculk", "prismarine", "obsidian", "end"}
+MAT_ALIAS = {"aluminium": "aluminum", "lapis_lazuli": "lapis"}
+MAT_ICON = ("ingot", "gem", "", "dust", "raw", "ore", "block")
+
+
+def material_of(pth: str) -> tuple[str, list[str]] | None:
+    """('platinum', ['ingot']) for platinum_ingot; None when the id is not a plain form of one material."""
+    if "/" in pth:
+        return None
+    toks = pth.split("_")
+    found = []
+    i = 0
+    while i < len(toks):
+        two = "_".join(toks[i:i + 2])
+        if two in MAT_MULTI:
+            found.append((i, 2, MAT_MULTI[two]))
+            i += 2
+            continue
+        if toks[i] in MATERIALS and toks[i] not in MAT_SKIP:
+            found.append((i, 1, MAT_ALIAS.get(toks[i], toks[i])))
+        i += 1
+    if len({f[2] for f in found}) != 1:
+        return None
+    i, w, mat = found[0]
+    rest = [t for j, t in enumerate(toks) if not (i <= j < i + w)]
+    if not all(t in MAT_FORMS for t in rest):
+        return None
+    return mat, rest
+
+
+def cluster_materials() -> int:
+    groups: dict[str, list] = defaultdict(list)
+    for p in list(W.pages.values()):
+        if p["k"] in ("item", "block") and p.get("id") and not p.get("var"):
+            m = material_of(path_of(p["id"]))
+            if m:
+                groups[m[0]].append(p)
+    n = 0
+    for mat, mem in sorted(groups.items()):
+        if len(mem) < 2:
+            continue
+        title = pretty(mat)
+        head = W.find(title)
+        if head is None or head["k"] != "material":
+            head = W.page(f"material:{mat}", t=title, k="material")
+        forms = {f for p in mem for f in material_of(path_of(p["id"]))[1]}
+        head.setdefault("sub", "Metal" if "ingot" in forms else "Mineral")
+        def rank(p):
+            f = material_of(path_of(p["id"]))[1]
+            return min((MAT_ICON.index(x) for x in (f or [""]) if x in MAT_ICON), default=9) + 0.5 * (len(f) > 1)
+        icon = min(mem, key=lambda p: (sprite_for(p["id"]) is None, rank(p)))
+        _merge_cluster(ns_of(icon["id"]), mat, mem, title, head=head)
+        head["s"] = sprite_for(icon["id"]) or head.get("s")
+        for p in mem:
+            W.by_id[p["id"]] = head["key"]
+        n += 1
+    return n
 
 
 def cluster_variants() -> int:
@@ -1584,9 +1735,9 @@ def cluster_variants() -> int:
     2. ids that differ by one word across four or more siblings (budding_<ore>, <metal>_reinforced_plating),
        except plain material forms (ingots, dusts, ores...), which keep their own pages;
     3. four or more ids that share their first two words."""
+    n = cluster_materials()
     cands = [p for p in W.pages.values() if p["k"] in ("item", "block") and p.get("id") and not p.get("var")]
     done: set[str] = set()
-    n = 0
     # 1. variant words
     g1: dict[tuple, list] = defaultdict(list)
     for p in cands:
@@ -1663,13 +1814,20 @@ def finalize(doc: Doc, vanilla_ok: bool):
     cluster_variants()
     # Every page gets a mod, a sprite, categories and an infobox header.
     for p in W.pages.values():
-        if p.get("id") and not p.get("s"):
+        if p.get("id") and not p.get("s") and p["k"] not in ("mob", "boss"):
             p["s"] = sprite_for(p["id"])
-        if p["k"] == "mob" and p.get("id") and not p.get("s"):
+        if p["k"] in ("mob", "boss") and p.get("id") and not p.get("s"):
             ns, pth = ns_of(p["id"]), path_of(p["id"])
             for cand in (f"{ns}:entity/{pth}", f"{ns}:entity/{pth}/{pth}"):
                 if cand in W.tex:
                     p["s"] = {"e": cand}
+                    break
+            else:  # entity/axolotl/axolotl_lucy, entity/cat/tabby, entity/<mob>/<mob>_texture...
+                pre = f"{ns}:entity/"
+                hits = sorted((k for k in W.tex if k.startswith(pre) and (f"/{pth}/" in k[len(pre) - 1:] or k.rsplit("/", 1)[-1].startswith(pth))
+                               and not re.search(r"(_eyes|_glow|emissive|overlay|_saddle|_armor|_collar|_e$)", k)), key=lambda k: (len(k), k))
+                if hits:
+                    p["s"] = {"e": hits[0]}
         if p.get("id") in CONF.get("art", {}):
             a = CONF["art"][p["id"]]
             img = (HERE / a["image"]).resolve()
@@ -1880,10 +2038,11 @@ def export() -> dict:
         if rid in items or not rid or rid.startswith("#"):
             return
         key = W.by_id.get(rid)
-        sp = W.pages[key].get("s") if key else sprite_for(rid)
+        own = key and W.pages[key].get("id") == rid  # a variant or material form keeps its own name and sprite
+        sp = W.pages[key].get("s") if own else (sprite_for(rid) or (W.pages[key].get("s") if key else None))
         if sp:
             W.used_tex.update(sprite_texes(sp))
-        items[rid] = {"t": W.pages[key]["t"] if key else W.name(rid), **({"s": W.pages[key]["slug"]} if key else {}), **({"sp": sp} if sp else {})}
+        items[rid] = {"t": W.pages[key]["t"] if own else W.name(rid), **({"s": W.pages[key]["slug"]} if key else {}), **({"sp": sp} if sp else {})}
     for r in W.recipes:
         for s in r["in"] + r["out"]:
             for o in s.get("o", [])[:16]:
@@ -2020,6 +2179,7 @@ def main() -> int:
     ap.add_argument("--check", action="store_true")
     ap.add_argument("--inline", action="store_true", help="also write dist/wiki-inline.html with the data embedded")
     ap.add_argument("--vanilla", default=CONF.get("vanilla_assets"))
+    ap.add_argument("--jars", help="a folder of mod jars (tools/wiki/fetch_jars.py) for third-party names, models and textures")
     ap.add_argument("--ledger-root", help="a checkout whose docs/progression ledger (and exile-progression data pack) to read, e.g. an unmerged branch")
     a = ap.parse_args()
 
@@ -2031,7 +2191,9 @@ def main() -> int:
     if LEDGER_ROOT != ROOT and extra.is_dir():
         ALL_ROOTS.append(("exile-progression", extra))
     read_assets(ALL_ROOTS)
+    read_art_packs()
     read_vanilla(a.vanilla)
+    read_jars(a.jars or (str(HERE / '.jars') if (HERE / '.jars').is_dir() else None))
     read_tags(ALL_ROOTS)
     doc = Doc((HERE / CONF["design_src"]).resolve())
     read_lang_entries()

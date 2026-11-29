@@ -34,8 +34,15 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: "3.13"
+      - uses: actions/cache@v4
+        with:
+          path: tools/wiki/.jars
+          key: wiki-jars-${{ hashFiles('pack/mods/*.pw.toml') }}
+          restore-keys: wiki-jars-
+      - name: Fetch the client and mod jars (sprites and names)
+        run: python3 tools/wiki/fetch_jars.py
       - name: Build the wiki
-        run: python3 tools/wiki/build.py
+        run: python3 tools/wiki/build.py --vanilla tools/wiki/.jars/minecraft-1.21.1-client.jar --jars tools/wiki/.jars
       - name: Add the custom domain, if set
         env:
           WIKI_DOMAIN: ${{ vars.WIKI_DOMAIN }}
