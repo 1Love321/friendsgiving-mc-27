@@ -147,6 +147,8 @@ the pack ships as one `.mrpack`: `pack/tools/export.sh` (builds the Exile mods a
 ## Open work
 
 - [#594](https://github.com/cybersicilian/friendsgiving-mc-27/issues/594) Macaw's overlaps the name rule kept (decor family, `docs/progression/families/decor.md` Macaw's pass).
+- [#604](https://github.com/cybersicilian/friendsgiving-mc-27/issues/604) Mobs of Mythology: Systema names, acts, bronze, Kobold Spear.
+- [#605](https://github.com/cybersicilian/friendsgiving-mc-27/issues/605) Healing Campfire, Crops Love Rain, Rustic Delight, Scholar against Exile Core.
 - [#594](https://github.com/cybersicilian/friendsgiving-mc-27/issues/594) Macaw's overlaps the name rule kept (decor family, `docs/progression/families/decor.md` Macaw's pass).
 - [#578](https://github.com/cybersicilian/friendsgiving-mc-27/issues/578) Species mod (added 2026-11-29): verdicts on its weapons and gear (Crankbow, Ricoshield, Harpoon, Spectralibur, Wicked Mask, Youth Potion) against the Tinkers gear rule.
 - Weather (docs/weather.md): #480 boot and client check; #510 positionless vanilla weather; #511 towns sending each other relief.
