@@ -41,6 +41,7 @@ public final class ExileCore {
         com.cybersicilian.exile_core.gear.BrokenGear.init(modBus);
         modBus.addListener((net.neoforged.neoforge.event.RegisterGameTestsEvent e) -> e.register(com.cybersicilian.exile_core.gear.GearGameTest.class));
         Alchemy.init(modBus);
+        com.cybersicilian.exile_core.pottery.PotteryRegistry.init(modBus);
         if (FMLEnvironment.dist == Dist.CLIENT) ExileClient.init(modBus);
         JevSetup.init(modBus, container);
         BodyInit.init(modBus);
