@@ -3,6 +3,7 @@ package com.cybersicilian.exile_core.storage;
 import com.cybersicilian.exile.rules.Pos;
 import com.cybersicilian.exile.rules.Stockpiles;
 import java.util.ArrayList;
+import java.util.Collections;
 import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
@@ -15,13 +16,19 @@ import net.minecraft.nbt.Tag;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.world.level.saveddata.SavedData;
 
-/** Every stockpile in one dimension, saved with the level ({@code data/exile_core_stockpiles.dat}). */
+/**
+ * Every stockpile in one dimension, saved with the level ({@code data/exile_core_stockpiles.dat}). Each keeps its
+ * live height ({@code h}, re-measured by {@link StockpileWatcher}) and the cap it may grow back to ({@code cap}, the
+ * marker's Construction allowance). Saves from before the cap existed read their height as the cap.
+ */
 public final class StockpileData extends SavedData {
     private static final String NAME = "exile_core_stockpiles";
     private static final Factory<StockpileData> FACTORY = new Factory<>(StockpileData::new, StockpileData::load);
 
     private final List<Stockpiles.Area> areas = new ArrayList<>();
     private final Map<Long, Stockpiles.Area> byStake = new HashMap<>();
+    /** The height cap per stockpile, keyed by its first stake. */
+    private final Map<Long, Integer> caps = new HashMap<>();
 
     public static StockpileData get(ServerLevel level) {
         return level.getDataStorage().computeIfAbsent(FACTORY, NAME);
@@ -33,11 +40,22 @@ public final class StockpileData extends SavedData {
 
     public List<Stockpiles.Area> all() { return List.copyOf(areas); }
 
+    /** The live list, read-only, for the block-update path (no copy per update). */
+    List<Stockpiles.Area> view() { return Collections.unmodifiableList(areas); }
+
+    private static long key(Stockpiles.Area a) { return block(a.stakeA()).asLong(); }
+
+    /** How high this stockpile may grow when nothing is overhead. */
+    public int cap(Stockpiles.Area a) { return caps.getOrDefault(key(a), a.height()); }
+
     @Nullable
     public Stockpiles.Area byStake(BlockPos stake) { return byStake.get(stake.asLong()); }
 
-    public void add(Stockpiles.Area area) {
+    public void add(Stockpiles.Area area) { add(area, area.height()); }
+
+    public void add(Stockpiles.Area area, int cap) {
         areas.add(area);
+        caps.put(key(area), Math.max(1, cap));
         byStake.put(block(area.stakeA()).asLong(), area);
         byStake.put(block(area.stakeB()).asLong(), area);
         setDirty();
@@ -51,15 +69,34 @@ public final class StockpileData extends SavedData {
         areas.remove(a);
         byStake.remove(block(a.stakeA()).asLong());
         byStake.remove(block(a.stakeB()).asLong());
+        caps.remove(key(a));
         setDirty();
         return a;
     }
 
-    /** Stockpiles whose volume touches the box from {@code min} to {@code max}, inclusive. */
+    /** Swaps a stockpile for its re-measured self (same stakes, new height); false when it is gone. */
+    boolean replace(Stockpiles.Area old, Stockpiles.Area now) {
+        int i = areas.indexOf(old);
+        if (i < 0) return false;
+        areas.set(i, now);
+        byStake.put(block(now.stakeA()).asLong(), now);
+        byStake.put(block(now.stakeB()).asLong(), now);
+        setDirty();
+        return true;
+    }
+
+    /**
+     * Stockpiles whose volume at its full cap touches the box from {@code min} to {@code max}, inclusive. The cap
+     * rather than the live height, so no new stockpile is marked where an old one would grow back into.
+     */
     public List<Stockpiles.Area> touching(BlockPos min, BlockPos max) {
         Pos lo = pos(min), hi = pos(max);
         List<Stockpiles.Area> out = new ArrayList<>();
-        for (Stockpiles.Area a : areas) if (a.touches(lo, hi)) out.add(a);
+        for (Stockpiles.Area a : areas) {
+            int top = a.y() + Math.max(cap(a), a.height()) - 1;
+            if (a.maxX() >= lo.x() && a.minX() <= hi.x() && a.maxZ() >= lo.z() && a.minZ() <= hi.z()
+                    && top >= lo.y() && a.y() <= hi.y()) out.add(a);
+        }
         return out;
     }
 
@@ -77,6 +114,7 @@ public final class StockpileData extends SavedData {
             t.putLong("a", block(a.stakeA()).asLong());
             t.putLong("b", block(a.stakeB()).asLong());
             t.putInt("h", a.height());
+            t.putInt("cap", cap(a));
             list.add(t);
         }
         tag.put("stockpiles", list);
@@ -88,7 +126,9 @@ public final class StockpileData extends SavedData {
         ListTag list = tag.getList("stockpiles", Tag.TAG_COMPOUND);
         for (int i = 0; i < list.size(); i++) {
             CompoundTag t = list.getCompound(i);
-            d.add(Stockpiles.Area.between(pos(BlockPos.of(t.getLong("a"))), pos(BlockPos.of(t.getLong("b"))), Math.max(1, t.getInt("h"))));
+            int h = Math.max(1, t.getInt("h"));
+            d.add(Stockpiles.Area.between(pos(BlockPos.of(t.getLong("a"))), pos(BlockPos.of(t.getLong("b"))), h),
+                    t.contains("cap") ? t.getInt("cap") : h);
         }
         d.setDirty(false);
         return d;

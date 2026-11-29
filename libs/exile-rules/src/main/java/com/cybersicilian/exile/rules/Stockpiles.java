@@ -52,6 +52,43 @@ public final class Stockpiles {
     }
 
     /**
+     * How many cells of a column, from the floor up, hold stored blocks: the unbroken run of occupied cells starting
+     * at the floor. {@code column[i]} is whether the cell {@code i} above the floor holds a solid block.
+     */
+    public static int storedRun(boolean[] column) {
+        int i = 0;
+        while (i < column.length && column[i]) i++;
+        return i;
+    }
+
+    /**
+     * The clear height of one column, at most {@code cap}: up to its ceiling, the first occupied cell above an empty
+     * one. A block resting on the floor or on a stored block is stored; one with air under it is a roof.
+     */
+    public static int clearance(boolean[] column, int cap) {
+        int top = Math.min(cap, column.length);
+        for (int i = storedRun(column) + 1; i < top; i++) if (column[i]) return i;
+        return cap;
+    }
+
+    /**
+     * A stockpile's live height (Ian, 29 Nov 2026: it follows the space it is in): the clear space from the floor to
+     * the lowest ceiling over the footprint, at most {@code cap} (the marker's Construction allowance), at least 1.
+     */
+    public static int liveHeight(int cap, boolean[][] columns) {
+        int h = Math.max(1, cap);
+        for (boolean[] c : columns) h = Math.min(h, clearance(c, cap));
+        return Math.max(1, h);
+    }
+
+    /** Stored blocks left above {@code newHeight} when a stockpile drops from {@code oldHeight}; they stop counting. */
+    public static int orphaned(boolean[][] columns, int oldHeight, int newHeight) {
+        int n = 0;
+        for (boolean[] c : columns) n += Math.max(0, Math.min(storedRun(c), oldHeight) - newHeight);
+        return n;
+    }
+
+    /**
      * A stockpile's volume: the footprint between two stakes (inclusive) from the stakes' height up {@code height}
      * blocks. The stake cells themselves hold nothing.
      */

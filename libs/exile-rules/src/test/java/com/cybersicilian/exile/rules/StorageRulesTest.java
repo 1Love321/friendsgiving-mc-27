@@ -69,4 +69,24 @@ class StorageRulesTest {
         assertEquals(6, Stockpiles.craftRadius(2));
         assertEquals(10, Stockpiles.craftRadius(5));
     }
+
+    @Test
+    void heightFollowsTheLowestCeiling() {
+        boolean T = true, F = false;
+        // Open sky: the cap.
+        assertEquals(3, Stockpiles.liveHeight(3, new boolean[][] {{F, F, F}, {T, T, F}}));
+        // A full stack is stored, not a roof.
+        assertEquals(3, Stockpiles.liveHeight(3, new boolean[][] {{T, T, T}}));
+        // A block hanging over air is a roof: the pile is as high as the space under the lowest one.
+        assertEquals(2, Stockpiles.liveHeight(3, new boolean[][] {{F, F, T}, {T, F, F}}));
+        assertEquals(1, Stockpiles.liveHeight(3, new boolean[][] {{T, T, F}, {F, T, F}}));
+        // A roof above a stack: the stack is stored, the space stops at the roof.
+        assertEquals(2, Stockpiles.clearance(new boolean[] {T, F, T}, 3));
+        assertEquals(3, Stockpiles.clearance(new boolean[] {T, T}, 3));
+        // Never below 1.
+        assertEquals(1, Stockpiles.liveHeight(0, new boolean[][] {{F}}));
+        // Shrinking from 3 to 1 leaves the second and third blocks of a 3-stack, and the second of a 2-stack.
+        assertEquals(3, Stockpiles.orphaned(new boolean[][] {{T, T, T}, {T, T, F}, {F, T, F}}, 3, 1));
+        assertEquals(0, Stockpiles.orphaned(new boolean[][] {{T, T, T}}, 3, 3));
+    }
 }

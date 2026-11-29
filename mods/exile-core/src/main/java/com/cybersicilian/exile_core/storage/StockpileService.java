@@ -67,6 +67,58 @@ public final class StockpileService implements StockpileAccess {
         return out;
     }
 
+    /** Whether a cell is taken up for the height rule: anything solid that a block could not simply replace. */
+    static boolean occupied(BlockState s) { return !s.isAir() && !s.canBeReplaced(); }
+
+    /** Whether the block at {@code bp} can be lifted off without leaving anything stored above it hanging. */
+    private static boolean onTop(Level level, Stockpiles.Area area, BlockPos bp) {
+        return bp.getY() >= area.topY() || !occupied(level.getBlockState(bp.above()));
+    }
+
+    /** What one stockpile holds, kind by kind, most first: the stake's view. Exposed kinds have one on top. */
+    public List<StockpilePayloads.Entry> view(Level level, Stockpiles.Area area) {
+        Map<Item, int[]> seen = new LinkedHashMap<>();   // [count, exposed]
+        for (Pos p : area.cellsIn(new Pos(area.minX(), area.y(), area.minZ()), new Pos(area.maxX(), area.topY(), area.maxZ()))) {
+            BlockPos bp = StockpileData.block(p);
+            if (!level.isLoaded(bp)) continue;
+            BlockState s = level.getBlockState(bp);
+            int n = units(s);
+            if (n == 0) continue;
+            int[] e = seen.computeIfAbsent(s.getBlock().asItem(), k -> new int[2]);
+            e[0] += n;
+            if (onTop(level, area, bp)) e[1] = 1;
+        }
+        List<StockpilePayloads.Entry> out = new ArrayList<>();
+        seen.forEach((item, e) -> out.add(new StockpilePayloads.Entry(new ItemStack(item), e[0], e[1] == 1)));
+        out.sort((a, b) -> b.count() != a.count() ? Integer.compare(b.count(), a.count())
+                : BuiltInRegistries.ITEM.getKey(a.item().getItem()).compareTo(BuiltInRegistries.ITEM.getKey(b.item().getItem())));
+        return out;
+    }
+
+    /**
+     * Lifts up to {@code amount} of {@code item} out of one stockpile, only from blocks with nothing stored on them,
+     * top layer first, so nothing is left hanging. Removes them from the world; returns what was lifted.
+     */
+    public ItemStack takeFromTop(Level level, Stockpiles.Area area, Item item, int amount) {
+        if (level.isClientSide() || amount <= 0) return ItemStack.EMPTY;
+        amount = Math.min(amount, new ItemStack(item).getMaxStackSize());
+        List<Pos> cells = area.cellsIn(new Pos(area.minX(), area.y(), area.minZ()), new Pos(area.maxX(), area.topY(), area.maxZ()));
+        int count = 0;
+        // Top down: lifting a block can uncover another of the same kind under it, which the same pass then reaches.
+        for (int i = cells.size() - 1; i >= 0 && count < amount; i--) {
+            BlockPos bp = StockpileData.block(cells.get(i));
+            if (!level.isLoaded(bp)) continue;
+            BlockState s = level.getBlockState(bp);
+            int n = units(s);
+            if (n == 0 || s.getBlock().asItem() != item || !onTop(level, area, bp)) continue;
+            int want = Math.min(n, amount - count);
+            count += want;
+            if (want < n) level.setBlock(bp, s.setValue(BlockStateProperties.SLAB_TYPE, SlabType.BOTTOM), Block.UPDATE_ALL);
+            else level.setBlock(bp, Blocks.AIR.defaultBlockState(), Block.UPDATE_ALL);
+        }
+        return count == 0 ? ItemStack.EMPTY : new ItemStack(item, count);
+    }
+
     private static List<Stockpiles.Area> areas(Level level, BlockPos min, BlockPos max) {
         if (!(level instanceof ServerLevel sl)) return List.of();
         return StockpileData.get(sl).touching(min, max);
