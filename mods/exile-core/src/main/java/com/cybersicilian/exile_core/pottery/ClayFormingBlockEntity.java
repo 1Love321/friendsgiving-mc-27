@@ -8,6 +8,8 @@ import com.cybersicilian.exile_core.data.ExileXp;
 import java.util.List;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.HolderLookup;
+import net.minecraft.core.particles.ItemParticleOption;
+import net.minecraft.core.particles.ParticleTypes;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.network.chat.Component;
@@ -15,6 +17,7 @@ import net.minecraft.network.protocol.Packet;
 import net.minecraft.network.protocol.game.ClientGamePacketListener;
 import net.minecraft.network.protocol.game.ClientboundBlockEntityDataPacket;
 import net.minecraft.resources.ResourceLocation;
+import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.sounds.SoundEvents;
 import net.minecraft.sounds.SoundSource;
@@ -94,6 +97,7 @@ public class ClayFormingBlockEntity extends BlockEntity {
             player.displayClientMessage(Component.translatable("exile_core.pottery.no_forms"), true);
             return;
         }
+        int y = form.workingLayer(pattern);
         ClayForm.Add r = form.add(pattern, x, z);
         if (r == ClayForm.Add.NEEDS_CLAY) {
             if (!player.getAbilities().instabuild) held.shrink(1);
@@ -102,15 +106,32 @@ public class ClayFormingBlockEntity extends BlockEntity {
         }
         if (r != ClayForm.Add.ADDED) return;
         if (level != null) level.playSound(null, worldPosition, SoundEvents.MUD_PLACE, SoundSource.BLOCKS, 0.5f, 1.4f);
+        squish(x, y, z, true);
         if (form.matches(pattern)) finish(player);
         else changed();
     }
 
     /** Pinches away the top voxel of column (x, z). */
     public void pinch(int x, int z) {
-        if (form.pinch(x, z) < 0) return;
+        int y = form.pinch(x, z);
+        if (y < 0) return;
         if (level != null) level.playSound(null, worldPosition, SoundEvents.MUD_BREAK, SoundSource.BLOCKS, 0.4f, 1.6f);
+        squish(x, y, z, false);
         changed();
+    }
+
+    /**
+     * A press or a pinch, heard and seen by everyone nearby: a soft squish and a few crumbs of clay off the voxel.
+     * Pressing spreads them low and wide; pinching flicks them up. The press or pinch tween itself is the renderer's.
+     */
+    private void squish(int x, int y, int z, boolean press) {
+        if (!(level instanceof ServerLevel server)) return;
+        double v = 1.0 / ClayPattern.SIZE;
+        double cx = worldPosition.getX() + (x + 0.5) * v, cy = worldPosition.getY() + (y + 1) * v, cz = worldPosition.getZ() + (z + 0.5) * v;
+        server.sendParticles(new ItemParticleOption(ParticleTypes.ITEM, new ItemStack(Items.CLAY_BALL)), cx, cy, cz,
+                press ? 4 : 3, press ? 0.06 : 0.02, 0.01, press ? 0.06 : 0.02, press ? 0.03 : 0.08);
+        server.playSound(null, worldPosition, SoundEvents.SLIME_SQUISH_SMALL, SoundSource.BLOCKS, 0.25f,
+                (press ? 1.3f : 1.7f) + server.random.nextFloat() * 0.2f);
     }
 
     private void finish(ServerPlayer player) {

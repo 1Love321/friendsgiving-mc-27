@@ -6,10 +6,12 @@ import com.cybersicilian.exile_core.food.Cooking;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.particles.ParticleTypes;
 import net.minecraft.network.chat.Component;
+import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.sounds.SoundEvents;
 import net.minecraft.sounds.SoundSource;
 import net.minecraft.tags.BlockTags;
+import net.minecraft.util.RandomSource;
 import net.minecraft.world.InteractionResult;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.player.Player;
@@ -53,7 +55,7 @@ public final class BowDrillItem extends Item {
     }
 
     @Override
-    public UseAnim getUseAnimation(ItemStack stack) { return UseAnim.BOW; }
+    public UseAnim getUseAnimation(ItemStack stack) { return UseAnim.CUSTOM; }   // sawing hands: food/client/BowDrillClient
 
     @Override
     public int getUseDuration(ItemStack stack, LivingEntity entity) { return DRAW_TICKS; }
@@ -66,14 +68,11 @@ public final class BowDrillItem extends Item {
             player.releaseUsingItem();
             return;
         }
-        if (level.isClientSide()) {
-            if (remaining % 4 == 0) {
-                double strength = 1.0 - remaining / (double) DRAW_TICKS;
-                level.addParticle(ParticleTypes.SMOKE, pos.getX() + 0.5 + (level.random.nextDouble() - 0.5) * 0.3,
-                        pos.getY() + 0.3, pos.getZ() + 0.5 + (level.random.nextDouble() - 0.5) * 0.3, 0, 0.02 + 0.03 * strength, 0);
+        if (level instanceof ServerLevel server) {
+            drawEffects(server, pos, 1.0 - remaining / (double) DRAW_TICKS, remaining);
+            if (remaining % 10 == 0) {
+                level.playSound(null, pos, SoundEvents.WOOD_HIT, SoundSource.PLAYERS, 0.4f, 1.6f + level.random.nextFloat() * 0.2f);
             }
-        } else if (remaining % 10 == 0) {
-            level.playSound(null, pos, SoundEvents.WOOD_HIT, SoundSource.PLAYERS, 0.4f, 1.6f + level.random.nextFloat() * 0.2f);
         }
     }
 
@@ -104,6 +103,31 @@ public final class BowDrillItem extends Item {
                     ? "exile_core.bow_drill.too_wet" : "exile_core.bow_drill.failed"), true);
         }
         return stack;
+    }
+
+    /**
+     * The draw's smoke and embers, sent from the server so everyone nearby sees the hearth build: a thin wisp at the
+     * start, thickening smoke past halfway, then glowing embers and a first flicker in the last few strokes.
+     */
+    private static void drawEffects(ServerLevel level, BlockPos pos, double strength, int remaining) {
+        if (remaining % 2 != 0) return;
+        RandomSource r = level.random;
+        double x = pos.getX() + 0.5, y = pos.getY() + 0.3, z = pos.getZ() + 0.5;
+        int puffs = 1 + (int) (strength * 3);
+        for (int i = 0; i < puffs; i++) {
+            // count 0: the three "spread" values are the particle's velocity
+            level.sendParticles(strength > 0.6 ? ParticleTypes.LARGE_SMOKE : ParticleTypes.SMOKE,
+                    x + (r.nextDouble() - 0.5) * 0.25, y, z + (r.nextDouble() - 0.5) * 0.25, 0,
+                    (r.nextDouble() - 0.5) * 0.01, 0.02 + 0.05 * strength, (r.nextDouble() - 0.5) * 0.01, 1.0);
+        }
+        if (strength > 0.45 && r.nextDouble() < strength) {
+            level.sendParticles(ParticleTypes.SMALL_FLAME, x + (r.nextDouble() - 0.5) * 0.15, y - 0.05,
+                    z + (r.nextDouble() - 0.5) * 0.15, 0, (r.nextDouble() - 0.5) * 0.02, 0.02 + 0.02 * r.nextDouble(),
+                    (r.nextDouble() - 0.5) * 0.02, 1.0);
+        }
+        if (strength > 0.8 && remaining % 6 == 0) {
+            level.sendParticles(ParticleTypes.LAVA, x, y, z, 1, 0.05, 0.0, 0.05, 0.0);
+        }
     }
 
     /** The cold campfire the player is drilling, or null when they looked away. */

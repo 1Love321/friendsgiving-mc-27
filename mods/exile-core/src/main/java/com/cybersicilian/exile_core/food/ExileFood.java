@@ -81,6 +81,7 @@ public final class ExileFood {
             if (e.getTabKey() == CreativeModeTabs.INGREDIENTS) e.accept(ROT.get());
         });
         if (FMLEnvironment.dist == Dist.CLIENT) FoodClient.init(modBus);
+        if (FMLEnvironment.dist == Dist.CLIENT) com.cybersicilian.exile_core.food.client.BowDrillClient.init(modBus);
 
         IEventBus game = NeoForge.EVENT_BUS;
         game.register(new FoodEvents());
