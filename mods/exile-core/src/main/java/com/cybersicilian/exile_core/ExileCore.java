@@ -45,6 +45,9 @@ public final class ExileCore {
         if (FMLEnvironment.dist == Dist.CLIENT) ExileClient.init(modBus);
         if (FMLEnvironment.dist == Dist.CLIENT) com.cybersicilian.exile_core.adrenaline.client.AdrenalineClient.init(modBus);
         JevSetup.init(modBus, container);
+        com.cybersicilian.exile_core.ledger.Ledger.init(modBus);
+        com.cybersicilian.exile_core.storage.nearby.NearbyStorage.init(modBus);
+        if (FMLEnvironment.dist == Dist.CLIENT) com.cybersicilian.exile_core.ledger.client.LedgerClient.init(modBus);
         BodyInit.init(modBus);
         com.cybersicilian.exile_core.adrenaline.Adrenaline.init(modBus);
         // Vitality picks (character level) give +1 health to every limb.

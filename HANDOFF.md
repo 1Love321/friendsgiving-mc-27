@@ -107,6 +107,8 @@ The design document is also bound as the Artificer's Compendium (`tools/encyclop
 
 ## Triage
 
+- Human (Ian): #219 small — play the Ledger (J, or the red ribbon on the inventory), the HUD gain ticker and the nearby-storage sheet once; done when each works or has a fix issue.
+- Agents: #217 small — purse and Resonance on the Ledger's Self page, once #206 merges and a Resonance pool exists.
 - Agents: #209 small — check the one-handle merge in a dev client (slots, EMI, smeltery); Ian decides whether broad axe, sledge hammer, warhammer and spear take 2 handles.
 - Agents: #215 small — compile `claude/act0-animations` on the Mac, confirm the bow drill enum extension loads and tune the Act 0 animations with two clients.
 - Agents: #164 medium — playtest Act 0 by hand in a dev world (runtime mixins, the full loose-stone-to-copper-pick path, sounds); done when each check passes or has a fix issue.
@@ -173,6 +175,8 @@ the pack ships as a packwiz export (`cd pack && packwiz modrinth export`). Serve
 
 ## Open work
 
+- #51: the Ledger. First slice landed (Self, Feats, Settle/Make/Fight with perk constellations, Meals and home, Body); Housing, Library, Bestiary and the in-hand first-person form remain.
+- #217: purse and Resonance on the Ledger. #218: Ledger and nearby-storage sprites (art). #219: nearby storage playtest and reach growth.
 - [#216](https://github.com/cybersicilian/friendsgiving-mc-27/issues/216): scroll recycling has no home since Iron's alchemist cauldron is hidden.
 - [#26](https://github.com/cybersicilian/friendsgiving-mc-27/issues/26): counter and Ledger integration, physical stockpile/automation and live verification remain.
 - [#28](https://github.com/cybersicilian/friendsgiving-mc-27/issues/28): native verification and final assets/recipes remain.
@@ -269,6 +273,8 @@ the pack ships as a packwiz export (`cd pack && packwiz modrinth export`). Serve
 
 ## Decisions
 
+- **The Ledger is the skills menu (2026-11-29, thread "Build skills menu and Eco-style HUD").** One book, Exile Core `ledger/`: key J (rebindable; K is Iris's shader toggle) or the ribbon on the inventory opens it, drawn as a leather book over the live world (no dimming, no pause), ribbons and the scroll wheel turn spreads. Every choice made in it goes through `Ledger.Act` and the same `Progress` checks as `/exile perk|attribute|feat|background|legendary|flaw`. Pages are built server-side (`LedgerView.write`) and sent when the book opens. The HUD stays minimal and contextual: a gain ticker right of the hotbar (skill, level, +XP, the meals x home multiplier it was earned at), a short reminder when a pick becomes free, "No calories, no XP" when empty, and the body figure now only while hurt, treated or sick.
+- **Nearby storage (Ian, 2026-11-29).** A parchment sheet on the player inventory (`storage/nearby/`) lists stockpiles and items-only containers within 4 blocks via `ExileServices.stockpiles()`; click takes a stack, search outlines the holders in the world, "Stack to nearby" puts loose main-inventory items into storage that already holds them. Storage rules hold because everything goes through `StockpileService`.
 - **One cauldron family (Ian, 2026-11-29).** "Why is there both a cauldron and an alchemist's cauldron? ... just rework the existing cauldron." The pack has one cauldron, in two tiers on one block class and block entity (`alchemy/AlchemistCauldronBlock.Vessel`):
   - `exile_core:clay_cauldron` (Act 0) is formed on the clay table and fired in the pit kiln. It sits over a lit campfire, holds water only, and reaches 6.5 of the water map's radius 10, which covers the eight basic draughts (`AlchemyMap.within`).
   - `exile_core:cauldron`, the "Cauldron", is the iron tier. It was `alchemist_cauldron`, and a registry alias keeps old worlds working. It uses vanilla's recipe shape.
