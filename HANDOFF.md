@@ -109,7 +109,7 @@ data pack places eight ores from one table and passes `datapacks/tools/check_dat
 and lava finite. Exile Lens tours run on the Mac (survey and redwoods, seed 2027). Exile Wilderness (redwoods, #71, full wood family)
 compiles and generates groves; the boat enum extension loads but is untested in use. The shots are being judged now. Every decision is recorded on the
 Engineering Journal page "Friendsgiving 2027 design log" (a copy is in `docs/journal/`).
-The design document is also bound as the Artificer's Compendium (`tools/encyclopedia/`, published 2026-11-28 from that day's six tabs). It must be regenerated after the skill-tree rework and cryopod intro land (#68). The Starfall Wiki (`tools/wiki/`, first published 2026-11-29) reads the same exports plus the repo's data: about 1,700 pages and 820 recipes. Vanilla sprites (#109), the ledger (#110, not merged yet) and boss portraits (#111) are still to come.
+The design document is also bound as the Artificer's Compendium (`tools/encyclopedia/`, published 2026-11-28 from that day's six tabs). It must be regenerated after the skill-tree rework and cryopod intro land (#68). The Starfall Wiki (`tools/wiki/`, live at https://cybersicilian.github.io/friendsgiving-mc-27/, redeployed on every push to `user/Ian`) reads the same exports, the ledger and every mod jar: about 5,250 pages and 680 recipes. PR #317 (2026-11-29) adds boss portraits (`tools/wiki/portraits/`), look-alike icons for code-drawn mobs (`wiki.json` → `looks`), a periodic table guide (ChemLib's `elements.json`, `tools/wiki/elements.py`), and drops ledger rows for uninstalled mods and non-existent ids onto Removed content; 45 pages still lack an icon (#311), 44 ledger rows name ids that don't exist (#312).
 
 Own textures for the Foundry and redwood (2026-11-29, branch `claude/project-thread-fv1hee`): until now the Foundry, forge, cryopod and Descent Gate models and the whole redwood set pointed at vanilla stand-ins (deepslate bricks, mangrove). Exile Frontier and Exile Wilderness now ship their own 16x16 textures plus LabPBR 1.3 `_n`/`_s` maps beside each block texture (normal DirectX, AO, height; smoothness, F0, porosity, emission), agreed with the shader thread. Redwood leaves stay greyscale for the existing tint. The repo's `render_type` keys were kept. Not yet seen in game. The remaining Frontier placeholders and the Keeper skin are #250; the source art lives in the art workspace on the Mac (`fg27-art/out`).
 
@@ -163,7 +163,8 @@ Agents:
 - #27 large: wire Commons to Core's room scanner, stockpiles and judge (after #5, #16).
 - #68 small: regenerate the Compendium once the skill-tree rework and cryopod intro are in the doc; done when the published book matches the doc.
 - #69 medium: draw the 5 embedded diagrams as Compendium plates.
-- #111 medium: boss and mob portraits for the wiki (Exile Lens renders).
+- #312 small: fix the 44 ledger rows the wiki lists as "not an item" (misspelt or lang-string ids); done when each is a real id or cut/hide.
+- #311 small: the last 45 wiki pages without an icon (portraits or `looks` entries, or drop the technical ones).
 - #9-#15: Exile Frontier work, claimed by the Terraria-track thread.
 - #149 small: boot-test.sh's BOOT_HOLD stop never reaches the console; done when `BOOT_HOLD=60` stops the server by itself.
 - #13 large, #53 large, #55 large: the rest of Frontier's first wave and the two new boss pairs (Thrummother; Ooze Regent and Gleam Consort); each new mob needs a bestiary page (`docs/bestiary.md`). #14 medium: art for the Ring, Keeper and town folk, plus bestiary sketches. Sequenced after the visual pass.
@@ -257,7 +258,8 @@ the pack ships as a packwiz export (`cd pack && packwiz modrinth export`). Serve
 - #63 Alchemy: flasks, draughts and coatings brewed on a cauldron map (Alchemy tab)
 - #68 Regenerate the Artificer's Compendium after the skill-tree rework and cryopod intro
 - #69 Draw the five embedded diagrams as Compendium plates
-- #111 Wiki: render boss and mob portraits
+- #311 Wiki: last 45 pages without an icon
+- #312 Ledger: 44 rows name ids that are not registered items
 - #89 Magic items and weapons: one magic system on Iron's Spells, Channeling and Summoning (Magic tab)
 - #90 Logical completion: family manifest, pack test and gap fill
 - #79 Jev follow-ups; #80 body follow-ups; #81 wiring follow-ups; #84 food follow-ups; #86 alchemy follow-ups
