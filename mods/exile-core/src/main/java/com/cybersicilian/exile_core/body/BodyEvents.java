@@ -1,7 +1,6 @@
 package com.cybersicilian.exile_core.body;
 
 import com.cybersicilian.exile_core.net.ToClient;
-import static com.cybersicilian.exile_core.body.ExileBody.CFG;
 
 import com.cybersicilian.exile.rules.body.BodyHealth;
 import com.cybersicilian.exile.rules.body.BodyPart;
