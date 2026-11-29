@@ -57,7 +57,7 @@ Prior work and decisions also sit in Ian's Engineering Journal (Composite), jour
 
 ## Current state
 
-Forging feedback ([#392](https://github.com/cybersicilian/friendsgiving-mc-27/issues/392)): forging interactions use world cues for heat, work, refusals and missing ingots; quality and temper remain on item tooltips. The pixel-drawing workpiece shows the metal and chalk outline; in-client readability still needs checking.
+Forging feedback ([#392](https://github.com/cybersicilian/friendsgiving-mc-27/issues/392)): forging interactions use world cues for heat, work, refusals and missing ingots; quality and temper remain on item tooltips. The pixel-drawing workpiece shows the metal, chalk outline, drawable frontier marks and a work progress bar; in-client readability still needs checking (#392).
 
 Crucible ([#288](https://github.com/cybersicilian/friendsgiving-mc-27/issues/288)): the pinned Neo Tinkers copper fluid has the common tag. `CrucibleGameTest` passes with `-PwithTinkers`; suite failures: two family tests, plus an arrow turret on rerun. Client check remains.
 
