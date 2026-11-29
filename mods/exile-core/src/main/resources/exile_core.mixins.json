@@ -7,6 +7,8 @@
     "ItemStackBrokenMixin",
     "CampfireColdMixin",
     "CampfireRainMixin",
+    "CampfireFuelMixin",
+    "CampfireFlamesMixin",
     "DryingRackWeatherMixin",
     "storage.InventoryLockMixin",
     "storage.SlotItemsOnlyMixin",

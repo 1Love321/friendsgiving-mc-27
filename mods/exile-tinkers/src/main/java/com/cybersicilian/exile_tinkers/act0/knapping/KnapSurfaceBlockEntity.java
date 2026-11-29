@@ -105,8 +105,8 @@ public class KnapSurfaceBlockEntity extends BlockEntity {
                 SoundSource.BLOCKS, 0.4F, 1.4F);
     }
 
-    /** Strikes the chip at (x, y) with a stone. */
-    void strike(ServerPlayer player, int x, int y) {
+    /** Strikes the chip at (x, y) with a stone; true when the stone hit stone (and so wears, {@link HammerWear}). */
+    boolean strike(ServerPlayer player, int x, int y) {
         ServerLevel server = (ServerLevel) level;
         List<KnapTable.Pattern> patterns = KnapTable.patternsFor(material);
         KnapTable.Pattern chosen = pattern == null ? null : KnapTable.pattern(pattern);
@@ -115,7 +115,7 @@ public class KnapSurfaceBlockEntity extends BlockEntity {
             int i = KnapGrid.choose(chips, masks(patterns), x, y);
             if (i < 0) {
                 player.displayClientMessage(Component.translatable("exile_tinkers.knapping.choose"), true);
-                return;
+                return false;
             }
             chosen = patterns.get(i);
             choose(chosen);
@@ -129,6 +129,7 @@ public class KnapSurfaceBlockEntity extends BlockEntity {
         BlockParticleOption dust = new BlockParticleOption(ParticleTypes.BLOCK, look);
         switch (strike.outcome()) {
             case EMPTY -> {
+                return false;
             }
             case CHIPPED -> {
                 chips = strike.chips();
@@ -157,6 +158,7 @@ public class KnapSurfaceBlockEntity extends BlockEntity {
                 }
             }
         }
+        return true;
     }
 
     private static void train(ServerPlayer player, KnapTable.Pattern pattern) {

@@ -1,6 +1,7 @@
 package com.cybersicilian.exile_core.food.campfire;
 
 import com.cybersicilian.exile_core.ExileCore;
+import com.cybersicilian.exile_core.fire.FuelTable;
 import net.minecraft.world.food.FoodProperties;
 import net.minecraft.world.item.BlockItem;
 import net.minecraft.world.item.CreativeModeTabs;
@@ -9,6 +10,8 @@ import net.minecraft.world.level.block.SoundType;
 import net.minecraft.world.level.block.state.BlockBehaviour;
 import net.minecraft.world.level.material.MapColor;
 import net.neoforged.bus.api.IEventBus;
+import net.neoforged.neoforge.common.NeoForge;
+import net.neoforged.neoforge.event.AddReloadListenerEvent;
 import net.neoforged.neoforge.event.BuildCreativeModeTabContentsEvent;
 import net.neoforged.neoforge.registries.DeferredBlock;
 import net.neoforged.neoforge.registries.DeferredItem;
@@ -19,7 +22,8 @@ import net.neoforged.neoforge.registries.DeferredRegister;
  * What Core adds and what it reuses, so nothing is done two ways:
  * <ul>
  *   <li>Campfire: vanilla's, roasting meat and fish into the campfire tier (vanilla rows in the food table). Placed
- *       cold; lit with the {@link BowDrillItem}; rain on an open fire puts it out (mixins).</li>
+ *       cold; lit with the {@link BowDrillItem}; burns down on a fuel store ({@link CampfireFuel}: the light gives about
+ *       two minutes, anything that burns adds more, at zero it goes out); rain on an open fire puts it out (mixins).</li>
  *   <li>Drying rack: Twilight Forest's, one per wood, with its jerky and dried fish; Core adds weather
  *       ({@code DryingRackWeatherMixin}) and a drying recipe for herbs.</li>
  *   <li>Salt pan: Core's ({@link SaltPanBlock}), making the pack's one salt.</li>
@@ -50,6 +54,9 @@ public final class CampfireRegistry {
     public static void init(IEventBus modBus) {
         BLOCKS.register(modBus);
         ITEMS.register(modBus);
+        // Fuel is energy (FireRules): the fuel table serves the campfire and the pit kiln alike.
+        NeoForge.EVENT_BUS.addListener((AddReloadListenerEvent e) -> e.addListener(FuelTable.LISTENER));
+        NeoForge.EVENT_BUS.register(new CampfireFuelEvents());
         modBus.addListener((BuildCreativeModeTabContentsEvent e) -> {
             if (e.getTabKey() == CreativeModeTabs.FUNCTIONAL_BLOCKS) e.accept(SALT_PAN_ITEM.get());
             if (e.getTabKey() == CreativeModeTabs.TOOLS_AND_UTILITIES) e.accept(BOW_DRILL.get());

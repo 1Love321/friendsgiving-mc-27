@@ -53,6 +53,7 @@
   "exile_tinkers.knapping.laid": "Strike the chips away with another stone. Sneak-use to choose the head.",
   "exile_tinkers.knapping.head": "Knapping: %s",
   "exile_tinkers.knapping.choose": "Every head keeps that chip. Sneak-use to choose one first.",
+  "exile_tinkers.knapping.hammer_broke": "Your %s shatters. Pick up another stone",
   "exile_tinkers.knapping.need_stone": "Strike it with another stone.",
   "exile_tinkers.knapping.no_heads": "This stone won't take an edge.",
   "exile_tinkers.knapping.no_fit": "Too much is gone for any head now.",

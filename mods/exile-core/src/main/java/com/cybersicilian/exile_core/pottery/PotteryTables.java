@@ -32,7 +32,8 @@ import net.minecraft.world.level.material.Fluid;
  * <ul>
  *   <li>{@code clay_forming}: one form per file (the file name is its id): result item and count, and the layers,
  *       bottom first, each up to 8 rows of 8 ({@code '#'} is clay)</li>
- *   <li>{@code kiln_firing}: {@code entries} of input (id or {@code #tag}), result, count and ticks in a pit kiln</li>
+ *   <li>{@code kiln_firing}: {@code entries} of input (id or {@code #tag}), result, count, ticks in a pit kiln and
+ *       an optional {@code energy}: the fuel energy the kiln must hold to fire it (default: the fuel table's)</li>
  *   <li>{@code crucible_melting}: {@code entries} of input, fluid (a concrete fluid id), mB, ticks over the fire</li>
  *   <li>{@code mould_casting}: {@code entries} of mould (item id), fluid (id or {@code #tag}, e.g.
  *       {@code #c:molten_copper}), mB, cooling ticks, and a result: {@code item} (or {@code tag}, its first member),
@@ -51,7 +52,8 @@ public final class PotteryTables {
 
     public record Form(ResourceLocation id, ClayPattern pattern, ResourceLocation result, int count) {}
 
-    public record Firing(String input, ResourceLocation result, int count, int ticks) {}
+    /** {@code energy} is what the kiln must hold to fire this piece; 0 means the fuel table's default. */
+    public record Firing(String input, ResourceLocation result, int count, int ticks, int energy) {}
 
     public record Melting(String input, ResourceLocation fluid, int amount, int ticks) {}
 
@@ -197,7 +199,7 @@ public final class PotteryTables {
             ResourceLocation result = ResourceLocation.parse(GsonHelper.getAsString(o, "result"));
             if (!BuiltInRegistries.ITEM.containsKey(result)) return;
             FIRING.add(new Firing(GsonHelper.getAsString(o, "input"), result, GsonHelper.getAsInt(o, "count", 1),
-                    GsonHelper.getAsInt(o, "ticks", 16000)));
+                    GsonHelper.getAsInt(o, "ticks", 16000), Math.max(0, GsonHelper.getAsInt(o, "energy", 0))));
         });
     }
 
