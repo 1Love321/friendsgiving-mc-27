@@ -228,23 +228,25 @@ def recolour(jar, rules):
 
 
 # The pack's inventory (inventory/InventoryLayout.java): vanilla's top with your own grid made 3x3, then eight slot
-# rows (the worn pack's four, your own three, the hotbar) instead of four, so 242 tall; the accessory column's pieces
-# to its right at u 176.
+# rows (the worn pack's four, a head line for the sort control, your own three, the hotbar) instead of four, so 254
+# tall; the accessory column's pieces to its right at u 176, with a gutter left of each well for its eye.
 INVENTORY = "assets/exile_core/textures/gui/container/inventory.png"
 BLOCKED = "assets/exile_core/textures/gui/sprites/inventory/blocked.png"
 ROW, GAP, BOTTOM = (83, 101), (137, 141), (159, 166)   # vanilla's slot row, its gap above the hotbar, its bottom edge
+HEIGHT, HEAD = 254, 4   # the panel's height; the head line over your own rows, in GAPs (16 px)
+GUTTER = 9             # the eye's room left of a column well (KitButton.SMALL + 2)
 
 
 def tall_inventory(z):
     """Vanilla's inventory panel, grown to six rows, in greys (the ramp runs after)."""
     src = Image.open(io.BytesIO(z.read("assets/minecraft/textures/gui/container/inventory.png"))).convert("RGBA")
     out = Image.new("RGBA", (256, 256))
-    parts = [(0, 83)] + [ROW] * 4 + [GAP] + [ROW] * 3 + [GAP, ROW, BOTTOM]
+    parts = [(0, 83)] + [ROW] * 4 + [GAP] * HEAD + [ROW] * 3 + [GAP, ROW, BOTTOM]
     y = 0
     for y0, y1 in parts:
         out.paste(src.crop((0, y0, 176, y1)), (0, y))
         y += y1 - y0
-    assert y == 242, y
+    assert y == HEIGHT, y
     # Your own grid, 3x3 at (80, 8), its arrow and its result at (152, 26), where vanilla's 2x2 stood.
     out.paste(Image.new("RGBA", (76, 40), (198, 198, 198, 255)), (96, 16))
     well = src.crop((7, ROW[0], 25, ROW[1]))
@@ -257,21 +259,26 @@ def tall_inventory(z):
 
 
 def column_pieces(src, slots=3):
-    """The accessory column: vanilla's left edge, one well, parchment, and its right edge far enough out to be cut
-    off, so only the left, top and bottom carry the brass band. Returns top cap, one slot band, bottom cap."""
-    h = 7 + 18 * slots + 7
-    col = Image.new("RGBA", (40, h))
-    band = src.crop((0, ROW[0], 25, ROW[1])).copy()
-    fill = src.crop((25 + 8, ROW[0] + 8, 25 + 9, ROW[0] + 9)).resize((8, 18))   # panel grey, from inside a gap
+    """The accessory column: vanilla's left edge, a gutter for the eye, one well, parchment, and its right edge far
+    enough out to be cut off, so only the left, top and bottom carry the brass band. Returns top cap, one slot band,
+    bottom cap, each 32 + GUTTER wide."""
+    h, w = 7 + 18 * slots + 7, 32 + GUTTER
+    col = Image.new("RGBA", (w + 8, h))
+    fill = src.crop((25 + 8, ROW[0] + 8, 25 + 9, ROW[0] + 9))   # panel grey, from inside a gap
     for k in range(slots):
-        col.paste(band, (0, 7 + 18 * k))
-        col.paste(fill, (25, 7 + 18 * k))
-    col.paste(src.crop((0, 0, 33, 7)), (0, 0))
-    col.paste(src.crop((0, BOTTOM[0], 33, BOTTOM[1])), (0, h - 7))
+        y = 7 + 18 * k
+        col.paste(src.crop((0, ROW[0], 7, ROW[1])), (0, y))
+        col.paste(fill.resize((GUTTER, 18)), (7, y))
+        col.paste(src.crop((7, ROW[0], 25, ROW[1])), (7 + GUTTER, y))
+        col.paste(fill.resize((8, 18)), (25 + GUTTER, y))
+    for y0, y1, at in ((0, 7, 0), (BOTTOM[0], BOTTOM[1], h - 7)):   # the caps, stretched across the gutter
+        col.paste(src.crop((0, y0, 7, y1)), (0, at))
+        col.paste(src.crop((7, y0, 8, y1)).resize((GUTTER, y1 - y0)), (7, at))
+        col.paste(src.crop((7, y0, 33, y1)), (7 + GUTTER, at))
     for y in range(h):   # vanilla's right edge, past the crop
-        col.paste(src.crop((169, min(max(y, 7), 20), 176, min(max(y, 7), 20) + 1)), (33, y))
-    col = kit(col, True).crop((0, 0, 32, h))
-    return col.crop((0, 0, 32, 7)), col.crop((0, 7 + 18, 32, 7 + 36)), col.crop((0, h - 7, 32, h))
+        col.paste(src.crop((169, min(max(y, 7), 20), 176, min(max(y, 7), 20) + 1)), (w + 1, y))
+    col = kit(col, True).crop((0, 0, w, h))
+    return col.crop((0, 0, w, 7)), col.crop((0, 7 + 18, w, 7 + 36)), col.crop((0, h - 7, w, h))
 
 
 def blocked(panel):
@@ -288,7 +295,7 @@ def blocked(panel):
 def inventory(client):
     with zipfile.ZipFile(client) as z:
         src, tall = tall_inventory(z)
-    panel = kit(tall.crop((0, 0, 176, 242)), True)
+    panel = kit(tall.crop((0, 0, 176, HEIGHT)), True)
     out = Image.new("RGBA", (256, 256))
     out.paste(panel, (0, 0))
     top, band, bottom = column_pieces(src)

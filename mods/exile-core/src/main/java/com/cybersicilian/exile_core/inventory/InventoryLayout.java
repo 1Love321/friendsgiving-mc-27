@@ -3,11 +3,11 @@ package com.cybersicilian.exile_core.inventory;
 /**
  * Where everything sits in the inventory, in the texture's pixels (slot positions are a slot's top-left item pixel,
  * one inside its well). The top is vanilla's (armour, the player, the offhand) with your own 3x3 grid; below it the
- * worn pack's four rows, then your own three rows and the hotbar, so every slot you can carry shows at once. The
- * accessory column stands left of the panel. {@code tools/gui/kit_textures.py} draws the texture to these numbers.
+ * worn pack's four rows, then a head line (the sort control), your own three rows and the hotbar, so every slot you
+ * can carry shows at once. The accessory column stands left of the panel, an eye gutter left of each place. {@code tools/gui/kit_textures.py} draws the texture to these numbers.
  */
 public final class InventoryLayout {
-    public static final int WIDTH = 176, HEIGHT = 242;
+    public static final int WIDTH = 176, HEIGHT = 254;
     public static final int SLOT = 18, LEFT = 8;
     public static final int ARMOR_X = 8, ARMOR_Y = 8;
     public static final int OFFHAND_X = 77, OFFHAND_Y = 62;
@@ -15,10 +15,10 @@ public final class InventoryLayout {
     public static final int CRAFT_X = 80, CRAFT_Y = 8, CRAFT_SIZE = 3, RESULT_X = 152, RESULT_Y = 26;
     /** The pack's top row; rows open from the bottom (nearest your own row) up. */
     public static final int PACK_Y = 84, PACK_ROWS = 4;
-    /** Your own three rows (slots 9-35, top to bottom) and the hotbar. */
-    public static final int OWN_Y = 160, OWN_ROWS = 3, HOTBAR_Y = 218;
+    /** The head line over your own rows (the sort control's y), your own three rows (slots 9-35) and the hotbar. */
+    public static final int HEAD_Y = 159, OWN_Y = 172, OWN_ROWS = 3, HOTBAR_Y = 230;
     /** The accessory column: its first slot, and how many fit before the next column starts to its left. */
-    public static final int COLUMN_X = -21, COLUMN_Y = 8, COLUMN_SLOTS = 10, COLUMN_STEP = 22;
+    public static final int COLUMN_X = -21, COLUMN_Y = 8, COLUMN_SLOTS = 10, COLUMN_STEP = 35;
 
     private InventoryLayout() {}
 

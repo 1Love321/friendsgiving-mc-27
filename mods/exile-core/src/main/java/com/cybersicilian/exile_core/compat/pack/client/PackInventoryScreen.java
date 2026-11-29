@@ -10,7 +10,6 @@ import com.cybersicilian.exile_core.inventory.HandGrid;
 import com.cybersicilian.exile_core.inventory.client.InventoryControls;
 import com.cybersicilian.exile_core.mixin.SlotPositionAccess;
 import com.cybersicilian.exile_core.ui.client.BlockedSlot;
-import com.cybersicilian.exile_core.ui.client.KitButton;
 import java.util.List;
 import javax.annotation.Nullable;
 import net.minecraft.client.gui.GuiGraphics;
@@ -49,7 +48,7 @@ public final class PackInventoryScreen extends BackpackScreen {
      * The accessory frame, in the manner of Sophisticated's upgrade frame (left edge -21, slots at -15, right edge 5,
      * tucked under the panel): its slots' x, its inset from the frame's edge, and the eye gutter left of each place.
      */
-    private static final int FRAME_RIGHT = 5, FRAME_INSET = 6, PLACE_X = -15, GUTTER = KitButton.SMALL + 2;
+    private static final int FRAME_RIGHT = 5, FRAME_INSET = 6, PLACE_X = -15, GUTTER = InventoryControls.GUTTER;
     /** One column of places to the next: a place and its gutter. */
     private static final int PITCH = SLOT + GUTTER;
     private static final ResourceLocation ARROW = ResourceLocation.withDefaultNamespace("textures/gui/container/inventory.png");

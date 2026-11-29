@@ -4,7 +4,8 @@ start of the game (nothing on your back, one row of your own, your own grid one 
 the back, which carries nothing, so the pack rows stay blocked; both pocket perks and both carpentry perks taken, so
 three rows of your own and a 3x3 grid, with a boat being crafted by hand: the arrow half filled with brass, the boat
 faded until it's done). Both show the accessory column (the back slot, the pool of 3, 3 more blocked, an eye beside each
-open one, one shut) and the kit controls: sort right of your rows, return-the-grid under the arrow (kit_controls.py).
+open one, one shut, in the column's gutter) and the kit controls: sort on the head line over your rows, return-the-grid
+under the arrow (kit_controls.py).
 
 Reads the textures kit_textures.py writes and the layout numbers of inventory/InventoryLayout.java; the vanilla item
 art (the elytra) comes from the client jar. Text is Minecraft's own font (mcfont.py).
@@ -26,12 +27,13 @@ TEX = ASSETS / "exile_core/textures/gui/container/inventory.png"
 BLOCKED = ASSETS / "exile_core/textures/gui/sprites/inventory/blocked.png"
 
 # InventoryLayout.java
-WIDTH, HEIGHT, SLOT, LEFT = 176, 242, 18, 8
+WIDTH, HEIGHT, SLOT, LEFT = 176, 254, 18, 8
 CRAFT_X, CRAFT_Y, CRAFT_SIZE, PACK_Y, PACK_ROWS, PACK_MAX = 80, 8, 3, 84, 4, 36
-OWN_Y = 160
+OWN_Y, HEAD_Y = 172, 159
 RESULT_X, RESULT_Y, ARROW_X, ARROW_Y = 152, 26, 134, 28   # ExileInventoryScreen's arrow
-COLUMN_X, COLUMN_Y, COLUMN_INSET, CAP = -21, 8, 8, 7
-EYE_LEFT = 7 + 9                     # CuriosCompat.EYE_LEFT
+GUTTER = 9                           # InventoryControls.GUTTER
+COLUMN_X, COLUMN_Y, COLUMN_INSET, CAP, COLUMN_W = -21, 8, 8 + GUTTER, 7, 32 + GUTTER
+EYE_LEFT = 1 + 7 + 1                 # CuriosCompat: the view's eye inset, the eye, a pixel
 ICONS = {   # slot (x, y) -> its empty icon
     (8, 8): "minecraft/textures/item/empty_armor_slot_helmet.png",
     (8, 26): "minecraft/textures/item/empty_armor_slot_chestplate.png",
@@ -56,13 +58,13 @@ def screen(pack, back_item=None, own=1, ring=1, craft=None):
     (cell image, cells, result image, progress) for a recipe being worked in your own grid."""
     tex = Image.open(TEX).convert("RGBA")
     blocked = Image.open(BLOCKED).convert("RGBA")
-    left = EYE_LEFT - COLUMN_X   # room for the column and the eyes beside it
-    im = Image.new("RGBA", (left + WIDTH + kit.SIZE + 3, HEIGHT), (0, 0, 0, 0))
+    left = COLUMN_INSET - COLUMN_X   # room for the column
+    im = Image.new("RGBA", (left + WIDTH, HEIGHT), (0, 0, 0, 0))
     cx = left + COLUMN_X - COLUMN_INSET   # the column, under the panel
-    im.alpha_composite(tex.crop((176, 0, 208, CAP)), (cx, 0))
+    im.alpha_composite(tex.crop((176, 0, 176 + COLUMN_W, CAP)), (cx, 0))
     for k in range(len(COLUMN)):
-        im.alpha_composite(tex.crop((176, CAP, 208, CAP + SLOT)), (cx, CAP + k * SLOT))
-    im.alpha_composite(tex.crop((176, CAP + SLOT, 208, CAP * 2 + SLOT)), (cx, CAP + len(COLUMN) * SLOT))
+        im.alpha_composite(tex.crop((176, CAP, 176 + COLUMN_W, CAP + SLOT)), (cx, CAP + k * SLOT))
+    im.alpha_composite(tex.crop((176, CAP + SLOT, 176 + COLUMN_W, CAP * 2 + SLOT)), (cx, CAP + len(COLUMN) * SLOT))
     im.alpha_composite(tex.crop((0, 0, WIDTH, HEIGHT)), (left, 0))
     for (x, y), path in ICONS.items():
         icon(im, Image.open(ASSETS / path), left + x, y)
@@ -92,7 +94,7 @@ def screen(pack, back_item=None, own=1, ring=1, craft=None):
         kit.work_arrow(im, left + ARROW_X, ARROW_Y, progress)
         if progress < 1:
             kit.veil(im, left + RESULT_X, RESULT_Y)
-    kit.stud(im, left + WIDTH + 2, OWN_Y - 1, "sort")
+    kit.stud(im, left + LEFT, HEAD_Y, "sort")
     kit.stud(im, left + ARROW_X + (16 - kit.SIZE) // 2, CRAFT_Y + (CRAFT_SIZE - 1) * SLOT + 3, "empty_grid")   # under the arrow
     for n, (kind, open_) in enumerate(COLUMN):   # CuriosCompat: an eye left of each open accessory
         if open_:

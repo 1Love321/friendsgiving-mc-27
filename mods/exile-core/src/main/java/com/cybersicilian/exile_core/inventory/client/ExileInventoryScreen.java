@@ -24,15 +24,15 @@ import net.minecraft.world.inventory.Slot;
  * The inventory ({@link ExileInventoryMenu}): armour, the player and your own 3x3 grid on top, then every slot you can
  * carry, the worn pack's rows above your own three; the accessory column on the left. What you don't have yet stays in place, blocked out
  * ({@link BlockedSlot}), and says how it opens when you point at it. The inventory's controls ({@link InventoryControls}):
- * sort beside your rows, empty the grid under it, and the work on the result (the arrow fills, the result waits faded).
+ * sort at the head of your rows, return the grid under the arrow, and the work on the result (the arrow fills, the result waits faded); each accessory's eye stands in the column's gutter.
  */
 public final class ExileInventoryScreen extends AbstractContainerScreen<ExileInventoryMenu> {
     private static final ResourceLocation TEXTURE =
             ResourceLocation.fromNamespaceAndPath(ExileCore.MODID, "textures/gui/container/inventory.png");
     /** The column's pieces in the texture, right of the panel: its top, one slot's band, its bottom. */
-    private static final int COLUMN_U = 176, COLUMN_W = 32, CAP = 7;
-    /** How far left of an accessory slot the column's frame starts. */
-    public static final int COLUMN_INSET = 8;
+    /** The column's pieces are 32 wide plus the eye gutter; a place sits that far in from the piece's left. */
+    private static final int COLUMN_U = 176, COLUMN_W = 32 + InventoryControls.GUTTER, CAP = 7,
+            COLUMN_INSET = 8 + InventoryControls.GUTTER;
     /** The arrow between your grid and its result, in the texture (kit_textures.py pastes it there). */
     private static final int ARROW_X = 134, ARROW_Y = 28;
 
@@ -51,7 +51,7 @@ public final class ExileInventoryScreen extends AbstractContainerScreen<ExileInv
         super.init();
         int extra = columns() == 0 ? 0 : COLUMN_INSET - columnX((columns() - 1) * COLUMN_SLOTS);
         leftPos = (width - imageWidth - extra) / 2 + extra;   // the panel and its column, centred together
-        addRenderableWidget(InventoryControls.sort(leftPos + imageWidth + 2, topPos + OWN_Y - 1));
+        addRenderableWidget(InventoryControls.sort(leftPos + LEFT, topPos + HEAD_Y));
         addRenderableWidget(InventoryControls.clearGrid(leftPos + ARROW_X + InventoryControls.UNDER_ARROW,
                 topPos + CRAFT_Y + (CRAFT_SIZE - 1) * SLOT + 3, menu, menu));
     }
@@ -89,7 +89,7 @@ public final class ExileInventoryScreen extends AbstractContainerScreen<ExileInv
     protected void renderBg(GuiGraphics g, float partial, int mouseX, int mouseY) {
         int x = leftPos, y = topPos;
         List<AccessorySlots.Place> column = menu.column();
-        for (int c = 0; c < columns(); c++) {   // under the panel, so it tucks beneath the brass edge
+        for (int c = columns() - 1; c >= 0; c--) {   // under the panel, so it tucks beneath the brass edge; nearer ones on top
             int n = Math.min(COLUMN_SLOTS, column.size() - c * COLUMN_SLOTS), cx = x + columnX(c * COLUMN_SLOTS) - COLUMN_INSET;
             g.blit(TEXTURE, cx, y, COLUMN_U, 0, COLUMN_W, CAP);
             for (int k = 0; k < n; k++) g.blit(TEXTURE, cx, y + CAP + k * SLOT, COLUMN_U, CAP, COLUMN_W, SLOT);

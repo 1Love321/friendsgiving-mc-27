@@ -27,8 +27,8 @@ import net.neoforged.neoforge.network.PacketDistributor;
  * ({@link #workVeil}), and hovering it says how long is left ({@link #workTooltip}). A crafting stump works at once.
  */
 public final class InventoryControls {
-    /** The strip right of the panel the sort control takes; what pins beside the inventory starts past it. */
-    public static final int STRIP = KitButton.SIZE + 3;
+    /** The eye's room left of an accessory place, in the column's frame: an eye and a pixel either side. */
+    public static final int GUTTER = KitButton.SMALL + 2;
     /** The return-grid stud's x past the arrow's left edge: centred under it, beside the grid's last row. */
     public static final int UNDER_ARROW = (16 - KitButton.SIZE) / 2;
     /** The arrow between your grid and its result, 16 x 13, over the panel's own arrow. */
