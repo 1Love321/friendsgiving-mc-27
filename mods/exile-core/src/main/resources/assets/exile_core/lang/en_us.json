@@ -392,10 +392,10 @@
   "exile_core.alchemy.bottled": "Bottled: %s",
   "exile_core.alchemy.scheme.sludge": "Spoiled: tip it out and start again",
   "exile_core.gear.broken": "Broken — repair at a suitable station",
-  "exile_core.hint.first_log": "A log. Put it in the one square of your own grid and work it into a crafting stump.",
+  "exile_core.hint.first_log": "A log. Put it in the one square of your own grid to make a crafting stump. Two sticks over two logs make a campfire.",
   "exile_core.hint.first_stump": "A stump to work on. Two sticks stacked make a handle. Two sticks and cordage make stockpile stakes. Sticks and cordage crossed make a basket.",
   "exile_core.hint.first_stockpile": "A stake marks one corner of a stockpile. Drive a second at the far corner, on the same level. Blocks you set down inside are stored and counted.",
-  "exile_core.hint.first_campfire": "A fire. Meat roasted over it feeds you more than raw. Rain will put it out.",
+  "exile_core.hint.first_campfire": "A cold fire. Hold use on it with a bow drill (two sticks and cordage) until the tinder catches. Rain will put it out.",
   "exile_core.hint.first_meal": "Eat a different dish next time. The body counts variety, and pays it back.",
   "exile_core.hint.first_night": "Dark comes on. Keep a fire or a torch close; things walk at night.",
   "exile_core.hint.first_hunger": "Your stomach is talking. Eat, and cooked goes further than raw.",
@@ -527,5 +527,6 @@
   "tag.item.exile_core.cordage": "Cordage",
   "tag.item.exile_core.hides": "Hides",
   "exile_core.hint.first_container": "This holds loose things only. Anything you can place goes in a stockpile.",
-  "exile_core.hint.first_hide": "A hide. Three of them and some cordage make a Hide Sack, which you can pick up with everything still inside."
+  "exile_core.hint.first_hide": "A hide. Three of them and some cordage make a Hide Sack, which you can pick up with everything still inside.",
+  "exile_core.hint.first_unfired": "Unfired. Dig a one-block pit lined with stone or earth and sneak-use the piece on its floor. Pack in 2 grass or fibre, 4 sticks and 4 logs, then light it with the bow drill."
 }

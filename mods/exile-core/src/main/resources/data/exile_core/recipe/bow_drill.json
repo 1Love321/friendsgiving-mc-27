@@ -3,10 +3,10 @@
   "category": "equipment",
   "key": {
     "S": {
-      "item": "minecraft:stick"
+      "tag": "c:rods/wooden"
     },
     "C": {
-      "tag": "c:strings"
+      "tag": "exile_core:cordage"
     }
   },
   "pattern": [
