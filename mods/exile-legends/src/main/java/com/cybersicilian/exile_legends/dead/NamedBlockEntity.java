@@ -1,5 +1,6 @@
 package com.cybersicilian.exile_legends.dead;
 
+import com.cybersicilian.exile_core.keep.KeepsState;
 import java.util.UUID;
 import javax.annotation.Nullable;
 import net.minecraft.core.BlockPos;
@@ -9,7 +10,7 @@ import net.minecraft.world.level.block.entity.BlockEntity;
 import net.minecraft.world.level.block.state.BlockState;
 
 /** A name a grave block holds: who lies in a coffin, or whose name a headstone is carved with. */
-public abstract class NamedBlockEntity extends BlockEntity {
+public abstract class NamedBlockEntity extends BlockEntity implements KeepsState {
     @Nullable
     private UUID departed;
     private String name = "";

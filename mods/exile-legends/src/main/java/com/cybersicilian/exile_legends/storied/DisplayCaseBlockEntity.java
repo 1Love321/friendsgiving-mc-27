@@ -1,5 +1,6 @@
 package com.cybersicilian.exile_legends.storied;
 
+import com.cybersicilian.exile_core.keep.KeepsState;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.HolderLookup;
 import net.minecraft.nbt.CompoundTag;
@@ -12,7 +13,10 @@ import net.minecraft.world.level.block.entity.BlockEntity;
 import net.minecraft.world.level.block.state.BlockState;
 
 /** The one item a display case holds, synced to clients so the case's renderer can show it. */
-public class DisplayCaseBlockEntity extends BlockEntity {
+public class DisplayCaseBlockEntity extends BlockEntity implements KeepsState {
+    @Override
+    public java.util.Set<String> spilledKeys() { return java.util.Set.of("Item"); }
+
     private ItemStack item = ItemStack.EMPTY;
 
     public DisplayCaseBlockEntity(BlockPos pos, BlockState state) {

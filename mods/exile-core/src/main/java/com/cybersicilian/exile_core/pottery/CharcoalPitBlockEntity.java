@@ -1,5 +1,6 @@
 package com.cybersicilian.exile_core.pottery;
 
+import com.cybersicilian.exile_core.keep.KeepsState;
 import java.util.ArrayDeque;
 import java.util.ArrayList;
 import java.util.HashSet;
@@ -24,6 +25,7 @@ import net.minecraft.world.level.block.state.BlockState;
  * A smouldering charcoal pit: the logs of the pile and a countdown. Every few seconds it checks the seal; when the
  * countdown ends the logs become charcoal piles and the firepit goes out. Only counts down while loaded.
  */
+@KeepsState.Exempt("A worksite: a smouldering log pile with no item of its own.")
 public class CharcoalPitBlockEntity extends BlockEntity {
     /** Half a day to char a pile. */
     public static final int TICKS = 12000;

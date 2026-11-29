@@ -1,5 +1,6 @@
 package com.cybersicilian.exile_core.pottery;
 
+import com.cybersicilian.exile_core.keep.KeepsState;
 import static com.cybersicilian.exile_core.pottery.PitKilnBlock.BURNING;
 import static com.cybersicilian.exile_core.pottery.PitKilnBlock.FIRED;
 import static com.cybersicilian.exile_core.pottery.PitKilnBlock.FUELLED;
@@ -37,6 +38,7 @@ import net.minecraft.world.level.block.state.BlockState;
  * A pit kiln's contents: up to four pieces, the fill (kept so breaking an unlit kiln hands it back), and the burn,
  * which only counts down while loaded. Firing trains nothing (By hand tab).
  */
+@KeepsState.Exempt("A worksite built in place from fuel and pieces; breaking it returns them, there is no kiln item.")
 public class PitKilnBlockEntity extends BlockEntity {
     public static final int SLOTS = 4;
     public static final int GRASS_NEEDED = 2, STICKS_NEEDED = 4, FUEL_NEEDED = 4;

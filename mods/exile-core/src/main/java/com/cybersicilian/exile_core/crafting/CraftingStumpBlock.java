@@ -8,8 +8,6 @@ import java.util.List;
 import net.minecraft.ChatFormatting;
 import net.minecraft.network.chat.Component;
 import net.minecraft.world.Containers;
-import net.minecraft.world.entity.item.ItemEntity;
-import net.minecraft.world.entity.player.Player;
 import com.cybersicilian.exile.rules.CraftGrid;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
@@ -77,20 +75,6 @@ public final class CraftingStumpBlock extends BaseEntityBlock {
             Containers.dropContents(level, pos, be.items());
         }
         super.onRemove(state, level, pos, newState, moved);
-    }
-
-    // Creative breaking skips the loot table, so an inlaid stump would vanish with its cells; drop it with them anyway.
-    @Override
-    public BlockState playerWillDestroy(Level level, BlockPos pos, BlockState state, Player player) {
-        if (!level.isClientSide && player.isCreative() && level.getBlockEntity(pos) instanceof CraftingStumpBlockEntity be
-                && be.upgraded()) {
-            ItemStack stack = new ItemStack(this);
-            stack.applyComponents(be.collectComponents());
-            ItemEntity drop = new ItemEntity(level, pos.getX() + 0.5, pos.getY() + 0.5, pos.getZ() + 0.5, stack);
-            drop.setDefaultPickUpDelay();
-            level.addFreshEntity(drop);
-        }
-        return super.playerWillDestroy(level, pos, state, player);
     }
 
     /** The grid cell {row, col} under a point on the top face, or null on the rim. */

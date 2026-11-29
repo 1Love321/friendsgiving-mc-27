@@ -1,5 +1,6 @@
 package com.cybersicilian.exile_core.crafting;
 
+import com.cybersicilian.exile_core.keep.KeepsState;
 import com.cybersicilian.exile.rules.CraftGrid;
 import com.cybersicilian.exile_core.data.ExileXp;
 import java.util.ArrayList;
@@ -37,7 +38,10 @@ import net.minecraft.world.level.block.state.BlockState;
  * client so the renderer can float it over the grid). A recipe matches only through items on owned cells, so its
  * shape fits the cells the stump owns by construction.
  */
-public final class CraftingStumpBlockEntity extends BlockEntity {
+public final class CraftingStumpBlockEntity extends BlockEntity implements KeepsState {
+    @Override
+    public java.util.Set<String> spilledKeys() { return java.util.Set.of("Items", "result"); }
+
     /** A stump's grid tops out at 3x3 (design: The grid, the station sets the cap). */
     public static final int SIZE = 3;
     private static final long START = CraftGrid.startBits(SIZE);

@@ -1,5 +1,6 @@
 package com.cybersicilian.exile_frontier.foundry;
 
+import com.cybersicilian.exile_core.keep.KeepsState;
 import com.cybersicilian.exile_core.hints.ExileHints;
 import com.cybersicilian.exile_frontier.registry.FrontierRegistries;
 import java.util.UUID;
@@ -29,6 +30,7 @@ import org.jetbrains.annotations.Nullable;
  * A cryopod's machinery. It runs the wake cycle (shut, hiss, frost venting, unseal, the door swings open) and
  * keeps the last sleeper's name and Iteration (how many times they've woken here) for the panel over the door.
  */
+@KeepsState.Exempt("An unbreakable Wake Hall fixture with no item.")
 public class CryopodBlockEntity extends BlockEntity {
     /** Block event id: the door starts to open. */
     static final int EVENT_OPEN = 1;

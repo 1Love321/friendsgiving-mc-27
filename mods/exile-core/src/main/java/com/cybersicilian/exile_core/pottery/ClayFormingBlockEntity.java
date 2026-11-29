@@ -1,5 +1,6 @@
 package com.cybersicilian.exile_core.pottery;
 
+import com.cybersicilian.exile_core.keep.KeepsState;
 import com.cybersicilian.exile.rules.Skill;
 import com.cybersicilian.exile.rules.pottery.ClayForm;
 import com.cybersicilian.exile.rules.pottery.ClayPattern;
@@ -29,6 +30,7 @@ import net.minecraft.world.level.block.state.BlockState;
  * the form chosen (its pattern is kept here too, so the client can draw the ghost and a reload can't change a piece
  * half made).
  */
+@KeepsState.Exempt("A worksite: clay being formed on the ground; breaking it returns the clay.")
 public class ClayFormingBlockEntity extends BlockEntity {
     private ClayForm form = new ClayForm();
     private ResourceLocation formId;
