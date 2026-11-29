@@ -80,6 +80,9 @@ Every mob in the pack has a scientific name, page or no page, kept in one table 
 - **Studies** are kept per player (attachment `exile_core:bestiary_studies`, kept through death). A player's kill of a
   creature is `studies_per_kill` studies (default 1); the sketching kit (use on a creature in sight, within
   `sketch_reach`) is one study without killing, then `sketch_cooldown_ticks`, and wears out (64 uses).
+- **Catching** a critter whole is one study too (#414): an item in `#exile_core:critter_catchers` (Supplementaries'
+  jar and cage, the water bucket for fish, axolotls and tadpoles) used on a creature that is then taken, not killed
+  (`bestiary/CritterCatch`). A mod's net or trap joins by the tag.
 - **Reaching a stage** pays `study_xp` (default 30) Exploration XP, five times over the first time, with a page-turn
   sound (no text: the Ledger shows what was learned). The numbers live in `config/exile_core-bestiary.toml`.
 - **Reading it**: the Ledger's Bestiary spread lists the creatures you have studied and shows the selected page with

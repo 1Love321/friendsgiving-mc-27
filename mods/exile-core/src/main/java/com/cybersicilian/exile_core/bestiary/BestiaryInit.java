@@ -54,9 +54,14 @@ public final class BestiaryInit {
                 e.accept(ARTIFICERS_BESTIARY.get());
             }
         });
-        modBus.addListener((RegisterGameTestsEvent e) -> e.register(BestiaryGameTest.class));
+        modBus.addListener((RegisterGameTestsEvent e) -> {
+            e.register(BestiaryGameTest.class);
+            e.register(CritterCatchGameTest.class);
+        });
         NeoForge.EVENT_BUS.addListener((AddReloadListenerEvent e) -> e.addListener(BestiaryBook.INSTANCE));
         NeoForge.EVENT_BUS.addListener(BestiaryInit::onDeath);
+        NeoForge.EVENT_BUS.addListener(CritterCatch::onInteract);
+        NeoForge.EVENT_BUS.addListener(CritterCatch::settle);
     }
 
     /** A player's kill is a study of what died. */
