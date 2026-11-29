@@ -119,7 +119,6 @@ Own textures for the Foundry and redwood (2026-11-29, branch `claude/project-thr
 - Agents: #277 medium — ghost icons for the rest of the pack's filtered slots (Oritech after #8, then an audit) through `GhostIcons.register`.
 
 - Human (Ian): #219 small — play the Ledger (J, or the red ribbon on the inventory), the HUD gain ticker and the nearby-storage sheet once; done when each works or has a fix issue.
-- Agents: #217 small — purse and Resonance on the Ledger's Self page, once #206 merges and a Resonance pool exists.
 - Agents: #209 small — check the one-handle merge in a dev client (slots, EMI, smeltery); Ian decides whether broad axe, sledge hammer, warhammer and spear take 2 handles.
 - Agents: #215 small — compile `claude/act0-animations` on the Mac, confirm the bow drill enum extension loads and tune the Act 0 animations with two clients.
 - Agents: #229 small — compile `claude/campfire-stages`, confirm CampfireStageMixin and CampfireSmokeMixin apply, and walk a fire through all seven stages in a client; done when each stage reads at a glance.
@@ -192,7 +191,7 @@ the pack ships as a packwiz export (`cd pack && packwiz modrinth export`). Serve
 - [#277](https://github.com/cybersicilian/friendsgiving-mc-27/issues/277): ghost icons for Oritech and the rest of the pack (Tinkers done in #226).
 
 - #51: the Ledger. First slice landed (Self, Feats, Settle/Make/Fight with perk constellations, Meals and home, Body); Housing, Library, Bestiary and the in-hand first-person form remain.
-- #217: purse and Resonance on the Ledger. #218: Ledger and nearby-storage sprites (art). #219: nearby storage playtest and reach growth.
+- #284: a player Resonance pool, shown on the Ledger (the purse is on the Self page since #217). #218: Ledger and nearby-storage sprites (art). #219: nearby storage playtest and reach growth.
 - [#216](https://github.com/cybersicilian/friendsgiving-mc-27/issues/216): scroll recycling has no home since Iron's alchemist cauldron is hidden.
 - [#26](https://github.com/cybersicilian/friendsgiving-mc-27/issues/26): counter and Ledger integration, physical stockpile/automation and live verification remain.
 - [#28](https://github.com/cybersicilian/friendsgiving-mc-27/issues/28): native verification and final assets/recipes remain.
