@@ -206,3 +206,4 @@ configs are in `/home/user/pack-configs/server/config/`. Vanilla's data is `serv
 | `fauna` | alexsmobs, naturalist, friendsandfoes, enderzoology, endermanoverhaul, creeperoverhaul, variantsandventures, codxlib, resourcefulconfig, crittersandcompanions, hybrid_birds, hapi, yet_another_config_lib_v3; the wild and hostile mob mods, wired into food, hides, Alchemy, jars and cages, Tinkers and the bestiary (`families/fauna.md`) |
 | `wiring` | enderio, endercore; Ender IO is kept only for its energy conduits, as Exile Core's four wire colours (`docs/wiring-conduits.md`) |
 | `brewing` | brewinandchewin; the keg ferments drinks, cheese and preserves, and every drink is also a fluid (`docs/guns-and-brewing.md`) |
+| `guns` | irons_artifice, cgs, ntgl; guns are built on Exile Tinkers' assembly bench (docs/guns-and-brewing.md) |
