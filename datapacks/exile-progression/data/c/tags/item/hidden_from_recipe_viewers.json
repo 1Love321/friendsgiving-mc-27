@@ -11866,7 +11866,7 @@
       "required": false
     },
     {
-      "id": "createaddition:digital_adapter",
+      "id": "computercraft:computer_command",
       "required": false
     },
     {

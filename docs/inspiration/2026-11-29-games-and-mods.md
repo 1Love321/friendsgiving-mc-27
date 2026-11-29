@@ -243,7 +243,7 @@ These are larger mods, each checked on Modrinth for a NeoForge 1.21.1 build. A b
 | [Ice and Fire CE](https://modrinth.com/mod/iceandfire-ce) | 2.1-beta.1, 2026-07-18 | LGPL-3.0 | Out | Dragons with their own gear and progression, still in beta. Its look clashes with the Starfall |
 | [Biomes O' Plenty](https://modrinth.com/mod/biomes-o-plenty), [Oh The Biomes We've Gone](https://modrinth.com/mod/oh-the-biomes-weve-gone) | 21.1.0.14; 2.6.4 | ARR | Hold | They overlap Terralith. Hold for the worldgen thread (#7), which may want their plant blocks only |
 | [Let's Do Farm & Charm](https://modrinth.com/mod/lets-do-farm-charm) | 1.1.30, 2026-11-22 | Custom | Borrow | Farm animals and their feeding, plus farmhouse cooking. Cooking duplicates Farmer's Delight. Borrow its feeding troughs and mincer for livestock (#21) |
-| [CC: Tweaked](https://modrinth.com/mod/cc-tweaked) | 1.122.0, 2026-11-19 | CCPL | Out | Programmable computers. Wiring replaces redstone, and Lua screens are menus |
+| [CC: Tweaked](https://modrinth.com/mod/cc-tweaked) | 1.122.0, 2026-11-19 | CCPL | In (#534) | Programmable computers. Ian asked for it later the same day: Act 3 computers, Act 4 turtles (`families/computers.md`) |
 | [Mystical Agriculture](https://modrinth.com/mod/mystical-agriculture), Ars Nouveau, Sophisticated Storage, Functional Storage, Ad Astra, Cobblemon | | | Out | Infinite resources, a second magic system, a second storage system, a second space spine, another game |
 
 **No NeoForge 1.21.1 build:** Blue Skies, Bosses of Mass Destruction, The Graveyard, Valkyrien Skies, Enigmatic Legacy.
