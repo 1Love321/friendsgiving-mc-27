@@ -111,6 +111,7 @@ The design document is also bound as the Artificer's Compendium (`tools/encyclop
 
 ## Triage
 
+- Agents: #252 small — open every EMI page in a dev client (host and a joined client), with JEI; done when each box is ticked.
 - Agents: #228 medium — compile and playtest roped stockpiles (posts, rope cost, piles of 8, live height, slate/floor, the view, old stakes converting); done when it passes or each gap has an issue.
 - Agents: #226 medium — ghost icons for third-party filtered slots (Tinkers' stations; Oritech after #8) through `GhostIcons.register`.
 
@@ -184,6 +185,7 @@ the pack ships as a packwiz export (`cd pack && packwiz modrinth export`). Serve
 
 ## Open work
 
+- [#252](https://github.com/cybersicilian/friendsgiving-mc-27/issues/252): EMI pages playtest. [#253](https://github.com/cybersicilian/friendsgiving-mc-27/issues/253): EMI pages for the remaining in-world verbs.
 - [#228](https://github.com/cybersicilian/friendsgiving-mc-27/issues/228): roped stockpiles. Compile, playtest, the listed gaps and the art requests.
 - [#226](https://github.com/cybersicilian/friendsgiving-mc-27/issues/226): ghost icons for third-party slots.
 
@@ -291,6 +293,7 @@ the pack ships as a packwiz export (`cd pack && packwiz modrinth export`). Serve
 
 ## Decisions
 
+- **EMI explains the world (2026-11-29).** Every hands-on process has an EMI category drawn on the Ledger's paper with real block textures (`exile_core/compat/emi`, `ExileEmi.Page`); crafting recipes are filed by station (By Hand, Crafting Stump) instead of EMI's Crafting table. Server data tables reach joining clients through `viewer/ViewerTables` (shared on datapack sync; a mod adds a folder with `ViewerTables.share`). JEI joins the pack (reversing "EMI only") because Create, its addons, Apotheosis, Iron's Spells and ~30 more mods register only with JEI; EMI hides JEI's UI. New hands-on systems ship their EMI page with them.
 - 2026-11-29: redwood signs use mangrove's sign art, like the rest of redwood's textures. The sign board, hanging sign and hanging-sign GUI must be real files under `exile_wilderness/textures` (the sign renderer and Amendments read them by wood-type name). `tools/textures/redwood_signs.py` writes them from the 1.21.1 client jar. Check `logs/latest.log` for `Missing textures in model exile_` after a launch.
 - **No character level cap (Ian, 2026-11-29).** `CharacterLevel` has no MAX_LEVEL. Every skill at 99 is level 124, and Legendary resets keep it climbing. Each level gives a perk point and an attribute pick, and every tenth a feat, with no end. Skill levels still stop at 99.
 - 2026-11-29: ghost icons, pack-wide (Ian): any slot in our screens that only takes certain items draws a faint picture of what goes there while it is empty. Our slots implement `ui/GhostSlot`. Other slots get a `GhostIcons.register` rule from Exile Core or a compat module, never a mixin into another mod's screen. A slot with its own empty-slot icon keeps it.
@@ -370,6 +373,7 @@ the pack ships as a packwiz export (`cd pack && packwiz modrinth export`). Serve
 
 ## Deltas
 
+- 2026-11-29: EMI pages for every hands-on process and table sync to joining clients (compiles on the Mac, not yet played), JEI added to the pack. Opens #252, #253. (Written by hand.)
 - 2026-11-29: roped stockpiles on `claude/stockpile-view` (uncompiled): stick posts and cordage replace stakes, live height, piles of 8, rope cordon, floor and tally slate, corner-post view, old stakes convert; pack-wide ghost-icon helper. Opens #226, #228. (Written by hand: the eng-journal merge_handoff tool was not reachable from this session.)
 - 2026-11-29: Act 0 by hand: crafting stump and 1x1 grid, stockpiles and items-only storage, inventory rows, campfire tier and bow drill, knapping, clay forming, pit kiln, charcoal pit, crucible and moulds, first-hour hints, wake log, cryopod sounds. Closes #156; opens #164-#170.
 - 2026-11-29: wiki renders 3D inventory icons (Java model elements, GeckoLib machines, Bedrock vanilla mob geometry) and adds in-game tooltips, ponder steps and advancements; ~300 pages still lack an icon (mostly Twilight Forest mobs drawn by code, and our own exile_frontier items without art). sync_art.py refreshes the PixelLab art zip.
