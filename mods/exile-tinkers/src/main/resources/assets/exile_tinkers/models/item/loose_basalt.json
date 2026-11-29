@@ -1,3 +1,6 @@
 {
-  "parent": "exile_tinkers:block/loose_basalt"
+  "parent": "minecraft:item/generated",
+  "textures": {
+    "layer0": "exile_tinkers:item/loose_basalt"
+  }
 }

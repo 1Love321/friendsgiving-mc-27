@@ -1,8 +1,8 @@
 {
   "parent": "minecraft:block/block",
   "textures": {
-    "pan": "minecraft:block/terracotta",
-    "particle": "minecraft:block/terracotta"
+    "pan": "exile_core:block/salt_pan_body",
+    "particle": "exile_core:block/salt_pan_body"
   },
   "elements": [
     {

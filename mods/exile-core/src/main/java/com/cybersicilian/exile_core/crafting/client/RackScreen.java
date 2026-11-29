@@ -4,7 +4,10 @@ import com.cybersicilian.exile_core.crafting.RackPayloads;
 import java.util.ArrayList;
 import java.util.List;
 import net.minecraft.ChatFormatting;
+import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.GuiGraphics;
+import net.minecraft.client.renderer.texture.MissingTextureAtlasSprite;
+import net.minecraft.resources.ResourceLocation;
 import net.minecraft.client.gui.screens.Screen;
 import net.minecraft.core.BlockPos;
 import net.minecraft.network.chat.Component;
@@ -21,6 +24,18 @@ public final class RackScreen extends Screen {
     private static final int CARD = 22, COLS = 9, ROWS = 5;
     private static final int PANEL = 0xF0231A12, TRIM = 0xFF9A7A3A, INK = 0xFFE8D8B0, FAINT = 0xFFA89870;
     private static final int LIT = 0xFF6A5232, DIM = 0xFF2E2620, HOVER = 0xFF8C7044;
+
+    /** Art hooks (GUI sprites, textures/gui/sprites/rack/*.png, panel nine-sliced by its .mcmeta); fills until they exist. */
+    private static final ResourceLocation PANEL_SPRITE = sprite("panel"), CARD_LIT = sprite("card_lit"),
+            CARD_DIM = sprite("card_dim"), CARD_HOVER = sprite("card_hover");
+
+    private static ResourceLocation sprite(String name) {
+        return ResourceLocation.fromNamespaceAndPath("exile_core", "rack/" + name);
+    }
+
+    private static boolean has(ResourceLocation id) {
+        return !Minecraft.getInstance().getGuiSprites().getSprite(id).contents().name().equals(MissingTextureAtlasSprite.getLocation());
+    }
 
     private final BlockPos pos;
     private final List<RackPayloads.Card> cards;
@@ -46,8 +61,12 @@ public final class RackScreen extends Screen {
     @Override
     public void render(GuiGraphics g, int mouseX, int mouseY, float partialTick) {
         super.render(g, mouseX, mouseY, partialTick);
-        g.fill(left - 2, top - 2, left + w + 2, top + h + 2, TRIM);
-        g.fill(left, top, left + w, top + h, PANEL);
+        if (has(PANEL_SPRITE)) {
+            g.blitSprite(PANEL_SPRITE, left - 2, top - 2, w + 4, h + 4);
+        } else {
+            g.fill(left - 2, top - 2, left + w + 2, top + h + 2, TRIM);
+            g.fill(left, top, left + w, top + h, PANEL);
+        }
         g.drawString(font, title, left + 7, top + 6, INK, false);
         if (cards.isEmpty()) {
             g.drawCenteredString(font, Component.translatable("exile_core.crafting.rack.empty"), left + w / 2, top + h / 2 - 4, FAINT);
@@ -58,7 +77,9 @@ public final class RackScreen extends Screen {
             if (i >= cards.size()) break;
             RackPayloads.Card card = cards.get(i);
             int x = left + 7 + (slot % COLS) * CARD, y = top + 18 + (slot / COLS) * CARD;
-            g.fill(x, y, x + CARD - 2, y + CARD - 2, i == hovered ? HOVER : card.ready() ? LIT : DIM);
+            ResourceLocation cardSprite = i == hovered ? CARD_HOVER : card.ready() ? CARD_LIT : CARD_DIM;
+            if (has(cardSprite)) g.blitSprite(cardSprite, x, y, CARD - 2, CARD - 2);
+            else g.fill(x, y, x + CARD - 2, y + CARD - 2, i == hovered ? HOVER : card.ready() ? LIT : DIM);
             g.renderItem(card.result(), x + 2, y + 2);
             g.renderItemDecorations(font, card.result(), x + 2, y + 2);
             if (!card.ready()) {
