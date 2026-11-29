@@ -103,6 +103,15 @@ dependencies {
     localRuntime 'maven.modrinth:yungs-bridges:urkCzBf6'
     // Our own world generation mod, from its last build (run `./gradlew build` in mods/exile-wilderness first).
     localRuntime fileTree(dir: '../exile-wilderness/build/libs', include: 'exile_wilderness-*.jar', exclude: '*-sources.jar')
+    // -PlensWithFoundry adds the Sunken Foundry (Exile Frontier, with Core and Commons from this composite) and
+    // Immersive Portals with its Cloth Config, for tours of the Foundry and the Descent drop (tours/descent.json).
+    if (project.hasProperty('lensWithFoundry')) {
+        localRuntime 'com.cybersicilian.exile_core:exile_core:0.1.0'
+        localRuntime 'com.cybersicilian.exile_commons:exile_commons:0.1.0'
+        localRuntime 'com.cybersicilian.exile_frontier:exile_frontier:0.1.0'
+        localRuntime 'maven.modrinth:immersive-portals-neoforge:HbBv6YVB'
+        localRuntime 'maven.modrinth:cloth-config:izKINKFg'
+    }
 }
 
 var generateModMetadata = tasks.register('generateModMetadata', ProcessResources) {

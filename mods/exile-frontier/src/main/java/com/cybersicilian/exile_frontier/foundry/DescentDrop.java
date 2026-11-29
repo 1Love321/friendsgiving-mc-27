@@ -40,8 +40,11 @@ import net.neoforged.neoforge.event.tick.PlayerTickEvent;
  * damage. Feedback is sound and particles only.
  */
 public final class DescentDrop {
-    /** How far above the landing's floor you come out. About two seconds of falling. */
-    static final int DROP = 40;
+    /**
+     * How far above the landing's floor you come out: a second and a half of falling. Deeper and the Nether's fog
+     * swallows the glow you look down at through the hole.
+     */
+    static final int DROP = 28;
     /** The hole: 3x3 blocks. */
     private static final int HALF = 1;
     /** Pit depth under the plane, so a crouching player's eyes still cross it. */
@@ -109,8 +112,10 @@ public final class DescentDrop {
                 nether.setBlock(new BlockPos(c.getX() + dx, exit + 3, c.getZ() + dz), plug, Block.UPDATE_CLIENTS);
             }
         }
-        // Where you land: a shroomlight in the floor, the glow you see from the top.
-        nether.setBlock(c.below(), Blocks.SHROOMLIGHT.defaultBlockState(), Block.UPDATE_CLIENTS);
+        // Where you land: a pad of shroomlight in the floor, the glow you see from the top.
+        for (BlockPos p : BlockPos.betweenClosed(c.offset(-HALF, -1, -HALF), c.offset(HALF, -1, HALF))) {
+            nether.setBlock(p, Blocks.SHROOMLIGHT.defaultBlockState(), Block.UPDATE_CLIENTS);
+        }
         return new Vec3(c.getX() + 0.5, exit, c.getZ() + 0.5);
     }
 
