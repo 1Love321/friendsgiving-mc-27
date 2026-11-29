@@ -45,7 +45,7 @@ import net.neoforged.neoforge.registries.NeoForgeRegistries;
  * coins on the cursor puts them back. On death the purse spills half its value, rounded up, as coin items with the
  * rest of the drops, so a gravestone keeps them with the inventory.
  *
- * <p>Coins are whatever is in {@code #exile_core:coins/<copper|silver|gold|platinum>}; Exile Commons fills those
+ * <p>Coins are whatever is in {@code #exile_core:coins/<copper|silver|gold|diamond>}; Exile Commons fills those
  * tags with its four coins, so Core never names another mod's items.
  */
 public final class Purse {
@@ -57,7 +57,7 @@ public final class Purse {
 
     /** Coin kinds from smallest to largest, with their tags and value in copper. */
     public enum Kind {
-        COPPER(1L), SILVER(100L), GOLD(10_000L), PLATINUM(1_000_000L);
+        COPPER(1L), SILVER(100L), GOLD(10_000L), DIAMOND(1_000_000L);
 
         public final long value;
         public final TagKey<Item> tag;
@@ -71,6 +71,9 @@ public final class Purse {
 
     /** Ticks between sweeps of the main inventory. */
     static final int SWEEP_TICKS = 20;
+    /** Coin stacks the purse won't take (registered by content mods), so they stay physical items. */
+    private static final java.util.List<java.util.function.Predicate<ItemStack>> REFUSED =
+            new java.util.concurrent.CopyOnWriteArrayList<>();
 
     private Purse() {}
 
@@ -127,6 +130,19 @@ public final class Purse {
 
     // ---- API -----------------------------------------------------------------------------------------------
 
+    /**
+     * Marks coin stacks the purse refuses: they are worth nothing to it, so pickup, the sweep, payments and the
+     * shop counter all leave them as items. Exile Commons refuses forged coins, which must be passed at a Town Ledger.
+     */
+    public static void refuse(java.util.function.Predicate<ItemStack> rule) {
+        REFUSED.add(java.util.Objects.requireNonNull(rule));
+    }
+
+    static boolean refused(ItemStack stack) {
+        for (var rule : REFUSED) if (rule.test(stack)) return true;
+        return false;
+    }
+
     /** The purse's value in copper. */
     public static long balance(Player player) {
         return player.getData(COPPER);
@@ -162,9 +178,9 @@ public final class Purse {
         return take(player, copper);
     }
 
-    /** What one item of this stack is worth in copper, or 0 for anything that isn't a coin. */
+    /** What one item of this stack is worth in copper, or 0 for anything that isn't a coin or that the purse refuses. */
     public static long value(ItemStack stack) {
-        if (stack.isEmpty()) return 0;
+        if (stack.isEmpty() || refused(stack)) return 0;
         for (Kind k : Kind.values()) if (stack.is(k.tag)) return k.value;
         return 0;
     }
@@ -185,7 +201,7 @@ public final class Purse {
     public static java.util.List<ItemStack> asCoins(long copper) {
         java.util.List<ItemStack> out = new java.util.ArrayList<>();
         Coins.Purse p = Coins.split(copper);
-        long[] counts = {p.copper(), p.silver(), p.gold(), p.platinum()};
+        long[] counts = {p.copper(), p.silver(), p.gold(), p.diamond()};
         for (int i = 3; i >= 0; i--) {
             long n = counts[i];
             while (n > 0) {

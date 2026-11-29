@@ -1,9 +1,9 @@
 {
   "parent": "minecraft:block/block",
   "textures": {
-    "particle": "exile_commons:block/platinum_coin_pile_top",
-    "top": "exile_commons:block/platinum_coin_pile_top",
-    "side": "exile_commons:block/platinum_coin_pile_side"
+    "particle": "exile_commons:block/diamond_chip_pile_top",
+    "top": "exile_commons:block/diamond_chip_pile_top",
+    "side": "exile_commons:block/diamond_chip_pile_side"
   },
   "elements": [
     {
