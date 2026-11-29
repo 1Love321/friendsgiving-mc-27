@@ -334,6 +334,7 @@ with the hostile and wild mobs above; where this wave and that fauna pass disagr
 
 | Mod | Slug | Version | License | Needed by |
 |---|---|---|---|---|
+| MezzConfig | `mezzconfig` | 0.7.1 (1.21.1 NeoForge) | MIT | jei (required `>=0.6.10 <1.0.0`, #553) |
 | Balm | `balm` | 21.0.67+neoforge-1.21.1 | LicenseRef-All-Rights-Reserved | For Default Options; client only |
 | CorgiLib | `corgilib` | 5.0.0.10 | LGPL-3.0-only | enhanced-celestials |
 | Data Anchor | `data-anchor` | 2.0.0.18 | MPL-2.0 | enhanced-celestials |
