@@ -91,8 +91,10 @@ void main() {
         vec4 nm = textureGrad(normals, texUV, dx, dy);
         bool useMap = hasNormalMap(nm) && nm.a < 0.999;
         bool generated = false;
-  #if defined GENERATED_DEPTH && PBR_MODE > 1
+  #ifdef GENERATED_DEPTH // #ifdef so Iris lists the toggle (it ignores #if defined)
+    #if PBR_MODE > 1
         generated = !hasNormalMap(nm);
+    #endif
   #endif
         if (useMap || generated) {
             vec3 tv = normalize(transpose(tbn) * normalize(mat3(gbufferModelView) * playerPos));

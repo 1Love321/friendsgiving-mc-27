@@ -4,6 +4,7 @@
     python3 shaders/build.py validate   # compile every program, every world, every quality tier (glslangValidator)
     python3 shaders/build.py build      # generate the world stubs and write pack/shaderpacks/ExileLantern.zip
     python3 shaders/build.py all        # both, then refresh the packwiz index
+    (every command first lints the Iris rules glslangValidator can't see: #ifdef'd options, custom uniform syntax)
 
 Source lives in shaders/exile-lantern/shaders/ (lib/ and program/). The per-world stub files (world0/, world-1/, ...)
 are generated, so the programs exist once. glslangValidator comes from the glslang-tools package (apt or brew).
@@ -122,6 +123,30 @@ def expand(path, base, seen=None):
     return INCLUDE.sub(rep, text)
 
 
+def lint():
+    """Iris rules glslangValidator can't see. A boolean option is listed in the menu only if some file tests it with
+    #ifdef/#ifndef (Iris ignores "#if defined"); a custom uniform must read uniform.<type>.<name> = <expression>."""
+    problems = []
+    settings = open(os.path.join(SHADERS, "lib", "settings.glsl")).read()
+    bools = re.findall(r"^\s*(?://)?#define\s+([A-Z_][A-Z0-9_]*)\s*(?://.*)?$", settings, re.M)
+    srcs = ""
+    for dp, _, fns in os.walk(SHADERS):
+        for fn in fns:
+            if fn.endswith(".glsl"):
+                srcs += open(os.path.join(dp, fn)).read()
+    for name in bools:
+        if name == "SHADOW_DISTORT":
+            continue
+        if not re.search(rf"^\s*#\s*ifn?def\s+{name}\b", srcs, re.M):
+            problems.append(f"option {name}: no #ifdef/#ifndef {name} anywhere, so Iris won't list it")
+    for line in open(os.path.join(SHADERS, "shaders.properties")):
+        if line.startswith("uniform.") and not re.match(r"uniform\.(float|int|bool|vec2|vec3|vec4)\.\w+\s*=", line):
+            problems.append(f"custom uniform ignored by Iris (want uniform.<type>.<name> = ...): {line.strip()[:70]}")
+    for p in problems:
+        print("lint:", p)
+    return not problems
+
+
 def validate():
     glslang = shutil.which("glslangValidator")
     if not glslang:
@@ -217,8 +242,8 @@ def refresh_index(paths):
 
 if __name__ == "__main__":
     cmd = sys.argv[1] if len(sys.argv) > 1 else "all"
-    ok = True
-    if cmd in ("validate", "all"):
+    ok = lint()
+    if cmd in ("validate", "all") and ok:
         ok = validate()
     if cmd in ("build", "all") and ok:
         build()
