@@ -241,11 +241,14 @@ Subtle motion, added 2026-11-29 (Ian: "Door animations please and other subtle a
 
 ## Performance and shaders
 
+The shader pack is our own, Exile Lantern (`shaders/`, shipped as `pack/shaderpacks/ExileLantern.zip`).
+
 | Mod | Slug | Version | License | Notes |
 |---|---|---|---|---|
 | Sodium | `sodium` | mc1.21.1-0.8.13-neoforge | LicenseRef-Polyform-Shield-1.0.0 |  |
 | Iris Shaders | `iris` | 1.8.14-beta.1+1.21.1-neoforge | LGPL-3.0-only |  |
 | Iris & Oculus Flywheel Compat | `iris-flw-compat` | 1.21.1+2.4.0-release | CC0-1.0 |  |
+| Default Options | `default-options` | 21.1.8+neoforge-1.21.1 | LicenseRef-All-Rights-Reserved | Ships the pack's key defaults and first-launch Iris settings (#205); client only |
 | Entity Culling | `entityculling` | 1.12.2 | LicenseRef-tr7zw-Protective-License |  |
 | ImmediatelyFast | `immediatelyfast` | 1.6.15+1.21.1-neoforge | LGPL-3.0-or-later |  |
 | ModernFix | `modernfix` | 5.28.0+mc1.21.1 | LGPL-3.0-only |  |
@@ -258,6 +261,7 @@ Subtle motion, added 2026-11-29 (Ian: "Door animations please and other subtle a
 
 | Mod | Slug | Version | License | Needed by |
 |---|---|---|---|---|
+| Balm | `balm` | 21.0.67+neoforge-1.21.1 | LicenseRef-All-Rights-Reserved | For Default Options; client only |
 | Apothic-Spawners | `apothic-spawners` | 1.21.1-1.4.0 | LicenseRef-All-Rights-Reserved | apotheosis; Pulled in by Apotheosis. Spawner module cut by config (#49) |
 | Architectury API | `architectury-api` | 13.0.12+neoforge | LGPL-3.0-only | power-grid, oritech, create-cobblestone, create-goggles |
 | Athena | `athena-ctm` | 4.0.6 | MIT | oritech |

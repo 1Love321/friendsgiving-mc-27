@@ -241,6 +241,10 @@ file = "config/createdieselgenerators-server.toml"
 hash = "5bf145e3bcd193e2ddcb59bcb0546c39aa91589c3625d4b26778adf3a06184e7"
 
 [[files]]
+file = "config/defaultoptions/extra/config/iris.properties"
+hash = "1673b1e9ca60de26cb0c6c246e7d9a37819469f3e0e56bbc4137b15d0b50dcb7"
+
+[[files]]
 file = "config/defaultoptions/keybindings.txt"
 hash = "9a9ac93c2621739e1b28733d0044fed8670d8f4b947cb16ae051865d853e97be"
 
@@ -1333,3 +1337,7 @@ metafile = true
 file = "mods/zeta.pw.toml"
 hash = "4a7817ccda08202a8eeb61e696b4be8e6e9c5ea144c535940f78bade1032bb55"
 metafile = true
+
+[[files]]
+file = "shaderpacks/ExileLantern.zip"
+hash = "a2e16b9a6f06b60e54cd1bada79ab0c91c4f7ed22612a87f392f031d96811060"
