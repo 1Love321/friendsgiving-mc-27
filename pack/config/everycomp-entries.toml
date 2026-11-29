@@ -50,6 +50,7 @@
 	glass_door = false
 	paper_door = false
 [entries.leaves_type.mcwfences]
+	fence = false
 	hedge = false
 [entries.wood_type.mcwtrpdoors]
 	barred_trapdoor = false

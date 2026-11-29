@@ -262,11 +262,11 @@ hash = "476cf01bddc074534d273113c372c5106f249780c6812d2d65e1d471c192dae2"
 
 [[files]]
 file = "config/everycomp-entries.toml"
-hash = "e262d96927bd38d560e8b5dc3732090047822cab0589edaef3c3e148639c40c2"
+hash = "6e2a14be48810e735db5b754003f18e6c72a8c6de9e805b432f9670cb1b8d14a"
 
 [[files]]
 file = "config/everycomp-hazardous.toml"
-hash = "f302701d20cddab587936ffed568d1fe30fa6f08eb3a93c7eff4dee8e284733e"
+hash = "f4fb1c7383451603f4565004d31219998961ad7f65137323ff83496b810f6406"
 
 [[files]]
 file = "config/extendedae-common.toml"
@@ -605,6 +605,11 @@ metafile = true
 [[files]]
 file = "mods/biolith.pw.toml"
 hash = "cc79b689faf345a5aa19ead3423726b6f87c267d686fb5807738e0cd20756679"
+metafile = true
+
+[[files]]
+file = "mods/block-runner.pw.toml"
+hash = "05884675211a3b35feddbdef24e8da4d970954a21e5e5586a9bf5a97a1103033"
 metafile = true
 
 [[files]]
@@ -1095,6 +1100,11 @@ metafile = true
 [[files]]
 file = "mods/drippy-loading-screen.pw.toml"
 hash = "d89b50af502aab4416e07fa8f92433a18fac11285fe1c39ebccea610dbfdd1e7"
+metafile = true
+
+[[files]]
+file = "mods/duckling.pw.toml"
+hash = "476221491bda103461f62cee975c913f96498e39ad21b68007272d667e9eb6d5"
 metafile = true
 
 [[files]]

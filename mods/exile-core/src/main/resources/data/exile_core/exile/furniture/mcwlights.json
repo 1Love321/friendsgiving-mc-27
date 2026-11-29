@@ -51,7 +51,7 @@
     "category": "lamp",
     "value": 2,
     "room": "any",
-    "act": 4
+    "act": 0
   },
   "mcwlights:black_paper_lamp": {
     "category": "lamp",
@@ -69,7 +69,7 @@
     "category": "lamp",
     "value": 2,
     "room": "any",
-    "act": 4
+    "act": 0
   },
   "mcwlights:blue_paper_lamp": {
     "category": "lamp",
@@ -87,7 +87,7 @@
     "category": "lamp",
     "value": 2,
     "room": "any",
-    "act": 4
+    "act": 0
   },
   "mcwlights:brown_paper_lamp": {
     "category": "lamp",
@@ -219,7 +219,7 @@
     "category": "lamp",
     "value": 2,
     "room": "any",
-    "act": 4
+    "act": 0
   },
   "mcwlights:cyan_paper_lamp": {
     "category": "lamp",
@@ -321,7 +321,7 @@
     "category": "lamp",
     "value": 2,
     "room": "any",
-    "act": 4
+    "act": 0
   },
   "mcwlights:gray_paper_lamp": {
     "category": "lamp",
@@ -339,7 +339,7 @@
     "category": "lamp",
     "value": 2,
     "room": "any",
-    "act": 4
+    "act": 0
   },
   "mcwlights:green_paper_lamp": {
     "category": "lamp",
@@ -423,7 +423,7 @@
     "category": "lamp",
     "value": 2,
     "room": "any",
-    "act": 4
+    "act": 0
   },
   "mcwlights:light_blue_paper_lamp": {
     "category": "lamp",
@@ -441,7 +441,7 @@
     "category": "lamp",
     "value": 2,
     "room": "any",
-    "act": 4
+    "act": 0
   },
   "mcwlights:light_gray_paper_lamp": {
     "category": "lamp",
@@ -459,7 +459,7 @@
     "category": "lamp",
     "value": 2,
     "room": "any",
-    "act": 4
+    "act": 0
   },
   "mcwlights:lime_paper_lamp": {
     "category": "lamp",
@@ -477,7 +477,7 @@
     "category": "lamp",
     "value": 2,
     "room": "any",
-    "act": 4
+    "act": 0
   },
   "mcwlights:magenta_paper_lamp": {
     "category": "lamp",
@@ -519,7 +519,7 @@
     "category": "lamp",
     "value": 2,
     "room": "any",
-    "act": 4
+    "act": 0
   },
   "mcwlights:orange_paper_lamp": {
     "category": "lamp",
@@ -537,7 +537,7 @@
     "category": "lamp",
     "value": 2,
     "room": "any",
-    "act": 4
+    "act": 0
   },
   "mcwlights:pink_paper_lamp": {
     "category": "lamp",
@@ -555,7 +555,7 @@
     "category": "lamp",
     "value": 2,
     "room": "any",
-    "act": 4
+    "act": 0
   },
   "mcwlights:purple_paper_lamp": {
     "category": "lamp",
@@ -573,7 +573,7 @@
     "category": "lamp",
     "value": 2,
     "room": "any",
-    "act": 4
+    "act": 0
   },
   "mcwlights:red_paper_lamp": {
     "category": "lamp",
@@ -771,7 +771,7 @@
     "category": "lamp",
     "value": 2,
     "room": "any",
-    "act": 4
+    "act": 0
   },
   "mcwlights:white_paper_lamp": {
     "category": "lamp",
@@ -789,7 +789,7 @@
     "category": "lamp",
     "value": 2,
     "room": "any",
-    "act": 4
+    "act": 0
   },
   "mcwlights:yellow_paper_lamp": {
     "category": "lamp",

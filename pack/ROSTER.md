@@ -82,7 +82,7 @@ Added 2026-11-29 from Part 8 of `docs/inspiration/2026-11-29-games-and-mods.md` 
 
 | Mod | Slug | Version | License | Notes |
 |---|---|---|---|---|
-| Enhanced Celestials | `enhanced-celestials` | 6.0.2.6 | LGPL-3.0-only | Lunar events. Exile Core adds three quiet nights (Moth Night, Glow Tide, Aurora: fewer monsters, more critters; #458). Its own blood and harvest moons stay until the boot test |
+| Enhanced Celestials | `enhanced-celestials` | 6.0.2.6 | LGPL-3.0-only | Lunar events. Exile Core adds three quiet nights (Moth Night, Glow Tide, Aurora: fewer monsters, more critters; #458). Its own blood and harvest moons stay until the boot test. The blue moon's chest luck (diamonds, enchanted gear at any act) is emptied; fit against invasions, crops and the action bar: #613 |
 | Exposure | `exposure` | 1.9.21 | MIT | Cameras and photographs. A photo of a room carries its survey, which the Builder judges for commissions (#459) |
 | [ETF] Entity Texture Features | `entitytexturefeatures` | 7.2.8 | LGPL-3.0-only | Client only. Draws gilded critters gold by name (#457), and is the route for retexturing outlier mobs |
 | Effect Timer Plus | `effecttimerplus` | 2.2.7+1.21 | LGPL-3.0-only | Client only (Ian, 2026-11-29). Countdown and potency on status effect icons. UI kit check: #608 |
@@ -249,6 +249,7 @@ Added 2026-11-29 from Part 8 of `docs/inspiration/2026-11-29-games-and-mods.md` 
 | Macaw's Lights and Lamps | `macaws-lights-and-lamps` | 1.1.5 | LicenseRef-All-Rights-Reserved | Ledger and furniture scoring: #570 |
 | Macaw's Paintings | `macaws-paintings` | 1.1.0 | LicenseRef-All-Rights-Reserved | Ledger: #570 |
 | Macaw's Holidays | `macaws-holidays` | 1.1.2 | LicenseRef-All-Rights-Reserved | Seasonal decor. Ledger: #570 |
+| Block Runner | `block-runner` | v21.1.2-1.21.1-NeoForge | MPL-2.0 | Both sides (Ian, 2026-11-29). Walking speed by block: roads are faster by job, never by look (paths quick, pavings and pavers slightly quick), in `datapacks/exile-progression/data/blockrunner/` from `looks.json` (#615) |
 | Double Doors | `double-doors` | 7.5 | LicenseRef-All-Rights-Reserved | Both sides (Ian, 2026-11-29). A pair of doors, gates or trapdoors opens together. Needs Collective. Client check: #571 |
 
 ## Body, movement, combat, food
@@ -399,6 +400,7 @@ with the hostile and wild mobs above; where this wave and that fauna pass disagr
 |---|---|---|---|---|
 | Critters and Companions | `critters-and-companions` | 2.7.0 | LicenseRef-All-Rights-Reserved | Otter, ferret, koi, dragonfly, red panda, jumping spider (silk), bugs and tameable beetles. Its snail is off |
 | Hybrid Birds | `hybrid-birds` | mc1.21.1-1.3.4-neoforge | LicenseRef-All-Rights-Reserved | Poultry (duck, goose, turkey, rooster, guinea fowl) and coast and river birds (swan, puffin, seagull, pelican, albatross, peacock) |
+| Duckling | `duckling` | 5.0.1 (built for 1.21) | LicenseRef-All-Rights-Reserved | Ian, 2026-11-29. River duck and swamp quackling. Overlaps Hybrid Birds' duck until Ian picks one owner: #614 |
 
 ## Libraries and dependencies
 

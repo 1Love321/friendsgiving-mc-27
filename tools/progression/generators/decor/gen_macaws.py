@@ -17,6 +17,9 @@ Rules it applies (decor family, wave 3: one block per job, judged by English nam
   - Recipes: hidden results off (oak templates kept live for Every Compat, as Macaw's Furniture); inputs the pack cut
     or merged swapped (SWAP), hidden Macaw's inputs swapped for what replaces them.
   - Lights score as lamps and Holidays as decor in exile/furniture/; the rest are building blocks.
+  - Looks (looks.py, looks.json): a piece that is another look of a job the pack crafts once (Macaw's door styles of
+    an oak door, paving patterns of a stone's pavers) is made from that base at a Chipped bench; its recipe is off
+    (oak templates kept live for Every Compat) and its row names the bench. gen_looks.py writes the Chipped tags.
 Ledger rows are compressed into one catch-all row per mod, one glob per material and exact rows for the rest; the
 script expands them back and stops if any id would get a different act, station or change than computed.
 
@@ -29,6 +32,8 @@ from collections import Counter, defaultdict
 HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, os.path.dirname(os.path.dirname(HERE)))
 import build, world  # noqa: E402
+sys.path.insert(0, HERE)
+import looks  # noqa: E402
 
 ROOT = build.ROOT
 LEDGER = os.path.join(build.LEDGER, "decor.csv")
@@ -153,12 +158,42 @@ def offered(idx):
     return {i for i, r in per.items() if r["change"] not in build.HIDDEN}
 
 
+def look_groups(idx, hide):
+    """looks.Looks over what the pack offers once `hide` is in."""
+    rows, _ = build.read_rows()
+    per = {}
+    for r in rows:
+        if r["mod"] not in NS:
+            for i in build.expand(r["item"], idx):
+                per[i] = r
+    present = {i for v in idx["ids"].values() for i in v}
+    live = {i for i in present if (i not in per or per[i]["change"] not in build.HIDDEN) and i not in hide}
+    return looks.resolve(present, live)
+
+
+def look_members(idx, hide):
+    """NS id -> its looks.Group."""
+    return {m: g for m, g in look_groups(idx, hide).member_of().items() if m.startswith(NSP)}
+
+
+def look_related(idx):
+    """id -> the keys of the looks groups it is in (base or member), before any hide."""
+    rel = defaultdict(set)
+    for g in look_groups(idx, {}).groups:
+        for i in (g.base,) + g.members:
+            rel[i].add(g.key)
+    return rel
+
+
 def word_key(n):
     return tuple(sorted(n.lower().replace("-", " ").split()))
 
 
-def settle(ids, name, live):
-    """id -> (replacement, why) for every Macaw's block the pack does not offer."""
+def settle(ids, name, live, related=None):
+    """id -> (replacement, why) for every Macaw's block the pack does not offer.
+
+    related: id -> the looks groups it is in. Two pieces of one group are looks of a job, not twins."""
+    related = related or {}
     by = defaultdict(list)
     for i in live:
         if name.get(i) and not i.startswith(NSP + ("everycomp:",)):
@@ -175,7 +210,8 @@ def settle(ids, name, live):
                 hide[i] = (rep.format(w=w), why)
                 break
         else:
-            twins = sorted(by.get(word_key(name.get(i, "")), []))
+            twins = sorted(t for t in by.get(word_key(name.get(i, "")), [])
+                           if not related.get(t, set()) & related.get(i, set()))
             if twins and i not in TWINS_KEPT:
                 hide[i] = (twins[0], f"same name as {twins[0]}, which the pack already offers")
     for i, (rep, _) in hide.items():
@@ -184,8 +220,10 @@ def settle(ids, name, live):
     return hide
 
 
-def recipes_out(w, hide):
-    """Rewrite or switch off NS recipes. Returns ({recipe id: json written}, effective recipes for acts)."""
+def recipes_out(w, hide, look_ids=frozenset()):
+    """Rewrite or switch off NS recipes. Returns ({recipe id: json written}, effective recipes for acts).
+
+    A recipe whose results are all hidden or looks is switched off (a look is made at a Chipped bench instead)."""
     swap = {k: v[0] for k, v in SWAP.items()}
     swap.update({i: rep for i, (rep, _) in hide.items() if rep})
     written, effective = {}, {}
@@ -193,7 +231,7 @@ def recipes_out(w, hide):
         if not rid.startswith(NSP) or not isinstance(j, dict):
             continue
         outs, _ = world.recipe_io(j, w)
-        if outs and all(o in hide for o in outs):
+        if outs and all(o in hide or o in look_ids for o in outs):
             template = re.match(r"[a-z]+:(stripped_)?oak_", rid) and rid.split(":")[0] in EC_MODULES
             if not template:
                 written[rid] = OFF
@@ -251,10 +289,27 @@ def material(p):
     return best
 
 
-def targets(ids, acts, makes, hide, name, written):
+def ec_template(i):
+    ns, p = i.split(":")
+    return ns in EC_MODULES and re.match(r"(stripped_)?oak_", p)
+
+
+def look_target(i, g, acts, base_acts, name):
+    a = acts[g.base] if acts.get(g.base, 99) < 99 else base_acts.get(g.base) or 0
+    own = ("its oak recipe stays live as Every Compat's template" if ec_template(i) else "its own recipe is off")
+    return dict(act=a, change="recipe", mechanism="datapack", replaced_by="", station=g.bench, skill="construction",
+                level=LEVEL[a], gate=f"Another look of a crafted piece (looks.json): made from it at a Chipped bench, "
+                                     f"Construction {LEVEL[a]}",
+                notes=f"{TAG}: one job, one recipe (looks.py); {own}")
+
+
+def targets(ids, acts, makes, hide, name, written, mem=None, base_acts=None):
     """id -> the row fields it must end up with."""
     out = {}
     for i in ids:
+        if mem and i in mem and i not in hide:
+            out[i] = look_target(i, mem[i], acts, base_acts or {}, name)
+            continue
         if i in hide:
             rep, why = hide[i]
             out[i] = dict(act=0 if not rep else max(acts[i], 0) if acts[i] < 99 else 0, change="hide",
@@ -428,10 +483,12 @@ def main(argv):
         d = json.load(open(f, encoding="utf-8"))
         kinds.update({i: "item" for i in set(d.get("items", [])) - set(d.get("blocks", []))})
     live = offered(idx)
-    hide = settle(ids, name, live)
-    written, effective = recipes_out(w, hide)
-    acts, makes = solve_acts(w, effective, ids, progression_acts())
-    tgt = targets(ids, acts, makes, hide, name, written)
+    hide = settle(ids, name, live, look_related(idx))
+    mem = look_members(idx, hide)
+    written, effective = recipes_out(w, hide, set(mem))
+    base_acts = progression_acts()
+    acts, makes = solve_acts(w, effective, ids, base_acts)
+    tgt = targets(ids, acts, makes, hide, name, written, mem, base_acts)
     rows = []
     for ns in NS:
         mine = {i: t for i, t in tgt.items() if i.startswith(ns + ":")}
@@ -454,6 +511,7 @@ def main(argv):
           f"{sum(1 for v in written.values() if v is not OFF)} rewritten")
     print(" ".join(f"{ns}:{ch}={n}" for (ns, ch), n in sorted(c.items())))
     print("acts:", dict(sorted(Counter((i.split(":")[0], t["act"]) for i, t in tgt.items()).items())))
+    print(f"{len(mem)} looks made at a Chipped bench (looks.py)")
     for i, (rep, why) in sorted(hide.items()):
         if "pale_oak" not in i:
             print(f"  hide {i} -> {rep} ({why})")

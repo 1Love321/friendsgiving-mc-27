@@ -1,24 +1,7 @@
 {
-  "group": "lamps",
-  "key": {
-    "F": {
-      "tag": "minecraft:wooden_fences"
-    },
-    "L": {
-      "item": "minecraft:glowstone"
-    },
-    "W": {
-      "item": "minecraft:lime_wool"
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:false"
     }
-  },
-  "pattern": [
-    "WWW",
-    "WLW",
-    " F "
-  ],
-  "result": {
-    "count": 6,
-    "id": "mcwlights:lime_lamp"
-  },
-  "type": "minecraft:crafting_shaped"
+  ]
 }

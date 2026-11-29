@@ -1182,6 +1182,10 @@
       "required": false
     },
     {
+      "id": "alpinewhispers:fairy_lights",
+      "required": false
+    },
+    {
       "id": "amendments:dragon_charge",
       "required": false
     },
@@ -2163,6 +2167,18 @@
     },
     {
       "id": "artifacts:pickaxe_heater",
+      "required": false
+    },
+    {
+      "id": "beachparty:thatch",
+      "required": false
+    },
+    {
+      "id": "beachparty:thatch_slab",
+      "required": false
+    },
+    {
+      "id": "beachparty:thatch_stairs",
       "required": false
     },
     {
@@ -19286,6 +19302,18 @@
       "required": false
     },
     {
+      "id": "duckling:duck_spawn_egg",
+      "required": false
+    },
+    {
+      "id": "duckling:quackling_spawn_egg",
+      "required": false
+    },
+    {
+      "id": "dustydecorations:coiled_rope",
+      "required": false
+    },
+    {
       "id": "dynamictrees:acacia_branch",
       "required": false
     },
@@ -23646,6 +23674,10 @@
       "required": false
     },
     {
+      "id": "furniture:boat_in_a_jar",
+      "required": false
+    },
+    {
       "id": "garnished:aeternium_hatchet",
       "required": false
     },
@@ -23999,6 +24031,66 @@
     },
     {
       "id": "guideme:guide_base",
+      "required": false
+    },
+    {
+      "id": "hearth_and_timber:aged_thatch",
+      "required": false
+    },
+    {
+      "id": "hearth_and_timber:aged_thatch_slab",
+      "required": false
+    },
+    {
+      "id": "hearth_and_timber:aged_thatch_stairs",
+      "required": false
+    },
+    {
+      "id": "hearth_and_timber:drying_thatch",
+      "required": false
+    },
+    {
+      "id": "hearth_and_timber:drying_thatch_slab",
+      "required": false
+    },
+    {
+      "id": "hearth_and_timber:drying_thatch_stairs",
+      "required": false
+    },
+    {
+      "id": "hearth_and_timber:thatch",
+      "required": false
+    },
+    {
+      "id": "hearth_and_timber:thatch_slab",
+      "required": false
+    },
+    {
+      "id": "hearth_and_timber:thatch_stairs",
+      "required": false
+    },
+    {
+      "id": "hearth_and_timber:waxed_aged_thatch",
+      "required": false
+    },
+    {
+      "id": "hearth_and_timber:waxed_aged_thatch_slab",
+      "required": false
+    },
+    {
+      "id": "hearth_and_timber:waxed_aged_thatch_stairs",
+      "required": false
+    },
+    {
+      "id": "hearth_and_timber:waxed_drying_thatch",
+      "required": false
+    },
+    {
+      "id": "hearth_and_timber:waxed_drying_thatch_slab",
+      "required": false
+    },
+    {
+      "id": "hearth_and_timber:waxed_drying_thatch_stairs",
       "required": false
     },
     {
@@ -25771,6 +25863,10 @@
     },
     {
       "id": "mcwfences:azalea_hedge",
+      "required": false
+    },
+    {
+      "id": "mcwfences:bamboo_fence",
       "required": false
     },
     {
