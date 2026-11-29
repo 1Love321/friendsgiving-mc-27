@@ -14,7 +14,7 @@ The pack's own Iris shader pack, written for Friendsgiving 2027 rather than take
 | Wind | Leaves, plants and crops sway, in the shadow pass too. | `lib/wind.glsl` |
 | Water | Verdigris depth colour by distance through the water, refraction, rippled normals, Fresnel sky reflections, screen-space reflections from Hearth, a sun glint. | `lib/water.glsl`, `program/composite.glsl` |
 | Sky | Our own gradient, the broken starfield with dark gaps where stars fell, and the Hollow Star: a fixed dark disc with an inward-curling starglass corona, visible day and night. Vanilla's sun and moon stay, tinted. | `lib/stars.glsl`, `program/gbuffers_sky.glsl` |
-| Places | Six rings round the Sunken Foundry (Wake, Settling, Frontier, Hardlands, Outlands, Beyond; radii from `docs/worldgen.md`) each with its own fog, sky, grade and sunbeam strength, blended over 180 blocks; biome weights (swamp, dry, cold, forest, jungle, mushroom) on top. Inside the Foundry the air turns soot-red. The Nether is soot above and molten below with heat haze; the End and the Dark Realm are near-black void with the Hollow Star; each Reach has its own air. | `lib/atmosphere.glsl`, `dimension.properties` |
+| Places | Six rings round the Sunken Foundry (Wake, Settling, Frontier, Hardlands, Outlands, Beyond; radii from `docs/worldgen.md`) each with its own fog, sky, grade and sunbeam strength, blended over 180 blocks; biome weights (swamp, dry, cold, forest, jungle, mushroom) on top. Inside the Foundry the air turns soot-red. The Nether is soot above and molten below, with heat haze that comes in gusts over lava and fire (see below); the End and the Dark Realm are near-black void with the Hollow Star; each Reach has its own air. | `lib/atmosphere.glsl`, `dimension.properties` |
 | Resonance and the Foundry | Resonance glows (cryopods, Keeper seal, gates) breathe together on one 11 s cycle, only on their blue-white texels. Foundry stone keeps a banked ember in its mortar. | `lib/lighting.glsl` |
 | Grade | Mip bloom, eye-adapted exposure, filmic curve, umber shadows and parchment highlights per place, warm vignette like a page edge, a fixed paper grain, dither. | `program/final.glsl` |
 
@@ -32,6 +32,19 @@ Pick one in Video Settings > Shader Packs > Exile Lantern > Profile.
 Mac notes: everything is GLSL 4.10 compatibility, which Iris turns into the core profile macOS allows; no compute
 shaders, SSBOs or image writes. The Nether, End, Kiln and Dark Realm have no shadow pass at all.
 
+## Heat haze
+
+In the Nether, the Kiln and the Foundry's deep halls the air shimmers over heat, now and then, never as a steady warp
+of the view (Ian, 2026-11-29: the old always-on haze read as "screen shake... too much and too consistent").
+
+- **Where:** `gbuffers_lit` writes `surfaceHeat()` into `colortex1.b`: lava 1.0, flames 0.45, Foundry stone 0.3,
+  anything right against a light-15 source up to 0.3. Composite gathers it from the pixel and a short column below
+  it on screen, because heat rises. Away from heat there is only an 8% floor.
+- **When:** a slow noise shared by the whole view, mixed with a noise drifting over world position, opens the haze in
+  gusts of a few seconds with calm stretches between. Eyes in lava are always hazed.
+- **How much:** fine ripples, at most about 2 px at 1080p at full heat with the slider at 1.0, and none within 2 blocks of the camera.
+  **Heat Haze Strength** (World screen, 0.25 to 2.0) scales it; the **Heat Haze** toggle turns it off.
+
 ## Keys
 
 The pack moves the shader keys off the letters: **F8** toggles shaders, **F7** opens the shader pack picker,
@@ -43,6 +56,10 @@ The pack moves the shader keys off the letters: **F8** toggles shaders, **F7** o
 python3 shaders/build.py validate   # compile and link every program, every world, every tier (glslangValidator)
 python3 shaders/build.py all        # validate, write the zip, refresh pack/index.toml
 ```
+
+Every command first runs a lint for Iris rules glslangValidator can't see: a boolean option must be tested with
+`#ifdef`/`#ifndef` somewhere (Iris ignores `#if defined` when listing toggles), and a custom uniform must read
+`uniform.<type>.<name> = <expression>`. Both mistakes were in the first build and showed up in Iris's log.
 
 The source is `exile-lantern/shaders/`: `lib/` (shared code), `program/` (one file per program kind), the
 properties files and `lang/`. The world folders (`world0/`, `world-1/`, ...) are generated stubs that set
