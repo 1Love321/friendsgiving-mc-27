@@ -79,9 +79,9 @@ public final class NearbyPanel {
 
     static int left(AbstractContainerScreen<?> s) { return InventoryViews.right(s) + 3; }
 
-    static int top(AbstractContainerScreen<?> s) { return s.getGuiTop() + 2; }
+    static int top(AbstractContainerScreen<?> s) { return InventoryViews.top(s) + 2; }
 
-    static int height(AbstractContainerScreen<?> s) { return s.getYSize() - 4; }
+    static int height(AbstractContainerScreen<?> s) { return s.getGuiTop() + s.getYSize() - InventoryViews.top(s) - 4; }
 
     static boolean fits(AbstractContainerScreen<?> s) { return left(s) + W <= s.width; }
 
