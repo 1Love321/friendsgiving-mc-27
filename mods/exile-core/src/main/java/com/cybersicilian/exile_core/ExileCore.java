@@ -65,6 +65,7 @@ public final class ExileCore {
         com.cybersicilian.exile_core.storage.StockpileRegistry.init(modBus);
         com.cybersicilian.exile_core.crafting.CraftingRegistry.init(modBus);
         com.cybersicilian.exile_core.keep.KeptState.init(modBus);
+        com.cybersicilian.exile_core.world.FiniteWorld.init(modBus);
 
         IEventBus game = NeoForge.EVENT_BUS;
         game.register(new com.cybersicilian.exile_core.gear.GearEvents());

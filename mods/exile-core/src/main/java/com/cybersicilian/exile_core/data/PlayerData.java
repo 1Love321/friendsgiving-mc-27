@@ -30,8 +30,7 @@ public final class PlayerData implements INBTSerializable<CompoundTag> {
     private Stomach stomach = new Stomach(CFG);
     /** Scanned room scores keyed by the room's start position (BlockPos.asLong). */
     private final Map<Long, Double> rooms = new LinkedHashMap<>();
-    private int frameTier;
-    /** Open main-inventory rows (exile-rules Inventory): 1 at Act 0; storage's InventoryLock reads it. */
+    /** Open main-inventory rows (exile-rules Inventory): always 1 in play (the backpack carries the rest); storage's InventoryLock reads it. */
     private int inventoryRows = com.cybersicilian.exile.rules.Inventory.START_ROWS;
 
     /** Skills, character level, perks, attributes, background, feats and firsts (exile-rules Progress). */
@@ -61,13 +60,6 @@ public final class PlayerData implements INBTSerializable<CompoundTag> {
     public double mealsMultiplier() { return stomach.mealsMultiplier(); }
 
     public double multiplier() { return XpMultiplier.of(mealsMultiplier(), homeMultiplier(), CFG); }
-
-    public int frameTier() { return frameTier; }
-
-    public void setFrameTier(int tier) {
-        frameTier = Math.max(frameTier, tier);
-        inventoryRows = Math.max(inventoryRows, com.cybersicilian.exile.rules.Inventory.mainRows(frameTier));
-    }
 
     public int inventoryRows() { return inventoryRows; }
 
@@ -101,7 +93,6 @@ public final class PlayerData implements INBTSerializable<CompoundTag> {
             roomList.add(r);
         });
         tag.put("rooms", roomList);
-        tag.putInt("frame", frameTier);
         tag.putInt("inv_rows", inventoryRows);
         return tag;
     }
@@ -124,7 +115,6 @@ public final class PlayerData implements INBTSerializable<CompoundTag> {
             CompoundTag r = roomList.getCompound(i);
             rooms.put(r.getLong("at"), r.getDouble("score"));
         }
-        frameTier = tag.getInt("frame");
         inventoryRows = tag.contains("inv_rows") ? com.cybersicilian.exile.rules.Inventory.clampRows(tag.getInt("inv_rows"))
                 : com.cybersicilian.exile.rules.Inventory.START_ROWS;
     }

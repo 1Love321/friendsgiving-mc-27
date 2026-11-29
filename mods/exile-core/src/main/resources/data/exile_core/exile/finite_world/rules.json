@@ -1,0 +1,21 @@
+{
+  "_comment": "Farm limits of the finite world (design bible: Finite world, #16). mob_loot: a mob that dies with no real player within player_radius blocks, and not killed by one, drops only basic loot (no gear, nothing in #exile_core:player_kill_loot). breeding: two animals refuse to breed while max_same_kind animals of their kind are within radius blocks; overrides set the cap per entity type.",
+  "mob_loot": {
+    "enabled": true,
+    "player_radius": 16
+  },
+  "breeding": {
+    "enabled": true,
+    "radius": 8,
+    "max_same_kind": 12,
+    "overrides": {
+      "minecraft:chicken": 16,
+      "minecraft:rabbit": 16,
+      "minecraft:cow": 10,
+      "minecraft:mooshroom": 10,
+      "minecraft:horse": 6,
+      "minecraft:donkey": 6,
+      "minecraft:camel": 4
+    }
+  }
+}
