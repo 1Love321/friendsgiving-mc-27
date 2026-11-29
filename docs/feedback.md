@@ -14,6 +14,11 @@ the Ledger (key J) and in tooltips. Remove text, don't restyle it.
 - Action-bar text from any mod: Exile Core's client drops every overlay message (`mixin/ActionBarMixin`) and logs each distinct key once as `Dropped action-bar text: <key>` in `logs/latest.log`. Read that after a playthrough to find third-party messages that deserve a cue (#245).
 - The Oritech fork reports through `rearth.oritech.util.Cues`, which calls this kit by reflection when Exile Core is loaded.
 
+The `git grep -n 'displayClientMessage\|setOverlayMessage' mods/exile-*` audit has two deliberate matches:
+`ActionBarMixin` intercepts and drops overlay messages, and the dev-only Exile Lens reports a missing tour in chat
+with `displayClientMessage(..., false)`. Neither sends game feedback to the action bar. Oritech and other third-party
+mods are tracked separately in #245.
+
 ## Use the cue kit (`exile_core/cue/Cue.java`)
 
 | Call | When | What the player sees |
