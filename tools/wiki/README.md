@@ -39,7 +39,7 @@ Python 3.12+, no packages. `dist/` is gitignored.
 
 ## Publish
 
-**Website.** `.github/workflows/wiki.yml` rebuilds the wiki on every push to `user/Ian` that touches content and deploys it to GitHub Pages at https://cybersicilian.github.io/friendsgiving-mc-27/ (one-time setup: repo Settings → Pages → Source: GitHub Actions; Settings → Environments → github-pages must allow the `user/Ian` branch). All links and data paths are relative, so the subpath works. For a custom domain, set the repository variable `WIKI_DOMAIN` (e.g. `starfall.iancaltabiano.com`), add a DNS `CNAME` record pointing at `cybersicilian.github.io`, and enter the domain under Settings → Pages.
+**Website.** `.github/workflows/wiki.yml` rebuilds the wiki on every push to `user/Ian` that touches content and deploys it to GitHub Pages at https://cybersicilian.github.io/friendsgiving-mc-27/ (Pages turned on 2026-11-29; one-time setup: repo Settings → Pages → Source: GitHub Actions; Settings → Environments → github-pages must allow the `user/Ian` branch). All links and data paths are relative, so the subpath works. For a custom domain, set the repository variable `WIKI_DOMAIN` (e.g. `starfall.iancaltabiano.com`), add a DNS `CNAME` record pointing at `cybersicilian.github.io`, and enter the domain under Settings → Pages.
 
 **Artifact.** 
 Publish `tools/wiki/dist/index.html` with the Artifact tool, passing `files: {"data/wiki.json": "tools/wiki/dist/data/wiki.json", "data/sprites.json": "tools/wiki/dist/data/sprites.json"}` and the wiki's `url` so the link stays the same.
