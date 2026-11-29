@@ -125,9 +125,11 @@ optional, and loads only when its mod is present.
 2. **Fluid faces.** Mana pools, Source jars and the blood altar's tank expose Liquid Resonance at the fixed rates, so
    Create pipes, pumps, spouts and drains reach all of them. Only whole mB cross a face, rounded down (a pool with
    250 mana gives 2 mB and keeps 50 for its spreaders), so a pump loop never makes or loses Resonance. The creative
-   pool gets no face: it always reads full. A full mana pool is 10,000 mB, a diluted one 100 mB. **Mana pools
-   landed 2026-11-29** (`mods/exile-core` `compat/botania`, rates in exile-rules `ResonanceUnit`); the Source jar and
-   the altar are still open on #384, one `ResonanceStore` each.
+   pool and creative jar get no face: they always read full. A full mana pool is 10,000 mB, a diluted one 100 mB, a
+   Source jar 10,000 mB. The altar already pipes its own Essentia Vitae at 1 mB = 1 LP, so its face is Neo Vitae's
+   own handler with the fluid renamed: Resonance in, Resonance out, Essentia Vitae still accepted. **Landed
+   2026-11-29 for all three** (`mods/exile-core` `compat/resonance`, `compat/botania`, `compat/ars`, `compat/vitae`;
+   rates in exile-rules `ResonanceUnit`). Restoring the Ars Source costs that waited on it is #509.
 3. **XP.** Shaping trains Arcana, casting trains Channeling and summoning trains Summoning; growing garden flowers
    trains Farming. A Draw machine's first run pays Arcana once (#99).
 

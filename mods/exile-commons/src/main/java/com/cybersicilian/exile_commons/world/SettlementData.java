@@ -64,6 +64,32 @@ public final class SettlementData extends SavedData {
     /** Claim id to the dimension its chunks are in. */
     private final Map<UUID, String> claimDimensions = new HashMap<>();
     private long lastDay = -1;
+    private final com.cybersicilian.exile_commons.economy.WorldEconomy economy =
+            new com.cybersicilian.exile_commons.economy.WorldEconomy();
+
+    /** The server-wide economy: price level, the census behind it, forgery totals. */
+    public com.cybersicilian.exile_commons.economy.WorldEconomy economy() {
+        return economy;
+    }
+
+    /** Today's census: coin towns hold (treasuries and accounts) and what their people spend in a holding period. */
+    public com.cybersicilian.exile_commons.economy.WorldEconomy.Census census(
+            java.util.Collection<com.cybersicilian.exile_commons.economy.Commodity> goods, double holdDays) {
+        long money = 0;
+        double demand = 0;
+        for (Town t : towns.values()) {
+            money = Math.addExact(money, t.settlement.market.treasury());
+            for (long v : t.accounts.values()) money = Math.addExact(money, v);
+            demand += t.settlement.population()
+                    * com.cybersicilian.exile_commons.economy.PriceLevel.dailySpend(goods, t.settlement.tier) * holdDays;
+        }
+        return new com.cybersicilian.exile_commons.economy.WorldEconomy.Census(money, demand);
+    }
+
+    /** A fresh save starts at the base price level (a world loaded earlier in this JVM may have left another). */
+    public SettlementData() {
+        com.cybersicilian.exile_commons.economy.Market.setPriceLevel(1.0);
+    }
 
     public static SettlementData get(MinecraftServer server) {
         return server.overworld().getDataStorage().computeIfAbsent(
@@ -209,6 +235,7 @@ public final class SettlementData extends SavedData {
         }
         tag.put("claims", cl);
         tag.putLong("lastDay", lastDay);
+        tag.put("economy", writeEconomy(economy));
         return tag;
     }
 
@@ -235,7 +262,43 @@ public final class SettlementData extends SavedData {
             d.claimDimensions.put(c.id, ct.getString("dim"));
         }
         d.lastDay = tag.getLong("lastDay");
+        readEconomy(tag.getCompound("economy"), d.economy);
         return d;
+    }
+
+    private static CompoundTag writeEconomy(com.cybersicilian.exile_commons.economy.WorldEconomy e) {
+        CompoundTag tag = new CompoundTag();
+        tag.putDouble("level", e.level());
+        tag.putLong("forgedPassed", e.forgedPassed());
+        tag.putLong("forgedCaught", e.forgedCaught());
+        ListTag history = new ListTag();
+        e.history().forEach(v -> history.add(net.minecraft.nbt.DoubleTag.valueOf(v)));
+        tag.put("history", history);
+        ListTag holders = new ListTag();
+        e.holders().forEach((id, h) -> {
+            CompoundTag ht = new CompoundTag();
+            ht.putUUID("id", id);
+            ht.putLong("purse", h.purse());
+            ht.putInt("level", h.characterLevel());
+            ht.putLong("seen", h.lastSeenDay());
+            holders.add(ht);
+        });
+        tag.put("holders", holders);
+        return tag;
+    }
+
+    /** Reads the economy (absent in older saves: level 1, nobody seen) and sets the markets' price level. */
+    private static void readEconomy(CompoundTag tag, com.cybersicilian.exile_commons.economy.WorldEconomy e) {
+        e.setLevel(tag.contains("level") ? tag.getDouble("level") : 1.0);
+        e.restoreForgery(tag.getLong("forgedPassed"), tag.getLong("forgedCaught"));
+        List<Double> history = new ArrayList<>();
+        for (Tag raw : tag.getList("history", Tag.TAG_DOUBLE)) history.add(((net.minecraft.nbt.DoubleTag) raw).getAsDouble());
+        e.restoreHistory(history);
+        for (Tag raw : tag.getList("holders", Tag.TAG_COMPOUND)) {
+            CompoundTag ht = (CompoundTag) raw;
+            if (ht.hasUUID("id")) e.see(ht.getUUID("id"), ht.getLong("purse"), ht.getInt("level"), ht.getLong("seen"));
+        }
+        com.cybersicilian.exile_commons.economy.Market.setPriceLevel(e.level());
     }
 
     private static CompoundTag writeTown(Town t) {

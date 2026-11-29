@@ -93,6 +93,35 @@ public final class DailyTick {
             ensureTownClaim(server, data, town, day);
         }
         upkeep(server, data);
+        economyDay(server, data, day);
+        data.setDirty();
+    }
+
+    /** Counts the coin in circulation, moves the server's price level and hands it to every market. */
+    static void economyDay(MinecraftServer server, SettlementData data, long day) {
+        var params = com.cybersicilian.exile_commons.economy.EconomyData.inflation();
+        for (ServerPlayer p : server.getPlayerList().getPlayers()) see(data, p, day);
+        var report = data.economy().day(params, data.census(goods.all(), params.holdDays()), day);
+        com.cybersicilian.exile_commons.economy.Market.setPriceLevel(report.level());
+        if (Math.abs(report.inflation()) >= 0.005) {
+            ExileCommons.LOG.info("Price level {} ({}{}% today; money {}, demand {})",
+                    String.format(java.util.Locale.ROOT, "%.3f", report.level()), report.inflation() >= 0 ? "+" : "",
+                    String.format(java.util.Locale.ROOT, "%.1f", report.inflation() * 100), Coins.format(report.money()),
+                    Coins.format(Math.round(report.demand())));
+        }
+    }
+
+    /** Notes what a player holds, so their purse counts toward the money supply while they're offline too. */
+    static void see(SettlementData data, ServerPlayer p, long day) {
+        data.economy().see(p.getUUID(), com.cybersicilian.exile_core.purse.Purse.balance(p),
+                com.cybersicilian.exile_core.skills.ExileSkills.progress(p).characterLevel(), day);
+    }
+
+    @SubscribeEvent
+    public static void onLogout(net.neoforged.neoforge.event.entity.player.PlayerEvent.PlayerLoggedOutEvent event) {
+        if (!(event.getEntity() instanceof ServerPlayer p)) return;
+        SettlementData data = SettlementData.get(p.getServer());
+        see(data, p, p.getServer().overworld().getDayTime() / 24000L);
         data.setDirty();
     }
 
