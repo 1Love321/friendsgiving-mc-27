@@ -85,7 +85,7 @@
   "exile_core.food.kitchen.started": "Cooking %s, %ss",
   "exile_core.food.kitchen.cooking": "Cooking %s, %ss left",
   "exile_core.food.kitchen.done": "%s is ready",
-  "block.exile_core.alchemist_cauldron": "Alchemist's Cauldron",
+  "block.exile_core.cauldron": "Cauldron",
   "block.exile_core.alchemy_bench": "Alchemy Bench",
   "item.exile_core.flask": "Flask",
   "item.exile_core.draught": "Draught",
@@ -164,9 +164,9 @@
   "exile_core.alchemy.masterwork": "Masterwork %s",
   "exile_core.alchemy.charges": "Charges %s/%s",
   "exile_core.alchemy.not_yet": "%s needs a system that isn't built yet",
-  "exile_core.alchemy.no_brewing_stand": "Brewing is done at the alchemist's cauldron",
+  "exile_core.alchemy.no_brewing_stand": "Brewing is done in a cauldron",
   "exile_core.alchemy.unknown_map": "No alchemy base called %s",
-  "exile_core.alchemy.look_at_cauldron": "Look at an alchemist's cauldron",
+  "exile_core.alchemy.look_at_cauldron": "Look at a cauldron",
   "exile_core.alchemy.effect.life_flask_1": "Life flask I",
   "exile_core.alchemy.effect.life_flask_1.desc": "Heals over 2 seconds",
   "exile_core.alchemy.effect.life_flask_2": "Life flask II",
@@ -531,5 +531,5 @@
   "block.exile_core.clay_cauldron": "Clay Cauldron",
   "item.exile_core.unfired_clay_cauldron": "Unfired Clay Cauldron",
   "exile_core.alchemy.clay_water_only": "A clay cauldron only holds water",
-  "exile_core.hint.first_clay_cauldron": "Set the clay cauldron over a lit campfire and fill it with water. Herbs you add push the brew across the scheme; stir with a paddle, then work the bellows when it sits on a draught. Only the middle of the map is in reach of clay."
+  "exile_core.hint.first_clay_cauldron": "Set the clay cauldron over a lit campfire and fill it with water. Herbs you add push the brew across the scheme; stir with a paddle, then work the bellows when it sits on a draught. Clay only reaches the middle of the map; an iron cauldron reaches all of it."
 }

@@ -1,7 +1,7 @@
 {
   "replace": false,
   "values": [
-    "exile_core:alchemist_cauldron",
+    "exile_core:cauldron",
     "exile_core:salt_pan",
     "exile_core:crucible",
     "exile_core:clay_cauldron",

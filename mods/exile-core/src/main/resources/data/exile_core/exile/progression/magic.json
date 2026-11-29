@@ -285,10 +285,7 @@
     {
       "id": "irons_spellbooks:alchemist_cauldron",
       "act": 1,
-      "change": "hook",
-      "skill": "alchemy",
-      "level": 5,
-      "station": "exile:alchemy_bench"
+      "change": "hide"
     },
     {
       "id": "irons_spellbooks:amethyst_rapier",

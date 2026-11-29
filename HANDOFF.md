@@ -170,6 +170,7 @@ the pack ships as a packwiz export (`cd pack && packwiz modrinth export`). Serve
 
 ## Open work
 
+- [#216](https://github.com/cybersicilian/friendsgiving-mc-27/issues/216): scroll recycling has no home since Iron's alchemist cauldron is hidden.
 - [#26](https://github.com/cybersicilian/friendsgiving-mc-27/issues/26): counter and Ledger integration, physical stockpile/automation and live verification remain.
 - [#28](https://github.com/cybersicilian/friendsgiving-mc-27/issues/28): native verification and final assets/recipes remain.
 
@@ -263,6 +264,13 @@ the pack ships as a packwiz export (`cd pack && packwiz modrinth export`). Serve
 - Add later decisions to the journal page "Friendsgiving 2027 design log" (the journal is sometimes unreachable from cloud sessions; then append to `docs/journal/`).
 
 ## Decisions
+
+- **One cauldron family (Ian, 2026-11-29).** "Why is there both a cauldron and an alchemist's cauldron? ... just rework the existing cauldron." The pack has one cauldron, in two tiers on one block class and block entity (`alchemy/AlchemistCauldronBlock.Vessel`):
+  - `exile_core:clay_cauldron` (Act 0) is formed on the clay table and fired in the pit kiln. It sits over a lit campfire, holds water only, and reaches 6.5 of the water map's radius 10, which covers the eight basic draughts (`AlchemyMap.within`).
+  - `exile_core:cauldron`, the "Cauldron", is the iron tier. It was `alchemist_cauldron`, and a registry alias keeps old worlds working. It uses vanilla's recipe shape.
+  - The vanilla cauldron is merged into it. Its recipe is off and `cauldron_from_vanilla` converts the item. Vanilla cauldrons that get placed or used convert, keeping their water.
+  - Plain water keeps the vanilla uses: bottles, buckets, and washing dye off leather, banners and shulker boxes. Lava, powder snow, rain and drip fill are left out, because the pack has no infinite fluids.
+  - Iron's Spellbooks alchemist cauldron is hidden. Its scroll recycling is #216.
 
 - **Blocks keep their state (Ian, 2026-11-29).** Every block entity in our mods implements Exile Core's `keep/KeepsState`: breaking drops the block's item carrying its saved state (survival through the `exile_core:keep_state` global loot modifier, creative through the break event), contents still spill (`spilledKeys`), and placing restores it via vanilla block_entity_data. Worksites and fixtures are `@KeepsState.Exempt("reason")`. Audited by `python3 tools/pack-audit/keeps_state.py`; third-party blocks are #207.
 

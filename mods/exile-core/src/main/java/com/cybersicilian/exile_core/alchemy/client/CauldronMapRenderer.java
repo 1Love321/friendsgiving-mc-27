@@ -27,7 +27,9 @@ public class CauldronMapRenderer implements BlockEntityRenderer<AlchemistCauldro
         int colour = v.sludge() ? 0xE04A5A2A : baseColour(v.base());
         if (v.heat() > 0) colour = (colour & 0xFF000000) | (mix(colour & 0xFFFFFF, 0xFFE0C0, 0.25f));
         AlchemistCauldronBlock.Vessel vessel = AlchemistCauldronBlock.vessel(be.getBlockState());
-        disc(vc, m, 0, 0, vessel.radius() / 16f, vessel.surface() / 16f, colour);
+        // a third of water stands lower, as in the old cauldron: two sixteenths a third
+        float surface = vessel.surface() - 2f * (3 - Math.min(3, v.water()));
+        disc(vc, m, 0, 0, vessel.radius() / 16f, surface / 16f, colour);
     }
 
     private static int mix(int a, int b, float t) {

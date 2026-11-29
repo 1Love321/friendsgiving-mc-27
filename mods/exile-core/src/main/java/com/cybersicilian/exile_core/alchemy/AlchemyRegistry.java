@@ -2,6 +2,7 @@ package com.cybersicilian.exile_core.alchemy;
 
 import com.cybersicilian.exile.rules.alchemy.BrewKind;
 import com.cybersicilian.exile_core.ExileCore;
+import net.minecraft.resources.ResourceLocation;
 import com.mojang.serialization.Codec;
 import java.util.function.Supplier;
 import net.minecraft.core.component.DataComponentType;
@@ -50,7 +51,12 @@ public final class AlchemyRegistry {
                     b -> b.persistent(Codec.floatRange(0f, 1f)).networkSynchronized(ByteBufCodecs.FLOAT));
 
     // --- blocks ---
-    public static final DeferredBlock<AlchemistCauldronBlock> CAULDRON = BLOCKS.registerBlock("alchemist_cauldron",
+    /**
+     * The Cauldron (Ian, 29 Nov 2026: one cauldron, not a vanilla one beside an alchemist's one): the iron tier of
+     * the cauldron family, replacing the vanilla cauldron (whose recipe now makes this, and whose placed blocks
+     * convert). It was exile_core:alchemist_cauldron; the alias keeps old worlds and stacks.
+     */
+    public static final DeferredBlock<AlchemistCauldronBlock> CAULDRON = BLOCKS.registerBlock("cauldron",
             AlchemistCauldronBlock::new, BlockBehaviour.Properties.of().mapColor(MapColor.STONE)
                     .requiresCorrectToolForDrops().strength(2.0f).sound(SoundType.METAL).noOcclusion());
     public static final DeferredBlock<AlchemyBenchBlock> BENCH = BLOCKS.registerBlock("alchemy_bench",
@@ -63,7 +69,7 @@ public final class AlchemyRegistry {
                     .mapColor(MapColor.TERRACOTTA_ORANGE).strength(0.8f).sound(SoundType.DECORATED_POT).noOcclusion());
 
     public static final Supplier<BlockEntityType<AlchemistCauldronBlockEntity>> CAULDRON_BE =
-            BLOCK_ENTITIES.register("alchemist_cauldron",
+            BLOCK_ENTITIES.register("cauldron",
                     () -> BlockEntityType.Builder.of(AlchemistCauldronBlockEntity::new, CAULDRON.get(), CLAY_CAULDRON.get()).build(null));
 
     // --- items ---
@@ -101,6 +107,11 @@ public final class AlchemyRegistry {
             () -> AttachmentType.serializable(AlchemyData::new).copyOnDeath().build());
 
     static void register(IEventBus modBus) {
+        ResourceLocation old = ResourceLocation.fromNamespaceAndPath(ExileCore.MODID, "alchemist_cauldron");
+        ResourceLocation now = ResourceLocation.fromNamespaceAndPath(ExileCore.MODID, "cauldron");
+        BLOCKS.addAlias(old, now);
+        ITEMS.addAlias(old, now);
+        BLOCK_ENTITIES.addAlias(old, now);
         BLOCKS.register(modBus);
         ITEMS.register(modBus);
         BLOCK_ENTITIES.register(modBus);
