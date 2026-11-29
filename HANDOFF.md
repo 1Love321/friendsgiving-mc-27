@@ -63,7 +63,10 @@ and redundancy audit, chemistry, what the pack removes, vehicles, multiblocks, t
 Exile Frontier: slice 1 (PR #15) and slice 2, the Sunken Foundry, Foundry Keeper and the Descent (PR #23, stacked), both build and start a server cleanly on the Mac; the Foundry had a visual pass on 2026-11-28 after Ian found the first look too plain. Later that day Ian reshaped it:
 - The surface gatehouse is now the Wake Hall, the world spawn, where every player first wakes from a cryopod.
 - Below the Keeper's Hall is an irregular 3D labyrinth with the Descent at its far end.
-- The walls are Foundry stone, which is blast-proof and nearly unbreakable without a post-dungeon tool (tier still to be decided, #65).
+- The walls are Foundry stone, which is blast-proof and nearly unbreakable without a post-dungeon tool (the first Nether-side Tinkers metal, Ian's call; wiring it waits on Tinkers, #65).
+- Cryopods are block entities with a door animation, sounds and an Iteration counter per death. A first wake ends with a wake log on a lectern by the door, two hints and starter barrels (#67).
+- No other structure starts within 32 chunks of (0,0) in the overworld (`FoundryClearing` and Frontier's first mixin, exempt tag `exile_frontier:allowed_near_foundry`, #47).
+- The Foundry's guardian roster is data (`exile/foundry_spawns/{upper,deep}.json`), still vanilla stand-ins until #56's own mobs land. The see-through Descent doorway (#48) waits on the Immersive Portals jar and a Mac test.
 
 The flat four-level maze is gone. New Frontier content is paused until things look good. Per the redundancy audit (#49) Frontier is moving onto Core's room rule and Commons' townsperson.
 World generation (merged from PR #46): the worldgen stack is pinned in `pack/mods/` (19 mods), the ore

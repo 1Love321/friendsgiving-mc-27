@@ -13,6 +13,10 @@ The Friendsgiving 2027 pack's frontier: town folk who move into rooms you build,
 Frontier biomes, and the Sunken Foundry at the world's center.
 '''
 
+# Keeps other structures out of the Sunken Foundry's surroundings (FoundryClearing).
+[[mixins]]
+    config="${mod_id}.mixins.json"
+
 [[dependencies.${mod_id}]]
     modId="neoforge"
     type="required"

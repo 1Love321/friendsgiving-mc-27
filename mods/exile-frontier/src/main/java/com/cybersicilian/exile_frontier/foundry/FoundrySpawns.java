@@ -5,7 +5,7 @@ import net.minecraft.core.BlockPos;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.entity.EntityType;
-import net.minecraft.world.entity.Mob;
+import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.MobSpawnType;
 import net.minecraft.world.entity.monster.Monster;
 import net.minecraft.world.level.ClipContext;
@@ -19,8 +19,8 @@ import net.neoforged.neoforge.event.tick.LevelTickEvent;
  * The Foundry keeps its own spawns, so its lit halls still fill with danger: every few seconds, for each player
  * inside its bounds, it tops the area up to a handful of guardians, deeper levels sending harder ones.
  *
- * <p>The roster is vanilla stand-ins for now (#56 designs the Foundry's own guardians). Guardians carry the
- * {@code exile_frontier.foundry} tag, and the Foundry Keeper's level and below send more.
+ * <p>Who comes is data: {@link FoundrySpawnTable}, by level. The shipped roster is vanilla stand-ins until the
+ * Foundry's own guardians land (#56). Guardians carry the {@code exile_frontier.foundry} tag.
  */
 public final class FoundrySpawns {
     static final String TAG = "exile_frontier.foundry";
@@ -70,8 +70,12 @@ public final class FoundrySpawns {
                     || seen(level, player, p)) {
                 continue;
             }
-            EntityType<? extends Mob> type = pick(level, deep);
-            Mob mob = type.spawn(level, p, MobSpawnType.STRUCTURE);
+            EntityType<?> type = FoundrySpawnTable.pick(
+                    deep ? FoundrySpawnTable.DEEP : FoundrySpawnTable.UPPER, level.random);
+            if (type == null) {
+                return;
+            }
+            Entity mob = type.spawn(level, p, MobSpawnType.STRUCTURE);
             if (mob != null) {
                 mob.addTag(TAG);
             }
@@ -84,15 +88,5 @@ public final class FoundrySpawns {
         Vec3 target = new Vec3(p.getX() + 0.5, p.getY() + 1.2, p.getZ() + 0.5);
         return level.clip(new ClipContext(player.getEyePosition(), target, ClipContext.Block.COLLIDER,
                 ClipContext.Fluid.NONE, player)).getType() == HitResult.Type.MISS;
-    }
-
-    private static EntityType<? extends Mob> pick(ServerLevel level, boolean deep) {
-        int roll = level.random.nextInt(100);
-        if (deep) {
-            return roll < 35 ? EntityType.WITHER_SKELETON : roll < 65 ? EntityType.STRAY : roll < 85
-                    ? EntityType.CAVE_SPIDER : EntityType.BLAZE;
-        }
-        return roll < 40 ? EntityType.SKELETON : roll < 75 ? EntityType.ZOMBIE : roll < 90
-                ? EntityType.SPIDER : EntityType.SILVERFISH;
     }
 }
