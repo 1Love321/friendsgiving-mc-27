@@ -101,7 +101,6 @@ hard = {
   "basalt": {"items": [f"{NS}:loose_basalt"], "material": "tconstruct:flint#basalt", "display": "minecraft:basalt"},
   "andesite": {"items": [f"{NS}:loose_andesite"], "material": "tconstruct:rock#andesite", "display": "minecraft:andesite"},
   "granite": {"items": [f"{NS}:loose_granite"], "material": "tconstruct:rock#granite", "display": "minecraft:granite"},
-  "verdigris_chert": {"tag": f"{NS}:knapping/verdigris_chert", "material": "tconstruct:flint", "display": "minecraft:oxidized_copper"},
 }
 for fam, row in hard.items():
     w(f"data/{NS}/exile/knapping/stones/{fam}.json", dict(row, knappable=True))
@@ -111,9 +110,12 @@ for fam in ["stone","diorite","tuff","deepslate","sandstone","limestone","calcit
 
 # ---- tags
 w(f"data/{NS}/tags/item/loose_rocks.json", {"values": [f"{NS}:loose_{r}" for r in ROCKS]})
-w(f"data/{NS}/tags/item/knapping/verdigris_chert.json", {"values": []})
+w(f"data/{NS}/tags/item/hard_knapping_stones.json", {"values": ["minecraft:flint", "minecraft:obsidian",
+    *[f"{NS}:loose_{r}" for r in ["basalt", "andesite", "granite"]]]})
+w(f"data/{NS}/tags/item/soft_knapping_stones.json", {"values": [
+    f"{NS}:loose_{r}" for r in ["stone", "diorite", "tuff", "deepslate", "sandstone", "limestone", "calcite"]]})
 w(f"data/{NS}/tags/item/knapping_stones.json", {"values": [
-    "minecraft:flint", "minecraft:obsidian", f"#{NS}:loose_rocks", f"#{NS}:knapping/verdigris_chert"]})
+    f"#{NS}:hard_knapping_stones", f"#{NS}:soft_knapping_stones"]})
 w(f"data/{NS}/tags/item/hammerstones.json", {"values": [
     f"#{NS}:loose_rocks", "minecraft:flint", {"id": "#c:cobblestones", "required": False}]})
 w(f"data/{NS}/tags/block/ground_clutter.json", {"values": [f"{NS}:loose_{r}" for r in ROCKS] + [f"{NS}:fallen_sticks"]})

@@ -150,6 +150,7 @@ public class KnapSurfaceBlockEntity extends BlockEntity {
                         0.25, 0.03, 0.25, 0.05);
                 server.removeBlock(worldPosition, false);
                 if (!head.isEmpty()) {
+                    com.cybersicilian.exile_core.hints.ExileHints.acquiredHint(player, head);
                     if (!player.getInventory().add(head)) {
                         player.drop(head, false);
                     }

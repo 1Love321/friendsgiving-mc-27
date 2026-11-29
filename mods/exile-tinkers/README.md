@@ -72,8 +72,7 @@ folders; one line in `ExileTinkers` calls `Act0.register`.
   Exile Core at compile time and at runtime.
 - **Data**: heads in `data/exile_tinkers/exile/knapping/<name>.json` (pattern rows, result part, wheel order, optional
   material filter); stone families in `.../knapping/stones/<family>.json` (items or tag, `knappable`, Tinkers material,
-  display block). Hard: flint, obsidian, basalt, andesite, granite, Verdigris chert (an empty tag for Frontier to
-  fill). Soft (crumbles when laid): stone, diorite, tuff, deepslate, sandstone, limestone, calcite.
+  display block). Hard: flint, obsidian, basalt, andesite, granite. Verdigris chert was dropped until Frontier supplies an actual item. Soft (crumbles when laid): stone, diorite, tuff, deepslate, sandstone, limestone, calcite.
 - **Handles and bindings**: on the crafting grid, since the part builder is gone at Act 0 (`recipe/act0/`): two
   sticks make a wood tool handle, two string or two vines (or a Farmer's Delight rope) a
   binding, a stick two arrow shafts, a feather a fletching. Heads and these parts assemble at the Tinker Station.
