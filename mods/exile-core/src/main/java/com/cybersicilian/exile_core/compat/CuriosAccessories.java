@@ -1,6 +1,7 @@
 package com.cybersicilian.exile_core.compat;
 
 import com.cybersicilian.exile.rules.Accessories;
+import com.cybersicilian.exile_core.accessory.AccessoryPool;
 import com.cybersicilian.exile_core.inventory.AccessorySlots;
 import com.cybersicilian.exile_core.inventory.BackSlot;
 import java.util.ArrayList;
@@ -62,7 +63,8 @@ public final class CuriosAccessories implements AccessorySlots.Source {
         int open = pool == null ? 0 : pool.getSlots();
         for (int i = 0; i < Accessories.poolShown(open); i++) out.add(new AccessorySlots.Place(POOL, i, i < open));
         curios.values().stream()
-                .filter(s -> s.isVisible() && !s.getIdentifier().equals(BACK) && !s.getIdentifier().equals(POOL))
+                .filter(s -> s.isVisible() && !s.getIdentifier().equals(BACK) && !s.getIdentifier().equals(POOL)
+                        && !s.getIdentifier().equals(AccessoryPool.FUSED))
                 .sorted(Comparator.comparingInt((ICurioStacksHandler s) -> order(player, s.getIdentifier()))
                         .thenComparing(ICurioStacksHandler::getIdentifier))
                 .forEach(s -> {

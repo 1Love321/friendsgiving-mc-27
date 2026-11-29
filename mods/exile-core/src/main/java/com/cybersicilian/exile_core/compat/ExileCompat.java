@@ -43,7 +43,11 @@ public final class ExileCompat {
         if (mods.isLoaded(TINKERS)) TinkersCompat.init(game);
         if (mods.isLoaded(CURIOS)) com.cybersicilian.exile_core.compat.curios.CuriosAmmo.init();
         if (mods.isLoaded(ENDERIO)) com.cybersicilian.exile_core.compat.enderio.EnergyWires.init(modBus);
-        if (mods.isLoaded(CURIOS)) CuriosAccessories.init();
+        if (mods.isLoaded(CURIOS)) {
+            CuriosAccessories.init();
+            CuriosPool.init();
+            modBus.addListener((net.neoforged.neoforge.event.RegisterGameTestsEvent e) -> e.register(CuriosAccessoryGameTest.class));
+        }
         if (mods.isLoaded(SOPHISTICATED_BACKPACKS)) SophisticatedPacks.init(modBus);
         ExileCore.LOGGER.info("Exile Core compat: machine namespaces {}", MachineBuilding.watched());
     }

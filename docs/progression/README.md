@@ -199,6 +199,7 @@ configs are in `/home/user/pack-configs/server/config/`. Vanilla's data is `serv
 | `twilight` | twilightforest |
 | `quark` | quark, zeta, supplementaries, amendments |
 | `decor` | handcrafted, mcwfurnitures, chipped, chiselsandbits, framedblocks, copycats, everycomp, createdeco, dndecor, dndesires, createframed, interiors, create_wooden_sails, createharmonics, bits_n_bobs |
+| `accessories` | artifacts; the accessory pool, combinations and affixes are Exile Core and Exile Tinkers (docs/accessories.md) |
 | `vanilla` | minecraft; every vanilla item, block, mob, structure, recipe and loot table |
 | `fauna` | alexsmobs, naturalist, friendsandfoes, enderzoology, endermanoverhaul, creeperoverhaul, variantsandventures, codxlib, resourcefulconfig; the wild and hostile mob mods, wired into food, hides, Alchemy, jars and cages, Tinkers and the bestiary (`families/fauna.md`) |
 | `wiring` | enderio, endercore; Ender IO is kept only for its energy conduits, as Exile Core's four wire colours (`docs/wiring-conduits.md`) |

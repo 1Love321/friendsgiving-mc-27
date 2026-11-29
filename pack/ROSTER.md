@@ -13,7 +13,8 @@ Dependencies pulled in automatically are listed under the mod that needs them. P
 | Applied Energistics 2 | `ae2` | 19.2.20 | LicenseRef-Multiple | Storage network; AE2 screens are an allowed menu (#38) |
 | Applied Energistics 2 Wireless Terminals | `applied-energistics-2-wireless-terminals` | 19.5.1 | MIT |  |
 | MEGA Cells | `mega` | 4.11.0 | LGPL-3.0-only | Late tier, Acts 8-9 |
-| Curios API | `curios` | 9.6.1+1.21.1 | LGPL-3.0-or-later |  |
+| Curios API | `curios` | 9.6.1+1.21.1 | LGPL-3.0-or-later | One generic accessory pool (3 to 6) and the back slot; every other mod's per-kind slots taken off the player (docs/accessories.md) |
+| Artifacts | `artifacts` | 13.2.5 | MIT | About 45 Terraria-style accessories found in loot, worn in the pool; combinations join them (docs/accessories.md) |
 | Almost Unified | `almostunified` | 1.21.1-1.4.2+neoforge | LicenseRef-All-Rights-Reserved |  |
 | EMI | `emi` | 1.1.24+1.21.1+neoforge | MIT |  |
 | JEI | `jei` | 19.76.1.484 | MIT | Never seen: EMI hides its UI and reads its plugins, so Create, its addons, Apotheosis, Iron's Spells, Chipped and ~30 more JEI-only mods show in EMI |
