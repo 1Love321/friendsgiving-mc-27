@@ -295,7 +295,7 @@
   "exile_core.alchemy.effect.dissonant_pitch": "Dissonant pitch",
   "exile_core.alchemy.effect.dissonant_pitch.desc": "Hits burn with sour Resonance",
   "exile_core.alchemy.effect.rot_oil": "Rot oil",
-  "exile_core.alchemy.effect.rot_oil.desc": "Hits lower the target's armour",
+  "exile_core.alchemy.effect.rot_oil.desc": "Hits weaken the target (Weakness)",
   "exile_core.alchemy.effect.gilt_oil": "Gilt oil",
   "exile_core.alchemy.effect.gilt_oil.desc": "Kills drop more coin",
   "exile_core.alchemy.effect.static_oil": "Static oil",
