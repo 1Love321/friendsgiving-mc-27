@@ -1,7 +1,5 @@
 # Handoff
 
-**Last updated:** 2026-11-29 05:02 MST, by claude-code: #11 verified and closed on user/Ian at 1f6b468. Earlier hand-offs are under Deltas and in `ej handoff log`.
-
 ## Handoff policy
 
 Any repository you work in must stay in a state where another agent (Claude, Codex, Gemini, Antigravity, or a human) can pick up the work cold, with no access to this conversation. Two things make that true, and you maintain both:
