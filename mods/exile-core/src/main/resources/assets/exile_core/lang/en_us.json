@@ -700,5 +700,10 @@
   "exile_core.stockpile.view.hint": "Click: take one. Shift: a stack.",
   "exile_core.stockpile.view.count": "%s here",
   "exile_core.stockpile.view.on_top": "On top: click to take",
-  "exile_core.stockpile.view.buried": "Buried under other blocks"
+  "exile_core.stockpile.view.buried": "Buried under other blocks",
+  "item.exile_core.brass_compass": "Brass Compass",
+  "item.exile_core.survey_chain": "Survey Chain",
+  "item.exile_core.sextant": "Sextant",
+  "item.exile_core.resonance_theodolite": "Resonance Theodolite",
+  "item.exile_core.star_chart": "Star Chart"
 }
