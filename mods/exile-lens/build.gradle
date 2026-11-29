@@ -16,6 +16,9 @@ base {
     archivesName = mod_id
 }
 
+// -PlensPack=<dir> runs the client against a full pack install instead of the world generation stack alone.
+def lensPack = (project.findProperty('lensPack') ?: '').toString()
+
 java.toolchain.languageVersion = JavaLanguageVersion.of(21)
 
 // The pack's data packs ride inside this dev jar, so a dev world gets them with no loader mod.
@@ -44,7 +47,17 @@ neoForge {
     runs {
         client {
             client()
-            jvmArgument '-Xmx6G'  // far render distances for tours need the memory (the slider clamps without it)
+            // Far render distances for tours need the memory (the slider clamps without it). -PlensXmx=8G and
+            // -PlensGc=<file> measure the pack against its memory budget (docs/memory-budget.md).
+            jvmArgument "-Xmx${project.findProperty('lensXmx') ?: '6G'}"
+            if (project.hasProperty('lensGc')) {
+                jvmArgument "-Xlog:gc*,gc+heap=debug:file=${project.property('lensGc')}:time,uptime"
+            }
+            // -PlensPack=<dir>: play the whole pack. <dir>/mods holds the pack's client jars (pack/tools/boot-test.sh
+            // installs them into pack-run/client); the world generation stack below is then not added again.
+            if (lensPack) {
+                gameDirectory = file(lensPack)
+            }
             systemProperty 'neoforge.enabledGameTestNamespaces', project.mod_id
             // ./gradlew runClient -PlensTour=survey [-PlensSeed=2027] makes a fresh world, runs the tour and quits.
             systemProperty 'exile.lens.tours', file('tours').absolutePath
@@ -81,6 +94,7 @@ configurations {
 }
 
 dependencies {
+  if (!lensPack) {
     // The world generation stack, as pinned in pack/mods/ (Modrinth version ids). Create: Let The Adventure Begin
     // is left out here because it needs Create, which joins with the first wave (#4).
     localRuntime 'maven.modrinth:lithostitched:cZu4cHY3'
@@ -103,6 +117,7 @@ dependencies {
     localRuntime 'maven.modrinth:yungs-bridges:urkCzBf6'
     // Our own world generation mod, from its last build (run `./gradlew build` in mods/exile-wilderness first).
     localRuntime fileTree(dir: '../exile-wilderness/build/libs', include: 'exile_wilderness-*.jar', exclude: '*-sources.jar')
+  }
     // More of our mods, opt in from their last builds: -PlensMods=exile-core[,exile-frontier] (run their `jar` first).
     // Tours that judge a mod's look in the world (tours/doors.json needs exile-core) name it here.
     (project.findProperty('lensMods') ?: '').toString().split(',').findAll { it.trim() }.each { m ->

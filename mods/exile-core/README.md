@@ -13,6 +13,31 @@ On server start (dedicated or integrated) Exile Core installs Jev, TypeSafe Syst
 without it the judge is off and the rules decide. The key is never in config, logs or the pack. Tunables (endpoint,
 model, timeouts, 50 calls a day, cache) are in `serverconfig/exile_core-server.toml` under `jev`.
 
+## Kill cam
+
+`killcam/`. Every so often a particularly spectacular kill gets a two-and-a-half-second cinematic: the view cuts to a
+slow orbit around the victim (the player's own body in shot), letterbox bars come in, and the shot is named under
+them ("Long shot · 62 m", "Triple kill", "The Wither falls"), with the other feats small beneath ("headshot · from
+the air"). It is a view only: the world keeps running, nothing slows, and the cam ends at once if the player is hit
+or presses any key they were not already holding.
+
+- **What counts** (`libs/exile-rules` `killcam/KillShot`, tested): a killing blow scores points for its feats and
+  needs 60. A boss's last blow is 100; a projectile kill from 40 blocks is 40, plus a point a block (so 60 blocks
+  alone counts); a headshot from 12 blocks or more is 25; one blow that kills a 30-plus-health victim from full is
+  25 to 55; a streak of 3, 4, 5 hostile kills within 2 seconds of each other is 35, 50, 65; falling or gliding is 20.
+  So a 45-block headshot, a mace smash that one-shots a 100-health mob, or five kills in a breath each make it.
+- **When it shows** (`KillCams`, server): facts are read as the blow lands (`LivingDamageEvent.Pre`) and judged
+  when the victim really dies. Nothing is sent while another mob within 16 blocks is still targeting the killer, so
+  a streak plays on the kill that ends the fight. Fake players (deployers, turrets) never earn one.
+- **How often** (`client/KillCamConfig`, `config/exile_core-killcam.toml`, each player's own): on by default, 50
+  ticks long, at least 240 seconds between cams. A boss's cam ignores the cooldown and runs half again as long.
+- The camera is placed by `mixin/KillCamCameraMixin` after vanilla's setup; the hand, block outline and HUD (but not
+  chat) are hidden while it plays.
+- Other mods can hear every kill shot with `KillCams.listen((player, shot) -> …)` (a chronicle entry, a title).
+- `/exile killcam preview` (op) plays it on the nearest living thing within 32 blocks, ignoring the cooldown.
+- `KillCamGameTest`: a 55-block arrow to a zombie's head is a long shot with a headshot; a sword at arm's length is
+  nothing; the same arrow while another zombie hunts the archer sends nothing.
+
 ## Broken gear (issue #37, partial)
 
 Ordinary items using `ItemStack.hurtAndBreak` retain their stack and a persistent broken marker at the break point;

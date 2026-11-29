@@ -49,7 +49,8 @@ import java.util.UUID;
  * screenshot with the HUD hidden. A "survey" block expands into stops on rings around (0, 0).
  *
  * Tours run in spectator mode (set it in setup) so the camera never falls or stands in grass. A command
- * "@biome <id>" flies to the nearest biome of that id. A stop may give "phases" instead of "commands".
+ * "@biome <id>" flies to the nearest biome of that id. A stop may give "phases" instead of "commands". "@use"
+ * right-clicks the nearest entity and "@cursor <x> <y>" moves the mouse, for shooting screens.
  *
  * In game: /lens tour <name>. Unattended: -Dexile.lens.autotour=<name> makes a fresh world from the title screen,
  * runs the tour, writes screenshots/lens-<name>.txt (one line per shot: file, position, biome) and quits.
@@ -320,6 +321,15 @@ final class LensClient {
             gotoBiome(mc, c.substring("@biome ".length()).trim());
             return;
         }
+        if (c.equals("@use")) {
+            use(mc);
+            return;
+        }
+        if (c.startsWith("@cursor ")) {
+            String[] a = c.substring("@cursor ".length()).trim().split("\\s+");
+            cursor(mc, Double.parseDouble(a[0]), Double.parseDouble(a[1]));
+            return;
+        }
         mc.player.connection.sendCommand(c);
     }
 
@@ -344,6 +354,49 @@ final class LensClient {
             int y = level.getChunk(x >> 4, z >> 4).getHeight(Heightmap.Types.MOTION_BLOCKING, x & 15, z & 15) + 1;
             p.teleportTo(level, x + 0.5, y + lift, z + 0.5, yaw, pitch);
         });
+    }
+
+    /**
+     * "@use": right-click the nearest entity within 6 blocks, as the player would (opens a villager's trades, a
+     * horse's inventory), so a tour can shoot a screen. Needs creative or survival, not spectator.
+     */
+    private static void use(Minecraft mc) {
+        if (mc.player == null || mc.level == null || mc.gameMode == null) {
+            return;
+        }
+        net.minecraft.world.entity.Entity target = null;
+        if (mc.hitResult instanceof net.minecraft.world.phys.EntityHitResult hit) {
+            target = hit.getEntity();
+        } else {
+            double best = Double.MAX_VALUE;
+            for (net.minecraft.world.entity.Entity e : mc.level.getEntities(mc.player, mc.player.getBoundingBox().inflate(6))) {
+                double d = e.distanceToSqr(mc.player);
+                if (d < best) {
+                    best = d;
+                    target = e;
+                }
+            }
+        }
+        if (target == null) {
+            ExileLens.LOGGER.warn("Exile Lens: @use found nothing within 6 blocks");
+            return;
+        }
+        mc.gameMode.interact(mc.player, target, net.minecraft.world.InteractionHand.MAIN_HAND);
+    }
+
+    /**
+     * "@cursor <x> <y>": move the mouse to GUI pixels from the open container window's top-left corner (or from
+     * the screen's centre when none is open), so a shot catches hover states and tooltips.
+     */
+    private static void cursor(Minecraft mc, double x, double y) {
+        var window = mc.getWindow();
+        double ox = window.getGuiScaledWidth() / 2.0, oy = window.getGuiScaledHeight() / 2.0;
+        if (mc.screen instanceof net.minecraft.client.gui.screens.inventory.AbstractContainerScreen<?> s) {
+            ox = s.getGuiLeft();
+            oy = s.getGuiTop();
+        }
+        double scale = window.getGuiScale();
+        org.lwjgl.glfw.GLFW.glfwSetCursorPos(window.getWindow(), (ox + x) * scale, (oy + y) * scale);
     }
 
     /**

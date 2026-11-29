@@ -1,0 +1,39 @@
+package com.cybersicilian.exile_command.compat;
+
+import com.cybersicilian.exile_core.api.ExileServices;
+import java.util.function.Predicate;
+import net.minecraft.core.BlockPos;
+import net.minecraft.core.registries.BuiltInRegistries;
+import net.minecraft.world.item.Item;
+import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.level.Level;
+import net.neoforged.fml.ModList;
+
+/**
+ * Roles' one way to the town's stores: Exile Core's stockpiles and item containers ({@code ExileServices.stockpiles()}).
+ * Without Core there are no stores: menders and medics wait, haulers keep what they carry.
+ */
+public final class CoreStores {
+    private CoreStores() {
+    }
+
+    private static boolean present() {
+        return ModList.get().isLoaded("exile_core");
+    }
+
+    public static int count(Level level, BlockPos near, int radius, Item item) {
+        if (!present()) return 0;
+        Long n = ExileServices.stockpiles().contentsNear(level, near, radius).get(BuiltInRegistries.ITEM.getKey(item));
+        return n == null ? 0 : (int) Math.min(Integer.MAX_VALUE, n);
+    }
+
+    /** Takes up to {@code amount} matching items from the stores within {@code radius}; empty if none. */
+    public static ItemStack take(Level level, BlockPos near, int radius, Predicate<ItemStack> filter, int amount) {
+        return present() ? ExileServices.stockpiles().takeNear(level, near, radius, filter, amount, false) : ItemStack.EMPTY;
+    }
+
+    /** Stores a stack within {@code radius}; returns what didn't fit (all of it without Core). */
+    public static ItemStack put(Level level, BlockPos near, int radius, ItemStack stack) {
+        return present() ? ExileServices.stockpiles().putNear(level, near, radius, stack, false) : stack;
+    }
+}

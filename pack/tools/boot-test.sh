@@ -36,6 +36,9 @@ PORT="${BOOT_PORT:-25599}"
 touch server.properties
 if grep -q '^server-port=' server.properties; then sed -i.bak "s/^server-port=.*/server-port=$PORT/" server.properties; rm -f server.properties.bak
 else echo "server-port=$PORT" >> server.properties; fi
+# Boot inside the pack's memory budget (docs/memory-budget.md): BOOT_XMX, default 8G. Without a cap the JVM takes a
+# quarter of the machine (32 GB on a 128 GB Mac), which hides a pack that no longer fits. GC log in logs/gc.log.
+printf -- '-Xmx%s\n-Xlog:gc*:file=logs/gc.log:time,uptime\n' "${BOOT_XMX:-8G}" > user_jvm_args.txt
 rm -f boot.log
 mkfifo -m 600 console.fifo 2>/dev/null || true
 ( sleep 900; echo stop ) > console.fifo &

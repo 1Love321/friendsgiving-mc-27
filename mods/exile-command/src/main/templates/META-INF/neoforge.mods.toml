@@ -33,3 +33,6 @@ The Command Post: from a high room in town, direct your townspeople in a tactica
     versionRange="*"
     ordering="AFTER"
     side="BOTH"
+
+[[mixins]]
+    config="exile_command.mixins.json"

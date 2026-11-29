@@ -70,6 +70,8 @@ dependencies {
     // command post room, behind ModList.isLoaded. Core comes along at dev runtime because Commons needs it.
     compileOnly "com.cybersicilian.exile_commons:exile_commons:0.1.0"
     localRuntime "com.cybersicilian.exile_commons:exile_commons:0.1.0"
+    // Exile Core is optional too: roles take from and store into its stockpiles (compat/CoreStores).
+    compileOnly "com.cybersicilian.exile_core:exile_core:0.1.0"
     localRuntime "com.cybersicilian.exile_core:exile_core:0.1.0"
 
     // Plain JUnit for the pure rules in logic/ (formation, selection, elevation), which have no Minecraft types.

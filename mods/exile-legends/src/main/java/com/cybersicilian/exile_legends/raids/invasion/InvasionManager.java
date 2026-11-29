@@ -58,7 +58,8 @@ public final class InvasionManager {
             InvasionData.Herald h = data.herald;
             Optional<InvasionDefinition> def = InvasionDefinitions.INSTANCE.get(h.id());
             Optional<SettlementData.Town> town = SettlementData.get(server).town(h.town());
-            if (def.isEmpty() || town.isEmpty()) {
+            // A herald nobody was near to see begin (no loaded ground to muster on) lapses after a few days.
+            if (def.isEmpty() || town.isEmpty() || day > h.day() + InvasionPlan.HERALD_LAPSE_DAYS) {
                 data.herald = null;
                 data.setDirty();
             } else if (InvasionPlan.begins(h.day(), day, night)) {
@@ -273,6 +274,13 @@ public final class InvasionManager {
     }
 
     // --- events ---
+
+    /** The bar holds players; a new server (or a reloaded world in the same game) starts without it. */
+    public static void onStopping(net.neoforged.neoforge.event.server.ServerStoppingEvent event) {
+        if (bar != null) bar.removeAllPlayers();
+        bar = null;
+        barRun = null;
+    }
 
     public static void onDeath(LivingDeathEvent event) {
         if (!(event.getEntity().level() instanceof ServerLevel level)) return;

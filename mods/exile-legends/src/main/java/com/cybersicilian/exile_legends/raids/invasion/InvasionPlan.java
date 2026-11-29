@@ -18,6 +18,8 @@ public final class InvasionPlan {
     public static final double SIDE_STEP = Math.PI * 3 / 4;
     /** Town safety won on victory and lost on defeat (0 to 100). */
     public static final double SAFETY_WON = 10, SAFETY_LOST = 15;
+    /** A heralded invasion that couldn't begin (nobody near the town) is dropped after this many days. */
+    public static final int HERALD_LAPSE_DAYS = 3;
 
     public enum Step { NONE, NEXT_WAVE, WON, LOST, FADED }
 
@@ -52,7 +54,7 @@ public final class InvasionPlan {
         }
         if (alive > 0) return Step.NONE;
         // Everyone sent is dead or gone: a victory if the defenders did the killing, else it melted away.
-        return killedPoints * 2 >= sentPoints ? Step.WON : Step.FADED;
+        return sentPoints > 0 && killedPoints * 2 >= sentPoints ? Step.WON : Step.FADED;
     }
 
     /** How many of a group come, with {@code players} watching. */

@@ -40,6 +40,14 @@ public final class CommandRegistries {
     public static final Supplier<AttachmentType<Order>> ORDER = ATTACHMENTS.register("order",
             () -> AttachmentType.builder(() -> Order.hold(net.minecraft.core.BlockPos.ZERO)).serialize(Order.CODEC).build());
 
+    /** A unit's role once a commander has set one; absent means the data default ({@code role.RoleDefaults}). */
+    public static final Supplier<AttachmentType<com.cybersicilian.exile_command.role.RoleKind>> ROLE = ATTACHMENTS.register("role",
+            () -> AttachmentType.builder(() -> com.cybersicilian.exile_command.role.RoleKind.CIVILIAN)
+                    .serialize(com.cybersicilian.exile_command.role.RoleKind.CODEC).build());
+    /** What a unit is doing now, for the roster; not saved. */
+    public static final Supplier<AttachmentType<com.cybersicilian.exile_command.role.Task>> TASK = ATTACHMENTS.register("task",
+            () -> AttachmentType.builder(() -> com.cybersicilian.exile_command.role.Task.IDLE).build());
+
     private CommandRegistries() {
     }
 

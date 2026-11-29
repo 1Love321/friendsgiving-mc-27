@@ -2,6 +2,8 @@ package com.cybersicilian.exile_commons;
 
 import com.cybersicilian.exile_commons.registry.CommonsRegistries;
 import com.cybersicilian.exile_commons.resident.ResidentDefinitions;
+import com.cybersicilian.exile_commons.world.VillagerConversion;
+import com.cybersicilian.exile_commons.world.Workplaces;
 import com.cybersicilian.exile_commons.world.TownspersonEntity;
 import com.cybersicilian.exile_commons.economy.EconomyData;
 import net.neoforged.neoforge.event.AddReloadListenerEvent;
@@ -41,6 +43,9 @@ public final class ExileCommons {
                 event.addListener(new ResidentDefinitions()));
 
         NeoForge.EVENT_BUS.addListener((AddReloadListenerEvent event) -> event.addListener(EconomyData.INSTANCE));
+        NeoForge.EVENT_BUS.addListener((AddReloadListenerEvent event) -> event.addListener(Workplaces.INSTANCE));
+        NeoForge.EVENT_BUS.addListener(VillagerConversion::onJoin);
+        NeoForge.EVENT_BUS.addListener(VillagerConversion::onServerTick);
         NeoForge.EVENT_BUS.register(DailyTick.class);
         NeoForge.EVENT_BUS.register(CoinDrops.class);
         NeoForge.EVENT_BUS.addListener(CommonsCommands::register);

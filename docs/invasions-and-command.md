@@ -52,6 +52,11 @@ its README. No Reign of Nether code is carried over, so the mod can link Commons
   one failed. Height is the cost: a post on a tower sees over walls and roofs, one on a hill sees the valley.
 - **The view**: using the post puts the camera at the post's eye, free to turn all the way round and tilt, with
   scroll to zoom like a spyglass. The player's body stays at the post; taking damage, Escape or walking away ends it.
+- **Several commanders**: any number of players can use one post at once, each with their own camera and selection.
+  A unit follows whoever ordered it last.
+- **Everyone else plays normally**: the view belongs to the players using a post, only while they use it.
+  Outside it, that player and everyone else play in ordinary first person; no key or item gives orders from there.
+  Orders outlast the view, so a player can set the defenders, leave the post and fight alongside them.
 - **Range is sight**: a unit can be selected and ordered only if a straight line from the post to it is clear (up
   to 160 blocks), and a move order must land somewhere in sight. The server checks it.
 - **Units**: any mob in `#exile_command:commandable`: Commons' townspeople and iron golems first; a tamed mob only for
@@ -63,6 +68,46 @@ its README. No Reign of Nether code is carried over, so the mod can link Commons
   keys rule).
 
 Commons gives townspeople an attack attribute (fists), lists them in the tag and adds the Command Post room type.
+
+### Autopilot roles
+
+Ian, the same day: different villagers should have different autopilot roles, such as taking things from
+stockpiles to repair things, and the Command Post should be useful out of combat too.
+
+Every commandable unit has a role, which is what it does whenever it has no standing order. A unit's job sets
+its starting role (`data/<ns>/command_roles/*.json`). From the post, a commander can change any unit's role in
+one click.
+
+| Role | Starts as | Does | Takes from the stores |
+| --- | --- | --- | --- |
+| Mender | builder, mechanic | Puts back blocks that mobs and explosions took out of the town, as they were | The block itself, from the stores within 32 blocks of the gap |
+| Hauler | farmer, herder, fisher, miner | Picks up loose items in town (a fight's drops, a blast's rubble) and carries them home into the stores | Stores, never takes |
+| Guard | smith, iron golems | Walks between home and the town's centre and fights what it sees within 16 blocks; never shelters | Nothing |
+| Medic | scribe | Tends hurt townspeople and players (below 3/4 health): one food from the stores near the patient heals 6 | One food per tending |
+| Civilian | everyone else | Its own routine | Nothing |
+
+Every role but the guard drops its work and goes home while hostiles are within 12 blocks. A standing order from
+a post always comes first; release a unit and it goes back to its role.
+
+**What gets mended.** The town keeps a ledger of the blocks mobs and explosions took from it: a breacher's door,
+a creeper's hole, a zombie's broken door. Players' own breaking is never recorded, and a player placing a block on
+a recorded spot strikes it off. Some things are left out: blocks with contents (a chest's items are gone), plants,
+leaves, crops, snow and fire (`#exile_command:not_mended`). A mender with nothing in the stores to do a repair
+waits, and the post says what the stores lack. So a town that keeps stone in its stockpiles repairs its own walls
+after a raid.
+
+### Out of combat, and the RTS conveniences
+
+In peacetime the post is where the town is run from:
+
+- **The roster.** Tab opens a table of every unit in sight with its name, role, task, health and distance. Click a
+  row to look at that unit; click its role to change it (shift-select rows to change several at once). Above the
+  table: how many units are idle, working or sheltering, how many repairs are waiting, and what the stores lack
+  for them.
+- **The usual RTS controls**: control groups (Ctrl+number to set, the number to select, again to look), shift to
+  queue waypoints, attack-move, patrol, stances (aggressive, defensive, passive), select the next idle unit, select
+  all in sight. Waypoints and paths are drawn, and a unit another commander ordered shows in another colour. When
+  a unit is hurt, its commander gets an alert at the screen edge pointing to it.
 
 ## Open calls for Ian
 

@@ -85,6 +85,7 @@ public final class DailyTick {
             world.ifPresent(l -> {
                 spawnPending(l, data, town);
                 report.migrant().ifPresent(id -> migrate(l, data, town, id));
+                dress(l, town);
             });
             if (report.tierChanged()) {
                 ExileCommons.LOG.info("{} is now a {}", town.settlement.name, report.tier());
@@ -159,6 +160,7 @@ public final class DailyTick {
                 person.profession = def.profession().orElse(null);
             } else {
                 entity.setHome(town.center);
+                entity.setOutfit(person.profession);
             }
             entity.setUUID(person.id);
             entity.moveTo(town.center.getX() + 0.5, town.center.getY(), town.center.getZ() + 0.5, 0, 0);
@@ -166,6 +168,14 @@ public final class DailyTick {
                 person.spawnPending = false;
                 data.setDirty();
             }
+        }
+    }
+
+    /** Loaded townspeople wear the trade the ledger gave them today (specialists keep their own skins). */
+    private static void dress(ServerLevel level, SettlementData.Town town) {
+        for (Townsperson person : town.settlement.people) {
+            if (person.isSpecialist()) continue;
+            if (level.getEntity(person.id) instanceof TownspersonEntity entity) entity.setOutfit(person.profession);
         }
     }
 

@@ -61,6 +61,7 @@ class InvasionTest {
     void endsInVictoryDefeatOrFading() {
         assertEquals(InvasionPlan.Step.WON, InvasionPlan.step(3, 3, 0, 10, 50, 0, 25, 30, 5, 5));
         assertEquals(InvasionPlan.Step.FADED, InvasionPlan.step(3, 3, 0, 10, 50, 0, 5, 30, 5, 5));
+        assertEquals(InvasionPlan.Step.FADED, InvasionPlan.step(3, 3, 0, 0, 50, 0, 0, 0, 5, 5), "nothing ever came");
         assertEquals(InvasionPlan.Step.NONE, InvasionPlan.step(3, 3, 2, 10, 50, 2, 25, 30, 6, 5), "fights on by day");
         assertEquals(InvasionPlan.Step.LOST, InvasionPlan.step(3, 3, 2, 10, 50, 2, 25, 30, 7, 5), "second dawn");
         assertEquals(InvasionPlan.Step.LOST, InvasionPlan.step(1, 3, 9, 10, 50, 9, 1, 10, 7, 5), "even mid-waves");

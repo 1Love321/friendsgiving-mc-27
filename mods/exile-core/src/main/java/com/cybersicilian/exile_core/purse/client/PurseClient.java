@@ -31,6 +31,7 @@ public final class PurseClient {
     public static void init() {
         NeoForge.EVENT_BUS.addListener(PurseClient::render);
         NeoForge.EVENT_BUS.addListener(PurseClient::click);
+        com.cybersicilian.exile_core.shop.client.ShopClient.init();
     }
 
     static boolean shows(Screen s) {

@@ -19,6 +19,7 @@ job at world creation.
 | `dead/` | 4 | Coffins, graves and tombs, headstones, shades of the unburied |
 | `roads/` | 5 | Peddlers, refugees and pilgrims between linked towns |
 | `raids/` | 6 | Raid bands with named leaders that learn a trick and return; lairs; trophies (`/legends raid`) |
+| `raids/invasion/` | 6+ | Terraria-style invasions: unlocked by a world flag, heralded the night before, waves from different sides under a boss bar, breachers that break doors and planks, victory sets `invasion/<id>`; data in `data/*/legends/invasions/*.json`, design in `docs/invasions-and-command.md` (`/legends invasion start\|herald <id> <town>`, `stop`) |
 | `record/` | 7 | The Founding Record: the sixty years before the Wake, bound to real sites; authored lore books (`/legends record`) |
 | `calling/` | 8 | The Calling: a crafter's list, a deadline, a relic with one verb |
 | `reeve/` | 9 | The reeve's asks on a notice board |
@@ -28,4 +29,4 @@ job at world creation.
 | `wanderers/` | 13 | One generated wanderer per deep band, with a lair (`/legends wanderers`) |
 
 Pure packages hold the rules with no Minecraft types and have JUnit tests. Build from the repo root:
-`./gradlew :exile-legends:build` and `./gradlew :exile-legends:test`. Follow-ups: #171-#173, #175-#177.
+`./gradlew :exile-legends:build` and `./gradlew :exile-legends:test`; GameTests (invasions) with `./gradlew :exile-legends:runGameTestServer`. Follow-ups: #171-#173, #175-#177.

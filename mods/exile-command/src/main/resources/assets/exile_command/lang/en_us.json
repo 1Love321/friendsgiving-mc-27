@@ -1,0 +1,11 @@
+{
+  "block.exile_command.command_post": "Command Post",
+  "screen.exile_command.tactical": "Command Post",
+  "screen.exile_command.selected": "%s selected, %s in sight",
+  "screen.exile_command.help": "Drag: select  Double-click: all of a kind  Right-click: move or attack  Right-drag or A/D, W/S: look  Scroll: zoom  H: hold  R: release  Esc: leave",
+  "message.exile_command.too_low": "The post stands %s blocks over the land; it needs %s",
+  "message.exile_command.no_town": "A command post must stand inside a town",
+  "message.exile_command.no_room": "A command post must stand in a closed room",
+  "message.exile_command.wrong_room": "This room reads as a %s, not a command post",
+  "message.exile_command.out_of_sight": "Out of sight of the post"
+}

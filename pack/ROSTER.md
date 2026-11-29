@@ -51,6 +51,19 @@ Dependencies pulled in automatically are listed under the mod that needs them. P
 | Lootr | `lootr` | 1.21.1-1.11.38.127 | LicenseRef-All-Rights-Reserved |  |
 | Create: Let The Adventure Begin | `create-let-the-adventure-begin` | 4.1.1 | GPL-3.0-only |  |
 
+## Hostile and wild
+
+Added 2026-11-29 from the hostile-mobs wave (`docs/inspiration/2026-11-29-hostile-mobs.md`). Every mob has a scientific name in the bestiary's Systema (`tools/bestiary/`); biome variants are subspecies of the mob they vary.
+
+| Mod | Slug | Version | License | Notes |
+|---|---|---|---|---|
+| Variants&Ventures | `variants-and-ventures` | neoforge-1.0.30+mc1.21.1 | CC-BY-NC-ND-4.0 | Gelid, Thicket, Verdant, Murk: zombie and skeleton subspecies by biome |
+| Creeper Overhaul | `creeper-overhaul` | 4.0.6 | ARR | 16 biome creepers; last release 2025-01 |
+| Enderman Overhaul | `enderman-overhaul` | 2.0.3 | ARR | 18 biome endermen, the scarab and the spirit; 8 pearl variants to check against the Descent gate |
+| Friends&Foes | `friends-and-foes-forge` | neoforge-5.0.5+mc1.21.1 | CC-BY-NC-ND-4.0 | Iceologer and Illusioner huts, the Wildfire (mid-boss, no core), and critters |
+| Ender Zoology | `ender-zoology` | v21.1.4-1.21.1-NeoForge | CC0-1.0 | Fallen Knights, Wither Witches, Dire Wolves; Hunting Bow and its two enchantments to be cut |
+| Alex's Mobs Continued | `alexs-mobs-continued` | 2.3.0+1.21.1-neoforge | GPL-3.0-only | The unofficial 1.21.1 continuation of Alex's Mobs (89 mobs). The Void Worm is a mid-boss or switched off |
+
 ## World generation
 
 | Mod | Slug | Version | License | Notes |
@@ -261,7 +274,9 @@ Subtle motion, added 2026-11-29 (Ian: "Door animations please and other subtle a
 | Placebo | `placebo` | 1.21.1-9.9.4 | MIT | apothic-attributes, apothic-enchanting, apothic-spawners |
 | Puzzles Lib | `puzzles-lib` | v21.1.66-mc1.21.1+neoforge | MPL-2.0 | better-animations-collection |
 | playerAnimator | `playeranimator` | 2.0.4+1.21.1-forge (beta) | MIT | better-combat |
-| Resourceful Lib | `resourceful-lib` | 3.0.12 | MIT | handcrafted |
+| Resourceful Lib | `resourceful-lib` | 3.0.12 | MIT | handcrafted, variants-and-ventures, friends-and-foes-forge, creeper-overhaul, enderman-overhaul |
+| Resourceful Config | `resourceful-config` | 3.0.11 | MIT | creeper-overhaul, enderman-overhaul |
+| CodxLib | `codxlib` | 1.6.1-neoforge+1.21.1 | CC-BY-NC-ND-4.0 | alexs-mobs-continued |
 | Ritchie's Projectile Library | `rpl` | 2.1.2 | MIT | create-big-cannons |
 | Strut Your Stuff (Struts) | `strut-your-stuff` | 1.3.1 | MIT | create-bits-n-bobs |
 | Tom's Simple Storage Mod | `toms-storage` | 1.21-2.4.2 | MIT | create-contraption-terminals; FLAG: pulled in by Contraption Terminals; second storage network vs AE2 (#49) |

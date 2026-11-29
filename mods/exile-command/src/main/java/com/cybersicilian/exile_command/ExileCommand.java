@@ -33,6 +33,7 @@ public final class ExileCommand {
         modBus.addListener((RegisterGameTestsEvent e) -> e.register(CommandGameTest.class));
         NeoForge.EVENT_BUS.addListener(OrderGoal::onJoin);
         Sessions.registerEvents(NeoForge.EVENT_BUS);
+        com.cybersicilian.exile_command.role.RolesInit.init(modBus, NeoForge.EVENT_BUS);
     }
 
     public static ResourceLocation id(String path) {

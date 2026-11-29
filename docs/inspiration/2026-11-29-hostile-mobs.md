@@ -1,7 +1,11 @@
 # Inspiration wave, 2026-11-29: hostile mobs
 
-Ian asked for more hostile mobs that feel like Minecraft and like this pack. Nothing here is in the pack until it has
-his verdict. The rules are the same as the [games and mods wave](2026-11-29-games-and-mods.md): one system per job,
+Ian asked for more hostile mobs that feel like Minecraft and like this pack.
+
+**Verdict (Ian, 2026-11-29):** all five proposed mods are in, plus Alex's Mobs (through its 1.21.1 continuation).
+Every mob in the pack also gets a scientific name for the bestiary (the Systema, `docs/bestiary.md`). A mod with no
+NeoForge 1.21.1 build is not ruled out; it can be ported. The six mods are pinned and in `pack/ROSTER.md` under
+"Hostile and wild". The rules are the same as the [games and mods wave](2026-11-29-games-and-mods.md): one system per job,
 verbs not numbers, a place on the map, and every mod renamed and retextured to the style guide.
 
 Every mod below was checked on Modrinth on 2026-11-29 for a NeoForge 1.21.1 build. Downloads are Modrinth totals.
@@ -28,7 +32,9 @@ Every mod below was checked on Modrinth on 2026-11-29 for a NeoForge 1.21.1 buil
 | [Creeper Overhaul](https://modrinth.com/mod/creeper-overhaul) | 4.0.6, 2025-01-04 (11M) | ARR | In | Replaces the creeper with biome creepers (desert, jungle, snowy, cave, mushroom and more), some of them passive. The most-loved vanilla-plus mob mod | 0+ | Its last release is old but stable. Needs Resourceful Config (new), Resourceful Lib and Geckolib (pinned) |
 | [Enderman Overhaul](https://modrinth.com/mod/enderman-overhaul) | 2.0.3, 2026-02-22 (8.3M) | ARR | In | Over 20 biome endermen across all three dimensions, and 8 pearl variants that each do one thing (soul pearl binds a mob, bubble pearl floats, icy pearl freezes on landing). That fits the one-verb-per-material rule | 0, 4, 8 | Same artist and libraries as Creeper Overhaul, so the two look like one set. Check each pearl against the Descent gate and travel rules before keeping it |
 | [Friends&Foes](https://modrinth.com/mod/friends-and-foes-forge) | neoforge-5.0.5, 2026-11-16 (5.3M) | CC-BY-NC-ND-4.0 | In | Mob-vote mobs. Hostile ones: the Iceologer in a spruce cabin in the snow, the Illusioner in a taiga shack, and the Wildfire (master of blazes, four shields) in its own Nether citadel. Also brings critters for the collecting rows: crab, glare, moobloom, rascal, mauler, tuff golem and a copper golem that presses copper buttons | 1 to 5 | Lone illagers in their own huts aren't raiders, so Frontier still owns raids. The Wildfire becomes an Act 5 mid-boss with no core, or is switched off. Needs Resourceful Lib, already pinned |
-| [Ender Zoology](https://modrinth.com/mod/ender-zoology) | v21.1.4, 2025-09-22 (330k) | CC0-1.0 | Try | Ender Zoo's remake (EnderIO's old companion, and EnderIO is in the pack): Concussion Creeper (teleports you, no block damage), Enderminy, Fallen Knight on a Fallen Mount, Wither Witch with Wither Cats, Infested Zombie, Dire Wolf, Owl. CC0, so it can be forked like Oritech | 1 to 4 | Cut its Hunting Bow and its Soulbound and Repellent enchantments. Needs Puzzles Lib, already pinned |
+| [Ender Zoology](https://modrinth.com/mod/ender-zoology) | v21.1.4, 2025-09-22 (330k) | CC0-1.0 | In | Ender Zoo's remake (EnderIO's old companion, and EnderIO is in the pack): Concussion Creeper (teleports you, no block damage), Enderminy, Fallen Knight on a Fallen Mount, Wither Witch with Wither Cats, Infested Zombie, Dire Wolf, Owl. CC0, so it can be forked like Oritech | 1 to 4 | Cut its Hunting Bow and its Soulbound and Repellent enchantments. Needs Puzzles Lib, already pinned |
+
+| [Alex's Mobs Continued](https://modrinth.com/mod/alexs-mobs-continued) | 2.3.0, 2026-11-07 (390k) | GPL-3.0 | In | The unofficial 1.21.1 continuation of Alex's Mobs, with the same 89 mobs: wild animals for husbandry and the critter rows, and hostiles (Bone Serpent, Crimson Mosquito, Soul Vulture, Skelewag, Guster, Farseer, Underminer, Murmur, Mimicube). Source is public (Codx-org/AlexsMobsContinued), so it can be forked | 0 to 8 | The Void Worm boss becomes a mid-boss or is switched off. Naturalist's row in husbandry overlaps it: pick one for wild species. Needs CodxLib (new) |
 
 ## Maybe
 
@@ -48,12 +54,14 @@ Deeper and Darker (Frontier, Act 6), The Undergarden (the deep layer) and Spawn 
 - **Undead Unleashed, Hominid, Zoniex, Grimoire of Gaia, Mobs of Mythology:** fantasy or horror looks, not vanilla's.
 - **Legendary Monsters:** bosses, and the ladder owns bosses.
 - **Born in Chaos, Illager Invasion, L_Ender's Cataclysm:** left out earlier (look, Frontier owns raiders, never re-add).
-- **No NeoForge 1.21.1 build:** Alex's Mobs, Alex's Caves, Ice and Fire, Whisperwoods, Sully's Mod.
+- **No NeoForge 1.21.1 build, so a port:** Alex's Caves, Ice and Fire, Whisperwoods, Sully's Mod. Ian is open to
+  porting (2026-11-29); none is planned yet.
 
-## If these go in
+## Follow-ups
 
-1. Pin them with `packwiz modrinth add`, plus Resourceful Config, and boot (`pack/tools/boot-test.sh`, a row in `pack/BOOT-TEST.md`).
-2. Add their rows to `pack/ROSTER.md` under a new "Hostile and wild" heading.
+1. Done: pinned with `packwiz modrinth add` (with Resourceful Config and CodxLib), rows in `pack/ROSTER.md`, and a
+   name for every mob in the Systema.
+2. Boot test: see `pack/BOOT-TEST.md`.
 3. Write a bestiary page per mob (`data/<namespace>/exile/bestiary/<path>.json`) with act, habitat and climate weaknesses.
 4. Audit their items into the progression ledger: cut gear, and route drops into brewing, Alchemy and modifiers.
 5. Retexture the outliers to the style guide through Entity Texture Features where needed.

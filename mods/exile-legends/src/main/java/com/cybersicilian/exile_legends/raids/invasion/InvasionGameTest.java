@@ -30,7 +30,7 @@ public final class InvasionGameTest {
     private InvasionGameTest() {
     }
 
-    @GameTest(template = "exile_core:empty")
+    @GameTest(template = "empty")
     public static void breachersBreakPlanksButNotStone(GameTestHelper helper) {
         BlockPos at = new BlockPos(1, 2, 1), feet = at.south(), head = feet.above();
         helper.setBlock(at.below(), Blocks.STONE);
@@ -53,13 +53,13 @@ public final class InvasionGameTest {
         helper.succeed();
     }
 
-    @GameTest(template = "exile_core:empty")
+    @GameTest(template = "empty")
     public static void invadersAreTaggedKeptAndHuntTownsfolk(GameTestHelper helper) {
         UUID run = UUID.randomUUID();
         BlockPos at = helper.absolutePos(new BlockPos(1, 2, 1));
         Mob m = InvasionSpawner.spawn(helper.getLevel(), at,
                 new InvasionDefinition.Group("minecraft:pillager", 1, 1, InvasionDefinition.Role.FIGHTER), run);
-        if (m == null) throw helper.assertionException("a pillager should spawn");
+        if (m == null) throw new net.minecraft.gametest.framework.GameTestAssertException("a pillager should spawn");
         if (!run.equals(m.getPersistentData().getUUID(InvasionSpawner.TAG))) helper.fail("not tagged with its run");
         if (!m.isPersistenceRequired()) helper.fail("an invader should not despawn");
         boolean hunts = m.targetSelector.getAvailableGoals().stream()
@@ -73,11 +73,11 @@ public final class InvasionGameTest {
     }
 
     /** Found a town, begin the Hollowed Muster, cut every wave down as it comes; victory sets the flag. */
-    @GameTest(template = "exile_core:empty", timeoutTicks = 1200)
+    @GameTest(template = "empty", timeoutTicks = 1200)
     public static void aMusterFoughtToTheEndIsWon(GameTestHelper helper) {
         ServerLevel level = helper.getLevel();
         Optional<InvasionDefinition> def = InvasionDefinitions.INSTANCE.get(MUSTER);
-        if (def.isEmpty()) throw helper.assertionException("the Hollowed Muster should load from data");
+        if (def.isEmpty()) throw new net.minecraft.gametest.framework.GameTestAssertException("the Hollowed Muster should load from data");
         BlockPos center = helper.absolutePos(new BlockPos(1, 2, 1));
         int radius = InvasionSpawner.MUSTER + 16;
         for (int dx = -radius; dx <= radius; dx += 16) {
@@ -92,13 +92,17 @@ public final class InvasionGameTest {
         data.herald = null;
         Optional<Component> problem = InvasionManager.begin(level.getServer(), data, def.get(), town,
                 ChronicleData.day(level.getServer()), 0.0);
-        if (problem.isPresent()) throw helper.assertionException(problem.get().getString());
+        if (problem.isPresent()) throw new net.minecraft.gametest.framework.GameTestAssertException(problem.get().getString());
         UUID run = data.active.runId;
+        int[] killed = {0};
         helper.onEachTick(() -> {
             if (data.active == null || !data.active.runId.equals(run)) return;
             for (UUID u : List.copyOf(data.active.alive.keySet())) {
                 Entity e = level.getEntity(u);
-                if (e instanceof LivingEntity l && l.isAlive()) l.kill();
+                if (e instanceof LivingEntity l && l.isAlive()) {
+                    l.kill();
+                    killed[0]++;
+                }
             }
         });
         helper.succeedWhen(() -> {
@@ -106,6 +110,9 @@ public final class InvasionGameTest {
                 helper.fail("not won yet");
             }
             if (data.active != null) helper.fail("still under way");
+            int expected = 0;
+            for (InvasionDefinition.Wave w : def.get().waves()) for (InvasionDefinition.Group g : w.groups()) expected += g.count();
+            if (killed[0] != expected) helper.fail("killed " + killed[0] + " invaders, the four waves hold " + expected);
             if (town.settlement.safety <= safety) helper.fail("victory should raise the town's safety");
             if (!data.lastEnded.containsKey(MUSTER)) helper.fail("the end day should be kept for the cooldown");
         });

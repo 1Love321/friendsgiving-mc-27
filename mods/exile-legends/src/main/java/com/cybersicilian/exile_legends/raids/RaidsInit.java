@@ -62,6 +62,7 @@ public final class RaidsInit {
         game.addListener(InvasionManager::onServerTick);
         game.addListener(InvasionManager::onDeath);
         game.addListener(InvasionManager::onJoin);
+        game.addListener(InvasionManager::onStopping);
     }
 
     /** Raid leader names: data/&lt;ns&gt;/legends/raids/*.json with "first" and "second" lists, merged. */

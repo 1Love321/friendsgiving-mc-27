@@ -1056,6 +1056,11 @@ hash = "02aa4dcb8fa24cffcd2182c66683c2a476a95abf53002373f953a49737a587e3"
 metafile = true
 
 [[files]]
+file = "mods/naturalist.pw.toml"
+hash = "607da40a1b301721af35c07c3ee5eb06f82c2a13722037d0cd7d2584ab2dbe57"
+metafile = true
+
+[[files]]
 file = "mods/neomantle.pw.toml"
 hash = "e3cfb5b61d2b9053606901b4c0f9c3143a9dae486bc5b8aa3b84056b37c30b5f"
 metafile = true
