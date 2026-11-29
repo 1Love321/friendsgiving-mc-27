@@ -25,6 +25,7 @@ import net.neoforged.neoforge.event.RegisterCommandsEvent;
  * </ul>
  * The mode can be raised at any time and lowered only while no boss has fallen since the last change, so a
  * group can't drop it for one hard fight and raise it again. Set with {@code /resonance <mode>} (operators).
+ * Dissonant and Hollow also turn on Exile Core's Adrenaline meter (its {@code exileAdrenaline} game rule).
  */
 public final class Resonance extends SavedData {
     private static final String NAME = "exile_frontier_resonance";
@@ -91,6 +92,12 @@ public final class Resonance extends SavedData {
         return true;
     }
 
+    /** Exile Core's Adrenaline meter is on in Dissonant and Hollow worlds. */
+    static void applyAdrenaline(MinecraftServer server, Mode mode) {
+        server.getGameRules().getRule(com.cybersicilian.exile_core.adrenaline.Adrenaline.RULE)
+                .set(mode.compareTo(Mode.DISSONANT) >= 0, server);
+    }
+
     private static Resonance load(CompoundTag tag, HolderLookup.Provider registries) {
         Resonance r = new Resonance();
         try {
@@ -141,6 +148,7 @@ public final class Resonance extends SavedData {
                                         "exile_frontier.resonance.locked"));
                                 return 0;
                             }
+                            applyAdrenaline(server, to);
                             server.getPlayerList().broadcastSystemMessage(Component.translatable(
                                     "exile_frontier.resonance.set." + to.id()), false);
                             return 1;
