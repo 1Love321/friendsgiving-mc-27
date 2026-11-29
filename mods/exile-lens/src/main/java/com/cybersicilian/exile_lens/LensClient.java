@@ -19,6 +19,7 @@ import net.minecraft.client.CloudStatus;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.Screenshot;
 import net.minecraft.client.gui.screens.AccessibilityOnboardingScreen;
+import net.minecraft.client.gui.screens.PauseScreen;
 import net.minecraft.client.gui.screens.TitleScreen;
 import net.minecraft.commands.Commands;
 import net.minecraft.network.chat.Component;
@@ -123,6 +124,10 @@ final class LensClient {
         if (tourName == null || mc.player == null) {
             return;
         }
+        // Another window taking focus pauses a client (and freezes the tour behind the game menu): a tour never pauses.
+        if (mc.screen instanceof PauseScreen) {
+            mc.setScreen(null);
+        }
         if (waitTicks > 0) {
             waitTicks--;
             return;
@@ -149,6 +154,7 @@ final class LensClient {
         runPhase(mc);
     }
 
+    private boolean pausedOnLostFocus = true;
     private int lastSections = -1;
     private int stableTicks;
     private int settleTicks;
@@ -247,6 +253,8 @@ final class LensClient {
         }
         // "hud": true keeps the HUD and in-world overlays (cues hide with the HUD) in the shots.
         mc.options.hideGui = !(tour.has("hud") && tour.get("hud").getAsBoolean());
+        pausedOnLostFocus = mc.options.pauseOnLostFocus;
+        mc.options.pauseOnLostFocus = false;
         mc.player.getAbilities().flying = true;
         mc.player.onUpdateAbilities();
         ExileLens.LOGGER.info("Exile Lens: tour {} with {} stops", name, stops.size() - 1);
@@ -298,6 +306,7 @@ final class LensClient {
         ExileLens.LOGGER.info("Exile Lens: tour {} done, {} shots, report {}", tourName, report.size(), out);
         tourName = null;
         mc.options.hideGui = false;
+        mc.options.pauseOnLostFocus = pausedOnLostFocus;
         if (!autoTour.isEmpty()) {
             // Give the last screenshot's writer thread a moment, then quit so an unattended run ends.
             Util.backgroundExecutor().execute(() -> {
