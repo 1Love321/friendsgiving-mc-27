@@ -60,6 +60,21 @@ LOOT_FAMILY = {"entities/husk": "entities/zombie"}
 for p, family in LOOT_FAMILY.items():
     ACT[p] = ACT[family]
 
+
+def job_pool(item, lo, hi):
+    """A mob's pack job as a drop (#439): lo to hi of item, one more per Looting level."""
+    return {"bonus_rolls": 0.0, "rolls": 1.0, "entries": [{"type": "minecraft:item", "name": item, "functions": [
+        {"function": "minecraft:set_count", "add": False, "count": {"type": "minecraft:uniform", "min": float(lo), "max": float(hi)}},
+        {"function": "minecraft:enchanted_count_increase", "enchantment": "minecraft:looting",
+         "count": {"type": "minecraft:uniform", "min": 0.0, "max": 1.0}}]}]}
+
+
+# The jobs the bestiary pages give mobs, from items the pack already has (docs/progression/vanilla-rework.md 5).
+JOB_POOLS = {
+    "entities/pig": [job_pool("naturalist:fat", 0, 1)],  # lard for the kitchen
+    "entities/polar_bear": [job_pool("naturalist:fat", 1, 2), job_pool("naturalist:fur", 0, 2)],  # Hearthblood, linings
+}
+
 GEAR_RE = re.compile(r"minecraft:(.*_(sword|pickaxe|axe|shovel|hoe|helmet|chestplate|leggings|boots)|bow|crossbow|"
                      r"shield|trident|mace|elytra|fishing_rod|shears|flint_and_steel)$")
 CAST = [("_sword", "small_blade"), ("_pickaxe", "pick_head"), ("_axe", "small_axe_head"), ("_shovel", "adze_head"),
@@ -303,6 +318,8 @@ def main():
         act = ACT[path]
         base = LTAB.get(key, table)  # keep Create: Let The Adventure Begin's additions
         new = fix_table(base, act)
+        if path in JOB_POOLS:
+            new["pools"] = new.get("pools", []) + JOB_POOLS[path]
         if path.startswith("equipment/"):
             new = {"type": "minecraft:equipment", "pools": []}
         if path.startswith("chests/") and "dispenser" not in path and "intersection_barrel" not in path and "supply" not in path:

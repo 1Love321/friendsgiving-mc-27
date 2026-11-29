@@ -433,12 +433,12 @@ R("smithing_template", "Smithing Template", "item", 1, "Not an item: the lang la
 R("written_book_tattered", "Tattered book", "item", 0, "Not a vanilla item: named by another mod's loot")
 
 # ---------------------------------------------------------------- mobs
-LOOTED = ("zombie", "zombie_villager", "witch", "vindicator", "evoker")
+LOOTED = ("zombie", "zombie_villager", "husk", "pig", "polar_bear", "witch", "vindicator", "evoker")
 MOBS = [
- ("pig", 0, "Wake ring grasslands", "Livestock: feed, space and shelter (#21)"), ("cow", 0, "grasslands", "Livestock; milk"),
- ("sheep", 0, "grasslands", "Livestock; wool"), ("chicken", 0, "grasslands", "Livestock; eggs, feathers"), ("rabbit", 0, "plains, deserts, snow", ""),
+ ("pig", 0, "Wake ring grasslands", "Livestock: feed, space and shelter (#21); pork, and lard (naturalist:fat, loot)"), ("cow", 0, "grasslands", "Livestock; milk, beef, hide"),
+ ("sheep", 0, "grasslands", "Livestock; wool, mutton"), ("chicken", 0, "grasslands", "Livestock; eggs, feathers"), ("rabbit", 0, "plains, deserts, snow", ""),
  ("horse", 0, "plains, savanna", "The Act 0-1 mount and cart puller"), ("donkey", 0, "plains, savanna", "Pack animal"), ("mule", 0, "bred", ""),
- ("cat", 0, "villages, swamp huts", "Morning gifts"), ("wolf", 0, "forests, taiga", "Tamed companion"), ("bat", 0, "caves", ""),
+ ("cat", 0, "villages, swamp huts", "Morning gifts"), ("wolf", 0, "forests, taiga", "Tamed companion"), ("bat", 0, "caves", "Cave life; drops nothing"),
  ("squid", 0, "oceans and rivers", ""), ("cod", 0, "oceans", "Fish follow water temperature (#21)"), ("salmon", 0, "rivers, cold oceans", ""),
  ("bee", 0, "flower and birch forests", "Genetics may move to Complicated Bees"), ("snow_golem", 0, "player-built", ""),
  ("fox", 1, "taiga (Settling ring)", ""), ("glow_squid", 1, "underwater caves", ""), ("tropical_fish", 1, "warm oceans", ""),
@@ -447,18 +447,18 @@ MOBS = [
  ("sniffer", 1, "hatched from a sniffer egg (ocean ruins)", "Digs ancient seeds"), ("armadillo", 1, "savanna and badlands", "Scutes"),
  ("allay", 1, "pillager outposts and mansions (caged)", "Item fetcher"), ("skeleton_horse", 1, "lightning traps", ""), ("zombie_horse", 1, "unused in survival", ""),
  ("goat", 3, "peaks (Frontier ring)", "Horns"), ("parrot", 3, "jungles", ""), ("ocelot", 3, "jungles", ""), ("camel", 3, "deserts and their villages", "Two-seat mount"),
- ("panda", 5, "bamboo forests (Hardlands ring)", ""), ("polar_bear", 5, "snow and ice (Hardlands ring)", ""), ("mooshroom", 7, "mushroom fields (Reaches ring)", ""),
+ ("panda", 5, "bamboo forests (Hardlands ring)", ""), ("polar_bear", 5, "snow and ice (Hardlands ring)", "Fat for the Hearthblood draught, and fur (loot)"), ("mooshroom", 7, "mushroom fields (Reaches ring)", ""),
  ("zombie", 0, "everywhere at night; level by ring (Exile Core)", "Rare drop is copper, not iron (loot)"),
  ("skeleton", 0, "everywhere at night", "Its bow is the gear family's spawn equipment"), ("spider", 0, "everywhere at night", ""), ("creeper", 0, "everywhere at night", ""),
  ("drowned", 0, "oceans and rivers", "Tridents become Exile Tinkers spear parts (gear hook)"),
- ("zombie_villager", 0, "everywhere at night", "Rare drop copper; curing gives no discounts (Commons)"),
+ ("zombie_villager", 0, "everywhere at night", "Rare drop copper; Weakness (a rot oil coating) and a golden apple cure it; curing gives no discounts (Commons)"),
  ("phantom", 0, "the sky, after nights without sleep", "Fatigue folds into the home multiplier (#16)"),
  ("slime", 1, "swamps and slime chunks", ""), ("witch", 1, "swamp huts and at night", "Drops redstone, not glowstone (loot)"), ("enderman", 1, "everywhere at night", "Pearls"),
  ("endermite", 1, "thrown pearls", ""), ("cave_spider", 1, "mineshafts", ""), ("silverfish", 1, "strongholds, infested stone", ""),
  ("pillager", 1, "outposts and patrols", "Raids become pollution raids (hook)"), ("vindicator", 2, "woodland mansions, raids", "Coins, not emeralds"),
  ("evoker", 2, "woodland mansions, raids", "Totem; coins, not emeralds"), ("vex", 2, "summoned by evokers", ""), ("ravager", 2, "raids", ""),
  ("illusioner", 2, "unused in survival", ""), ("giant", 0, "unused in survival", ""),
- ("husk", 3, "deserts (Frontier ring)", ""), ("guardian", 3, "ocean monuments", ""), ("bogged", 3, "swamps and trial chambers", ""),
+ ("husk", 3, "deserts (Frontier ring)", "Rare drop is copper, as the zombie's (loot)"), ("guardian", 3, "ocean monuments", ""), ("bogged", 3, "swamps and trial chambers", ""),
  ("breeze", 3, "trial chambers", "Wind charges"), ("stray", 5, "snow and ice (Hardlands ring)", ""),
  ("blaze", 4, "Nether fortresses", "Blazing heat"), ("ghast", 4, "the Nether", ""), ("magma_cube", 4, "the Nether", ""), ("piglin", 4, "the Nether", "Barters (loot act 5)"),
  ("zombified_piglin", 4, "the Nether", ""), ("hoglin", 4, "crimson forests", ""), ("zoglin", 4, "zombified hoglins", ""), ("strider", 4, "lava seas", "Mount"),
