@@ -4,5 +4,6 @@
   ],
   "material": "tconstruct:flint",
   "display": "minecraft:obsidian",
-  "knappable": true
+  "knappable": true,
+  "hammer_uses": 12
 }

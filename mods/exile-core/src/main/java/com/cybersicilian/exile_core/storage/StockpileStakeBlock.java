@@ -5,10 +5,7 @@ import javax.annotation.Nullable;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.server.level.ServerLevel;
-import net.minecraft.server.level.ServerPlayer;
-import net.minecraft.world.InteractionResult;
 import net.minecraft.world.entity.LivingEntity;
-import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.context.BlockPlaceContext;
 import net.minecraft.world.level.BlockGetter;
@@ -20,14 +17,16 @@ import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.block.RenderShape;
 import net.minecraft.world.level.block.entity.BlockEntity;
 import net.minecraft.world.level.block.state.BlockState;
-import net.minecraft.world.phys.BlockHitResult;
 import net.minecraft.world.phys.shapes.CollisionContext;
 import net.minecraft.world.phys.shapes.VoxelShape;
 
 /**
- * A stockpile stake: wooden stakes and twine driven into the ground. Place one at each of two opposite corners of a
- * floor area and the area between them becomes a stockpile (design bible: Storage). Breaking either stake unmarks it;
- * the blocks stay. Right-click a stake with an empty hand to read its tally. No screen.
+ * The old stockpile stake, kept registered (uncraftable, out of the creative tabs) so worlds that have stakes load.
+ * Stockpiles are roped stick posts now ({@link StickPostBlock}); a stake turns into a post as soon as it loads.
+ * What follows describes how stakes used to work. A stockpile stake: wooden stakes and twine driven into the ground. Place one at each of two opposite corners of a
+ * floor area, outside it, and the ground between them becomes a stockpile (design bible: Storage). A new stake pairs
+ * with the nearest lone stake it could. Breaking either stake unmarks it;
+ * the blocks stay. The owning stake carries a slate tally; right-click a stake with an empty hand to open the view.
  */
 public final class StockpileStakeBlock extends BaseEntityBlock {
     public static final MapCodec<StockpileStakeBlock> CODEC = simpleCodec(StockpileStakeBlock::new);
@@ -67,22 +66,16 @@ public final class StockpileStakeBlock extends BaseEntityBlock {
         return super.updateShape(state, dir, neighbor, level, pos, neighborPos);
     }
 
+    /** An old stake set down from a leftover item turns into a stick post like any other. */
     @Override
     public void setPlacedBy(Level level, BlockPos pos, BlockState state, @Nullable LivingEntity placer, ItemStack stack) {
         super.setPlacedBy(level, pos, state, placer, stack);
-        if (!level.isClientSide() && placer instanceof ServerPlayer sp) StockpileStakes.placed(sp, pos);
+        if (level instanceof ServerLevel sl) StockpileWatcher.convertOldStake(sl, pos);
     }
 
     @Override
     protected void onRemove(BlockState state, Level level, BlockPos pos, BlockState newState, boolean moved) {
-        if (!state.is(newState.getBlock()) && level instanceof ServerLevel sl) StockpileStakes.removed(sl, pos);
+        if (!state.is(newState.getBlock()) && level instanceof ServerLevel sl) StockpileData.get(sl).removeByStake(pos);
         super.onRemove(state, level, pos, newState, moved);
-    }
-
-    @Override
-    protected InteractionResult useWithoutItem(BlockState state, Level level, BlockPos pos, Player player, BlockHitResult hit) {
-        if (level.isClientSide()) return InteractionResult.SUCCESS;
-        if (player instanceof ServerPlayer sp && level instanceof ServerLevel sl) StockpileStakes.tally(sp, sl, pos);
-        return InteractionResult.CONSUME;
     }
 }

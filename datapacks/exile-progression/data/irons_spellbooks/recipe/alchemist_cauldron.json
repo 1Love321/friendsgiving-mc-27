@@ -1,7 +1,12 @@
 {
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:false"
+    }
+  ],
   "key": {
     "C": {
-      "item": "minecraft:cauldron"
+      "item": "exile_core:cauldron"
     },
     "E": {
       "item": "irons_spellbooks:arcane_essence"

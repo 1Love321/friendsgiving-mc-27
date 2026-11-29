@@ -1234,7 +1234,7 @@
     {
       "id": "create:crafting_blueprint",
       "act": 0,
-      "change": "hook"
+      "change": "hide"
     },
     {
       "id": "create:creative_blaze_cake",

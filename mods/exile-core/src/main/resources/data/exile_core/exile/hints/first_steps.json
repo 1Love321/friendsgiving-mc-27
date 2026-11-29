@@ -71,9 +71,14 @@
     "text": "exile_core.hint.first_copper",
     "delay": 10
   },
-  "first_stockpile": {
+  "first_stick_post": {
     "trigger": "place",
-    "match": "exile_core:*stake*",
+    "match": "exile_core:stick_post",
+    "text": "exile_core.hint.first_stick_post"
+  },
+  "first_stockpile": {
+    "trigger": "stockpile",
+    "match": "exile_core:stockpile",
     "text": "exile_core.hint.first_stockpile"
   },
   "first_container": {
@@ -104,5 +109,10 @@
     "trigger": "respawn",
     "text": "exile_core.hint.first_death",
     "delay": 60
+  },
+  "first_clay_cauldron": {
+    "trigger": "place",
+    "match": "exile_core:clay_cauldron",
+    "text": "exile_core.hint.first_clay_cauldron"
   }
 }

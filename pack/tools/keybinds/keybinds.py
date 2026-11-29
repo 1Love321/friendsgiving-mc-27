@@ -93,7 +93,7 @@ REMAP = {
     "key.celestech.ver_mundo": ("key.keyboard.o:ALT", "Y is the chisel menu"),
     "key.toms_storage.open_terminal": (U, "storage terminals are opened in the world (#73)"),
     # G is Curios (accessories, the backpack slot); the rest of G and H spread out.
-    "key.jetpack.toggle_active.description": ("key.keyboard.j", "G is accessories"),
+    "key.jetpack.toggle_active.description": ("key.keyboard.j:ALT", "G is accessories; J is the Ledger"),
     "key.jetpack.toggle_hover.description": ("key.keyboard.j:SHIFT", "H is wounds"),
     "key.guideme.guide": (U, "guides open from the item tooltip"),
     "keybinds.give_up": ("key.keyboard.g:CONTROL", "G is accessories; giving up should take two keys"),

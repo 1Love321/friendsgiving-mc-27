@@ -29572,7 +29572,10 @@
     {
       "id": "chipped:obsidian_bricks",
       "act": 4,
-      "change": "keep"
+      "change": "gate",
+      "skill": "construction",
+      "level": 22,
+      "station": "chipped:mason_table"
     },
     {
       "id": "chipped:obsidian_mini_tiles",
@@ -33521,7 +33524,10 @@
     {
       "id": "chipped:polished_end_stone",
       "act": 8,
-      "change": "keep"
+      "change": "gate",
+      "skill": "construction",
+      "level": 55,
+      "station": "chipped:mason_table"
     },
     {
       "id": "chipped:polished_gilded_blackstone",
@@ -33667,7 +33673,10 @@
     {
       "id": "chipped:polished_obsidian",
       "act": 4,
-      "change": "keep"
+      "change": "gate",
+      "skill": "construction",
+      "level": 22,
+      "station": "chipped:mason_table"
     },
     {
       "id": "chipped:polished_packed_ice",
@@ -58414,13 +58423,13 @@
     },
     {
       "id": "createdeco:copper_coin",
-      "act": -1,
-      "change": "cut"
+      "act": 1,
+      "change": "merge"
     },
     {
       "id": "createdeco:copper_coinstack",
-      "act": -1,
-      "change": "cut"
+      "act": 1,
+      "change": "merge"
     },
     {
       "id": "createdeco:copper_hull",
@@ -59232,13 +59241,13 @@
     },
     {
       "id": "createdeco:gold_coin",
-      "act": -1,
-      "change": "cut"
+      "act": 1,
+      "change": "merge"
     },
     {
       "id": "createdeco:gold_coinstack",
-      "act": -1,
-      "change": "cut"
+      "act": 1,
+      "change": "merge"
     },
     {
       "id": "createdeco:gray_placard",
@@ -59499,13 +59508,13 @@
     },
     {
       "id": "createdeco:iron_coin",
-      "act": -1,
-      "change": "cut"
+      "act": 1,
+      "change": "merge"
     },
     {
       "id": "createdeco:iron_coinstack",
-      "act": -1,
-      "change": "cut"
+      "act": 1,
+      "change": "merge"
     },
     {
       "id": "createdeco:iron_hull",

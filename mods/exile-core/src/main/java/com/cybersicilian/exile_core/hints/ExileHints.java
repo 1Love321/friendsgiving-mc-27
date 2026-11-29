@@ -36,7 +36,8 @@ import org.jetbrains.annotations.Nullable;
  * {@code enabled} switch in {@code config/exile_core-hints.toml} turns them all off.
  *
  * <p>Core fires these triggers ({@link HintEvents}): {@code pickup} and {@code craft} and {@code eat} (subject: the
- * item), {@code place} (subject: the block), {@code night}, {@code hungry} and {@code respawn} (no subject). Other
+ * item), {@code place} (subject: the block), {@code stockpile} (a stockpile formed; subject {@code exile_core:stockpile}),
+ * {@code night}, {@code hungry} and {@code respawn} (no subject). Other
  * mods fire their own with {@link #fire(ServerPlayer, String, String)}, such as Frontier's {@code
  * exile_frontier:wake} (subject: the Iteration). The Ledger (#51) is the planned home for a log of seen hints.
  */

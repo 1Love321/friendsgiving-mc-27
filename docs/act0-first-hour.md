@@ -12,7 +12,7 @@ Ledger: `mechanic:exile_tinkers:act0_first_hour` and the binding rows in `docs/p
 | 3 | Strike a tree for logs | bare hands | Logs break by hand. Three logs cover everything below |
 | 4 | Log in your own grid makes a crafting stump; place it | a log | The 1x1 inventory grid |
 | 5 | Planks and sticks on the stump | logs | A log makes planks, two planks make four sticks (no fallen sticks in plains: this is where sticks come from) |
-| 6 | Twist cordage | 3 plant fibre | Stump, shapeless. Cordage also makes **stockpile stakes** (two sticks and cordage), a **basket** for loose items and a **bow drill** for fire |
+| 6 | Twist cordage | 3 plant fibre | Stump, shapeless. Cordage also ropes **stick posts** (sneak-use a stick on the ground to plant one) into a **stockpile**: four corners roped into a closed rectangle, one cordage per 4 blocks of rope. It also makes a **basket** for loose items and a **bow drill** for fire |
 | 7 | Patterns and a Tinker Station | 2 planks + 2 sticks for six patterns; 2 patterns over 2 planks | Stump, all in the free 2x2 |
 | 8 | Knap a knife blade | a flint (or hard loose rock: andesite, granite, basalt) and any stone to strike with | Sneak-use the flint on a block, pick the knife, strike the chips |
 | 9 | First tool: a dagger | knife blade + tool handle (two sticks stacked) | Tinker Station. **A dagger needs no binding**, so there is no knife-needs-a-binding-needs-a-knife loop. With it grass gives fibre 3 in 4, one or two at a time |

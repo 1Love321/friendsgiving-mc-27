@@ -62,6 +62,7 @@ key_key.curios.open.desc:key.keyboard.g:NONE
 key_key.disable_voice_chat:key.keyboard.n:NONE
 key_key.drop:key.keyboard.q:NONE
 key_key.exile_core.adrenaline_dodge:key.keyboard.x:NONE
+key_key.exile_core.ledger:key.keyboard.j:NONE
 key_key.extendedae.set_amount:key.mouse.middle:NONE
 key_key.extendedae.viewpattern:key.keyboard.p:SHIFT
 key_key.forward:key.keyboard.w:NONE
@@ -87,7 +88,7 @@ key_key.jade.narrate:key.keyboard.keypad.5:NONE
 key_key.jade.show_details:key.keyboard.left.shift:NONE
 key_key.jade.show_overlay:key.keyboard.keypad.1:NONE
 key_key.jade.toggle_liquid:key.keyboard.keypad.2:NONE
-key_key.jetpack.toggle_active.description:key.keyboard.j:NONE
+key_key.jetpack.toggle_active.description:key.keyboard.j:ALT
 key_key.jetpack.toggle_hover.description:key.keyboard.j:SHIFT
 key_key.jump:key.keyboard.space:NONE
 key_key.left:key.keyboard.a:NONE

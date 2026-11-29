@@ -7,6 +7,8 @@
     "ItemStackBrokenMixin",
     "CampfireColdMixin",
     "CampfireRainMixin",
+    "CampfireFuelMixin",
+    "CampfireStageMixin",
     "DryingRackWeatherMixin",
     "storage.InventoryLockMixin",
     "storage.SlotItemsOnlyMixin",
@@ -14,7 +16,12 @@
     "storage.ChestItemsOnlyMixin",
     "storage.BarrelItemsOnlyMixin",
     "storage.ShulkerBoxItemsOnlyMixin",
-    "CraftingMenuStationMixin"
+    "CraftingMenuStationMixin",
+    "MerchantPurseMixin"
+  ],
+  "client": [
+    "CampfireFlamesMixin",
+    "CampfireSmokeMixin"
   ],
   "injectors": {
     "defaultRequire": 1

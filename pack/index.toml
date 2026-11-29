@@ -110,7 +110,7 @@ hash = "1673b1e9ca60de26cb0c6c246e7d9a37819469f3e0e56bbc4137b15d0b50dcb7"
 
 [[files]]
 file = "config/defaultoptions/keybindings.txt"
-hash = "14363ed7d6b08fd6975339bcbaeb1f67520eecea4bcd32758aeab2dda1c8da36"
+hash = "a7dc334198bfe2d71056272148ca1dfead9e50692b4247bcdb7e664ba97d401c"
 
 [[files]]
 file = "config/dynamictrees-common.toml"

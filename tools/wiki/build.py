@@ -1223,7 +1223,7 @@ def read_alchemy():
             p["a"] = min(acts)
         ings = list(dict.fromkeys(i for _, v in tiers for i in v.get("ingredients", [])))
         W.add_ib(p, "Kind", esc(pretty(kind)))
-        W.add_ib(p, "Brewed at", W.link("exile_core:alchemist_cauldron", "Alchemist Cauldron"))
+        W.add_ib(p, "Brewed at", W.link("exile_core:cauldron", "Cauldron"))
         if ings:
             W.add_ib(p, "Ingredients", ", ".join(W.link(f"ingredient:{i}", pretty(i)) for i in ings))
             for i in ings:
@@ -1901,6 +1901,32 @@ def material_of(pth: str) -> tuple[str, list[str]] | None:
     return mat, rest
 
 
+def cluster_families() -> int:
+    """Hand-made groups from wiki.json -> families: {title, ids: [glob...], order: [word...], about: html}."""
+    import fnmatch
+    n = 0
+    for fam in CONF.get("families", []):
+        mem = [p for p in list(W.pages.values()) if p["k"] in ("item", "block") and p.get("id") and not p.get("var")
+               and any(fnmatch.fnmatch(p["id"], g) for g in fam["ids"])]
+        if not mem:
+            continue
+        order = fam.get("order", [])
+        def rank(p):
+            pth = path_of(p["id"])
+            return (next((i for i, w in enumerate(order) if w in pth.split("_")), len(order)), len(pth), pth)
+        mem.sort(key=rank)
+        key = "family:" + re.sub(r"[^a-z0-9]+", "-", fam["title"].lower()).strip("-")
+        head = W.page(key, t=fam["title"], k=fam.get("kind", mem[0]["k"]))
+        if fam.get("about"):
+            W.add_sec(head, fam.get("about_heading", "About"), fam["about"])
+        ordered = list(mem)
+        _merge_cluster(ns_of(mem[0]["id"]), key, mem, fam["title"], head=head)
+        head["var"] = [[p["id"], p["t"], p.get("a")] for p in ordered]  # keep the family's own order
+        head["s"] = sprite_for(ordered[0]["id"]) or head.get("s")
+        n += 1
+    return n
+
+
 def cluster_materials() -> int:
     groups: dict[str, list] = defaultdict(list)
     for p in list(W.pages.values()):
@@ -1936,7 +1962,7 @@ def cluster_variants() -> int:
     2. ids that differ by one word across four or more siblings (budding_<ore>, <metal>_reinforced_plating),
        except plain material forms (ingots, dusts, ores...), which keep their own pages;
     3. four or more ids that share their first two words."""
-    n = cluster_materials()
+    n = cluster_families() + cluster_materials()
     cands = [p for p in W.pages.values() if p["k"] in ("item", "block") and p.get("id") and not p.get("var")]
     done: set[str] = set()
     # 1. variant words
@@ -2056,6 +2082,28 @@ def add_lang_sections() -> int:
         if got["adv"]:
             W.add_sec(p, "Advancements", "<ul>" + "".join(f"<li><b>{esc(t)}</b>: {esc(d)}</li>" for t, d in got["adv"][:4]) + "</ul>")
     return n
+
+
+def merge_drops(drops: list) -> list:
+    """Rows for one item that differ only in a whole-number count (block states: a pile of 1..8 coins drops 1..8)
+    become one row with the count range and their summed chance."""
+    groups: dict[tuple, list] = defaultdict(list)
+    order = []
+    for d in drops:
+        k = (d.get("id"), d.get("r"))
+        if k not in groups:
+            order.append(k)
+        groups[k].append(d)
+    out = []
+    for k in order:
+        g = groups[k]
+        ns = [d.get("n") for d in g]
+        if len(g) > 2 and all(isinstance(n, str) and n.isdigit() for n in ns) and len({d.get("p") for d in g}) == 1:
+            lo, hi = min(int(n) for n in ns), max(int(n) for n in ns)
+            out.append(dict(g[0], n=f"{lo}–{hi} (by state)", p=min(1.0, sum(d.get("p", 0) for d in g))))
+        else:
+            out.extend(g)
+    return out
 
 
 def finalize(doc: Doc, vanilla_ok: bool):
@@ -2282,7 +2330,7 @@ def export() -> dict:
             if p.get(k):
                 rec[k] = sorted(set(p[k]))
         if p.get("drops"):
-            rec["dr"] = p["drops"]
+            rec["dr"] = merge_drops(p["drops"])
         if p.get("from"):
             seen, fr = set(), []
             for how, key in p["from"]:
