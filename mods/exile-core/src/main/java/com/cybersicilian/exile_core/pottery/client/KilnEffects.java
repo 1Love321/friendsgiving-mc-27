@@ -61,7 +61,8 @@ final class KilnEffects {
             }
             mem.had[i] = has;
         }
-        int fills = be.fills();
+        // every accepted item raises one or the other (energy is capped at the need, kindling is not)
+        int fills = be.energy() + be.kindling();
         if (fresh && (fills > mem.fills || stage > mem.stage) && stage > PitKilnBlock.PIECES && stage <= PitKilnBlock.FUELLED) {
             // what went in, by the layer it is building: grass, then sticks, then fuel
             ItemStack bit = new ItemStack(stage == PitKilnBlock.GRASS ? Items.SHORT_GRASS

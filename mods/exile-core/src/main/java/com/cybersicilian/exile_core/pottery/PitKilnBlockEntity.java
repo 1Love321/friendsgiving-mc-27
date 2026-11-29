@@ -77,6 +77,9 @@ public class PitKilnBlockEntity extends BlockEntity {
 
     public int energy() { return energy; }
 
+    /** Kindling pieces packed in (synced, so the client can see each item go in). */
+    public int kindling() { return kindling; }
+
     /** What this firing needs: the hungriest piece's energy, or the fuel table's default. */
     public int need() {
         int need = 0;
