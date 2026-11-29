@@ -9,6 +9,7 @@ the Ledger (key J) and in tooltips. Remove text, don't restyle it.
 - `player.displayClientMessage(..., true)` (the action bar) in any Exile mod.
 - `sendSystemMessage` (chat) for game information. Commands (and Exile Lens, a dev capture tool) are the exception.
 - Words or numbers on the HUD.
+- Title cards (`ClientboundSetTitleTextPacket`): the cryopod wake is its fade, hiss and frost, and a landmark rings a low bell; names go to the Ledger (#247, #348).
 - Action-bar text from any mod: Exile Core's client drops every overlay message (`mixin/ActionBarMixin`) and logs each distinct key once as `Dropped action-bar text: <key>` in `logs/latest.log`. Read that after a playthrough to find third-party messages that deserve a cue (#245).
 - The Oritech fork reports through `rearth.oritech.util.Cues`, which calls this kit by reflection when Exile Core is loaded.
 
