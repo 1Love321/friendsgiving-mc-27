@@ -27,6 +27,8 @@
   "block.exile_commons.silver_coin_pile": "Silver Coin Pile",
   "block.exile_commons.gold_coin_pile": "Gold Coin Pile",
   "block.exile_commons.platinum_coin_pile": "Platinum Coin Pile",
+  "exile_commons.ward.mounted": "Mounted in %s: no %s will spawn in town",
+  "exile_commons.ward.outside": "A %s trophy wards a town only when it hangs inside one",
   "tag.item.exile_commons.commodities.deeds": "Trade Goods: Deeds",
   "tag.item.exile_commons.commodities.fish": "Trade Goods: Fish",
   "tag.item.exile_commons.commodities.fuel": "Trade Goods: Fuel",

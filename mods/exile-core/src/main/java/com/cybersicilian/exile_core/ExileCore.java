@@ -83,6 +83,8 @@ public final class ExileCore {
         // The data tables a recipe viewer reads, shared with joining clients (viewer/ViewerTables).
         com.cybersicilian.exile_core.viewer.ViewerTables.init(modBus);
         com.cybersicilian.exile_core.viewer.ViewerTables.shareCore();
+        com.cybersicilian.exile_core.hunt.HuntTrophies.init(modBus);
+        modBus.addListener((net.neoforged.neoforge.event.RegisterGameTestsEvent e) -> e.register(com.cybersicilian.exile_core.hunt.HuntTrophyGameTest.class));
 
         IEventBus game = NeoForge.EVENT_BUS;
         game.register(new com.cybersicilian.exile_core.gear.GearEvents());

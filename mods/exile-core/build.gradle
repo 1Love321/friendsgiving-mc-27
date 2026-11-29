@@ -119,6 +119,10 @@ dependencies {
     // Carry On 2.2.6.13 (project joEfVgkn, version PV8oLZ1q; LGPL-3.0). A soft dependency: only carry/ names its
     // classes, behind ModList.isLoaded("carryon"); Construction gates what it can lift (#298).
     compileOnly 'maven.modrinth:joEfVgkn:PV8oLZ1q'
+    // Just Mob Heads 1.21.1-9.7 (project jzTUm9hE, version B2kIPB5a; ARR, compiled against, never bundled): hunt
+    // trophies for vanilla mobs are its heads. Only hunt/MobHeadsCompat names its classes, behind
+    // ModList.isLoaded("justmobheads").
+    compileOnly 'maven.modrinth:jzTUm9hE:B2kIPB5a'
 }
 
 var generateModMetadata = tasks.register('generateModMetadata', ProcessResources) {
