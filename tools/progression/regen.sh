@@ -5,8 +5,9 @@
 #
 # Indexes the whole pack (index_pack.sh: pack-run's jars, Minecraft, NeoForge, Tide and our mods) into
 # PACK_RUN/content-index (or REGEN_INDEX), then runs build.py on it. Without --check it rewrites the generated files (the
-# hidden-from-EMI tag, exile_core/exile/progression/<family>.json, cuts.md, coverage.md), runs fixup_datapack.py, and confirms a second
-# pass would change nothing. With --check it writes nothing and exits 1 when any generated file differs from a
+# hidden-from-EMI tag, exile_core/exile/progression/<family>.json, cuts.md, coverage.md, and Artifacts' loot held to
+# the acts by tools/accessories/gen_artifact_loot.py), runs fixup_datapack.py, and confirms a second pass would change
+# nothing. With --check it writes nothing and exits 1 when any generated file differs from a
 # regeneration, which is how a hand merge of those files gets caught. PACK_RUN defaults to pack-run at the repository
 # root (pack/tools/boot-test.sh installs it). Never regenerate from a partial index: index_pack.sh warns about every
 # pack/mods jar that isn't installed (client-only ones excepted: they can't add items), and this script stops on that
@@ -29,9 +30,13 @@ rm -f "$log"
 
 cd "$ROOT"
 if [ "$CHECK" = 1 ]; then
-  exec python3 tools/progression/build.py --index "$IDX" --check --verify
+  status=0
+  python3 tools/progression/build.py --index "$IDX" --check --verify || status=1
+  python3 tools/accessories/gen_artifact_loot.py --index "$IDX" --check || status=1
+  exit $status
 fi
 python3 tools/progression/build.py --index "$IDX" --check
+python3 tools/accessories/gen_artifact_loot.py --index "$IDX"
 python3 tools/progression/fixup_datapack.py
 python3 tools/progression/build.py --index "$IDX" --check --verify
 echo "regenerated; review with git diff, then run python3 datapacks/tools/check_datapacks.py"

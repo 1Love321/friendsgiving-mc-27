@@ -158,7 +158,8 @@ No KubeJS (ROSTER.md: data packs instead). In order of preference:
 One command, on the Mac after `pack/tools/boot-test.sh` has installed `pack-run/`:
 
 - `tools/progression/regen.sh` indexes the installed pack and rewrites every generated file (the hidden tag, Exile
-  Core's `exile/progression/<family>.json`, `cuts.md`, `coverage.md`), runs `fixup_datapack.py`, and confirms a second
+  Core's `exile/progression/<family>.json`, `cuts.md`, `coverage.md`, and Artifacts' loot cut to each place's act by
+  `tools/accessories/gen_artifact_loot.py`, #418), runs `fixup_datapack.py`, and confirms a second
   pass would change nothing.
 - `tools/progression/regen.sh --check` writes nothing and exits 1, naming each file, when a committed output differs
   from a regeneration. Run it before committing a ledger change, and after any merge that touched a generated file:
