@@ -5,6 +5,13 @@
     "text": "exile_core.hint.first_log",
     "delay": 10
   },
+  "first_plant_fibre": {
+    "trigger": "pickup",
+    "match": "exile_tinkers:plant_fibre",
+    "text": "exile_core.hint.first_plant_fibre",
+    "delay": 10,
+    "order": 1
+  },
   "first_knap_stone": {
     "trigger": "pickup",
     "match": "minecraft:flint|*:*loose_*",
@@ -28,6 +35,18 @@
     "trigger": "craft",
     "match": "#tconstruct:modifiable",
     "text": "exile_core.hint.first_tool"
+  },
+  "first_bark_strip": {
+    "trigger": "pickup",
+    "match": "exile_tinkers:bark_strip",
+    "text": "exile_core.hint.first_bark_strip",
+    "delay": 10
+  },
+  "first_rawhide": {
+    "trigger": "pickup",
+    "match": "exile_tinkers:rawhide_strip",
+    "text": "exile_core.hint.first_rawhide",
+    "delay": 10
   },
   "first_campfire": {
     "trigger": "place",
@@ -64,7 +83,7 @@
   },
   "first_hide": {
     "trigger": "pickup",
-    "match": "#exile_core:hides",
+    "match": "minecraft:leather|minecraft:rabbit_hide",
     "text": "exile_core.hint.first_hide",
     "delay": 10
   },

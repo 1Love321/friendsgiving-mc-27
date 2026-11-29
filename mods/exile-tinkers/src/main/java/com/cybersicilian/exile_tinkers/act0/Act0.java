@@ -28,6 +28,7 @@ import net.minecraft.world.level.block.state.BlockBehaviour;
 import net.minecraft.world.level.levelgen.feature.Feature;
 import net.minecraft.world.level.material.MapColor;
 import net.minecraft.world.level.material.PushReaction;
+import net.neoforged.bus.api.EventPriority;
 import net.neoforged.bus.api.IEventBus;
 import net.neoforged.neoforge.common.NeoForge;
 import net.neoforged.neoforge.event.AddReloadListenerEvent;
@@ -88,6 +89,15 @@ public final class Act0 {
                 .sound(sound).pushReaction(PushReaction.DESTROY);
     }
 
+    // Bindings by hand, in any biome: grass gives plant fibre (loot modifier), three twist into cordage on the stump;
+    // stripping a log sheds a bark strip ({@link BarkStrips}); hoofed animals drop rawhide strips (loot modifier).
+    // Two of any make a Tinkers binding of its own material (data: recipe/act0/tool_binding_*.json).
+    public static final DeferredItem<Item> PLANT_FIBRE = ITEMS.registerSimpleItem("plant_fibre");
+    public static final DeferredItem<Item> CORDAGE = ITEMS.registerSimpleItem("cordage");
+    public static final DeferredItem<Item> BARK_STRIP = ITEMS.registerSimpleItem("bark_strip");
+    public static final DeferredItem<Item> RAWHIDE_STRIP = ITEMS.registerSimpleItem("rawhide_strip");
+    public static final List<DeferredItem<Item>> BINDING_ITEMS = List.of(PLANT_FIBRE, CORDAGE, BARK_STRIP, RAWHIDE_STRIP);
+
     /** The knapping surface: a stone laid flat on the ground, worked chip by chip. Never an item. */
     public static final DeferredBlock<KnapSurfaceBlock> KNAP_SURFACE = BLOCKS.registerBlock("knapping_surface",
             KnapSurfaceBlock::new, BlockBehaviour.Properties.of().mapColor(MapColor.STONE).strength(0.2F)
@@ -115,6 +125,7 @@ public final class Act0 {
         modBus.addListener(Act0::fillTab);
         NeoForge.EVENT_BUS.addListener(Act0::addReloadListeners);
         NeoForge.EVENT_BUS.addListener(KnapEvents::onRightClickBlock);
+        NeoForge.EVENT_BUS.addListener(EventPriority.LOWEST, BarkStrips::onToolModify);
     }
 
     /**
@@ -157,6 +168,7 @@ public final class Act0 {
     private static void fillTab(BuildCreativeModeTabContentsEvent event) {
         if (event.getTabKey().equals(TAB)) {
             LOOSE_ROCK_ITEMS.forEach(item -> event.accept(item.get()));
+            BINDING_ITEMS.forEach(item -> event.accept(item.get()));
         }
     }
 }
