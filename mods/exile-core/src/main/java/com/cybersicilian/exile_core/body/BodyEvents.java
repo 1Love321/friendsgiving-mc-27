@@ -1,7 +1,5 @@
 package com.cybersicilian.exile_core.body;
 
-import static com.cybersicilian.exile_core.body.ExileBody.CFG;
-
 import com.cybersicilian.exile.rules.body.BodyHealth;
 import com.cybersicilian.exile.rules.body.BodyPart;
 import com.cybersicilian.exile.rules.body.BodyPenalties;
@@ -77,10 +75,10 @@ public final class BodyEvents {
             double home = ExileXp.of(player).homeScore();
             BodyHealth body = ExileBody.health(player);
             if (body != null) {
-                double healed = Treatments.bed(body, home, CFG);
+                double healed = Treatments.bed(body, home, ExileBody.cfg());
                 if (healed > 0) ExileBody.backend.heal(player, BodyPart.TORSO, (float) healed);
             }
-            if (Treatments.goodHome(home, CFG)) ExileBody.cure(player, Sickness.Cure.GOOD_HOME_BED);
+            if (Treatments.goodHome(home, ExileBody.cfg())) ExileBody.cure(player, Sickness.Cure.GOOD_HOME_BED);
         }
     }
 
@@ -91,7 +89,7 @@ public final class BodyEvents {
         if (body != null) {
             int picks = ExileBody.vitality(player);
             for (BodyPart p : BodyPart.values()) {
-                int want = BodyHealth.maxHealth(p, picks, CFG);
+                int want = BodyHealth.maxHealth(p, picks, ExileBody.cfg());
                 if (body.max(p) != want) {
                     ExileBody.backend.setMax(player, p, want);
                     body.setMax(p, want);
@@ -105,9 +103,9 @@ public final class BodyEvents {
                     }
                 }
             }
-            if (d.wounds.tick(body, 1, CFG)) ExileBody.sicken(player, Sickness.INFECTION);
+            if (d.wounds.tick(body, 1, ExileBody.cfg())) ExileBody.sicken(player, Sickness.INFECTION);
             double since = (now - d.lastHurtTick) / 20.0;
-            Map<BodyPart, Double> healed = Treatments.rest(body, d.wounds, 1, since, d.penalties.healing(), CFG);
+            Map<BodyPart, Double> healed = Treatments.rest(body, d.wounds, 1, since, d.penalties.healing(), ExileBody.cfg());
             healed.forEach((p, h) -> ExileBody.backend.heal(player, p, h.floatValue()));
             d.previous = body.copy();
         }
@@ -115,8 +113,8 @@ public final class BodyEvents {
             player.displayClientMessage(Component.translatable("exile_core.body.recovered", ExileBody.name(s)), true);
         }
         Set<Sickness> sick = d.sicknesses.active();
-        BodyHealth view = body != null ? body : BodyHealth.full(0, CFG);
-        d.penalties = BodyPenalties.of(view, sick, CFG);
+        BodyHealth view = body != null ? body : BodyHealth.full(0, ExileBody.cfg());
+        d.penalties = BodyPenalties.of(view, sick, ExileBody.cfg());
         apply(player, d.penalties);
         sync(player, d, body);
     }
