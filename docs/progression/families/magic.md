@@ -34,9 +34,9 @@ patrols, 2), pyromancer (tower, 4), necromancers and cultists (catacombs only, 5
 
 ## What the data pack, configs and Core data change
 
-Data pack `datapacks/exile-progression/data/{irons_spellbooks,create_enchantment_industry,irons_lib}/` (277 files):
+Data pack `datapacks/exile-progression/data/{irons_spellbooks,create_enchantment_industry,irons_lib}/` (289 files, plus `data/c/tags/fluid/experience.json`):
 
-- **182 recipes removed**: all Iron's armor, staves and weapons, the 11 loose spellbooks, runes, upgrade orbs, the
+- **188 recipes removed**: all Iron's armor, staves and weapons, the 11 loose spellbooks, runes, upgrade orbs, the
   arcane anvil, number rings, mithril, arcane ingot, pyrium-to-ancient-debris, wisewood shelves, the Patchouli book,
   the cauldron's ink brews; CEI's experience nugget/block/bottle/cake recipes, lantern, hatch, super experience and the
   classic enchanter; the two Iron's Lib Patreon blocks.
@@ -79,31 +79,43 @@ left alone.
 
 ## Hooks needed (each ready to become an issue)
 
-1. **Liquid Resonance.** What: CEI's `create_enchantment_industry:experience` is renamed and retextured Liquid Resonance
-   (resource pack, #32) and its real source becomes Resonium and the Resonance machines. Why: design.md, "What the pack
-   removes"; the interim recipe (amethyst + lapis, heated mixer) is a stand-in. Where: resource pack lang/textures,
-   `data/create_enchantment_industry/recipe/mixing/liquid_resonance.json`. Done when Resonium exists and that recipe is
-   replaced by its machine.
-2. **Enchanting bridge for the Blaze Enchanter and Forger.** What: their output becomes Tinkers modifiers through the
-   Exile Tinkers bridge. Why: Apothic Enchanting is automated by CEI through the bridge. Where: Exile Tinkers (#81).
-   Done when a blaze enchanter on a belt applies a bridged modifier to a Tinkers tool.
-3. **Mana from Exile Core stats.** What: Iron's `max_mana`/`mana_regen` read Core stats (gear traits, implants, Resonant
-   Soul). Where: Exile Core compat (#81, #19). Done when Iron's mana pool changes only through Core.
-4. **Schools refuse their act.** What: the inscription table refuses a scroll whose school opens after the player's act
-   (loot and reagents already gate it). Where: Core hook on Iron's inscription (#89). Done when an early fire scroll
-   can be cast but not bound.
-5. **Channeling and Arcana XP from Iron's.** Casting trains Channeling, writing scrolls and inscribing trains Arcana
-   (#99).
-6. **Tomes and foci replace Iron's books and the spell wheel.** Field tome, Grimoire, Codex and the wands/staves are
-   Exile Tinkers items; the three Iron's stand-ins (`iron_spell_book`, `diamond_spell_book`, `netherite_spell_book`)
-   are then cut (#89, #38).
-7. **The alchemist cauldron goes.** Elixirs, fire ale, caster's tea, ice venom and blood vials move to Exile Core's
-   cauldron map as draughts and coatings; the Iron's cauldron and blood cauldron are then cut (#63, PR #87).
-8. **Arcane essence becomes Resonance** (Resonium salts) once Resonium exists (#81).
-9. **Spell config by act.** Dump Iron's spell ids (`/ironsSpellbooks config list`, needs a dev instance #3) and write
-   `data/irons_spellbooks/irons_spellbooks_spell_config/<spell>.json` where a spell breaks a rule (e.g. any remote
-   storage or free teleport spell before its act). Nothing was written blind.
-10. **Lore books in the Ledger**: chronicle, ruined/chained/unchained books, archevoker logbook (#45).
+Each: title line, then what, why, where, done when.
+
+1. **Liquid Resonance: real source and look**
+   What: CEI's `create_enchantment_industry:experience` is renamed and retextured Liquid Resonance, and its source becomes
+   Resonium and the Resonance machines. Why: design.md "What the pack removes"; the amethyst + lapis mixer recipe is a
+   stand-in. Where: resource pack (#32), `data/create_enchantment_industry/recipe/mixing/liquid_resonance.json`.
+   Done when Resonium's machine makes it and the stand-in recipe is gone.
+2. **Blaze Enchanter and Forger through the Tinkers bridge**
+   What: their enchantments land as Tinkers modifiers. Why: Apothic Enchanting is automated by CEI through the bridge.
+   Where: Exile Tinkers (#81). Done when a belt-fed blaze enchanter applies a bridged modifier to a Tinkers tool.
+3. **Iron's mana reads Exile Core stats**
+   What: `max_mana` and `mana_regen` come from Core stats (gear traits, implants, Resonant Soul). Why: mana is Resonance
+   the body holds (Magic tab). Where: Exile Core compat (#81, #19). Done when only Core changes the mana pool.
+4. **Inscription refuses a school before its act**
+   What: the inscription table won't bind a scroll whose school opens after the player's act. Why: loot boss scrolls
+   (the Lich's blood spells at Act 4) can reach a player early; casting once is fine, binding is not. Where: Core hook on
+   Iron's inscription (#89). Done when an early fire scroll casts but won't bind.
+5. **Channeling and Arcana XP from Iron's Spells**
+   What: casting trains Channeling; writing scrolls and inscribing trains Arcana. Why: nothing trains them yet
+   (docs/wiring.md). Where: Exile Core compat on Iron's cast and inscribe events (#99). Done when each action pays XP.
+6. **Tomes and foci replace Iron's books and spell wheel**
+   What: Field tome, Grimoire, Codex and the wands and staves become Exile Tinkers items (the Tinkers sky, earth, ichor
+   and ender staffs are the focus bases, per gear); the three Iron's stand-in books are then cut. Why: Magic tab. Where:
+   Exile Tinkers (#89, #38). Done when a tome turns pages by scroll wheel and the stand-ins are cut.
+7. **Retire Iron's alchemist and blood cauldrons**
+   What: elixirs, fire ale, caster's tea, ice venom and blood vials become Exile Core draughts and coatings. Why: one
+   brewing system. Where: Exile Core alchemy (#63, PR #87). Done when both cauldrons are cut and nothing needs them.
+8. **Arcane essence becomes Resonium salts**
+   What: merge `irons_spellbooks:arcane_essence` into Core's Resonium salts. Why: one Resonance reagent. Where: Core
+   items (#81), magic ledger. Done when essence is a `merge` row with a working conversion.
+9. **Per-spell config by act**
+   What: dump Iron's spell ids and write `data/irons_spellbooks/irons_spellbooks_spell_config/<spell>.json` where a spell
+   breaks a rule. Why: the content index has no spell ids; nothing was written blind. Where: a dev instance (#3).
+   Done when every spell has a school and act, and rule-breakers are disabled.
+10. **Iron's lore books in the Ledger**
+    What: chronicle, ruined, chained and unchained books and the archevoker logbook log as Ledger lore. Why: guide and
+    lore books live in the Ledger. Where: Exile Core Ledger (#45). Done when reading one logs it.
 
 ## Requests to other families
 
@@ -124,6 +136,23 @@ left alone.
   `#c:ingots/platinum`, `#c:gems/lapis`, `#c:gems/certus_quartz`, `#c:dyes/black`, `#c:ender_pearls` resolve. Decide
   whether pyrium (Tyros' trophy metal, kept only for the statue and disc) gets a row or merges into Scorchsteel.
 - **storage**: GuideME's item is hidden; AE2's guide stays reachable by its key.
+
+## Wave 2 (29 Nov 2026)
+
+- Holes: `check_holes.py --family magic` is at zero. Disabled the timeless slurry fill/empty recipes (4), the
+  invisibility elixir brew (needed the cut shriving stone) and hogskin to leather.
+- R10: `data/c/tags/fluid/experience.json` adds CEI's experience fluid (still and flowing) to `#c:experience`;
+  `experienceVaporizeOnPlacement = false` keeps it a placeable fluid for AE2's transforms. Sophisticated Core's
+  `xp_still` is also in that tag (storage: it fills only from player XP, which no longer exists).
+- R7 (create-core cuts Create's XP nugget and block) matches: nothing in CEI makes or uses them.
+- Twilight's Lich scepters: the Lich drops two scrolls from `irons_spellbooks:entities/lich_scrolls` (Magic Missile, Ray
+  of Siphoning, Raise Dead, Fortify; quality 0.3 to 0.75), one sub-table per spell so a wrong spell id only empties its
+  own table (Magic Missile's id is verified from Iron's loot; the other three are Iron's ids from memory). **Twilight
+  must add** `{"type": "minecraft:loot_table", "value": "irons_spellbooks:entities/lich_scrolls"}` to its
+  `twilightforest:entities/lich` table: that file is twilight's partition, so I didn't edit it. The peacock feather fan
+  and traveller's gear stay twilight's; the Magic tab accessories are ours and not built, so there's nothing to merge yet.
+- Materials confirmed the tags resolve and that pyrium stays an Iron's item (as done). `soak_crying_obsidian` stays (vanilla).
+- Generators saved in `tools/progression/generators/magic/` (`magic_gen.py`, `magic_ledger.py`; run with `python3 -I`).
 
 ## Design calls
 

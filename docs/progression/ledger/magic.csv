@@ -282,12 +282,14 @@ irons_spellbooks,loot:irons_spellbooks:entities/additional_*,Loot injected into 
 irons_spellbooks,loot:irons_spellbooks:magic_items/*,"Ink, curio and focus sub-tables",loot,1,"poor ink 1, decent 3, good 5, reward 5, great 7; curios lose number rings; foci only Act 1-2 reagents",,,,loot,datapack,,
 irons_spellbooks,loot:irons_spellbooks:chests/trial_chambers/*,Trial chamber additions,loot,3,"regular 3, ominous 5",,,,loot,datapack,,"autoloader, upgrade orb, weapon parts out"
 irons_spellbooks,loot:irons_spellbooks:test/*,Test loot tables,loot,1,unused in the world,,,,keep,none,,
+irons_spellbooks,loot:irons_spellbooks:entities/lich_scrolls,Lich scrolls (the four scepters' spells),loot,4,"Twilight Lich drop: Magic Missile, Ray of Siphoning, Raise Dead, Fortify scrolls",,,,loot,datapack,,Replaces twilightforest scepters (twilight cut them). One sub-table per spell; twilight adds the reference to its Lich table
 irons_lib,irons_lib:player_statue,Patreon Statue,block,-,removed,,,,cut,datapack,none needed (Patreon cosmetic),Patreon reward block
 irons_lib,irons_lib:transmog_table,Patreon Transmog Table,block,-,removed,,,,cut,datapack,none needed (Patreon cosmetic menu),a menu with no pack job (rule 4)
 irons_patreon_lib,irons_patreon_lib:player_statue,Patreon Statue,block,-,removed,,,,cut,datapack,none needed (Patreon cosmetic),Patreon reward block
 irons_patreon_lib,irons_patreon_lib:transmog_table,Patreon Transmog Table,block,-,removed,,,,cut,datapack,none needed (Patreon cosmetic menu),a menu with no pack job (rule 4)
 irons_lib,mechanic:irons_lib,Iron's Lib (library),mechanic,0,-,,,,keep,none,,library for Iron's Spells
 create_enchantment_industry,create_enchantment_industry:experience,Liquid experience -> Liquid Resonance,fluid,3,Create mixer (heated): amethyst + lapis + water (interim),create:mechanical_mixer,arcana,15,hook,datapack,Liquid Resonance from Resonance machines and Resonium (#81); rename and retexture in the resource pack (#32),Same fluid id; Exile Core cancels vanilla XP so mobs and players give none
+create_enchantment_industry,fluid:c:experience,c:experience fluid tag,fluid,3,Liquid Resonance,,,,retag,datapack,,Ruling R10: CEI's fluid in #c:experience and placeable (experienceVaporizeOnPlacement = false) for AE2's transforms
 create_enchantment_industry,create_enchantment_industry:experience_bucket,Bucket o' Enchanting (Liquid Resonance bucket),item,3,bucket of the fluid,,,,hook,core-hook,rename/retexture as Liquid Resonance (#32),
 create_enchantment_industry,create_enchantment_industry:experience_lantern,Experience Lantern,block,-,removed,,,,cut,datapack,Liquid Resonance from the Create mixer (#81),"drained player XP or orbs, which no longer exist"
 create_enchantment_industry,create_enchantment_industry:experience_hatch,Experience Hatch,block,-,removed,,,,cut,datapack,Liquid Resonance from the Create mixer (#81),"drained player XP or orbs, which no longer exist"

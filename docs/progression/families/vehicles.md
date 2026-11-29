@@ -3,7 +3,7 @@
 Mods: Create Aeronautics 1.3.3 (bundles Simulated, Offroad; Sable 2.0.6 is the physics library, no items), Ballast,
 Ornithopter Glider, Create Jetpack, Steam 'n' Rails (`railways`), Train Parts, Bells & Whistles, Blocks & Bogies
 (`create_bb`), Railways Untold, Track Map, Railways Navigator, Pantographs & Wires, Create Big Cannons, Guardian Beam
-Defense. Ledger: `ledger/vehicles.csv` (201 rows, every id of the 15 namespaces covered: 1,714 ids).
+Defense. Ledger: `ledger/vehicles.csv` (205 rows, every id of the 15 namespaces covered: 1,714 ids).
 
 ## What was checked
 
@@ -29,7 +29,7 @@ network, only for trains.
 
 ## What the data pack, configs and Core data change
 
-- **Data pack** (`datapacks/exile-progression/data/<ns>/`): 28 recipes removed, 25 rewritten, 3 tags. Rewrites put
+- **Data pack** (`datapacks/exile-progression/data/<ns>/`): 270 recipes removed (242 of them tracks for wood mods not in the pack), 28 rewritten or restored, 3 tags. Rewrites put
   each rung on its act material: physics assembler +bronze sheet; tires dried kelp -> `#c:ingots/rubber`; borehead,
   rock cutting wheel and hot-air burner -> steel sheet; jetpack elytra -> propeller, brass -> steel; wing mesh elytra
   piece -> leather; cannon mounts and wheels iron -> bronze sheet; HE, AP, shrapnel, fluid shells and AP shot iron ->
@@ -55,30 +55,41 @@ recipes -> the materials family's one recipe each; traffic cone, creative ammo c
 Pantographs: copper wire, iron rod, coke, coke block, coke dust (merge) and the book-and-pencil recipe. Beam reactor
 helmet -> the turret. Creative physics staff.
 
-## Hooks needed (each can become an issue)
+## Hooks needed (each becomes an issue)
 
-1. **Core: watch the vehicle namespaces for machine XP.** What: one guarded compat class per mod calling
-   `MachineBuilding.watch` for simulated, aeronautics, offroad, railways, createbigcannons, creategbd,
-   pantographsandwires. Why: the machine_xp files are written but unread. Where: `exile_core.compat`. Done when placing
-   a physics assembler pays Engineering once per position.
-2. **Vehicle skills (#30).** What: Exploration XP per distance driven, flown or ridden; work heads train their job
-   skill (borehead Mining, plow Farming) and deplete the ground like hands. Where: Core, a Sable sub-level and train
-   tick hook. Done when a 1 km drive pays Exploration and a borehead pays Mining.
-3. **One fuel table for vehicles (#35).** What: portable engine, hot-air burner and train liquid fuel read
+1. **Core: machine XP for the vehicle mods.** What: one guarded compat class per mod calling `MachineBuilding.watch`
+   for simulated, aeronautics, offroad, railways, createbigcannons, creategbd, pantographsandwires. Why: the
+   machine_xp files are written but unread. Where: `exile_core.compat`. Done when placing a physics assembler pays
+   Engineering once per position.
+2. **Vehicles train Exploration and their work skill (#30).** What: Exploration XP per distance driven, flown or
+   ridden; work heads train their job skill (borehead Mining, plow Farming) and deplete the ground like hands. Why:
+   skills, not a vehicle skill (design). Where: Core, a Sable sub-level and train tick hook. Done when a 1 km drive
+   pays Exploration and a borehead pays Mining.
+3. **Vehicle fuel from the one fuel table (#35).** What: portable engine, hot-air burner and train liquid fuel read
    `exile/fuels` in MJ; generate `railways_liquid_fuel` data from it; tooltips show engine power in W and fuel per km.
-   Done when a train burns 4 MJ per coal and the engine tooltip reads in kW.
-4. **Wiring replaces Simulated's redstone accumulator and inductor.** Cut them when Core's logic gates land (rows are
-   `hook`).
-5. **Exile Tinkers respirator** replaces CBC's gas mask (row `hook`); cut the mask when it lands.
-6. **Pollution raids meet turrets and cannons.** Core's pollution trigger and Frontier's raiders target polluting
-   bases from Act 3; turret damage scales with the raid's act band; turret and cannon kills train nothing.
-7. **Glider perk.** The Outfitter perk Glider (Tailoring 70) unlocks the ornithopter recipe.
-8. **Logical completion.** Steam 'n' Rails tracks for redwood, rubber, date palm and mango (Every Compat does not
-   cover them: our datagen); Bells & Whistles pilots, steps and grab rails in tin, zinc, bronze, steel and the act
-   metals.
-9. **Test on the Mac:** Steam 'n' Rails is an unofficial 1.21.1 port (0.2.1) with hexcasting and voicechat optional
-   deps: crash test before anything else; CBC cannon casts accept Tinkers' molten bronze and steel through `#c:`
-   fluid tags; pantograph energy wires move no FE without a tensioning device.
+   Why: one fuel table, units in J and W. Where: Core fuels and a generated data file. Done when a train burns 4 MJ
+   per coal and the engine tooltip reads in kW.
+4. **Cut Simulated's redstone logic blocks when wiring lands.** What: cut the redstone accumulator and inductor. Why:
+   wiring replaces redstone. Where: the two `hook` rows in vehicles.csv. Done when Core's logic gates exist and the
+   rows are `cut`.
+5. **Cut CBC's gas mask when the respirator lands.** What: cut `createbigcannons:gas_mask`. Why: helmets are Tinkers;
+   gear is adding a respirator helmet modifier (toxins). Where: vehicles.csv `hook` row. Done when the modifier keeps
+   out CBC gas and the mask is cut.
+6. **Pollution raids meet turrets and cannons.** What: Core's pollution trigger and Frontier's raiders target
+   polluting bases from Act 3; turret damage scales with the raid's act band. Why: base defense is tied to pollution
+   (Abiotic ideas). Where: Core pollution, Frontier spawns, `creategbd` config. Done when a polluting base draws a
+   raid that a basic turret can hold.
+7. **Glider perk unlocks the glider.** What: the Outfitter perk Glider (Tailoring 70) unlocks the ornithopter recipe.
+   Why: the glider is that perk's item (design call 1). Where: Core perk verbs, recipe gate. Done when the recipe
+   fails without the perk.
+8. **Vehicle parts in every pack wood and metal.** What: Steam 'n' Rails tracks for redwood, rubber, date palm and
+   mango; Bells & Whistles pilots, steps and grab rails in tin, zinc, bronze, steel and the act metals. Why: logical
+   completion. Where: our datagen (Every Compat doesn't cover them) and the art pipeline. Done when the family test
+   finds no gap.
+9. **Steam 'n' Rails smoke test.** What: start a server with the unofficial 1.21.1 port (0.2.1; hexcasting and
+   voicechat optional deps), run a train, check CBC casts take Tinkers' molten metal and that pantograph wires move no
+   FE without a tensioning device. Why: an unofficial port is the biggest crash risk. Where: the Mac dev instance.
+   Done when all three pass or the failures have issues.
 
 ## Requests to other families
 
@@ -116,3 +127,29 @@ helmet -> the turret. Creative physics staff.
 5. **Artillery from Act 3, not Act 1.** Cast iron is an Act 1 metal, but every cannon now needs a bronze mount or
    carriage, so artillery opens with base defense and pollution raids at Act 3. Option: Act 1 log and cast-iron
    cannons for early defense. Applied: Act 3.
+
+## Wave 2
+
+- **Holes: zero** (`check_holes.py --family vehicles`). Disabled the 242 track recipes for wood mods not in the pack (they
+  made and used the cut tracks). The jetpack needed `create:copper_backtank`, which create-core cut: it now takes a
+  Create fluid tank (the jetpack holds its own air) as a plain mechanical crafting recipe. With `--all`, two lines
+  remain and are fine: `#c:water` and `#c:honey` are fluid tags (NeoForge and Create fill them). The empty legacy
+  `#c:glass` in the metro window became `#c:glass_blocks`.
+- **TFMG's jar disables CBC recipes** (materials' question): the basin forge compacting (molten metal to ingots), the
+  steel melts and CBC's only nethersteel recipe. Forge compacting stays off (Tinkers casting tables make ingots, and
+  cannon casts take the fluid). Our data pack wins for the steel and nethersteel melts (superheated) and restores
+  `mixing/alloy_nethersteel_steel`, or nethersteel cannons would be uncraftable.
+- **R2**: Steam 'n' Rails stays at Act 5. create-core's note that trains open at Act 4 is replaced by R2 (Act 5).
+  Things and Misc's blaze balloon and portable whistle are create-core's rows at Act 4, beside our hot-air balloons
+  at Act 4: the blaze balloon is a second envelope heater only if it lifts Aeronautics envelopes (create-core to check;
+  if so, one of the two goes).
+- **create-power**: Stats & Power's autopilots and flight computer are cut, which fits (Aeronautics' gyroscopic
+  autopilot is the one). Diesel's Track Layer's Bag is create-power's item: it should sit at Act 5 with trains. The
+  canister is the one portable fuel can; our portable fuel interface is a train's refuelling port, not a can.
+- **late-tech**: Cosmonautics rides on Aeronautics and Sable, which stay in through Act 9; the vehicle table's
+  "9 | CelesTech rockets" row becomes Cosmonautics rockets.
+- **materials** answered our requests: graphite, nethersteel and `#c:ingots/rubber` as we used them; `#c:molten_cast_iron`
+  now holds Tinkers' cast iron.
+- **R1** (oil) doesn't touch us: no vehicle mod makes fuel; engines burn what the fuel table lists.
+- **Generator**: `tools/progression/generators/vehicles/gen_dp.py` (with `ci.py`) writes every data pack file. The
+  ledger generator was overwritten in the shared scratch folder, so `ledger/vehicles.csv` is now maintained by hand.

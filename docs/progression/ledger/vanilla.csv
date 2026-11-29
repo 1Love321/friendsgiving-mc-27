@@ -33,7 +33,7 @@ minecraft,minecraft:potted_crimson_*,Potted crimson,block,4,Pot a Nether fungus 
 minecraft,minecraft:warped_*,Warped wood set,block,4,"Nether wood, through the Descent (Act 4); the set at the carpentry bench",exile:carpentry_bench,construction,22,keep,none,,Fireproof (congruency exception in exile/congruency/pack.json)
 minecraft,minecraft:stripped_warped_*,Stripped warped,block,4,Strip a stem with any axe,,logging,22,keep,none,,
 minecraft,minecraft:potted_warped_*,Potted warped,block,4,Pot a Nether fungus or roots,,,,keep,none,,technical block
-minecraft,minecraft:warped_fungus_on_a_stick,Warped Fungus on a Stick,item,4,Steers a strider,exile:workbench,construction,22,keep,none,,
+minecraft,minecraft:warped_fungus_on_a_stick,Warped Fungus on a Stick,item,4,A rod from #c:tools/fishing_rod (Tinkers' rod) and warped fungus; steers a strider,exile:workbench,construction,22,recipe,datapack,,
 minecraft,minecraft:warped_wart_block,Warped Wart Block,block,4,Nether wart blocks of warped forests,,farming,22,keep,none,,
 minecraft,minecraft:bamboo,Bamboo,item,1,Grows in jungles and bamboo forests,,farming,5,keep,none,,
 minecraft,minecraft:bamboo_sapling,Bamboo Shoot,block,1,technical block,,,,keep,none,,
@@ -165,7 +165,7 @@ minecraft,minecraft:*_carpet,Carpet,block,0,Wool at the loom,exile:loom,tailorin
 minecraft,minecraft:*_bed,Bed,block,0,Wool and planks at the loom,exile:loom,tailoring,1,keep,none,,A bed makes a room a bedroom (room scanner) and sets a respawn point; the world spawn is your cryopod (Frontier CryoWake)
 minecraft,minecraft:*_banner,Banner,block,0,Wool and a stick at the loom; patterns on the vanilla loom,exile:loom,tailoring,1,keep,none,,
 minecraft,minecraft:*_dye,Dye,item,0,"From flowers and minerals; one ingredient, so your own 1x1 grid",,farming,1,keep,none,,
-minecraft,minecraft:candle,Candle,block,0,String and honeycomb,exile:workbench,construction,1,keep,none,,
+minecraft,minecraft:candle,Candle,block,0,String and wax (#c:wax: honeycomb or Complicated Bees' beeswax),exile:workbench,construction,1,recipe,datapack,,
 minecraft,minecraft:*_candle,Coloured candle,block,0,A candle and a dye,exile:workbench,construction,1,keep,none,,
 minecraft,minecraft:*candle_cake,Candle cake,block,0,technical block: a candle on a cake,,,,keep,none,,
 minecraft,minecraft:*_shulker_box,Shulker box (coloured),block,8,Shulker shells from End cities (Act 8); dyed,exile:workbench,construction,55,keep,none,,"Holds only items you can't place (chest rule, #16)"
@@ -408,7 +408,7 @@ minecraft,minecraft:painting,Painting,item,0,Sticks and wool,exile:carpentry_ben
 minecraft,minecraft:item_frame,Item Frame,item,0,Sticks and leather,exile:carpentry_bench,construction,1,keep,none,,
 minecraft,minecraft:glow_item_frame,Glow Item Frame,item,1,An item frame and glow ink,exile:carpentry_bench,construction,5,keep,none,,
 minecraft,minecraft:armor_stand,Armor Stand,item,0,Sticks and a slab; displays Tinkers armor,exile:carpentry_bench,construction,1,keep,none,,
-minecraft,minecraft:beehive,Beehive,block,0,Planks and honeycomb,exile:carpentry_bench,farming,1,keep,none,,Bees may move to Complicated Bees (nature family)
+minecraft,minecraft:beehive,Beehive,block,1,Planks and honeycomb: the Act 1 skep before the apiary (Act 2),exile:carpentry_bench,farming,5,gate,none,,Nature's mechanic:vanilla_bees row; wild nests stay Act 0
 minecraft,minecraft:bee_nest,Bee Nest,block,0,"Wild, in birch and flower forests",,farming,1,keep,none,,
 minecraft,minecraft:honeycomb,Honeycomb,item,0,Sheared from hives,,farming,1,keep,none,,
 minecraft,minecraft:honeycomb_block,Honeycomb Block,block,0,Four honeycomb,exile:workbench,construction,1,keep,none,,
@@ -446,7 +446,7 @@ minecraft,minecraft:filled_map,Map,item,1,A used map,exile:survey_desk,explorati
 minecraft,minecraft:lead,Lead,item,0,String and a slime ball,exile:workbench,farming,1,keep,none,,
 minecraft,minecraft:name_tag,Name Tag,item,0,Loot only,,,,keep,none,,
 minecraft,minecraft:saddle,Saddle,item,0,Loot only; riding is the Act 0-1 vehicle,,,,keep,none,,
-minecraft,minecraft:carrot_on_a_stick,Carrot on a Stick,item,0,A fishing rod and a carrot,exile:workbench,farming,1,keep,none,,Its fishing-rod input is the gear family's (Tinkers rod)
+minecraft,minecraft:carrot_on_a_stick,Carrot on a Stick,item,0,A rod from #c:tools/fishing_rod (Tinkers' rod) and a carrot,exile:workbench,farming,1,recipe,datapack,,The vanilla rod is cut (gear)
 minecraft,minecraft:stick,Stick,item,0,Planks,,,,keep,none,,
 minecraft,minecraft:bowl,Bowl,item,0,Planks,exile:carpentry_bench,construction,1,keep,none,,
 minecraft,minecraft:paper,Paper,item,0,Sugar cane,exile:workbench,construction,1,keep,none,,
@@ -543,6 +543,7 @@ minecraft,minecraft:rabbit_stew,Rabbit Stew,item,0,"Food: raw from the world, co
 minecraft,minecraft:salmon,Salmon,item,0,"Food: raw from the world, cooked at the kitchen (Exile Core food table: foods/vanilla.json)",exile:kitchen,cooking,1,keep,none,,
 minecraft,minecraft:suspicious_stew,Suspicious Stew,item,0,"Food: raw from the world, cooked at the kitchen (Exile Core food table: foods/vanilla.json)",exile:kitchen,cooking,1,keep,none,,
 minecraft,minecraft:tropical_fish,Tropical Fish,item,0,"Food: raw from the world, cooked at the kitchen (Exile Core food table: foods/vanilla.json)",exile:kitchen,cooking,1,keep,none,,
+minecraft,minecraft:pumpkin_pie,Pumpkin Pie,item,0,Farmer's Delight's pie on a crust (or four slices); vanilla's crust-less recipe removed,exile:kitchen,cooking,1,recipe,datapack,,Food family's request
 minecraft,minecraft:music_disc_13,Music disc,item,1,Dungeons; creepers slain by skeletons,,,,keep,none,,
 minecraft,minecraft:music_disc_cat,Music disc,item,1,Dungeons; creepers slain by skeletons,,,,keep,none,,
 minecraft,minecraft:music_disc_blocks,Music disc,item,1,Dungeons; creepers slain by skeletons,,,,keep,none,,
@@ -783,6 +784,10 @@ minecraft,loot:minecraft:dispensers/*,Trial dispensers,loot,0,Brewed potions rem
 minecraft,loot:minecraft:pots/*,Trial pots,loot,0,Emeralds and diamonds become coins and act 3 materials,,,,loot,datapack,,
 minecraft,loot:minecraft:shearing/*,Shearing,loot,0,Unchanged,,,,keep,none,,
 minecraft,loot:minecraft:blocks/*,Block drops,loot,0,Unchanged; NeoForge's shears checks accept the Tinkers kama; emerald ore is never placed,,,,keep,none,,
+minecraft,loot:minecraft:entities/wither,Wither drops,loot,6,Emptied over Incendium's table (a named netherite sword); the nether star comes from code,,,,loot,datapack,,Bosses family's request
+minecraft,loot:minecraft:blocks/jungle_leaves,Jungle leaves,loot,1,NeoForge's table (shears_dig ability) plus Oritech's banana pool,,,,merge,datapack,minecraft:blocks/jungle_leaves (one table),"Oritech's override tested for minecraft:shears, which gear cuts"
+minecraft,loot:minecraft:entities/ghast,Ghast drops,loot,4,"Incendium's table: tears and gunpowder, as vanilla",,,,keep,none,,"Checked, kept"
+minecraft,loot:minecraft:entities/silverfish,Silverfish drops,loot,1,Incendium's table: gravel in the Nether,,,,keep,none,,"Checked, kept"
 minecraft,mechanic:vanilla_xp,Vanilla xp,mechanic,-,"Orbs never spawn, levels never move",,,,cut,core-hook,exile_core skill XP and player level,Done: VanillaXpRemoval (Exile Core)
 minecraft,mechanic:xp_costs,Xp costs,mechanic,1,Enchanting and anvil level costs,,,,hook,core-hook,Resonance through Exile Tinkers' XpBridge (#6),Core side done; bridge TODO
 minecraft,mechanic:grindstone_xp,Grindstone xp,mechanic,-,The grindstone still disenchants but pays nothing,,,,cut,core-hook,exile_core skill XP,Orbs never spawn
@@ -817,15 +822,29 @@ minecraft,mechanic:fishing,Fishing,mechanic,0,Fishing loot,,,,loot,datapack,,Tre
 minecraft,mechanic:archaeology,Archaeology,mechanic,1,Brushing suspicious blocks,,,,loot,datapack,,
 minecraft,mechanic:piglin_bartering,Piglin bartering,mechanic,5,Gold for Nether goods,,,,loot,datapack,,"No gear, no enchanted books, no brewed potions"
 minecraft,mechanic:elytra_flight,Elytra flight,mechanic,8,Gliding,,,,hook,core-hook,Exile Tinkers wings (gear),
-minecraft,mechanic:totem,Totem,mechanic,2,Cheats death once,,,,keep,none,,
+minecraft,mechanic:totem,Totem,mechanic,2,Cheats death once,,,,keep,none,,Stays (twilight's question); the charms of life were cut for it
+minecraft,mechanic:wither_summon,Wither summon,mechanic,6,Soul sand and three wither skulls,,,,hook,core-hook,"Exile Core: the summoning frame also needs Ignitium (Ignis, Act 6)",Bosses family's request: Act 6 hands on to Act 7; issue to open
 minecraft,mechanic:beacon_effects,Beacon effects,mechanic,7,Beacon pyramids,,,,keep,none,,
 minecraft,mechanic:sleep,Sleep,mechanic,0,Sleeping skips the night,,,,keep,none,,Fatigue folds into the home multiplier (#16)
 minecraft,mechanic:villages,Villages,mechanic,0,Generated villages,,,,worldgen,datapack,,Commons-ready pools (#44): world generation's
 minecraft,mechanic:iron_golem_farms,Iron golem farms,mechanic,0,Villagers summon golems,,,,hook,core-hook,Commons guards only (#25),
 minecraft,mechanic:tag_logs_that_burn,Darkwood burns,mechanic,4,#minecraft:logs_that_burn (block and item) gains #twilightforest:darkwood_logs,,,,retag,datapack,,Twilight family's request: congruency with every other overworld-style log
 minecraft,mechanic:tag_acquirable_job_site,Job sites,mechanic,0,#minecraft:acquirable_job_site replaced with vanilla's 13,,,,retag,datapack,,Drops AE2's fluix researcher (emerald trades for Act 7 certus and fluix; storage family's request); Commons owns professions
+minecraft,recipe:minecraft:*,Every other vanilla recipe,recipe,0,Unchanged; each output's row gives its station and act,,,,keep,none,,"Tool, weapon, armor, netherite-upgrade and trim recipes are the gear family's"
 minecraft,recipe:minecraft:emerald*,Emerald recipes,recipe,-,Removed (6 files),,,,cut,datapack,exile_commons coins,
 minecraft,recipe:minecraft:dispenser,Dispenser,recipe,1,String for the bow,exile:engineering_bench,engineering,5,recipe,datapack,,
 minecraft,recipe:minecraft:ender_chest,Ender chest,recipe,8,Adds a shulker shell,exile:arcana_bench,arcana,55,recipe,datapack,,
 minecraft,recipe:minecraft:jukebox,Jukebox,recipe,2,Amethyst for the diamond,exile:carpentry_bench,construction,10,recipe,datapack,,
-minecraft,recipe:minecraft:*,Every other vanilla recipe,recipe,0,Unchanged; each output's row gives its station and act,,,,keep,none,,"Tool, weapon, armor, netherite-upgrade and trim recipes are the gear family's"
+minecraft,recipe:minecraft:gold_nugget_from_smelting,Gold nuggets from smelting,recipe,1,Golden horse armor only (vanilla gear is cut),,,,recipe,datapack,,
+minecraft,recipe:minecraft:gold_nugget_from_blasting,Gold nuggets from blasting,recipe,1,Golden horse armor only,,,,recipe,datapack,,
+minecraft,recipe:minecraft:iron_nugget_from_smelting,Iron nuggets from smelting,recipe,1,Iron horse armor only (vanilla gear is cut),,,,recipe,datapack,,
+minecraft,recipe:minecraft:iron_nugget_from_blasting,Iron nuggets from blasting,recipe,1,Iron horse armor only,,,,recipe,datapack,,
+minecraft,recipe:minecraft:candle,Candle,recipe,0,#c:wax for honeycomb,,,,recipe,datapack,,
+minecraft,recipe:minecraft:carrot_on_a_stick,Carrot on a stick,recipe,0,#c:tools/fishing_rod,,,,recipe,datapack,,
+minecraft,recipe:minecraft:warped_fungus_on_a_stick,Warped fungus on a stick,recipe,4,#c:tools/fishing_rod,,,,recipe,datapack,,
+minecraft,recipe:minecraft:pumpkin_pie,Crust-less pumpkin pie,recipe,-,Removed,,,,cut,datapack,farmersdelight:pumpkin_pie_from_pie_crust,
+minecraft,recipe:minecraft:brewing_stand,Brewing stand,recipe,-,Removed here as well as in Exile Core,,,,cut,datapack,exile:alchemy_bench flasks,
+minecraft,recipe:minecraft:gyrofuge_panel,Gyrofuge panel (Complicated Bees),recipe,-,Removed: nature cuts the panel,,,,cut,datapack,nature family's row,
+minecraft,recipe:minecraft:netherite_drill_smithing,Netherite drill (Ore Excavation),recipe,-,Removed: materials cuts the drills,,,,cut,datapack,materials family's row,
+minecraft,mechanic:tag_no_mending,No Mending,mechanic,-,"minecraft:enchantment/{non_treasure,treasure,on_random_loot,tradeable,in_enchanting_table,on_traded_equipment,on_mob_spawn_equipment} replaced without Mending, Life Mending and Capturing",,,,cut,datapack,Tinkers repair and modifiers,Gear family's request
+minecraft,mechanic:tag_world_preset_normal,World presets,mechanic,0,#minecraft:worldgen/world_preset/normal replaced with vanilla's five,,,,retag,datapack,,Drops Create Aeronautics' airship_ready and end_sea test presets and Bits 'n' Bobs' ponderous_planes (vehicles family)

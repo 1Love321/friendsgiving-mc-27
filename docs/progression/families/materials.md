@@ -7,7 +7,7 @@ Return (`createchromaticreturn`), Better Material (`better_material`), Ore Excav
 Almost Unified 1.4.2 (`almostunified`, config only). This family also owns every shared `#c:` material tag
 (`datapacks/exile-progression/data/c/tags/`) and the Almost Unified config (`pack/config/almostunified/`).
 
-Ledger: `ledger/materials.csv`, 609 rows. Coverage: every id of the 11 namespaces is covered (1,986 ids, 0 uncovered).
+Ledger: `ledger/materials.csv`, 988 rows (wave 2: cut globs that later rows override are expanded to the ids they still win). Coverage: every id of the 11 namespaces is covered (1,986 ids, 0 uncovered).
 
 ## What was checked
 
@@ -280,11 +280,13 @@ The full list is in `ledger/materials.csv` and in the generated `docs/progressio
    - What: `tfmg:rubber_sheet` (the `c:ingots/rubber` item) is made from latex and sulfur. Its oil recipe is removed.
    - Done when: the sheet has one non-oil recipe. Create belts (create-core) and tires (vehicles) depend on it.
 6. **Tin ore.**
-   - What: no jar in the pack has a tin ore block or raw tin. Bronze at Act 3 needs tin.
+   - What: no jar in the pack has a tin ore block or raw tin. Bronze at Act 3 needs tin. Interim (R9): sand milled at
+     the millstone gives 12% cassiterite (`chemlib:tin_oxide_dust`), smelted to `chemlib:tin_ingot` (Act 1). The ledger
+     rows are `recipe:chemlib:milling/cassiterite_from_sand` and `mechanic:tin_ore`. Remove the interim once a real ore
+     lands (#7).
    - Where: either Core adds `exile_core:tin_ore` and raw tin, or the ore pack places one. Cassiterite is SnO2, which
      matches `chemlib:tin_oxide`.
-   - Done when: `#c:ores/tin` has a placed member. Until then, tin comes only from ChemLib's tin items, which have no
-     source.
+   - Done when: `#c:ores/tin` has a placed member and the sand milling recipe is removed.
 7. **Lithium from brine.**
    - What: an evaporation step from brine or salt water to `chemlib:lithium_dust`.
    - Where: a Core or Create recipe; late-tech's evaporation tower if it has one.
@@ -293,6 +295,14 @@ The full list is in `ledger/materials.csv` and in the generated `docs/progressio
    - What: roasting sulfide ores (pyrite `iron_disulfide`, galena `lead_sulfide`, `zinc_sulfide`) gives sulfur dioxide
      and then sulfur. It replaces TFMG's sulfur deposits once world generation drops them.
    - Done when: roasting has one recipe per sulfide.
+
+9. **Register Resonium, Starglass and Shardglass (R9).**
+   - What: Core registers `exile_core:resonium_salts`, `exile_core:starglass` and `exile_core:shardglass`.
+   - Why: the tags `c:dusts/resonium`, `c:gems/resonium`, `c:gems/starglass` and `c:gems/shardglass` hold stand-ins
+     (amethyst shard, glass, tinted glass) until then.
+   - Where: exile_core items, then the four tag files under `datapacks/exile-progression/data/c/tags/item/`.
+   - Done when: the items exist, the stand-ins are removed from the tags, and the three `mechanic:*_standin` rows are
+     dropped.
 
 ## Requests to other families
 
@@ -409,6 +419,54 @@ The full list is in `ledger/materials.csv` and in the generated `docs/progressio
      - (b) Keep it separate.
    - Recommend (a): both are "iron, worked", and two would need two recipes.
    - Default applied: (a), by tag substitution.
+
+## Wave 2
+
+**Holes.** `check_holes.py --family materials` went from 307 cut-made and 185 cut-used to 0.
+- Most were false positives. The default `tfmg:*` cut glob matched kept TFMG items, and the checker doesn't apply the
+  ledger's later-rows-win rule. The generator now expands each cut glob that later rows override into the ids it still
+  wins.
+- The real holes were fixed:
+  - TFMG's 6 `createbigcannons:melting` recipes are disabled. They have a mod_loaded condition, which the first-pass
+    generator skipped.
+  - `tfmg:crafting/materials/concrete_hose` is disabled.
+  - TFMG's 4 lead and nickel ore crushing recipes no longer give `create:experience_nugget` (R7).
+
+**R9 tags.** Nature's recipes follow these exact names.
+- `c:ingots/scorchsteel` and `c:ingots/bellbronze` hold the Frontier ingots.
+- The other three hold the planned Core id (`required: false`) plus one stand-in. Each stand-in is a `hook` row
+  (`mechanic:<name>_standin`). Remove the stand-in when Core registers the item.
+
+| Tag | Planned id | Stand-in | Act |
+| --- | --- | --- | --- |
+| `c:dusts/resonium`, `c:gems/resonium` | `exile_core:resonium_salts` | `minecraft:amethyst_shard` | 3 |
+| `c:gems/starglass` | `exile_core:starglass` | `minecraft:glass` | 1 |
+| `c:gems/shardglass` | `exile_core:shardglass` | `minecraft:tinted_glass` | 2 |
+
+**Interim tin (R9).** This is hook 6. All new recipes are in the `chemlib` namespace.
+
+**Requests done in wave 2:**
+- `c:asphalt` (Diesel's asphalt block, for create-power).
+- `c:flours/nut` (Garnished's nut flour, for food).
+- One salt: `c:salt` (Garnished's salt compound) is substituted into `c:dusts/salt`, so ChemLib NaCl is the one salt.
+  There is a new Act 1 source, `chemlib:mixing/salt_from_water` (heated mixer). Water is infinite, so this salt
+  source is infinite from Act 1, an exception to "nothing infinite before Act 7".
+- Lye from ash: `chemlib:mixing/lye_from_ash` (2 `c:dusts/ash` + 250 mB water gives KOH, Act 1), for quark.
+- Create crush steps for ilmenite and spodumene (Act 8): `chemlib:crushing/ilmenite` and `chemlib:crushing/spodumene`.
+  A new tag, `c:dusts/ilmenite`, holds Celestech's ilmenite dust; Celestech's own arc furnace needs it.
+- Canonical forms for late-tech's metals: invar, titanium alloy, solar alloy and iridium alloy are Celestech's only.
+  Titanium and lithium are ChemLib's (canonical table).
+- Sky steel and sky bronze stay MEGA's own Act 8 alloys (storage).
+
+**Declined:**
+- Create's `crushed_raw_*` washing recipes (create-core's request) are in the `create` namespace. AU already rewrites
+  their outputs to the canonical nugget, so nothing is needed there.
+- Brass 2:1 mixing is in the `create` namespace too, so it is create-core's.
+- One plant oil is food's and create-power's call. Neither of the oils is in a materials namespace.
+- Corundum gets no row: nothing in the pack uses alumina.
+
+**Generator:** `tools/progression/generators/materials/gen.py` (ledger and recipes) and `tags.py` (c: tags). The AU
+config files were written once by hand from the installed defaults.
 
 ## Unverified
 

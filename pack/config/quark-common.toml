@@ -28,6 +28,16 @@
 	# Quark's stone lamps duplicate Supplementaries' lamp set (stone, deepslate, blackstone, end stone): one lamp family.
 	"Celebratory Lamps" = false
 
+	[building.compressed_blocks]
+		# Farmer's Delight's carrot, potato and beetroot crates are the ones (food family); Quark keeps only the crates FD lacks.
+		"Enable Potato Crate" = false
+		"Enable Carrot Crate" = false
+		"Enable Beetroot Crate" = false
+
+	[building.industrial_palette]
+		# One iron ladder: Twilight Forest's (iron bars and nuggets, Act 1).
+		"Enable Iron Ladder" = false
+
 	[building.gold_bars]
 		# Fortress loot and looks belong to the bosses family (YUNG's Better Fortresses); no free gold in the walls.
 		"Generate In Nether Fortress" = false

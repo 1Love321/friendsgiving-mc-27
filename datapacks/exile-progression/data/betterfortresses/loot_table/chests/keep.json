@@ -74,7 +74,7 @@
         },
         {
           "type": "minecraft:item",
-          "name": "minecraft:netherite_scrap",
+          "name": "minecraft:obsidian",
           "weight": 10,
           "functions": [
             {
@@ -89,7 +89,7 @@
         },
         {
           "type": "minecraft:tag",
-          "name": "c:ingots/steel",
+          "name": "c:rods/blaze",
           "expand": true,
           "weight": 7,
           "functions": [
@@ -105,7 +105,7 @@
         },
         {
           "type": "minecraft:tag",
-          "name": "c:nuggets/cobalt",
+          "name": "c:nuggets/steel",
           "expand": true,
           "weight": 4,
           "functions": [
@@ -121,100 +121,6 @@
         },
         {
           "type": "minecraft:tag",
-          "name": "c:ingots/cobalt",
-          "expand": true,
-          "weight": 20,
-          "functions": [
-            {
-              "function": "minecraft:set_count",
-              "count": {
-                "type": "minecraft:uniform",
-                "min": 1,
-                "max": 2
-              }
-            }
-          ]
-        },
-        {
-          "type": "minecraft:item",
-          "name": "minecraft:netherite_scrap",
-          "weight": 20,
-          "functions": [
-            {
-              "function": "minecraft:set_count",
-              "count": {
-                "type": "minecraft:uniform",
-                "min": 1,
-                "max": 2
-              }
-            }
-          ]
-        },
-        {
-          "type": "minecraft:tag",
-          "name": "c:ingots/steel",
-          "expand": true,
-          "weight": 10,
-          "functions": [
-            {
-              "function": "minecraft:set_count",
-              "count": {
-                "type": "minecraft:uniform",
-                "min": 1,
-                "max": 2
-              }
-            }
-          ]
-        },
-        {
-          "type": "minecraft:tag",
-          "name": "c:nuggets/cobalt",
-          "expand": true,
-          "weight": 10,
-          "functions": [
-            {
-              "function": "minecraft:set_count",
-              "count": {
-                "type": "minecraft:uniform",
-                "min": 1,
-                "max": 2
-              }
-            }
-          ]
-        },
-        {
-          "type": "minecraft:tag",
-          "name": "c:ingots/cobalt",
-          "expand": true,
-          "weight": 5,
-          "functions": [
-            {
-              "function": "minecraft:set_count",
-              "count": {
-                "type": "minecraft:uniform",
-                "min": 1,
-                "max": 2
-              }
-            }
-          ]
-        },
-        {
-          "type": "minecraft:item",
-          "name": "minecraft:netherite_scrap",
-          "weight": 5,
-          "functions": [
-            {
-              "function": "minecraft:set_count",
-              "count": {
-                "type": "minecraft:uniform",
-                "min": 1,
-                "max": 2
-              }
-            }
-          ]
-        },
-        {
-          "type": "minecraft:tag",
           "name": "c:ingots/steel",
           "expand": true,
           "weight": 20,
@@ -230,9 +136,8 @@
           ]
         },
         {
-          "type": "minecraft:tag",
-          "name": "c:nuggets/cobalt",
-          "expand": true,
+          "type": "minecraft:item",
+          "name": "minecraft:obsidian",
           "weight": 20,
           "functions": [
             {
@@ -247,7 +152,7 @@
         },
         {
           "type": "minecraft:tag",
-          "name": "c:ingots/cobalt",
+          "name": "c:rods/blaze",
           "expand": true,
           "weight": 10,
           "functions": [
@@ -262,8 +167,9 @@
           ]
         },
         {
-          "type": "minecraft:item",
-          "name": "minecraft:netherite_scrap",
+          "type": "minecraft:tag",
+          "name": "c:nuggets/steel",
+          "expand": true,
           "weight": 10,
           "functions": [
             {
@@ -293,9 +199,8 @@
           ]
         },
         {
-          "type": "minecraft:tag",
-          "name": "c:nuggets/cobalt",
-          "expand": true,
+          "type": "minecraft:item",
+          "name": "minecraft:obsidian",
           "weight": 5,
           "functions": [
             {
@@ -310,7 +215,7 @@
         },
         {
           "type": "minecraft:tag",
-          "name": "c:ingots/cobalt",
+          "name": "c:rods/blaze",
           "expand": true,
           "weight": 20,
           "functions": [
@@ -325,8 +230,9 @@
           ]
         },
         {
-          "type": "minecraft:item",
-          "name": "minecraft:netherite_scrap",
+          "type": "minecraft:tag",
+          "name": "c:nuggets/steel",
+          "expand": true,
           "weight": 20,
           "functions": [
             {
@@ -356,9 +262,8 @@
           ]
         },
         {
-          "type": "minecraft:tag",
-          "name": "c:nuggets/cobalt",
-          "expand": true,
+          "type": "minecraft:item",
+          "name": "minecraft:obsidian",
           "weight": 10,
           "functions": [
             {
@@ -373,7 +278,7 @@
         },
         {
           "type": "minecraft:tag",
-          "name": "c:ingots/cobalt",
+          "name": "c:rods/blaze",
           "expand": true,
           "weight": 5,
           "functions": [
@@ -388,8 +293,9 @@
           ]
         },
         {
-          "type": "minecraft:item",
-          "name": "minecraft:netherite_scrap",
+          "type": "minecraft:tag",
+          "name": "c:nuggets/steel",
+          "expand": true,
           "weight": 5,
           "functions": [
             {
@@ -419,9 +325,8 @@
           ]
         },
         {
-          "type": "minecraft:tag",
-          "name": "c:nuggets/cobalt",
-          "expand": true,
+          "type": "minecraft:item",
+          "name": "minecraft:obsidian",
           "weight": 20,
           "functions": [
             {
@@ -436,7 +341,7 @@
         },
         {
           "type": "minecraft:tag",
-          "name": "c:ingots/cobalt",
+          "name": "c:rods/blaze",
           "expand": true,
           "weight": 10,
           "functions": [
@@ -451,8 +356,9 @@
           ]
         },
         {
-          "type": "minecraft:item",
-          "name": "minecraft:netherite_scrap",
+          "type": "minecraft:tag",
+          "name": "c:nuggets/steel",
+          "expand": true,
           "weight": 10,
           "functions": [
             {
@@ -482,9 +388,8 @@
           ]
         },
         {
-          "type": "minecraft:tag",
-          "name": "c:nuggets/cobalt",
-          "expand": true,
+          "type": "minecraft:item",
+          "name": "minecraft:obsidian",
           "weight": 5,
           "functions": [
             {
@@ -499,7 +404,7 @@
         },
         {
           "type": "minecraft:tag",
-          "name": "c:ingots/cobalt",
+          "name": "c:rods/blaze",
           "expand": true,
           "weight": 20,
           "functions": [
@@ -514,8 +419,9 @@
           ]
         },
         {
-          "type": "minecraft:item",
-          "name": "minecraft:netherite_scrap",
+          "type": "minecraft:tag",
+          "name": "c:nuggets/steel",
+          "expand": true,
           "weight": 20,
           "functions": [
             {
@@ -545,8 +451,86 @@
           ]
         },
         {
+          "type": "minecraft:item",
+          "name": "minecraft:obsidian",
+          "weight": 10,
+          "functions": [
+            {
+              "function": "minecraft:set_count",
+              "count": {
+                "type": "minecraft:uniform",
+                "min": 1,
+                "max": 2
+              }
+            }
+          ]
+        },
+        {
           "type": "minecraft:tag",
-          "name": "c:nuggets/cobalt",
+          "name": "c:rods/blaze",
+          "expand": true,
+          "weight": 5,
+          "functions": [
+            {
+              "function": "minecraft:set_count",
+              "count": {
+                "type": "minecraft:uniform",
+                "min": 1,
+                "max": 2
+              }
+            }
+          ]
+        },
+        {
+          "type": "minecraft:tag",
+          "name": "c:nuggets/steel",
+          "expand": true,
+          "weight": 5,
+          "functions": [
+            {
+              "function": "minecraft:set_count",
+              "count": {
+                "type": "minecraft:uniform",
+                "min": 1,
+                "max": 2
+              }
+            }
+          ]
+        },
+        {
+          "type": "minecraft:tag",
+          "name": "c:ingots/steel",
+          "expand": true,
+          "weight": 20,
+          "functions": [
+            {
+              "function": "minecraft:set_count",
+              "count": {
+                "type": "minecraft:uniform",
+                "min": 1,
+                "max": 2
+              }
+            }
+          ]
+        },
+        {
+          "type": "minecraft:item",
+          "name": "minecraft:obsidian",
+          "weight": 20,
+          "functions": [
+            {
+              "function": "minecraft:set_count",
+              "count": {
+                "type": "minecraft:uniform",
+                "min": 1,
+                "max": 2
+              }
+            }
+          ]
+        },
+        {
+          "type": "minecraft:tag",
+          "name": "c:rods/blaze",
           "expand": true,
           "weight": 10,
           "functions": [
@@ -562,7 +546,23 @@
         },
         {
           "type": "minecraft:tag",
-          "name": "c:ingots/cobalt",
+          "name": "c:nuggets/steel",
+          "expand": true,
+          "weight": 10,
+          "functions": [
+            {
+              "function": "minecraft:set_count",
+              "count": {
+                "type": "minecraft:uniform",
+                "min": 1,
+                "max": 2
+              }
+            }
+          ]
+        },
+        {
+          "type": "minecraft:tag",
+          "name": "c:ingots/steel",
           "expand": true,
           "weight": 5,
           "functions": [
@@ -578,7 +578,7 @@
         },
         {
           "type": "minecraft:item",
-          "name": "minecraft:netherite_scrap",
+          "name": "minecraft:obsidian",
           "weight": 5,
           "functions": [
             {

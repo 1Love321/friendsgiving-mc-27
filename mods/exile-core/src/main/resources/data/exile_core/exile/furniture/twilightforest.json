@@ -231,7 +231,7 @@
   "category": "lamp",
   "value": 3,
   "room": "any",
-  "act": 7
+  "act": 5
  },
  "twilightforest:firefly_jar": {
   "category": "lamp",

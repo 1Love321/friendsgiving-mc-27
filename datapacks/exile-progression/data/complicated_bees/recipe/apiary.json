@@ -1,4 +1,10 @@
 {
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:tag_empty",
+      "tag": "c:gems/shardglass"
+    }
+  ],
   "type": "minecraft:crafting_shaped",
   "category": "misc",
   "pattern": [
@@ -10,14 +16,14 @@
     "P": {
       "tag": "minecraft:planks"
     },
-    "G": {
-      "tag": "c:glass_panes"
-    },
     "I": {
       "tag": "c:ingots/silver"
     },
     "C": {
       "tag": "complicated_bees:comb"
+    },
+    "G": {
+      "tag": "c:glass_panes"
     }
   },
   "result": {

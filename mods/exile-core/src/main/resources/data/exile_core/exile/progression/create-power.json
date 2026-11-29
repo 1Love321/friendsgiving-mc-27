@@ -2329,8 +2329,8 @@
     },
     {
       "id": "createaddition:straw",
-      "act": -1,
-      "change": "cut"
+      "act": 1,
+      "change": "merge"
     },
     {
       "id": "createaddition:tesla_coil",
@@ -2416,18 +2416,27 @@
     },
     {
       "id": "createdieselgenerators:asphalt_block",
-      "act": -1,
-      "change": "cut"
+      "act": 7,
+      "change": "recipe",
+      "skill": "construction",
+      "level": 46,
+      "station": "exile:workbench"
     },
     {
       "id": "createdieselgenerators:asphalt_slab",
-      "act": -1,
-      "change": "cut"
+      "act": 7,
+      "change": "recipe",
+      "skill": "construction",
+      "level": 46,
+      "station": "exile:workbench"
     },
     {
       "id": "createdieselgenerators:asphalt_stairs",
-      "act": -1,
-      "change": "cut"
+      "act": 7,
+      "change": "recipe",
+      "skill": "construction",
+      "level": 46,
+      "station": "exile:workbench"
     },
     {
       "id": "createdieselgenerators:basin_lid",
@@ -2681,13 +2690,13 @@
     },
     {
       "id": "createdieselgenerators:gasoline",
-      "act": 7,
-      "change": "merge"
+      "act": -1,
+      "change": "cut"
     },
     {
       "id": "createdieselgenerators:gasoline_bucket",
-      "act": 7,
-      "change": "merge"
+      "act": -1,
+      "change": "cut"
     },
     {
       "id": "createdieselgenerators:gray_cement",

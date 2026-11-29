@@ -112,11 +112,12 @@ def main(argv):
 
     # cut items from the ledger
     rows, _ = build.read_rows()
-    cut = {}
+    # later rows win for the same id, as in build.py (a precise keep row after a cut glob keeps the id)
+    last = {}
     for r in rows:
-        if r["change"] == "cut":
-            for i in build.expand(r["item"], idx):
-                cut[i] = r["_family"]
+        for i in build.expand(r["item"], idx):
+            last[i] = r
+    cut = {i: r["_family"] for i, r in last.items() if r["change"] == "cut"}
     nsfam = {ns: f for f, nss in build.families_from_readme().items() for ns in nss}
 
     problems = defaultdict(list)

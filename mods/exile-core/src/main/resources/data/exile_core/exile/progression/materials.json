@@ -4635,29 +4635,29 @@
     },
     {
       "id": "chemlib:titanium",
-      "act": 9,
+      "act": 8,
       "change": "keep",
       "skill": "arcana",
       "level": 65
     },
     {
       "id": "chemlib:titanium_dust",
-      "act": 9,
+      "act": 8,
       "change": "keep"
     },
     {
       "id": "chemlib:titanium_ingot",
-      "act": 9,
+      "act": 8,
       "change": "keep"
     },
     {
       "id": "chemlib:titanium_metal_block",
-      "act": 9,
+      "act": 8,
       "change": "keep"
     },
     {
       "id": "chemlib:titanium_nugget",
-      "act": 9,
+      "act": 8,
       "change": "keep"
     },
     {
@@ -4667,7 +4667,7 @@
     },
     {
       "id": "chemlib:titanium_plate",
-      "act": 9,
+      "act": 8,
       "change": "keep"
     },
     {

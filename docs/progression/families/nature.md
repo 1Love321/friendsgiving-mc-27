@@ -1,6 +1,6 @@
 # Nature family: Dynamic Trees, DT Plus, DT Quark, DT Terralith, Complicated Bees, Serene Seasons
 
-Audit of 29 Nov 2026. Ledger: `ledger/nature.csv` (161 rows; every item and block of the six namespaces covered,
+Audit of 29 Nov 2026, wave 2 the same day. Ledger: `ledger/nature.csv` (163 rows; every item and block of the six namespaces covered,
 `build.py --check --coverage nature` clean). Sources: the content index for the six jars, the installed default
 configs, design.md "Climate, soil and living things" and "Bees and genetics", the flora tab, docs/wiring.md.
 
@@ -85,23 +85,43 @@ sets for the woods below. **Gaps (no species exists):**
 
 ## Hooks needed (each can become an issue)
 
-1. **Breeder's Loupe replaces the analyzer and autolyzer.** What: an Act 1 loupe that shows showing genes on the tooltip
-   (carried at Farming 30, true-bred at 60), no honey cost. Why: design "you can see the genes". Where: the Complicated
-   Bees fork / Exile Core, #54. Done when the analyzer, autolyzer and their fuel tag are cut and the loupe is the only
-   way to read genes.
-2. **Ledger Breeding page replaces the microscope and Apid Library.** Odds per gene before breeding, mutations learned
-   once both parents are seen, silhouettes, the pity floor. #54. Done when both blocks are cut.
-3. **Royal Comb gates the apiary.** The apiary recipe takes the Royal Comb from the Thrummother (Exile Frontier, Waxen
-   Hollow) instead of silver. Done when the recipe in `data/complicated_bees/recipe/apiary.json` uses it.
-4. **Meter folds into the Ledger's climate readout** (Exile Core climate, #21). Done when the meter is cut.
-5. **Rooty soil reads Core's soil.** Dynamic tree growth and seeding drain and need the same N-P-K as farmland; then
-   `diseaseChance` can stand for depleted soil. #21.
-6. **Dendro potions become cauldron brews** (Alchemy bench, Act 2): the tree verbs (grow, shrink, make mega, change
-   species, stop growth, strip) as tree tonics on the cauldron map; then the brewing-stand recipes go. Exile Core
-   alchemy.
-7. **One genome and the gene lab** (#54): bee genetics in exile-rules, Farming XP for first breeds and true-bred lines
-   (the explorer effect's XP goes to Farming), each apiary upgrade checked to be a verb, the tribute and resurrection
-   effects checked to make no gear or ore; the Oritech gene lab at Act 7.
+1. **Breeder's Loupe replaces the analyzer and autolyzer**
+   What: an Act 1 loupe that shows an organism's showing genes on its tooltip (carried alleles at Farming 30, true-bred
+   at 60), with no honey cost. Why: design "you can see the genes". Where: the Complicated Bees fork and Exile Core
+   (#54). Done when the analyzer, autolyzer and `#complicated_bees:analyzer_fuel` are cut and the loupe is the only way
+   to read genes.
+2. **Ledger Breeding page replaces the microscope and Apid Library**
+   What: per-gene odds before breeding, mutations learned once both parents are seen, silhouettes, the pity floor.
+   Why: design "you see the odds", "mutations are learned". Where: Exile Core Ledger (#54, #38). Done when both blocks
+   are cut.
+3. **Royal Comb gates the apiary**
+   What: the apiary recipe takes the Royal Comb from the Thrummother (Exile Frontier, Waxen Hollow). Why: design Act 2
+   row. Where: `data/complicated_bees/recipe/apiary*.json` (generator `tools/progression/generators/nature/`). Done when
+   the recipe uses the comb and the silver stand-in is gone.
+4. **Meter folds into the Ledger's climate readout**
+   What: the Ledger shows temperature and humidity where you stand. Why: one climate source. Where: Exile Core climate
+   (#21). Done when `complicated_bees:meter` is cut.
+5. **Rooty soil reads Core's soil**
+   What: dynamic tree growth and seeding drain and need the same N-P-K as farmland; `diseaseChance` then stands for
+   depleted soil. Why: one soil system. Where: Exile Core soil (#21) and `dynamictrees-server.toml`. Done when a tree on
+   spent soil grows slower.
+6. **Dendro potions become cauldron brews**
+   What: the tree verbs (grow, shrink, mega, change species, stop growth, strip) as tree tonics on the cauldron map.
+   Why: one brewing method. Where: Exile Core alchemy. Done when the brewing-stand dendro recipes are gone.
+7. **One genome and the gene lab**
+   What: bee genetics in exile-rules; Farming XP for first breeds and true-bred lines (the explorer effect's XP goes to
+   Farming); each apiary upgrade checked to be a verb; tribute and resurrection effects checked to make no gear or ore;
+   the Oritech gene lab at Act 7. Where: #54, Complicated Bees fork, Oritech fork. Done when two species cross with
+   Ledger odds the tests verify.
+8. **Vanilla bees join the one genome**
+   What: vanilla bees become Complicated Bees' common wild species; the crafted beehive is the Act 1 skep until the fork
+   adds one. Why: design "vanilla bees become the common wild species". Where: the fork (#54). Done when a vanilla
+   bee yields a princess and drone with genes.
+9. **Dynamic Trees species for the woods that have none**
+   What: species for redwood (design call 1), Garnished's nut trees and sepia, Tinkers' slime trees and Twilight
+   Forest's woods, or a recorded exception each. Why: logical completion (every wood gets a species). Where: a small
+   Dynamic Trees addon in our mods (species, families and their branch blocks are registered at start-up from mod
+   resources, not from a data pack). Done when every `#minecraft:logs` wood has a species or an exception.
 
 ## Requests to other families
 
@@ -122,6 +142,29 @@ sets for the woods below. **Gaps (no species exists):**
 - **bosses/world generation:** Dynamic Trees overrides the vanilla village tree pools; the Commons village pools should
   plant dynamic trees too. Run an Exile Lens tour over forests and jungles to check the new ground-nest density.
 - **twilight, gear (Tinkers), food (Garnished):** Dynamic Trees species for their woods, or a recorded exception.
+
+## Wave 2
+
+- **R9 applied.** The apiary's window is `#c:gems/shardglass` and the mutator's catalyst seat `#c:dusts/resonium`.
+  Neither tag has an item yet, so each recipe is two files with exactly one active: `apiary.json` and
+  `mellarium_mutator.json` (the stand-ins, glass panes and amethyst bronze) load only while the tag is empty;
+  `apiary_r9.json` and `mellarium_mutator_r9.json` load once materials' tag has an item. Nothing goes uncraftable.
+- **Requests done:** `#c:foods/banana`, `blackberry`, `raspberry`, `blueberry` and `strawberry` (Oritech banana,
+  Twilight berries, Create Stats fruit) so Create Cafe's teas for those fruits turn on. These are `c:` food tags outside
+  my namespaces; written because food asked nature and no family owns `c:foods/*` (materials owns material tags). Only
+  singular names: Cafe's plural-tag recipes duplicate the singular ones.
+- **Vanilla bees (asked by vanilla):** they stay, as the Act 0-1 wild honey source (honeycomb, honey bottles) and the
+  crafted beehive as the Act 1 skep; hook 8 folds them into the one genome. The vanilla family keeps their rows.
+- **Dead emerald comb and emeradic mutation (asked by vanilla):** the mutation is removed; emerald combs can't be made
+  and would press to wax and honey only. Nothing left to do.
+- **Gear's answers taken:** the scoop stays a utility; branches are in `#minecraft:logs` and excluded from Ultimine;
+  gear adds the bee-proof modifier.
+- **Declined: Dynamic Trees species for Garnished's nut trees** as data. Species, families and branch blocks register
+  at start-up from mod resources, so it needs an addon mod: hook 9.
+- **Quark's note** (dtquark places blossom and ancient trees and glow shrooms; the Glimmering Weald stays on): matches
+  the ledger.
+- `check_holes.py --family nature`: 0. The first-pass `minecraft:gyrofuge_panel` leak is closed (vanilla removed it).
+- Generators saved in `tools/progression/generators/nature/` (`nature_ledger.py`, `nature_datapack.py`).
 
 ## Design calls
 

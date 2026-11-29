@@ -1,7 +1,7 @@
 # Family: quark (Quark with Zeta, Supplementaries, Amendments)
 
 Audited 29 Nov 2026 against Quark 4.1-489, Zeta 1.1-41, Supplementaries 1.21.1-4.1.4 and Amendments 1.21-2.3.1.
-Ledger: `ledger/quark.csv`, 405 rows; coverage 1052/1052 Quark, 392/392 Supplementaries, 52/52 Amendments ids.
+Ledger: `ledger/quark.csv`, 414 rows; coverage 1052/1052 Quark, 392/392 Supplementaries, 52/52 Amendments ids.
 
 ## What was checked
 
@@ -77,24 +77,41 @@ potion mixing (alchemy); Simple Harvest (RightClickHarvest).
 
 ## Hooks (each ready to become an issue)
 
-1. **Quark redstone blocks wait for wiring.** What: ender watcher, redstone randomizer, obsidian plate, iron and gold
-   buttons, gravisand, weather sensor stay enabled. Why: wiring replaces redstone, but it isn't built (#22). Where:
-   `quark-common.toml [automation]`, ledger hook rows. Done when: wiring lands and each is either cut by config or
-   rebuilt as a wiring part (the randomizer is a good model for a random gate).
-2. **World generation places Quark's stones and corundum.** What: jasper (arid ring), shale (cold ring, fits slate
-   villages), permafrost (cold peaks), corundum (crystal caves, if anywhere) and create:limestone (Act 1 quicklime
-   source). Why: Quark's own generation is off, so these blocks exist but nothing places them; Create's striated layers
-   (which held create:limestone) are off in exile-ores. Where: `datapacks/exile-world` or exile-ores, the rings (#106).
-   Done when: each is placed (or explicitly cut) and the tour shows it.
-3. **Quark bookshelves count as bookshelves.** What: add `quark:*_bookshelf` to `#c:bookshelves` (materials owns `c:`)
-   and `#minecraft:enchantment_power_provider` (vanilla family). Why: congruency with vanilla bookshelves; room scoring
-   already lists them in `furniture/quark.json`. Done when: the tags hold them.
+1. **Quark redstone blocks: cut or rebuild when wiring lands**
+   - What: ender watcher, redstone randomizer, obsidian plate, iron and gold buttons, gravisand, weather sensor stay enabled.
+   - Why: wiring replaces redstone, but it isn't built (#22).
+   - Where: `pack/config/quark-common.toml [automation]`; ledger hook rows in `ledger/quark.csv`.
+   - Done when: wiring lands and each is cut by config or rebuilt as a wiring part (the randomizer is a good model for a random gate).
+2. **World generation: place Quark's stones, corundum and Create limestone**
+   - What: jasper (arid ring), shale (cold ring, fits slate villages), permafrost (cold peaks), corundum (crystal caves, if
+     anywhere) and `create:limestone` (Act 1 quicklime source).
+   - Why: Quark's own generation is off, so these blocks exist but nothing places them; Create's striated layers (which held
+     `create:limestone`) are off in exile-ores.
+   - Where: `datapacks/exile-world` or `datapacks/exile-ores`, the act rings (#106).
+   - Done when: each is placed (or explicitly cut) and the Exile Lens tour shows it.
+
+(The first pass's third hook, bookshelf tags, is closed: materials put `quark:*_bookshelf` in `#c:bookshelves`, which
+reaches `#minecraft:enchantment_power_provider` through Quark's own tag.)
+
+## Wave 2
+
+- Holes: `check_holes.py --family quark` is at zero. Disabled `quark:tweaks/crafting/utility/misc/dispenser_bow` (vanilla
+  bow), `quark:oddities/crafting/tiny_potato_no_heart` (diamond or emerald; the heart recipe stays),
+  `supplementaries:speaker_block` (emerald; block cut), both blast-trim recipes, and Quark's potato, carrot and beetroot
+  crate recipes (compress and uncompress).
+- Food: Quark's potato, carrot and beetroot crates are off by config (`[building.compressed_blocks]`); Farmer's Delight's
+  are the ones. Quark keeps the apple, golden apple, golden carrot crates and the sacks FD lacks.
+- Food's "keep FD's rope": declined per ruling R4. Supplementaries' rope stays the one rope; food merges FD's.
+- Twilight: one iron ladder, Twilight's (iron bars and nuggets, Act 1). Quark's is off (`Enable Iron Ladder` false).
+- Materials: lye from wood ash is now `supplementaries:lye_from_ash` (four `#c:dusts/ash` and water give two
+  `chemlib:potassium_hydroxide_dust`, alchemy bench, Act 1). It is one-way and feeds the soap recipe.
+- Gear: Tinkers' Throwing ability carries the pickarang; arrows and the quiver stay as ammo and carry, as I'd assumed.
+- Generator: `tools/progression/generators/quark/` (`ledger.py`, `datapack.py`, `core.py`, and the id lists they read).
 
 ## Requests to other families
 
-- **materials**: lye (`#c:dusts/potassium_hydroxide`) from wood ash (`#c:dusts/ash`, which Supplementaries drops from
-  burnt wood and burning mobs) at Act 1, one way; add `create:limestone` to `#c:stones` (Quark's limestone was the only
-  one tagged); corundum (Al2O3) as a gem row if wanted; `quark:*_bookshelf` into `#c:bookshelves`.
+- **materials**: (wave 2) lye from ash is done here (`supplementaries:lye_from_ash`); `create:limestone` in `#c:stones` and the
+  bookshelf tags are done by materials. Open: corundum (Al2O3) as a gem row if wanted.
 - **vanilla**: Quark bookshelves into `#minecraft:enchantment_power_provider`; the variant furnaces follow the vanilla
   furnace's gate; vanilla elytra and horse armor cut (Quark's elytra tweaks are off already).
 - **food**: one rope: hide `farmersdelight:rope` in favour of `supplementaries:rope` (both are `#c:ropes`; tomato vines

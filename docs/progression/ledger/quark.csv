@@ -202,6 +202,12 @@ quark,quark:forgotten_hat,Forgotten hat,item,-,Cut: gear rule (a helmet),,,,cut,
 quark,quark:dragon_scale,Dragon scale,item,-,Cut,,,,cut,config,Exile Tinkers wings (flight); Tinkers repair,
 quark,quark:egg_parrot_*,Parrot eggs,item,-,Cut,,,,cut,config,vanilla parrot taming; Core fauna rules,
 quark,quark:toretoise_spawn_egg,Toretoise spawn egg,item,-,Cut with the toretoise,,,,cut,config,datapacks/exile-ores,
+quark,quark:potato_crate,Quark potato crate,block,-,Cut: one crate per crop,,,,cut,config,farmersdelight:potato_crate,Food family keeps Farmer's Delight's vanilla crop crates
+quark,quark:carrot_crate,Quark carrot crate,block,-,Cut: one crate per crop,,,,cut,config,farmersdelight:carrot_crate,
+quark,quark:beetroot_crate,Quark beetroot crate,block,-,Cut: one crate per crop,,,,cut,config,farmersdelight:beetroot_crate,
+quark,quark:iron_ladder,Quark iron ladder,block,-,Cut: one iron ladder,,,,cut,config,twilightforest:iron_ladder,Twilight's is made in the overworld from iron bars and nuggets (Act 1)
+quark,recipe:quark:tweaks/crafting/utility/misc/dispenser_bow,Dispenser from a bow,recipe,-,Removed: uses a vanilla bow,,,,cut,datapack,the vanilla dispenser recipe,
+quark,recipe:quark:oddities/crafting/tiny_potato_no_heart,Tiny potato from diamond or emerald,recipe,-,Removed: emeralds and Act 6 diamonds,,,,cut,datapack,recipe:quark:oddities/crafting/tiny_potato_heart,
 quark,mob:quark:crab,Crab,mob,0,Beaches,,,,keep,none,,Fauna: drops crab legs (food) and shells. Bestiary entry owed (#18)
 quark,mob:quark:shiba,Shiba,mob,0,Mountains; tamed with bones,,,,keep,none,,Pet: fetches items
 quark,mob:quark:stoneling,Stoneling,mob,1,Caves below y 0,,,,loot,datapack,,"Carry loot: no diamonds, emeralds (copper coins instead), lapis, gold, golden apples or horse armor. No pathfinder quill drop"
@@ -331,6 +337,9 @@ supplementaries,supplementaries:flute,Flute,item,0,Bamboo,exile:carpentry_bench,
 supplementaries,supplementaries:bubble_*,Bubble blower,item,1,Iron and soap,exile:workbench,,,keep,none,,Temporary bubble blocks: a building aid
 supplementaries,supplementaries:soap,Soap (the one soap),item,1,"Lye (Act 1), fat and water at the alchemy bench",exile:alchemy_bench,alchemy,5,recipe,datapack,,"Recipe: water, two lye (#c:dusts/potassium_hydroxide) and pork fat (#c:foods/raw_pork). One way: lye makes soap, nothing makes lye from soap. Cleans dyed blocks, maps and dirty glass; hygiene (#16, #21)"
 supplementaries,supplementaries:soap_*,Soap block and soapy water,block,1,Soap,exile:alchemy_bench,alchemy,5,keep,none,,
+supplementaries,recipe:supplementaries:lye_from_ash,Lye from wood ash,recipe,1,Four wood ash and water at the alchemy bench,exile:alchemy_bench,alchemy,5,recipe,datapack,,"Materials request: leaching ash gives lye (chemlib:potassium_hydroxide_dust x2). One way: soap never goes back to lye, lye never back to ash"
+supplementaries,recipe:supplementaries:speaker_block,Speaker block recipe,recipe,-,Removed: emerald; the block is cut,,,,cut,datapack,wiring (#22),
+supplementaries,recipe:supplementaries:blast_armor_trim_*,Blast trim recipes,recipe,-,Removed with the cut trim template,,,,cut,datapack,tconstruct armor,
 supplementaries,supplementaries:candy,Candy,item,0,"Sugar, honey and paper",exile:kitchen,cooking,1,keep,none,,Food row in foods/supplementaries.json
 supplementaries,supplementaries:pancake,Pancake,block,0,"Wheat, milk, egg and sugar",exile:kitchen,cooking,1,keep,none,,Food row in foods/supplementaries.json
 supplementaries,supplementaries:sugar_cube,Sugar cube,block,0,Sugar,exile:kitchen,cooking,1,keep,none,,Horse treat

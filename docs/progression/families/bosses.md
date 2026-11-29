@@ -4,7 +4,7 @@ Mods: L_Ender's Cataclysm 3.33 (`cataclysm`), Mowzie's Mobs 1.8.2 (`mowziesmobs`
 Nullscape 1.2.14, Terralith 2.6.2, Tectonic 3.0.28, Lithostitched 1.8.1, the YUNG's set (Better Dungeons, Mineshafts,
 Strongholds, Desert Temples, Jungle Temples, Ocean Monuments, Witch Huts, Nether Fortresses, End Island, Bridges, Extras),
 Create: Let The Adventure Begin 4.1.1 (`create_ltab`), Lootr 1.11.38, Immersive Portals 6.0.7. Ledger:
-`docs/progression/ledger/bosses.csv` (357 rows; every Cataclysm, Mowzie's, Lootr, Immersive Portals, Incendium and LTAB
+`docs/progression/ledger/bosses.csv` (359 rows; every Cataclysm, Mowzie's, Lootr, Immersive Portals, Incendium and LTAB
 id covered, `build.py --check --coverage bosses` clean).
 
 ## What was checked
@@ -31,7 +31,10 @@ needs act N-1's material, and its core is what act N's tech (or the next boss's 
 | 4 (28-36) | Ferrous Wroughtnaut (mini) | Wrought Chamber under the Frontier and Hardlands rings | enter the chamber | steel, iron blocks, silver coins; core is a hook |
 | 5 (36-45) | Netherite Monstrosity | Soul Black Smith, Nether | Eye of Monstrous (needs Scorchsteel, the Keeper's metal) | Monstrous Horn, Lava Power Cell, netherite scrap: the Act 5 Nether alloys |
 | 5 | Ancient Remnant | Cursed Pyramid, Hardlands deserts | Eye of Desert (steel) | Sandstorm in a Bottle (accessory), cobalt |
-| 5 | Maledictus | Frosted Prison, Hardlands snow | Eye of Curse (steel), Cursed Tombstone | Cursium: Tinkers material |
+| 5 | Maledictus | Frosted Prison, Hardlands snow | Eye of Curse (steel), Cursed Tombstone | Cursium: gear's Cursed modifier |
+| 5 | The Dead King (Iron's Spells) | Catacombs | the phylactery | necrotic bone (Tinkers material); core and trophy part are hooks |
+| 5 | Echo of Tyros (Iron's Spells) | the Citadel, Nether | the Cinderous Soulcaller | blazing bone (Tinkers material), pyrium trophy metal, cinder essence |
+| 5 | Elder Guardian (vanilla) | ocean monuments | none | the vanilla family's drops; monuments are an Act 5 structure here |
 | 5 | Frostmaw | Hardlands open snow | wake it | cobalt, blue ice, disc; core is a hook |
 | 5 | Umvuthi, the Sunbird | Umvuthana Grove, Hardlands savannas | enter the grove; Sun's Blessing for 7 gold coins | gold, cobalt; core is a hook |
 | 5 | Tongbi, the Sculptor | Monastery, Hardlands peaks | a Bluff Rod, then the climb | cobalt, amethyst; core is a hook |
@@ -39,7 +42,7 @@ needs act N-1's material, and its core is what act N's tech (or the next boss's 
 | 6 (45-55) | Ignis | Burning Arena, Nether | Eye of Flame; Burning Ashes on the Altar of Fire | Ignitium: the Wither altar's summon (request), Tinkers material |
 | 6 | Scylla | Acropolis, warm ocean | Eye of Storm (cobalt) | Essence of the Storm: Stormcall modifier or lightning focus |
 | 6 | The Hovering Inferno (Incendium, mini) | Forbidden Castle, Nether | none | Act 5 materials (its named vanilla weapons are gone) |
-| 7 (55-65) | The Harbinger | Ancient Factory under the Reaches ring | Eye of Mech (echo shards, the Warden's act) | Witherite: AE2 controller and Oritech's first generator (request) |
+| 7 (55-65) | The Harbinger | Ancient Factory under the Outlands ring | Eye of Mech (echo shards, the Warden's act) | Witherite: gear's Withering modifier; the Leviathan's eye and summon (R3: no AE2 change) |
 | 8 (65-75) | The Leviathan | Sunken City, deep ocean | Eye of Abyss (Witherite); Abyssal Sacrifice (Lacrima, platinum, Witherite) | Abyssal Egg, Lacrima |
 | 8 | Ender Guardian, Ender Golem (mini) | Ruined Citadel, outer End | Eye of Void | Enderite: Tinkers material; Void Shards |
 
@@ -49,7 +52,7 @@ on, so a group of four can each refight a boss; Lootr keeps chests per player.
 ## What the data pack, configs and Core data change
 
 Data pack `datapacks/exile-progression/data/<ns>/`:
-- **178 loot tables** (cataclysm 27, mowziesmobs 14, incendium 85, betterdungeons 7, betterdeserttemples 9,
+- **179 loot tables** (wave 2 added Mowzie's thatch block, which now drops Quark's thatch) (cataclysm 27, mowziesmobs 14, incendium 85, betterdungeons 7, betterdeserttemples 9,
   betterjungletemples 3, betterfortresses 7, betterstrongholds 9, yungsextras 2, create_ltab 14, lootr 1). One rule set for
   all of them: every vanilla, Cataclysm and Mowzie's tool, weapon, armor piece, horse armor, fishing rod, trim and
   netherite template becomes the table's act material (a `c:` tag entry, so Almost Unified picks the item); emeralds become
@@ -58,14 +61,14 @@ Data pack `datapacks/exile-progression/data/<ns>/`:
   Black steel drops become steel, ancient metal becomes bronze. Incendium's armour-stand tables are empty.
   Act per table: Cataclysm prison and pyramid 5, acropolis 6, amethyst nest 2; Incendium 4 (villages, pipeline, kitchens)
   and 5 (labs, reactor, sanctum, castle, treasure, artifacts); dungeons, witch huts 1; desert and jungle temples, YUNG's
-  extras 3; fortresses 5; strongholds 7; LTAB 0 to 4 by tier and biome.
-- **66 recipes removed**: Cataclysm gear, smithing templates, weapon fusion and its anvil, gear-to-nugget smelting, black
+  extras 3; fortresses and strongholds 4 (matching vanilla's tables in the same structures); LTAB 0 to 4 by tier and biome.
+- **67 recipes removed** (Mowzie's thatch since wave 2): Cataclysm gear, smithing templates, weapon fusion and its anvil, gear-to-nugget smelting, black
   steel and ancient metal conversions; Mowzie's blowgun, dart, spear, Naga dagger and the grottol-to-diamond smelt and
   blast; Terralith's six alternate redstone and slab recipes; Incendium's elytra upgrade.
 - **12 recipes rewritten** to act materials: the six locator eyes above, both Abyssal Sacrifice recipes, the Netherite
   Effigy, the Belt of Beginner and the black steel fence and wall (now steel decor).
 - **6 biome tags**: Cataclysm's `has_structure/` tags put the Cursed Pyramid set in Hardlands deserts, the Frosted Prison
-  set in Hardlands snow, the Ancient Factory under the Reaches ring (not every cave), and add Incendium's fire biomes to the
+  set in Hardlands snow, the Ancient Factory under the Outlands ring (not every cave), and add Incendium's fire biomes to the
   Burning Arena and Soul Black Smith. Mowzie's `has_mowzie_structure` gains the Terralith biomes its config whitelists.
 
 Configs (`pack/config/`): `mowziesmobs-common.toml` (each boss structure whitelisted to its ring's biomes; Umvuthi's trade
@@ -93,25 +96,33 @@ Jelly), `furniture/cataclysm.json` (four trophies, the void lantern).
 
 ## Hooks needed (each can become an issue)
 
-1. **Boss cores for Mowzie's four** (Frontier or Exile Tinkers). What: core items for Frostmaw, Umvuthi, the Sculptor and
-   the Wroughtnaut, since every item they drop is gear. Why: rule "every boss drops a core". Where: new items, then their
-   entries in `data/mowziesmobs/loot_table/entities/*.json`. Done when each drops its core and a recipe of its act needs it.
-2. **Structure starts follow the rings** (world generation, Exile Wilderness). What: a data file, e.g.
-   `data/exile_wilderness/rings/structures.json`, giving a minimum ring per structure, checked in the same structure-start
-   hook Frontier uses for the Foundry exclusion. Why: oceans and caves pass through the ring filter, so the Sunken City
-   (Act 8), Acropolis (6), ocean monuments (3) and the Amethyst Nest (2) can sit beside spawn; strongholds generate in
-   vanilla's 1,280-block ring. Done when the Lens survey shows each in its ring.
-3. **Ring-scaled loot** (Exile Core loot rules, #16). What: biome tags per ring (`#exile_wilderness:ring/<name>`, generated
-   from `overworld.json`) and a loot modifier that adds a pool by ring. Why: dungeons and mineshafts exist under every ring,
-   so their tables are capped at Act 1. Done when a dungeon chest in the Hardlands rolls Act 5 materials.
-4. **Tinkers gear in loot** (gear family, #6). What: the Apotheosis-to-Tinkers bridge rolls affixed Tinkers gear into the
-   chests that lost their vanilla gear. Today the gear slots give act materials. Done when the bridge adds a pool.
-5. **Wing membrane** (Exile Tinkers). What: the End-ship frame (`lootr:chests/elytra`) gives platinum and shulker shells
-   until a wing membrane item exists. Done when the frame holds a membrane.
-6. **Boss refights and cores** (Frontier/Core). What: decide whether a refight by the respawner pays a second core; today
-   it does (Cataclysm's respawner is on). Done when the rule is set in the boss data.
-7. **Ancient Factory and Harbinger check on the tour** (world generation). The factory's start sits underground; with its
-   tag now on Reaches-ring surface biomes it must still find a start. Verify the Harbinger's wake item on the tour.
+1. **Boss cores for Mowzie's four and Iron's two.**
+   What: core items for Frostmaw, Umvuthi, the Sculptor, the Wroughtnaut, the Dead King and Echo of Tyros, plus a Tinkers
+   trophy part for the Dead King. Why: every boss drops a core; these bosses drop only gear or nothing core-like. Where: new
+   items (Frontier or Exile Tinkers), then `data/mowziesmobs/loot_table/entities/*.json` and magic's
+   `data/irons_spellbooks/loot_table/entities/{dead_king,fire_boss}.json`. Done when each drops its core and a recipe of
+   its act needs it.
+2. **Structure starts follow the rings.**
+   What: `data/exile_wilderness/rings/structures.json`, a minimum ring per structure, checked in the structure-start hook
+   Frontier uses for the Foundry exclusion. Why: oceans and caves pass the ring filter, so the Sunken City (Act 8),
+   Acropolis (6), monuments (5) and the Amethyst Nest (2) can sit by spawn. Where: Exile Wilderness. Done when the Lens
+   survey shows each in its ring. The file's contents are drafted in "Ring edits" below.
+3. **Ring-scaled loot.**
+   What: biome tags per ring (`#exile_wilderness:ring/<name>`, generated from `overworld.json`) and a Core loot modifier
+   that adds a pool by ring. Why: dungeons and mineshafts sit under every ring, so their tables are capped at Act 1.
+   Where: Exile Wilderness (tags), Exile Core loot rules (#16). Done when a Hardlands dungeon chest rolls Act 5 materials.
+4. **Tinkers gear in loot chests.**
+   What: the Apotheosis-to-Tinkers bridge adds an affixed Tinkers gear pool to the chests that lost vanilla gear (today
+   those slots give act materials). Where: gear family (#6). Done when the bridge adds the pool.
+5. **Wing membrane in the End-ship frame.**
+   What: `lootr:chests/elytra` gives platinum and shulker shells until Exile Tinkers has a wing membrane. Where: Exile
+   Tinkers, then that table. Done when the frame holds a membrane.
+6. **Boss refights and second cores.**
+   What: decide whether a refight (Cataclysm's respawner, the phylactery) pays a second core; today it does. Where:
+   Frontier or Core boss data. Done when the rule is set.
+7. **Ancient Factory and Harbinger tour check.**
+   What: the factory's start is underground; with its tag on Outlands surface biomes it must still find a start; check
+   the Harbinger's wake item. Where: world generation's Exile Lens tour. Done when the tour finds a factory and wakes it.
 
 ## Requests to other families
 
@@ -131,10 +142,9 @@ Jelly), `furniture/cataclysm.json` (four trophies, the void lantern).
   observer, piston and repeater recipes. All are `minecraft:` files, so they are yours. Vanilla potions in these tables
   were left as they are (your call with alchemy). Please make the Wither's fortress altar summon need Ignitium (Ignis,
   Act 6), so Act 6 hands on to Act 7.
-- **late-tech / storage**: make the AE2 controller (or Oritech's first generator) need a Witherite ingot (the Harbinger,
-  Act 7), as the plan's "Cataclysm boss core goes into the AE2 controller" says.
+- **late-tech / storage**: withdrawn (R3: the AE2 controller keeps the Nether Star; Witherite is gear's Withering modifier).
 - **create-core**: remove `create:potion_of_luck1` (LTAB's Luck IV mixing recipe; it sits in `create:`'s namespace).
-- **world generation**: hooks 2, 3 and 7; the ring review below; move strongholds to the Reaches ring.
+- **world generation**: hooks 2, 3 and 7; the ring review below; strongholds at Act 4 (Frontier ring minimum, matching vanilla); the batch edit list at the end of these notes.
 - **food**: food-table rows for the crab meat, lionfish and Luminous Jelly are in Core's `foods/`; adjust as you like.
 
 ## Ring review (PR #105, `rings/overworld.json`)
@@ -142,8 +152,7 @@ Jelly), `furniture/cataclysm.json` (four trophies, the void lantern).
 **Acts per ring.** The draft fits the ladder with one shift. Wake (0 to 600) = Act 0. Settling (600 to 1,500) = Acts 1 to 2.
 Frontier (1,500 to 2,700) = Acts 3 to 4. Hardlands (2,700 to 3,900) = Act 5 only: it is where every Overworld boss of
 Act 5 now lives (Ancient Remnant, Maledictus, Frostmaw, Umvuthi, the Sculptor). Act 6 is the Deep Dark, which is
-under every ring, so Act 6 needs no ring of its own. Reaches (3,900 to 5,000) = Act 7 on the Overworld (the Harbinger's
-factory) plus whatever Act 10 puts there. Mark the Hardlands "5" and the Reaches "7, 10" in the docs.
+under every ring, so Act 6 needs no ring of its own. Outlands (3,900 to 5,000; world generation renamed it, Acts 7 to 9) = the Harbinger's factory (Act 7). Mark the Hardlands "5 to 6" with Act 5 as its bosses' act.
 
 **Biomes in the wrong ring for what sits on them.**
 - `minecraft:savanna` is in Settling, but Umvuthi's groves and Cataclysm's koboletons spawn on any `#c:is_savanna`. I moved
@@ -170,13 +179,13 @@ This is design call 1 below.
 **Frontier's Dissonance and the Starfall craters.** Neither belongs in the outer ring. The Dissonance is Act 2 (the Splinter
 Matriarch, Shardglass) and spreads slowly, so it should start in the Settling ring (its seeds there) and creep outward,
 faster after the Second Starfall. Starfall craters are Act 1 events after the Tolling Ring; place them in the Wake and
-Settling rings, with the Second Starfall (Act 9) allowed to drop them anywhere, including the Reaches ring.
+Settling rings, with the Second Starfall (Act 9) allowed to drop them anywhere, including the Outlands ring.
 
 ## Design calls
 
-1. **Reaches: dimensions or quadrants of the outer ring.** Options: (a) four dimensions as designed, outer-ring quadrants
-   hold only their gates; (b) the Reaches are the four quadrants of the outer ring. Recommend (a). Default applied:
-   nothing placed in the Reaches ring for Act 10; the Harbinger's factory is the ring's only content.
+1. **Reaches: dimensions or quadrants of the outer ring.** Settled by world generation (22df525): the Reaches are Act 10
+   dimensions and the outer ring is the Outlands (Acts 7-9). Applied here: the Harbinger's factory is the Outlands' boss
+   content; the four Reach gates may sit in its quadrants.
 2. **Mowzie's boss gear: cut or keep as boss charms.** The ice crystal, Sol Visage, Earthrend Gauntlet and staves are each a
    unique verb. Options: (a) cut, carry each idea on as a Tinkers modifier (rule 6); (b) keep them as non-Tinkers boss
    trophies. Recommend (a). Default applied: cut, and the gear family is asked for the modifiers.
@@ -188,3 +197,46 @@ Settling rings, with the Second Starfall (Act 9) allowed to drop them anywhere, 
    Recommend (a): neither brings a verb. Default applied: merged (needs the materials family's tags).
 5. **Terralith structures off.** #40 already says so; recorded here because it also drops Terralith's spires and glacial
    huts, which fit the look. Default applied: off; world generation may want a few back as our own ruins.
+
+## Wave 2
+
+- **Requests done.** Vanilla's `desert_eye` and `abyssal_sacrifice` emerald inputs swapped for the act's coin (both
+  recipes, gen_recipes.py); `terralith:dispenser_alt` removed (one of Terralith's 6 removals); Mowzie's `thatch_block`
+  merged into `quark:thatch` (recipe removed, block drops `quark:thatch`, ledger `rb`); monuments moved to Act 5 so the
+  Elder Guardian is an Act 5 boss; YUNG's strongholds and fortresses moved to Act 4 to match vanilla's tables.
+- **R3 applied.** No AE2 change from bosses. The Harbinger keeps the Nether Star route to the AE2 controller; Witherite
+  becomes gear's Withering modifier (ledger notes updated), Cursium the Cursed modifier (Maledictus).
+- **Dead King and Echo of Tyros (magic's request).** Their loot tables are in `irons_spellbooks`, magic's namespace, so I
+  did not write them. Ledger hook rows `mob:irons_spellbooks:dead_king` and `mob:irons_spellbooks:fire_boss` (Act 5) record
+  the cores. Pools for magic to paste into `irons_spellbooks/loot_table/entities/`:
+  - `dead_king.json`, add:
+    `{"rolls":1,"entries":[{"type":"minecraft:item","name":"tconstruct:necrotic_bone","functions":[{"function":"minecraft:set_count","count":{"min":4,"max":8}}]}]}`,
+    `{"rolls":1,"entries":[{"type":"minecraft:item","name":"exile_commons:gold_coin","functions":[{"function":"minecraft:set_count","count":{"min":8,"max":14}}]}]}`;
+    keep arcane essence. The core and the Tinkers trophy part wait on hook 1.
+  - `fire_boss.json`, add:
+    `{"rolls":1,"entries":[{"type":"minecraft:item","name":"tconstruct:blazing_bone","functions":[{"function":"minecraft:set_count","count":{"min":4,"max":8}}]}]}`,
+    `{"rolls":1,"entries":[{"type":"minecraft:item","name":"irons_spellbooks:pyrium_ingot","functions":[{"function":"minecraft:set_count","count":{"min":2,"max":4}}]}]}`,
+    `{"rolls":1,"entries":[{"type":"minecraft:item","name":"exile_commons:gold_coin","functions":[{"function":"minecraft:set_count","count":{"min":8,"max":14}}]}]}`;
+    keep `betrayer_signet` and `cinder_essence` (the interim core).
+- **Holes:** `check_holes.py --family bosses` reports zero.
+- **Generator:** `tools/progression/generators/bosses/` (`gen_loot.py`, `gen_recipes.py`, `gen_ledger.py`, `lt.py`); run
+  gen_loot, gen_recipes, gen_ledger from the repository root.
+
+## Ring edits to overworld.json
+
+For `mods/exile-wilderness/src/main/resources/data/exile_wilderness/rings/overworld.json` (Outlands naming, 22df525):
+
+1. `_comment`: give the act mapping as wake 0, settling 1-2, frontier 3-4, hardlands 5-6, outlands 7-9 (Reaches are Act 10
+   dimensions, not a ring).
+2. `hardlands` land biomes: add `terralith:ancient_sands`, `terralith:desert_spires`, `terralith:desert_canyon`,
+   `terralith:gravel_desert` (Cursed Pyramid, Ignis's Act 5-6 desert), `terralith:wintry_lowlands`,
+   `terralith:snowy_shield` (Frosted Prison), `terralith:savanna_badlands`, `terralith:savanna_slopes` (Umvuthi's grove).
+   Anchor at least one of each group so the three bosses are guaranteed.
+3. `outlands`: keep its current biomes unchanged; the Ancient Factory's `has_structure` tag (Harbinger) lists them.
+4. `settling`: when Frontier registers a Dissonance biome, add it here (it starts in Settling and spreads outward). No such
+   biome exists yet (Frontier has only `exile_frontier:verdigris_wilds`).
+5. Starfall craters: Wake and Settling only for the first Starfall; the Second Starfall (Act 9) may use any ring.
+6. Proposed minimum rings (a new `rings/structures.json`, or wherever world generation keeps structure rings):
+   `cataclysm:sunken_city` outlands; `cataclysm:acropolis` hardlands; `cataclysm:amethyst_nest` settling;
+   `minecraft:monument` and YUNG's monuments hardlands; strongholds frontier (Act 4, matching vanilla's tables);
+   `mowziesmobs:wrought_chamber` frontier; `cataclysm:ancient_factory` outlands.

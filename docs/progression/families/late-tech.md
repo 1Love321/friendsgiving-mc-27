@@ -1,7 +1,7 @@
 # Late tech: Oritech, CelesTech, Creating Space, Cosmonautics
 
 Family `late-tech` (namespaces `oritech`, `celestech`, `creatingspace`, `rocketnautics`). Ledger:
-`docs/progression/ledger/late-tech.csv` (681 rows; every one of the 1,013 item and block ids is covered).
+`docs/progression/ledger/late-tech.csv` (687 rows; every one of the 1,013 item and block ids is covered).
 Audited 29 Nov 2026 against the content index (Oritech 1.2.14, CelesTech 0.1.10 alpha, Creating Space 1.7.23,
 Cosmonautics 26.08.307). Our fork is Oritech 1.2.15 (`mods/oritech`); the index is one patch behind.
 
@@ -22,7 +22,7 @@ Cosmonautics 26.08.307). Our fork is Oritech 1.2.15 (`mods/oritech`); the index 
 
 | Act | Gate | What opens |
 | --- | --- | --- |
-| 7 | Nickel (every Oritech machine needs a motor or magnetic coil), Engineering 46 | Oritech: pulverizer, fragment forge, foundry (adamant, energite, biosteel), centrifuge, refinery and oil, assembler, cooler, laser arm and quarry, pump, gantries, basic/lava/fuel/steam generators, energy cables, plastic and carbon fibre |
+| 7 | Nickel (every Oritech machine needs a motor or magnetic coil), Engineering 46 | Oritech: pulverizer, fragment forge, foundry (adamant, energite, biosteel), centrifuge, refinery and oil, assembler, cooler, laser arm and quarry, pump, gantries, basic/lava/steam generators, energy cables, plastic and carbon fibre |
 | 8 | Platinum (End only now), uranium, Engineering 55 | Oritech: flux gate and superconductor, large storage, solar, bio generator, reactor (radiation), particle accelerator, atomic forge, duratium, deep drill. CelesTech's entry: structure assembler, arc furnace (titanium from ilmenite under argon, invar, lithium), fabricator tiers I-II, PEM electrolyzer, cryogenizer, rocket shipyard and uncrewed asteroid missions |
 | 9 | Star matter, titanium alloy, Engineering 65 | CelesTech's stellar tier (star radar, Stellar Cannon, nebula condenser, star generators, stellar foundry and forge, fabricator III-V), implants, combat drones (Summoning); Oritech's prometheum and core 7; Cosmonautics: crewed rockets, orbit and the Moon |
 
@@ -33,29 +33,43 @@ thrusters, separators and RCS on Aeronautics ships, so space flight is the pack'
 block. **CelesTech owns the space tier's tech:** uncrewed asteroid-mining rockets (Act 8, the "CelesTech rockets" of the
 map), star power, the Stellar Cannon, implants and drones. **Creating Space is cut**: its Create-contraption rockets are a
 second vehicle system, its Moon duplicates Cosmonautics', Mars and Venus have no act, its spacesuits are gear and its
-five alloys have no Tinkers rows. Titanium is CelesTech's ilmenite (one ore, reduced under argon), and Cosmonautics'
-titanium ingot, sheet and block merge into ChemLib's titanium, so Act 8 CelesTech feeds Act 9 rockets.
+five alloys have no Tinkers rows. Titanium has one ore: Cosmonautics' `titanium_ore` and `raw_titanium` (materials' table, wave 2; CelesTech's
+ilmenite ore and ilmenite merge into them). Raw titanium crushes to CelesTech's ilmenite dust, which its arc furnace
+reduces under argon; Cosmonautics' titanium ingot, sheet and block merge into ChemLib's titanium, so Act 8 CelesTech
+feeds Act 9 rockets. Materials puts titanium at Act 9; I keep the ore at Act 8 because CelesTech's Act 8 shipyard needs
+titanium plates (materials, please confirm or move both).
 
 ## What the data pack changes (`datapacks/exile-progression/data/{oritech,celestech,creatingspace,rocketnautics}/`)
 
-- **503 recipes removed** (`neoforge:false`): every Creating Space recipe (248); Oritech's cut gear, pipes, augment
+- **518 recipes removed** (`neoforge:false`): every Creating Space recipe (248); Oritech's cut gear, pipes, augment
   stations, enchanter, spawner, drone port, nukes and all 29 `oritech:augment/*` definitions; Oritech's by-hand alloys,
-  its Create mixing/crushing/washing compat, nine particle collisions that conjured other acts' materials (diamond, echo
-  shard, elytra, heavy core, Nether Star, netherite, platinum, plutonium, fluxite), second routes in the ore chain (dry
-  centrifuge, sheol refining, atomic-forge dusts), silicon wash, bio-plastic, assembler transmutations (blaze rod, book,
-  fire charge, shroomlight, slime), the 1:1 netherite foundry recipe; CelesTech's ore crushing and dust smelting, its
-  steel, nickel, silicon and plate recipes, cables, item tubes, water pump, charger, thermoelectric generator, kinetic
-  transducers and the implanted pocket; Cosmonautics' titanium ore processing, jetpack and leg thrusters.
-- **28 recipes rewritten**: Oritech's fluxite inputs to `#c:gems/fluix`, fluxite byproducts dropped; recipes that took
+  its Create mixing/crushing/washing compat (including `mixing/compat/create/electrum`), its Iron's Spells raw-mithril
+  grinder and pulverizer recipes (mithril is cut by magic), nine particle collisions that conjured other acts'
+  materials (diamond, echo shard, elytra, heavy core, Nether Star, netherite, platinum, plutonium, fluxite), second
+  routes in the ore chain (dry centrifuge, sheol refining, atomic-forge dusts), silicon wash, bio-plastic, assembler
+  transmutations (blaze rod, book, fire charge, shroomlight, slime), `crafting/assembleralt` (the crafter route), the
+  fuel generator and its `fuelgen/*` fuels, the biofuel line (`centrifuge/fluid/biofuel`, `refinery/biodiesel`), the
+  1:1 netherite foundry recipe; CelesTech's ore crushing and dust smelting, its steel, nickel, silicon and plate
+  recipes, cables, item tubes, water pump, charger, thermoelectric generator, kinetic transducers and the implanted
+  pocket; Cosmonautics' jetpack and leg thrusters.
+- **33 recipes rewritten**: Oritech's fluxite inputs to `#c:gems/fluix`, fluxite byproducts dropped; recipes that took
   Oritech pipes take a hopper or `#c:plates/copper`; electrum is gold with silver; foundry brass takes `#c:ingots/zinc`.
-  Ten CelesTech entry recipes (structure assembler, structure loader, arc furnace, resonant pulverizer, rolling mill, PEM
-  electrolyzer, implant table, tracking antenna, chip bank, neural visor) take `#c:ingots/platinum`: they needed only
-  iron and steel, which opened the space tier at Act 4.
+  Wave 2: the assembler takes a crafting table instead of the crafter (vanilla's request); the hunter addon and tree
+  feller take `#c:ingots/steel` instead of an iron sword and axe; the quarry and silk-touch addons take
+  `#c:gems/diamond` instead of a diamond pickaxe (all three tools are cut). Ten CelesTech entry recipes (structure
+  assembler, structure loader, arc furnace, resonant pulverizer, rolling mill, PEM electrolyzer, implant table,
+  tracking antenna, chip bank, neural visor) take `#c:ingots/platinum`: they needed only iron and steel, which opened
+  the space tier at Act 4.
+- **26 recipes added** (wave 2): `celestech:crushing/raw_titanium` (`#c:raw_materials/titanium` to ilmenite dust, 50%
+  a second) and `celestech:crushing/spodumene` (to lithium dust, 50% a second), the Create crush steps materials asked
+  for; `oritech:centrifuge/bees/*`, 24 recipes mirroring nature's `complicated_bees:pressing/*` (nature's request),
+  each product the press gives at 25% or more as one item, 100 ticks.
 - **Loot**: Creating Space's three chest tables emptied.
 - **Worldgen**: Oritech's Overworld platinum off (End only); its three resource-node features keep their nodes but the
   surface boulders are plain deepslate (no loose diamond, gold or emerald ore at Act 0), emerald and platinum nodes are
-  gone and the rare node's turbofuel overlay is crude oil. Creating Space's Overworld nickel off, Cosmonautics'
-  Overworld titanium off, CelesTech's pentlandite placement emptied (count 0; it shares a biome modifier with spodumene).
+  gone and the rare node's turbofuel overlay is crude oil. Creating Space's Overworld nickel off. CelesTech's ilmenite
+  (`menas_acto1`) off, since titanium is Cosmonautics' ore now; its pentlandite placement emptied (count 0).
+  Cosmonautics' Overworld titanium stays on until exile-ores places it (hook 3).
 
 Configs: `pack/config/oritech-common.toml` (accelerator collisions can no longer light Nether or End portals; chainsaw
 tree cutting off), `pack/defaultconfigs/celestech-server.toml` (the Holotablet guide is not handed out). Core data:
@@ -66,40 +80,67 @@ tree cutting off), `pack/defaultconfigs/celestech-server.toml` (the Holotablet g
 
 Oritech tools, exosuit, jetpacks, mace and laser (Tinkers; Exile Tinkers' wings); augments and stations (CelesTech
 implants); enchanter and catalyst (Apotheosis at the Arcana bench); spawner cage and controller (fauna rules); item and
-fluid pipes, ducts, booster and filter (Create); drone port (trains and vehicles); nukes (Big Cannons); fluxite (AE2
+fluid pipes, ducts, booster and filter (Create); fuel generator (Diesel's engine into the CA alternator); liquid
+biofuel (Diesel's biodiesel); drone port (trains and vehicles); nukes (Big Cannons); fluxite (AE2
 fluix); Oritech silicon routes (AE2 silicon); emerald and Overworld platinum nodes. Merged into one item: Oritech's and
-CelesTech's steel, electrum, silicon, nickel, platinum, uranium, titanium, lithium and dusts. CelesTech's cables
+CelesTech's steel, electrum, silicon, nickel, platinum, uranium, titanium, lithium and dusts; CelesTech's ilmenite ores
+and ilmenite into Cosmonautics' titanium ore and raw titanium. CelesTech's cables
 (Oritech cables), item tubes and junction sorter (Create), charger, thermoelectric generator, solar panel, energy bank
 (Oritech), kinetic transducers (Crafts and Additions), water pump (Create). Creating Space: everything (Cosmonautics and
-CelesTech). Cosmonautics: titanium ore and raw forms (ilmenite), jetpack and leg thrusters (wings).
+CelesTech). Cosmonautics: jetpack and leg thrusters (wings).
 
 ## Hooks (each can become an issue)
 
-1. **Oritech fork, ore chain and foundry** (#8). Rename the clump-and-gem chain to crush, wash, roast, reduce, refine
-   with SO2 capture; give the foundry ingredient counts so netherite is 4 scrap + 4 gold; check whether anything kept
-   needs the target designator, then cut it. Done when the chain shows the five steps and the foundry runs 4 + 4.
-2. **Oritech fork, units, screens, pollution** (#8, #35, #38). J and W, in-world screens, generators and processors
-   feed pollution and garbage. Done when no FE or RF/t shows and machines pollute.
-3. **Ore placement moves to exile-ores** (#7). Nickel (Act 7), platinum in the End and uranium (Act 8), ilmenite and
-   spodumene (Act 8; deep or the outer End). Then switch off `oritech:ore_nickel`, `ore_platinum_end`, `uranium_patch`
-   and CelesTech's `menas_acto1`/`menas_tier1`. Until then the mods' own placement stays (rule 9).
-4. **Radiation** (Exile Core hazard). The reactor's spent fuel and waste irradiate; lead lining protects. Done when the
-   Act 8 reactor has a hazard.
-5. **CelesTech fork, implants**. Implants write Exile Core stats, sit in body parts and weaken with a hurt limb; tiers
-   II-III merge into one upgradable implant; the learning implant boosts skill XP (no vanilla XP). Done when one
-   implant per kind remains and its effect is a Core stat.
-6. **CelesTech fork, plumbing and chips**. Confirm its gases are fluid stacks Create pipes move, make its recipes stop
-   asking for its pipes and tanks, then cut the pipes, gas pipes and tanks I-V; merge stat chips II-III. Done when
-   CelesTech needs no pipe of its own.
-7. **CelesTech fork, asteroid loot and multiblock costs**. Mission returns become loot tables returning only what maps
-   don't drop; multiblock build costs use Act 8-9 materials; the Stellar Cannon fires the four keys (Act 11).
-8. **CelesTech tags**. 0.1.10's tag files name stale Spanish ids (`lingote_niquel`, `mena_ilmenita`), so every celestech
-   `c:` tag is empty in game. Materials tags the real ids (below), or the fork fixes the files.
-9. **Cosmonautics vacuum and boots**. Its vacuum check accepts CelesTech's hermetic seal implant, then the space helmet
-   is cut; anchor boots become a Tinkers boots modifier. Until then both stay craftable.
-10. **The Moon's content** (world generation). Cosmonautics' Moon has no ores, structures or loot: add the Act 9 space
-    metals, Moon pieces of the second-wave hangars, and the space music disc as loot.
-11. **Drop Creating Space from packwiz** (roster). The data cut leaves it inert; the jar adds nothing.
+1. **Oritech ore chain and foundry counts** (Oritech fork, #8).
+   What: rename the clump-and-gem chain to crush, wash, roast, reduce, refine with SO2 capture; give the foundry
+   ingredient counts so netherite is 4 scrap + 4 gold; cut the target designator if nothing kept needs it. Why: the
+   design's ore chain, and the foundry ignores counts (the 1:1 netherite recipe is removed meanwhile). Where:
+   `mods/oritech` recipe types and `oritech:foundry/*`. Done when the chain shows the five steps and the foundry runs 4 + 4.
+2. **Oritech units, screens and pollution** (Oritech fork, #8, #35, #38).
+   What: J and W instead of FE and RF/t, in-world screens, generators and processors feed pollution and garbage. Why:
+   the pack's units and pollution rule. Where: `mods/oritech` UI and machine tick code. Done when no FE or RF/t shows
+   and machines pollute.
+3. **Ore placement moves to exile-ores** (world generation, #7).
+   What: place nickel (Act 7), platinum in the End and uranium (Act 8), titanium, pentlandite and spodumene (Act 8; deep
+   or the outer End) in the ore pack, then switch off `oritech:ore_nickel`, `ore_platinum_end`, `uranium_patch`,
+   Cosmonautics' `add_titanium_ore` and CelesTech's `menas_tier1`. Why: one ore system with act bands. Where: the
+   exile-ores data pack and these biome modifiers. Done when each ore is placed once, by exile-ores. Until then the
+   mods' own placement stays (rule 9).
+4. **Reactor radiation** (Exile Core hazards).
+   What: the uranium reactor's spent fuel and waste irradiate; lead lining protects. Why: Act 8's hazard. Where: Core
+   hazards plus an Oritech fork hook on the reactor. Done when the Act 8 reactor has a hazard that a lead-lined set
+   blocks, shared with create-power's hook 2.
+5. **Implants on Core stats** (CelesTech fork).
+   What: implants write Exile Core stats, sit in body parts and weaken with a hurt limb; tiers II-III merge into one
+   upgradable implant; the learning implant boosts skill XP (no vanilla XP). Why: the body-part and skill rules. Where:
+   CelesTech's implant classes. Done when one implant per kind remains and its effect is a Core stat.
+6. **CelesTech plumbing and chips** (CelesTech fork).
+   What: confirm its gases are fluid stacks Create pipes move, make its recipes stop asking for its pipes and tanks,
+   then cut the pipes, gas pipes and tanks I-V; merge stat chips II-III. Why: one pipe system (Create). Where:
+   CelesTech's fluid handlers and recipes. Done when CelesTech needs no pipe of its own.
+7. **Asteroid loot and multiblock costs** (CelesTech fork).
+   What: mission returns become loot tables returning only what maps don't drop; multiblock build costs use Act 8-9
+   materials; the Stellar Cannon fires the four keys (Act 11). Why: missions must not short-cut the acts. Where:
+   CelesTech's mission and multiblock code. Done when missions roll our loot tables and the Cannon takes the keys.
+8. **CelesTech tags point at stale ids** (materials or CelesTech fork).
+   What: 0.1.10's tag files name Spanish ids (`lingote_niquel`, `mena_ilmenita`), so every celestech `c:` tag is empty.
+   Why: AU and recipes read tags. Where: materials' tag files, or the fork's `data/c/tags`. Done when `#c:ingots/nickel`
+   etc. hold CelesTech's real ids (materials says this is done).
+9. **Cosmonautics vacuum and boots** (Cosmonautics compat).
+   What: its vacuum check accepts CelesTech's hermetic seal implant, then the space helmet is cut; anchor boots become
+   gear's magnetic-anchor Tinkers boots modifier. Why: one breathing route (design call 5). Where: a compat mixin on
+   Cosmonautics' vacuum check. Done when the implant lets a player breathe in orbit and the helmet is gone.
+10. **The Moon's content** (world generation).
+    What: Cosmonautics' Moon has no ores, structures or loot; add the Act 9 space metals, Moon pieces of the
+    second-wave hangars, and the space music disc as loot. Why: Act 9 needs a reason to land. Where: rocketnautics
+    dimension data. Done when the Moon has Act 9 ores and a structure with loot.
+11. **Drop Creating Space from packwiz** (roster).
+    What: remove the jar. Why: the data cut leaves it inert. Where: `pack/mods/`. Done when the jar is gone and the
+    ledger's creatingspace rows are dropped.
+12. **Oritech cables take any FE** (Oritech fork; create-power's request).
+    What: Oritech cables pull from and push to any block with an FE capability (CA alternators and accumulators, New
+    Age generators). Why: one electric network after Act 7. Where: the cable network code in `mods/oritech`. Done when a
+    CA alternator powers an Oritech machine through Oritech cables.
 
 ## Requests to other families
 
@@ -116,7 +157,7 @@ CelesTech). Cosmonautics: titanium ore and raw forms (ilmenite), jetpack and leg
 - **vanilla**: merge Oritech's `minecraft:blocks/jungle_leaves` override (adds `oritech:banana`); mining-tier tags so
   ilmenite and spodumene (tagged `needs_iron_tool`) and platinum need the Act 8 tier.
 - **create-power**: CelesTech's kinetic transducers are cut for Crafts and Additions; check Diesel Generators against
-  Oritech's fuel generator (both burn refined oil).
+  Oritech's fuel generator (done: Oritech's is cut); decide design call 8 with me.
 - **food**: calories for `oritech:banana`; Creating Space's space food is cut, so Act 9 rations are the food family's.
 - **vehicles**: Cosmonautics rides on Aeronautics and Sable: keep them reaching Act 9; the vehicles table's
   "9 | CelesTech rockets" becomes Cosmonautics rockets.
@@ -142,3 +183,29 @@ CelesTech). Cosmonautics: titanium ore and raw forms (ilmenite), jetpack and leg
    nodes free of surface ore; recommend one.
 7. **The PEM electrolyzer.** CelesTech ships one (Act 8); the Materials tab planned one in the Oritech fork at Act 7.
    **Applied: CelesTech's is the PEM tier**; the fork need not build one.
+8. **Fission: Oritech's uranium reactor or New Age's thorium reactor** (new in wave 2, with create-power).
+   create-power recommends New Age's at Act 8 and Oritech's cut or moved later. The Materials tab and the Audit put
+   Oritech's reactor at Act 8, and its uranium and particle accelerator hang on it. Options: (a) both, two fuels at Act
+   8 (thorium heats boilers, uranium makes FE); (b) New Age only, cut Oritech's reactor and uranium; (c) Oritech's at
+   Act 9. **Applied: (a), left as is**, so nothing is cut before the coordinator rules.
+
+## Wave 2
+
+- **Requests done**: create-power's electrum mixing cut (was already in); the reactor goes to design call 8; Oritech's
+  big solar (FE, Act 8) stays beside New Age's solar heating plate, since one makes FE and the other heats a boiler;
+  the cable request is hook 12. Materials: CelesTech ids are tagged; crush steps added; titanium follows the AU table.
+  Nature: bee combs centrifuge. Vanilla: crafter swapped out; `oritech:deepdrill/emerald` was already disabled.
+- **Declined**: bosses' Witherite in the AE2 controller or Oritech's first generator. Ruling R3: the controller keeps
+  the Nether Star and Witherite becomes gear's Withering modifier.
+- **R1 oil**: Oritech's crude is the one crude oil (Act 7, finite wells and the rare resource node), and Oritech's
+  refinery is the one refinery (create-power's finding): crude to heavy oil to diesel, recipes as shipped. late-tech
+  adds no refinery, fuel or fuel recipe. Gasoline is cut on Diesel's side; Oritech makes none.
+- **create-power under R1 (done)**: `oritech:fuel_generator_block` is cut for `createdieselgenerators:diesel_engine`
+  (the one combustion engine, rotation into the CA alternator), with `crafting/fuelgen` and all `fuelgen/*`; the
+  centrifuge biofuel line is cut (`centrifuge/fluid/biofuel`, `refinery/biodiesel`; `still_biofuel` and its bucket
+  are cut for Diesel's biodiesel). Nothing kept used the generator or liquid biofuel as an input. Solid biofuel stays: it
+  feeds the bio generator and biopolymer for biosteel. Core's `machine_xp/oritech.json` drops the fuel generator.
+  Oritech's FE generators left at Act 7 are the basic, lava and steam generators.
+- **Holes**: `check_holes.py --family late-tech` reports none (the mithril recipes are removed; the hunter, tree feller,
+  quarry and silk-touch addons are rewritten).
+- **Generator**: `tools/progression/generators/late-tech/gen.py` writes the ledger and this family's data pack files.

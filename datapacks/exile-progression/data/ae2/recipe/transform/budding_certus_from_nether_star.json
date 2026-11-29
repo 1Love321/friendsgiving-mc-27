@@ -9,7 +9,7 @@
       "tag": "c:nether_stars"
     },
     {
-      "tag": "c:storage_blocks/quartz"
+      "item": "minecraft:quartz_block"
     },
     {
       "tag": "c:dusts/resonium"

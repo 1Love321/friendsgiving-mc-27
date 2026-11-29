@@ -1042,10 +1042,10 @@
     },
     {
       "id": "create:controls",
-      "act": 4,
+      "act": 5,
       "change": "keep",
       "skill": "engineering",
-      "level": 22,
+      "level": 30,
       "station": "exile:engineering_bench"
     },
     {
@@ -1231,18 +1231,12 @@
     {
       "id": "create:copycat_panel",
       "act": 1,
-      "change": "keep",
-      "skill": "engineering",
-      "level": 5,
-      "station": "exile:engineering_bench"
+      "change": "hide"
     },
     {
       "id": "create:copycat_step",
       "act": 1,
-      "change": "keep",
-      "skill": "engineering",
-      "level": 5,
-      "station": "exile:engineering_bench"
+      "change": "hide"
     },
     {
       "id": "create:crafter_slot_cover",
@@ -2999,10 +2993,10 @@
     },
     {
       "id": "create:incomplete_track",
-      "act": 1,
+      "act": 5,
       "change": "keep",
       "skill": "engineering",
-      "level": 5,
+      "level": 30,
       "station": "exile:engineering_bench"
     },
     {
@@ -3079,10 +3073,10 @@
     },
     {
       "id": "create:large_bogey",
-      "act": 4,
+      "act": 5,
       "change": "keep",
       "skill": "engineering",
-      "level": 22,
+      "level": 30,
       "station": "exile:engineering_bench"
     },
     {
@@ -4661,42 +4655,42 @@
     },
     {
       "id": "create:railway_casing",
-      "act": 4,
-      "change": "keep",
+      "act": 5,
+      "change": "gate",
       "skill": "engineering",
-      "level": 22,
+      "level": 30,
       "station": "exile:engineering_bench"
     },
     {
       "id": "create:railway_encased_cogwheel",
-      "act": 4,
+      "act": 5,
       "change": "keep",
       "skill": "engineering",
-      "level": 22,
+      "level": 30,
       "station": "exile:engineering_bench"
     },
     {
       "id": "create:railway_encased_fluid_pipe",
-      "act": 4,
+      "act": 5,
       "change": "keep",
       "skill": "engineering",
-      "level": 22,
+      "level": 30,
       "station": "exile:engineering_bench"
     },
     {
       "id": "create:railway_encased_large_cogwheel",
-      "act": 4,
+      "act": 5,
       "change": "keep",
       "skill": "engineering",
-      "level": 22,
+      "level": 30,
       "station": "exile:engineering_bench"
     },
     {
       "id": "create:railway_encased_shaft",
-      "act": 4,
+      "act": 5,
       "change": "keep",
       "skill": "engineering",
-      "level": 22,
+      "level": 30,
       "station": "exile:engineering_bench"
     },
     {
@@ -5124,10 +5118,10 @@
     },
     {
       "id": "create:small_bogey",
-      "act": 4,
+      "act": 5,
       "change": "keep",
       "skill": "engineering",
-      "level": 22,
+      "level": 30,
       "station": "exile:engineering_bench"
     },
     {
@@ -5683,50 +5677,50 @@
     },
     {
       "id": "create:track",
-      "act": 1,
-      "change": "keep",
+      "act": 5,
+      "change": "gate",
       "skill": "engineering",
-      "level": 5,
+      "level": 30,
       "station": "exile:engineering_bench"
     },
     {
       "id": "create:track_observer",
-      "act": 4,
+      "act": 5,
       "change": "keep",
       "skill": "engineering",
-      "level": 22,
+      "level": 30,
       "station": "exile:engineering_bench"
     },
     {
       "id": "create:track_signal",
-      "act": 4,
+      "act": 5,
       "change": "keep",
       "skill": "engineering",
-      "level": 22,
+      "level": 30,
       "station": "exile:engineering_bench"
     },
     {
       "id": "create:track_station",
-      "act": 4,
+      "act": 5,
       "change": "keep",
       "skill": "engineering",
-      "level": 22,
+      "level": 30,
       "station": "exile:engineering_bench"
     },
     {
       "id": "create:train_door",
-      "act": 4,
+      "act": 5,
       "change": "keep",
       "skill": "construction",
-      "level": 22,
+      "level": 30,
       "station": "exile:masonry_table"
     },
     {
       "id": "create:train_trapdoor",
-      "act": 4,
+      "act": 5,
       "change": "keep",
       "skill": "construction",
-      "level": 22,
+      "level": 30,
       "station": "exile:masonry_table"
     },
     {
@@ -9049,162 +9043,162 @@
     },
     {
       "id": "create_mixed_casing:railway_andesite_casing",
-      "act": 4,
+      "act": 5,
       "change": "keep",
       "skill": "construction",
-      "level": 22,
+      "level": 30,
       "station": "exile:masonry_table"
     },
     {
       "id": "create_mixed_casing:railway_andesite_encased_cogwheel",
-      "act": 4,
+      "act": 5,
       "change": "keep",
       "skill": "construction",
-      "level": 22,
+      "level": 30,
       "station": "exile:masonry_table"
     },
     {
       "id": "create_mixed_casing:railway_andesite_encased_fluid_pipe",
-      "act": 4,
+      "act": 5,
       "change": "keep",
       "skill": "construction",
-      "level": 22,
+      "level": 30,
       "station": "exile:masonry_table"
     },
     {
       "id": "create_mixed_casing:railway_andesite_encased_large_cogwheel",
-      "act": 4,
+      "act": 5,
       "change": "keep",
       "skill": "construction",
-      "level": 22,
+      "level": 30,
       "station": "exile:masonry_table"
     },
     {
       "id": "create_mixed_casing:railway_andesite_encased_shaft",
-      "act": 4,
+      "act": 5,
       "change": "keep",
       "skill": "construction",
-      "level": 22,
+      "level": 30,
       "station": "exile:masonry_table"
     },
     {
       "id": "create_mixed_casing:railway_andesite_gearbox",
-      "act": 4,
+      "act": 5,
       "change": "keep",
       "skill": "construction",
-      "level": 22,
+      "level": 30,
       "station": "exile:masonry_table"
     },
     {
       "id": "create_mixed_casing:railway_casing_plate",
-      "act": 4,
+      "act": 5,
       "change": "keep",
       "skill": "construction",
-      "level": 22,
+      "level": 30,
       "station": "exile:masonry_table"
     },
     {
       "id": "create_mixed_casing:railway_copper_casing",
-      "act": 4,
+      "act": 5,
       "change": "keep",
       "skill": "construction",
-      "level": 22,
+      "level": 30,
       "station": "exile:masonry_table"
     },
     {
       "id": "create_mixed_casing:railway_copper_encased_cogwheel",
-      "act": 4,
+      "act": 5,
       "change": "keep",
       "skill": "construction",
-      "level": 22,
+      "level": 30,
       "station": "exile:masonry_table"
     },
     {
       "id": "create_mixed_casing:railway_copper_encased_fluid_pipe",
-      "act": 4,
+      "act": 5,
       "change": "keep",
       "skill": "construction",
-      "level": 22,
+      "level": 30,
       "station": "exile:masonry_table"
     },
     {
       "id": "create_mixed_casing:railway_copper_encased_large_cogwheel",
-      "act": 4,
+      "act": 5,
       "change": "keep",
       "skill": "construction",
-      "level": 22,
+      "level": 30,
       "station": "exile:masonry_table"
     },
     {
       "id": "create_mixed_casing:railway_copper_encased_shaft",
-      "act": 4,
+      "act": 5,
       "change": "keep",
       "skill": "construction",
-      "level": 22,
+      "level": 30,
       "station": "exile:masonry_table"
     },
     {
       "id": "create_mixed_casing:railway_copper_gearbox",
-      "act": 4,
+      "act": 5,
       "change": "keep",
       "skill": "construction",
-      "level": 22,
+      "level": 30,
       "station": "exile:masonry_table"
     },
     {
       "id": "create_mixed_casing:railway_gearbox",
-      "act": 4,
+      "act": 5,
       "change": "keep",
       "skill": "construction",
-      "level": 22,
+      "level": 30,
       "station": "exile:masonry_table"
     },
     {
       "id": "create_mixed_casing:railway_iron_casing",
-      "act": 4,
+      "act": 5,
       "change": "keep",
       "skill": "construction",
-      "level": 22,
+      "level": 30,
       "station": "exile:masonry_table"
     },
     {
       "id": "create_mixed_casing:railway_iron_encased_cogwheel",
-      "act": 4,
+      "act": 5,
       "change": "keep",
       "skill": "construction",
-      "level": 22,
+      "level": 30,
       "station": "exile:masonry_table"
     },
     {
       "id": "create_mixed_casing:railway_iron_encased_fluid_pipe",
-      "act": 4,
+      "act": 5,
       "change": "keep",
       "skill": "construction",
-      "level": 22,
+      "level": 30,
       "station": "exile:masonry_table"
     },
     {
       "id": "create_mixed_casing:railway_iron_encased_large_cogwheel",
-      "act": 4,
+      "act": 5,
       "change": "keep",
       "skill": "construction",
-      "level": 22,
+      "level": 30,
       "station": "exile:masonry_table"
     },
     {
       "id": "create_mixed_casing:railway_iron_encased_shaft",
-      "act": 4,
+      "act": 5,
       "change": "keep",
       "skill": "construction",
-      "level": 22,
+      "level": 30,
       "station": "exile:masonry_table"
     },
     {
       "id": "create_mixed_casing:railway_iron_gearbox",
-      "act": 4,
+      "act": 5,
       "change": "keep",
       "skill": "construction",
-      "level": 22,
+      "level": 30,
       "station": "exile:masonry_table"
     },
     {
@@ -9369,34 +9363,34 @@
     },
     {
       "id": "create_mixed_casing:vertical_railway_andesite_gearbox",
-      "act": 4,
+      "act": 5,
       "change": "keep",
       "skill": "construction",
-      "level": 22,
+      "level": 30,
       "station": "exile:masonry_table"
     },
     {
       "id": "create_mixed_casing:vertical_railway_copper_gearbox",
-      "act": 4,
+      "act": 5,
       "change": "keep",
       "skill": "construction",
-      "level": 22,
+      "level": 30,
       "station": "exile:masonry_table"
     },
     {
       "id": "create_mixed_casing:vertical_railway_gearbox",
-      "act": 4,
+      "act": 5,
       "change": "keep",
       "skill": "construction",
-      "level": 22,
+      "level": 30,
       "station": "exile:masonry_table"
     },
     {
       "id": "create_mixed_casing:vertical_railway_iron_gearbox",
-      "act": 4,
+      "act": 5,
       "change": "keep",
       "skill": "construction",
-      "level": 22,
+      "level": 30,
       "station": "exile:masonry_table"
     },
     {
@@ -9523,27 +9517,18 @@
     },
     {
       "id": "create_things_and_misc:blaze_ballon",
-      "act": 4,
-      "change": "keep",
-      "skill": "engineering",
-      "level": 22,
-      "station": "exile:engineering_bench"
+      "act": -1,
+      "change": "cut"
     },
     {
       "id": "create_things_and_misc:blaze_ballon_fire",
-      "act": 4,
-      "change": "keep",
-      "skill": "engineering",
-      "level": 22,
-      "station": "exile:engineering_bench"
+      "act": -1,
+      "change": "cut"
     },
     {
       "id": "create_things_and_misc:blaze_balloon_fire",
-      "act": 4,
-      "change": "keep",
-      "skill": "engineering",
-      "level": 22,
-      "station": "exile:engineering_bench"
+      "act": -1,
+      "change": "cut"
     },
     {
       "id": "create_things_and_misc:brass_brick_slab",
@@ -13200,562 +13185,562 @@
     },
     {
       "id": "createcasing:railway_adjustable_chain_gearshift",
-      "act": 4,
+      "act": 5,
       "change": "keep",
       "skill": "engineering",
-      "level": 22,
+      "level": 30,
       "station": "exile:engineering_bench"
     },
     {
       "id": "createcasing:railway_automatic_clutch",
-      "act": 4,
+      "act": 5,
       "change": "keep",
       "skill": "engineering",
-      "level": 22,
+      "level": 30,
       "station": "exile:engineering_bench"
     },
     {
       "id": "createcasing:railway_chain_conveyor",
-      "act": 4,
+      "act": 5,
       "change": "keep",
       "skill": "engineering",
-      "level": 22,
+      "level": 30,
       "station": "exile:engineering_bench"
     },
     {
       "id": "createcasing:railway_clutch",
-      "act": 4,
+      "act": 5,
       "change": "keep",
       "skill": "engineering",
-      "level": 22,
+      "level": 30,
       "station": "exile:engineering_bench"
     },
     {
       "id": "createcasing:railway_configurable_gearbox",
-      "act": 4,
+      "act": 5,
       "change": "keep",
       "skill": "engineering",
-      "level": 22,
+      "level": 30,
       "station": "exile:engineering_bench"
     },
     {
       "id": "createcasing:railway_deployer",
-      "act": 4,
+      "act": 5,
       "change": "keep",
       "skill": "engineering",
-      "level": 22,
+      "level": 30,
       "station": "exile:engineering_bench"
     },
     {
       "id": "createcasing:railway_depot",
-      "act": 4,
+      "act": 5,
       "change": "keep",
       "skill": "engineering",
-      "level": 22,
+      "level": 30,
       "station": "exile:engineering_bench"
     },
     {
       "id": "createcasing:railway_encased_acacia_cogwheel",
-      "act": 4,
+      "act": 5,
       "change": "keep",
       "skill": "engineering",
-      "level": 22,
+      "level": 30,
       "station": "exile:engineering_bench"
     },
     {
       "id": "createcasing:railway_encased_acacia_large_cogwheel",
-      "act": 4,
+      "act": 5,
       "change": "keep",
       "skill": "engineering",
-      "level": 22,
+      "level": 30,
       "station": "exile:engineering_bench"
     },
     {
       "id": "createcasing:railway_encased_acacia_shaft",
-      "act": 4,
+      "act": 5,
       "change": "keep",
       "skill": "engineering",
-      "level": 22,
+      "level": 30,
       "station": "exile:engineering_bench"
     },
     {
       "id": "createcasing:railway_encased_andesite_cogwheel",
-      "act": 4,
+      "act": 5,
       "change": "keep",
       "skill": "engineering",
-      "level": 22,
+      "level": 30,
       "station": "exile:engineering_bench"
     },
     {
       "id": "createcasing:railway_encased_andesite_fluid_pipe",
-      "act": 4,
+      "act": 5,
       "change": "keep",
       "skill": "engineering",
-      "level": 22,
+      "level": 30,
       "station": "exile:engineering_bench"
     },
     {
       "id": "createcasing:railway_encased_andesite_large_cogwheel",
-      "act": 4,
+      "act": 5,
       "change": "keep",
       "skill": "engineering",
-      "level": 22,
+      "level": 30,
       "station": "exile:engineering_bench"
     },
     {
       "id": "createcasing:railway_encased_bamboo_cogwheel",
-      "act": 4,
+      "act": 5,
       "change": "keep",
       "skill": "engineering",
-      "level": 22,
+      "level": 30,
       "station": "exile:engineering_bench"
     },
     {
       "id": "createcasing:railway_encased_bamboo_large_cogwheel",
-      "act": 4,
+      "act": 5,
       "change": "keep",
       "skill": "engineering",
-      "level": 22,
+      "level": 30,
       "station": "exile:engineering_bench"
     },
     {
       "id": "createcasing:railway_encased_bamboo_shaft",
-      "act": 4,
+      "act": 5,
       "change": "keep",
       "skill": "engineering",
-      "level": 22,
+      "level": 30,
       "station": "exile:engineering_bench"
     },
     {
       "id": "createcasing:railway_encased_birch_cogwheel",
-      "act": 4,
+      "act": 5,
       "change": "keep",
       "skill": "engineering",
-      "level": 22,
+      "level": 30,
       "station": "exile:engineering_bench"
     },
     {
       "id": "createcasing:railway_encased_birch_large_cogwheel",
-      "act": 4,
+      "act": 5,
       "change": "keep",
       "skill": "engineering",
-      "level": 22,
+      "level": 30,
       "station": "exile:engineering_bench"
     },
     {
       "id": "createcasing:railway_encased_birch_shaft",
-      "act": 4,
+      "act": 5,
       "change": "keep",
       "skill": "engineering",
-      "level": 22,
+      "level": 30,
       "station": "exile:engineering_bench"
     },
     {
       "id": "createcasing:railway_encased_brass_cogwheel",
-      "act": 4,
+      "act": 5,
       "change": "keep",
       "skill": "engineering",
-      "level": 22,
+      "level": 30,
       "station": "exile:engineering_bench"
     },
     {
       "id": "createcasing:railway_encased_brass_fluid_pipe",
-      "act": 4,
+      "act": 5,
       "change": "keep",
       "skill": "engineering",
-      "level": 22,
+      "level": 30,
       "station": "exile:engineering_bench"
     },
     {
       "id": "createcasing:railway_encased_brass_large_cogwheel",
-      "act": 4,
+      "act": 5,
       "change": "keep",
       "skill": "engineering",
-      "level": 22,
+      "level": 30,
       "station": "exile:engineering_bench"
     },
     {
       "id": "createcasing:railway_encased_brass_shaft",
-      "act": 4,
+      "act": 5,
       "change": "keep",
       "skill": "engineering",
-      "level": 22,
+      "level": 30,
       "station": "exile:engineering_bench"
     },
     {
       "id": "createcasing:railway_encased_chain_drive",
-      "act": 4,
+      "act": 5,
       "change": "keep",
       "skill": "engineering",
-      "level": 22,
+      "level": 30,
       "station": "exile:engineering_bench"
     },
     {
       "id": "createcasing:railway_encased_cherry_cogwheel",
-      "act": 4,
+      "act": 5,
       "change": "keep",
       "skill": "engineering",
-      "level": 22,
+      "level": 30,
       "station": "exile:engineering_bench"
     },
     {
       "id": "createcasing:railway_encased_cherry_large_cogwheel",
-      "act": 4,
+      "act": 5,
       "change": "keep",
       "skill": "engineering",
-      "level": 22,
+      "level": 30,
       "station": "exile:engineering_bench"
     },
     {
       "id": "createcasing:railway_encased_cherry_shaft",
-      "act": 4,
+      "act": 5,
       "change": "keep",
       "skill": "engineering",
-      "level": 22,
+      "level": 30,
       "station": "exile:engineering_bench"
     },
     {
       "id": "createcasing:railway_encased_cogwheel",
-      "act": 4,
+      "act": 5,
       "change": "keep",
       "skill": "engineering",
-      "level": 22,
+      "level": 30,
       "station": "exile:engineering_bench"
     },
     {
       "id": "createcasing:railway_encased_copper_cogwheel",
-      "act": 4,
+      "act": 5,
       "change": "keep",
       "skill": "engineering",
-      "level": 22,
+      "level": 30,
       "station": "exile:engineering_bench"
     },
     {
       "id": "createcasing:railway_encased_copper_large_cogwheel",
-      "act": 4,
+      "act": 5,
       "change": "keep",
       "skill": "engineering",
-      "level": 22,
+      "level": 30,
       "station": "exile:engineering_bench"
     },
     {
       "id": "createcasing:railway_encased_copper_shaft",
-      "act": 4,
+      "act": 5,
       "change": "keep",
       "skill": "engineering",
-      "level": 22,
+      "level": 30,
       "station": "exile:engineering_bench"
     },
     {
       "id": "createcasing:railway_encased_crimson_cogwheel",
-      "act": 4,
+      "act": 5,
       "change": "keep",
       "skill": "engineering",
-      "level": 22,
+      "level": 30,
       "station": "exile:engineering_bench"
     },
     {
       "id": "createcasing:railway_encased_crimson_large_cogwheel",
-      "act": 4,
+      "act": 5,
       "change": "keep",
       "skill": "engineering",
-      "level": 22,
+      "level": 30,
       "station": "exile:engineering_bench"
     },
     {
       "id": "createcasing:railway_encased_crimson_shaft",
-      "act": 4,
+      "act": 5,
       "change": "keep",
       "skill": "engineering",
-      "level": 22,
+      "level": 30,
       "station": "exile:engineering_bench"
     },
     {
       "id": "createcasing:railway_encased_dark_oak_cogwheel",
-      "act": 4,
+      "act": 5,
       "change": "keep",
       "skill": "engineering",
-      "level": 22,
+      "level": 30,
       "station": "exile:engineering_bench"
     },
     {
       "id": "createcasing:railway_encased_dark_oak_large_cogwheel",
-      "act": 4,
+      "act": 5,
       "change": "keep",
       "skill": "engineering",
-      "level": 22,
+      "level": 30,
       "station": "exile:engineering_bench"
     },
     {
       "id": "createcasing:railway_encased_dark_oak_shaft",
-      "act": 4,
+      "act": 5,
       "change": "keep",
       "skill": "engineering",
-      "level": 22,
+      "level": 30,
       "station": "exile:engineering_bench"
     },
     {
       "id": "createcasing:railway_encased_fan",
-      "act": 4,
+      "act": 5,
       "change": "keep",
       "skill": "engineering",
-      "level": 22,
+      "level": 30,
       "station": "exile:engineering_bench"
     },
     {
       "id": "createcasing:railway_encased_fluid_pipe",
-      "act": 4,
+      "act": 5,
       "change": "keep",
       "skill": "engineering",
-      "level": 22,
+      "level": 30,
       "station": "exile:engineering_bench"
     },
     {
       "id": "createcasing:railway_encased_glass_shaft",
-      "act": 4,
+      "act": 5,
       "change": "keep",
       "skill": "engineering",
-      "level": 22,
+      "level": 30,
       "station": "exile:engineering_bench"
     },
     {
       "id": "createcasing:railway_encased_jungle_cogwheel",
-      "act": 4,
+      "act": 5,
       "change": "keep",
       "skill": "engineering",
-      "level": 22,
+      "level": 30,
       "station": "exile:engineering_bench"
     },
     {
       "id": "createcasing:railway_encased_jungle_large_cogwheel",
-      "act": 4,
+      "act": 5,
       "change": "keep",
       "skill": "engineering",
-      "level": 22,
+      "level": 30,
       "station": "exile:engineering_bench"
     },
     {
       "id": "createcasing:railway_encased_jungle_shaft",
-      "act": 4,
+      "act": 5,
       "change": "keep",
       "skill": "engineering",
-      "level": 22,
+      "level": 30,
       "station": "exile:engineering_bench"
     },
     {
       "id": "createcasing:railway_encased_large_cogwheel",
-      "act": 4,
+      "act": 5,
       "change": "keep",
       "skill": "engineering",
-      "level": 22,
+      "level": 30,
       "station": "exile:engineering_bench"
     },
     {
       "id": "createcasing:railway_encased_mangrove_cogwheel",
-      "act": 4,
+      "act": 5,
       "change": "keep",
       "skill": "engineering",
-      "level": 22,
+      "level": 30,
       "station": "exile:engineering_bench"
     },
     {
       "id": "createcasing:railway_encased_mangrove_large_cogwheel",
-      "act": 4,
+      "act": 5,
       "change": "keep",
       "skill": "engineering",
-      "level": 22,
+      "level": 30,
       "station": "exile:engineering_bench"
     },
     {
       "id": "createcasing:railway_encased_mangrove_shaft",
-      "act": 4,
+      "act": 5,
       "change": "keep",
       "skill": "engineering",
-      "level": 22,
+      "level": 30,
       "station": "exile:engineering_bench"
     },
     {
       "id": "createcasing:railway_encased_mldeg_shaft",
-      "act": 4,
+      "act": 5,
       "change": "keep",
       "skill": "engineering",
-      "level": 22,
+      "level": 30,
       "station": "exile:engineering_bench"
     },
     {
       "id": "createcasing:railway_encased_oak_cogwheel",
-      "act": 4,
+      "act": 5,
       "change": "keep",
       "skill": "engineering",
-      "level": 22,
+      "level": 30,
       "station": "exile:engineering_bench"
     },
     {
       "id": "createcasing:railway_encased_oak_large_cogwheel",
-      "act": 4,
+      "act": 5,
       "change": "keep",
       "skill": "engineering",
-      "level": 22,
+      "level": 30,
       "station": "exile:engineering_bench"
     },
     {
       "id": "createcasing:railway_encased_oak_shaft",
-      "act": 4,
+      "act": 5,
       "change": "keep",
       "skill": "engineering",
-      "level": 22,
+      "level": 30,
       "station": "exile:engineering_bench"
     },
     {
       "id": "createcasing:railway_encased_shaft",
-      "act": 4,
+      "act": 5,
       "change": "keep",
       "skill": "engineering",
-      "level": 22,
+      "level": 30,
       "station": "exile:engineering_bench"
     },
     {
       "id": "createcasing:railway_encased_spruce_shaft",
-      "act": 4,
+      "act": 5,
       "change": "keep",
       "skill": "engineering",
-      "level": 22,
+      "level": 30,
       "station": "exile:engineering_bench"
     },
     {
       "id": "createcasing:railway_encased_warped_cogwheel",
-      "act": 4,
+      "act": 5,
       "change": "keep",
       "skill": "engineering",
-      "level": 22,
+      "level": 30,
       "station": "exile:engineering_bench"
     },
     {
       "id": "createcasing:railway_encased_warped_large_cogwheel",
-      "act": 4,
+      "act": 5,
       "change": "keep",
       "skill": "engineering",
-      "level": 22,
+      "level": 30,
       "station": "exile:engineering_bench"
     },
     {
       "id": "createcasing:railway_encased_warped_shaft",
-      "act": 4,
+      "act": 5,
       "change": "keep",
       "skill": "engineering",
-      "level": 22,
+      "level": 30,
       "station": "exile:engineering_bench"
     },
     {
       "id": "createcasing:railway_encased_zinc_cogwheel",
-      "act": 4,
+      "act": 5,
       "change": "keep",
       "skill": "engineering",
-      "level": 22,
+      "level": 30,
       "station": "exile:engineering_bench"
     },
     {
       "id": "createcasing:railway_encased_zinc_fluid_pipe",
-      "act": 4,
+      "act": 5,
       "change": "keep",
       "skill": "engineering",
-      "level": 22,
+      "level": 30,
       "station": "exile:engineering_bench"
     },
     {
       "id": "createcasing:railway_encased_zinc_large_cogwheel",
-      "act": 4,
+      "act": 5,
       "change": "keep",
       "skill": "engineering",
-      "level": 22,
+      "level": 30,
       "station": "exile:engineering_bench"
     },
     {
       "id": "createcasing:railway_encased_zinc_shaft",
-      "act": 4,
+      "act": 5,
       "change": "keep",
       "skill": "engineering",
-      "level": 22,
+      "level": 30,
       "station": "exile:engineering_bench"
     },
     {
       "id": "createcasing:railway_gearbox",
-      "act": 4,
+      "act": 5,
       "change": "keep",
       "skill": "engineering",
-      "level": 22,
+      "level": 30,
       "station": "exile:engineering_bench"
     },
     {
       "id": "createcasing:railway_gearshift",
-      "act": 4,
+      "act": 5,
       "change": "keep",
       "skill": "engineering",
-      "level": 22,
+      "level": 30,
       "station": "exile:engineering_bench"
     },
     {
       "id": "createcasing:railway_mechanical_drill",
-      "act": 4,
+      "act": 5,
       "change": "keep",
       "skill": "engineering",
-      "level": 22,
+      "level": 30,
       "station": "exile:engineering_bench"
     },
     {
       "id": "createcasing:railway_mechanical_harvester",
-      "act": 4,
+      "act": 5,
       "change": "keep",
       "skill": "engineering",
-      "level": 22,
+      "level": 30,
       "station": "exile:engineering_bench"
     },
     {
       "id": "createcasing:railway_mechanical_plough",
-      "act": 4,
+      "act": 5,
       "change": "keep",
       "skill": "engineering",
-      "level": 22,
+      "level": 30,
       "station": "exile:engineering_bench"
     },
     {
       "id": "createcasing:railway_mechanical_roller",
-      "act": 4,
+      "act": 5,
       "change": "keep",
       "skill": "engineering",
-      "level": 22,
+      "level": 30,
       "station": "exile:engineering_bench"
     },
     {
       "id": "createcasing:railway_mechanical_saw",
-      "act": 4,
+      "act": 5,
       "change": "keep",
       "skill": "engineering",
-      "level": 22,
+      "level": 30,
       "station": "exile:engineering_bench"
     },
     {
       "id": "createcasing:railway_mixer",
-      "act": 4,
+      "act": 5,
       "change": "keep",
       "skill": "engineering",
-      "level": 22,
+      "level": 30,
       "station": "exile:engineering_bench"
     },
     {
       "id": "createcasing:railway_portable_storage_interface",
-      "act": 4,
+      "act": 5,
       "change": "keep",
       "skill": "engineering",
-      "level": 22,
+      "level": 30,
       "station": "exile:engineering_bench"
     },
     {
       "id": "createcasing:railway_press",
-      "act": 4,
+      "act": 5,
       "change": "keep",
       "skill": "engineering",
-      "level": 22,
+      "level": 30,
       "station": "exile:engineering_bench"
     },
     {
@@ -14546,10 +14531,10 @@
     },
     {
       "id": "createcasing:vertical_railway_gearbox",
-      "act": 4,
+      "act": 5,
       "change": "keep",
       "skill": "engineering",
-      "level": 22,
+      "level": 30,
       "station": "exile:engineering_bench"
     },
     {
@@ -16343,8 +16328,8 @@
     },
     {
       "id": "petrolpark:shared/drying_rack",
-      "act": 1,
-      "change": "hide"
+      "act": -1,
+      "change": "cut"
     },
     {
       "id": "petrolpark:shared/egg_white_bottle",

@@ -3143,6 +3143,11 @@
       "station": "create:mechanical_crafter"
     },
     {
+      "id": "minecraft:redstone",
+      "act": 3,
+      "change": "retag"
+    },
+    {
       "id": "offroad:borehead_bearing",
       "act": 4,
       "change": "recipe",

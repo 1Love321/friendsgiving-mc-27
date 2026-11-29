@@ -344,9 +344,7 @@
     {
       "id": "celestech:deepslate_ilmenite_ore",
       "act": 8,
-      "change": "hook",
-      "skill": "mining",
-      "level": 55
+      "change": "merge"
     },
     {
       "id": "celestech:deepslate_pentlandite_ore",
@@ -639,7 +637,7 @@
     {
       "id": "celestech:ilmenite",
       "act": 8,
-      "change": "keep"
+      "change": "merge"
     },
     {
       "id": "celestech:ilmenite_dust",
@@ -649,9 +647,7 @@
     {
       "id": "celestech:ilmenite_ore",
       "act": 8,
-      "change": "hook",
-      "skill": "mining",
-      "level": 55
+      "change": "merge"
     },
     {
       "id": "celestech:implant",
@@ -4670,11 +4666,8 @@
     },
     {
       "id": "oritech:fuel_generator_block",
-      "act": 7,
-      "change": "gate",
-      "skill": "engineering",
-      "level": 46,
-      "station": "exile:engineering_bench"
+      "act": -1,
+      "change": "cut"
     },
     {
       "id": "oritech:gold_clump",
@@ -5901,19 +5894,13 @@
     },
     {
       "id": "oritech:still_biofuel_block",
-      "act": 7,
-      "change": "keep",
-      "skill": "engineering",
-      "level": 46,
-      "station": "oritech:refinery_block"
+      "act": -1,
+      "change": "cut"
     },
     {
       "id": "oritech:still_biofuel_bucket",
-      "act": 7,
-      "change": "keep",
-      "skill": "engineering",
-      "level": 46,
-      "station": "oritech:refinery_block"
+      "act": -1,
+      "change": "cut"
     },
     {
       "id": "oritech:still_diesel_block",
@@ -6385,8 +6372,8 @@
     },
     {
       "id": "rocketnautics:deepslate_titanium_ore",
-      "act": -1,
-      "change": "cut"
+      "act": 8,
+      "change": "hook"
     },
     {
       "id": "rocketnautics:engine_nozzle",
@@ -6589,13 +6576,13 @@
     },
     {
       "id": "rocketnautics:raw_titanium",
-      "act": -1,
-      "change": "cut"
+      "act": 8,
+      "change": "keep"
     },
     {
       "id": "rocketnautics:raw_titanium_block",
-      "act": -1,
-      "change": "cut"
+      "act": 8,
+      "change": "keep"
     },
     {
       "id": "rocketnautics:rcs_thruster",
@@ -6723,8 +6710,8 @@
     },
     {
       "id": "rocketnautics:titanium_ore",
-      "act": -1,
-      "change": "cut"
+      "act": 8,
+      "change": "hook"
     },
     {
       "id": "rocketnautics:titanium_sheet",

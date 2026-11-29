@@ -39,8 +39,8 @@ create,create:brass_scaffolding,,block,1,Construction 5; brass,exile:masonry_tab
 create,create:brass_door,,block,1,Construction 5; brass casing,exile:masonry_table,construction,5,keep,none,,
 create,create:brass_table_cloth,,block,1,Construction 5; brass,exile:masonry_table,construction,5,keep,none,,
 create,create:copper_door,,block,0,Construction 1; copper casing,exile:masonry_table,construction,1,keep,none,,
-create,create:train_door,,block,4,Construction 22; railway casing,exile:masonry_table,construction,22,keep,none,,
-create,create:train_trapdoor,,block,4,Construction 22; railway casing,exile:masonry_table,construction,22,keep,none,,
+create,create:train_door,,block,5,Construction 30; train casing (Act 5),exile:masonry_table,construction,30,keep,none,,
+create,create:train_trapdoor,,block,5,Construction 30; train casing (Act 5),exile:masonry_table,construction,30,keep,none,,
 create,create:industrial_iron_block,,block,1,Construction 5; iron (stonecut),exile:masonry_table,construction,5,keep,none,,
 create,create:weathered_iron_block,,block,1,"Construction 5; iron, washed",exile:masonry_table,construction,5,keep,none,,
 create,create:andesite_alloy,Andesite Alloy,item,0,Engineering 1; andesite with a copper or iron nugget,exile:engineering_bench,engineering,1,recipe,datapack,,Crafting and mixing accept #c:nuggets/copper as well as iron (materials table)
@@ -92,9 +92,9 @@ create,create:bound_cardboard_block,,block,1,Cardboard and string,exile:masonry_
 create,create:cinder_flour,,item,4,"Crushed netherrack (the Nether, Act 4)",create:crushing_wheel,engineering,22,keep,none,,
 create,create:powdered_obsidian,,item,4,Crushed obsidian (Act 4),create:crushing_wheel,engineering,22,keep,none,,
 create,create:unprocessed_obsidian_sheet,,item,4,Obsidian powder,create:mechanical_press,engineering,22,keep,none,,
-create,create:sturdy_sheet,,item,4,Sequenced assembly on obsidian (Act 4),create:mechanical_press,engineering,22,keep,none,,Is #c:plates/obsidian: the train gate
-create,create:experience_nugget,,item,-,Not offered: see replaced_by,,,,cut,datapack,Resonance (Arcana machines),No vanilla XP (rule 8): removed from every crushing recipe and its block recipes
-create,create:experience_block,,block,-,Not offered: see replaced_by,,,,cut,datapack,Resonance (Arcana machines),No vanilla XP
+create,create:sturdy_sheet,,item,4,Sequenced assembly on obsidian (Act 4),create:mechanical_press,engineering,22,keep,none,,Is #c:plates/obsidian; schedules and Things and Misc's parts (trains moved to cobalt)
+create,create:experience_nugget,,item,-,Not offered: see replaced_by,,,,cut,datapack,create_enchantment_industry:experience,R7: Liquid Resonance (CEI's experience fluid) replaces it; no vanilla XP (rule 8)
+create,create:experience_block,,block,-,Not offered: see replaced_by,,,,cut,datapack,create_enchantment_industry:experience,R7: Liquid Resonance (CEI's experience fluid) replaces it; no vanilla XP (rule 8)
 create,create:chromatic_compound,,item,7,No source in Create 6,,,,hide,datapack,,Legacy items with no recipe; Create: Chromatic Return (materials family) has its own copies
 create,create:refined_radiance,,item,7,No source in Create 6,,,,hide,datapack,,Legacy items with no recipe; Create: Chromatic Return (materials family) has its own copies
 create,create:shadow_steel,,item,7,No source in Create 6,,,,hide,datapack,,Legacy items with no recipe; Create: Chromatic Return (materials family) has its own copies
@@ -225,15 +225,15 @@ create,create:contraption_controls,,block,1,Engineering 5; Electron tube,exile:e
 create,create:metal_bracket,,block,1,Engineering 5; Iron,exile:engineering_bench,engineering,5,keep,none,,
 create,create:metal_girder,Metal Girder,block,1,Engineering 5; Iron sheet,exile:engineering_bench,engineering,5,keep,none,,
 create,create:metal_girder_encased_shaft,,block,1,Engineering 5; Girder,exile:engineering_bench,engineering,5,keep,none,,
-create,create:copycat_panel,Copycat Panel,block,1,Engineering 5; Zinc,exile:engineering_bench,engineering,5,keep,none,,
-create,create:copycat_step,Copycat Step,block,1,Engineering 5; Zinc,exile:engineering_bench,engineering,5,keep,none,,
+create,create:copycat_panel,Copycat Panel,block,1,Not offered: see replaced_by,,,,hide,datapack,framedblocks:framed_panel,R6: FramedBlocks covers it; zinc stonecutting removed. Kept registered for placed blocks and recipes that name it
+create,create:copycat_step,Copycat Step,block,1,Not offered: see replaced_by,,,,hide,datapack,framedblocks:framed_slab_edge,R6: FramedBlocks covers it; zinc stonecutting removed. Kept registered for placed blocks and recipes that name it
 create,create:copycat_base,,block,1,Engineering 5; Internal,exile:engineering_bench,engineering,5,keep,none,,
 create,create:copycat_bars,,block,1,Engineering 5; Internal,exile:engineering_bench,engineering,5,keep,none,,
 create,create:schematicannon,Schematicannon,block,1,Engineering 5; Dispenser and iron block,exile:engineering_bench,engineering,5,keep,none,,
 create,create:peculiar_bell,Peculiar Bell,block,1,Engineering 5; Brass,exile:engineering_bench,engineering,5,keep,none,,
 create,create:placard,Placard,block,1,Engineering 5; Brass sheet,exile:engineering_bench,engineering,5,keep,none,,
-create,create:track,Train Track,block,1,"Engineering 5; Iron and zinc nuggets on sleepers (useful with trains, Act 4)",exile:engineering_bench,engineering,5,keep,none,,
-create,create:incomplete_track,,block,1,Engineering 5; Sequenced assembly,exile:engineering_bench,engineering,5,keep,none,,
+create,create:track,Train Track,block,5,Engineering 30; sleepers with a cobalt nugget and an iron or zinc nugget (Act 5),exile:engineering_bench,engineering,30,gate,datapack,,R2: trains are Act 5
+create,create:incomplete_track,,block,5,Engineering 30; Sequenced assembly,exile:engineering_bench,engineering,30,keep,none,,
 create,create:minecart_contraption,,block,1,Engineering 5; Cart assembler,exile:engineering_bench,engineering,5,keep,none,,
 create,create:chest_minecart_contraption,,block,1,Engineering 5; Cart assembler,exile:engineering_bench,engineering,5,keep,none,,
 create,create:furnace_minecart_contraption,,block,1,Engineering 5; Cart assembler,exile:engineering_bench,engineering,5,keep,none,,
@@ -260,17 +260,17 @@ create,create:blaze_burner,Blaze Burner (coal-fired),block,1,Engineering 5; empt
 create,create:blaze_cake_base,,item,4,"Cinder flour (Nether), egg, sugar",create:mechanical_press,engineering,22,keep,none,,
 create,create:blaze_cake,,item,4,"Filled with lava: Superheated (Blazing heat, Act 4)",create:spout,engineering,22,keep,none,,
 create,create:creative_blaze_cake,,item,0,Creative only,,,,hide,datapack,,
-create,create:railway_casing,Train Casing,block,4,Engineering 22; brass casing with a sturdy (obsidian) sheet,exile:engineering_bench,engineering,22,keep,none,,
-create,create:railway_encased_shaft,,block,4,Engineering 22; train casing,exile:engineering_bench,engineering,22,keep,none,,
-create,create:railway_encased_cogwheel,,block,4,Engineering 22; train casing,exile:engineering_bench,engineering,22,keep,none,,
-create,create:railway_encased_large_cogwheel,,block,4,Engineering 22; train casing,exile:engineering_bench,engineering,22,keep,none,,
-create,create:railway_encased_fluid_pipe,,block,4,Engineering 22; train casing,exile:engineering_bench,engineering,22,keep,none,,
-create,create:track_station,Train Station,block,4,"Engineering 22; train casing (obsidian, Act 4)",exile:engineering_bench,engineering,22,keep,none,,
-create,create:track_signal,Train Signal,block,4,"Engineering 22; train casing (obsidian, Act 4)",exile:engineering_bench,engineering,22,keep,none,,
-create,create:track_observer,Train Observer,block,4,"Engineering 22; train casing (obsidian, Act 4)",exile:engineering_bench,engineering,22,keep,none,,
-create,create:controls,Train Controls,block,4,"Engineering 22; train casing (obsidian, Act 4)",exile:engineering_bench,engineering,22,keep,none,,
-create,create:small_bogey,,block,4,"Engineering 22; train casing (obsidian, Act 4)",exile:engineering_bench,engineering,22,keep,none,,
-create,create:large_bogey,,block,4,"Engineering 22; train casing (obsidian, Act 4)",exile:engineering_bench,engineering,22,keep,none,,
+create,create:railway_casing,Train Casing,block,5,Engineering 30; brass casing with a cobalt ingot (Act 5),exile:engineering_bench,engineering,30,gate,datapack,,"R2: trains are Act 5 (was the obsidian sheet, Act 4)"
+create,create:railway_encased_shaft,,block,5,Engineering 30; train casing (Act 5),exile:engineering_bench,engineering,30,keep,none,,
+create,create:railway_encased_cogwheel,,block,5,Engineering 30; train casing (Act 5),exile:engineering_bench,engineering,30,keep,none,,
+create,create:railway_encased_large_cogwheel,,block,5,Engineering 30; train casing (Act 5),exile:engineering_bench,engineering,30,keep,none,,
+create,create:railway_encased_fluid_pipe,,block,5,Engineering 30; train casing (Act 5),exile:engineering_bench,engineering,30,keep,none,,
+create,create:track_station,Train Station,block,5,"Engineering 30; train casing (brass casing and a cobalt ingot, Act 5)",exile:engineering_bench,engineering,30,keep,none,,
+create,create:track_signal,Train Signal,block,5,"Engineering 30; train casing (brass casing and a cobalt ingot, Act 5)",exile:engineering_bench,engineering,30,keep,none,,
+create,create:track_observer,Train Observer,block,5,"Engineering 30; train casing (brass casing and a cobalt ingot, Act 5)",exile:engineering_bench,engineering,30,keep,none,,
+create,create:controls,Train Controls,block,5,"Engineering 30; train casing (brass casing and a cobalt ingot, Act 5)",exile:engineering_bench,engineering,30,keep,none,,
+create,create:small_bogey,,block,5,"Engineering 30; train casing (brass casing and a cobalt ingot, Act 5)",exile:engineering_bench,engineering,30,keep,none,,
+create,create:large_bogey,,block,5,"Engineering 30; train casing (brass casing and a cobalt ingot, Act 5)",exile:engineering_bench,engineering,30,keep,none,,
 create,create:schedule,Train Schedule,item,4,Engineering 22; obsidian sheet and paper,exile:engineering_bench,engineering,22,keep,none,,
 create,create:fake_track,,block,4,Internal,,,,hide,datapack,,
 create,create:packager,Packager,block,4,"Engineering 22; cardboard, iron, redstone and steel",exile:engineering_bench,engineering,22,gate,datapack,,Steel added so package logistics open at Act 4 (storage ladder)
@@ -346,7 +346,7 @@ create,mechanic:fan_haunting,,mechanic,4,Encased fan through soul fire (soul san
 create,mechanic:contraptions,,mechanic,0,"Bearings, pistons, chassis, glue",,,,keep,none,,
 create,mechanic:mechanical_crafting,,mechanic,1,Mechanical crafters,,,,hook,core-hook,One pattern system shared with Oritech and AE2 (Exile Core #22),Crafters stay; Core will require a learned pattern and pay base cost (no skill bonus)
 create,mechanic:schematics,,mechanic,1,Schematic table and schematicannon,,,,keep,none,,Prints from real materials; Create: Pattern Schematics adds repeats
-create,mechanic:trains,,mechanic,4,"Train casing (obsidian), stations, schedules",,,,keep,none,,Act 4-5 logistics; train addons are the vehicles family's
+create,mechanic:trains,,mechanic,5,"Train casing (cobalt), stations, schedules",,,,keep,none,,R2: Act 5 train rung; Steam 'n' Rails (vehicles) at 5 too
 create,mechanic:package_logistics,,mechanic,4,"Packagers (steel), frogports, stock links and tickers",,,,gate,datapack,,Act 4-5 storage ladder: links storehouses
 create,mechanic:wireless_redstone,,mechanic,4,Redstone links (glowstone),,,,gate,datapack,,Create links are wireless wiring (#22)
 create,mechanic:xp_from_crushing,,mechanic,-,Not offered: see replaced_by,,,,cut,datapack,Resonance (Arcana machines),Experience nuggets stripped from 160 Create recipes
@@ -495,7 +495,7 @@ create_connected,create_connected:wrapped_copycat_fence_gate,Wrapped Copycat Fen
 create_connected,create_connected:wrapped_copycat_stairs,Wrapped Copycat Stairs,item,1,Engineering 5; its recipe's materials (Act 1),exile:engineering_bench,engineering,5,keep,none,,
 create_connected,create_connected:wrapped_copycat_wall,Wrapped Copycat Wall,item,1,Engineering 5; its recipe's materials (Act 1),exile:engineering_bench,engineering,5,keep,none,,
 create_connected,create_connected:yellow_fan_dyeing_catalyst,Yellow Fan Dyeing Catalyst,item,1,Engineering 5; its recipe's materials (Act 1),exile:engineering_bench,engineering,5,keep,none,,
-create_connected,create_connected:*copycat*,Copycat set,item,-,Not offered: see replaced_by,,,,cut,config,Copycats+ (copycats:*) and Create's copycat panel and step,feature_categories.copycats = false; placed ones migrate to Copycats+
+create_connected,create_connected:*copycat*,Copycat set,item,-,Not offered: see replaced_by,,,,cut,config,Copycats+ working copycats (copycats:copycat_cogwheel...) and FramedBlocks shapes,feature_categories.copycats = false; placed ones migrate to Copycats+
 create_connected,create_connected:*linked_*,,item,4,"Engineering 22; Linked buttons, levers, transmitter: wireless wiring, Act 4 like redstone links",exile:engineering_bench,engineering,22,keep,none,,
 create_connected,create_connected:redstone_link_wildcard,,item,4,Engineering 22; Wildcard link,exile:engineering_bench,engineering,22,keep,none,,
 create_connected,create_connected:*kinetic_battery*,,item,2,Engineering 10; Precision mechanism,exile:engineering_bench,engineering,10,keep,none,,
@@ -654,7 +654,7 @@ createcasing,createcasing:*_item_drain,,block,1,Engineering 5; same as the Creat
 createcasing,createcasing:*_hose_pulley,,block,1,Engineering 5; same as the Create machine (Act 1),exile:engineering_bench,engineering,5,keep,none,,
 createcasing,createcasing:*_configurable_gearbox,,block,1,Engineering 5; same as the Create machine (Act 1),exile:engineering_bench,engineering,5,keep,none,,
 createcasing,createcasing:*steam_*,,block,2,Engineering 10; gold sheet (as the Create steam engine),exile:engineering_bench,engineering,10,keep,none,,
-createcasing,createcasing:*railway*,,block,4,Engineering 22; train casing (obsidian),exile:engineering_bench,engineering,22,keep,none,,
+createcasing,createcasing:*railway*,,block,5,Engineering 30; train casing (Act 5),exile:engineering_bench,engineering,30,keep,none,,
 createcasing,createcasing:*_sheet,,item,1,Pressed,create:mechanical_press,engineering,5,keep,none,,
 createcasing,createcasing:andesite_sheet,,item,1,Pressed andesite alloy,create:mechanical_press,engineering,5,keep,none,,
 createcasing,createcasing:*creative*,,block,7,Creative only,,,,hide,datapack,,
@@ -670,7 +670,7 @@ create_mixed_casing,create_mixed_casing:*casing_plate*,,block,1,Construction 5,e
 create_mixed_casing,create_mixed_casing:*brass*,,block,1,Construction 5; brass,exile:masonry_table,construction,5,keep,none,,
 create_mixed_casing,create_mixed_casing:*iron*,,block,1,Construction 5; iron,exile:masonry_table,construction,5,keep,none,,
 create_mixed_casing,create_mixed_casing:*copper*,,block,1,Construction 5; copper,exile:masonry_table,construction,5,keep,none,,
-create_mixed_casing,create_mixed_casing:*railway*,,block,4,Construction 22; train casing,exile:masonry_table,construction,22,keep,none,,
+create_mixed_casing,create_mixed_casing:*railway*,,block,5,Construction 30; train casing (Act 5),exile:masonry_table,construction,30,keep,none,,
 create_power_loader,create_power_loader:*andesite_chunk_loader,Andesite Chunk Loader,block,-,Not offered: see replaced_by,,,,cut,datapack,Exile Commons towns and Outpost Deeds (chunk keeping); trains use the brass loader,"#72: stationary loading is the economy's; recipe removed, enableStatic = false"
 create_power_loader,create_power_loader:*brass_chunk_loader,Brass Chunk Loader,block,4,"Engineering 22; precision mechanism and a respawn anchor (crying obsidian, glowstone: Act 4)",exile:engineering_bench,engineering,22,hook,core-hook,Draws from a town or Outpost Deed chunk budget (#72),Config: trains and moving contraptions only (enableStatic and enableStation = false)
 create_mobile_packages,create_mobile_packages:robo_bee,Robo Bee,item,4,Engineering 22; needs a packager or stock ticker (Act 4),exile:engineering_bench,engineering,22,config,config,,beeMaxDistance = 256: local delivery; long range is trains (design call)
@@ -691,7 +691,7 @@ create_things_and_misc,create_things_and_misc:bamboo_sail,Bamboo Sail,item,1,Eng
 create_things_and_misc,create_things_and_misc:birch_sail,Birch Sail,item,1,Engineering 5; its recipe's materials (Act 1),exile:engineering_bench,engineering,5,keep,none,,
 create_things_and_misc,create_things_and_misc:blaze_ballon,Blaze Ballon,item,1,Engineering 5; its recipe's materials (Act 1),exile:engineering_bench,engineering,5,keep,none,,
 create_things_and_misc,create_things_and_misc:blaze_ballon_fire,Blaze Balloon Canon,item,1,Engineering 5; its recipe's materials (Act 1),exile:engineering_bench,engineering,5,keep,none,,
-create_things_and_misc,create_things_and_misc:blaze_balloon_fire,Blaze Balloon Canon,item,1,Engineering 5; its recipe's materials (Act 1),exile:engineering_bench,engineering,5,keep,none,,
+create_things_and_misc,create_things_and_misc:blaze_balloon_fire,Blaze Balloon Canon,item,-,Not offered: see replaced_by,,,,cut,datapack,aeronautics:adjustable_burner,"A sail on a blaze burner that floats a Balloon Blaze entity, plus a cannon that fires them; no tie to Aeronautics envelopes. Flight is vehicles'"
 create_things_and_misc,create_things_and_misc:brass_brick_slab,Brass Bricks Slab,item,1,Engineering 5; its recipe's materials (Act 1),exile:engineering_bench,engineering,5,keep,none,,
 create_things_and_misc,create_things_and_misc:brass_brick_stairs,Brass Bricks Stairs,item,1,Engineering 5; its recipe's materials (Act 1),exile:engineering_bench,engineering,5,keep,none,,
 create_things_and_misc,create_things_and_misc:brass_bricks,Brass Bricks,item,1,Engineering 5; its recipe's materials (Act 1),exile:engineering_bench,engineering,5,keep,none,,
@@ -717,7 +717,7 @@ create_things_and_misc,create_things_and_misc:diluted_bonemeal,Diluted Bonemeal,
 create_things_and_misc,create_things_and_misc:diluted_bonemeal_bucket,,item,1,Engineering 5; its recipe's materials (Act 1),exile:engineering_bench,engineering,5,keep,none,,
 create_things_and_misc,create_things_and_misc:empty_card,Empty Card,item,0,Engineering 1; its recipe's materials (Act 0),exile:engineering_bench,engineering,1,keep,none,,
 create_things_and_misc,create_things_and_misc:empty_ticket,Empty Ticket,item,1,Engineering 5; its recipe's materials (Act 1),exile:engineering_bench,engineering,5,keep,none,,
-create_things_and_misc,create_things_and_misc:experience_sheet,Experience Sheet,item,0,Engineering 1; its recipe's materials (Act 0),exile:engineering_bench,engineering,1,keep,none,,
+create_things_and_misc,create_things_and_misc:experience_sheet,Experience Sheet,item,-,Not offered: see replaced_by,,,,cut,datapack,create_enchantment_industry:experience,Recipe removed in the first pass (made from experience nuggets)
 create_things_and_misc,create_things_and_misc:glue_packaging,Glue Packaging,item,1,Engineering 5; its recipe's materials (Act 1),exile:engineering_bench,engineering,5,keep,none,,
 create_things_and_misc,create_things_and_misc:green_sing,Train Sign,item,0,Engineering 1; its recipe's materials (Act 0),exile:engineering_bench,engineering,1,keep,none,,
 create_things_and_misc,create_things_and_misc:green_sing_1,Train Sign,item,0,Engineering 1; its recipe's materials (Act 0),exile:engineering_bench,engineering,1,keep,none,,
@@ -789,7 +789,7 @@ create_things_and_misc,create_things_and_misc:*_knife,,item,-,Not offered: see r
 create_things_and_misc,create_things_and_misc:sticky_boots_boots,,item,-,Not offered: see replaced_by,,,,cut,datapack,Tinkers boots (gear family),Gear rule 6
 create_things_and_misc,create_things_and_misc:spout_gun*,,item,-,Not offered: see replaced_by,,,,cut,datapack,Create spouts and Tinkers tools,Gear rule 6
 create_things_and_misc,create_things_and_misc:stoup_gun_water,,item,-,Not offered: see replaced_by,,,,cut,datapack,Create spouts and Tinkers tools,Gear rule 6
-create_things_and_misc,create_things_and_misc:experience_sheet,,item,-,Not offered: see replaced_by,,,,cut,datapack,Resonance (Arcana machines),
+create_things_and_misc,create_things_and_misc:experience_sheet,,item,-,Not offered: see replaced_by,,,,cut,datapack,create_enchantment_industry:experience,Recipe removed in the first pass (made from experience nuggets)
 create_things_and_misc,create_things_and_misc:mending_rune,,item,-,Not offered: see replaced_by,,,,cut,datapack,Tinkers repair (Mending leaves the pack),
 create_things_and_misc,create_things_and_misc:incomplete_mending_rune,,item,-,Not offered: see replaced_by,,,,cut,datapack,Tinkers repair,
 create_things_and_misc,create_things_and_misc:netherite_portable_whistle,,item,-,Not offered: see replaced_by,,,,cut,datapack,create_things_and_misc:portable_whistle,
@@ -806,8 +806,8 @@ create_things_and_misc,create_things_and_misc:train_stop,,item,4,Engineering 22;
 create_things_and_misc,create_things_and_misc:ticket,,item,4,Engineering 22; Train ticket,exile:engineering_bench,engineering,22,keep,none,,
 create_things_and_misc,create_things_and_misc:empty_ticket,,item,4,Engineering 22; Train ticket,exile:engineering_bench,engineering,22,keep,none,,
 create_things_and_misc,create_things_and_misc:portable_whistle,,item,4,"Engineering 22; Calls trains: gold, Act 4 use",exile:engineering_bench,engineering,22,keep,none,,
-create_things_and_misc,create_things_and_misc:blaze_ballon*,,item,4,"Engineering 22; Blaze burner balloon (superheat, Act 4)",exile:engineering_bench,engineering,22,keep,none,,
-create_things_and_misc,create_things_and_misc:blaze_balloon_fire,,item,4,Engineering 22; ,exile:engineering_bench,engineering,22,keep,none,,
+create_things_and_misc,create_things_and_misc:blaze_ballon*,,item,-,Not offered: see replaced_by,,,,cut,datapack,aeronautics:adjustable_burner,"A sail on a blaze burner that floats a Balloon Blaze entity, plus a cannon that fires them; no tie to Aeronautics envelopes. Flight is vehicles'"
+create_things_and_misc,create_things_and_misc:blaze_balloon_fire,,item,-,Not offered: see replaced_by,,,,cut,datapack,aeronautics:adjustable_burner,"A sail on a blaze burner that floats a Balloon Blaze entity, plus a cannon that fires them; no tie to Aeronautics envelopes. Flight is vehicles'"
 create_things_and_misc,create_things_and_misc:sturdy_sheet*,,item,4,Engineering 22; Sturdy sheet (obsidian),exile:engineering_bench,engineering,22,keep,none,,
 create_things_and_misc,create_things_and_misc:powdered_obsidian_block,,item,4,Engineering 22; Powdered obsidian,exile:engineering_bench,engineering,22,keep,none,,
 create_things_and_misc,create_things_and_misc:crushed_magma,,item,4,Engineering 22; Crushed magma (Nether),exile:engineering_bench,engineering,22,keep,none,,
@@ -828,7 +828,7 @@ create_dragons_plus,create_dragons_plus:rare_*,,item,4,Cosmetic package skins,,,
 create_dragons_plus,mechanic:fan_freezing,,mechanic,1,Fan through powder snow,,,,keep,none,,
 create_dragons_plus,mechanic:fan_sanding,,mechanic,1,Fan through sand,,,,keep,none,,
 create_dragons_plus,mechanic:fan_coloring,,mechanic,0,Fan through dye fluid,,,,keep,none,,
-create_dragons_plus,mechanic:fan_ending,,mechanic,8,Fan through dragon's breath,,,,keep,none,,
+create_dragons_plus,mechanic:fan_ending,,mechanic,8,Fan through dragon's breath,,,,keep,none,,Gated to Act 8 by its input: dragon's breath only comes from the End (dripstone duplication off). Covers cobblestone to end stone
 create_dragons_plus,recipe:create_dragons_plus:freezing/breeze_rod_from_blaze_rod,,recipe,-,Not offered: see replaced_by,,,,cut,datapack,The vanilla recipe or mob drop,One way to make each thing
 create_dragons_plus,recipe:create_dragons_plus:freezing/slime_ball_from_magma_cream,,recipe,-,Not offered: see replaced_by,,,,cut,datapack,The vanilla recipe or mob drop,One way to make each thing
 create_dragons_plus,recipe:create_dragons_plus:freezing/blue_ice_from_packed_ice,,recipe,-,Not offered: see replaced_by,,,,cut,datapack,The vanilla recipe or mob drop,One way to make each thing
@@ -877,3 +877,5 @@ create_ultimate_factory,recipe:create_ultimate_factory:crushing_deadcorals,,reci
 create_ultimate_factory,recipe:create_ultimate_factory:crushing_cryingobsidian,,recipe,4,Crying obsidian (finite),,,,keep,none,,
 create_ultimate_factory,recipe:create_ultimate_factory:mixing_dripstone,,recipe,0,Calcite and water,,,,keep,none,,
 create_ultimate_factory,recipe:create_ultimate_factory:splashing_terracotta,,recipe,0,Washes dye off,,,,keep,none,,
+petrolpark,petrolpark:shared/drying_rack,,block,-,Not offered: see replaced_by,,,,cut,datapack,twilightforest:oak_drying_rack,One drying rack (Twilight Forest's); recipe and Petrolpark's drying recipe removed
+create_dragons_plus,mechanic:fan_coloring_contact,Dye fluid colours what touches it,mechanic,-,Not offered: see replaced_by,,,,cut,config,mechanic:fan_coloring,[dyeFluid] contact and open-pipe colouring off; Garnished's dye blowing and fan colouring stay

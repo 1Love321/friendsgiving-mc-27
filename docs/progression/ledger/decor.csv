@@ -232,7 +232,8 @@ copycats,copycats:wrapped_copycat,,block,1,"Zinc (Act 1) on the stonecutter, Con
 copycats,recipe:copycats:crafting/copycat_*,,recipe,1,Zinc by tag,,,,recipe,datapack,,create:zinc_ingot -> #c:ingots/zinc (rule 7)
 everycomp,everycomp:all_woods,,item,0,Creative tab icon,,,,hide,datapack,,
 everycomp,mechanic:everycomp_wood_sets,,mechanic,0,"Generated wood sets: Chipped, Create windows, Farmer's Delight cabinets, Handcrafted, Macaw's, Quark, Storage Drawers, Twilight, for every detected wood",,,,config,config,,"Covers Twilight (8 woods), Garnished (sepia, nut), Quark, Tinkers woods; Macaw's pieces that are hidden are switched off in everycomp-entries.toml. Our redwood is detected from its planks and log: verify in a dev world (#88)"
-everycomp,mechanic:everycomp_gaps,,mechanic,0,"Wood sets Every Compat has no module for: Create: Wooden Sails, Create Deco, Design n' Decor, Interiors",,,,hook,core-hook,"logical-completion generator (#88, #90)","Only Wooden Sails is per-wood among these; Twilight, Garnished and our woods lack sails"
+everycomp,mechanic:everycomp_gaps,,mechanic,0,"Wood sets Every Compat has no module for: Create Deco, Design n' Decor, Interiors (not per-wood), and Things and Misc's sails (per-wood: create-core's)",,,,hook,core-hook,"logical-completion generator (#88, #90)","Twilight, Garnished (nut, sepia), Quark, Tinkers and our woods lack Things and Misc sails"
+everycomp,mechanic:everycomp_drawers_recipe,,mechanic,3,Every Compat's generated Storage Drawers must use the Resonium recipe shape storage set for oak drawers,,,,hook,core-hook,"storage family's drawer recipes (#76, #88)","Storage request: check in game whether EC copies the overridden oak recipe; if not, write per-wood recipes"
 createdeco,createdeco:*,Create Deco,block,1,"Iron, zinc, copper or brass worked at the masonry table or a Create press, Construction 5",exile:masonry_table,construction,5,keep,none,,Metal decor follows its metal's act; bricks follow the stone
 createdeco,createdeco:*andesite*,,block,0,Needs andesite alloy (Act 0),exile:masonry_table,construction,1,keep,none,,
 createdeco,createdeco:*copper*,,block,0,Needs copper (Act 0),exile:masonry_table,construction,1,keep,none,,
@@ -251,7 +252,10 @@ createdeco,createdeco:*_coin,,item,-,Cut: the pack has four coins,,,,cut,datapac
 createdeco,createdeco:*_coinstack,,block,-,Cut with the coins,,,,cut,datapack,exile_commons:copper_coin,
 createdeco,createdeco:netherite_nugget,,item,5,Netherite (Act 5),,,,keep,none,,Request materials: one netherite nugget item (#c:nuggets/netherite)
 createdeco,createdeco:zinc_sheet,,item,1,Zinc pressed in a Create press (Act 1),create:mechanical_press,engineering,5,keep,none,,Request materials: tag #c:plates/zinc
-createdeco,createdeco:industrial_iron_*,,block,1,"Industrial iron (Create's iron block, Act 1)",,,,keep,none,,Request materials: decide whether industrial iron ingot/nugget/sheet merge with cast iron
+createdeco,createdeco:industrial_iron_*,,block,1,"Industrial iron decor (Create's industrial iron block, Act 1)",exile:masonry_table,construction,5,gate,none,,
+createdeco,createdeco:industrial_iron_ingot,,item,1,Merged: Almost Unified swaps it for cast iron (materials),,,,merge,datapack,#c:ingots/cast_iron,Materials folds Create Deco's industrial iron into cast iron; Create's industrial iron block stays
+createdeco,createdeco:industrial_iron_nugget,,item,1,Merged: Almost Unified swaps it for cast iron (materials),,,,merge,datapack,#c:nuggets/cast_iron,Materials folds Create Deco's industrial iron into cast iron; Create's industrial iron block stays
+createdeco,createdeco:industrial_iron_sheet,,item,1,Merged: Almost Unified swaps it for cast iron (materials),,,,merge,datapack,#c:plates/cast_iron,Materials folds Create Deco's industrial iron into cast iron; Create's industrial iron block stays
 dndecor,dndecor:*,Design n' Decor,block,1,"Metal, stone or dye at the masonry table or the stonecutter, Construction 5",exile:masonry_table,construction,5,keep,none,,"Colour skins of Create parts (cogwheels, flywheels, fans, crushing wheels, millstones, display boards) are looks, not new machines"
 dndecor,dndecor:*copper*,,block,0,Needs copper (Act 0),exile:masonry_table,construction,1,keep,none,,
 dndecor,dndecor:*andesite*,,block,0,Needs andesite (Act 0),exile:masonry_table,construction,1,keep,none,,
@@ -450,9 +454,7 @@ interiors,interiors:*,Create: Interiors,block,1,"Wool and a Create seat at the c
 interiors,interiors:kelp_*,,block,1,Dried kelp and a Create seat,exile:carpentry_bench,construction,5,keep,none,,
 interiors,interiors:*_cushion,,item,0,Wool at the loom (an upholstery part),exile:loom,tailoring,1,keep,none,,
 interiors,interiors:seatwood_planks,,block,1,Crafting part,exile:carpentry_bench,construction,5,keep,none,,
-create_wooden_sails,create_wooden_sails:*,Wooden sails,block,0,"Planks and andesite alloy (Act 0) at the carpentry bench, Engineering 1",exile:carpentry_bench,engineering,1,keep,none,,"Windmill sails in each wood: same job as Create's sail, a different look"
-create_wooden_sails,create_wooden_sails:crimson_sail,,block,4,Nether planks (Act 4),exile:carpentry_bench,engineering,22,gate,none,,
-create_wooden_sails,create_wooden_sails:warped_sail,,block,4,Nether planks (Act 4),exile:carpentry_bench,engineering,22,gate,none,,
+create_wooden_sails,create_wooden_sails:*,Wooden sails,block,-,Cut: a second set of wooden windmill sails (ruling R5),,,,cut,datapack,create_things_and_misc:*_sail,Create: Things and Misc's sails (fixed by create-core) are the one set; recipes removed
 createharmonics,createharmonics:andesite_jukebox,,block,1,"Andesite alloy, rose quartz and a transmitter (Act 1), Engineering 5",exile:engineering_bench,engineering,5,keep,none,,Plays ethereal records on rotation; scores as room decor
 createharmonics,createharmonics:ethereal_record_base,,item,1,"A music disc, amethyst and iron sheets",exile:engineering_bench,engineering,5,keep,none,,
 createharmonics,createharmonics:record_press_base,,block,1,"Mechanical crafter: brass, electron tubes, a precision mechanism",create:mechanical_crafter,engineering,5,keep,none,,

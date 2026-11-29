@@ -119,6 +119,16 @@
       ],
       "name": "essence",
       "rolls": 1.0
+    },
+    {
+      "rolls": 1,
+      "bonus_rolls": 0.0,
+      "entries": [
+        {
+          "type": "minecraft:loot_table",
+          "value": "irons_spellbooks:entities/lich_scrolls"
+        }
+      ]
     }
   ],
   "random_sequence": "twilightforest:entities/lich",

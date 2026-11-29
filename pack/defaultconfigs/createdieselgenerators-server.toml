@@ -6,6 +6,6 @@
 
 ["Server Configs"."Oil Config"]
 	# No oil chunks (including the infinite ones): crude oil comes from one finite source, the materials family's
-	# (TFMG / Oritech wells), and Diesel's pumpjack is cut. Nothing infinite before Act 7.
+	# (Oritech wells, ruling R1), and Diesel's pumpjack is cut. Nothing infinite before Act 7.
 	"Disable normal oil chunks" = true
 	"Disable high oil chunks" = true

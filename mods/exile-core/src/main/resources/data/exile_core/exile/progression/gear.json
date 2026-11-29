@@ -1550,6 +1550,12 @@
       "change": "hide"
     },
     {
+      "id": "minecraft:bolt_armor_trim_smithing_template",
+      "act": 3,
+      "change": "keep",
+      "station": "minecraft:smithing_table"
+    },
+    {
       "id": "minecraft:bow",
       "act": -1,
       "change": "cut"
@@ -1573,6 +1579,12 @@
       "id": "minecraft:chainmail_leggings",
       "act": -1,
       "change": "cut"
+    },
+    {
+      "id": "minecraft:coast_armor_trim_smithing_template",
+      "act": 1,
+      "change": "keep",
+      "station": "minecraft:smithing_table"
     },
     {
       "id": "minecraft:crossbow",
@@ -1605,6 +1617,11 @@
       "change": "cut"
     },
     {
+      "id": "minecraft:diamond_horse_armor",
+      "act": 6,
+      "change": "keep"
+    },
+    {
       "id": "minecraft:diamond_leggings",
       "act": -1,
       "change": "cut"
@@ -1625,9 +1642,21 @@
       "change": "cut"
     },
     {
+      "id": "minecraft:dune_armor_trim_smithing_template",
+      "act": 3,
+      "change": "keep",
+      "station": "minecraft:smithing_table"
+    },
+    {
       "id": "minecraft:elytra",
       "act": 8,
       "change": "hook"
+    },
+    {
+      "id": "minecraft:eye_armor_trim_smithing_template",
+      "act": 4,
+      "change": "keep",
+      "station": "minecraft:smithing_table"
     },
     {
       "id": "minecraft:fishing_rod",
@@ -1638,6 +1667,12 @@
       "id": "minecraft:flint_and_steel",
       "act": -1,
       "change": "cut"
+    },
+    {
+      "id": "minecraft:flow_armor_trim_smithing_template",
+      "act": 5,
+      "change": "keep",
+      "station": "minecraft:smithing_table"
     },
     {
       "id": "minecraft:golden_axe",
@@ -1665,6 +1700,11 @@
       "change": "cut"
     },
     {
+      "id": "minecraft:golden_horse_armor",
+      "act": 2,
+      "change": "keep"
+    },
+    {
       "id": "minecraft:golden_leggings",
       "act": -1,
       "change": "cut"
@@ -1683,6 +1723,12 @@
       "id": "minecraft:golden_sword",
       "act": -1,
       "change": "cut"
+    },
+    {
+      "id": "minecraft:host_armor_trim_smithing_template",
+      "act": 3,
+      "change": "keep",
+      "station": "minecraft:smithing_table"
     },
     {
       "id": "minecraft:iron_axe",
@@ -1708,6 +1754,11 @@
       "id": "minecraft:iron_hoe",
       "act": -1,
       "change": "cut"
+    },
+    {
+      "id": "minecraft:iron_horse_armor",
+      "act": 1,
+      "change": "keep"
     },
     {
       "id": "minecraft:iron_leggings",
@@ -1810,6 +1861,30 @@
       "change": "gate"
     },
     {
+      "id": "minecraft:raiser_armor_trim_smithing_template",
+      "act": 3,
+      "change": "keep",
+      "station": "minecraft:smithing_table"
+    },
+    {
+      "id": "minecraft:rib_armor_trim_smithing_template",
+      "act": 4,
+      "change": "keep",
+      "station": "minecraft:smithing_table"
+    },
+    {
+      "id": "minecraft:sentry_armor_trim_smithing_template",
+      "act": 1,
+      "change": "keep",
+      "station": "minecraft:smithing_table"
+    },
+    {
+      "id": "minecraft:shaper_armor_trim_smithing_template",
+      "act": 3,
+      "change": "keep",
+      "station": "minecraft:smithing_table"
+    },
+    {
       "id": "minecraft:shears",
       "act": -1,
       "change": "cut"
@@ -1820,9 +1895,27 @@
       "change": "cut"
     },
     {
+      "id": "minecraft:silence_armor_trim_smithing_template",
+      "act": 6,
+      "change": "keep",
+      "station": "minecraft:smithing_table"
+    },
+    {
+      "id": "minecraft:snout_armor_trim_smithing_template",
+      "act": 5,
+      "change": "keep",
+      "station": "minecraft:smithing_table"
+    },
+    {
       "id": "minecraft:spectral_arrow",
       "act": 4,
       "change": "hide"
+    },
+    {
+      "id": "minecraft:spire_armor_trim_smithing_template",
+      "act": 8,
+      "change": "keep",
+      "station": "minecraft:smithing_table"
     },
     {
       "id": "minecraft:stone_axe",
@@ -1850,6 +1943,12 @@
       "change": "cut"
     },
     {
+      "id": "minecraft:tide_armor_trim_smithing_template",
+      "act": 3,
+      "change": "keep",
+      "station": "minecraft:smithing_table"
+    },
+    {
       "id": "minecraft:tipped_arrow",
       "act": 3,
       "change": "hide"
@@ -1863,6 +1962,30 @@
       "id": "minecraft:turtle_helmet",
       "act": -1,
       "change": "cut"
+    },
+    {
+      "id": "minecraft:vex_armor_trim_smithing_template",
+      "act": 2,
+      "change": "keep",
+      "station": "minecraft:smithing_table"
+    },
+    {
+      "id": "minecraft:ward_armor_trim_smithing_template",
+      "act": 6,
+      "change": "keep",
+      "station": "minecraft:smithing_table"
+    },
+    {
+      "id": "minecraft:wayfinder_armor_trim_smithing_template",
+      "act": 3,
+      "change": "keep",
+      "station": "minecraft:smithing_table"
+    },
+    {
+      "id": "minecraft:wild_armor_trim_smithing_template",
+      "act": 3,
+      "change": "keep",
+      "station": "minecraft:smithing_table"
     },
     {
       "id": "minecraft:wolf_armor",
@@ -4147,8 +4270,8 @@
     },
     {
       "id": "tconstruct:knightmetal_cluster",
-      "act": 5,
-      "change": "merge"
+      "act": 8,
+      "change": "keep"
     },
     {
       "id": "tconstruct:knightmetal_ingot",
@@ -4162,7 +4285,7 @@
     },
     {
       "id": "tconstruct:knightmetal_shard",
-      "act": 5,
+      "act": 8,
       "change": "keep"
     },
     {
@@ -5012,17 +5135,17 @@
     },
     {
       "id": "tconstruct:molten_steeleaf",
-      "act": 5,
+      "act": 4,
       "change": "keep"
     },
     {
       "id": "tconstruct:molten_steeleaf_bucket",
-      "act": 5,
+      "act": 4,
       "change": "keep"
     },
     {
       "id": "tconstruct:molten_steeleaf_fluid",
-      "act": 5,
+      "act": 4,
       "change": "keep"
     },
     {

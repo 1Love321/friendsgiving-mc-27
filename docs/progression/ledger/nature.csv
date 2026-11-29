@@ -81,7 +81,7 @@ complicated_bees,recipe:complicated_bees:candle,Beeswax candle,recipe,-,Crafting
 complicated_bees,complicated_bees:honey_bread,Honey bread,item,2,Bread and honey at the kitchen,exile:kitchen,cooking,10,gate,datapack,,Food table row in exile/foods/complicated_bees.json
 complicated_bees,complicated_bees:honey_porkchop,Honey porkchop,item,2,Cooked porkchop and honey at the kitchen,exile:kitchen,cooking,10,gate,datapack,,
 complicated_bees,complicated_bees:ambrosia,Ambrosia,item,3,"Honey, pollen and royal jelly",exile:alchemy_bench,alchemy,15,keep,none,,A restorative reagent and a luxury food
-complicated_bees,complicated_bees:apiary,Apiary,block,2,"Planks, glass, silver and a comb; the Royal Comb from the Thrummother when Frontier lands",exile:carpentry_bench,farming,10,recipe,datapack,,Breeding opens at Act 2 (design). Frames show through glass
+complicated_bees,complicated_bees:apiary,Apiary,block,2,"Planks, Shardglass (glass panes until c:gems/shardglass has an item), silver and a comb; the Royal Comb from the Thrummother when Frontier lands",exile:carpentry_bench,farming,10,recipe,datapack,,Breeding opens at Act 2 (design). Frames show through a Shardglass window (R9 tag)
 complicated_bees,mechanic:apiary_royal_comb_gate,Apiary opened by the Royal Comb,mechanic,2,"The Thrummother, Waxen Hollow",,,,hook,core-hook,Exile Frontier's Royal Comb drop (#54),Until Frontier ships it the silver recipe gates the apiary
 complicated_bees,complicated_bees:frame,Frame,item,2,Sticks and string,,farming,10,keep,none,,
 complicated_bees,complicated_bees:waxed_frame,Waxed frame,item,2,Waxed sticks,,farming,10,keep,none,,
@@ -111,6 +111,7 @@ complicated_bees,complicated_bees:bee_sorter,Bee Sorter,block,3,"Bronze, brass, 
 complicated_bees,complicated_bees:bee_staff,Bee Staff,item,4,"Blaze rods, royal jelly",,farming,22,keep,none,,Function unverified in the jar; if it is a weapon the gear family cuts it (rule 6)
 complicated_bees,complicated_bees:mellarium_*,Mellarium (the alveary),block,3,A climate-controlled multiblock; parts in bronze,exile:carpentry_bench,farming,15,recipe,datapack,,"The alveary of the design (first multiblocks, Act 3); recipes moved to pack tags"
 complicated_bees,complicated_bees:mellarium_panel,Mellarium panel,item,3,"Honeyed planks, beeswax, royal jelly, pollen",,farming,15,keep,none,,
+complicated_bees,complicated_bees:mellarium_mutator,Mellarium mutator,block,3,Bronze and Resonium (amethyst bronze until the c:dusts/resonium tag has an item),,farming,15,recipe,datapack,,Raises mutation odds with catalysts; Resonium seat (R9 tag c:dusts/resonium or c:gems/resonium)
 complicated_bees,complicated_bees:mellarium_energy_cell,Mellarium energy cell,block,3,"Copper wire, bronze (first electricity)",,engineering,15,recipe,datapack,,FE in J (#35)
 complicated_bees,complicated_bees:mellarium_frame_housing_2,Mellarium frame housing,block,4,Steel,,farming,22,recipe,datapack,,Verb: more frame slots let climate frames combine
 complicated_bees,complicated_bees:mellarium_frame_housing_3,Large mellarium frame housing,block,5,Cobalt,,farming,30,recipe,datapack,,
@@ -151,6 +152,7 @@ complicated_bees,recipe:complicated_bees:mutation/mineral/*,Mineral-bee mutation
 complicated_bees,mechanic:bee_genetics,"Diploid genetics, Ledger odds",mechanic,2,Apiary,,,,hook,fork,One genome in exile-rules with the Complicated Bees fork (#54),"Visible genes, odds before committing, pity floor, no line extinction, chunk catch-up"
 complicated_bees,mechanic:gene_lab,Gene lab (sample and imprint alleles),mechanic,7,Oritech fork,,,,hook,fork,Oritech fork gene lab (#54),
 complicated_bees,mechanic:bee_effects,"Hive effects (aggressive, venomous, flaming, beatific, explorer, tribute, resurrection...)",mechanic,2,Species,,,,keep,none,,Check in the fork that tribute and resurrection make no gear or ore
+complicated_bees,mechanic:vanilla_bees,Vanilla bees and hives,mechanic,0,Wild hives robbed for honeycomb and honey; the crafted beehive is the Act 1 skep,,,,hook,fork,Vanilla bees become Complicated Bees' common wild species in the fork (#54),Wave 2 decision: vanilla bees stay as the Act 0-1 wild honey source; the vanilla family keeps their rows
 complicated_bees,config:complicated_bees-common,Item switches,config,0,-,,,,keep,none,,"All frames, foods and the staff stay on; nothing to change"
 sereneseasons,mechanic:seasons,"Seasons (8-day sub-seasons, a 96-day year)",mechanic,0,Always on in the Overworld,,,,keep,none,,The season input to Exile Core's climate layer (#21)
 sereneseasons,mechanic:crop_fertility,Seasonal crop fertility,mechanic,0,Every crop tagged with its seasons,,farming,1,retag,datapack,,"Tags now cover Farmer's Delight, Supplementaries, Garnished, Create Cafe, Create Stats, Broken Bad, Mad Lab, Oritech and our redwood; out of season grows slowly (behaviour 0 kept)"

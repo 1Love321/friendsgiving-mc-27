@@ -2265,7 +2265,7 @@
     {
       "id": "mowziesmobs:thatch_block",
       "act": 0,
-      "change": "keep",
+      "change": "merge",
       "skill": "construction",
       "level": 1,
       "station": "exile:carpentry_bench"

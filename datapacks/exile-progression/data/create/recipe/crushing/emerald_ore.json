@@ -1,22 +1,7 @@
 {
-  "ingredients": [
+  "neoforge:conditions": [
     {
-      "item": "minecraft:emerald_ore"
+      "type": "neoforge:false"
     }
-  ],
-  "processing_time": 350,
-  "results": [
-    {
-      "id": "minecraft:emerald"
-    },
-    {
-      "chance": 0.75,
-      "id": "minecraft:emerald"
-    },
-    {
-      "chance": 0.125,
-      "id": "minecraft:cobblestone"
-    }
-  ],
-  "type": "create:crushing"
+  ]
 }

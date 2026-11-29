@@ -1,6 +1,6 @@
 # Twilight family: The Twilight Forest (`twilightforest` 4.8.3345)
 
-Auditor pass, 29 Nov 2026. Ledger: `ledger/twilight.csv` (438 rows; `build.py --check --coverage twilight`: 0 errors, every
+Auditor pass, 29 Nov 2026. Ledger: `ledger/twilight.csv` (519 rows after wave 2; `build.py --check --coverage twilight`: 0 errors, every
 one of the mod's 1115 item and block ids covered).
 
 ## What was checked
@@ -99,19 +99,56 @@ gaps:
 
 ## Hooks needed (each can become an issue)
 
-1. **TF bestiary entries.** What: 49 mob rows and 9 boss rows need bestiary entries in Core's format. Where: Exile Core #19 (bestiary).
-   Done when every `mob:twilightforest:*` row in `ledger/twilight.csv` has an entry with its level band.
-2. **TF mob level scaling.** What: TF mobs and bosses take the act level bands above (22-55) through Core's monster
-   scaling. Why: TF's own stats are tuned for vanilla diamond gear. Done when a Naga fight at level 26 and a Snow Queen fight at 46
-   feel right in the playtest.
-3. **The Ledger map absorbs TF maps.** What: the magic map, maze map and ore map, and their foci, become layers or ingredients of the
-   Ledger's drawn map, after which the TF items are cut. Where: #19 (map). Done when the TF map rows change from `hook` to `cut`.
-4. **The ore meter goes to the survey tools.** What: the Resonance theodolite (Exploration 50) does the ore meter's job, and then the meter is cut.
-5. **Decide the traveller's gear.** What: the six Curios accessories and their modifiers (double jump, glide, step-up, water walk, night vision,
-   zoom...) either fold into the magic accessories, draughts and Tailoring perks, or stay as TF's Act 5 accessory line.
-   Done when the design call below is answered and the rows change from `hook`.
-6. **Optional: magic tree cores at Act 7.** What: if Ian wants them back, Core re-enables a core's function only for players
-   past Act 7 (TF's config is global, so it cannot gate by act).
+1. **Bestiary entries for Twilight Forest mobs and bosses**
+   - What: give the 49 mob rows and 9 boss rows bestiary entries in Core's format, each with its level band.
+   - Why: design rule "no mob without a bestiary entry".
+   - Where: Exile Core #19 (bestiary); the rows are `mob:twilightforest:*` in `ledger/twilight.csv`.
+   - Done when: every one of those rows has an entry.
+2. **Scale Twilight Forest mobs to the act level bands**
+   - What: TF mobs and bosses take the bands 22-55 through Core's monster scaling.
+   - Why: TF's stats are tuned for vanilla diamond gear.
+   - Where: Exile Core monster scaling.
+   - Done when: a Naga fight at level 26 and a Snow Queen fight at 46 play right in a four-player test.
+3. **Fold the Twilight Forest maps into the Ledger map**
+   - What: the magic, maze and ore maps, and their foci, become layers or ingredients of the Ledger's drawn map.
+   - Why: maps are one system.
+   - Where: #19 (map); the hook rows in `twilight.csv`.
+   - Done when: those rows change from `hook` to `cut` and the TF map recipes are removed.
+4. **Replace the ore meter with the survey theodolite**
+   - What: the Resonance theodolite (Exploration 50) counts ores, and then `twilightforest:ore_meter` is cut.
+   - Why: one prospecting tool.
+   - Where: #19 (survey tools).
+   - Done when: the theodolite exists and the ore meter row is `cut`.
+5. **Settle the traveller's gear**
+   - What: the six Curios accessories and their modifiers either fold into the magic accessories, draughts and Tailoring perks, or stay as TF's Act 5 accessory line.
+   - Why: their verbs (double jump, glide, water walk, night vision) overlap other pack systems.
+   - Where: `twilightforest:travellers_*` rows, `magic.md`.
+   - Done when: Ian answers design call 4 and the rows change from `hook`.
+6. **Optional: magic tree cores at Act 7**
+   - What: Core re-enables a core's function only for players past Act 7.
+   - Why: TF's config is global, so it cannot gate by act.
+   - Where: Exile Core, plus the `[Magic Trees]` keys in `twilightforest-common.toml`.
+   - Done when: Ian asks for it, and a chosen core works only after Act 7.
+
+## Wave 2 (29 Nov 2026)
+
+- **Holes: 28 to 0.** `check_holes` counts every matching cut row, even when a later row keeps the id. So the per-material gear globs
+  (`ironwood_*` and the rest), which had swallowed the ingots, blocks, furs and naga trophy and banner, are now one precise row per piece and tool.
+  I disabled `relinquish_keepsakes`, because it uncrafts the cut casket. I also disabled the traveller's vest `arrow_magnetism_modifier`, because it needs the cut ore magnet;
+  that one modifier is lost.
+- **Quark (one hollow log per vanilla wood).** TF's ten vanilla-wood hollow logs are now `hide` (replaced by `quark:hollow_*`), and their
+  stonecutting recipes are removed. TF structures still place them. TF-wood hollow logs stay as TF's.
+- **Materials (wrought iron).** `twilightforest:wrought_iron_bar` stays its own item. A new Act 5 recipe,
+  `twilightforest:exile/wrought_iron_bar` (2 `#c:ingots/iron` + `#c:nuggets/cobalt` makes 2), means the candelabra and the wrought
+  iron fence can be made. Both are now Act 5.
+- **Nature (Dynamic Trees).** Recorded exception `mechanic:twilightforest:tree_felling`: no Dynamic Trees addon exists for TF on 1.21.1.
+- **Magic.** The Lich's loot override has a new pool, `{"type":"minecraft:loot_table","value":"irons_spellbooks:entities/lich_scrolls"}`
+  (magic's table), so the Lich drops Iron's scrolls in place of the cut scepters.
+- **Gear.** Confirmed: ironwood, steeleaf, knightmetal and fiery stay Tinkers materials; nothing to change.
+- **R4.** One rope: TF's rope was already cut, in favour of Supplementaries'.
+- **R8.** The stonecutter rows stay as `minecraft:stonecutter` until the masonry table lands (#20).
+- **Generators.** Saved in `tools/progression/generators/twilight/`: `gen_ledger.py`, `gen_loot.py`, `gen_recipes.py` and `gen_data.py`, with TF's
+  upstream restriction and stalactite JSON in `upstream/`.
 
 ## Requests to other families
 
@@ -120,8 +157,7 @@ gaps:
   or plating from `twilightforest:naga_scale`; (d) TF's enchantments (fire_react, chill_aura, renewal, destruction) with
   Apothic Enchanting; (e) check whether `mystic_crown` gives armor; (f) Tinkers' own ender-geode knightmetal (Act 8) is a second knightmetal source.
   Cut it, or accept it as late knightmetal.
-- **magic:** make the four Lich scepters Iron's Spells drops (scrolls or foci for Magic Missile, Blood Siphon, Raise Dead
-  and Fortify) and add them to the Lich's loot, which I left without them. The peacock feather fan and the traveller's gear may
+- **magic:** done in wave 2: the Lich's loot pulls `irons_spellbooks:entities/lich_scrolls`. The peacock feather fan and the traveller's gear may
   belong with the magic accessories.
 - **materials:** unify `tconstruct:knightmetal_ingot` with `twilightforest:knightmetal_ingot` (TF's should win: it is the Act 5 source) and the
   copper nugget. Is `c:ingots/wrought_iron` (`twilightforest:wrought_iron_bar`) a pack alloy? Nothing makes it, and the

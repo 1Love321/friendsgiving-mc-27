@@ -603,10 +603,10 @@
     },
     {
       "id": "minecraft:beehive",
-      "act": 0,
-      "change": "keep",
+      "act": 1,
+      "change": "gate",
       "skill": "farming",
-      "level": 1,
+      "level": 5,
       "station": "exile:carpentry_bench"
     },
     {
@@ -1509,7 +1509,7 @@
     {
       "id": "minecraft:candle",
       "act": 0,
-      "change": "keep",
+      "change": "recipe",
       "skill": "construction",
       "level": 1,
       "station": "exile:workbench"
@@ -1530,7 +1530,7 @@
     {
       "id": "minecraft:carrot_on_a_stick",
       "act": 0,
-      "change": "keep",
+      "change": "recipe",
       "skill": "farming",
       "level": 1,
       "station": "exile:workbench"
@@ -7313,7 +7313,7 @@
     {
       "id": "minecraft:pumpkin_pie",
       "act": 0,
-      "change": "keep",
+      "change": "recipe",
       "skill": "cooking",
       "level": 1,
       "station": "exile:kitchen"
@@ -7819,14 +7819,6 @@
       "skill": "tailoring",
       "level": 1,
       "station": "exile:loom"
-    },
-    {
-      "id": "minecraft:redstone",
-      "act": 1,
-      "change": "hook",
-      "skill": "engineering",
-      "level": 5,
-      "station": "exile:engineering_bench"
     },
     {
       "id": "minecraft:redstone_block",
@@ -9343,7 +9335,7 @@
     {
       "id": "minecraft:warped_fungus_on_a_stick",
       "act": 4,
-      "change": "keep",
+      "change": "recipe",
       "skill": "construction",
       "level": 22,
       "station": "exile:workbench"

@@ -3,9 +3,8 @@
     {
       "entries": [
         {
-          "type": "minecraft:tag",
-          "name": "c:gems/certus_quartz",
-          "expand": true,
+          "type": "minecraft:item",
+          "name": "minecraft:obsidian",
           "weight": 5,
           "functions": [
             {
@@ -20,7 +19,7 @@
         },
         {
           "type": "minecraft:tag",
-          "name": "c:gems/diamond",
+          "name": "c:rods/blaze",
           "expand": true,
           "weight": 2,
           "functions": [
@@ -36,7 +35,7 @@
         },
         {
           "type": "minecraft:tag",
-          "name": "c:ingots/hepatizon",
+          "name": "c:nuggets/steel",
           "expand": true,
           "weight": 5,
           "functions": [
@@ -52,7 +51,38 @@
         },
         {
           "type": "minecraft:tag",
-          "name": "c:ingots/nickel",
+          "name": "c:ingots/steel",
+          "expand": true,
+          "weight": 1,
+          "functions": [
+            {
+              "function": "minecraft:set_count",
+              "count": {
+                "type": "minecraft:uniform",
+                "min": 1,
+                "max": 2
+              }
+            }
+          ]
+        },
+        {
+          "type": "minecraft:item",
+          "name": "minecraft:obsidian",
+          "weight": 1,
+          "functions": [
+            {
+              "function": "minecraft:set_count",
+              "count": {
+                "type": "minecraft:uniform",
+                "min": 1,
+                "max": 2
+              }
+            }
+          ]
+        },
+        {
+          "type": "minecraft:tag",
+          "name": "c:rods/blaze",
           "expand": true,
           "weight": 1,
           "functions": [
@@ -68,39 +98,7 @@
         },
         {
           "type": "minecraft:tag",
-          "name": "c:gems/certus_quartz",
-          "expand": true,
-          "weight": 1,
-          "functions": [
-            {
-              "function": "minecraft:set_count",
-              "count": {
-                "type": "minecraft:uniform",
-                "min": 1,
-                "max": 2
-              }
-            }
-          ]
-        },
-        {
-          "type": "minecraft:tag",
-          "name": "c:gems/diamond",
-          "expand": true,
-          "weight": 1,
-          "functions": [
-            {
-              "function": "minecraft:set_count",
-              "count": {
-                "type": "minecraft:uniform",
-                "min": 1,
-                "max": 2
-              }
-            }
-          ]
-        },
-        {
-          "type": "minecraft:tag",
-          "name": "c:ingots/hepatizon",
+          "name": "c:nuggets/steel",
           "expand": true,
           "weight": 5,
           "functions": [
@@ -116,7 +114,38 @@
         },
         {
           "type": "minecraft:tag",
-          "name": "c:ingots/nickel",
+          "name": "c:ingots/steel",
+          "expand": true,
+          "weight": 5,
+          "functions": [
+            {
+              "function": "minecraft:set_count",
+              "count": {
+                "type": "minecraft:uniform",
+                "min": 1,
+                "max": 2
+              }
+            }
+          ]
+        },
+        {
+          "type": "minecraft:item",
+          "name": "minecraft:obsidian",
+          "weight": 5,
+          "functions": [
+            {
+              "function": "minecraft:set_count",
+              "count": {
+                "type": "minecraft:uniform",
+                "min": 1,
+                "max": 2
+              }
+            }
+          ]
+        },
+        {
+          "type": "minecraft:tag",
+          "name": "c:rods/blaze",
           "expand": true,
           "weight": 5,
           "functions": [
@@ -132,39 +161,7 @@
         },
         {
           "type": "minecraft:tag",
-          "name": "c:gems/certus_quartz",
-          "expand": true,
-          "weight": 5,
-          "functions": [
-            {
-              "function": "minecraft:set_count",
-              "count": {
-                "type": "minecraft:uniform",
-                "min": 1,
-                "max": 2
-              }
-            }
-          ]
-        },
-        {
-          "type": "minecraft:tag",
-          "name": "c:gems/diamond",
-          "expand": true,
-          "weight": 5,
-          "functions": [
-            {
-              "function": "minecraft:set_count",
-              "count": {
-                "type": "minecraft:uniform",
-                "min": 1,
-                "max": 2
-              }
-            }
-          ]
-        },
-        {
-          "type": "minecraft:tag",
-          "name": "c:ingots/hepatizon",
+          "name": "c:nuggets/steel",
           "expand": true,
           "weight": 3,
           "functions": [
@@ -180,7 +177,38 @@
         },
         {
           "type": "minecraft:tag",
-          "name": "c:ingots/nickel",
+          "name": "c:ingots/steel",
+          "expand": true,
+          "weight": 3,
+          "functions": [
+            {
+              "function": "minecraft:set_count",
+              "count": {
+                "type": "minecraft:uniform",
+                "min": 1,
+                "max": 2
+              }
+            }
+          ]
+        },
+        {
+          "type": "minecraft:item",
+          "name": "minecraft:obsidian",
+          "weight": 3,
+          "functions": [
+            {
+              "function": "minecraft:set_count",
+              "count": {
+                "type": "minecraft:uniform",
+                "min": 1,
+                "max": 2
+              }
+            }
+          ]
+        },
+        {
+          "type": "minecraft:tag",
+          "name": "c:rods/blaze",
           "expand": true,
           "weight": 3,
           "functions": [
@@ -196,39 +224,7 @@
         },
         {
           "type": "minecraft:tag",
-          "name": "c:gems/certus_quartz",
-          "expand": true,
-          "weight": 3,
-          "functions": [
-            {
-              "function": "minecraft:set_count",
-              "count": {
-                "type": "minecraft:uniform",
-                "min": 1,
-                "max": 2
-              }
-            }
-          ]
-        },
-        {
-          "type": "minecraft:tag",
-          "name": "c:gems/diamond",
-          "expand": true,
-          "weight": 3,
-          "functions": [
-            {
-              "function": "minecraft:set_count",
-              "count": {
-                "type": "minecraft:uniform",
-                "min": 1,
-                "max": 2
-              }
-            }
-          ]
-        },
-        {
-          "type": "minecraft:tag",
-          "name": "c:ingots/hepatizon",
+          "name": "c:nuggets/steel",
           "expand": true,
           "weight": 5,
           "functions": [
@@ -244,7 +240,38 @@
         },
         {
           "type": "minecraft:tag",
-          "name": "c:ingots/nickel",
+          "name": "c:ingots/steel",
+          "expand": true,
+          "weight": 1,
+          "functions": [
+            {
+              "function": "minecraft:set_count",
+              "count": {
+                "type": "minecraft:uniform",
+                "min": 1,
+                "max": 2
+              }
+            }
+          ]
+        },
+        {
+          "type": "minecraft:item",
+          "name": "minecraft:obsidian",
+          "weight": 5,
+          "functions": [
+            {
+              "function": "minecraft:set_count",
+              "count": {
+                "type": "minecraft:uniform",
+                "min": 1,
+                "max": 2
+              }
+            }
+          ]
+        },
+        {
+          "type": "minecraft:tag",
+          "name": "c:rods/blaze",
           "expand": true,
           "weight": 1,
           "functions": [
@@ -260,7 +287,7 @@
         },
         {
           "type": "minecraft:tag",
-          "name": "c:gems/certus_quartz",
+          "name": "c:nuggets/steel",
           "expand": true,
           "weight": 5,
           "functions": [
@@ -276,7 +303,7 @@
         },
         {
           "type": "minecraft:tag",
-          "name": "c:gems/diamond",
+          "name": "c:ingots/steel",
           "expand": true,
           "weight": 1,
           "functions": [
@@ -291,9 +318,8 @@
           ]
         },
         {
-          "type": "minecraft:tag",
-          "name": "c:ingots/hepatizon",
-          "expand": true,
+          "type": "minecraft:item",
+          "name": "minecraft:obsidian",
           "weight": 5,
           "functions": [
             {
@@ -308,7 +334,7 @@
         },
         {
           "type": "minecraft:tag",
-          "name": "c:ingots/nickel",
+          "name": "c:rods/blaze",
           "expand": true,
           "weight": 1,
           "functions": [
@@ -324,23 +350,7 @@
         },
         {
           "type": "minecraft:tag",
-          "name": "c:gems/certus_quartz",
-          "expand": true,
-          "weight": 5,
-          "functions": [
-            {
-              "function": "minecraft:set_count",
-              "count": {
-                "type": "minecraft:uniform",
-                "min": 1,
-                "max": 2
-              }
-            }
-          ]
-        },
-        {
-          "type": "minecraft:tag",
-          "name": "c:gems/diamond",
+          "name": "c:nuggets/steel",
           "expand": true,
           "weight": 1,
           "functions": [
@@ -356,7 +366,38 @@
         },
         {
           "type": "minecraft:tag",
-          "name": "c:ingots/hepatizon",
+          "name": "c:ingots/steel",
+          "expand": true,
+          "weight": 1,
+          "functions": [
+            {
+              "function": "minecraft:set_count",
+              "count": {
+                "type": "minecraft:uniform",
+                "min": 1,
+                "max": 2
+              }
+            }
+          ]
+        },
+        {
+          "type": "minecraft:item",
+          "name": "minecraft:obsidian",
+          "weight": 1,
+          "functions": [
+            {
+              "function": "minecraft:set_count",
+              "count": {
+                "type": "minecraft:uniform",
+                "min": 1,
+                "max": 2
+              }
+            }
+          ]
+        },
+        {
+          "type": "minecraft:tag",
+          "name": "c:rods/blaze",
           "expand": true,
           "weight": 1,
           "functions": [
@@ -372,7 +413,7 @@
         },
         {
           "type": "minecraft:tag",
-          "name": "c:ingots/nickel",
+          "name": "c:nuggets/steel",
           "expand": true,
           "weight": 1,
           "functions": [
@@ -388,7 +429,38 @@
         },
         {
           "type": "minecraft:tag",
-          "name": "c:gems/certus_quartz",
+          "name": "c:ingots/steel",
+          "expand": true,
+          "weight": 1,
+          "functions": [
+            {
+              "function": "minecraft:set_count",
+              "count": {
+                "type": "minecraft:uniform",
+                "min": 1,
+                "max": 2
+              }
+            }
+          ]
+        },
+        {
+          "type": "minecraft:item",
+          "name": "minecraft:obsidian",
+          "weight": 1,
+          "functions": [
+            {
+              "function": "minecraft:set_count",
+              "count": {
+                "type": "minecraft:uniform",
+                "min": 1,
+                "max": 2
+              }
+            }
+          ]
+        },
+        {
+          "type": "minecraft:tag",
+          "name": "c:rods/blaze",
           "expand": true,
           "weight": 1,
           "functions": [
@@ -404,87 +476,7 @@
         },
         {
           "type": "minecraft:tag",
-          "name": "c:gems/diamond",
-          "expand": true,
-          "weight": 1,
-          "functions": [
-            {
-              "function": "minecraft:set_count",
-              "count": {
-                "type": "minecraft:uniform",
-                "min": 1,
-                "max": 2
-              }
-            }
-          ]
-        },
-        {
-          "type": "minecraft:tag",
-          "name": "c:ingots/hepatizon",
-          "expand": true,
-          "weight": 1,
-          "functions": [
-            {
-              "function": "minecraft:set_count",
-              "count": {
-                "type": "minecraft:uniform",
-                "min": 1,
-                "max": 2
-              }
-            }
-          ]
-        },
-        {
-          "type": "minecraft:tag",
-          "name": "c:ingots/nickel",
-          "expand": true,
-          "weight": 1,
-          "functions": [
-            {
-              "function": "minecraft:set_count",
-              "count": {
-                "type": "minecraft:uniform",
-                "min": 1,
-                "max": 2
-              }
-            }
-          ]
-        },
-        {
-          "type": "minecraft:tag",
-          "name": "c:gems/certus_quartz",
-          "expand": true,
-          "weight": 1,
-          "functions": [
-            {
-              "function": "minecraft:set_count",
-              "count": {
-                "type": "minecraft:uniform",
-                "min": 1,
-                "max": 2
-              }
-            }
-          ]
-        },
-        {
-          "type": "minecraft:tag",
-          "name": "c:gems/diamond",
-          "expand": true,
-          "weight": 1,
-          "functions": [
-            {
-              "function": "minecraft:set_count",
-              "count": {
-                "type": "minecraft:uniform",
-                "min": 1,
-                "max": 2
-              }
-            }
-          ]
-        },
-        {
-          "type": "minecraft:tag",
-          "name": "c:ingots/hepatizon",
+          "name": "c:nuggets/steel",
           "expand": true,
           "weight": 6,
           "functions": [
@@ -500,7 +492,7 @@
         },
         {
           "type": "minecraft:tag",
-          "name": "c:ingots/nickel",
+          "name": "c:ingots/steel",
           "expand": true,
           "weight": 5,
           "functions": [
@@ -515,9 +507,8 @@
           ]
         },
         {
-          "type": "minecraft:tag",
-          "name": "c:gems/certus_quartz",
-          "expand": true,
+          "type": "minecraft:item",
+          "name": "minecraft:obsidian",
           "weight": 1,
           "functions": [
             {

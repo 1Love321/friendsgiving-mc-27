@@ -3186,7 +3186,7 @@
     {
       "id": "farmersdelight:rope",
       "act": 0,
-      "change": "keep"
+      "change": "merge"
     },
     {
       "id": "farmersdelight:rope_fence",

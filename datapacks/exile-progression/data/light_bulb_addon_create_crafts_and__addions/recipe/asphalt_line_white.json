@@ -3,7 +3,7 @@
   "category": "building",
   "key": {
     "A": {
-      "item": "tfmg:asphalt"
+      "item": "createdieselgenerators:asphalt_block"
     },
     "W": {
       "tag": "c:dyes/white"

@@ -58156,91 +58156,58 @@
     },
     {
       "id": "create_wooden_sails:acacia_sail",
-      "act": 0,
-      "change": "keep",
-      "skill": "engineering",
-      "level": 1,
-      "station": "exile:carpentry_bench"
+      "act": -1,
+      "change": "cut"
     },
     {
       "id": "create_wooden_sails:bamboo_sail",
-      "act": 0,
-      "change": "keep",
-      "skill": "engineering",
-      "level": 1,
-      "station": "exile:carpentry_bench"
+      "act": -1,
+      "change": "cut"
     },
     {
       "id": "create_wooden_sails:birch_sail",
-      "act": 0,
-      "change": "keep",
-      "skill": "engineering",
-      "level": 1,
-      "station": "exile:carpentry_bench"
+      "act": -1,
+      "change": "cut"
     },
     {
       "id": "create_wooden_sails:cherry_sail",
-      "act": 0,
-      "change": "keep",
-      "skill": "engineering",
-      "level": 1,
-      "station": "exile:carpentry_bench"
+      "act": -1,
+      "change": "cut"
     },
     {
       "id": "create_wooden_sails:crimson_sail",
-      "act": 4,
-      "change": "gate",
-      "skill": "engineering",
-      "level": 22,
-      "station": "exile:carpentry_bench"
+      "act": -1,
+      "change": "cut"
     },
     {
       "id": "create_wooden_sails:dark_oak_sail",
-      "act": 0,
-      "change": "keep",
-      "skill": "engineering",
-      "level": 1,
-      "station": "exile:carpentry_bench"
+      "act": -1,
+      "change": "cut"
     },
     {
       "id": "create_wooden_sails:jungle_sail",
-      "act": 0,
-      "change": "keep",
-      "skill": "engineering",
-      "level": 1,
-      "station": "exile:carpentry_bench"
+      "act": -1,
+      "change": "cut"
     },
     {
       "id": "create_wooden_sails:mangrove_sail",
-      "act": 0,
-      "change": "keep",
-      "skill": "engineering",
-      "level": 1,
-      "station": "exile:carpentry_bench"
+      "act": -1,
+      "change": "cut"
     },
     {
       "id": "create_wooden_sails:oak_sail",
-      "act": 0,
-      "change": "keep",
-      "skill": "engineering",
-      "level": 1,
-      "station": "exile:carpentry_bench"
+      "act": -1,
+      "change": "cut"
     },
     {
       "id": "create_wooden_sails:spruce_sail",
-      "act": 0,
-      "change": "keep",
-      "skill": "engineering",
-      "level": 1,
-      "station": "exile:carpentry_bench"
+      "act": -1,
+      "change": "cut"
     },
     {
       "id": "create_wooden_sails:warped_sail",
-      "act": 4,
-      "change": "gate",
-      "skill": "engineering",
-      "level": 22,
-      "station": "exile:carpentry_bench"
+      "act": -1,
+      "change": "cut"
     },
     {
       "id": "createdeco:andesite_bars",
@@ -59563,102 +59530,153 @@
     {
       "id": "createdeco:industrial_iron_bars",
       "act": 1,
-      "change": "keep"
+      "change": "gate",
+      "skill": "construction",
+      "level": 5,
+      "station": "exile:masonry_table"
     },
     {
       "id": "createdeco:industrial_iron_bars_overlay",
       "act": 1,
-      "change": "keep"
+      "change": "gate",
+      "skill": "construction",
+      "level": 5,
+      "station": "exile:masonry_table"
     },
     {
       "id": "createdeco:industrial_iron_catwalk",
       "act": 1,
-      "change": "keep"
+      "change": "gate",
+      "skill": "construction",
+      "level": 5,
+      "station": "exile:masonry_table"
     },
     {
       "id": "createdeco:industrial_iron_catwalk_railing",
       "act": 1,
-      "change": "keep"
+      "change": "gate",
+      "skill": "construction",
+      "level": 5,
+      "station": "exile:masonry_table"
     },
     {
       "id": "createdeco:industrial_iron_catwalk_stairs",
       "act": 1,
-      "change": "keep"
+      "change": "gate",
+      "skill": "construction",
+      "level": 5,
+      "station": "exile:masonry_table"
     },
     {
       "id": "createdeco:industrial_iron_coin",
       "act": 1,
-      "change": "keep"
+      "change": "gate",
+      "skill": "construction",
+      "level": 5,
+      "station": "exile:masonry_table"
     },
     {
       "id": "createdeco:industrial_iron_coinstack",
       "act": 1,
-      "change": "keep"
+      "change": "gate",
+      "skill": "construction",
+      "level": 5,
+      "station": "exile:masonry_table"
     },
     {
       "id": "createdeco:industrial_iron_door",
       "act": 1,
-      "change": "keep"
+      "change": "gate",
+      "skill": "construction",
+      "level": 5,
+      "station": "exile:masonry_table"
     },
     {
       "id": "createdeco:industrial_iron_hull",
       "act": 1,
-      "change": "keep"
+      "change": "gate",
+      "skill": "construction",
+      "level": 5,
+      "station": "exile:masonry_table"
     },
     {
       "id": "createdeco:industrial_iron_ingot",
       "act": 1,
-      "change": "keep"
+      "change": "merge"
     },
     {
       "id": "createdeco:industrial_iron_ladder",
       "act": 1,
-      "change": "keep"
+      "change": "gate",
+      "skill": "construction",
+      "level": 5,
+      "station": "exile:masonry_table"
     },
     {
       "id": "createdeco:industrial_iron_mesh_fence",
       "act": 1,
-      "change": "keep"
+      "change": "gate",
+      "skill": "construction",
+      "level": 5,
+      "station": "exile:masonry_table"
     },
     {
       "id": "createdeco:industrial_iron_nugget",
       "act": 1,
-      "change": "keep"
+      "change": "merge"
     },
     {
       "id": "createdeco:industrial_iron_sheet",
       "act": 1,
-      "change": "keep"
+      "change": "merge"
     },
     {
       "id": "createdeco:industrial_iron_sheet_metal",
       "act": 1,
-      "change": "keep"
+      "change": "gate",
+      "skill": "construction",
+      "level": 5,
+      "station": "exile:masonry_table"
     },
     {
       "id": "createdeco:industrial_iron_support",
       "act": 1,
-      "change": "keep"
+      "change": "gate",
+      "skill": "construction",
+      "level": 5,
+      "station": "exile:masonry_table"
     },
     {
       "id": "createdeco:industrial_iron_support_wedge",
       "act": 1,
-      "change": "keep"
+      "change": "gate",
+      "skill": "construction",
+      "level": 5,
+      "station": "exile:masonry_table"
     },
     {
       "id": "createdeco:industrial_iron_trapdoor",
       "act": 1,
-      "change": "keep"
+      "change": "gate",
+      "skill": "construction",
+      "level": 5,
+      "station": "exile:masonry_table"
     },
     {
       "id": "createdeco:industrial_iron_window",
       "act": 1,
-      "change": "keep"
+      "change": "gate",
+      "skill": "construction",
+      "level": 5,
+      "station": "exile:masonry_table"
     },
     {
       "id": "createdeco:industrial_iron_window_pane",
       "act": 1,
-      "change": "keep"
+      "change": "gate",
+      "skill": "construction",
+      "level": 5,
+      "station": "exile:masonry_table"
     },
     {
       "id": "createdeco:iron_bars_overlay",

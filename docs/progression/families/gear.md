@@ -2,7 +2,8 @@
 
 Neo Tinkers' (`tconstruct`) and Mantle, Apotheosis, Apothic Enchanting, Apothic Attributes, Apothic Spawners, Create
 Stuff 'N Additions (`create_sa`), Create Goggles, Better Combat, First Aid, ParCool, GraveStone, FTB Ultimine, and
-vanilla's tools, weapons and armor. Ledger: `ledger/gear.csv` (562 rows). Audited 29 Nov 2026.
+vanilla's tools, weapons and armor. Ledger: `ledger/gear.csv` (591 rows). Audited 29 Nov 2026; wave 2 the same day. Generators:
+`tools/progression/generators/gear/` (`ids.py`, `gen_gear.py`, `gen_ledger.py`, then `wave2_datapack.py` and `wave2_ledger.py`).
 
 ## What was checked
 
@@ -24,10 +25,11 @@ vanilla's tools, weapons and armor. Ledger: `ledger/gear.csv` (562 rows). Audite
 | 1 | The smeltery (seared bricks, melter, heater, casting table and basin), sand casts. Iron, cast iron (Tinkers' pig iron reads cast iron), sky slime, slimesteel, copper by casting. Heavy tools (sledge hammer, excavator, broad axe, cleaver, scythe, battlesign), longbow, plate armor and shield, flint and brick, modifier worktable. Gem cutting and salvaging, simple reforging. Ultimine (Mining 10). |
 | 2 | Gold casts (reusable). Rose gold, electrum, lead, silver. Crossbow, sky staff, silky cloth, modifier crystals. Tome towers, gem cases, sigil of socketing. |
 | 3 | Bronze, amethyst bronze; Tinker's anvil. Enchanting opens (Apothic table from book, amethyst and bronze; seashelves), enchanted books become modifiers at the worktable. War pick, swasher. Defibrillator. |
-| 4 | The foundry and quench: scorched bricks, foundry controller, alloyer. Steel, obsidian, blood slime island (ichor, bloodshroom). Slimesuit, hellshelves, tomes, library, reforging table, melting pan. |
-| 5 | Cobalt, manyullyn, hepatizon, netherite (the Tinkers modifier with the bastion template), queen's slime, cinderslime, Twilight metals. Earth and ichor staffs, augmenting table. |
+| 4 | The foundry and quench: scorched bricks, foundry controller, alloyer. Steel, obsidian, ironwood and steeleaf (Twilight), blood slime island (ichor, bloodshroom). Slimesuit, hellshelves, tomes, library, reforging table, melting pan. |
+| 5 | Cobalt, manyullyn, hepatizon, netherite (the Tinkers modifier with the bastion template), queen's slime, cinderslime, knightmetal and fiery (Twilight). Earth and ichor staffs, augmenting table. |
 | 6 | Deepshelves and sculkshelves (echo resonators open the higher enchanting tiers), jeweled apple. |
-| 8 | Ender slime island (enderslime, enderbark), platinum, slime wings (the elytra replacement), endshelves, ender staff. |
+| 7 | Withering modifier (witherite, the Harbinger; R3). |
+| 8 | Ender slime island (enderslime, enderbark; ender-geode knightmetal clusters as late knightmetal), platinum, slime wings (the elytra replacement), endshelves, ender staff. |
 | 9-11 | Mythic rarity (Pinnacle band); new materials by hook. |
 
 Apotheosis bands: Haven acts 0-1, Frontier 2-3, Ascent 4-5, Summit 6-8, Pinnacle 9-11 (world tier, set by act through a
@@ -70,6 +72,20 @@ uncapped, injury debuffs off).
 Core data: `exile/furniture/tconstruct.json` acts follow the ladder (part builder and tinker station Act 0, worktable
 Act 1, scorched anvil Act 4, chests Act 0).
 
+Wave 2 (holes, R3, R12):
+- Off: 43 recipes that made or consumed cut items (vanilla-gear melting and part-builder recycling, Twilight
+  arctic and naga recycling, nahuatl firewood, venombone casting, Apotheosis upgrade templates).
+- Rewritten: gem cutting table (kama for shears), salvaging table (Tinkers pick head and small axe head for the iron
+  tools), lure modifier (3 spider eyes for cheese ingots), and the cast iron and emerald reinforcement recipes now name
+  fluids and results by id (`tconstruct:molten_iron`, `createbigcannons:molten_cast_iron`, the only fluid in
+  `c:molten_cast_iron`; `tfmg:cast_iron_*`, materials' canonical cast iron; `tconstruct:molten_amethyst_bronze`).
+- `c:tools/knife` gains `tconstruct:dagger` (R12). Ledger: 18 trim templates (kept, loot at their structure's act;
+  Tinkers armor takes trims through `tconstruct:armor_trim_modifier`), iron, golden and diamond horse armor (kept, mount
+  armor), Tinkers lead, bronze and steel material rows, the Withering and Act 8 tier hooks, steeleaf at Act 4,
+  knightmetal shard and cluster at Act 8; the goggles glob narrowed so the trim template is no longer cut.
+- `check_holes.py --family gear`: 2 lines left, both false positives: `tools/materials/casting/pig_iron` outputs the
+  material id `tconstruct:pig_iron` and `upgrade/lure` the modifier id `tconstruct:lure`; neither is an item.
+
 ## Cuts (full list in the ledger and `cuts.md`)
 
 - Vanilla tools, weapons and armor: to the Tinkers tool of the same job (sword, pickaxe, hand axe, mattock as the shovel,
@@ -84,34 +100,64 @@ Act 1, scorched anvil Act 4, chests Act 0).
 - Apotheosis potion charms (Core flasks), spawner runes and modules (spawners stay fixed), vanilla upgrade templates.
 - First Aid's bandage and plaster (`exile_core:bandage`). Mending and Life-Mending leave the pool.
 
-## Hooks needed (each can become an issue)
+## Hooks needed (each becomes an issue)
 
-1. **Exile Tinkers bridge (#6).** What: affix loot as Tinkers builds with act-band materials; mobs spawn with Tinkers
-   builds instead of vanilla gear (gear sets, zombies, piglins); enchantments to modifiers (Eterna tier, Quanta bonus
-   slot or curse; Mending, Life-Mending and Capturing map to nothing); gems to socket modifiers. Why: 96 affix loot
-   entries are off, so chests and invaders roll no gear today. Where: `mods/exile-tinkers`. Done when a Frontier-band
-   chest gives an affixed Tinkers sword and an invader zombie carries a Tinkers axe.
-2. **Exile Tinkers materials.** What: definitions, traits and textures for brass, bellbronze, verdigris alloy,
-   scorchsteel, starsteel, adamant, duratium and the war-engine metals; rename and recolor pig iron as cast iron; hand
-   forging copper at Act 0. Why: Materials tab rule 4. Done when each has a Tinkers row in game.
-3. **Exile Tinkers tools and modifiers.** What: the hammer (fall-scaled smash), Loyalty and Riptide for the javelin
-   (Tinkers has Channeling), wing membranes for End ships (and the vanilla elytra unwearable), a goggles helmet modifier
-   (Create's goggle predicate), a pneumatic drill modifier, the forging step. Done when the vanilla elytra and the goggle
-   trim can be cut.
-4. **Smeltery alloy tank locked until the Keeper's Crucible.** What: the smeltery melts and casts at Act 1 but alloys
-   from Act 4. Where: Exile Tinkers or Core, on `tconstruct:smeltery_controller`. Done when an Act 1 player can't alloy.
-5. **World tier from the act** (Core). Done when a player's Apotheosis tier changes as their act changes.
-6. **Resonance for Apotheosis costs** (#81, `XpBridge`). Reforging, augmenting and Apothic enchanting levels.
-7. **Ultimine range from Mining** (Core). Add `ftbultimine:max_blocks_modifier` by level: 10 = 3, 30 = 8, 45 = 16,
-   60 = 24, 70 = 32, 85 = 48, 99 = 64; config floor is 3. Done when Mining 30 mines 8.
-8. **ParCool actions from Agility** (Core). Learn actions for the player: 1 breakfall, dodge, hang on, climb up, crawl;
-   20 wall run, horizontal wall run; 30 slide; 40 wall jump; 45 fast run, long jump; 60 grapple, zipline; the rest at
-   10. Then set `enable_skill_tree_ui = false` in `parcool-server.toml`. Done when ParCool's own points are gone.
-9. **First Aid medicines to Core** (#80). Painkillers, morphine and the injectors become Core draughts once
-   `ExileBody.treat` reads flasks; client `overlayMode = OFF` in `firstaid-client.toml` (key not in the installed
-   configs, unverified).
-10. **Foundry stone breaker (#65).** Tinkers AOE tools (sledge, excavator) must respect the breaker rule; Ultimine is
-    excluded by tag already.
+1. **Exile Tinkers bridge: loot, mobs and enchantments as Tinkers builds**
+   - What: affix loot as Tinkers builds with act-band materials; mobs (gear sets, zombies, piglins, trial-chamber mobs)
+     spawn with Tinkers builds; enchantments to modifiers (Eterna tier, Quanta bonus slot or curse; Mending,
+     Life-Mending and Capturing map to nothing; Twilight's fire_react, chill_aura, renewal and destruction too); gems to
+     socket modifiers.
+   - Why: 96 affix loot entries are off and trial-chamber equipment tables are empty, so nothing rolls gear today.
+   - Where: `mods/exile-tinkers` (#6).
+   - Done when: a Frontier-band chest gives an affixed Tinkers sword and an invader zombie carries a Tinkers axe.
+2. **Exile Tinkers materials the pack adds**
+   - What: definitions, traits and textures for brass, bellbronze, verdigris alloy, scorchsteel, starsteel, adamant,
+     duratium, Ignitium (6), Enderite (8) and the war-engine metals; rename and recolor pig iron as cast iron; hand
+     forging copper at Act 0.
+   - Why: Materials tab rule 4; bosses' request. Where: `mods/exile-tinkers`.
+   - Done when: each has a Tinkers row in game and its act's tools can be built from it.
+3. **Exile Tinkers tools and modifiers**
+   - What: the hammer (fall-scaled smash, heavy core head, replaces the mace); Loyalty and Riptide for the javelin;
+     wing membranes for End ships (vanilla elytra unwearable); the goggles helmet modifier (Create's goggle predicate:
+     kinetic readout); a pneumatic drill modifier (Create SA, decor, late-tech drills); magnetic-anchor boots; a
+     respirator helmet modifier (toxins; vehicles' gas mask); a bee-proof armor modifier; the ten boss-trophy
+     modifiers and Cursed (Cursium); magic's foci, whips, mana-capacity trait, school wards, spellbound and autoloading
+     modifiers; lead lining (radiation); the forging step.
+   - Why: these carry the cut gear's jobs. Where: `mods/exile-tinkers` (#6).
+   - Done when: the vanilla elytra, mace and goggle trim can be cut and each listed modifier applies at the worktable.
+4. **Withering modifier from witherite (R3)**
+   - What: a Tinkers modifier, wither on hit, from `cataclysm:witherite_ingot` at Act 7. Why: ruling R3 (witherite is gear's,
+     the AE2 controller keeps the Nether Star). Where: `mods/exile-tinkers`, ledger row `mechanic:tconstruct:withering`.
+   - Done when: a witherite ingot at the worktable adds Withering to a sword.
+5. **Act 8 mining tier**
+   - What: a Tinkers harvest tier above netherite (tag `exile_tinkers:needs_platinum_tool` or similar) for platinum,
+     ilmenite and spodumene, with the Act 8 materials in it. Why: no vanilla tier sits above netherite (vanilla and
+     late-tech requests). Where: `mods/exile-tinkers` tier data. Done when: a netherite pick can't mine platinum ore and
+     an Act 8 Tinkers pick can.
+6. **Smeltery alloy tank locked until the Keeper's Crucible**
+   - What: the smeltery melts and casts at Act 1 but alloys from Act 4. Why: Materials tab. Where: Exile Tinkers or Core,
+     on `tconstruct:smeltery_controller`. Done when: an Act 1 player can't alloy.
+7. **World tier from the act**
+   - What: Apotheosis world tier set by the player's act (Haven 0-1 ... Pinnacle 9-11). Why: manual tiers are off.
+     Where: Core. Done when: a player's tier changes as their act changes.
+8. **Resonance for Apotheosis costs**
+   - What: reforging, augmenting and Apothic enchanting levels cost Resonance. Why: XP is Resonance (#81). Where: Core
+     `XpBridge`. Done when: the Apothic table takes Resonance, not levels.
+9. **Ultimine range from Mining**
+   - What: `ftbultimine:max_blocks_modifier` by level: 10 = 3, 30 = 8, 45 = 16, 60 = 24, 70 = 32, 85 = 48, 99 = 64 (config
+     floor 3). Why: the cap is gated by Mining. Where: Core skills. Done when: Mining 30 mines 8.
+10. **ParCool actions from Agility**
+    - What: learn actions by Agility level: 1 breakfall, dodge, hang on, climb up, crawl; 20 wall run, horizontal wall
+      run; 30 slide; 40 wall jump; 45 fast run, long jump; 60 grapple, zipline; the rest at 10; then
+      `enable_skill_tree_ui = false` in `parcool-server.toml`. Why: ParCool is the base of Agility. Where: Core skills.
+      Done when: ParCool's own points are gone.
+11. **First Aid medicines to Core**
+    - What: painkillers, morphine and the injectors become Core draughts once `ExileBody.treat` reads flasks; client
+      `overlayMode = OFF` in `firstaid-client.toml` (key unverified). Why: one body system (#80). Where: Core. Done
+      when: First Aid's medicines are hidden and Core's draughts heal parts.
+12. **Foundry stone breaker for Tinkers area tools**
+    - What: Tinkers AOE tools (sledge, excavator) respect the foundry-stone breaker rule; Ultimine is excluded by tag
+      already. Why: #65. Where: Core or Exile Tinkers break event. Done when: a sledge can't 3x3 foundry stone.
 
 ## Requests to other families
 
@@ -141,6 +187,15 @@ Act 1, scorched anvil Act 4, chests Act 0).
 | nature | Bee-proof armor modifier; scoop; Ultimine off branches | Add the modifier; the scoop stays a utility; branches are `#minecraft:logs`, excluded |
 | decor | A drill modifier | The pneumatic drill modifier above |
 | vehicles | Exile Tinkers respirator for the gas mask; aviator's goggles | Add a respirator helmet modifier (toxins); goggles go through the goggles modifier |
+| vehicles (wave 2) | Jetpack in the chest slot; plunger launcher a tool; Tinkers wings at Act 8 | The jetpack is vehicles' item: allowed if it gives 0 armor (set that in its config, gear does not own it); plunger is a tool; wings are Act 8 (slime wings, wing membranes in hook 3) |
+| food | `tconstruct:dagger` in `#c:tools/knife`; Backstabbing and Garnished enchantments; Tinkers bacon | Dagger tagged (R12). Backstabbing becomes a dagger modifier (hook 3, unverified whether Tinkers has one already); Garnished enchantments map to nothing unless food lists them. `tconstruct:bacon` is the Tasty modifier's ingredient, kept; food may merge it into FD bacon if Tasty accepts `#c:foods/cooked_bacon` (no data change here) |
+| create-core | Goggles kinetic readout; Respiration, Depth Strider, Reach; a dagger for knives | Tinkers already has `respiration`, `depth_strider` and `reach` modifiers (kept); goggles in hook 3; dagger tagged |
+| create-power | Diving/air helmet modifier; lead lining | Tinkers' Respiration is the diving modifier; lead lining in hook 3 |
+| materials | Tinkers rows for cast iron (1), lead (2), bronze (3), steel (4); refined radiance, shadow steel; knightmetal | Rows written (`mechanic:tconstruct:material/*`, cast iron is `mechanic:tconstruct:cast_iron`). Refined radiance and shadow steel stay Create materials, not Tinkers. Tinkers' knightmetal reads `#c:ingots/knightmetal` (Twilight's wins) |
+| twilight | (a) metal acts 4, 4, 5, 5; (b) fur lining; (c) naga scale plating; (d) TF enchantments; (e) mystic crown; (f) ender-geode knightmetal | (a) applied. (b, c) twilight's own ledger cuts `arctic_fur` and `naga_scale`, so their Tinkers recycling is off; if twilight keeps them, the modifiers join hook 3. (d) hook 1. (e) unchecked: twilight's item. (f) accepted as late knightmetal (Act 8) |
+| vanilla | Trims and horse armor rows; Tinkers trims; trial-chamber mobs; heavy core; enchanting table; sightshelf; Act 8 tier | Rows written (R12); Tinkers armor takes trims (`tconstruct:armor_trim_modifier`), trim templates stay. Trial mobs in hook 1; heavy core is the hammer head (hook 3); the Apothic table is Act 3, the vanilla table stays yours at Act 6; sightshelf II uses a silver block (wave 1); Act 8 tier is hook 5 |
+| storage | Curios slots of other mods | Gear has no Curios items; Frontier owns the slot list |
+| nature (wave 2) | Bee Staff; Dynamic Trees species for Tinkers woods | The Bee Staff is nature's item: cut it if it does damage (gear rule). Slime-island trees (greenheart, skyroot, bloodshroom, enderbark) are structure-placed, a recorded exception to Dynamic Trees |
 
 ## Design calls
 
@@ -157,3 +212,5 @@ Act 1, scorched anvil Act 4, chests Act 0).
    Recommend lock. Applied: data unchanged, hook recorded.
 6. **ParCool's own tree until the Agility hook.** Options: keep it (a second progression for a while), or unlock all
    moves now. Recommend keep. Applied: kept.
+7. **Lure modifier input (wave 2).** Cheese is cut. Options: spider eyes, a raw fish, or cut Lure. Applied: 3 spider eyes.
+8. **Ender-geode knightmetal (wave 2).** Options: cut the cluster, or keep it as late knightmetal. Applied: kept at Act 8.

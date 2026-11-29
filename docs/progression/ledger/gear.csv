@@ -108,7 +108,7 @@ tconstruct,tconstruct:hand_axe,Hand Axe,item,0,Small axe head; trains Blades (ax
 tconstruct,tconstruct:mattock,Mattock,item,0,Axe and adze; the shovel,tconstruct:tinker_station,smithing,1,keep,,,
 tconstruct,tconstruct:pickadze,Pickadze,item,0,Pick and adze,tconstruct:tinker_station,smithing,1,keep,,,
 tconstruct,tconstruct:kama,Kama,item,0,Small blade; the hoe and the shears,tconstruct:tinker_station,smithing,1,keep,,,
-tconstruct,tconstruct:dagger,Dagger,item,0,Small blade; Blades,tconstruct:tinker_station,smithing,1,keep,,,
+tconstruct,tconstruct:dagger,Dagger,item,0,Small blade; Blades,tconstruct:tinker_station,smithing,1,keep,,,in #c:tools/knife (R12): the Tinkers knife for the cutting board and knife recipes
 tconstruct,tconstruct:sword,Sword,item,0,"Small blade, handle, binding; Blades",tconstruct:tinker_station,smithing,1,keep,,,
 tconstruct,tconstruct:fishing_rod,Fishing Rod,item,0,Replaces the vanilla rod; Fishing adds fishing power,tconstruct:tinker_station,smithing,1,keep,,,
 tconstruct,tconstruct:javelin,Javelin,item,0,"The thrown spear that replaces the trident; Polearms (Exile Tinkers adds Loyalty, Riptide, Channeling)",tconstruct:tinker_station,smithing,1,keep,,,
@@ -168,7 +168,8 @@ tconstruct,tconstruct:netherite_nugget,Netherite Nugget,item,5,Netherite: 4 scra
 tconstruct,tconstruct:debris_nugget,Debris Nugget,item,5,Ancient debris,tconstruct:foundry_controller,smithing,30,keep,,,
 tconstruct,tconstruct:pig_iron_*,Pig Iron storage,item,1,Pig iron is replaced by cast iron (iron with coal),,,,merge,datapack,#c:ingots/cast_iron,pig iron material now reads #c:ingots/cast_iron and c:molten_cast_iron; cast iron is cast in the smeltery over coal
 tconstruct,tconstruct:knightmetal_*,Knightmetal storage (Tinkers copy),item,5,Twilight Forest metal,,,,merge,datapack,#c:ingots/knightmetal (Almost Unified),
-tconstruct,tconstruct:knightmetal_shard,Knightmetal Shard,item,5,Twilight Forest,,,,keep,,,
+tconstruct,tconstruct:knightmetal_shard,Knightmetal Shard,item,8,Ender geode (End): late knightmetal beside Twilight's Act 5 ingot,,,,keep,,,
+tconstruct,tconstruct:knightmetal_cluster,Knightmetal Cluster,block,8,Ender geode (End); melts to molten knightmetal,,,,keep,,,wave2: twilight (f) accepted as late knightmetal
 tconstruct,tconstruct:knightslime_*,Knightslime storage,item,-,Knightslime is not on the Materials tab,,,,cut,datapack,tconstruct:queens_slime_ingot,
 tconstruct,tconstruct:soulsteel_*,Soulsteel storage,item,-,Not on the Materials tab,,,,cut,datapack,tconstruct:steel_ingot,
 tconstruct,tconstruct:cheese_*,Cheese ingot and block,item,-,Cheese material is cut,,,,cut,datapack,food family's cheese,
@@ -218,7 +219,7 @@ tconstruct,tconstruct:molten_hepatizon_[bf]*,Molten Hepatizon,fluid,5,Melted in 
 tconstruct,tconstruct:molten_queens_slime_[bf]*,Molten Queens Slime,fluid,5,Melted in the foundry,,,,keep,,,
 tconstruct,tconstruct:molten_cinderslime_[bf]*,Molten Cinderslime,fluid,5,Melted in the foundry,,,,keep,,,
 tconstruct,tconstruct:molten_knightmetal_[bf]*,Molten Knightmetal,fluid,5,Melted in the foundry,,,,keep,,,
-tconstruct,tconstruct:molten_steeleaf_[bf]*,Molten Steeleaf,fluid,5,Melted in the foundry,,,,keep,,,
+tconstruct,tconstruct:molten_steeleaf_[bf]*,Molten Steeleaf,fluid,4,Melted in the smeltery,,,,keep,,,
 tconstruct,tconstruct:fiery_liquid_[bf]*,Fiery Liquid,fluid,5,Melted in the foundry,,,,keep,,,
 tconstruct,tconstruct:molten_diamond_[bf]*,Molten Diamond,fluid,6,Melted in the foundry,,,,keep,,,
 tconstruct,tconstruct:liquid_soul_[bf]*,Liquid Soul,fluid,4,Melted in the foundry,,,,keep,,,
@@ -241,7 +242,7 @@ tconstruct,tconstruct:ender_slime_[bf]*,Ender Slime,fluid,8,Melted in the foundr
 tconstruct,tconstruct:magma_[bf]*,Magma,fluid,4,Melted in the foundry,,,,keep,,,
 tconstruct,tconstruct:venom_[bf]*,Venom,fluid,1,Melted in the smeltery,,,,keep,,,
 tconstruct,tconstruct:molten_porcelain_[bf]*,Molten Porcelain,fluid,1,Melted in the smeltery,,,,keep,,,
-tconstruct,tconstruct:molten_steeleaf,Molten Steeleaf,fluid,5,Twilight,,,,keep,,,
+tconstruct,tconstruct:molten_steeleaf,Molten Steeleaf,fluid,4,Twilight,,,,keep,,,
 tconstruct,tconstruct:molten_pig_iron_*,Molten Pig Iron,fluid,1,Cast iron's melt is c:molten_cast_iron now,,,,hide,,c:molten_cast_iron,
 tconstruct,tconstruct:molten_emerald_*,Molten Emerald,fluid,1,Emeralds are gone,,,,hide,,c:molten_amethyst_bronze,
 tconstruct,tconstruct:molten_aluminum_*,Molten Aluminum,fluid,9,A metal the pack doesn't have,,,,hide,,,no alloy or ore makes it
@@ -463,7 +464,9 @@ create_sa,recipe:create_sa:sponge_*,Sponge filling and pressing,recipe,1,Kept,cr
 create_sa,recipe:create_sa:obsidian_haunting,Crying obsidian by haunting,recipe,4,Kept: the one way to make crying obsidian,create:encased_fan,,,keep,,,
 create_sa,recipe:create_sa:book_and_quill_haunting,Name tag by haunting,recipe,4,Kept: the one way to make name tags,create:encased_fan,,,keep,,,
 create_sa,config:create-stuff-additions,Create SA config,config,0,Enchantments and drone modules off,,,,config,config,,
-creategoggles,creategoggles:*,Goggle helmets and backtanks,item,-,Vanilla helmets and chestplates with goggles or a backtank,,,,cut,datapack,"goggles trimmed onto a Tinkers helmet (smithing), then the Exile Tinkers goggles modifier (#6)",
+creategoggles,creategoggles:*_backtank*,Goggle backtanks,item,-,Vanilla chestplates with a backtank,,,,cut,datapack,create:copper_backtank (Create's own),narrowed in wave 2 (was creategoggles:*) so the trim template is not cut
+creategoggles,creategoggles:goggle_*_helmet,Goggle helmets,item,-,Vanilla helmets with goggles,,,,cut,datapack,"goggles trimmed onto a Tinkers helmet (smithing), then the Exile Tinkers goggles modifier (#6)",narrowed in wave 2
+creategoggles,creategoggles:module_goggle_unit,Goggle module,item,-,Module for the cut goggle helmets,,,,cut,datapack,Exile Tinkers goggles modifier (#6),narrowed in wave 2
 creategoggles,creategoggles:goggle_armor_trim_smithing_template,Goggle trim template,item,1,"Goggles, brass sheets, cobblestone (was diamonds); smiths goggles onto any helmet, Tinkers helmets included",exile:engineering_bench,engineering,5,recipe,datapack,,duplication recipe cut; interim until the Tinkers goggles modifier
 creategoggles,creategoggles:modifier_remover,Modifier Remover,item,1,Takes the goggles back off a helmet,exile:engineering_bench,engineering,5,keep,,,
 creategoggles,creategoggles:goggle,Goggle (model),item,1,Model,,,,hide,,,
@@ -561,3 +564,29 @@ minecraft,minecraft:netherite_upgrade_smithing_template,Netherite Upgrade Templa
 minecraft,minecraft:leather_horse_armor,Leather Horse Armor,item,0,"Mount armor, not player gear; Tinkers has none",,,,keep,,,"iron, gold, diamond horse armor and wolf armor are loot or armadillo scutes; kept"
 minecraft,minecraft:wolf_armor,Wolf Armor,item,0,"Pet armor, not player gear",,,,keep,,,
 minecraft,recipe:minecraft:shield_decoration,Shield banner decoration,recipe,-,Vanilla shield is gone,,,,cut,datapack,Tinkers embellishment,
+minecraft,minecraft:coast_armor_trim_smithing_template,Coast Armor Trim,item,1,Loot in shipwrecks; trims Tinkers armor (tconstruct:armor_trim_modifier),minecraft:smithing_table,,,keep,,,wave2: R12; duplication recipe stays vanilla (diamonds)
+minecraft,minecraft:sentry_armor_trim_smithing_template,Sentry Armor Trim,item,1,Loot in pillager outposts; trims Tinkers armor (tconstruct:armor_trim_modifier),minecraft:smithing_table,,,keep,,,wave2: R12; duplication recipe stays vanilla (diamonds)
+minecraft,minecraft:vex_armor_trim_smithing_template,Vex Armor Trim,item,2,Loot in woodland mansions; trims Tinkers armor (tconstruct:armor_trim_modifier),minecraft:smithing_table,,,keep,,,wave2: R12; duplication recipe stays vanilla (diamonds)
+minecraft,minecraft:dune_armor_trim_smithing_template,Dune Armor Trim,item,3,Loot in desert pyramids; trims Tinkers armor (tconstruct:armor_trim_modifier),minecraft:smithing_table,,,keep,,,wave2: R12; duplication recipe stays vanilla (diamonds)
+minecraft,minecraft:wild_armor_trim_smithing_template,Wild Armor Trim,item,3,Loot in jungle temples; trims Tinkers armor (tconstruct:armor_trim_modifier),minecraft:smithing_table,,,keep,,,wave2: R12; duplication recipe stays vanilla (diamonds)
+minecraft,minecraft:tide_armor_trim_smithing_template,Tide Armor Trim,item,3,Loot in ocean monuments (elder guardian); trims Tinkers armor (tconstruct:armor_trim_modifier),minecraft:smithing_table,,,keep,,,wave2: R12; duplication recipe stays vanilla (diamonds)
+minecraft,minecraft:wayfinder_armor_trim_smithing_template,Wayfinder Armor Trim,item,3,Loot in trail ruins; trims Tinkers armor (tconstruct:armor_trim_modifier),minecraft:smithing_table,,,keep,,,wave2: R12; duplication recipe stays vanilla (diamonds)
+minecraft,minecraft:raiser_armor_trim_smithing_template,Raiser Armor Trim,item,3,Loot in trail ruins; trims Tinkers armor (tconstruct:armor_trim_modifier),minecraft:smithing_table,,,keep,,,wave2: R12; duplication recipe stays vanilla (diamonds)
+minecraft,minecraft:shaper_armor_trim_smithing_template,Shaper Armor Trim,item,3,Loot in trail ruins; trims Tinkers armor (tconstruct:armor_trim_modifier),minecraft:smithing_table,,,keep,,,wave2: R12; duplication recipe stays vanilla (diamonds)
+minecraft,minecraft:host_armor_trim_smithing_template,Host Armor Trim,item,3,Loot in trail ruins; trims Tinkers armor (tconstruct:armor_trim_modifier),minecraft:smithing_table,,,keep,,,wave2: R12; duplication recipe stays vanilla (diamonds)
+minecraft,minecraft:bolt_armor_trim_smithing_template,Bolt Armor Trim,item,3,Loot in trial chamber vaults; trims Tinkers armor (tconstruct:armor_trim_modifier),minecraft:smithing_table,,,keep,,,wave2: R12; duplication recipe stays vanilla (diamonds)
+minecraft,minecraft:flow_armor_trim_smithing_template,Flow Armor Trim,item,5,Loot in ominous trial vaults; trims Tinkers armor (tconstruct:armor_trim_modifier),minecraft:smithing_table,,,keep,,,wave2: R12; duplication recipe stays vanilla (diamonds)
+minecraft,minecraft:rib_armor_trim_smithing_template,Rib Armor Trim,item,4,Loot in nether fortresses; trims Tinkers armor (tconstruct:armor_trim_modifier),minecraft:smithing_table,,,keep,,,wave2: R12; duplication recipe stays vanilla (diamonds)
+minecraft,minecraft:eye_armor_trim_smithing_template,Eye Armor Trim,item,4,Loot in strongholds; trims Tinkers armor (tconstruct:armor_trim_modifier),minecraft:smithing_table,,,keep,,,wave2: R12; duplication recipe stays vanilla (diamonds)
+minecraft,minecraft:snout_armor_trim_smithing_template,Snout Armor Trim,item,5,Loot in bastions; trims Tinkers armor (tconstruct:armor_trim_modifier),minecraft:smithing_table,,,keep,,,wave2: R12; duplication recipe stays vanilla (diamonds)
+minecraft,minecraft:ward_armor_trim_smithing_template,Ward Armor Trim,item,6,Loot in ancient cities; trims Tinkers armor (tconstruct:armor_trim_modifier),minecraft:smithing_table,,,keep,,,wave2: R12; duplication recipe stays vanilla (diamonds)
+minecraft,minecraft:silence_armor_trim_smithing_template,Silence Armor Trim,item,6,Loot in ancient cities; trims Tinkers armor (tconstruct:armor_trim_modifier),minecraft:smithing_table,,,keep,,,wave2: R12; duplication recipe stays vanilla (diamonds)
+minecraft,minecraft:spire_armor_trim_smithing_template,Spire Armor Trim,item,8,Loot in end city ships; trims Tinkers armor (tconstruct:armor_trim_modifier),minecraft:smithing_table,,,keep,,,wave2: R12; duplication recipe stays vanilla (diamonds)
+minecraft,minecraft:iron_horse_armor,Iron Horse Armor,item,1,"Dungeon and structure loot; mount armor, not player gear (Tinkers has none)",,,,keep,,,"wave2: R12, like leather horse armor"
+minecraft,minecraft:golden_horse_armor,Golden Horse Armor,item,2,"Structure loot; mount armor, not player gear (Tinkers has none)",,,,keep,,,"wave2: R12, like leather horse armor"
+minecraft,minecraft:diamond_horse_armor,Diamond Horse Armor,item,6,"Structure loot, the act of diamonds; mount armor, not player gear (Tinkers has none)",,,,keep,,,"wave2: R12, like leather horse armor"
+tconstruct,mechanic:tconstruct:material/lead,Tinkers lead material,mechanic,2,#c:ingots/lead; Materials tab act 2,tconstruct:smeltery_controller,smithing,10,keep,,,wave2: materials request (cast iron is mechanic:tconstruct:cast_iron)
+tconstruct,mechanic:tconstruct:material/bronze,Tinkers bronze material,mechanic,3,#c:ingots/bronze; Materials tab act 3,tconstruct:smeltery_controller,smithing,15,keep,,,wave2: materials request (cast iron is mechanic:tconstruct:cast_iron)
+tconstruct,mechanic:tconstruct:material/steel,Tinkers steel material,mechanic,4,#c:ingots/steel; Materials tab act 4,tconstruct:foundry_controller,smithing,22,keep,,,wave2: materials request (cast iron is mechanic:tconstruct:cast_iron)
+tconstruct,mechanic:tconstruct:withering,Withering modifier,mechanic,7,"A witherite ingot (cataclysm:witherite_ingot, the Harbinger) at the worktable",tconstruct:modifier_worktable,smithing,46,hook,fork,,"wave2: R3; Exile Tinkers modifier, wither on hit (#6)"
+tconstruct,mechanic:tconstruct:mining_tier_8,Act 8 mining tier,mechanic,8,"A Tinkers tier above netherite for platinum, ilmenite and spodumene",,mining,55,hook,fork,,wave2: vanilla and late-tech request; Exile Tinkers tier tag (#6)

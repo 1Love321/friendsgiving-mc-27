@@ -101,43 +101,66 @@ templates belong to the gear family, so this ledger has no rows for them.
 
 ## Hooks needed (each written so it can become an issue)
 
-1. **Hoppers stop moving items.**
+1. **Hoppers stop moving items**
+   - What: placed hoppers and hopper minecarts move nothing; the item stays an ingredient (21 recipes use it).
    - Why: the design removes hoppers in favour of Create's funnels and chutes.
-   - Where: Exile Core, cancelling the hopper block entity's transfer, plus the hopper minecart.
-   - Done when: a placed hopper moves nothing, and the item is still an ingredient (21 other recipes use it). #22.
-2. **Cut the crafter.**
+   - Where: Exile Core, cancelling the hopper block entity's transfer and the hopper minecart's.
+   - Done when: a placed hopper moves nothing. #22.
+2. **Cut the crafter**
+   - What: `minecraft:crafter` goes from hook to cut, its recipe removed.
    - Why: there is one automation pattern system, and Create's crafters already do the job.
-   - Where: late-tech replaces `minecraft:crafter` in `oritech:crafting/assembler` and `assembleralt`.
-   - Done when: the vanilla family's ledger row moves from hook to cut, with the recipe removed.
-3. **Finite spawners.**
-   - Why: a dungeon spawner, or a trial spawner after its cooldown, is a mob farm in a box before Act 7.
-   - Where: Exile Core, with a spawn budget per spawner block.
+   - Where: late-tech replaces `minecraft:crafter` in `oritech:crafting/assembler` and `assembleralt`; then the
+     vanilla ledger row and a disable file here.
+   - Done when: no recipe uses the crafter and the vanilla row reads cut.
+3. **Finite spawners**
+   - What: dungeon spawners and trial spawners stop after a spawn budget.
+   - Why: a spawner, or a trial spawner after its cooldown, is a mob farm in a box before Act 7.
+   - Where: Exile Core, a spawn budget per spawner block entity.
    - Done when: a spawner stops after N spawns. #16, #21.
-4. **End portal gate.**
+4. **End portal gate**
+   - What: end portal frames take eyes of ender only after the Wither has fallen (a world flag).
    - Why: the End is Act 8, but eyes of ender exist from Act 4.
-   - Where: Frontier, with frames that take eyes only after the Wither (a world flag).
+   - Where: Exile Frontier.
    - Done when: an eye fails on a frame before the Wither falls.
-5. **Elytra in End ships.**
-   - Why: the elytra sits in the structure's item frame, not in loot.
-   - Where: a structure processor or an entity-join hook that swaps it for the Exile Tinkers wing membrane.
-   - Done when: End ships hold membranes. Gear family, #6.
-6. **Drowned drop spear parts.**
-   - Why: the trident is cut, and its loot comes from spawn equipment.
-   - Where: gear's spawn-equipment hook.
-   - Done when: drowned never hold a vanilla trident. #6.
-7. **Random Tinkers parts in loot.**
-   - Why: today's stand-ins are casts. Parts with act materials would be better loot.
-   - Where: an Exile Core or Exile Tinkers loot function that rolls a part with a random material of the table's act.
-   - Done when: the casts in vanilla loot are swapped for that function. #6.
-8. **Mob drops by ring.**
+5. **Elytra in End ships**
+   - What: the elytra in End ships' item frames becomes the Exile Tinkers wing membrane.
+   - Why: gear cuts the elytra, and this one sits in an item frame, not in loot.
+   - Where: a structure processor or an entity-join hook (gear family, #6).
+   - Done when: End ships hold membranes.
+6. **Drowned drop spear parts**
+   - What: drowned spawn with no vanilla trident; their drop is a Tinkers part instead.
+   - Why: the trident is cut, and drowned get it from spawn equipment, not loot.
+   - Where: gear's spawn-equipment hook (#6).
+   - Done when: drowned never hold a vanilla trident.
+7. **Random Tinkers parts in loot**
+   - What: a loot function that rolls a Tinkers part of a random material of the table's act.
+   - Why: the casts standing in for vanilla gear in loot are dull; parts with act materials are better loot.
+   - Where: Exile Core or Exile Tinkers; then vanilla_loot.py swaps its casts for the function (#6).
+   - Done when: vanilla loot holds parts, not casts.
+8. **Mob drops by ring**
+   - What: a loot condition `exile_core:act_at_least` that reads the ring act (or the mob level) where a mob died.
    - Why: a mob's static table can't follow where it died, so a zombie drops copper even in the Act 5 ring.
-   - Where: an Exile Core loot condition `exile_core:act_at_least` that reads the ring act, or the mob level.
-   - Done when: mob and fishing tables can branch on the act. #106, #16.
-9. **No villager-summoned golems.**
+   - Where: Exile Core (#106, #16).
+   - Done when: mob and fishing tables can branch on the act.
+9. **No villager-summoned golems**
+   - What: villagers never summon iron golems; golems become Commons town guards.
    - Why: golem farms are infinite iron.
-   - Where: Commons; golems become town guards.
-   - Done when: villagers never spawn golems. #25.
-10. **Already-filed hooks this ledger points at.**
+   - Where: Exile Commons (#25).
+   - Done when: no villager spawns a golem.
+10. **Wither summon needs Ignitium** (new, Wave 2; bosses family's request)
+    - What: the soul-sand T and three wither skulls summon the Wither only with Ignitium (a block of it, or an
+      Ignitium ingot placed at the frame) as well.
+    - Why: the Wither is Act 7's gate (it opens the End path); needing the Act 6 boss Ignis's metal hands Act 6 on to
+      Act 7, so the Wither can't be rushed with skulls alone.
+    - Where: Exile Core or Frontier, hooking the Wither's summoning pattern (`WitherSkullBlock.checkSpawn`); the vanilla
+      ledger row `mechanic:wither_summon`.
+    - Done when: a frame without Ignitium does nothing and one with it summons the Wither.
+11. **Stonecutter stands in for the masonry table** (ruling R8)
+    - What: `minecraft:stonecutter` stays the masonry tool, as a `hook` row, until Core's masonry table lands.
+    - Why: the stonecutting recipes have nowhere else to run yet.
+    - Where: Exile Core's masonry table (#20); the vanilla ledger row `minecraft:stonecutter`.
+    - Done when: the masonry table runs the stonecutting recipes and the stonecutter row moves to cut or hide.
+12. **Already-filed hooks this ledger points at** (no new issue needed)
     - Containers refuse blocks (#16).
     - Stations replace the crafting table and the stonecutter (#20).
     - Wiring replaces redstone dust, repeaters, comparators, observers and redstone torches (#22).
@@ -147,6 +170,48 @@ templates belong to the gear family, so this ledger has no rows for them.
     - Iron needs Hot heat to smelt (#52).
     - The Apothic-Tinkers bridge replaces the enchanting table's screen and anvil XP costs (#6).
     - Vanilla boss fights get Frontier arenas: the Warden, the Wither and the dragon.
+
+## Wave 2
+
+**Done for other families' requests**
+- bosses: Incendium's `entities/wither` (a named netherite sword) is emptied; the nether star comes from the Wither's
+  code. Incendium's ghast, silverfish and `blocks/*_log` tables, Nullscape's `blocks/amethyst_block` and Incendium's
+  comparator, dropper, lever, observer, piston and repeater recipes are checked and kept (act-correct, no cut items).
+  Its dispenser is overridden by ours. The LTAB tables were already the base of ours. Wither summon: hook 10.
+- gear: Mending, Life Mending and Capturing are gone from `minecraft:enchantment/{non_treasure, treasure,
+  on_random_loot, tradeable, in_enchanting_table, on_traded_equipment, on_mob_spawn_equipment}` (replace:true copies of
+  every jar's members without them). Carrot and warped-fungus sticks take `#c:tools/fishing_rod`.
+- materials: `minecraft:netherite_drill_smithing` disabled.
+- nature: `minecraft:candle` takes `#c:wax`; `minecraft:gyrofuge_panel` disabled; the beehive is the Act 1 skep
+  (row moved to Act 1, matching nature's `mechanic:vanilla_bees`).
+- food: vanilla's crust-less `pumpkin_pie` disabled; FD's crust pie stays. Bread stays (R11).
+- vehicles: `#minecraft:worldgen/world_preset/normal` replaced with vanilla's five, which drops
+  `simulated:airship_ready`, `simulated:end_sea` and Bits 'n' Bobs' `ponderous_planes`. The blast furnace stays.
+- late-tech: Oritech's `blocks/jungle_leaves` tested for `minecraft:shears` (cut), so it is rebuilt from NeoForge's
+  table (the `shears_dig` ability, so Tinkers shears work) plus Oritech's banana pool.
+- storage: pistons stay craftable; the fluix researcher is already out of `#minecraft:acquirable_job_site`.
+- twilight: darkwood already burns (`#twilightforest:darkwood_logs`); the totem of undying stays.
+- quark: Quark bookshelves already reach `#minecraft:enchantment_power_provider` through `#c:bookshelves` (Quark's tag
+  plus materials' list). The variant furnaces follow the furnace (Act 0).
+- decor: FramedBlocks and Chipped redstone and chest pieces follow the redstone hook (#22) and the container hook (#16).
+
+**Declined, with the reason**
+- gear's `#c:tools/bow` in the dispenser: the dispenser is Act 1 engineering and the Tinkers longbow is a built tool;
+  consuming one per dispenser is a poor trade. String stands for the bow's string.
+- materials' "vanilla concrete becomes TFMG concrete": vanilla concrete is a 16-colour decor family at the masonry
+  table; TFMG's is uncoloured structural concrete poured from a fluid. They do different jobs, so both stay.
+- nature's compostable Dynamic Trees seeds: `data/neoforge/data_maps/item/compostables.json` is outside this
+  family's partition (the `neoforge` namespace). Request to the coordinator or Core: add the seeds at 0.3.
+- gear's enchanting-table question: Apothic Enchanting re-implements the vanilla block, so `minecraft:enchanting_table`
+  is the Apothic table. It stays at Act 6 (obsidian, diamonds, a book) at the arcana bench.
+
+**Holes**: `check_holes.py --family vanilla` is at zero. The 3 cut-made recipes (brewing stand, gyrofuge panel,
+netherite drill) are disabled. Of the 47 cut-used, 2 were the fishing-rod sticks (now `#c:tools/fishing_rod`) and 44
+were the gold and iron nugget recycling recipes, now horse armor only (vanilla tools and armor are cut; horse armor is
+still loot). The last was the drill smithing recipe, disabled.
+
+**Generators**: `tools/progression/generators/vanilla/` (`vanilla_ledger.py`, `vanilla_loot.py .`, `vanilla_recipes.py`,
+run from the repo root). The older `vanilla-family-x7/` copy there is superseded.
 
 ## Requests to other families
 
@@ -193,7 +258,7 @@ templates belong to the gear family, so this ledger has no rows for them.
 
 **nature**
 - `complicated_bees` emerald comb and the emeradic mutation are dead.
-- Decide whether vanilla bees and beehives stay next to Complicated Bees.
+- Decided in Wave 2: the beehive is the Act 1 skep.
 
 **World generation** (not a family; owns game rules and structures)
 - Place strongholds, trial chambers and igloos to match their loot acts (4, 3 and 5).

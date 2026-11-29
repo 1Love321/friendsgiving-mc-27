@@ -1342,6 +1342,10 @@
       "required": false
     },
     {
+      "id": "celestech:deepslate_ilmenite_ore",
+      "required": false
+    },
+    {
       "id": "celestech:deepslate_pentlandite_ore",
       "required": false
     },
@@ -1363,6 +1367,14 @@
     },
     {
       "id": "celestech:holotablet",
+      "required": false
+    },
+    {
+      "id": "celestech:ilmenite",
+      "required": false
+    },
+    {
+      "id": "celestech:ilmenite_ore",
       "required": false
     },
     {
@@ -4698,6 +4710,14 @@
       "required": false
     },
     {
+      "id": "create:copycat_panel",
+      "required": false
+    },
+    {
+      "id": "create:copycat_step",
+      "required": false
+    },
+    {
       "id": "create:coral_postbox",
       "required": false
     },
@@ -7082,6 +7102,18 @@
       "required": false
     },
     {
+      "id": "create_things_and_misc:blaze_ballon",
+      "required": false
+    },
+    {
+      "id": "create_things_and_misc:blaze_ballon_fire",
+      "required": false
+    },
+    {
+      "id": "create_things_and_misc:blaze_balloon_fire",
+      "required": false
+    },
+    {
       "id": "create_things_and_misc:brass_knife",
       "required": false
     },
@@ -7151,6 +7183,50 @@
     },
     {
       "id": "create_things_and_misc:zinc_knife",
+      "required": false
+    },
+    {
+      "id": "create_wooden_sails:acacia_sail",
+      "required": false
+    },
+    {
+      "id": "create_wooden_sails:bamboo_sail",
+      "required": false
+    },
+    {
+      "id": "create_wooden_sails:birch_sail",
+      "required": false
+    },
+    {
+      "id": "create_wooden_sails:cherry_sail",
+      "required": false
+    },
+    {
+      "id": "create_wooden_sails:crimson_sail",
+      "required": false
+    },
+    {
+      "id": "create_wooden_sails:dark_oak_sail",
+      "required": false
+    },
+    {
+      "id": "create_wooden_sails:jungle_sail",
+      "required": false
+    },
+    {
+      "id": "create_wooden_sails:mangrove_sail",
+      "required": false
+    },
+    {
+      "id": "create_wooden_sails:oak_sail",
+      "required": false
+    },
+    {
+      "id": "create_wooden_sails:spruce_sail",
+      "required": false
+    },
+    {
+      "id": "create_wooden_sails:warped_sail",
       "required": false
     },
     {
@@ -9218,6 +9294,18 @@
       "required": false
     },
     {
+      "id": "createdeco:industrial_iron_ingot",
+      "required": false
+    },
+    {
+      "id": "createdeco:industrial_iron_nugget",
+      "required": false
+    },
+    {
+      "id": "createdeco:industrial_iron_sheet",
+      "required": false
+    },
+    {
       "id": "createdeco:iron_coin",
       "required": false
     },
@@ -9239,18 +9327,6 @@
     },
     {
       "id": "createdeco:zinc_coinstack",
-      "required": false
-    },
-    {
-      "id": "createdieselgenerators:asphalt_block",
-      "required": false
-    },
-    {
-      "id": "createdieselgenerators:asphalt_slab",
-      "required": false
-    },
-    {
-      "id": "createdieselgenerators:asphalt_stairs",
       "required": false
     },
     {
@@ -14186,6 +14262,10 @@
       "required": false
     },
     {
+      "id": "farmersdelight:rope",
+      "required": false
+    },
+    {
       "id": "farmersdelight:skillet_cooking",
       "required": false
     },
@@ -18846,6 +18926,10 @@
       "required": false
     },
     {
+      "id": "mowziesmobs:thatch_block",
+      "required": false
+    },
+    {
       "id": "mowziesmobs:umvuthana_crane_spawn_egg",
       "required": false
     },
@@ -19102,6 +19186,10 @@
       "required": false
     },
     {
+      "id": "oritech:fuel_generator_block",
+      "required": false
+    },
+    {
       "id": "oritech:gold_dust",
       "required": false
     },
@@ -19291,6 +19379,14 @@
     },
     {
       "id": "oritech:steel_ingot",
+      "required": false
+    },
+    {
+      "id": "oritech:still_biofuel_block",
+      "required": false
+    },
+    {
+      "id": "oritech:still_biofuel_bucket",
       "required": false
     },
     {
@@ -20178,6 +20274,10 @@
       "required": false
     },
     {
+      "id": "quark:beetroot_crate",
+      "required": false
+    },
+    {
       "id": "quark:biome_map",
       "required": false
     },
@@ -20191,6 +20291,10 @@
     },
     {
       "id": "quark:bonded_ravager_hide",
+      "required": false
+    },
+    {
+      "id": "quark:carrot_crate",
       "required": false
     },
     {
@@ -20279,6 +20383,10 @@
     },
     {
       "id": "quark:hammer",
+      "required": false
+    },
+    {
+      "id": "quark:iron_ladder",
       "required": false
     },
     {
@@ -20467,6 +20575,10 @@
     },
     {
       "id": "quark:polished_limestone_vertical_slab",
+      "required": false
+    },
+    {
+      "id": "quark:potato_crate",
       "required": false
     },
     {
@@ -22710,19 +22822,7 @@
       "required": false
     },
     {
-      "id": "rocketnautics:deepslate_titanium_ore",
-      "required": false
-    },
-    {
       "id": "rocketnautics:jetpack",
-      "required": false
-    },
-    {
-      "id": "rocketnautics:raw_titanium",
-      "required": false
-    },
-    {
-      "id": "rocketnautics:raw_titanium_block",
       "required": false
     },
     {
@@ -22735,10 +22835,6 @@
     },
     {
       "id": "rocketnautics:titanium_nugget",
-      "required": false
-    },
-    {
-      "id": "rocketnautics:titanium_ore",
       "required": false
     },
     {
@@ -23611,10 +23707,6 @@
     },
     {
       "id": "tconstruct:knightmetal_block",
-      "required": false
-    },
-    {
-      "id": "tconstruct:knightmetal_cluster",
       "required": false
     },
     {
@@ -25618,6 +25710,10 @@
       "required": false
     },
     {
+      "id": "twilightforest:arctic_axe",
+      "required": false
+    },
+    {
       "id": "twilightforest:arctic_boots",
       "required": false
     },
@@ -25750,6 +25846,10 @@
       "required": false
     },
     {
+      "id": "twilightforest:arctic_hoe",
+      "required": false
+    },
+    {
       "id": "twilightforest:arctic_leggings",
       "required": false
     },
@@ -25791,6 +25891,18 @@
     },
     {
       "id": "twilightforest:arctic_leggings_redstone_trim",
+      "required": false
+    },
+    {
+      "id": "twilightforest:arctic_pickaxe",
+      "required": false
+    },
+    {
+      "id": "twilightforest:arctic_shovel",
+      "required": false
+    },
+    {
+      "id": "twilightforest:arctic_sword",
       "required": false
     },
     {
@@ -25986,6 +26098,10 @@
       "required": false
     },
     {
+      "id": "twilightforest:fiery_axe",
+      "required": false
+    },
+    {
       "id": "twilightforest:fiery_boots",
       "required": false
     },
@@ -26118,6 +26234,10 @@
       "required": false
     },
     {
+      "id": "twilightforest:fiery_hoe",
+      "required": false
+    },
+    {
       "id": "twilightforest:fiery_leggings",
       "required": false
     },
@@ -26163,6 +26283,10 @@
     },
     {
       "id": "twilightforest:fiery_pickaxe",
+      "required": false
+    },
+    {
+      "id": "twilightforest:fiery_shovel",
       "required": false
     },
     {
@@ -26295,6 +26419,166 @@
     },
     {
       "id": "twilightforest:helmet_crab_spawn_egg",
+      "required": false
+    },
+    {
+      "id": "twilightforest:hollow_acacia_log",
+      "required": false
+    },
+    {
+      "id": "twilightforest:hollow_acacia_log_climbable",
+      "required": false
+    },
+    {
+      "id": "twilightforest:hollow_acacia_log_horizontal",
+      "required": false
+    },
+    {
+      "id": "twilightforest:hollow_acacia_log_vertical",
+      "required": false
+    },
+    {
+      "id": "twilightforest:hollow_birch_log",
+      "required": false
+    },
+    {
+      "id": "twilightforest:hollow_birch_log_climbable",
+      "required": false
+    },
+    {
+      "id": "twilightforest:hollow_birch_log_horizontal",
+      "required": false
+    },
+    {
+      "id": "twilightforest:hollow_birch_log_vertical",
+      "required": false
+    },
+    {
+      "id": "twilightforest:hollow_cherry_log",
+      "required": false
+    },
+    {
+      "id": "twilightforest:hollow_cherry_log_climbable",
+      "required": false
+    },
+    {
+      "id": "twilightforest:hollow_cherry_log_horizontal",
+      "required": false
+    },
+    {
+      "id": "twilightforest:hollow_cherry_log_vertical",
+      "required": false
+    },
+    {
+      "id": "twilightforest:hollow_crimson_stem",
+      "required": false
+    },
+    {
+      "id": "twilightforest:hollow_crimson_stem_climbable",
+      "required": false
+    },
+    {
+      "id": "twilightforest:hollow_crimson_stem_horizontal",
+      "required": false
+    },
+    {
+      "id": "twilightforest:hollow_crimson_stem_vertical",
+      "required": false
+    },
+    {
+      "id": "twilightforest:hollow_dark_oak_log",
+      "required": false
+    },
+    {
+      "id": "twilightforest:hollow_dark_oak_log_climbable",
+      "required": false
+    },
+    {
+      "id": "twilightforest:hollow_dark_oak_log_horizontal",
+      "required": false
+    },
+    {
+      "id": "twilightforest:hollow_dark_oak_log_vertical",
+      "required": false
+    },
+    {
+      "id": "twilightforest:hollow_jungle_log",
+      "required": false
+    },
+    {
+      "id": "twilightforest:hollow_jungle_log_climbable",
+      "required": false
+    },
+    {
+      "id": "twilightforest:hollow_jungle_log_horizontal",
+      "required": false
+    },
+    {
+      "id": "twilightforest:hollow_jungle_log_vertical",
+      "required": false
+    },
+    {
+      "id": "twilightforest:hollow_oak_log",
+      "required": false
+    },
+    {
+      "id": "twilightforest:hollow_oak_log_climbable",
+      "required": false
+    },
+    {
+      "id": "twilightforest:hollow_oak_log_horizontal",
+      "required": false
+    },
+    {
+      "id": "twilightforest:hollow_oak_log_vertical",
+      "required": false
+    },
+    {
+      "id": "twilightforest:hollow_spruce_log",
+      "required": false
+    },
+    {
+      "id": "twilightforest:hollow_spruce_log_climbable",
+      "required": false
+    },
+    {
+      "id": "twilightforest:hollow_spruce_log_horizontal",
+      "required": false
+    },
+    {
+      "id": "twilightforest:hollow_spruce_log_vertical",
+      "required": false
+    },
+    {
+      "id": "twilightforest:hollow_vangrove_log",
+      "required": false
+    },
+    {
+      "id": "twilightforest:hollow_vangrove_log_climbable",
+      "required": false
+    },
+    {
+      "id": "twilightforest:hollow_vangrove_log_horizontal",
+      "required": false
+    },
+    {
+      "id": "twilightforest:hollow_vangrove_log_vertical",
+      "required": false
+    },
+    {
+      "id": "twilightforest:hollow_warped_stem",
+      "required": false
+    },
+    {
+      "id": "twilightforest:hollow_warped_stem_climbable",
+      "required": false
+    },
+    {
+      "id": "twilightforest:hollow_warped_stem_horizontal",
+      "required": false
+    },
+    {
+      "id": "twilightforest:hollow_warped_stem_vertical",
       "required": false
     },
     {
@@ -26690,6 +26974,10 @@
       "required": false
     },
     {
+      "id": "twilightforest:knightmetal_hoe",
+      "required": false
+    },
+    {
       "id": "twilightforest:knightmetal_leggings",
       "required": false
     },
@@ -26747,6 +27035,10 @@
     },
     {
       "id": "twilightforest:knightmetal_shield_blocking",
+      "required": false
+    },
+    {
+      "id": "twilightforest:knightmetal_shovel",
       "required": false
     },
     {
@@ -26814,6 +27106,10 @@
       "required": false
     },
     {
+      "id": "twilightforest:naga_axe",
+      "required": false
+    },
+    {
       "id": "twilightforest:naga_boss_spawner",
       "required": false
     },
@@ -26826,11 +27122,27 @@
       "required": false
     },
     {
+      "id": "twilightforest:naga_hoe",
+      "required": false
+    },
+    {
       "id": "twilightforest:naga_leggings",
       "required": false
     },
     {
+      "id": "twilightforest:naga_pickaxe",
+      "required": false
+    },
+    {
+      "id": "twilightforest:naga_shovel",
+      "required": false
+    },
+    {
       "id": "twilightforest:naga_spawn_egg",
+      "required": false
+    },
+    {
+      "id": "twilightforest:naga_sword",
       "required": false
     },
     {
@@ -26847,6 +27159,10 @@
     },
     {
       "id": "twilightforest:penguin_spawn_egg",
+      "required": false
+    },
+    {
+      "id": "twilightforest:phantom_axe",
       "required": false
     },
     {
@@ -26935,6 +27251,22 @@
     },
     {
       "id": "twilightforest:phantom_helmet_redstone_trim",
+      "required": false
+    },
+    {
+      "id": "twilightforest:phantom_hoe",
+      "required": false
+    },
+    {
+      "id": "twilightforest:phantom_pickaxe",
+      "required": false
+    },
+    {
+      "id": "twilightforest:phantom_shovel",
+      "required": false
+    },
+    {
+      "id": "twilightforest:phantom_sword",
       "required": false
     },
     {
@@ -27306,6 +27638,10 @@
       "required": false
     },
     {
+      "id": "twilightforest:yeti_axe",
+      "required": false
+    },
+    {
       "id": "twilightforest:yeti_boots",
       "required": false
     },
@@ -27398,6 +27734,10 @@
       "required": false
     },
     {
+      "id": "twilightforest:yeti_hoe",
+      "required": false
+    },
+    {
       "id": "twilightforest:yeti_leggings",
       "required": false
     },
@@ -27442,7 +27782,19 @@
       "required": false
     },
     {
+      "id": "twilightforest:yeti_pickaxe",
+      "required": false
+    },
+    {
+      "id": "twilightforest:yeti_shovel",
+      "required": false
+    },
+    {
       "id": "twilightforest:yeti_spawn_egg",
+      "required": false
+    },
+    {
+      "id": "twilightforest:yeti_sword",
       "required": false
     },
     {

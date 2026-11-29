@@ -1,6 +1,6 @@
 # create-core: Create and its kinetics, logistics and utility addons
 
-Auditor pass, 29 Nov 2026. Ledger: `docs/progression/ledger/create-core.csv` (878 rows, every item and block of the
+Auditor pass, 29 Nov 2026; wave 2 the same day. Ledger: `docs/progression/ledger/create-core.csv` (880 rows, every item and block of the
 family's 20 namespaces covered; `build.py --check --coverage create-core` reports 0 errors and 0 uncovered).
 Mods: create, create_connected, gnkinetics, petrolsparts, petrolpark, createcasing, create_mixed_casing,
 create_power_loader, create_mobile_packages, frogport_overhaul, create_pattern_schematics, createschematicchecker,
@@ -24,11 +24,12 @@ create_ultimate_factory, mechanicals, struts.
 | Act | What opens |
 | --- | --- |
 | 0 | Andesite alloy (copper or iron nuggets), shafts, cogs, gearboxes, water wheels, windmills, hand crank, belts, basin, depot, millstone, andesite funnels and tunnels, contraptions (bearings, pistons, chassis), copper casing, spout, wrench (copper), schematic table, seats, sails, table cloths, palette stone decor, Encased wood and andesite variants, gear sets (Gears n' Kinetics, Petrol's Parts) |
-| 1 | Iron and zinc: press, mixer, fan (washing, smoking, blasting), saw, drill, harvester, plough, deployer, pipes, tanks, pumps, chutes. Brass (heated mixing on the new coal-fired burner), crushing wheels, mechanical crafters, electron tubes (quartz from milled diorite), brass funnels and tunnels, display links, schematicannon, track, the cobblestone generator |
+| 1 | Iron and zinc: press, mixer, fan (washing, smoking, blasting), saw, drill, harvester, plough, deployer, pipes, tanks, pumps, chutes. Brass (heated mixing on the new coal-fired burner), crushing wheels, mechanical crafters, electron tubes (quartz from milled diorite), brass funnels and tunnels, display links, schematicannon, the cobblestone generator |
 | 2 | Gold: precision mechanism, so mechanical arms, steam engines and whistles, speed controllers, weighted ejectors, toolboxes, goggles (hook), kinetic batteries |
 | 3 | Bronze: item vaults and Create: Connected's item silos (the storage ladder) |
-| 4 | Obsidian, steel, the Nether: trains (train casing, stations, signals, schedules), package logistics (packagers with steel, frogports, stock links and tickers, factory gauges, postboxes, robo bees), redstone links (glowstone), blaze cakes (Superheated), haunting, brass chunk loader on trains |
-| 5-8 | Wand of symmetry (5), sculk catalysts and radar (6), wither catalyst (7), dragon's breath and ending (8) |
+| 4 | Obsidian, steel, the Nether: schedules, package logistics (packagers with steel, frogports, stock links and tickers, factory gauges, postboxes, robo bees), redstone links (glowstone), blaze cakes (Superheated), haunting, brass chunk loader on trains |
+| 5 | Cobalt: trains (R2). Train casing is brass casing with a cobalt ingot; track takes a cobalt nugget; stations, signals, observers, controls and bogeys follow the casing. Wand of symmetry |
+| 6-8 | sculk catalysts and radar (6), wither catalyst (7), dragon's breath and ending (8) |
 
 ## What the data pack, configs and Core data change
 
@@ -91,15 +92,19 @@ legacy chromatic items and Encased's creative, radiance, shadow steel, chorium a
    sequenced pulse generator, Petrol's redstone transmission and programmer. Why: wiring replaces redstone. Where:
    Core #22. Done when wiring has gates and timers and these rows are `cut`.
 5. **Patterns for automation.** What: mechanical crafters (and Encased variants) need a learned pattern and work at
-   base cost. Where: Core #22. Done when an unlearned recipe won't run in a crafter.
-6. **Chunk budget.** What: the brass chunk loader draws from a town or Outpost Deed budget. Where: Commons, #72.
+   base cost. Why: automation runs only what the player has learned. Where: Core #22. Done when an unlearned recipe won't run in a crafter.
+6. **Chunk budget.** What: the brass chunk loader draws from a town or Outpost Deed budget. Why: chunk keeping is the
+   economy's. Where: Commons, #72.
    Done when the chunk-loading pack test (#31) passes with a train loader running.
 7. **Engineering first runs.** What: mixins into Create's processing block entities (press, mixer, fan, crafter,
    deployer, crushing wheel, millstone, spout, burner, steam engine, schematicannon) calling
-   `MachineBuilding.firstRun`. Encased variants share the same block entities. Where: #81. Done when a first press
+   `MachineBuilding.firstRun`. Why: wiring.md pays x5 Engineering on a machine's first run. Encased variants share
+   the same block entities. Where: #81. Done when a first press
    recipe pays x5 Engineering.
-8. **Blocks stay out of vaults.** What: item vaults, item silos and toolboxes refuse placeable blocks. Where: Core #16.
-9. **Rubber belts.** What: the belt recipe uses dried kelp until raw rubber exists (materials table). Where:
+8. **Blocks stay out of vaults.** What: item vaults, item silos and toolboxes refuse placeable blocks. Why: storage
+   rule (blocks go in the world, not in a box). Where: Core #16. Done when a vault rejects a placeable block.
+9. **Rubber belts.** What: the belt recipe uses dried kelp until raw rubber exists (materials table). Why: belts are
+   rubber in the materials table. Where:
    materials, then a recipe change here. Done when belts take `#c:` raw rubber.
 
 Engineering XP gaps against `docs/wiring.md`: first runs (hook 7) are still TODO for all of Create; train assembly,
@@ -120,8 +125,8 @@ Building pays for all 20 namespaces now.
 - **decor:** keep Every Compat's Create module (windows for every wood); Create Wooden Sails and Things and Misc both
   add wood sails: hide one set (we keep Things and Misc's, which we fixed); Copycats+ now owns every copycat.
 - **storage:** vaults Act 3 (bronze), logistics Act 4 (steel packager); Contraption Terminals sits on these.
-- **vehicles:** trains open at Act 4 by the obsidian train casing; Things and Misc's blaze balloon and portable
-  whistle are Act 4.
+- **vehicles:** trains now open at Act 5 (cobalt train casing, cobalt-nugget track, R2); match Steam 'n' Rails' track
+  variants (one cobalt nugget each). The portable whistle is Act 4; the blaze balloon is cut (see Wave 2).
 - **create-power:** steam engines are Act 2 (gold sheet), before Crafts and Additions at Act 3.
 - **food:** check `foods/create.json` numbers; Create's dough to bread (smoker, campfire) is a second bread route.
 - **magic / alchemy:** XP nuggets are gone from crushing; Create's mixer still brews potions (`allowBrewingInMixer`
@@ -146,3 +151,64 @@ Building pays for all 20 namespaces now.
    the shop use off; have Commons read them as counters. Recommend Commons reads them. Applied: kept.
 7. **Gold gates the precision mechanism.** Arms, steam engines and speed controllers land at Act 2, not 1.
    Recommend keep (a new verb at the gold act). Applied: kept.
+
+## Wave 2 (29 Nov 2026)
+
+Script: `tools/progression/generators/create-core/wave2.py` (idempotent; the first-pass generators sit beside it and
+ran from a scratch folder with the content index). `check_holes.py --family create-core` is at zero;
+`build.py --check --coverage create-core` reports 0 errors; `datapacks/tools/check_datapacks.py` OK.
+
+Done:
+
+- **materials:** the 12 Create Metallurgy recipes in `create:` disabled (wolframite crushing, five `milling/crushed_raw_*`,
+  graphite pressing, five `splashing/dirty_*_dust`). `create:crushing/tuff`, `tuff_recycling`, `ochrum` and
+  `ochrum_recycling` restored to Create's own JSON, which also answers create-power (no electrum, no reggarfonite).
+- **create-power:** `create:rolling/bamboo` and `create:rolling/paper` (Crafts & Additions' straw) disabled.
+- **vanilla:** `create:potion_of_luck1` (LTAB) disabled; `create:crushing/emerald_ore` and `deepslate_emerald_ore`
+  disabled (emeralds and their ores are cut for coins).
+- **R2:** trains at Act 5. `create:item_application/railway_casing` is brass casing + `#c:ingots/cobalt`;
+  `create:sequenced_assembly/track` deploys a `#c:nuggets/cobalt` then an iron or zinc nugget. Rows for the casing,
+  track, station, signal, observer, controls, bogeys, railway-encased parts, train doors and Encased/Mixed railway
+  casings are Act 5, Engineering 30. Schedules stay Act 4 (obsidian sheet and paper; harmless without a train).
+- **R6:** `create:copycat_panel` and `create:copycat_step` hidden (replaced_by `framedblocks:framed_panel` and
+  `framedblocks:framed_slab_edge`); Create's zinc stonecutting for both removed.
+- **R7:** experience nugget and block replaced_by `create_enchantment_industry:experience` (Liquid Resonance). The
+  Things and Misc experience sheet row is now `cut` (its recipe was already removed).
+- **storage (AE2 compat):** checked. Create's five `create:*/compat/ae2/*` recipes mill certus, fluix, sky stone and ender
+  pearls into AE2 dusts and mix fluix from charged certus; every input is already an AE2 material (Act 7), so none
+  opens certus early. Kept.
+- **Twilight Forest:** Petrolpark's drying rack (`petrolpark:shared/crafting/drying_rack`) and its one drying recipe
+  disabled; row `cut`, replaced_by `twilightforest:oak_drying_rack`. Petrolpark has no config key for the feature;
+  it is enabled by dependents, so the recipe is the lever.
+- **food (Dragons Plus):** dye-fluid contact and open-pipe colouring off (`pack/defaultconfigs/create_dragons_plus-server.toml`);
+  bulk ending (cobblestone to end stone) is already Act 8 by its input, dragon's breath, since dripstone duplication
+  is off. The four Dragons Plus freezing duplicates were removed in the first pass; DnDesires' own are its family's.
+- **Hole:** `create_things_and_misc:ticket_craft` used the cut shears; it now deploys with any `#c:tools/shear`
+  (the Tinkers kama), keeping the tool.
+- **vehicles' question (blaze balloon):** Things and Misc's Blaze Ballon is a white sail on a blaze burner that floats a
+  "Balloon Blaze" entity, with a cannon that fires them. Neither index references the other mod (Aeronautics heats
+  envelopes only from its own Hot Air Burner, fuelled by `#aeronautics:burner_fire`), so it does not heat an envelope.
+  It is still a second, toy flight verb beside Aeronautics', and its Act 4 row was wrong (the burner is now Act 1).
+  Outcome: cut both items and their recipes, replaced_by `aeronautics:adjustable_burner`. Unverified in game (no jar
+  here to read its code).
+
+Declined or left:
+
+- **decor (wrench on framed blocks):** not testable without a game client; `framedblocks:framed_wrench` is decor's call.
+- **Stonecutter vs masonry table:** R8 gives it to Core's masonry table (#20) via a hook row; not create-core's.
+
+New requests from wave 2:
+
+- **create-power (Power Grid)** and **vehicles (Steam 'n' Rails):** `powergrid:deploying/ceiling_tile` and
+  `railways:crafting/copycat_headstock_link_and_pin` name `create:copycat_panel`, now without a recipe (R6). Swap in
+  `framedblocks:framed_panel` or disable them, or rule 9 breaks for those two items.
+- **decor:** Copycats+ conversion recipes that make `create:copycat_panel` or `create:copycat_step`
+  (`copycats:crafting/copycat_panel_from_half_panels`, `copycat_step_from_conversion`) should be off with its shapes.
+- **materials:** `#c:ingots/cobalt` and `#c:nuggets/cobalt` hold Tinkers', ChemLib's and Creating Space's cobalt; unify
+  them to Tinkers' at Act 5 so trains can't open early through another mod's cobalt.
+
+New design call:
+
+8. **The train material.** Options: cobalt (Act 5's Nether ore, already a Tinkers metal); netherite (5, but scarce for
+   bulk track); the obsidian sheet with a higher skill only. Recommend cobalt: a real Act 5 trip, and a nugget per
+   track keeps lines affordable. Applied: cobalt.

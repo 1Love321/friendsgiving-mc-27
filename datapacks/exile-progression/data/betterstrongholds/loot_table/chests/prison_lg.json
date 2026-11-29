@@ -63,13 +63,13 @@
           "weight": 5
         },
         {
-          "name": "minecraft:diamond",
           "type": "minecraft:item",
+          "name": "minecraft:obsidian",
           "weight": 1
         },
         {
           "type": "minecraft:item",
-          "name": "exile_commons:gold_coin",
+          "name": "exile_commons:silver_coin",
           "weight": 1,
           "functions": [
             {

@@ -15,7 +15,7 @@
       "item": "create:shaft"
     },
     "X": {
-      "item": "create:copper_backtank"
+      "item": "create:fluid_tank"
     },
     "Y": {
       "item": "create:precision_mechanism"
@@ -30,5 +30,5 @@
   "result": {
     "id": "create_jetpack:jetpack"
   },
-  "type": "create_jetpack:copy_components_mechanical_crafting"
+  "type": "create:mechanical_crafting"
 }

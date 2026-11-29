@@ -3,9 +3,8 @@
     {
       "entries": [
         {
-          "type": "minecraft:tag",
-          "name": "c:gems/certus_quartz",
-          "expand": true,
+          "type": "minecraft:item",
+          "name": "minecraft:obsidian",
           "weight": 1,
           "functions": [
             {

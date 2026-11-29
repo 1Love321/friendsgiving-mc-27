@@ -82,31 +82,92 @@ chamber and spatial anchor.
 
 ## Hooks needed (each ready to become an issue)
 
-1. **Only the Resonium cell holds blocks.** What: AE2 cells other than `ae2:item_storage_cell_4k`/`portable_item_cell_4k`
-   refuse placeable `BlockItem`s; the annihilation plane only sends blocks to a Resonium cell or a stockpile bus. Why:
-   the stockpile rule (design "Storage", #76). Where: Exile Core `compat`, an AE2 `StorageCell` filter mixin. Done when a
-   1k cell refuses cobblestone in a dev world and a 4k cell takes it.
-2. **Drawers are stockpiles; chests refuse blocks** (#76). Core's `StockpileAccess` reads a drawer controller as one
-   stockpile; chests, vaults and placed backpacks refuse blocks. Done when craft-from-nearby sees a drawer and a chest
-   refuses a block.
-3. **Backpack is the inventory growth** (#95, #16). Core clamps the player inventory to 18 slots and requires the back
-   slot for a backpack's upgrades; a placed backpack refuses blocks. Done when a new player has 18 slots and a worn
-   leather backpack makes 27.
-4. **Crafting upgrade and crafting terminal grids from `CraftGrid`** (#96). Add the AE2 crafting terminal and the
-   ExtendedAE pattern terminals to the same rule. Done when both show the player's owned grid.
-5. **Feeding upgrade picks varied meals; smelting and smoking upgrades burn by the fuel table** (#95, #21, #35).
-6. **Contraption Terminals retooled** (#73): until then it is inert, because Tom's terminals are hidden.
-7. **Starfall craters replace AE2 meteorites** (Exile Frontier). The crater places sky stone and the press cube and no
-   budding certus; then `#ae2:has_meteorites` is emptied (ae2 namespace, storage family). Until then meteorites give
-   early budding certus, which is inert without the Act 7 charger and inscriber.
-8. **P2P attunement by capability.** AE2 also attunes FE and fluid tunnels from any item with an energy or fluid
-   capability; the emptied tags don't stop that. A small mixin in Core (`P2PTunnelAttunement`) or accept it.
-9. **Curios growth 3 to 6** (Frontier): a slot modifier on `curio` from the Keeper's Crucible, the Ender Dragon and a
-   CelesTech implant.
-10. **One pattern system** for AE2 molecular assemblers, the Assembler Matrix, mechanical crafters and Oritech
-    assemblers (audit row "Automation").
-11. **AE2 fluix researcher villager**: its emerald trades sell Act 7 certus and fluix. Remove its job site from
-    `#minecraft:acquirable_job_site` (vanilla family) or have Commons drop the profession.
+1. **AE2: only the Resonium cell holds placeable blocks**
+   - What: AE2 cells other than `ae2:item_storage_cell_4k` and `ae2:portable_item_cell_4k` refuse placeable `BlockItem`s.
+     The annihilation plane sends blocks only to a Resonium cell or to a storage bus on a stockpile.
+   - Why: the stockpile rule (design "Storage", #76). Blocks always take space somewhere, with Resonium cells from Act 7.
+   - Where: an AE2 storage-cell filter mixin in Exile Core `compat`.
+   - Done when: in a dev world a 1k cell refuses cobblestone and a 4k cell takes it.
+2. **Drawers count as stockpiles; chests refuse blocks**
+   - What: Core's `StockpileAccess` reads a drawer controller as one stockpile. Chests, vaults and placed backpacks refuse blocks.
+   - Why: drawers are the Act 3 stockpile (#76); craft-from-nearby and town storehouses must see them.
+   - Where: Exile Core stockpile code, plus a Storage Drawers compat class.
+   - Done when: craft-from-nearby takes from a drawer, and a chest refuses a block.
+3. **The backpack is the inventory growth**
+   - What: Core keeps the player's own inventory at 18 slots. A backpack's upgrades work only from the Curios back slot.
+   - Why: design "Inventory" and #95 and #16. Backpack sizes 9/18/27/36 bring the player to 27/36/45/54.
+   - Where: an Exile Core inventory mixin; Sophisticated Backpacks compat.
+   - Done when: a new player has 18 slots, and a worn leather backpack makes 27.
+4. **Crafting grids sized by CraftGrid**
+   - What: the backpack crafting upgrade (2x2, upgradable to 4x4), the AE2 crafting terminal and the ExtendedAE pattern
+     terminals show the grid the player owns.
+   - Why: one rule for grid size (#20, #96).
+   - Where: `libs/exile-rules` `CraftGrid`; Exile Core compat for Sophisticated Backpacks and AE2.
+   - Done when: each shows the player's owned grid, with a rules test.
+5. **Backpack feeding and smelting follow the food and fuel rules**
+   - What: the feeding upgrade picks varied meals and respects calories. The smelting and smoking upgrades burn by the
+     fuel table (MJ) and the heat ladder.
+   - Why: #95, #21, #35, #52.
+   - Where: Exile Core compat for Sophisticated Backpacks.
+   - Done when: the feeding upgrade rotates dishes, and a backpack furnace can't smelt iron on wood.
+6. **Contraption Terminals retooled onto our storage**
+   - What: open a moving contraption's storage from Exile stockpiles or an AE2 terminal, not Tom's Simple Storage.
+   - Why: Tom's is hidden (one storage network, #73), so the addon is inert until then.
+   - Where: a small fork, or a replacement in Exile Core.
+   - Done when: no Tom's block can be crafted, and a contraption's storage opens from the retooled terminal (#73).
+7. **Starfall craters replace AE2 meteorites**
+   - What: Frontier's crater places sky stone and the press cube, and no budding certus. Then the storage family empties
+     `#ae2:has_meteorites`.
+   - Why: one crater structure (materials.md). Meteorites give early budding certus today, inert before Act 7.
+   - Where: Exile Frontier world generation; `data/ae2/tags/worldgen/biome/has_meteorites.json`.
+   - Done when: no AE2 meteorite generates, and presses come from craters.
+8. **AE2 P2P: no FE or fluid attunement**
+   - What: stop FE and fluid P2P tunnels being attuned by any item with an energy or fluid capability. The tags are
+     already emptied.
+   - Why: power moves on Oritech cables and fluids in Create pipes.
+   - Where: a mixin on AE2's P2P attunement in Exile Core.
+   - Done when: a bucket or a battery no longer turns an ME P2P into a fluid or FE tunnel.
+9. **Curios accessory slots grow from 3 to 6**
+   - What: modifiers on the `curio` slot from the Keeper's Crucible, the Ender Dragon and a CelesTech implant.
+   - Why: the accessory plan (whats-in-the-pack).
+   - Where: Exile Frontier, through the Curios API. The data pack sets the base of 3 and 1 back slot.
+   - Done when: each milestone adds one slot.
+10. **One pattern system for all autocrafters**
+    - What: AE2 molecular assemblers, the ExtendedAE Assembler Matrix, Create mechanical crafters and Oritech assemblers
+      share patterns and research.
+    - Why: the audit row "Automation".
+    - Where: Exile Core, with AE2 and Oritech compat.
+    - Done when: one encoded pattern drives all of them.
+11. **AE2 fluix researcher villager removed**
+    - What: AE2's villager profession sells Act 7 certus and fluix for emeralds.
+    - Why: no emerald trades (rule 8), and nothing out of act.
+    - Where: drop `ae2:fluix_researcher` from `#minecraft:acquirable_job_site` (vanilla family), or a rule in Exile Commons.
+    - Done when: no villager takes the profession.
+
+## Wave 2
+
+- **Holes:** `check_holes.py --family storage` went from 81 to 5.
+  - One empty tag was mine: `#c:storage_blocks/quartz` doesn't exist, so the recipe now uses `minecraft:quartz_block`.
+  - 75 were `#c:dusts/resonium`. Ruling R9 filled them: materials tagged `exile_core:resonium_salts` plus
+    `minecraft:amethyst_shard` as the stand-in. Every drawer, the AE2 4k component and the backpack compacting
+    upgrade can now be crafted. Until Core registers the salts, the stand-in puts drawers at amethyst (geodes, Act 2).
+  - The 5 left are `#c:experience` in AE2's transform `circumstance`. That is a fluid tag, not an item ingredient, so
+    the checker reads it as an empty item tag. It is filled: under R10, magic's
+    `data/c/tags/fluid/experience.json` holds CEI's experience fluid (Liquid Resonance).
+- **R3:** the controller keeps the Nether Star. The bosses request for a Witherite controller is declined by that ruling.
+- **Requests to storage, all checked:**
+  - create-core (vaults at Act 3, logistics at Act 4), create-power (Stats & Power's locker cut) and decor (Create Deco
+    and D&D containers as vault skins at Act 3; FramedBlocks' framed chest and secret storage hold non-placeables like
+    chests): these agree with the ladder and need no change here.
+  - materials: Resonium is `exile_core:resonium_salts` (R9). Silicon stays ExtendedAE's quartz blend, with AE2's
+    certus-dust smelting removed.
+  - magic: GuideME's item is hidden. AE2's guide item is hidden here, but it stays readable by GuideME's hold-key on
+    items. I leave the key working; the Ledger replaces the guide.
+  - gear declined a certus or fluix Tinkers material.
+  - XP bottle: MEGA's experience cells are hidden, and the backpack XP pump is cut.
+  - quark's Act 0 crate idea is theirs to place.
+- **Generator** saved at `tools/progression/generators/storage/gen.py`. It is idempotent and writes the ledger, the data
+  pack and the Core data. Configs are hand-written.
 
 ## Requests to other families
 
@@ -153,5 +214,3 @@ chamber and spatial anchor.
   Sophisticated `backpack_upgrade` type for the netherite tier are written from the mods' formats, not tested in game.
 - Recipes that need tags nobody fills yet (`#c:dusts/resonium`, `#c:ingots/prometheum`) are uncraftable until the
   materials family adds them; that is the gate, not a hole, since nothing earlier depends on them.
-- The generator that wrote these files is not in the repository (the ledger is the source); a re-run means editing the
-  files or the ledger by hand.

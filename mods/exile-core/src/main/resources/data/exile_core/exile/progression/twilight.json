@@ -66,6 +66,11 @@
       "change": "keep"
     },
     {
+      "id": "twilightforest:arctic_axe",
+      "act": -1,
+      "change": "cut"
+    },
+    {
       "id": "twilightforest:arctic_boots",
       "act": -1,
       "change": "cut"
@@ -241,6 +246,11 @@
       "change": "cut"
     },
     {
+      "id": "twilightforest:arctic_hoe",
+      "act": -1,
+      "change": "cut"
+    },
+    {
       "id": "twilightforest:arctic_leggings",
       "act": -1,
       "change": "cut"
@@ -292,6 +302,21 @@
     },
     {
       "id": "twilightforest:arctic_leggings_redstone_trim",
+      "act": -1,
+      "change": "cut"
+    },
+    {
+      "id": "twilightforest:arctic_pickaxe",
+      "act": -1,
+      "change": "cut"
+    },
+    {
+      "id": "twilightforest:arctic_shovel",
+      "act": -1,
+      "change": "cut"
+    },
+    {
+      "id": "twilightforest:arctic_sword",
       "act": -1,
       "change": "cut"
     },
@@ -590,8 +615,11 @@
     },
     {
       "id": "twilightforest:candelabra",
-      "act": 7,
-      "change": "keep"
+      "act": 5,
+      "change": "keep",
+      "skill": "smithing",
+      "level": 30,
+      "station": "exile:forge"
     },
     {
       "id": "twilightforest:canopy_banister",
@@ -1467,6 +1495,11 @@
       "level": 22
     },
     {
+      "id": "twilightforest:fiery_axe",
+      "act": -1,
+      "change": "cut"
+    },
+    {
       "id": "twilightforest:fiery_block",
       "act": 5,
       "change": "keep"
@@ -1642,6 +1675,11 @@
       "change": "cut"
     },
     {
+      "id": "twilightforest:fiery_hoe",
+      "act": -1,
+      "change": "cut"
+    },
+    {
       "id": "twilightforest:fiery_ingot",
       "act": 5,
       "change": "gate",
@@ -1706,6 +1744,11 @@
     },
     {
       "id": "twilightforest:fiery_pickaxe",
+      "act": -1,
+      "change": "cut"
+    },
+    {
+      "id": "twilightforest:fiery_shovel",
       "act": -1,
       "change": "cut"
     },
@@ -1993,50 +2036,42 @@
     {
       "id": "twilightforest:hollow_acacia_log",
       "act": 0,
-      "change": "keep",
-      "station": "minecraft:stonecutter"
+      "change": "hide"
     },
     {
       "id": "twilightforest:hollow_acacia_log_climbable",
       "act": 0,
-      "change": "keep",
-      "station": "minecraft:stonecutter"
+      "change": "hide"
     },
     {
       "id": "twilightforest:hollow_acacia_log_horizontal",
       "act": 0,
-      "change": "keep",
-      "station": "minecraft:stonecutter"
+      "change": "hide"
     },
     {
       "id": "twilightforest:hollow_acacia_log_vertical",
       "act": 0,
-      "change": "keep",
-      "station": "minecraft:stonecutter"
+      "change": "hide"
     },
     {
       "id": "twilightforest:hollow_birch_log",
       "act": 0,
-      "change": "keep",
-      "station": "minecraft:stonecutter"
+      "change": "hide"
     },
     {
       "id": "twilightforest:hollow_birch_log_climbable",
       "act": 0,
-      "change": "keep",
-      "station": "minecraft:stonecutter"
+      "change": "hide"
     },
     {
       "id": "twilightforest:hollow_birch_log_horizontal",
       "act": 0,
-      "change": "keep",
-      "station": "minecraft:stonecutter"
+      "change": "hide"
     },
     {
       "id": "twilightforest:hollow_birch_log_vertical",
       "act": 0,
-      "change": "keep",
-      "station": "minecraft:stonecutter"
+      "change": "hide"
     },
     {
       "id": "twilightforest:hollow_canopy_log",
@@ -2065,50 +2100,42 @@
     {
       "id": "twilightforest:hollow_cherry_log",
       "act": 0,
-      "change": "keep",
-      "station": "minecraft:stonecutter"
+      "change": "hide"
     },
     {
       "id": "twilightforest:hollow_cherry_log_climbable",
       "act": 0,
-      "change": "keep",
-      "station": "minecraft:stonecutter"
+      "change": "hide"
     },
     {
       "id": "twilightforest:hollow_cherry_log_horizontal",
       "act": 0,
-      "change": "keep",
-      "station": "minecraft:stonecutter"
+      "change": "hide"
     },
     {
       "id": "twilightforest:hollow_cherry_log_vertical",
       "act": 0,
-      "change": "keep",
-      "station": "minecraft:stonecutter"
+      "change": "hide"
     },
     {
       "id": "twilightforest:hollow_crimson_stem",
       "act": 0,
-      "change": "keep",
-      "station": "minecraft:stonecutter"
+      "change": "hide"
     },
     {
       "id": "twilightforest:hollow_crimson_stem_climbable",
       "act": 0,
-      "change": "keep",
-      "station": "minecraft:stonecutter"
+      "change": "hide"
     },
     {
       "id": "twilightforest:hollow_crimson_stem_horizontal",
       "act": 0,
-      "change": "keep",
-      "station": "minecraft:stonecutter"
+      "change": "hide"
     },
     {
       "id": "twilightforest:hollow_crimson_stem_vertical",
       "act": 0,
-      "change": "keep",
-      "station": "minecraft:stonecutter"
+      "change": "hide"
     },
     {
       "id": "twilightforest:hollow_dark_log",
@@ -2137,50 +2164,42 @@
     {
       "id": "twilightforest:hollow_dark_oak_log",
       "act": 0,
-      "change": "keep",
-      "station": "minecraft:stonecutter"
+      "change": "hide"
     },
     {
       "id": "twilightforest:hollow_dark_oak_log_climbable",
       "act": 0,
-      "change": "keep",
-      "station": "minecraft:stonecutter"
+      "change": "hide"
     },
     {
       "id": "twilightforest:hollow_dark_oak_log_horizontal",
       "act": 0,
-      "change": "keep",
-      "station": "minecraft:stonecutter"
+      "change": "hide"
     },
     {
       "id": "twilightforest:hollow_dark_oak_log_vertical",
       "act": 0,
-      "change": "keep",
-      "station": "minecraft:stonecutter"
+      "change": "hide"
     },
     {
       "id": "twilightforest:hollow_jungle_log",
       "act": 0,
-      "change": "keep",
-      "station": "minecraft:stonecutter"
+      "change": "hide"
     },
     {
       "id": "twilightforest:hollow_jungle_log_climbable",
       "act": 0,
-      "change": "keep",
-      "station": "minecraft:stonecutter"
+      "change": "hide"
     },
     {
       "id": "twilightforest:hollow_jungle_log_horizontal",
       "act": 0,
-      "change": "keep",
-      "station": "minecraft:stonecutter"
+      "change": "hide"
     },
     {
       "id": "twilightforest:hollow_jungle_log_vertical",
       "act": 0,
-      "change": "keep",
-      "station": "minecraft:stonecutter"
+      "change": "hide"
     },
     {
       "id": "twilightforest:hollow_mangrove_log",
@@ -2233,26 +2252,22 @@
     {
       "id": "twilightforest:hollow_oak_log",
       "act": 0,
-      "change": "keep",
-      "station": "minecraft:stonecutter"
+      "change": "hide"
     },
     {
       "id": "twilightforest:hollow_oak_log_climbable",
       "act": 0,
-      "change": "keep",
-      "station": "minecraft:stonecutter"
+      "change": "hide"
     },
     {
       "id": "twilightforest:hollow_oak_log_horizontal",
       "act": 0,
-      "change": "keep",
-      "station": "minecraft:stonecutter"
+      "change": "hide"
     },
     {
       "id": "twilightforest:hollow_oak_log_vertical",
       "act": 0,
-      "change": "keep",
-      "station": "minecraft:stonecutter"
+      "change": "hide"
     },
     {
       "id": "twilightforest:hollow_oak_sapling",
@@ -2286,26 +2301,22 @@
     {
       "id": "twilightforest:hollow_spruce_log",
       "act": 0,
-      "change": "keep",
-      "station": "minecraft:stonecutter"
+      "change": "hide"
     },
     {
       "id": "twilightforest:hollow_spruce_log_climbable",
       "act": 0,
-      "change": "keep",
-      "station": "minecraft:stonecutter"
+      "change": "hide"
     },
     {
       "id": "twilightforest:hollow_spruce_log_horizontal",
       "act": 0,
-      "change": "keep",
-      "station": "minecraft:stonecutter"
+      "change": "hide"
     },
     {
       "id": "twilightforest:hollow_spruce_log_vertical",
       "act": 0,
-      "change": "keep",
-      "station": "minecraft:stonecutter"
+      "change": "hide"
     },
     {
       "id": "twilightforest:hollow_time_log",
@@ -2382,50 +2393,42 @@
     {
       "id": "twilightforest:hollow_vangrove_log",
       "act": 0,
-      "change": "keep",
-      "station": "minecraft:stonecutter"
+      "change": "hide"
     },
     {
       "id": "twilightforest:hollow_vangrove_log_climbable",
       "act": 0,
-      "change": "keep",
-      "station": "minecraft:stonecutter"
+      "change": "hide"
     },
     {
       "id": "twilightforest:hollow_vangrove_log_horizontal",
       "act": 0,
-      "change": "keep",
-      "station": "minecraft:stonecutter"
+      "change": "hide"
     },
     {
       "id": "twilightforest:hollow_vangrove_log_vertical",
       "act": 0,
-      "change": "keep",
-      "station": "minecraft:stonecutter"
+      "change": "hide"
     },
     {
       "id": "twilightforest:hollow_warped_stem",
       "act": 0,
-      "change": "keep",
-      "station": "minecraft:stonecutter"
+      "change": "hide"
     },
     {
       "id": "twilightforest:hollow_warped_stem_climbable",
       "act": 0,
-      "change": "keep",
-      "station": "minecraft:stonecutter"
+      "change": "hide"
     },
     {
       "id": "twilightforest:hollow_warped_stem_horizontal",
       "act": 0,
-      "change": "keep",
-      "station": "minecraft:stonecutter"
+      "change": "hide"
     },
     {
       "id": "twilightforest:hollow_warped_stem_vertical",
       "act": 0,
-      "change": "keep",
-      "station": "minecraft:stonecutter"
+      "change": "hide"
     },
     {
       "id": "twilightforest:hostile_wolf_spawn_egg",
@@ -3047,6 +3050,11 @@
       "change": "cut"
     },
     {
+      "id": "twilightforest:knightmetal_hoe",
+      "act": -1,
+      "change": "cut"
+    },
+    {
       "id": "twilightforest:knightmetal_ingot",
       "act": 5,
       "change": "keep",
@@ -3126,6 +3134,11 @@
     },
     {
       "id": "twilightforest:knightmetal_shield_blocking",
+      "act": -1,
+      "change": "cut"
+    },
+    {
+      "id": "twilightforest:knightmetal_shovel",
       "act": -1,
       "change": "cut"
     },
@@ -3969,6 +3982,11 @@
       "station": "exile:workbench"
     },
     {
+      "id": "twilightforest:naga_axe",
+      "act": -1,
+      "change": "cut"
+    },
+    {
       "id": "twilightforest:naga_banner_pattern",
       "act": 4,
       "change": "keep",
@@ -3992,7 +4010,17 @@
       "change": "hide"
     },
     {
+      "id": "twilightforest:naga_hoe",
+      "act": -1,
+      "change": "cut"
+    },
+    {
       "id": "twilightforest:naga_leggings",
+      "act": -1,
+      "change": "cut"
+    },
+    {
+      "id": "twilightforest:naga_pickaxe",
       "act": -1,
       "change": "cut"
     },
@@ -4002,9 +4030,19 @@
       "change": "keep"
     },
     {
+      "id": "twilightforest:naga_shovel",
+      "act": -1,
+      "change": "cut"
+    },
+    {
       "id": "twilightforest:naga_spawn_egg",
       "act": 4,
       "change": "hide"
+    },
+    {
+      "id": "twilightforest:naga_sword",
+      "act": -1,
+      "change": "cut"
     },
     {
       "id": "twilightforest:naga_trophy",
@@ -4198,6 +4236,11 @@
       "change": "hide"
     },
     {
+      "id": "twilightforest:phantom_axe",
+      "act": -1,
+      "change": "cut"
+    },
+    {
       "id": "twilightforest:phantom_chestplate",
       "act": -1,
       "change": "cut"
@@ -4304,6 +4347,26 @@
     },
     {
       "id": "twilightforest:phantom_helmet_redstone_trim",
+      "act": -1,
+      "change": "cut"
+    },
+    {
+      "id": "twilightforest:phantom_hoe",
+      "act": -1,
+      "change": "cut"
+    },
+    {
+      "id": "twilightforest:phantom_pickaxe",
+      "act": -1,
+      "change": "cut"
+    },
+    {
+      "id": "twilightforest:phantom_shovel",
+      "act": -1,
+      "change": "cut"
+    },
+    {
+      "id": "twilightforest:phantom_sword",
       "act": -1,
       "change": "cut"
     },
@@ -6331,13 +6394,19 @@
     },
     {
       "id": "twilightforest:wrought_iron_bar",
-      "act": 7,
-      "change": "keep"
+      "act": 5,
+      "change": "recipe",
+      "skill": "smithing",
+      "level": 30,
+      "station": "exile:forge"
     },
     {
       "id": "twilightforest:wrought_iron_fence",
-      "act": 7,
-      "change": "keep"
+      "act": 5,
+      "change": "keep",
+      "skill": "smithing",
+      "level": 30,
+      "station": "exile:forge"
     },
     {
       "id": "twilightforest:yellow_castle_door",
@@ -6348,6 +6417,11 @@
       "id": "twilightforest:yellow_castle_rune_brick",
       "act": 7,
       "change": "keep"
+    },
+    {
+      "id": "twilightforest:yeti_axe",
+      "act": -1,
+      "change": "cut"
     },
     {
       "id": "twilightforest:yeti_boots",
@@ -6465,6 +6539,11 @@
       "change": "cut"
     },
     {
+      "id": "twilightforest:yeti_hoe",
+      "act": -1,
+      "change": "cut"
+    },
+    {
       "id": "twilightforest:yeti_leggings",
       "act": -1,
       "change": "cut"
@@ -6520,9 +6599,24 @@
       "change": "cut"
     },
     {
+      "id": "twilightforest:yeti_pickaxe",
+      "act": -1,
+      "change": "cut"
+    },
+    {
+      "id": "twilightforest:yeti_shovel",
+      "act": -1,
+      "change": "cut"
+    },
+    {
       "id": "twilightforest:yeti_spawn_egg",
       "act": 4,
       "change": "hide"
+    },
+    {
+      "id": "twilightforest:yeti_sword",
+      "act": -1,
+      "change": "cut"
     },
     {
       "id": "twilightforest:zombie_scepter",

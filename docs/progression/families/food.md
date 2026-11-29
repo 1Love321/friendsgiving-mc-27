@@ -75,6 +75,7 @@ extended (rice, tomatoes, sandy shrub), new `skill_xp/garnished.json` (bok choy,
 | Garnished hatchets (18), 6 enchantments | `tconstruct:hand_axe`; gear family modifiers |
 | Candy cane axe, hoe, pickaxe, shovel, sword | Tinkers hand axe, kama, pickaxe, mattock, sword |
 | `farmersdelight:wheat_dough` | `create:dough` |
+| `farmersdelight:rope` (R4) | `supplementaries:rope` |
 | `garnished:salt_compound` (+ block) | `chemlib:sodium_chloride_dust` |
 | `garnished:sugar_cube` | `supplementaries:sugar_cube` |
 | `garnished:apple_cider` (bottle) | `farmersdelight:apple_cider` |
@@ -88,43 +89,96 @@ skip on empty tags), Cafe blood orange, mana berries, black coffee, FD debug pie
 
 ## Hooks needed (issue-ready)
 
-1. **Strip food-sourced mob effects.** What: Core removes effects applied by eating (FD Comfort, Nourishment; Garnished
-   dish effects; Cafe caffeine and crash; Confectionery sugar effects). Why: design cuts Comfort/Nourishment and wants
-   table effects (verbs) not buffs; FD puts them in food components and has no config. Where: Core's eat handler
-   (`LivingEntityUseItemEvent.Finish`, or `MobEffectEvent.Applicable` while finishing a food). Done when: eating any FD,
-   Garnished, Cafe or Confectionery food applies only calories, nutrients and its table effect. Then restore Cafe
-   effectDuration if caffeine becomes a stamina verb.
-2. **RightClickHarvest pays Farming XP and draws soil (#101).** What: hook RCH's harvest event, pay `skill_xp` for the
-   crop and deplete soil like a break-and-replant. Where: Core farming listener. Done when: right-click harvesting a ripe
-   wheat, FD, Garnished or Cafe crop pays the same XP and soil cost as breaking it.
-3. **Read `variety` in the food table.** What: FoodTable ignores unknown keys; Core's variety score should group by
-   `variety` when present, else by id. Done when: eating three different chocolate bars counts as one flavour.
-4. **Rich soil and mulch as soil types.** FD rich soil (boost set to 0) and Garnished mulch should read as high-nitrogen
-   soil / moisture cover in Core's soil model. Done when: rich soil farmland grows crops faster through Core, not FD.
-5. **Spoilage groups (#84).** Every row has a `group`; Core's aging should cover FD baskets/cabinets and Garnished sacks
-   as storage (cabinets slow spoilage like a cellar). Done when: food in a cabinet ages by the storage rule.
-6. **Cook's Table drives the cooking pot.** The pot menu stays until the Cook's Table can load it in-world.
-7. **Station and level gates for Create food recipes.** The ledger records Cooking levels on mixer, press, deployer and
-   fan dishes; Core's gate must reach Create processing (by owner of the machine), not only crafting.
-8. **Cutting-board salvaging into teardown (#37).** FD's salvaging cuts stay until Core's teardown exists.
+1. Strip food-sourced mob effects
+   - What: Core removes effects applied by eating (FD Comfort and Nourishment; Garnished dish effects; Cafe caffeine
+     and crash; Confectionery sugar effects).
+   - Why: the design cuts Comfort/Nourishment and wants table effects (verbs), not buffs; FD puts them in food
+     components with no config switch.
+   - Where: Core's eat handler (`LivingEntityUseItemEvent.Finish`, or `MobEffectEvent.Applicable` while a food finishes).
+   - Done when: eating any FD, Garnished, Cafe or Confectionery food applies only calories, nutrients and its table
+     effect; `pack/defaultconfigs/createcafe-server.toml` effectDuration can then go back to default or caffeine becomes a stamina verb.
+2. RightClickHarvest pays Farming XP and draws soil (#101)
+   - What: listen to RCH's post-harvest event, pay the crop's `skill_xp` and deplete soil as a break-and-replant would.
+   - Why: a right-click harvest is not a block break, so Core's break XP never fires.
+   - Where: Core farming listener (`exile/skill_xp`, soil model).
+   - Done when: right-click harvesting a ripe wheat, FD, Garnished or Cafe crop pays the same XP and soil cost as breaking it.
+3. Read `variety` in the food table
+   - What: Core's variety score groups by the `variety` key when present, else by id.
+   - Why: duplicates across mods (chocolate bars, milk teas, cakes, milkshakes, pie slices) should count as one flavour.
+   - Where: `FoodTable.java` (unknown keys are ignored today) and the variety score.
+   - Done when: eating three different chocolate bars counts as one flavour.
+4. Rich soil, mulch and uberous soil as soil types
+   - What: FD rich soil and rich soil farmland, Garnished mulch and Twilight's uberous soil read as fertile
+     (high-nitrogen) soil or moisture cover in Core's soil model.
+   - Why: FD's random growth boost is set to 0 so Core alone decides growth.
+   - Where: Core soil model.
+   - Done when: crops on rich or uberous soil grow faster through Core's nitrogen, not through the mods' own ticks.
+5. Storage aging for food containers (#84)
+   - What: Core's aging covers FD baskets and cabinets, Garnished sacks, FD and Quark crop crates (a crate ages like
+     its crop) by each row's `group`.
+   - Why: spoilage is Core's; these blocks hold food.
+   - Where: Core storage aging.
+   - Done when: food in a cabinet ages by the cellar rule and a crate of carrots ages like carrots.
+6. Cook's Table drives the cooking pot
+   - What: the Cook's Table loads FD's cooking pot in-world (right-click ingredients).
+   - Why: skeuomorphic first; the pot's menu is a stopgap.
+   - Where: Core kitchen (exile:kitchen).
+   - Done when: a dish cooks without opening the pot's menu.
+7. Station and level gates reach Create food recipes
+   - What: Core enforces the ledger's Cooking levels on mixer, press, deployer, spout and fan food recipes.
+   - Why: most Act 3 dishes are Create processing, not crafting.
+   - Where: Core progression gate (`exile/progression/food.json`).
+   - Done when: a mixer refuses a Cooking-20 dish for an owner below level 20.
+8. Cutting-board salvaging into teardown (#37)
+   - What: FD's `salvaging/*` cuts move to Core's teardown.
+   - Why: one way to take things apart.
+   - Where: datapack (remove `farmersdelight:salvaging/*`) once Core teardown exists.
+   - Done when: salvaging is done at Core's teardown and the FD recipes are removed.
+9. Space rations for Act 9
+   - What: Act 9 needs portable rations (Creating Space's space food is cut).
+   - Why: logical completion; space travel needs food that keeps.
+   - Where: a Core item or a food row for an existing preserved dish, with `group: preserved`.
+   - Done when: an Act 9 ration exists with a food row and a recipe at the Act 9 station.
 
 ## Requests to other families
 
-- **gear:** add `tconstruct:dagger` to `#c:tools/knife` (blocking: until then the cutting board has no tool, since the FD
-  knives are cut); decide Tinkers modifiers for Backstabbing and the Garnished enchantments; Tinkers' bacon and cheese
-  rows (`tconstruct` foods) should not duplicate FD bacon.
+- **gear:** decide Tinkers modifiers for Backstabbing and the Garnished enchantments; Tinkers' bacon and cheese rows
+  (`tconstruct` foods) should not duplicate FD bacon. (Dagger in `#c:tools/knife`: done by R12.)
 - **vanilla:** drop vanilla pumpkin pie's crust-less recipe (FD crust version stays); keep 3-wheat bread as the Act 0
-  bread (dough bread needs Create flour); `#minecraft:crops` is fine as is.
-- **quark:** Simple Harvest off (RightClickHarvest); Quark's vanilla crop crates off (FD crates kept); Supplementaries rope
-  vs FD rope: keep FD's.
+  bread (R11); `#minecraft:crops` is fine as is.
+- **quark:** Simple Harvest off (RightClickHarvest); Quark's vanilla crop crates off (FD crates kept). Rope: settled by
+  R4 (Supplementaries').
 - **create-core:** Dragons Plus dye-fluid contact colouring off (Garnished dye blowing is the bulk dye); Dragons Plus
-  bulk ending of cobblestone into end stone gated to Act 8; DnDesires freezing duplicates (one fan freezing).
+  bulk ending of cobblestone into end stone gated to Act 8; DnDesires freezing duplicates (one fan freezing); add
+  `variety: chocolate_bar` to `create:bar_of_chocolate` in `foods/create.json`.
 - **create-power:** Create Crafts & Additions straw merge into FD straw; Create Stats flour/toaster/cake overlaps with FD.
 - **materials:** `#c:flours/nut` for `garnished:nut_flour`; one plant oil (`garnished:peanut_oil` vs others); confirm
   `#c:dusts/sodium_chloride` is the one salt and that something makes it before Act 3 (Garnished's limestone chain is Act 3).
 - **nature:** Dynamic Trees species for Garnished nut trees; `#c:foods/banana` etc. tags for oritech banana, Twilight
   berries and Create Stats fruit so Cafe teas of those fruits turn on.
 - **decor / every compat (#88):** complete nut and sepia wood sets.
+
+## Wave 2 (29 Nov 2026)
+
+- **R4, one rope:** `farmersdelight:rope` merged into `supplementaries:rope` (hidden); FD rope and rope-from-net recipes
+  removed; rope fence, gate and safety net take `#c:ropes`; FD chest loot gives Supplementaries rope;
+  `defaultTomatoVineRope = "supplementaries:rope"`.
+- **R11:** bread from Create dough and the Act 0 three-wheat bread both stay (FD's own dough stays merged into Create's).
+- **R12:** gear adds the dagger to `#c:tools/knife`, so the knife cut leaves no hole.
+- **Holes:** cooking pot's wooden shovel (cut gear) replaced by `#c:rods/wooden`; `salvaging/leather_armor` removed
+  (leather armour is cut). `check_holes.py --family food` is at zero.
+- **Requests done:** food rows for Crafts & Additions honey and chocolate cakes (`foods/createaddition.json`), Design n'
+  Desires' five milkshakes (`foods/dndesires.json`) and `oritech:banana` (`foods/oritech.json`); these mods had no
+  foods file, so I created them, and rows already in a file are never overwritten.
+- **Checked, no change:** crab meat, lionfish and Luminous Jelly rows (fine); `foods/create.json` (fine, but Create's
+  `bar_of_chocolate` should carry `variety: chocolate_bar` like the Confectionery bars: create-core's file); Create's
+  dough to bread is the R11 route; Quark crab legs and Supplementaries candy already have rows.
+- **Declined:** Dynamic Trees Plus saguaro fruit has no edible drop (it drops the seed), so it gets no food row. Honey
+  bread and honey porkchop (Complicated Bees) do not duplicate FD's honey dishes (honey cookie, honey-glazed ham), so
+  no merge. Twilight jerky without salt stays as it is: drying meat alone is a real preserve, and salt curing is the
+  gap listed below (cured meats).
+- Generator: `tools/progression/generators/food/build_food.py` with `foods.py` (the older copies at
+  `generators/build_food.py`, `generators/foods.py` and `generators/food/gen/` are first-pass scratch).
 
 ## Food family gaps (logical completion)
 
@@ -141,6 +195,7 @@ skip on empty tags), Cafe blood orange, mana berries, black coffee, FD debug pie
    cut (rule 6; a dagger is the knife). Default applied: cut, dagger tagged as a knife. Needs the gear family's tag.
 2. **Dough is Create's.** Options: keep FD hand dough (wheat + water, Act 0); merge into Create dough (flour, millstone).
    Recommend merge (one dough; the millstone is cheap and hand-cranked). Default: merged; Act 0 bread is vanilla's.
+   R11 keeps both bread routes (Create dough and three wheat) for now as a call for Ian.
 3. **Zultanite generator.** Options: keep extruding as a decor generator; replace with finite compacting. Recommend keep
    (it is Create's cobblestone generator for a dye palette) and strip every resource it could become. Default: kept.
 4. **Garnished's Create cider and hot chocolate as automation of FD drinks.** Options: two recipes per drink (kitchen

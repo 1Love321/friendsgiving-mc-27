@@ -6,10 +6,8 @@
   "cooling_time": 20,
   "fluid": {
     "amount": 10,
-    "tag": "c:molten_cast_iron"
+    "fluid": "createbigcannons:molten_cast_iron"
   },
-  "result": {
-    "tag": "c:nuggets/cast_iron"
-  },
+  "result": "tfmg:cast_iron_nugget",
   "type": "tconstruct:casting_table"
 }

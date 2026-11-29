@@ -436,8 +436,7 @@
       "act": 3,
       "change": "recipe",
       "skill": "farming",
-      "level": 15,
-      "station": "exile:carpentry_bench"
+      "level": 15
     },
     {
       "id": "complicated_bees:mellarium_output_hatch",

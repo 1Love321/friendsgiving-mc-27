@@ -8,6 +8,7 @@ oritech,recipe:oritech:crafting/alloy/*,Alloys by hand in the grid,recipe,-,none
 oritech,recipe:oritech:particle/*,Particle collisions,recipe,8,Engineering 55,oritech:accelerator_controller,engineering,55,recipe,datapack,,"Kept: enderic compound and overcharged crystal (now from fluix). Cut: diamond, echo shard, elytra, heavy core, Nether Star, netherite scrap, platinum and plutonium dust, fluxite: each conjured another act's material."
 oritech,recipe:oritech:assembler/*,Assembler recipes,recipe,7,Engineering 46,oritech:assembler_block,engineering,46,gate,datapack,,"Cut: blaze rod, book, fire charge, shroomlight and slime ball from scraps (transmutation). Kept recipes run the grid's recipe faster."
 oritech,recipe:oritech:centrifuge/clump/*,Dry clump refining,recipe,-,none,,,,cut,datapack,recipe:oritech:centrifuge/fluid/clump/* (wash) and clumpacid (leach),One refine step; the dry variant was a third route.
+oritech,recipe:oritech:fuelgen/*,Fuel generator fuels,recipe,-,none,,,,cut,datapack,createdieselgenerators:diesel_engine,"Wave 2 (create-power, R1): the fuel generator is cut."
 oritech,recipe:oritech:refinery/rawsheol/*,Raw ore to clumps in sheol fire,recipe,-,none,,,,cut,datapack,oritech:fragment_forge_block (wash step),
 oritech,recipe:oritech:atomicforge/dust/*,Gems to dust in the atomic forge,recipe,-,none,,,,cut,datapack,oritech:foundry_block (2 gems to 3 ingots),
 oritech,recipe:oritech:centrifuge/fluid/plasticoil*,Bio-plastic,recipe,-,none,,,,cut,datapack,recipe:oritech:centrifuge/fluid/naptharesin (oil route; materials: no bio-plastic),
@@ -21,6 +22,8 @@ creatingspace,creatingspace:*,Creating Space (all content),item,-,none,,,,cut,da
 creatingspace,loot:creatingspace:chests/*,Moon and Mars chests,loot,-,none,,,,cut,datapack,empty (unreachable),Unreachable without its rockets (recipes removed); the dimension ids are unverified (not in the content index).
 rocketnautics,rocketnautics:*,Cosmonautics,item,9,"Engineering 65; titanium (CelesTech, Act 8) and titanium alloy",create:mechanical_crafter,engineering,65,gate,datapack,,"Design call: Cosmonautics owns crewed rockets (thrusters on Aeronautics ships, the pack's one vehicle family) and the space it reaches (orbit and the Moon), Act 9."
 rocketnautics,rocketnautics:lunar_*,Lunar blocks,block,9,Found on the Moon,,construction,65,keep,none,,Moon stone set; stonecutter and Create recipes kept.
+celestech,recipe:celestech:crushing/*,Titanium and spodumene crushing,recipe,8,Create crushing wheels,create:crushing_wheel,engineering,55,recipe,datapack,,"Wave 2 (materials): Create's tier of the crush step, 1.5 dust per raw; CelesTech's pulverizer is the faster tier (2). Dust is reduced in the arc furnace."
+oritech,recipe:oritech:centrifuge/bees/*,Combs in the centrifuge,recipe,7,Engineering 46,oritech:centrifuge_block,engineering,46,recipe,datapack,,"Wave 2 (nature): 24 recipes mirroring complicated_bees:pressing/*; each output that had a 25 percent or better chance comes out whole. Same recipe, faster machine."
 oritech,oritech:accelerator_controller,Particle Accelerator,block,8,Engineering 55,exile:engineering_bench,engineering,55,gate,datapack,,A physical station: its block id is the station for its recipes.
 oritech,oritech:accelerator_motor,Particle Accelerator Linear Motor,block,8,Engineering 55; Act 8 inputs,,engineering,55,gate,datapack,,"Act set by its inputs (platinum, uranium, duratium or the flux gate = Act 8; prometheum = Act 9)."
 oritech,oritech:accelerator_ring,Particle Accelerator Guide Ring,block,8,Engineering 55; Act 8 inputs,,engineering,55,gate,datapack,,"Act set by its inputs (platinum, uranium, duratium or the flux gate = Act 8; prometheum = Act 9)."
@@ -90,6 +93,7 @@ oritech,oritech:framed_item_pipe,Framed Item Pipe,block,-,none,,,,cut,datapack,"
 oritech,oritech:framed_item_pipe_connection,Framed Item Pipe Connection,block,-,none,,,,cut,datapack,create:chute,Technical part of a cut pipe.
 oritech,oritech:framed_superconductor,Framed Superconductor,block,8,Engineering 55; Act 8 inputs,,engineering,55,gate,datapack,,"Act set by its inputs (platinum, uranium, duratium or the flux gate = Act 8; prometheum = Act 9)."
 oritech,oritech:framed_superconductor_connection,Framed Superconductor Connection,block,7,not obtainable,,,,hide,datapack,,Technical or creative block; never offered.
+oritech,oritech:fuel_generator_block,Fuel Generator,block,-,none,,,,cut,datapack,createdieselgenerators:diesel_engine,"Wave 2, create-power under R1: Diesel's engine is the one combustion engine (rotation into the Crafts & Additions alternator). Its fuelgen/* recipes go with it."
 oritech,oritech:gold_dust,Gold Dust,item,7,Act material,,,,merge,datapack,#c:dusts/gold (ChemLib),"One item per element or alloy (Almost Unified, materials family picks the survivor). Oritech's recipes keep working; their output is unified."
 oritech,oritech:hand_drill,Hand Drill,item,-,none,,,,cut,datapack,tconstruct (Tinkers gear); flight is Exile Tinkers' wings,Gear rule (audit 2026-11-28: powered gear cut). Asks gear for a drill-head and jetpack-module modifier.
 oritech,oritech:hangar_door_helper,Industrial Hangar Door,block,7,not obtainable,,,,hide,datapack,,Technical or creative block; never offered.
@@ -192,8 +196,8 @@ oritech,oritech:spawner_controller_block,Spawner Controller,block,-,none,,,,cut,
 oritech,oritech:steel_block,Block of Steel,item,7,Act material,,,,merge,datapack,#c:storage_blocks/steel,"One item per element or alloy (Almost Unified, materials family picks the survivor). Oritech's recipes keep working; their output is unified."
 oritech,oritech:steel_dust,Steel Dust,item,7,Act material,,,,merge,datapack,#c:dusts/steel,"One item per element or alloy (Almost Unified, materials family picks the survivor). Oritech's recipes keep working; their output is unified."
 oritech,oritech:steel_ingot,Steel Ingot,item,7,Act material,,,,merge,datapack,#c:ingots/steel,"One item per element or alloy (Almost Unified, materials family picks the survivor). Oritech's recipes keep working; their output is unified."
-oritech,oritech:still_biofuel_block,Biofuel,fluid,7,Made by its Oritech machine,oritech:refinery_block,engineering,46,keep,none,,
-oritech,oritech:still_biofuel_bucket,Biofuel Bucket,fluid,7,Made by its Oritech machine,oritech:refinery_block,engineering,46,keep,none,,
+oritech,oritech:still_biofuel_block,Biofuel,fluid,-,none,,,,cut,datapack,createdieselgenerators:biodiesel,"Wave 2, create-power: Oritech's centrifuge biofuel line is cut (centrifuge/fluid/biofuel, refinery/biodiesel); biodiesel is Diesel's. Solid biofuel stays (bio generator, biopolymer)."
+oritech,oritech:still_biofuel_bucket,Biofuel Bucket,fluid,-,none,,,,cut,datapack,createdieselgenerators:biodiesel,"Wave 2, create-power: Oritech's centrifuge biofuel line is cut (centrifuge/fluid/biofuel, refinery/biodiesel); biodiesel is Diesel's. Solid biofuel stays (bio generator, biopolymer)."
 oritech,oritech:still_diesel_block,Diesel,fluid,7,Made by its Oritech machine,oritech:refinery_block,engineering,46,keep,none,,
 oritech,oritech:still_diesel_bucket,Diesel Bucket,fluid,7,Made by its Oritech machine,oritech:refinery_block,engineering,46,keep,none,,
 oritech,oritech:still_fuel_block,Turbofuel,fluid,7,Made by its Oritech machine,oritech:refinery_block,engineering,46,keep,none,,
@@ -259,7 +263,9 @@ oritech,loot:minecraft:blocks/jungle_leaves,Jungle leaves (bananas),loot,0,none,
 oritech,recipe:oritech:foundry/alloy/electrum,Electrum in the foundry,recipe,7,Engineering 46,oritech:foundry_block,engineering,46,recipe,datapack,,"Now gold with silver, 1:1 to 2 (materials: electrum is Au with Ag)."
 oritech,recipe:oritech:foundry/alloy/compat/create/brass,Brass in the foundry,recipe,7,Engineering 46,oritech:foundry_block,,,recipe,datapack,,"Takes #c:ingots/zinc instead of Create's zinc item. Same recipe as Create's mixer, faster."
 oritech,recipe:oritech:foundry/alloy/energite,Energite,recipe,7,Engineering 46,oritech:foundry_block,,,recipe,datapack,,"Nickel with fluix (#c:gems/fluix), per the Materials tab."
-oritech,recipe:oritech:fluxite-users,Every kept recipe that took fluxite,recipe,7,Engineering 46,,,,recipe,datapack,,Rewritten to #c:gems/fluix; recipes that took Oritech pipes now take a hopper (item pipe) or #c:plates/copper (fluid pipe). 18 files.
+oritech,recipe:oritech:refinery/biodiesel,Biofuel to diesel,recipe,-,none,,,,cut,datapack,createdieselgenerators:biodiesel,"Wave 2 (create-power, R1): biodiesel is Diesel's; Oritech's refinery keeps crude to heavy oil to diesel."
+oritech,recipe:oritech:centrifuge/fluid/biofuel,Biomass to biofuel,recipe,-,none,,,,cut,datapack,createdieselgenerators:biodiesel,"Wave 2 (create-power, R1)."
+oritech,recipe:oritech:fluxite-users,Every kept recipe that took fluxite,recipe,7,Engineering 46,,,,recipe,datapack,,Rewritten to #c:gems/fluix; recipes that took Oritech pipes now take a hopper (item pipe) or #c:plates/copper (fluid pipe). 23 files.
 oritech,config:worldgen/oritech:ore_platinum,Overworld platinum,config,-,none,,,,cut,datapack,"config:worldgen/oritech:ore_platinum_end (platinum is End-only, Act 8)",
 celestech,celestech:advanced_kinetic_transducer,Kinetic Transducer,block,-,none,,,,cut,datapack,createaddition alternator and electric motor (the rotation-FE bridge),Crafts and Additions is the one rotation-FE bridge.
 celestech,celestech:advanced_neural_visor,Advanced Neural Visor,item,9,Engineering 65; star matter (the stellar tier),,engineering,65,gate,datapack,,
@@ -292,7 +298,7 @@ celestech,celestech:creative_energy_source,Creative Energy Source,block,8,not ob
 celestech,celestech:creative_tank,Creative Tank,block,8,not obtainable,,,,hide,datapack,,Creative or technical.
 celestech,celestech:dark_matter,Dark Matter,item,9,Engineering 65; star matter (the stellar tier),,engineering,65,gate,datapack,,
 celestech,celestech:dark_matter_collector,Dark Matter Collector,block,9,Engineering 65; star matter (the stellar tier),,engineering,65,gate,datapack,,
-celestech,celestech:deepslate_ilmenite_ore,Deepslate Ilmenite Ore,block,8,Mining 55; Act 8 tool tier,,mining,55,hook,datapack,datapacks/exile-ores (#7),"The one titanium ore (FeTiO3, reduced under argon in the arc furnace). Cosmonautics' titanium ore is off. CelesTech's own feature stays until exile-ores places it, ideally deep or in the outer End."
+celestech,celestech:deepslate_ilmenite_ore,Deepslate Ilmenite Ore,block,8,Act material,,,,merge,datapack,rocketnautics:deepslate_titanium_ore,Wave 2: materials' canonical table makes Cosmonautics' titanium ore and raw titanium the survivors (AU). CelesTech's ilmenite placement is off (menas_acto1 none).
 celestech,celestech:deepslate_pentlandite_ore,Deepslate Pentlandite Ore,block,-,none,,,,cut,datapack,oritech:deepslate_nickel_ore,One-mod rule: the job is already done by oritech:deepslate_nickel_ore.
 celestech,celestech:deepslate_spodumene_ore,Deepslate Spodumene Ore,block,8,Mining 55,,mining,55,hook,datapack,datapacks/exile-ores (#7),Lithium (spodumene) for batteries and tritium. Stays until exile-ores places it.
 celestech,celestech:degenerate_matter,Degenerate Matter,item,9,Engineering 65; star matter (the stellar tier),,engineering,65,gate,datapack,,
@@ -329,9 +335,9 @@ celestech,celestech:hold_chip_2,Hold Chip II,item,9,Engineering 65,,engineering,
 celestech,celestech:hold_chip_3,Hold Chip III,item,9,Engineering 65,,engineering,65,hook,fork,"the tier I chip, upgraded in place (or Oritech-style addon blocks)",Machine upgrade tiers II-III add numbers only (rule 2). Playable until the fork merges them.
 celestech,celestech:holotablet,Holotablet,item,8,not offered,,,,hide,config,the Ledger (Exile Core),Guide books are hidden (rule 4); no longer handed out on first join.
 celestech,celestech:hyperadvanced_neural_visor,Hyperadvanced Neural Visor,item,9,Engineering 65; star matter (the stellar tier),,engineering,65,gate,datapack,,
-celestech,celestech:ilmenite,Ilmenite,item,8,Mining 55,,,,keep,none,,
+celestech,celestech:ilmenite,Ilmenite,item,8,Act material,,,,merge,datapack,rocketnautics:raw_titanium,Wave 2: materials' canonical table makes Cosmonautics' titanium ore and raw titanium the survivors (AU). CelesTech's ilmenite placement is off (menas_acto1 none).
 celestech,celestech:ilmenite_dust,Ilmenite Dust,item,8,Mining 55,,,,keep,none,,
-celestech,celestech:ilmenite_ore,Ilmenite Ore,block,8,Mining 55; Act 8 tool tier,,mining,55,hook,datapack,datapacks/exile-ores (#7),"The one titanium ore (FeTiO3, reduced under argon in the arc furnace). Cosmonautics' titanium ore is off. CelesTech's own feature stays until exile-ores places it, ideally deep or in the outer End."
+celestech,celestech:ilmenite_ore,Ilmenite Ore,block,8,Act material,,,,merge,datapack,rocketnautics:titanium_ore,Wave 2: materials' canonical table makes Cosmonautics' titanium ore and raw titanium the survivors (AU). CelesTech's ilmenite placement is off (menas_acto1 none).
 celestech,celestech:implant_table_2,Implant Table II,block,9,Engineering 65; star matter (the stellar tier),,engineering,65,gate,datapack,,
 celestech,celestech:implant_table_3,Implant Table III,block,9,Engineering 65; star matter (the stellar tier),,engineering,65,gate,datapack,,
 celestech,celestech:implant_table_4,Implant Table IV,block,9,Engineering 65; star matter (the stellar tier),,engineering,65,gate,datapack,,
@@ -659,10 +665,10 @@ rocketnautics,rocketnautics:jetpack,Cosmonautics Jetpack,item,-,none,,,,cut,data
 rocketnautics,rocketnautics:copper_leg_thrusters,Copper Leg Thrusters,item,-,none,,,,cut,datapack,Exile Tinkers wings,Gear rule.
 rocketnautics,rocketnautics:copper_anchor_boots,Copper Anchor Boots,item,9,Engineering 65,,,,hook,fork,"a Tinkers boots modifier (magnetic anchor), gear family",Keeps you on a ship in zero g: stays until the modifier exists (rule 9).
 rocketnautics,rocketnautics:space_helmet,Space Helmet,item,9,Engineering 65,,,,hook,fork,"celestech:implante_sellado_hermetico_1 (hermetic seal), via the fork",The one way to breathe in vacuum is CelesTech's hermetic seal; stays until Cosmonautics' vacuum check accepts it (rule 9).
-rocketnautics,rocketnautics:titanium_ore,Titanium Ore,item,-,none,,,,cut,datapack,celestech:ilmenite_ore (the one titanium ore),Its Overworld generation is off.
-rocketnautics,rocketnautics:deepslate_titanium_ore,Deepslate Titanium Ore,item,-,none,,,,cut,datapack,celestech:deepslate_ilmenite_ore,Its Overworld generation is off.
-rocketnautics,rocketnautics:raw_titanium,Raw Titanium,item,-,none,,,,cut,datapack,celestech:ilmenite,
-rocketnautics,rocketnautics:raw_titanium_block,Block of Raw Titanium,item,-,none,,,,cut,datapack,celestech:ilmenite,
+rocketnautics,rocketnautics:titanium_ore,Titanium Ore,item,8,Mining 55; Act 8 tool tier,,,,hook,fork,datapacks/exile-ores (#7),"The one titanium ore (materials' canonical table); Act 8, Mining 55. Cosmonautics' own Overworld feature stays until exile-ores places it."
+rocketnautics,rocketnautics:deepslate_titanium_ore,Deepslate Titanium Ore,item,8,Mining 55; Act 8 tool tier,,,,hook,fork,datapacks/exile-ores (#7),As titanium_ore.
+rocketnautics,rocketnautics:raw_titanium,Raw Titanium,item,8,Mining 55; Act 8 tool tier,,,,keep,datapack,,"Ilmenite (FeTiO3): crushed to ilmenite dust (Create crushing or CelesTech's pulverizer), reduced under argon in the arc furnace. Not smelted."
+rocketnautics,rocketnautics:raw_titanium_block,Block of Raw Titanium,item,8,Mining 55; Act 8 tool tier,,,,keep,datapack,,Storage of raw titanium.
 rocketnautics,rocketnautics:crushed_raw_titanium,Crushed Titanium,item,-,none,,,,cut,datapack,celestech:ilmenite_dust,
 rocketnautics,rocketnautics:titanium_ingot,Titanium Ingot,item,9,Engineering 65,,,,merge,datapack,#c:ingots/titanium (ChemLib),One titanium item.
 rocketnautics,rocketnautics:titanium_nugget,Titanium Nugget,item,9,Engineering 65,,,,merge,datapack,#c:nuggets/titanium (ChemLib),
@@ -679,4 +685,4 @@ rocketnautics,dimension:rocketnautics:space,Orbit,dimension,9,Engineering 65,,,,
 rocketnautics,dimension:rocketnautics:moon,The Moon,dimension,9,Engineering 65,,,,hook,fork,Act 9 ores and structures from world generation,"Seven lunar biomes but no ores, structures or loot: world generation must add the Act 9 space metals and the second-wave hangars' Moon pieces. Id unverified."
 rocketnautics,mechanic:rocketnautics:rockets,Crewed rockets,mechanic,9,Engineering 65,,,,gate,none,,"Thrusters, separators and RCS on an Aeronautics ship; rocket fuel and oxidizer are fluids in Create tanks."
 rocketnautics,mechanic:rocketnautics:vacuum,Breathing in vacuum,mechanic,9,Engineering 65,,,,hook,fork,celestech hermetic seal implant,One way to breathe in space (design call).
-rocketnautics,config:worldgen/rocketnautics:titanium_ore,Overworld titanium ore,config,-,none,,,,cut,datapack,celestech ilmenite (one titanium ore),Biome modifier set to none.
+rocketnautics,config:worldgen/rocketnautics:titanium_ore,Overworld titanium ore,config,9,Engineering 65,,,,hook,fork,datapacks/exile-ores (#7),Kept on (wave 2: Cosmonautics' ore is the titanium ore) until exile-ores places it; CelesTech's ilmenite placement is off instead.

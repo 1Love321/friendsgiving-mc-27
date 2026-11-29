@@ -4,7 +4,7 @@
   },
   "result": {
     "amount": 10,
-    "tag": "c:molten_cast_iron"
+    "fluid": "createbigcannons:molten_cast_iron"
   },
   "temperature": 811,
   "time": 20,
