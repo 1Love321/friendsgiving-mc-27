@@ -34,6 +34,7 @@ import zlib
 sys.path.insert(0, str(__import__('pathlib').Path(__file__).resolve().parent))
 import models as M  # noqa: E402
 import elements as E  # noqa: E402
+import makeup as MK  # noqa: E402
 import zipfile
 from collections import defaultdict
 from pathlib import Path
@@ -289,6 +290,8 @@ class Wiki:
         self.portraits: dict[str, Path] = {}             # entity id -> picture (tools/wiki/portraits)
         self.jar_ns: set[str] = set()                     # namespaces with assets or data in a mod jar
         self.elements: list[dict] = []                    # chemical elements (ChemLib's data/chemlib/elements.json)
+        self.jar_recipes: list[tuple[str, dict, str]] = []  # mod jars' recipes: read for makeups only (pages show the repo's)
+        self.jar_tags: dict[str, set] = defaultdict(set)    # mod jars' item and block tags, likewise
 
     # -- pages
     def page(self, key: str, **kw) -> dict:
@@ -432,6 +435,24 @@ def read_jar(p: Path | io.BytesIO, override: bool = False, name: str = "") -> No
                 W.elements = json.loads(z.read(n)).get("elements", [])
             except (ValueError, AttributeError):
                 pass
+            continue
+        rc = re.match(r"data/([a-z0-9_.-]+)/recipes?/(.+)\.json$", n)
+        if rc:
+            try:
+                j = json.loads(z.read(n))
+            except ValueError:
+                continue
+            if isinstance(j, dict):
+                W.jar_recipes.append((f"{rc.group(1)}:{rc.group(2)}", j, rc.group(1)))
+            continue
+        t = re.match(r"data/([a-z0-9_.-]+)/tags/(items?|blocks?)/(.+)\.json$", n)
+        if t:
+            try:
+                vals = json.loads(z.read(n)).get("values", [])
+            except ValueError:
+                vals = []
+            ids = (v if isinstance(v, str) else v.get("id") if isinstance(v, dict) and v.get("required") is not False else None for v in vals)
+            W.jar_tags[f"{t.group(2).rstrip('s')}:{t.group(1)}:{t.group(3)}"].update(i for i in ids if isinstance(i, str))
             continue
         t = re.match(r"data/([a-z0-9_.-]+)/tags/fluids?/(.+)\.json$", n)
         if t:  # fluid tags (c:crude_oil) live in the mods that add the fluids
@@ -960,7 +981,7 @@ def results_from(j: dict) -> list[dict]:
     return out
 
 
-def add_recipe(rid: str, j: dict, mod: str):
+def add_recipe(rid: str, j: dict, mod: str, into: list | None = None):
     rtype = full(j.get("type", "")) if j.get("type") else ""
     if not rtype or any(rtype.startswith(s) for s in SKIP_RECIPE_TYPES) or "trim" in rtype:
         return
@@ -1023,7 +1044,7 @@ def add_recipe(rid: str, j: dict, mod: str):
         if j.get(k):
             r["time"] = j[k]
             break
-    W.recipes.append(r)
+    (W.recipes if into is None else into).append(r)
 
 
 def read_recipes(roots):
@@ -2570,7 +2591,7 @@ def guides(doc: Doc) -> list[dict]:
                     "html": "\n".join(body)})
     if W.elements:
         out.append({"s": "periodic-table", "t": "The Chemist's Chart", "k": "guide", "gen": "elements", "html": "",
-                    "blurb": "The pack's periodic table: the 32 real elements it uses and the six the Starfall brought"})
+                    "blurb": "The pack's periodic table as a star chart: every element its items are made of, ring by act"})
     out.append({"s": "removed-content", "t": "Removed content", "k": "guide", "blurb": "What the pack cuts, hides or merges, and what replaces each",
                 "html": resolve_tokens(removed_html())})
     fam_dir = LEDGER_ROOT / "docs/progression/families"
@@ -2604,10 +2625,45 @@ def git_rev() -> str:
         return ""
 
 
-def element_table(pages: list[dict], doc: Doc) -> list[dict]:
-    """The Chemist's Chart (design doc, Chemistry and alchemy): only the real elements the ledger names
-    (chemlib:<element>, its dust, ingot ...; everything else is hidden, so no dead squares), plus row 8, the
-    fantasy elements from the design and Materials tabs. Each square links to its material page, else its item."""
+ITEM_KINDS = ("item", "block", "food", "ingredient", "material", "fluid")
+
+
+def item_makeups(pages: list[dict]) -> dict[str, list[str]]:
+    """Every item's elements (makeup.py; raw materials in makeup.json), solved over the repository's recipes and
+    the mod jars'. Pages are written by now, so the jars' tags may widen tag slots without changing any page."""
+    for k, v in W.jar_tags.items():
+        W.tags[k] |= v
+    recs: list[dict] = list(W.recipes)
+    loaded = W.jar_ns | set(MODS) | {"minecraft", "c", "neoforge"}
+    for rid, j, ns in W.jar_recipes:
+        conds = j.get("neoforge:conditions") or []
+        if any(isinstance(c, dict) and c.get("type") == "neoforge:mod_loaded" and c.get("modid") not in loaded for c in conds):
+            continue
+        if j.get("type") == "neoforge:conditional" and j.get("recipes"):
+            j = j["recipes"][0].get("recipe", {})
+        try:
+            add_recipe(rid, j, ns, recs)
+        except Exception:  # odd recipe shapes should not stop the build
+            continue
+    tag_index: dict[str, list[str]] = defaultdict(list)
+    for k in list(W.tags):
+        kind, _, tag = k.partition(":")
+        if kind == "item":
+            for m in tag_members(tag):
+                tag_index[m].append(tag)
+    names = {p["id"]: p["t"] for p in pages if p.get("id") and p["k"] in ITEM_KINDS}
+    rules = json.loads((HERE / "makeup.json").read_text(encoding="utf-8"))
+    rules["rules"] += [{"re": str(e["name"]).replace("_", " ") + r"\b", "el": str(e["abbreviation"])}  # 'chemlib:xenon_gas' is xenon
+                       for e in W.elements if e.get("name") and e.get("abbreviation")]
+    solver = MK.Solver(rules)
+    every = set(names) | {k.replace(":item/", ":", 1) for k in W.models if ":item/" in k and "/" not in k.split(":item/", 1)[1]}
+    return solver.solve(every, recs, lambda i: tag_index.get(i, ()), names)
+
+
+def element_table(pages: list[dict], doc: Doc, makeups: dict[str, list[str]]) -> list[dict]:
+    """The Chemist's Chart (design doc, Chemistry and alchemy): the real elements the ledger names (chemlib:<element>,
+    its dust, ingot ...) or some item's makeup holds, so there are no dead squares, plus the Starfall elements from
+    the design and Materials tabs. Each square links to its material page, else its item, and lists items it is in."""
     by_title: dict[str, list[dict]] = defaultdict(list)
     for p in pages:
         by_title[p["t"].lower()].append(p)
@@ -2627,7 +2683,9 @@ def element_table(pages: list[dict], doc: Doc) -> list[dict]:
         m = re.fullmatch(r"chemlib:([a-z]+?)(?:_(?:dust|ingot|nugget|plate|bucket|block))?", iid)
         if m and str(r.get("act", "")).isdigit():
             acts[m.group(1)] = min(acts.get(m.group(1), 99), int(r["act"]))
-    real = E.table([e for e in W.elements if e.get("name") in acts], lambda n: find(n))
+    page_ids = {p["id"] for p in pages if p.get("id") and p["k"] in ITEM_KINDS}
+    used = {y for i, m in makeups.items() if i in page_ids for y in m}  # hidden items (ChemLib's other elements) don't count
+    real = E.table([e for e in W.elements if e.get("name") in acts or e.get("abbreviation") in used], lambda n: find(n))
     for e in real:  # the ledger's act wins: it is when the element can be isolated, not when its metal shows up
         e["a"] = acts.get(e["n"].lower(), e["a"])
         srcs = CONF.get("chart_sources", {}).get(e["n"].lower(), [])
@@ -2636,7 +2694,38 @@ def element_table(pages: list[dict], doc: Doc) -> list[dict]:
             e["s"], e["src"] = (find(hit)[0], f"In {hit.lower()}") if hit else ("", "")
     jobs = {r[0]: r for r in (doc.table("design.md", "Chemistry and alchemy") or ([], []))[1]}
     mats = (doc.table("materials.md", "Fantasy elements") or ([], []))[1]
-    return real + E.fantasy(mats, jobs, find)
+    out = real + E.fantasy(mats, jobs, find)
+    page_of = {p["id"]: p for p in pages if p.get("id") and p["k"] in ITEM_KINDS}
+    holders: dict[str, list[tuple]] = defaultdict(list)
+    names = {e["y"]: e["n"].lower() for e in out}
+    for iid, m in makeups.items():
+        p = page_of.get(iid)
+        if p:
+            for i, y in enumerate(m):
+                rank = {"material": 0, "ingredient": 1}.get(p["k"], 2)  # examples: materials first, then early acts
+                act = p.get("a") if isinstance(p.get("a"), int) else 99
+                named = names.get(y, "~") not in p["t"].lower()  # "Iron Ingot" before "Belt"
+                holders[y].append((i, named, len(m), rank, act, p["t"], p["s"], p.get("a")))
+    for e in out:
+        hs = sorted(holders.get(e["y"], []))
+        e["fam"] = E.family(e["z"])
+        e["in"] = len(hs)
+        e["ex"] = list({h[5]: [h[6], h[5]] for h in reversed(hs)}.values())[::-1][:8]  # simplest first, one per title
+        if not e.get("fan") and e["n"].lower() not in acts:  # in the world, but no ledger row isolates it yet
+            seen = [h[7] for h in hs if isinstance(h[7], int)]
+            e["a"], e["iso"] = (min(seen) if seen else None), False
+    missing = used - {e["y"] for e in out}
+    if missing:
+        WARN.append(f"makeup.json names elements the chart lacks: {' '.join(sorted(missing))}")
+    return out
+
+
+def makeup_file(makeups: dict[str, list[str]], elements: list[dict]) -> dict:
+    """The makeup data Exile Core's tooltips read (assets/exile_core/makeup.json): items in the pack's namespaces."""
+    keep = W.jar_ns | set(MODS) | {"minecraft"}
+    return {"_about": "Generated by tools/wiki/build.py --makeup-out from tools/wiki/makeup.json; do not edit.",
+            "elements": {e["y"]: {"name": e["n"], "color": e["col"], **({"act": e["a"]} if e.get("a") is not None else {})} for e in elements},
+            "items": {i: " ".join(m) for i, m in sorted(makeups.items()) if ns_of(i) in keep}}
 
 
 def page_shell() -> str:
@@ -2655,6 +2744,7 @@ def main() -> int:
     ap.add_argument("--inline", action="store_true", help="also write dist/wiki-inline.html with the data embedded")
     ap.add_argument("--vanilla", default=CONF.get("vanilla_assets"))
     ap.add_argument("--jars", help="a folder of mod jars (tools/wiki/fetch_jars.py) for third-party names, models and textures")
+    ap.add_argument("--makeup-out", help="also write the item makeups Exile Core's tooltips read, e.g. mods/exile-core/src/main/resources/assets/exile_core/makeup.json")
     ap.add_argument("--ledger-root", help="a checkout whose docs/progression ledger (and exile-progression data pack) to read, e.g. an unmerged branch")
     a = ap.parse_args()
 
@@ -2690,7 +2780,12 @@ def main() -> int:
     finalize(doc, bool(a.vanilla))
     data = export()
     data["guides"] = guides(doc)
-    data["elements"] = element_table(data["pages"], doc)
+    makeups = item_makeups(data["pages"])
+    data["elements"] = element_table(data["pages"], doc, makeups)
+    for p in data["pages"]:
+        if p.get("id") in makeups and p["k"] in ITEM_KINDS:
+            p["mk"] = " ".join(makeups[p["id"]])
+    mk_file = makeup_file(makeups, data["elements"])
     data["meta"] = {"title": CONF["title"], "tagline": CONF["tagline"], "built": dt.datetime.now(dt.timezone.utc).strftime("%Y-%m-%d %H:%M UTC"),
                     "rev": git_rev(), "ledger_rows": n_ledger, "design_doc": CONF["design_doc"], "compendium": CONF["compendium"],
                     "gallery": CONF["gallery"], "vanilla": bool(a.vanilla)}
@@ -2706,7 +2801,8 @@ def main() -> int:
     for p in data["pages"]:
         counts[p["k"]] += 1
     report = (f"{len(data['pages'])} pages ({', '.join(f'{k} {v}' for k, v in sorted(counts.items()))}), "
-              f"{len(data['recipes'])} recipes, {len(data['guides'])} guides, {len(sprites)} sprites, ledger rows {n_ledger}")
+              f"{len(data['recipes'])} recipes, {len(data['guides'])} guides, {len(sprites)} sprites, ledger rows {n_ledger}; "
+              f"makeups for {sum(1 for p in data['pages'] if p.get('mk'))} of {sum(1 for p in data['pages'] if p.get('id') and p['k'] in ITEM_KINDS)} item pages, {len(mk_file['items'])} ids in all")
     if a.check:
         print(report)
         for w in WARN[:40]:
@@ -2719,6 +2815,10 @@ def main() -> int:
     # rendered models go in their own file, so neither file passes 16 MB (the artifact host's limit)
     tex_part = {k: v for k, v in sprites.items() if not k.startswith("q:")}
     (dist / "data" / "wiki.json").write_text(wj, encoding="utf-8")
+    mk_json = json.dumps(mk_file, indent=0, ensure_ascii=False, sort_keys=False)
+    (dist / "data" / "makeup.json").write_text(mk_json, encoding="utf-8")
+    if a.makeup_out:
+        Path(a.makeup_out).write_text(mk_json, encoding="utf-8")
     (dist / "data" / "sprites.json").write_text(json.dumps(tex_part, separators=(",", ":")), encoding="utf-8")
     (dist / "data" / "models.json").write_text(json.dumps({k: v for k, v in sprites.items() if k.startswith("q:")}, separators=(",", ":")), encoding="utf-8")
     shell = page_shell()

@@ -109,7 +109,7 @@ data pack places eight ores from one table and passes `datapacks/tools/check_dat
 and lava finite. Exile Lens tours run on the Mac (survey and redwoods, seed 2027). Exile Wilderness (redwoods, #71, full wood family)
 compiles and generates groves; the boat enum extension loads but is untested in use. The shots are being judged now. Every decision is recorded on the
 Engineering Journal page "Friendsgiving 2027 design log" (a copy is in `docs/journal/`).
-The design document is also bound as the Artificer's Compendium (`tools/encyclopedia/`, published 2026-11-28 from that day's six tabs). It must be regenerated after the skill-tree rework and cryopod intro land (#68). The Starfall Wiki (`tools/wiki/`, live at https://cybersicilian.github.io/friendsgiving-mc-27/, redeployed on every push to `user/Ian`) reads the same exports, the ledger and every mod jar: about 5,250 pages and 680 recipes. PR #317 (2026-11-29) adds boss portraits (`tools/wiki/portraits/`), look-alike icons for code-drawn mobs (`wiki.json` → `looks`), a periodic table guide (ChemLib's `elements.json`, `tools/wiki/elements.py`), and drops ledger rows for uninstalled mods and non-existent ids onto Removed content; 45 pages still lack an icon (#311), 44 ledger rows name ids that don't exist (#312).
+The design document is also bound as the Artificer's Compendium (`tools/encyclopedia/`, published 2026-11-28 from that day's six tabs). It must be regenerated after the skill-tree rework and cryopod intro land (#68). The Starfall Wiki (`tools/wiki/`, live at https://cybersicilian.github.io/friendsgiving-mc-27/, redeployed on every push to `user/Ian`) reads the same exports, the ledger and every mod jar: about 5,250 pages and 680 recipes. PR #317 (2026-11-29) adds boss portraits (`tools/wiki/portraits/`), look-alike icons for code-drawn mobs (`wiki.json` → `looks`), the Chemist's Chart as a star chart (acts as rings, families as sectors; `web/chart.js`, `tools/wiki/elements.py`), every item's makeup (the elements it is made of: `tools/wiki/makeup.py` with rules in `makeup.json`, shown on item pages and, through `--makeup-out`, in Exile Core's tooltips via `chemistry/client/MakeupTooltips`, compiled but not yet seen in a client), and drops ledger rows for uninstalled mods and non-existent ids onto Removed content; 45 pages still lack an icon (#311), 44 ledger rows name ids that don't exist (#312).
 
 Own textures for the Foundry and redwood (2026-11-29, branch `claude/project-thread-fv1hee`): until now the Foundry, forge, cryopod and Descent Gate models and the whole redwood set pointed at vanilla stand-ins (deepslate bricks, mangrove). Exile Frontier and Exile Wilderness now ship their own 16x16 textures plus LabPBR 1.3 `_n`/`_s` maps beside each block texture (normal DirectX, AO, height; smoothness, F0, porosity, emission), agreed with the shader thread. Redwood leaves stay greyscale for the existing tint. The repo's `render_type` keys were kept. Not yet seen in game. The remaining Frontier placeholders and the Keeper skin are #250; the source art lives in the art workspace on the Mac (`fg27-art/out`).
 
@@ -165,6 +165,9 @@ Agents:
 - #69 medium: draw the 5 embedded diagrams as Compendium plates.
 - #312 small: fix the 44 ledger rows the wiki lists as "not an item" (misspelt or lang-string ids); done when each is a real id or cut/hide.
 - #311 small: the last 45 wiki pages without an icon (portraits or `looks` entries, or drop the technical ones).
+- #373 small: the last item pages without a makeup (rules or `fixed` entries in `tools/wiki/makeup.json`); done when the build reports a makeup for every item page.
+- #372 small: check Exile Core's makeup tooltip in a dev client; done when the checks in the issue pass with a screenshot.
+- #374 small: ore tooltips and ore pages show the mineral and its formula (hematite Fe₂O₃).
 - #9-#15: Exile Frontier work, claimed by the Terraria-track thread.
 - #149 small: boot-test.sh's BOOT_HOLD stop never reaches the console; done when `BOOT_HOLD=60` stops the server by itself.
 - #13 large, #53 large, #55 large: the rest of Frontier's first wave and the two new boss pairs (Thrummother; Ooze Regent and Gleam Consort); each new mob needs a bestiary page (`docs/bestiary.md`). #14 medium: art for the Ring, Keeper and town folk, plus bestiary sketches. Sequenced after the visual pass.
@@ -175,6 +178,8 @@ Human (Ian):
 - #179 small (needs the client slot free): boot a separate client test instance to a singleplayer world with every mod and exile_compat; add BOOT_CLIENT=1 to boot-test.sh; done when BOOT-TEST.md records it.
 - #178 medium: restore the Immersive Portals and Sable hooks a later overwrite discards (ChunkMap.getPlayers first); done when each is patched or recorded harmless.
 - #150 small: play-test Immersive Portals with Sable ships and Create contraptions in the first-look client (exile_compat, Immersive Portals and the spark config in the instance); done when each check in the issue is noted in BOOT-TEST.md.
+- #376 small: copy the star-chart and every-item-makeup rules (PR #317's `tools/encyclopedia/src/design.md`, Chemistry and alchemy) into the design doc, which agents can't open; done when a fresh export changes nothing.
+- #371 small: decide isolation acts for the elements only makeups hold (beryllium, magnesium, manganese, osmium, thorium and others); done when each has a ledger row or the design doc says it stays a trace.
 - #89 small: review the Magic tab (one magic system on Iron's Spells, foci, constructs, accessories).
 - #58 small: review the flora, fauna and food draft.
 - #63 small: review the Alchemy tab (roster, cauldron map, Alchemy as its own skill; flask and draught properties now verbs).
@@ -260,6 +265,11 @@ the pack ships as a packwiz export (`cd pack && packwiz modrinth export`). Serve
 - #69 Draw the five embedded diagrams as Compendium plates
 - #311 Wiki: last 45 pages without an icon
 - #312 Ledger: 44 rows name ids that are not registered items
+- #371 Chemist's Chart: isolation acts for makeup-only elements
+- #372 Exile Core: makeup tooltip client check
+- #373 Makeups: the last item pages without one
+- #374 Ore tooltips: mineral name and formula
+- #376 Design doc: copy in the star chart and makeup rules
 - #89 Magic items and weapons: one magic system on Iron's Spells, Channeling and Summoning (Magic tab)
 - #90 Logical completion: family manifest, pack test and gap fill
 - #79 Jev follow-ups; #80 body follow-ups; #81 wiring follow-ups; #84 food follow-ups; #86 alchemy follow-ups
@@ -297,6 +307,7 @@ the pack ships as a packwiz export (`cd pack && packwiz modrinth export`). Serve
 
 ## Decisions
 
+- **The Chemist's Chart is a star chart, and every item has a makeup (Ian, 2026-11-29).** Acts are rings around the fallen star and families are sectors. Every item lists the elements it is made of, on the wiki and in its tooltip. Minecraft's fantasy substances fold into the six Starfall elements by each one's job (redstone is cinnabar with Fulgurium, blaze is sulfur with Pyrrhium, soul and sculk are Resonium, slime holds Tensium, glowstone and prismarine hold Prismium, everything from the End is Nullium), so no seventh element; the new squares are real elements only. Design doc: Chemistry and alchemy.
 - 2026-11-29: redwood signs use mangrove's sign art, like the rest of redwood's textures. The sign board, hanging sign and hanging-sign GUI must be real files under `exile_wilderness/textures` (the sign renderer and Amendments read them by wood-type name). `tools/textures/redwood_signs.py` writes them from the 1.21.1 client jar. Check `logs/latest.log` for `Missing textures in model exile_` after a launch.
 - **No character level cap (Ian, 2026-11-29).** `CharacterLevel` has no MAX_LEVEL. Every skill at 99 is level 124, and Legendary resets keep it climbing. Each level gives a perk point and an attribute pick, and every tenth a feat, with no end. Skill levels still stop at 99.
 - 2026-11-29: ghost icons, pack-wide (Ian): any slot in our screens that only takes certain items draws a faint picture of what goes there while it is empty. Our slots implement `ui/GhostSlot`. Other slots get a `GhostIcons.register` rule from Exile Core or a compat module, never a mixin into another mod's screen. A slot with its own empty-slot icon keeps it.
