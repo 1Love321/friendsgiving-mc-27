@@ -1,5 +1,6 @@
 {
   "exile_core.level_up": "%s rises to level %s",
+  "exile_core.carry.too_heavy": "Too heavy: %s %s",
   "exile_core.skill.mining": "Mining",
   "exile_core.skill.logging": "Logging",
   "exile_core.skill.farming": "Farming",

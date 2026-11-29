@@ -56,6 +56,8 @@ Prior work and decisions also sit in Ian's Engineering Journal (Composite), jour
 
 ## Current state
 
+Carry On gated by Construction (#298, 2026-11-29, branch `claude/carry-on-construction-937020`, stacked on `claude/inspiration-mods`): Construction unlocks lifting by weight class, tagged `exile:carry/light|medium|heavy` (levels 1, 20, 40). Untagged blocks take their class from hardness, and the stacks they hold can only make them heavier (`CarryWeight` in exile-rules, tested). `compat/CarryOnCompat` cancels Carry On's own lift `BreakEvent` when the block is too heavy ("Too heavy: Construction 20") and keeps the pickup point in Carry On's carry data. A set-down 8+ blocks away pays Construction XP once. `carry/Carrying.moving` stops a lift or set-down from counting as a break (Mining XP, calories), a creative drop or a machine build. The blacklist (`pack/config/carryon-common.toml`) frees Create itself so its machines are heavy; it still forbids Create's contraption anchors and multiblocks, the Create addons, Lootr, spawners, trial vaults, the stockpile posts, Commons fixtures, Frontier, Oritech, AE2, and Legends graves. Entities stay off and Carry On's slowness stays on. Boot runs 18 and 19 are no worse than the control (both stop at #308). The in-game check is #358.
+
 Pack animals (2026-11-29, `main`, uncommitted at writing): a tamed donkey, mule or llama wearing chests within reach is nearby storage. Exile Core's `storage/PackAnimals` adds its chest slots (never the saddle slot) to `StockpileService`'s containers, the stump's `RecipeRack.sources` and the nearby panel's search, so the panel, Take, stack to nearby and craft-from-nearby all read it. Packs are not items-only: they carry blocks, which makes them the Act 0 way to haul stone and logs. `PackAnimalGameTest` passes (read, take, put back, untamed ignored); the Core run's one failure, `everyvarianthasitsmembersandtags`, is the existing redwood gap (Wilderness isn't in Core's dev run). Not yet seen in a client (comment on #219). Mount follow-ups wait on Ian's verdicts in #319 (saddle recipe, AstikorCarts Redux, Horseman, Create Horse Power).
 
 Starting kit (2026-11-29, `main`, uncommitted at writing): the Survivalist's Guide replaces the CelesTech Holotablet as what a player starts with. Exile Core's `kit/StarterKits` hands out every kit in `data/<ns>/exile/starter_kits/*.json` once per player (vanilla item stacks with components; received ids saved on the player, kept through death; a kit added later reaches existing players on next login). The guide is a vanilla written book with 16 translatable pages covering Act 0 (stump, cordage, knapping, tools, fire, clay forming, pit kiln, crucible and moulds, stockpiles), generated with its lang lines by `tools/guides/gen_survivalist_guide.py` (`--check` for staleness). `StarterKitGameTest` passes (one guide on the first login, none on a second). Not yet opened in a client. All 15 of the pack's server configs moved from `pack/defaultconfigs/` to `pack/config/`: NeoForge 21.1 reads server configs from `config/`, and `defaultconfigs/` only seeds a missing file, so none of them (CelesTech's `tabletaAlEntrar = false` included) had reached Ian's instance. The clay hint and kiln messages now name plant fibre, not the nonexistent dry grass. Act 0 audit follow-ups: #286 (clay controls), #287 (native copper), #288 (crucible pour tag), #289 (knapping clarity).
@@ -107,6 +109,7 @@ Exile Frontier (2026-11-29; detail in [docs/handoff/frontier.md](docs/handoff/fr
 
 ## Triage
 
+- Agents: [#358](https://github.com/cybersicilian/friendsgiving-mc-27/issues/358) small, after #308 — in a dev client check the Carry On gate (refusal, move XP, carry data across a relog, Create machines after a carry, the blacklist); done when each check passes or has a fix issue.
 - Agents: #228 medium — compile and playtest roped stockpiles (posts, rope cost, piles of 8, live height, slate/floor, the view, old stakes converting); done when it passes or each gap has an issue.
 - Agents: #226 medium — ghost icons for third-party filtered slots (Tinkers' stations; Oritech after #8) through `GhostIcons.register`.
 
@@ -160,6 +163,7 @@ the pack ships as a packwiz export (`cd pack && packwiz modrinth export`). Serve
 
 ## Open work
 
+- [#358](https://github.com/cybersicilian/friendsgiving-mc-27/issues/358): Carry On gate in-game check (lift refusal, move XP once, carry data across a relog, Create machines keep rotating after a carry, blacklist).
 - [#228](https://github.com/cybersicilian/friendsgiving-mc-27/issues/228): roped stockpiles. Compile, playtest, the listed gaps and the art requests.
 - [#226](https://github.com/cybersicilian/friendsgiving-mc-27/issues/226): ghost icons for third-party slots.
 - [#286](https://github.com/cybersicilian/friendsgiving-mc-27/issues/286): clay forming controls: no accidental form change when clay runs out, backward cycling, a whole-form view or layer count.

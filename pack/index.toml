@@ -66,7 +66,7 @@ hash = "ffb91eaf1aedf49736a8bf75a7586cbba598cad068fea0b1cc7b32d2e306c4af"
 
 [[files]]
 file = "config/carryon-common.toml"
-hash = "6094923adf429d7190b5ee4500f57a0e67678a87f2bd5098002fe390ccf1e627"
+hash = "57308ec133f82351c1c8c5f0cb4085dfa1084e34f53504bdc41423565627c463"
 
 [[files]]
 file = "config/celestech-server.toml"

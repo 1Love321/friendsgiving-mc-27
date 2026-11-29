@@ -84,6 +84,9 @@ dependencies {
     // A soft dependency: only body/compat names its classes, behind ModList.isLoaded("firstaid").
     compileOnly 'maven.modrinth:yNbhkSj2:WLe7DUE0'
     localRuntime 'maven.modrinth:yNbhkSj2:WLe7DUE0'
+    // Carry On 2.2.6.13 (project joEfVgkn, version PV8oLZ1q; LGPL-3.0). A soft dependency: only carry/ names its
+    // classes, behind ModList.isLoaded("carryon"); Construction gates what it can lift (#298).
+    compileOnly 'maven.modrinth:joEfVgkn:PV8oLZ1q'
 }
 
 var generateModMetadata = tasks.register('generateModMetadata', ProcessResources) {

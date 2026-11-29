@@ -32,6 +32,8 @@ with everything except Immersive Portals, and run 9 showed Immersive Portals boo
 | 15 | as 14, plus owo-lib | every mod constructs; then `Failed to load datapacks`: Create `SequencedRecipe.initFromSequencedAssembly` IndexOutOfBounds (#308) |
 | 16 | control: as 15 with the new mods set aside (`BOOT_SKIP`) | same datapack failure, so #308 is already on `main` (395552eb) |
 | 17 | as 15, plus the Accessories Compatibility Layer | every mod constructs, no Accessories or Curios errors (833 errors vs 832 in the control); stops at #308 |
+| 18 | `claude/carry-on-construction-937020` (#298) control: as 17 on port 25602, `BOOT_SKIP=exile_core` | every mod constructs; 833 errors; stops at #308 |
+| 19 | as 18 with Exile Core (Carry On gated by Construction) | every mod constructs, `CarryOnCompat` loads; 833 errors and the same 75 tag errors as the control (no `exile:carry` tag errors); stops at #308 |
 
 ## Fixes made
 

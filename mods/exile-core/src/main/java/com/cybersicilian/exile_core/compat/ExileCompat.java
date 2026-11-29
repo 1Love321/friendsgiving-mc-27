@@ -19,6 +19,7 @@ public final class ExileCompat {
     public static final String DYNAMIC_TREES = "dynamictrees";
     public static final String APOTHEOSIS = "apotheosis";
     public static final String TINKERS = "tconstruct";
+    public static final String CARRY_ON = "carryon";
 
     private ExileCompat() {}
 
@@ -36,6 +37,7 @@ public final class ExileCompat {
         if (mods.isLoaded(DYNAMIC_TREES)) DynamicTreesCompat.init(game);
         if (mods.isLoaded(APOTHEOSIS)) ApotheosisCompat.init(game);
         if (mods.isLoaded(TINKERS)) TinkersCompat.init(game);
+        if (mods.isLoaded(CARRY_ON)) CarryOnCompat.init(game);
         ExileCore.LOGGER.info("Exile Core compat: machine namespaces {}", MachineBuilding.watched());
     }
 }
