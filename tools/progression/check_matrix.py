@@ -2,6 +2,7 @@
 """Check the compatibility matrix: every content mod's subsystems have a place, a role and links into the rest.
 
     python3 tools/progression/check_matrix.py --index DIR [--out FILE]
+    python3 tools/progression/check_matrix.py --format      (rewrite the family files in their house layout)
 
 Reads docs/progression/matrix/*.json (one file per family; schema in docs/progression/matrix/README.md) and the
 pack's effective recipes (world.py). A subsystem is placed (pillar, act, role), rooted (it takes from something, or
@@ -10,13 +11,15 @@ is a declared root) and useful (some other subsystem takes from it, or it is a d
   invalid     a bad pillar, act or carrier, or a reference to no subsystem (or to a mod with several subsystems)
   parts       'part' links checked against recipes: OK, MISSING (no recipe of the consumer's mod takes a part of the
               supplier's mod; or, with items, check_weave's check), UNCHECKED (our mods' recipes are not indexed)
-  act         a part, material, fluid or power taken from a later act than the consumer's
+  act         a part, material, fluid or power taken from a later act than the consumer's (unless the link is
+              optional: a later source feeding something that already works without it)
   orphans     unrooted or dead-end subsystems with no 'gap' issue that owns the work
   seams       recipe links between two mods that no declared link explains (information only)
-Writes docs/progression/matrix.md (or --out). Exits 1 on any unplaced, invalid, MISSING, act or orphan line.
+Writes docs/progression/matrix.md (or --out). Exits 1 on any unplaced, invalid, MISSING, act (ACT) or orphan line.
 """
 import glob, json, os, sys
 from collections import Counter, defaultdict
+from types import SimpleNamespace
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import world, check_weave
 
@@ -44,6 +47,27 @@ def load_matrix():
     return fams, subs, mods, excluded
 
 
+def dump(spec):
+    """A family file in its house layout: one line of name, pillar and act, then role, one line per link."""
+    j = lambda v: json.dumps(v, ensure_ascii=False)
+    L = ["{"] + [f"  {j(k)}: {j(spec[k])}," for k in spec if k not in ("mods", "excluded")] + ['  "mods": {']
+    for mi, (mid, m) in enumerate(spec.get("mods", {}).items()):
+        L += [f"    {j(mid)}: {{"] + [f"      {j(k)}: {j(v)}," for k, v in m.items() if k != "subsystems"] + ['      "subsystems": {']
+        items = list(m.get("subsystems", {}).items())
+        for si, (sid, sub) in enumerate(items):
+            head = ", ".join(f"{j(k)}: {j(sub[k])}" for k in ("name", "pillar", "act") if k in sub)
+            rest = [f"          {j(k)}: {j(v)}" for k, v in sub.items() if k not in ("name", "pillar", "act", "takes")]
+            if sub.get("takes"):
+                rest.append('          "takes": [\n' + ",\n".join(f"            {j(t)}" for t in sub["takes"]) + "\n          ]")
+            L.append(f"        {j(sid)}: {{{head}" + ("," if rest else "") + ("\n" + ",\n".join(rest) if rest else "") + "}" + ("," if si < len(items) - 1 else ""))
+        L += ["      }", "    }" + ("," if mi < len(spec["mods"]) - 1 else "")]
+    L.append("  }" + ("," if "excluded" in spec else ""))
+    if "excluded" in spec:
+        ex = list(spec["excluded"].items())
+        L += ['  "excluded": {'] + [f"    {j(k)}: {j(v)}" + ("," if i < len(ex) - 1 else "") for i, (k, v) in enumerate(ex)] + ["  }"]
+    return "\n".join(L + ["}"]) + "\n"
+
+
 def resolve(ref, subs, mods):
     """The subsystem key a reference names, or (None, why)."""
     if ref in subs:
@@ -59,11 +83,19 @@ def act(s):
 
 
 def main(argv):
+    if "--format" in argv:
+        for p in sorted(glob.glob(os.path.join(MATRIX, "*.json"))):
+            text = dump(json.load(open(p, encoding="utf-8")))
+            assert json.loads(text) == json.load(open(p, encoding="utf-8")), p
+            open(p, "w", encoding="utf-8").write(text)
+        return 0
     idxdir = argv[argv.index("--index") + 1] if "--index" in argv else "/home/user/content-index"
     out = argv[argv.index("--out") + 1] if "--out" in argv else REPORT
     fams, subs, mods, excluded = load_matrix()
     w = world.load(idxdir)
-    makers, edges, examples = check_weave.scan(w, {n: n for n in set(w.nsfam) | set(mods) | {"minecraft"}})
+    # count recipes behind a mod's own feature flag (Copycats+, Supplementaries): they are content, not cut
+    loose = SimpleNamespace(**dict(vars(w), enabled=w.possible))
+    makers, edges, examples = check_weave.scan(loose, {n: n for n in set(w.nsfam) | set(mods) | {"minecraft"}})
 
     invalid, parts, acts, links = [], [], [], []   # links: (consumer key, supplier key, take)
     for k, s in subs.items():
@@ -85,7 +117,7 @@ def main(argv):
                 continue
             links.append((k, src, t))
             a, b = act(subs[src]), act(s)
-            if t.get("via") in TIMED and a is not None and b is not None and a > b:
+            if t.get("via") in TIMED and not t.get("optional") and a is not None and b is not None and a > b:
                 acts.append(f"`{k}` (Act {b}) takes {t['via']} from `{src}` (Act {a}): {t.get('what', '')}")
             if t.get("via") == "part":
                 cm, sm = s["mod"], subs[src]["mod"]
@@ -117,7 +149,8 @@ def main(argv):
 
     declared = {(subs[c]["mod"], subs[p]["mod"]) for c, p, _ in links}
     seams = sorted(((c, s, n) for c in edges for s, n in edges[c].items()
-                    if c != s and s != "minecraft" and n >= SEAM_MIN and c in mods and s in mods and (c, s) not in declared),
+                    if c != s and "minecraft" not in (c, s) and n >= SEAM_MIN and c in mods and s in mods and (c, s) not in declared
+                    and not all(l.startswith("#minecraft:") for l in examples[(c, s)])),
                    key=lambda x: -x[2])
 
     L = ["# The compatibility matrix", "",
@@ -129,7 +162,7 @@ def main(argv):
     problems = [("Unplaced mods", [f"`{n}` (ledger family {w.nsfam[n]})" for n in unplaced]),
                 ("Invalid entries", invalid),
                 ("Part links with no recipe", [f"`{k}` ← `{p}`: {what} ({note})" for st, k, p, what, note in parts if st == "MISSING"]),
-                ("Taken before it exists", acts),
+                ("Taken before it exists", acts + [f"`{k}` ← `{p}`: {what} ({note})" for st, k, p, what, note in parts if st == "ACT"]),
                 ("Orphans", [f"`{k}`: {why}" for k, why, _ in orphans])]
     L += ["## Problems", ""]
     if not any(v for _, v in problems):
@@ -169,7 +202,8 @@ def main(argv):
     L += [f"| {st} | `{k}` | `{p}` | {what} | {note} |" for st, k, p, what, note in sorted(parts)]
     L += ["", "## Known gaps (each owned by an issue)", ""] + ([f"- `{k}`: {why} ({g})" for k, why, g in gaps] or ["None."])
     L += ["", "## Seams in the recipes that no link declares", "",
-          f"Recipe links ({SEAM_MIN} or more recipes) between two placed mods that the matrix doesn't name. Not an error: "
+          f"Recipe links ({SEAM_MIN} or more recipes) between two placed mods that the matrix doesn't name, leaving out vanilla on "
+          "either side and vanilla tags (vanilla's own items are not indexed, so `#minecraft:wool` looks like Chipped's). Not an error: "
           "either declare the link (it is part of the weave) or leave it (incidental, such as a shared decorative block).", "",
           "| Consumer | Supplier | Recipes | Example parts |", "| --- | --- | --- | --- |"]
     L += [f"| {c} | {s} | {n} | " + ", ".join(f"`{l}`" for l in sorted(examples[(c, s)])[:4]) + " |" for c, s, n in seams]

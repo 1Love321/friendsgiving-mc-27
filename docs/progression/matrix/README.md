@@ -55,7 +55,8 @@ from something and feeds something, or says why it doesn't.
   placed into: a structure, biome or dimension), `carry` (storage or logistics moves its things), `host` (it holds,
   shows or counts the other's blocks: shelves, jars, rooms), `hook` (our mods' code joins them), `trade` (coins and
   the market).
-- A `part`, `material`, `fluid` or `power` link from a later act than the consumer's is an error.
+- A `part`, `material`, `fluid` or `power` link from a later act than the consumer's is an error, unless the link has
+  `"optional": true`: a later source feeding something that already works without it (drilled ore into Act 1 crushing).
 
 ## Canonical subsystem ids
 

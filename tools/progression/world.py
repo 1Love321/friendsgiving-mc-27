@@ -5,7 +5,7 @@ load(idxdir) reads every jar's content index (index_jars.py), our mods' items an
 recipes (disabled ones removed, replaced ones swapped in) and the ledger, and returns a World:
   items, tags, recipes, touched (recipes the data pack adds or replaces), disabled, mods (loaded mod ids),
   resolve(tag) -> item ids, last (id -> its winning ledger row), cut (id -> family), nsfam (namespace -> family),
-  enabled(recipe) -> True when every load condition is known to hold.
+  enabled(recipe) -> True when every load condition is known to hold; possible(recipe) -> True unless one is known to fail.
 """
 import glob, json, os, re
 from collections import defaultdict
@@ -159,12 +159,22 @@ def load(idxdir):
         vs = [cond_ok(c) for c in conds] if isinstance(conds, list) else []
         return not (False in vs or None in vs)
 
+    def possible(j):
+        """True unless a condition is known to fail: a mod's own feature flag (Copycats+, Supplementaries) counts."""
+        conds = j.get("neoforge:conditions") or j.get("conditions") or []
+        return not (isinstance(conds, list) and False in [cond_ok(c) for c in conds])
+
     return SimpleNamespace(items=items, tags=tags, recipes=recipes, touched=touched, disabled=disabled, mods=mods,
-                           resolve=resolve, last=last, cut=cut, nsfam=nsfam, idx=idx, enabled=enabled)
+                           resolve=resolve, last=last, cut=cut, nsfam=nsfam, idx=idx, enabled=enabled,
+                           possible=possible)
 
 
-OUT_KEYS = ("result", "results", "output", "outputs")
-IN_KEYS = ("key", "ingredients", "ingredient")
+# Input and output keys across the pack's recipe types: vanilla, Create and most mods use the first; Ars' apparatus
+# (pedestalItems, reagent), Botania (input, catalysts), Neo Vitae (input, baseinput, addedinput), smithing (base,
+# addition, template), casting (cast) and CelesTech, whose keys are Spanish (entradas, salidas).
+OUT_KEYS = ("result", "results", "output", "outputs", "salidas", "chance_outputs")
+IN_KEYS = ("key", "ingredients", "ingredient", "inputs", "input", "entradas", "pedestalItems", "reagent", "catalysts",
+           "baseinput", "addedinput", "transformInput", "gemInput", "base", "addition", "template", "cast", "material")
 
 
 def tag_key(tag):
