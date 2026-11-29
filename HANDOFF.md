@@ -57,6 +57,8 @@ Prior work and decisions also sit in Ian's Engineering Journal (Composite), jour
 
 Progression ledger (PR #113, 2026-11-29): 8,430 rows across 16 families cover all 27,535 item and block ids in the pack's jars, after three waves (placement, cross-family rulings, consolidation plus the shared frameworks). `build.py --check` reports 0 errors, `check_holes.py` finds no real holes (known false positives: fluid, material and modifier ids read as items), and `check_datapacks.py` passes (about 9,755 files). Consolidation took look-alikes from 549 to 137, dead ends to 8 and single-use chains from 95 to 83; the rest are listed per family in `docs/progression/consolidate/`. Boot test 2 on the Mac reached Done with the data pack on; its 47 pack errors (outside the 154 coin errors that wait on the Exile mods) are fixed by `fixup_datapack.py` and direct edits, and boot test 3 checks that. Code hooks are filed as one checklist issue per family, #114-#128. Design calls with their applied defaults are in `docs/progression/DESIGN-CALLS.md`. Fission (Ian, 2026-11-29): Oritech's uranium reactor is the one fission reactor, and New Age's thorium reactor is cut.
 
+#37 partial on `claude/broken-not-gone`: Exile Core preserves vanilla `hurtAndBreak` items, marks them broken and offers initial anvil material repair. Pure rules tests, Core build and a headless shield break/repair game test pass. This does not yet satisfy #37: see its triage item before merging.
+
 The repo was restructured on `user/Ian` from the old Forge 26.3 starter into the layout above. The rules library
 (`libs/exile-rules`) is written and its 28 tests pass. Exile Core's first slice (#5) compiles and a dev server reaches Done on Ian's Mac (3694b4f). It has not been played in a client yet: player data as an attachment, vanilla XP removed,
 block-break and combat XP through one award path (meals x home multiplier, no calories means no XP), calorie
@@ -89,6 +91,7 @@ The design document is also bound as the Artificer's Compendium (`tools/encyclop
 
 Agents:
 - #114-#128 and #139 (progression hooks, one per family): the code each ledger `hook` row waits on; most fold into the Core, Tinkers and wiring issues they name. Start with #122 (register Resonium, Starglass and Shardglass and remove the stand-ins) and #119 (Exile Tinkers bridge). Done when each box is ticked and its row is no longer `hook`.
+- #37 large: complete broken-gear system: data-driven skill-gated stations and materials, Curios and custom damage/effect paths, armor/interaction coverage, crack overlay and repair-bypass prevention; verify a shield and Curios accessory in a client. The current anvil path is a partial prototype.
 - #77 then #78, #82, #83, #85, #87 (review and merge, Ian): the Exile Core slices; done when merged and a dev client plays each system once.
 - #57 medium: compile the third-draft skills rework (branch claude/project-thread-t54dpi) on the Mac, then write the hooks it leaves open: table-effect gameplay (steady_hands, green_thumb, taut_line, warm_belly, sure_foot, keen_nose), flask combat verbs (fury, steadfast, fletch, heft), perk verbs, feat verbs, and XP sources for Channeling, Summoning and Tailoring; done when it compiles and each hook has an issue or lands.
 - #81 large: wiring follow-ups (Create/AE2/Oritech first-run mixins, Resonance bridge, placed-block XP); done when each item is wired or decided.
@@ -165,7 +168,7 @@ the pack ships as a packwiz export (`cd pack && packwiz modrinth export`). Serve
 - #49 Redundancy audit: nothing done two ways (table in the bible)
 - #38 Surfaces: in-world interfaces instead of menus
 - #39 Second wave of mods
-- #37 Broken, not gone: repairable broken items
+- #37 Broken, not gone: partial vanilla break interception and anvil prototype; complete other stations, mod integrations, UI and client acceptance
 - #40 World gen: configure Terralith, YUNG's and Let The Adventure Begin to the look and the lore
 - #41 World gen: the reworked Nether on Incendium and Amplified Nether
 - #42 World gen: keep the world centre clear for the Sunken Foundry
