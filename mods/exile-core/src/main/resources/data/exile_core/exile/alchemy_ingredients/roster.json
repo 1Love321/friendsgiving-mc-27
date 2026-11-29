@@ -790,6 +790,17 @@
         ]
       ],
       "element": "prismium"
+    },
+    "fallen_star": {
+      "items": [
+        "exile_core:fallen_star"
+      ],
+      "path": [
+        [
+          0.72,
+          0.48
+        ]
+      ]
     }
   },
   "salts": {
