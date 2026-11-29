@@ -59,7 +59,7 @@ Prior work and decisions also sit in Ian's Engineering Journal (Composite), jour
 
 **Last updated:** 2026-11-28 19:13 MST, by codex-mcp-client: Partial #52: record design metals, ores, heat and process in a checked data table; generate three existing mixer recipes and detect duplicate local mixer outputs. Earlier hand-offs are under Deltas and in `ej handoff log`.
 
-Diegetic feedback (2026-11-29, PR #248, branch `claude/project-thread-vllzhc`; builds on the Mac, merged with `user/Ian`). Ian's rule: no expository on-screen text; feedback is diegetic (`docs/feedback.md`). Every action-bar message in Core, Tinkers, Frontier, Legends and Commons is replaced by Exile Core's cue kit (`cue/Cue.java`, `cue/client/CueRenderer.java`: knocks, ghosts, the brass glance dial). Chat is gone too (#244): `cue/Words.java` puts dialogue in speech bubbles over the speaker (`Cue.say`), documents on a parchment page (`Cue.read`: Town Ledger, reeve's board, census, calling list) and far news in a sealed letter (outpost upkeep). The client drops all action-bar text from any mod and logs each key once (`mixin/ActionBarMixin`, #245); the Oritech fork reports through `rearth.oritech.util.Cues` (reflection into the kit). Hints go to the Ledger's Notes; the HUD has no words or numbers; table effects are on Meals; memorial text is drawn on the stone. `/exile cues` (operators) plays every cue at the looked-at block. Open: #246 (client playtest of each cue), #247 (Ian: title cards).
+Diegetic feedback (2026-11-29, PR #248, branch `claude/project-thread-vllzhc`; builds on the Mac, merged with `user/Ian`). Ian's rule: no expository on-screen text; feedback is diegetic (`docs/feedback.md`). Every action-bar message in Core, Tinkers, Frontier, Legends and Commons is replaced by Exile Core's cue kit (`cue/Cue.java`, `cue/client/CueRenderer.java`: knocks, ghosts, the brass glance dial). Chat is gone too (#244): `cue/Words.java` puts dialogue in speech bubbles over the speaker (`Cue.say`), documents on a parchment page (`Cue.read`: Town Ledger, reeve's board, census, calling list) and far news in a sealed letter (outpost upkeep). The client drops all action-bar text from any mod and logs each key once (`mixin/ActionBarMixin`, #245); the Oritech fork reports through `rearth.oritech.util.Cues` (reflection into the kit). Hints go to the Ledger's Notes; the HUD has no words or numbers; table effects are on Meals; memorial text is drawn on the stone. Title cards are gone too (#247, Ian chose to replace both): the cryopod wake is its fade, hiss and frost (the Iteration is on the pod panel), and a landmark rings a low bell while its name is recorded on the player; showing those names in the Ledger is #348. `/exile cues [step]` (operators) plays every cue at the looked-at block, and the Exile Lens tour `mods/exile-lens/tours/cues.json` shoots them unattended (`JAVA_TOOL_OPTIONS="-Dexile.lens.autotour=cues -Dexile.lens.tours=$PWD/mods/exile-lens/tours" ./gradlew :exile-legends:runClient`, with the Lens jar copied into `mods/exile-legends/run/mods/`). Open: #246 (the cues a tour cannot reach), #245 (third-party action-bar keys after a long playthrough), #348.
 
 Materials (#52, partial, branch `claude/materials-table`): the design metal/ore rows, heat and process descriptions are recorded in `datapacks/exile-progression/data/exile_core/exile/materials/materials.json`. `tools/materials/materials.py` checks design/ore-table coverage and local duplicate mixer outputs and generates the existing brass, bronze and steel mixer recipes. No runtime reader, remaining alloy set, complete material registry audit or machine integration is implemented; #52 and #34 remain open. #35 requires runtime work and remains open. See `tools/materials/README.md`.
 
@@ -117,8 +117,9 @@ Own textures for the Foundry and redwood (2026-11-29, branch `claude/project-thr
 
 ## Triage
 
-- Agents: #246 medium — compile `claude/project-thread-vllzhc` on the Mac and playtest the diegetic cues (ghosts, glance dial, Notes, carved text, HUD); done when each check passes or has a fix.
-- Human (Ian): #247 small — keep or replace the cryopod and landmark title cards.
+- Human (Ian): #246 small — merge PR #248, then play an hour and listen/look for the cues a Lens tour can't reach (Notes and Meals spreads filled in, the skill ticker and bookmark, sickness drops, sound levels); done when each reads or has a fix issue.
+- Human (Ian): #381 small — pick the route for Eco-style work vehicles (A: Exile Core's own vehicle entities, recommended; B: Sable back on one substep); done when the choice is recorded on the issue.
+- Agents: #348 small — a Ledger Places page listing discovered landmarks (reads `exile_wilderness:landmarks`); done when a new landmark appears there.
 - Agents: #228 medium — compile and playtest roped stockpiles (posts, rope cost, piles of 8, live height, slate/floor, the view, old stakes converting); done when it passes or each gap has an issue.
 - Agents: #226 medium — ghost icons for third-party filtered slots (Tinkers' stations; Oritech after #8) through `GhostIcons.register`.
 
@@ -192,6 +193,10 @@ the pack ships as a packwiz export (`cd pack && packwiz modrinth export`). Serve
 
 ## Open work
 
+- [#246](https://github.com/cybersicilian/friendsgiving-mc-27/issues/246): diegetic cues, the checks a Lens tour can't reach (a playthrough).
+- [#245](https://github.com/cybersicilian/friendsgiving-mc-27/issues/245): third-party action-bar text: read `Dropped action-bar text:` lines after a long playthrough and give the worthwhile ones a cue.
+- [#348](https://github.com/cybersicilian/friendsgiving-mc-27/issues/348): Ledger Places page for discovered landmarks (their title card is gone).
+- [#381](https://github.com/cybersicilian/friendsgiving-mc-27/issues/381): industrial vehicles, Eco-style (skid steer, excavator, dump truck, garbage truck); route to choose.
 - [#228](https://github.com/cybersicilian/friendsgiving-mc-27/issues/228): roped stockpiles. Compile, playtest, the listed gaps and the art requests.
 - [#226](https://github.com/cybersicilian/friendsgiving-mc-27/issues/226): ghost icons for third-party slots.
 
