@@ -28,7 +28,7 @@ but `MobCategory.MISC`) that have no page.
 | `stages` | no (by kind) | What each study count reveals, see below |
 
 The name and the sketch come from the entity: its translation key, and `assets/<namespace>/textures/bestiary/<path>.png`
-when the art lands (#14); until then the page draws the entity itself.
+when one exists (Frontier ships sketches for its four first-slice mobs, #14); without one the page draws the entity itself.
 
 ## Stages
 
