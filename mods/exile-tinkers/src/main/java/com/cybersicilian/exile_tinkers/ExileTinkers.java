@@ -36,6 +36,7 @@ public final class ExileTinkers {
         modBus.addListener(AccessoryCategory::register);
         modBus.addListener(this::commonSetup);
         NeoForge.EVENT_BUS.register(ApothBridge.class);
+        NeoForge.EVENT_BUS.addListener(com.cybersicilian.exile_tinkers.modifier.Kindling::onBurnTime);
         BridgeTables.register(NeoForge.EVENT_BUS);
         LOGGER.info("Exile Tinkers loading");
     }
