@@ -617,6 +617,54 @@
     {
       "id": "twilightforest:towerwood_borer",
       "required": false
+    },
+    {
+      "id": "naturalist:ant",
+      "required": false
+    },
+    {
+      "id": "naturalist:firefly",
+      "required": false
+    },
+    {
+      "id": "naturalist:dragonfly",
+      "required": false
+    },
+    {
+      "id": "naturalist:snail",
+      "required": false
+    },
+    {
+      "id": "alexsmobs:fly",
+      "required": false
+    },
+    {
+      "id": "alexsmobs:cockroach",
+      "required": false
+    },
+    {
+      "id": "alexsmobs:leafcutter_ant",
+      "required": false
+    },
+    {
+      "id": "alexsmobs:triops",
+      "required": false
+    },
+    {
+      "id": "alexsmobs:hummingbird",
+      "required": false
+    },
+    {
+      "id": "alexsmobs:rain_frog",
+      "required": false
+    },
+    {
+      "id": "alexsmobs:banana_slug",
+      "required": false
+    },
+    {
+      "id": "alexsmobs:flutter",
+      "required": false
     }
   ]
 }

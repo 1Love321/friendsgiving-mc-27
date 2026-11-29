@@ -6,7 +6,11 @@ import static org.junit.jupiter.api.Assertions.assertNotEquals;
 import static org.junit.jupiter.api.Assertions.assertTrue;
 
 import com.cybersicilian.exile_commons.look.Looks;
+import com.cybersicilian.exile_commons.room.RoomType;
 import com.cybersicilian.exile_commons.town.DayPlan;
+import com.cybersicilian.exile_commons.town.Duties;
+import com.cybersicilian.exile_commons.town.Settlement;
+import com.cybersicilian.exile_commons.town.Townsperson;
 import com.cybersicilian.exile_commons.town.TownNames;
 import com.google.gson.JsonParser;
 import java.io.InputStreamReader;
@@ -19,7 +23,7 @@ import java.util.Set;
 import java.util.UUID;
 import org.junit.jupiter.api.Test;
 
-/** Townsfolk looks (the generated table), the day plan, and the names of towns founded from villages. */
+/** Townsfolk looks (the generated table), the day plan, the watch, and the names of towns founded from villages. */
 class LooksTest {
     private static Looks table() throws Exception {
         try (var in = LooksTest.class.getResourceAsStream("/assets/exile_commons/exile_looks/townsfolk.json")) {
@@ -94,5 +98,37 @@ class LooksTest {
         }
         assertEquals(TownNames.pick(42, List.of()), TownNames.pick(42, List.of()));
         assertNotEquals(TownNames.pick(42, List.of()), TownNames.pick(43, List.of()));
+    }
+
+    @Test
+    void townsKeepAWatchDraftingTheJoblessFirst() {
+        assertEquals(0, Duties.guardsWanted(3, 0));
+        assertEquals(1, Duties.guardsWanted(4, 0));
+        assertEquals(2, Duties.guardsWanted(16, 0));
+        assertEquals(3, Duties.guardsWanted(4, 1));
+        Settlement s = new Settlement(UUID.randomUUID(), "Watch", 0);
+        for (int i = 0; i < 9; i++) {
+            Townsperson p = new Townsperson(UUID.randomUUID(), null);
+            p.profession = i < 8 ? "farmer" : null;
+            s.people.add(p);
+        }
+        s.keepWatch();
+        assertEquals(1, s.people.stream().filter(p -> Duties.GUARD.equals(p.profession)).count());
+        assertEquals(Duties.GUARD, s.people.get(8).profession, "the jobless one takes the watch");
+        s.rooms.put(RoomType.GUARDHOUSE, 1);
+        s.keepWatch();
+        assertEquals(3, s.people.stream().filter(p -> Duties.GUARD.equals(p.profession)).count());
+        s.rooms.remove(RoomType.GUARDHOUSE);
+        s.keepWatch();
+        assertEquals(1, s.people.stream().filter(p -> Duties.GUARD.equals(p.profession)).count(), "stood down");
+    }
+
+    @Test
+    void everyVanillaTradeHasAnOutfit() throws Exception {
+        Looks looks = table();
+        for (String trade : List.of("farmer", "fisher", "shepherd", "butcher", "tailor", "cartographer", "cleric",
+                "fletcher", "toolsmith", "armorer", "weaponsmith", "mason", "scribe", "guard")) {
+            assertTrue(looks.outfits().containsKey(trade), trade);
+        }
     }
 }

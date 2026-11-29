@@ -37,6 +37,7 @@ public final class ExileWilderness {
         NeoForge.EVENT_BUS.addListener(LandmarkDiscovery::onPlayerTick);
         NeoForge.EVENT_BUS.addListener(LandmarkCommands::register);
         NeoForge.EVENT_BUS.addListener(RingInstaller::onLevelLoad);
+        NeoForge.EVENT_BUS.addListener(RingInstaller::onServerStarted);
         modBus.addListener(this::commonSetup);
         modBus.addListener(this::creativeTabs);
     }

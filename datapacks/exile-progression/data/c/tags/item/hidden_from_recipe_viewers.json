@@ -346,6 +346,626 @@
       "required": false
     },
     {
+      "id": "alexsmobs:animal_dictionary",
+      "required": false
+    },
+    {
+      "id": "alexsmobs:blood_gun_empty",
+      "required": false
+    },
+    {
+      "id": "alexsmobs:blood_sprayer",
+      "required": false
+    },
+    {
+      "id": "alexsmobs:blood_sprayer_empty",
+      "required": false
+    },
+    {
+      "id": "alexsmobs:centipede_leggings",
+      "required": false
+    },
+    {
+      "id": "alexsmobs:crocodile_chestplate",
+      "required": false
+    },
+    {
+      "id": "alexsmobs:dimensional_carver",
+      "required": false
+    },
+    {
+      "id": "alexsmobs:dimensional_carver_shard_0",
+      "required": false
+    },
+    {
+      "id": "alexsmobs:dimensional_carver_shard_1",
+      "required": false
+    },
+    {
+      "id": "alexsmobs:dimensional_carver_shard_10",
+      "required": false
+    },
+    {
+      "id": "alexsmobs:dimensional_carver_shard_2",
+      "required": false
+    },
+    {
+      "id": "alexsmobs:dimensional_carver_shard_3",
+      "required": false
+    },
+    {
+      "id": "alexsmobs:dimensional_carver_shard_4",
+      "required": false
+    },
+    {
+      "id": "alexsmobs:dimensional_carver_shard_5",
+      "required": false
+    },
+    {
+      "id": "alexsmobs:dimensional_carver_shard_6",
+      "required": false
+    },
+    {
+      "id": "alexsmobs:dimensional_carver_shard_7",
+      "required": false
+    },
+    {
+      "id": "alexsmobs:dimensional_carver_shard_8",
+      "required": false
+    },
+    {
+      "id": "alexsmobs:dimensional_carver_shard_9",
+      "required": false
+    },
+    {
+      "id": "alexsmobs:effect_item",
+      "required": false
+    },
+    {
+      "id": "alexsmobs:emu_leggings",
+      "required": false
+    },
+    {
+      "id": "alexsmobs:enderiophage_rocket",
+      "required": false
+    },
+    {
+      "id": "alexsmobs:falconry_glove_hand",
+      "required": false
+    },
+    {
+      "id": "alexsmobs:falconry_glove_inventory",
+      "required": false
+    },
+    {
+      "id": "alexsmobs:fancy_item",
+      "required": false
+    },
+    {
+      "id": "alexsmobs:fedora",
+      "required": false
+    },
+    {
+      "id": "alexsmobs:flying_fish_boots",
+      "required": false
+    },
+    {
+      "id": "alexsmobs:frontier_cap",
+      "required": false
+    },
+    {
+      "id": "alexsmobs:froststalker_helmet",
+      "required": false
+    },
+    {
+      "id": "alexsmobs:ghostly_pickaxe",
+      "required": false
+    },
+    {
+      "id": "alexsmobs:hemolymph_blaster",
+      "required": false
+    },
+    {
+      "id": "alexsmobs:hemolymph_blaster_empty",
+      "required": false
+    },
+    {
+      "id": "alexsmobs:moose_headgear",
+      "required": false
+    },
+    {
+      "id": "alexsmobs:novelty_hat",
+      "required": false
+    },
+    {
+      "id": "alexsmobs:pocket_sand",
+      "required": false
+    },
+    {
+      "id": "alexsmobs:roadrunner_boots",
+      "required": false
+    },
+    {
+      "id": "alexsmobs:rocky_chestplate",
+      "required": false
+    },
+    {
+      "id": "alexsmobs:shark_tooth_arrow",
+      "required": false
+    },
+    {
+      "id": "alexsmobs:shattered_dimensional_carver",
+      "required": false
+    },
+    {
+      "id": "alexsmobs:shield_of_the_deep",
+      "required": false
+    },
+    {
+      "id": "alexsmobs:shield_of_the_deep_3d",
+      "required": false
+    },
+    {
+      "id": "alexsmobs:shield_of_the_deep_3d_blocking",
+      "required": false
+    },
+    {
+      "id": "alexsmobs:shield_of_the_deep_blocking",
+      "required": false
+    },
+    {
+      "id": "alexsmobs:skelewag_sword",
+      "required": false
+    },
+    {
+      "id": "alexsmobs:skelewag_sword_blocking",
+      "required": false
+    },
+    {
+      "id": "alexsmobs:skelewag_sword_hand",
+      "required": false
+    },
+    {
+      "id": "alexsmobs:skelewag_sword_inventory",
+      "required": false
+    },
+    {
+      "id": "alexsmobs:sombrero",
+      "required": false
+    },
+    {
+      "id": "alexsmobs:sombrero_upside_down",
+      "required": false
+    },
+    {
+      "id": "alexsmobs:spawn_egg_alligator_snapping_turtle",
+      "required": false
+    },
+    {
+      "id": "alexsmobs:spawn_egg_anaconda",
+      "required": false
+    },
+    {
+      "id": "alexsmobs:spawn_egg_anteater",
+      "required": false
+    },
+    {
+      "id": "alexsmobs:spawn_egg_bald_eagle",
+      "required": false
+    },
+    {
+      "id": "alexsmobs:spawn_egg_banana_slug",
+      "required": false
+    },
+    {
+      "id": "alexsmobs:spawn_egg_bison",
+      "required": false
+    },
+    {
+      "id": "alexsmobs:spawn_egg_blobfish",
+      "required": false
+    },
+    {
+      "id": "alexsmobs:spawn_egg_blue_jay",
+      "required": false
+    },
+    {
+      "id": "alexsmobs:spawn_egg_bone_serpent",
+      "required": false
+    },
+    {
+      "id": "alexsmobs:spawn_egg_bunfungus",
+      "required": false
+    },
+    {
+      "id": "alexsmobs:spawn_egg_cachalot_whale",
+      "required": false
+    },
+    {
+      "id": "alexsmobs:spawn_egg_caiman",
+      "required": false
+    },
+    {
+      "id": "alexsmobs:spawn_egg_capuchin_monkey",
+      "required": false
+    },
+    {
+      "id": "alexsmobs:spawn_egg_catfish",
+      "required": false
+    },
+    {
+      "id": "alexsmobs:spawn_egg_centipede",
+      "required": false
+    },
+    {
+      "id": "alexsmobs:spawn_egg_cockroach",
+      "required": false
+    },
+    {
+      "id": "alexsmobs:spawn_egg_comb_jelly",
+      "required": false
+    },
+    {
+      "id": "alexsmobs:spawn_egg_cosmaw",
+      "required": false
+    },
+    {
+      "id": "alexsmobs:spawn_egg_cosmic_cod",
+      "required": false
+    },
+    {
+      "id": "alexsmobs:spawn_egg_crimson_mosquito",
+      "required": false
+    },
+    {
+      "id": "alexsmobs:spawn_egg_crocodile",
+      "required": false
+    },
+    {
+      "id": "alexsmobs:spawn_egg_crow",
+      "required": false
+    },
+    {
+      "id": "alexsmobs:spawn_egg_devils_hole_pupfish",
+      "required": false
+    },
+    {
+      "id": "alexsmobs:spawn_egg_dropbear",
+      "required": false
+    },
+    {
+      "id": "alexsmobs:spawn_egg_elephant",
+      "required": false
+    },
+    {
+      "id": "alexsmobs:spawn_egg_emu",
+      "required": false
+    },
+    {
+      "id": "alexsmobs:spawn_egg_endergrade",
+      "required": false
+    },
+    {
+      "id": "alexsmobs:spawn_egg_enderiophage",
+      "required": false
+    },
+    {
+      "id": "alexsmobs:spawn_egg_farseer",
+      "required": false
+    },
+    {
+      "id": "alexsmobs:spawn_egg_flutter",
+      "required": false
+    },
+    {
+      "id": "alexsmobs:spawn_egg_fly",
+      "required": false
+    },
+    {
+      "id": "alexsmobs:spawn_egg_flying_fish",
+      "required": false
+    },
+    {
+      "id": "alexsmobs:spawn_egg_frilled_shark",
+      "required": false
+    },
+    {
+      "id": "alexsmobs:spawn_egg_froststalker",
+      "required": false
+    },
+    {
+      "id": "alexsmobs:spawn_egg_gazelle",
+      "required": false
+    },
+    {
+      "id": "alexsmobs:spawn_egg_gelada_monkey",
+      "required": false
+    },
+    {
+      "id": "alexsmobs:spawn_egg_giant_squid",
+      "required": false
+    },
+    {
+      "id": "alexsmobs:spawn_egg_gorilla",
+      "required": false
+    },
+    {
+      "id": "alexsmobs:spawn_egg_grizzly_bear",
+      "required": false
+    },
+    {
+      "id": "alexsmobs:spawn_egg_guster",
+      "required": false
+    },
+    {
+      "id": "alexsmobs:spawn_egg_hammerhead_shark",
+      "required": false
+    },
+    {
+      "id": "alexsmobs:spawn_egg_hummingbird",
+      "required": false
+    },
+    {
+      "id": "alexsmobs:spawn_egg_jerboa",
+      "required": false
+    },
+    {
+      "id": "alexsmobs:spawn_egg_kangaroo",
+      "required": false
+    },
+    {
+      "id": "alexsmobs:spawn_egg_komodo_dragon",
+      "required": false
+    },
+    {
+      "id": "alexsmobs:spawn_egg_laviathan",
+      "required": false
+    },
+    {
+      "id": "alexsmobs:spawn_egg_leafcutter_ant",
+      "required": false
+    },
+    {
+      "id": "alexsmobs:spawn_egg_lobster",
+      "required": false
+    },
+    {
+      "id": "alexsmobs:spawn_egg_maned_wolf",
+      "required": false
+    },
+    {
+      "id": "alexsmobs:spawn_egg_mantis_shrimp",
+      "required": false
+    },
+    {
+      "id": "alexsmobs:spawn_egg_mimic_octopus",
+      "required": false
+    },
+    {
+      "id": "alexsmobs:spawn_egg_mimicube",
+      "required": false
+    },
+    {
+      "id": "alexsmobs:spawn_egg_moose",
+      "required": false
+    },
+    {
+      "id": "alexsmobs:spawn_egg_mudskipper",
+      "required": false
+    },
+    {
+      "id": "alexsmobs:spawn_egg_mungus",
+      "required": false
+    },
+    {
+      "id": "alexsmobs:spawn_egg_murmur",
+      "required": false
+    },
+    {
+      "id": "alexsmobs:spawn_egg_orca",
+      "required": false
+    },
+    {
+      "id": "alexsmobs:spawn_egg_platypus",
+      "required": false
+    },
+    {
+      "id": "alexsmobs:spawn_egg_potoo",
+      "required": false
+    },
+    {
+      "id": "alexsmobs:spawn_egg_raccoon",
+      "required": false
+    },
+    {
+      "id": "alexsmobs:spawn_egg_rain_frog",
+      "required": false
+    },
+    {
+      "id": "alexsmobs:spawn_egg_rattlesnake",
+      "required": false
+    },
+    {
+      "id": "alexsmobs:spawn_egg_rhinoceros",
+      "required": false
+    },
+    {
+      "id": "alexsmobs:spawn_egg_roadrunner",
+      "required": false
+    },
+    {
+      "id": "alexsmobs:spawn_egg_rocky_roller",
+      "required": false
+    },
+    {
+      "id": "alexsmobs:spawn_egg_seagull",
+      "required": false
+    },
+    {
+      "id": "alexsmobs:spawn_egg_seal",
+      "required": false
+    },
+    {
+      "id": "alexsmobs:spawn_egg_shoebill",
+      "required": false
+    },
+    {
+      "id": "alexsmobs:spawn_egg_skelewag",
+      "required": false
+    },
+    {
+      "id": "alexsmobs:spawn_egg_skreecher",
+      "required": false
+    },
+    {
+      "id": "alexsmobs:spawn_egg_skunk",
+      "required": false
+    },
+    {
+      "id": "alexsmobs:spawn_egg_snow_leopard",
+      "required": false
+    },
+    {
+      "id": "alexsmobs:spawn_egg_soul_vulture",
+      "required": false
+    },
+    {
+      "id": "alexsmobs:spawn_egg_spectre",
+      "required": false
+    },
+    {
+      "id": "alexsmobs:spawn_egg_straddler",
+      "required": false
+    },
+    {
+      "id": "alexsmobs:spawn_egg_stradpole",
+      "required": false
+    },
+    {
+      "id": "alexsmobs:spawn_egg_sugar_glider",
+      "required": false
+    },
+    {
+      "id": "alexsmobs:spawn_egg_sunbird",
+      "required": false
+    },
+    {
+      "id": "alexsmobs:spawn_egg_tarantula_hawk",
+      "required": false
+    },
+    {
+      "id": "alexsmobs:spawn_egg_tasmanian_devil",
+      "required": false
+    },
+    {
+      "id": "alexsmobs:spawn_egg_terrapin",
+      "required": false
+    },
+    {
+      "id": "alexsmobs:spawn_egg_tiger",
+      "required": false
+    },
+    {
+      "id": "alexsmobs:spawn_egg_toucan",
+      "required": false
+    },
+    {
+      "id": "alexsmobs:spawn_egg_triops",
+      "required": false
+    },
+    {
+      "id": "alexsmobs:spawn_egg_tusklin",
+      "required": false
+    },
+    {
+      "id": "alexsmobs:spawn_egg_underminer",
+      "required": false
+    },
+    {
+      "id": "alexsmobs:spawn_egg_void_worm",
+      "required": false
+    },
+    {
+      "id": "alexsmobs:spawn_egg_warped_mosco",
+      "required": false
+    },
+    {
+      "id": "alexsmobs:spawn_egg_warped_toad",
+      "required": false
+    },
+    {
+      "id": "alexsmobs:spiked_turtle_shell",
+      "required": false
+    },
+    {
+      "id": "alexsmobs:squid_grapple",
+      "required": false
+    },
+    {
+      "id": "alexsmobs:stink_empty_inventory",
+      "required": false
+    },
+    {
+      "id": "alexsmobs:stink_ray",
+      "required": false
+    },
+    {
+      "id": "alexsmobs:stink_ray_empty_hand",
+      "required": false
+    },
+    {
+      "id": "alexsmobs:stink_ray_empty_inventory",
+      "required": false
+    },
+    {
+      "id": "alexsmobs:stink_ray_hand",
+      "required": false
+    },
+    {
+      "id": "alexsmobs:stink_ray_hand_base",
+      "required": false
+    },
+    {
+      "id": "alexsmobs:stink_ray_inventory",
+      "required": false
+    },
+    {
+      "id": "alexsmobs:tab_icon",
+      "required": false
+    },
+    {
+      "id": "alexsmobs:tarantula_hawk_elytra",
+      "required": false
+    },
+    {
+      "id": "alexsmobs:tarantula_hawk_elytra_broken",
+      "required": false
+    },
+    {
+      "id": "alexsmobs:tendon_whip",
+      "required": false
+    },
+    {
+      "id": "alexsmobs:tendon_whip_active",
+      "required": false
+    },
+    {
+      "id": "alexsmobs:transmutation_table",
+      "required": false
+    },
+    {
+      "id": "alexsmobs:unsettling_kimono",
+      "required": false
+    },
+    {
+      "id": "alexsmobs:vine_lasso_hand",
+      "required": false
+    },
+    {
+      "id": "alexsmobs:vine_lasso_inventory",
+      "required": false
+    },
+    {
       "id": "alloyed:forge",
       "required": false
     },
@@ -15938,6 +16558,74 @@
       "required": false
     },
     {
+      "id": "creeperoverhaul:badlands_creeper_spawn_egg",
+      "required": false
+    },
+    {
+      "id": "creeperoverhaul:bamboo_creeper_spawn_egg",
+      "required": false
+    },
+    {
+      "id": "creeperoverhaul:beach_creeper_spawn_egg",
+      "required": false
+    },
+    {
+      "id": "creeperoverhaul:birch_creeper_spawn_egg",
+      "required": false
+    },
+    {
+      "id": "creeperoverhaul:cave_creeper_spawn_egg",
+      "required": false
+    },
+    {
+      "id": "creeperoverhaul:dark_oak_creeper_spawn_egg",
+      "required": false
+    },
+    {
+      "id": "creeperoverhaul:desert_creeper_spawn_egg",
+      "required": false
+    },
+    {
+      "id": "creeperoverhaul:dripstone_creeper_spawn_egg",
+      "required": false
+    },
+    {
+      "id": "creeperoverhaul:hills_creeper_spawn_egg",
+      "required": false
+    },
+    {
+      "id": "creeperoverhaul:jungle_creeper_spawn_egg",
+      "required": false
+    },
+    {
+      "id": "creeperoverhaul:mushroom_creeper_spawn_egg",
+      "required": false
+    },
+    {
+      "id": "creeperoverhaul:ocean_creeper_spawn_egg",
+      "required": false
+    },
+    {
+      "id": "creeperoverhaul:plains_creeper_spawn_egg",
+      "required": false
+    },
+    {
+      "id": "creeperoverhaul:savannah_creeper_spawn_egg",
+      "required": false
+    },
+    {
+      "id": "creeperoverhaul:snowy_creeper_spawn_egg",
+      "required": false
+    },
+    {
+      "id": "creeperoverhaul:spruce_creeper_spawn_egg",
+      "required": false
+    },
+    {
+      "id": "creeperoverhaul:swamp_creeper_spawn_egg",
+      "required": false
+    },
+    {
       "id": "dndecor:amber_cogwheel",
       "required": false
     },
@@ -21182,6 +21870,174 @@
       "required": false
     },
     {
+      "id": "endermanoverhaul:ancient_pearl",
+      "required": false
+    },
+    {
+      "id": "endermanoverhaul:badlands_enderman_spawn_egg",
+      "required": false
+    },
+    {
+      "id": "endermanoverhaul:badlands_hood",
+      "required": false
+    },
+    {
+      "id": "endermanoverhaul:cave_enderman_spawn_egg",
+      "required": false
+    },
+    {
+      "id": "endermanoverhaul:coral_enderman_spawn_egg",
+      "required": false
+    },
+    {
+      "id": "endermanoverhaul:corrupted_blade",
+      "required": false
+    },
+    {
+      "id": "endermanoverhaul:corrupted_shield",
+      "required": false
+    },
+    {
+      "id": "endermanoverhaul:corrupted_shield_blocking",
+      "required": false
+    },
+    {
+      "id": "endermanoverhaul:crimson_forest_enderman_spawn_egg",
+      "required": false
+    },
+    {
+      "id": "endermanoverhaul:crimson_pearl",
+      "required": false
+    },
+    {
+      "id": "endermanoverhaul:dark_oak_enderman_spawn_egg",
+      "required": false
+    },
+    {
+      "id": "endermanoverhaul:desert_enderman_spawn_egg",
+      "required": false
+    },
+    {
+      "id": "endermanoverhaul:end_enderman_spawn_egg",
+      "required": false
+    },
+    {
+      "id": "endermanoverhaul:end_islands_enderman_spawn_egg",
+      "required": false
+    },
+    {
+      "id": "endermanoverhaul:flower_fields_enderman_spawn_egg",
+      "required": false
+    },
+    {
+      "id": "endermanoverhaul:ice_spikes_enderman_spawn_egg",
+      "required": false
+    },
+    {
+      "id": "endermanoverhaul:mushroom_fields_enderman_spawn_egg",
+      "required": false
+    },
+    {
+      "id": "endermanoverhaul:nether_wastes_enderman_spawn_egg",
+      "required": false
+    },
+    {
+      "id": "endermanoverhaul:savanna_enderman_spawn_egg",
+      "required": false
+    },
+    {
+      "id": "endermanoverhaul:savanna_hood",
+      "required": false
+    },
+    {
+      "id": "endermanoverhaul:scarab_spawn_egg",
+      "required": false
+    },
+    {
+      "id": "endermanoverhaul:snowy_enderman_spawn_egg",
+      "required": false
+    },
+    {
+      "id": "endermanoverhaul:snowy_hood",
+      "required": false
+    },
+    {
+      "id": "endermanoverhaul:soulsand_valley_enderman_spawn_egg",
+      "required": false
+    },
+    {
+      "id": "endermanoverhaul:spirit_spawn_egg",
+      "required": false
+    },
+    {
+      "id": "endermanoverhaul:swamp_enderman_spawn_egg",
+      "required": false
+    },
+    {
+      "id": "endermanoverhaul:warped_forest_enderman_spawn_egg",
+      "required": false
+    },
+    {
+      "id": "endermanoverhaul:warped_pearl",
+      "required": false
+    },
+    {
+      "id": "endermanoverhaul:windswept_hills_enderman_spawn_egg",
+      "required": false
+    },
+    {
+      "id": "enderzoology:concussion_creeper_spawn_egg",
+      "required": false
+    },
+    {
+      "id": "enderzoology:dire_wolf_spawn_egg",
+      "required": false
+    },
+    {
+      "id": "enderzoology:enderminy_spawn_egg",
+      "required": false
+    },
+    {
+      "id": "enderzoology:fallen_knight_spawn_egg",
+      "required": false
+    },
+    {
+      "id": "enderzoology:fallen_mount_spawn_egg",
+      "required": false
+    },
+    {
+      "id": "enderzoology:hunting_bow",
+      "required": false
+    },
+    {
+      "id": "enderzoology:hunting_bow_pulling_0",
+      "required": false
+    },
+    {
+      "id": "enderzoology:hunting_bow_pulling_1",
+      "required": false
+    },
+    {
+      "id": "enderzoology:hunting_bow_pulling_2",
+      "required": false
+    },
+    {
+      "id": "enderzoology:infested_zombie_spawn_egg",
+      "required": false
+    },
+    {
+      "id": "enderzoology:owl_spawn_egg",
+      "required": false
+    },
+    {
+      "id": "enderzoology:wither_cat_spawn_egg",
+      "required": false
+    },
+    {
+      "id": "enderzoology:wither_witch_spawn_egg",
+      "required": false
+    },
+    {
       "id": "everycomp:all_woods",
       "required": false
     },
@@ -21351,6 +22207,102 @@
     },
     {
       "id": "framedblocks:powered_framing_saw",
+      "required": false
+    },
+    {
+      "id": "friendsandfoes:barnacle_spawn_egg",
+      "required": false
+    },
+    {
+      "id": "friendsandfoes:copper_golem_spawn_egg",
+      "required": false
+    },
+    {
+      "id": "friendsandfoes:crab_spawn_egg",
+      "required": false
+    },
+    {
+      "id": "friendsandfoes:glare_spawn_egg",
+      "required": false
+    },
+    {
+      "id": "friendsandfoes:iceologer_spawn_egg",
+      "required": false
+    },
+    {
+      "id": "friendsandfoes:illusioner_spawn_egg",
+      "required": false
+    },
+    {
+      "id": "friendsandfoes:mauler_spawn_egg",
+      "required": false
+    },
+    {
+      "id": "friendsandfoes:moobloom_spawn_egg",
+      "required": false
+    },
+    {
+      "id": "friendsandfoes:penguin_spawn_egg",
+      "required": false
+    },
+    {
+      "id": "friendsandfoes:rascal_spawn_egg",
+      "required": false
+    },
+    {
+      "id": "friendsandfoes:tuff_golem_spawn_egg",
+      "required": false
+    },
+    {
+      "id": "friendsandfoes:wildfire_crown",
+      "required": false
+    },
+    {
+      "id": "friendsandfoes:wildfire_crown_amethyst_trim",
+      "required": false
+    },
+    {
+      "id": "friendsandfoes:wildfire_crown_copper_trim",
+      "required": false
+    },
+    {
+      "id": "friendsandfoes:wildfire_crown_diamond_trim",
+      "required": false
+    },
+    {
+      "id": "friendsandfoes:wildfire_crown_emerald_trim",
+      "required": false
+    },
+    {
+      "id": "friendsandfoes:wildfire_crown_fragment",
+      "required": false
+    },
+    {
+      "id": "friendsandfoes:wildfire_crown_gold_trim",
+      "required": false
+    },
+    {
+      "id": "friendsandfoes:wildfire_crown_iron_trim",
+      "required": false
+    },
+    {
+      "id": "friendsandfoes:wildfire_crown_lapis_trim",
+      "required": false
+    },
+    {
+      "id": "friendsandfoes:wildfire_crown_netherite_trim",
+      "required": false
+    },
+    {
+      "id": "friendsandfoes:wildfire_crown_quartz_trim",
+      "required": false
+    },
+    {
+      "id": "friendsandfoes:wildfire_crown_redstone_trim",
+      "required": false
+    },
+    {
+      "id": "friendsandfoes:wildfire_spawn_egg",
       "required": false
     },
     {
@@ -26395,6 +27347,538 @@
     },
     {
       "id": "mowziesmobs:wroughtnaut_spawn_egg",
+      "required": false
+    },
+    {
+      "id": "naturalist:alligator_spawn_egg",
+      "required": false
+    },
+    {
+      "id": "naturalist:anglerfish_spawn_egg",
+      "required": false
+    },
+    {
+      "id": "naturalist:ant",
+      "required": false
+    },
+    {
+      "id": "naturalist:ant_spawn_egg",
+      "required": false
+    },
+    {
+      "id": "naturalist:bass_spawn_egg",
+      "required": false
+    },
+    {
+      "id": "naturalist:bear_spawn_egg",
+      "required": false
+    },
+    {
+      "id": "naturalist:bee",
+      "required": false
+    },
+    {
+      "id": "naturalist:bird_spawn_egg",
+      "required": false
+    },
+    {
+      "id": "naturalist:black_bear_spawn_egg",
+      "required": false
+    },
+    {
+      "id": "naturalist:blobfish_spawn_egg",
+      "required": false
+    },
+    {
+      "id": "naturalist:boar_spawn_egg",
+      "required": false
+    },
+    {
+      "id": "naturalist:butterfly",
+      "required": false
+    },
+    {
+      "id": "naturalist:butterfly_spawn_egg",
+      "required": false
+    },
+    {
+      "id": "naturalist:capture_net",
+      "required": false
+    },
+    {
+      "id": "naturalist:capybara_spawn_egg",
+      "required": false
+    },
+    {
+      "id": "naturalist:caterpillar",
+      "required": false
+    },
+    {
+      "id": "naturalist:caterpillar_spawn_egg",
+      "required": false
+    },
+    {
+      "id": "naturalist:catfish_spawn_egg",
+      "required": false
+    },
+    {
+      "id": "naturalist:clam_spawn_egg",
+      "required": false
+    },
+    {
+      "id": "naturalist:crab",
+      "required": false
+    },
+    {
+      "id": "naturalist:crab_spawn_egg",
+      "required": false
+    },
+    {
+      "id": "naturalist:deer_spawn_egg",
+      "required": false
+    },
+    {
+      "id": "naturalist:desert_scorpion_spawn_egg",
+      "required": false
+    },
+    {
+      "id": "naturalist:dragonfly",
+      "required": false
+    },
+    {
+      "id": "naturalist:dragonfly_spawn_egg",
+      "required": false
+    },
+    {
+      "id": "naturalist:duck_spawn_egg",
+      "required": false
+    },
+    {
+      "id": "naturalist:elephant_spawn_egg",
+      "required": false
+    },
+    {
+      "id": "naturalist:endermite",
+      "required": false
+    },
+    {
+      "id": "naturalist:firefly",
+      "required": false
+    },
+    {
+      "id": "naturalist:firefly_spawn_egg",
+      "required": false
+    },
+    {
+      "id": "naturalist:giant_isopod_spawn_egg",
+      "required": false
+    },
+    {
+      "id": "naturalist:giraffe_spawn_egg",
+      "required": false
+    },
+    {
+      "id": "naturalist:great_white_shark_spawn_egg",
+      "required": false
+    },
+    {
+      "id": "naturalist:hedgehog",
+      "required": false
+    },
+    {
+      "id": "naturalist:hedgehog_spawn_egg",
+      "required": false
+    },
+    {
+      "id": "naturalist:hippo_spawn_egg",
+      "required": false
+    },
+    {
+      "id": "naturalist:jellyfish_spawn_egg",
+      "required": false
+    },
+    {
+      "id": "naturalist:jungle_scorpion_spawn_egg",
+      "required": false
+    },
+    {
+      "id": "naturalist:knapsack",
+      "required": false
+    },
+    {
+      "id": "naturalist:knapsack_filled",
+      "required": false
+    },
+    {
+      "id": "naturalist:komodo_dragon_spawn_egg",
+      "required": false
+    },
+    {
+      "id": "naturalist:lion_spawn_egg",
+      "required": false
+    },
+    {
+      "id": "naturalist:lizard_spawn_egg",
+      "required": false
+    },
+    {
+      "id": "naturalist:mammoth_spawn_egg",
+      "required": false
+    },
+    {
+      "id": "naturalist:mole_spawn_egg",
+      "required": false
+    },
+    {
+      "id": "naturalist:ostrich_spawn_egg",
+      "required": false
+    },
+    {
+      "id": "naturalist:piranha_spawn_egg",
+      "required": false
+    },
+    {
+      "id": "naturalist:queen_ant",
+      "required": false
+    },
+    {
+      "id": "naturalist:rat",
+      "required": false
+    },
+    {
+      "id": "naturalist:rat_spawn_egg",
+      "required": false
+    },
+    {
+      "id": "naturalist:ray_spawn_egg",
+      "required": false
+    },
+    {
+      "id": "naturalist:rhino_spawn_egg",
+      "required": false
+    },
+    {
+      "id": "naturalist:scorpion",
+      "required": false
+    },
+    {
+      "id": "naturalist:silverfish",
+      "required": false
+    },
+    {
+      "id": "naturalist:snail",
+      "required": false
+    },
+    {
+      "id": "naturalist:snail/black",
+      "required": false
+    },
+    {
+      "id": "naturalist:snail/blue",
+      "required": false
+    },
+    {
+      "id": "naturalist:snail/brown",
+      "required": false
+    },
+    {
+      "id": "naturalist:snail/cyan",
+      "required": false
+    },
+    {
+      "id": "naturalist:snail/gray",
+      "required": false
+    },
+    {
+      "id": "naturalist:snail/green",
+      "required": false
+    },
+    {
+      "id": "naturalist:snail/light_blue",
+      "required": false
+    },
+    {
+      "id": "naturalist:snail/light_gray",
+      "required": false
+    },
+    {
+      "id": "naturalist:snail/lime",
+      "required": false
+    },
+    {
+      "id": "naturalist:snail/magenta",
+      "required": false
+    },
+    {
+      "id": "naturalist:snail/orange",
+      "required": false
+    },
+    {
+      "id": "naturalist:snail/pink",
+      "required": false
+    },
+    {
+      "id": "naturalist:snail/purple",
+      "required": false
+    },
+    {
+      "id": "naturalist:snail/red",
+      "required": false
+    },
+    {
+      "id": "naturalist:snail/white",
+      "required": false
+    },
+    {
+      "id": "naturalist:snail/yellow",
+      "required": false
+    },
+    {
+      "id": "naturalist:snail_shell/black",
+      "required": false
+    },
+    {
+      "id": "naturalist:snail_shell/blue",
+      "required": false
+    },
+    {
+      "id": "naturalist:snail_shell/brown",
+      "required": false
+    },
+    {
+      "id": "naturalist:snail_shell/cyan",
+      "required": false
+    },
+    {
+      "id": "naturalist:snail_shell/gray",
+      "required": false
+    },
+    {
+      "id": "naturalist:snail_shell/green",
+      "required": false
+    },
+    {
+      "id": "naturalist:snail_shell/light_blue",
+      "required": false
+    },
+    {
+      "id": "naturalist:snail_shell/light_gray",
+      "required": false
+    },
+    {
+      "id": "naturalist:snail_shell/lime",
+      "required": false
+    },
+    {
+      "id": "naturalist:snail_shell/magenta",
+      "required": false
+    },
+    {
+      "id": "naturalist:snail_shell/orange",
+      "required": false
+    },
+    {
+      "id": "naturalist:snail_shell/pink",
+      "required": false
+    },
+    {
+      "id": "naturalist:snail_shell/purple",
+      "required": false
+    },
+    {
+      "id": "naturalist:snail_shell/red",
+      "required": false
+    },
+    {
+      "id": "naturalist:snail_shell/white",
+      "required": false
+    },
+    {
+      "id": "naturalist:snail_shell/yellow",
+      "required": false
+    },
+    {
+      "id": "naturalist:snail_spawn_egg",
+      "required": false
+    },
+    {
+      "id": "naturalist:snake_spawn_egg",
+      "required": false
+    },
+    {
+      "id": "naturalist:starfish_spawn_egg",
+      "required": false
+    },
+    {
+      "id": "naturalist:tiger_spawn_egg",
+      "required": false
+    },
+    {
+      "id": "naturalist:tortoise_spawn_egg",
+      "required": false
+    },
+    {
+      "id": "naturalist:turkey_spawn_egg",
+      "required": false
+    },
+    {
+      "id": "naturalist:variant/anglerfish_bucket/glow",
+      "required": false
+    },
+    {
+      "id": "naturalist:variant/anglerfish_bucket/red",
+      "required": false
+    },
+    {
+      "id": "naturalist:variant/blue_morpho",
+      "required": false
+    },
+    {
+      "id": "naturalist:variant/clouded_yellow",
+      "required": false
+    },
+    {
+      "id": "naturalist:variant/crab_blue",
+      "required": false
+    },
+    {
+      "id": "naturalist:variant/crab_brown",
+      "required": false
+    },
+    {
+      "id": "naturalist:variant/crab_orange",
+      "required": false
+    },
+    {
+      "id": "naturalist:variant/crab_red",
+      "required": false
+    },
+    {
+      "id": "naturalist:variant/crab_yellow",
+      "required": false
+    },
+    {
+      "id": "naturalist:variant/dragonfly_blue",
+      "required": false
+    },
+    {
+      "id": "naturalist:variant/dragonfly_green",
+      "required": false
+    },
+    {
+      "id": "naturalist:variant/dragonfly_red",
+      "required": false
+    },
+    {
+      "id": "naturalist:variant/giant_isopod_bucket/blue",
+      "required": false
+    },
+    {
+      "id": "naturalist:variant/giant_isopod_bucket/brown",
+      "required": false
+    },
+    {
+      "id": "naturalist:variant/hedgehog_brown",
+      "required": false
+    },
+    {
+      "id": "naturalist:variant/hedgehog_dark",
+      "required": false
+    },
+    {
+      "id": "naturalist:variant/hedgehog_white",
+      "required": false
+    },
+    {
+      "id": "naturalist:variant/jade_green_swallowtail",
+      "required": false
+    },
+    {
+      "id": "naturalist:variant/jellyfish_bucket/blue",
+      "required": false
+    },
+    {
+      "id": "naturalist:variant/jellyfish_bucket/green",
+      "required": false
+    },
+    {
+      "id": "naturalist:variant/jellyfish_bucket/orange",
+      "required": false
+    },
+    {
+      "id": "naturalist:variant/jellyfish_bucket/pink",
+      "required": false
+    },
+    {
+      "id": "naturalist:variant/jellyfish_bucket/white",
+      "required": false
+    },
+    {
+      "id": "naturalist:variant/monarch",
+      "required": false
+    },
+    {
+      "id": "naturalist:variant/purple_emperor",
+      "required": false
+    },
+    {
+      "id": "naturalist:variant/rat_black",
+      "required": false
+    },
+    {
+      "id": "naturalist:variant/rat_brown",
+      "required": false
+    },
+    {
+      "id": "naturalist:variant/rat_white",
+      "required": false
+    },
+    {
+      "id": "naturalist:variant/ray_bucket/eagle_ray",
+      "required": false
+    },
+    {
+      "id": "naturalist:variant/ray_bucket/mobula_ray",
+      "required": false
+    },
+    {
+      "id": "naturalist:variant/ray_bucket/stingray",
+      "required": false
+    },
+    {
+      "id": "naturalist:variant/red_admiral",
+      "required": false
+    },
+    {
+      "id": "naturalist:variant/starfish_bucket/blue",
+      "required": false
+    },
+    {
+      "id": "naturalist:variant/starfish_bucket/orange",
+      "required": false
+    },
+    {
+      "id": "naturalist:variant/starfish_bucket/purple",
+      "required": false
+    },
+    {
+      "id": "naturalist:variant/starfish_bucket/red",
+      "required": false
+    },
+    {
+      "id": "naturalist:variant/swallowtail",
+      "required": false
+    },
+    {
+      "id": "naturalist:vulture_spawn_egg",
+      "required": false
+    },
+    {
+      "id": "naturalist:whale_spawn_egg",
+      "required": false
+    },
+    {
+      "id": "naturalist:zebra_spawn_egg",
       "required": false
     },
     {
@@ -38139,6 +39623,22 @@
     },
     {
       "id": "twilightforest:zombie_scepter",
+      "required": false
+    },
+    {
+      "id": "variantsandventures:gelid_spawn_egg",
+      "required": false
+    },
+    {
+      "id": "variantsandventures:murk_spawn_egg",
+      "required": false
+    },
+    {
+      "id": "variantsandventures:thicket_spawn_egg",
+      "required": false
+    },
+    {
+      "id": "variantsandventures:verdant_spawn_egg",
       "required": false
     }
   ]

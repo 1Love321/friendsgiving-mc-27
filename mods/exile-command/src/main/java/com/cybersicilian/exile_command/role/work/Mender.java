@@ -28,6 +28,9 @@ public final class Mender extends Work {
     public static final int STORES = 32;
     private static final int LOOK = 16;
 
+    /** An item the stores lacked is not asked for again for 10 seconds. */
+    private static final int LACK_RETRY = 200;
+    private final java.util.Map<net.minecraft.world.item.Item, Long> lackedAt = new java.util.HashMap<>();
     private DamageLedger.Damage job;
     private ItemStack carried = ItemStack.EMPTY;
     private boolean lacking;
@@ -50,8 +53,14 @@ public final class Mender extends Work {
             }
             if (upperWaitingOnLower(ledger, d)) continue;
             if (d.cost() != Items.AIR) {
+                Long lacked = lackedAt.get(d.cost());
+                if (lacked != null && level.getGameTime() - lacked < LACK_RETRY) {
+                    lacking = true;
+                    continue;
+                }
                 ItemStack got = CoreStores.take(level, d.pos(), STORES, s -> s.is(d.cost()), 1);
                 if (got.isEmpty()) {
+                    lackedAt.put(d.cost(), level.getGameTime());
                     lacking = true;
                     continue;
                 }

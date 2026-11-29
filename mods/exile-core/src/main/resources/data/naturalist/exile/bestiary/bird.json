@@ -1,0 +1,13 @@
+{
+  "entity": "naturalist:bird",
+  "kind": "creature",
+  "act": 0,
+  "level": 1,
+  "habitat": [
+    "#minecraft:is_forest"
+  ],
+  "drops": "naturalist:entities/bird",
+  "weaknesses": [
+    "ranged"
+  ]
+}

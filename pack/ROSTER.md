@@ -87,6 +87,7 @@ Added 2026-11-29 from the hostile-mobs wave (`docs/inspiration/2026-11-29-hostil
 |---|---|---|---|---|
 | Oritech | `oritech` | 1.2.14 | CC-BY-4.0 | Upstream 1.2.15 for compat; our fork in mods/oritech replaces it (#8) |
 | Creating Space | `creating-space` | 1.7.23 | MIT | Overlaps CelesTech; a route into the one space spine |
+| Create Cosmonautics | `create-cosmonatics` | 26.08.307 (beta) | GPL-3.0-or-later | Rockets on Sable; its titanium ore is the pack's titanium (Act 8). Back 2026-11-29 (Ian) |
 | Ender IO | `enderio` | 8.2.14-beta | Unlicense | Energy conduits only: Exile Core's four wire colours share a tile (docs/wiring-conduits.md, #22). Everything else is cut by the ledger (`wiring` family) |
 
 ## Create
@@ -147,6 +148,8 @@ Added 2026-11-29 from the hostile-mobs wave (`docs/inspiration/2026-11-29-hostil
 
 | Mod | Slug | Version | License | Notes |
 |---|---|---|---|---|
+| Create Aeronautics | `create-aeronautics` | 1.3.3+mc1.21.1 | LicenseRef-Simulated-Project-License | Ships, propellers and the Eco-style work vehicles (#381). Back 2026-11-29 (Ian) |
+| Sable | `sable` | 2.0.6+mc1.21.1 | LicenseRef-PolyForm-Shield-License-1.0.0 | Aeronautics' physics. One substep per tick (`pack/config/sable-server.toml`); `exile_compat` skips the step in a dimension with nothing to simulate (#203) |
 | Create: Ballast | `create-ballast` | 0.1.1 | LicenseRef-All-Rights-Reserved |  |
 | Create: Ornithopter Glider | `create-ornithopter-glider` | 1.2.1+1.21.1 | MIT |  |
 | Create Jetpack | `create-jetpack` | 5.2.1 | LicenseRef-Custom |  |
@@ -319,4 +322,4 @@ Tough As Nails, Cold Sweat, Railways Untold (freezes the server 40-140 s per rou
 
 ## Set aside
 
-- Create Aeronautics, Sable and Create Cosmonautics (2026-11-29, Ian): Sable's physics step ran twice a tick in every loaded dimension and was the main cause of tick lag in the first-look client (blocks took several tries to break or place). Out of the manifest for now; `exile_compat`'s Sable patches stay and switch off when Sable is absent. See #203.
+- None. Create Aeronautics, Sable and Create Cosmonautics were set aside on 2026-11-29 for tick lag and brought back the same day (Ian: "we like them"): Sable steps once per tick and `exile_compat`'s `SABLE_IDLE_PHYSICS` patch skips the physics step in a dimension with no sub-level (#203).

@@ -21,6 +21,8 @@ public final class ExileCompat {
     public static final String TINKERS = "tconstruct";
     /** Ender IO: the energy conduits, as four wire colours (compat/enderio). */
     public static final String ENDERIO = "enderio";
+    /** Curios: the accessory slots, and the ammo slots (compat/curios, gear/AmmoSlots). */
+    public static final String CURIOS = "curios";
 
     private ExileCompat() {}
 
@@ -38,6 +40,7 @@ public final class ExileCompat {
         if (mods.isLoaded(DYNAMIC_TREES)) DynamicTreesCompat.init(game);
         if (mods.isLoaded(APOTHEOSIS)) ApotheosisCompat.init(game);
         if (mods.isLoaded(TINKERS)) TinkersCompat.init(game);
+        if (mods.isLoaded(CURIOS)) com.cybersicilian.exile_core.compat.curios.CuriosAmmo.init();
         if (mods.isLoaded(ENDERIO)) com.cybersicilian.exile_core.compat.enderio.EnergyWires.init(modBus);
         ExileCore.LOGGER.info("Exile Core compat: machine namespaces {}", MachineBuilding.watched());
     }

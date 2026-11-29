@@ -11,20 +11,46 @@ player opens a tactical view and directs their townspeople anywhere the post can
   doesn't count; `minElevation` in `serverconfig/exile_command-server.toml`). With Exile Commons it must also be in a
   town, in a closed room Commons types as a **command post** (the post is that room's furniture). A failed rule says
   which on the action bar.
-- **The view** is a screen over the world, per player. The camera stays at the player's eyes by the post and turns
-  freely: A/D or Q/E and right-drag turn, W/S tilt, scroll zooms like a spyglass. Left drag selects (shift adds),
-  double click selects every unit of that kind on screen, right click orders a move (ground) or an attack (a hostile),
-  H holds, R releases a unit to its own routine, Escape leaves. The HUD, hand and block outline are hidden while it is
-  open.
-- **Sight is range.** A unit can be selected and ordered, and a move target chosen, only if a block ray from the post's
-  eye reaches it, up to 160 blocks (`sightRange`). Glass, panes and bars (`#exile_command:see_through`) don't block it,
-  so a post room can have windows. The server decides; the client draws rings and health bars only on units in sight.
+- **The view** is a screen over the world, per player; it claims no key binding and doesn't pause. The camera stays
+  at the player's eyes by the post and turns freely: Q/E, the arrow keys, the screen edges and right-drag turn, W/S
+  tilt, scroll zooms like a spyglass. The HUD, hand and block outline are hidden while it is open; a compass strip
+  runs along the top and hovering a unit shows its name, role, task and order.
+
+  | Input | Does |
+  |---|---|
+  | Left drag / click | Select (shift adds); double click selects every unit of that kind on screen |
+  | Right click | Move to the ground, or attack a hostile; **shift** queues the move after the current waypoints |
+  | A, then left click | Attack-move: walk there, fighting hostiles met within 8 blocks, then carry on |
+  | P, then left click | Patrol between where the unit stands and there, fighting what it meets |
+  | V | Step the selection's stance: aggressive (chases within 16), defensive (6, the old hold), passive (never fights) |
+  | H / R | Hold where it stands / release to its own routine |
+  | Ctrl+1-9 / 1-9 | Store the selection as a group / select the group (press twice quickly to turn to it) |
+  | . / Ctrl+A | Select the next idle unit and turn to it / select every unit in sight |
+  | Tab | The roster |
+  | Esc | Cancel an armed A or P, else leave |
+
+  Paths: each ordered unit's waypoints are drawn as a dotted line. A unit last ordered by another commander has an
+  orange ring. A unit in sight that is hurt shows a pulsing red ring, or a red arrow at the screen's edge pointing
+  round to it, with a soft bell at most every 1.5 s (the server sends one alert per unit per 3 s).
+- **The roster (Tab)** is the post's use out of combat: a table of every unit in sight (name, role, task, health,
+  distance). Click a header to sort (again reverses); click a row to select the unit and turn to it (shift adds rows);
+  click a role to step it (right click steps back), for every selected row when the clicked one is selected. Above
+  it, the town line: idle, working and sheltering counts, repairs waiting around the post, and what the stores lack
+  to make them. Role changes are checked on the server like orders (a session at a post, sight, ownership).
+- **Sight is range.** A unit can be selected and ordered, and a move target chosen, only if a block ray reaches it, up
+  to 160 blocks (`sightRange`). The ray starts at the commander's own eyes (the camera) while they stand by the post,
+  so what is drawn is exactly what can be ordered; the post's eye is the fallback for a commander away from it. Glass,
+  panes and bars (`#exile_command:see_through`) don't block it, so a post room can have windows. The server decides;
+  every 10 ticks it sends each open view the units it sees (role, task, health, order, waypoints, who gave it) and
+  every 40 ticks the town line.
 - **First person is normal everywhere else.** Nothing changes for a player who isn't using a post, and no key or item
   gives orders from first person. The view ends on Escape, damage, death, walking more than 4 blocks from the post,
   the post being broken, a dimension change or logging out, and every camera hook goes quiet with it.
 - **Orders live on the unit** (a saved data attachment), so units keep holding or moving after the commander leaves to
-  fight, and through a save. A unit under orders doesn't flee and fights hostiles within 6 blocks of its post (giving
-  up a chase at 10).
+  fight, and through a save. A unit under orders doesn't flee; how readily it fights is its stance, kept from order to
+  order (defensive by default: hostiles within 6 blocks of its post, giving up a chase at 10). Old saves load as
+  before: the queue, stance, patrol start and commander are optional fields. STANCE on a unit with no order holds it
+  where it stands with that stance.
 - **Several commanders** can share one post or use different posts in the same town; each has their own view and
   selection, and a unit follows whoever ordered it last.
 
@@ -45,15 +71,18 @@ resources, fog of war, the minimap, production and the match flow.
 
 ## Build and test
 
-From the repo root: `./gradlew :exile-command:build` (JUnit: formation, selection box, elevation) and
-`./gradlew :exile-command:runGameTestServer` (7 GameTests: the elevation rule, no orders through a wall, move, attack,
-orders outlasting the session and a reload, two commanders on one post, release). Core and Commons are on the dev
+From the repo root: `./gradlew :exile-command:build` (JUnit: formation, selection box, elevation, control groups,
+the waypoint queue, stances) and `./gradlew :exile-command:runGameTestServer` (the elevation rule, no orders through a
+wall, move, attack, orders outlasting the session and a reload, two commanders on one post, release; `RtsGameTest`:
+queued waypoints in order, attack-move fighting on the way, passive never striking, role changes needing a session;
+plus the roles' own tests). Core and Commons are on the dev
 runtime classpath.
 
 ## Gaps
 
 - The view has not been seen in a client yet.
-- A commander doesn't see which units another commander has selected or ordered (orders aren't synced to clients).
+- A commander sees which units another commander ordered (orange ring), not what they have selected.
+- Control groups are per view: they are forgotten when the view closes.
 - Ranged units without attack damage only get a target on an attack order; their own goals may not act while the
   order goal holds movement.
 - Placeholder model from vanilla textures.

@@ -49,7 +49,8 @@ vanilla-plus blocks, but the pack ships them to both).
 
 Left out, and why: When Dungeons Arise (huge medieval castles; a second architectural style that doesn't fit the
 Starfall look), Towns and Towers and the other village packs (ARR or NC licences, and their houses don't follow
-Commons' room rules), Biomes O' Plenty (new wood and blocks overlap Terralith's job; revisit only for plants, #21).
+Commons' room rules), Biomes O' Plenty and Oh The Biomes We've Gone (they overlap Terralith; their kinds of place are
+a catalogue for biomes of our own, drafted in [biomes.md](biomes.md), #334).
 
 ## Overworld
 
@@ -61,7 +62,8 @@ structure starts within 32 chunks of the origin, with the tag `exile_frontier:al
 blocks (x and z from -57 to 57, y 24 down to the Descent chamber at -28) that Frontier overwrites solid and carves, so
 ores and caves inside that box are simply replaced; the ore pack places nothing special there.
 
-**Biomes.** Terralith over Tectonic, plus Frontier's three. Biome colours (grass, foliage, water, fog, sky) stay
+**Biomes.** Terralith over Tectonic, plus Frontier's three and the redwood grove; candidates of our own are in
+[biomes.md](biomes.md) (#334). Biome colours (grass, foliage, water, fog, sky) stay
 Terralith's until the tour says otherwise; any tuning goes in `datapacks/exile-world` as overrides, one biome a file.
 
 **Fluids are finite.** `datapacks/exile-world` turns off `waterSourceConversion` and `lavaSourceConversion` on load,
@@ -240,9 +242,9 @@ not vanilla's:
 Villages use the landmark machinery instead of jigsaw templates. That gives them the same ring placement, seeded
 variety, generated names and discovery record as landmarks:
 
-- **Placement.** `LandmarkPlacement` with more copies per ring: about 3 hamlets in the Wake, 4 villages each in the
-  Settling and the Frontier, 3 in the Hardlands and 2 in the Outlands. Villages in a ring stay at least 900 blocks
-  apart. Past 5,000 they keep a 1,500-block minimum spacing (they are people, not landmarks, so they stay commoner).
+- **Placement.** `LandmarkPlacement` with more copies per ring: about 4 hamlets in the Wake, 6 villages each in the
+  Settling and the Frontier, 5 in the Hardlands and 4 in the Outlands (counts set for the 10,000-block world; tune on
+  the tour). Villages in a ring stay at least 900 blocks apart. Nothing generates past the world border.
   Vanilla's `minecraft:villages` set is switched off once ours generate.
 - **Freeform layout.** A well or market square at the heart, then short lanes that follow the slope, with houses set
   along them at irregular angles and gaps. No grid and no two the same. Each house is built from the kit (walls,
@@ -288,7 +290,8 @@ Supplementaries, Macaw's, Handcrafted, Farmer's Delight, Create and the rest) co
 generates them from our planks and log. New stone families need a generator of our own (#88).
 
 **The world in rings (Ian, #106).** Biomes are laid out in rings around the Sunken Foundry, act rising outward, and
-everything progression needs lies within about 5,000 blocks. `mods/exile-wilderness` wraps the overworld's biome
+everything progression needs lies within the world border, 10,000 blocks out (Ian, 2026-11-29: "expand it out to
+about 10,000 blocks radius, and set a world border"). `mods/exile-wilderness` wraps the overworld's biome
 source at server start (`world/rings/`), and the layout is data: `data/exile_wilderness/rings/overworld.json`.
 
 - **The climate map still decides first.** Tectonic's terrain, Terralith's biomes and ours (through TerraBlender)
@@ -297,12 +300,12 @@ source at server start (`world/rings/`), and the layout is data: `data/exile_wil
 
   | Ring | Radius | Acts | Brings |
   |---|---|---|---|
-  | Wake | 0 to 600 | 0 | Plains, forests, birch, flower forest, gentle Terralith valleys; meadow on high ground. Holds the Foundry's 512-block exclusion. |
-  | Settling | 600 to 1,500 | 1 to 2 | Taiga, dark forest, swamp, savanna, lavender and moonlight groves; windswept hills. |
-  | Frontier | 1,500 to 2,700 | 3 to 4 | Redwood groves, old growth taiga, jungles, Verdigris Wilds, mangroves, desert, badlands; the first true peaks. |
-  | Hardlands | 2,700 to 3,900 | 5 to 6 | Snow and ice, eroded and wooded badlands, bamboo; frozen and painted peaks. Unlisted Terralith biomes start here. |
-  | Outlands | 3,900 to 5,000 | 7 to 9 | Volcanic craters and peaks, Yellowstone, skylands, amethyst canyon, cloud forest, caldera, mushroom fields. |
-  | Beyond | 5,000 and out | | Everything, unlimited. |
+  | Wake | 0 to 1,200 | 0 | Plains, forests, birch, flower forest, gentle Terralith valleys; meadow on high ground. Holds the Foundry's 512-block exclusion. |
+  | Settling | 1,200 to 3,000 | 1 to 2 | Taiga, dark forest, swamp, savanna, lavender and moonlight groves; windswept hills. |
+  | Frontier | 3,000 to 5,400 | 3 to 4 | Redwood groves, old growth taiga, jungles, Verdigris Wilds, mangroves, desert, badlands; the first true peaks. |
+  | Hardlands | 5,400 to 7,800 | 5 to 6 | Snow and ice, eroded and wooded badlands, bamboo; frozen and painted peaks. Unlisted Terralith biomes start here. |
+  | Outlands | 7,800 to 10,000 | 7 to 9 | Volcanic craters and peaks, Yellowstone, skylands, amethyst canyon, cloud forest, caldera, mushroom fields. |
+  | Border | 10,000 | | A square world border round the Foundry (`world_border`). |
 
 - **Voronoi cells, not circles.** The map is cut into cells of about 320 blocks with jittered centres and noise-bent
   edges. Each cell belongs to one ring, chosen from its centre's distance with a per-cell offset, so ring borders
@@ -311,8 +314,23 @@ source at server start (`world/rings/`), and the layout is data: `data/exile_wil
   the terrain. A land or mountain biome from a later ring is swapped for one of this ring's biomes of the same kind
   (land for land, mountain for mountain), one choice per cell, so a swap reads as a region. A ring allows its own
   biomes and every inner ring's.
-- **Every biome is guaranteed.** Each ring's biomes get two anchor cells round the ring's middle at seed-rotated
-  angles, where that biome is forced on the matching ground.
+- **Only gating biomes are guaranteed** (Ian, 2026-11-29: "not every biome has to generate in that radius as long as
+  no meaningful content is gated"). A ring's `guaranteed` list names the biomes that hold something found nowhere
+  else: a boss's or landmark's site, a wood, a creature, a material. Each gets two anchor cells round the ring's middle
+  at seed-rotated angles, where it is forced on the matching ground. Every other biome appears where the climate map
+  puts it, and may not appear inside the border at all. The lists came from the progression ledger's gate column:
+  flower and birch forest (bees, birch); dark forest, swamp, taiga and savanna (Lantern, Hedge House, Observatory,
+  woods); jungle, mangrove swamp, desert, badlands, cherry grove, jagged peaks, Verdigris Wilds and redwood grove
+  (cocoa, Foliaath, mud, Reliquary, red sand, goats, woods); snowy plains and taiga, ice spikes, windswept savanna,
+  frozen peaks and snowy slopes (Frostmaw, Umvuthi, the Monastery, Trapper's Lodge); mushroom fields and amethyst
+  canyon (mycelium, mooshrooms, amethyst trees).
+- **World border.** On a world whose border is still vanilla's, Exile Wilderness sets a square border of
+  `world_border` blocks (10,000) round the Foundry once the server has started. A border set with `/worldborder` is
+  left alone. Check on the first boot what the Nether's and the End's borders come out as.
+- **Story structures always generate.** Our landmarks are placed in code inside their ring (below), so they stand
+  inside the border on every seed. Other mods' story structures (strongholds, ancient cities, monuments, Mowzie's
+  Monastery, Umvuthana Grove and Wrought Chamber) use their own placement; checking that each has a copy inside the
+  border is #158's job.
 - **Climate and soil** come from the biome (Exile Core), so they follow the rings: the world warms, dries, freezes and
   turns volcanic as you go out. **Redwood groves** sit in the Frontier ring. The four Reaches are
   their own pillar dimensions at Act 10, not part of this map; the outer ring is the Outlands. The act per ring waits
@@ -325,7 +343,8 @@ Ian (2026-11-29): "structures like this", meaning a ruined, overgrown observator
 telescope on a snowy hill at night, "that populate the world", each named, with flavour and lore, and marked on the map.
 
 **Placement (`LandmarkPlacement`).** Every landmark type stands at least twice inside its ring, spread round the ring
-and nudged toward its preferred biomes. Past 5,000 blocks it appears again only on widening circles. Copies of one
+and nudged toward its preferred biomes. Past `guaranteed_within` (10,000 blocks, the border) it appears again only on
+widening circles, so with the border on there are none. Copies of one
 type are never closer than 3,500 blocks, and the spacing grows 20% per circle, so the far world thins out instead of
 repeating. Positions come from the world seed alone. `/exile_wilderness landmarks` lists them, and
 `/exile_wilderness goto <set> [n]` flies there. Vanilla `/locate` can't see this placement.

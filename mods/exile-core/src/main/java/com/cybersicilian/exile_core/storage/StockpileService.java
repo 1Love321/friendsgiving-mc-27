@@ -177,7 +177,7 @@ public final class StockpileService implements StockpileAccess {
                 }
             }
         }
-        out.sort(java.util.Comparator.comparingInt(BlockPos::getY).thenComparingInt(BlockPos::getZ).thenComparingInt(BlockPos::getX));
+        out.sort(java.util.Comparator.comparingInt((BlockPos p) -> p.getY()).thenComparingInt(p -> p.getZ()).thenComparingInt(p -> p.getX()));
         return out;
     }
 

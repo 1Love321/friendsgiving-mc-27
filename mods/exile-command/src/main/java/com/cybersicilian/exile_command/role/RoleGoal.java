@@ -21,6 +21,8 @@ import net.neoforged.neoforge.event.entity.EntityJoinLevelEvent;
  */
 public final class RoleGoal extends Goal {
     private static final int LOOK_EVERY = 20;
+    /** A job that hasn't finished in a minute (its target out of reach) is dropped and looked for again later. */
+    private static final int GIVE_UP = 1200;
 
     private final PathfinderMob mob;
     private final Shelter shelter;
@@ -31,6 +33,7 @@ public final class RoleGoal extends Goal {
     private Work active;
     private boolean busy;
     private int look;
+    private int ticks;
 
     public RoleGoal(PathfinderMob mob) {
         this.mob = mob;
@@ -90,12 +93,14 @@ public final class RoleGoal extends Goal {
     @Override
     public void start() {
         busy = true;
+        ticks = 0;
         Roles.task(mob, active.task());
     }
 
     @Override
     public void tick() {
-        busy = active.tick();
+        boolean endless = active == shelter || role == RoleKind.GUARD;
+        busy = active.tick() && (endless || ++ticks < GIVE_UP);
         Roles.task(mob, active.task());
     }
 

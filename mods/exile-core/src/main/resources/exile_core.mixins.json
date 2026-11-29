@@ -18,6 +18,7 @@
     "storage.ShulkerBoxItemsOnlyMixin",
     "CraftingMenuStationMixin",
     "MerchantPurseMixin",
+    "AmmoPickupMixin",
     "power.PoweredBlockMixin",
     "power.SignalNeedsPowerMixin"
   ],

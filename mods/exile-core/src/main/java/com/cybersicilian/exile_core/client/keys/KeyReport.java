@@ -51,7 +51,7 @@ final class KeyReport {
         }
         ExileCore.LOGGER.info("Contextual keys: {} bindings, {} with pack rules, {} pairs still shared (see {})",
                 sorted.length, contexts.values().stream().filter(c -> c.rule != null).count(), clashes,
-                Minecraft.getInstance().gameDirectory.toPath().relativize(file));
+                Minecraft.getInstance().gameDirectory.toPath().toAbsolutePath().relativize(file.toAbsolutePath()));
     }
 
     private static String context(ContextualConflict c) {

@@ -22,8 +22,8 @@ import net.minecraft.world.level.biome.Climate;
  * <li>Oceans, rivers, beaches and cave biomes always pass through, so coasts and caves follow the terrain.</li>
  * <li>A land or mountain biome that belongs to a later ring is swapped for one of this ring's biomes of the same
  * kind, chosen per Voronoi cell, so the swap reads as a region rather than noise.</li>
- * <li>Anchor cells force each ring's biomes to appear at least twice, so everything progression needs lies within
- * the last ring (about 5,000 blocks).</li>
+ * <li>Anchor cells force each ring's guaranteed biomes (the ones that gate content) to appear at least twice, so
+ * everything progression needs lies within the last ring, which is the world border (about 10,000 blocks).</li>
  * <li>Beyond the last ring nothing is limited.</li>
  * </ul>
  *

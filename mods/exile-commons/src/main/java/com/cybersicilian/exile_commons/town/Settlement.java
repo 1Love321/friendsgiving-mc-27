@@ -263,7 +263,7 @@ public final class Settlement {
      * Keeps {@link Duties#guardsWanted} guards: drafts the jobless first, then the lowest-skilled workers; stands the
      * newest guards down when there are too many.
      */
-    void keepWatch() {
+    public void keepWatch() {
         int wanted = Duties.guardsWanted(population(), rooms.getOrDefault(RoomType.GUARDHOUSE, 0));
         List<Townsperson> guards = people.stream().filter(p -> Duties.GUARD.equals(p.profession)).toList();
         int have = guards.size();

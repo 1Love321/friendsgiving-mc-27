@@ -75,6 +75,7 @@ Not indexed, so not checked: Cosmonautics.
 
 ## Open calls
 
+- The shell rule ([#447](https://github.com/cybersicilian/friendsgiving-mc-27/issues/447)): coil heat (#448), ports with a role (#449) and the clean room (#450) add hand-offs here once built: graphite and tungsten coils into the Oritech foundry, port tags across Tinkers, IE and Oritech, and the clean room into AE2's inscriber and CelesTech's implants.
 - Oritech's multiblocks at Act 3-4: the design document's Multiblocks table puts the pulverizer and foundry at Act 3 and the centrifuge and assembler at Act 4, but the ledger holds all of Oritech at Act 7 (nickel). Default kept: Act 7, with Immersive Engineering (#329) filling Acts 4-6.
 - Create crushed ore into Oritech: let Oritech's fragment forge take Create's crushed_raw_* (a tier hand-off mid-chain) or keep each tier starting from raw ore. Default kept: raw ore only (one recipe per ore step).
 - Cosmonautics' rockets and thrusters: its jar is not in the indexed client, so no part hand-off from CelesTech is checked. Default: none until the jar is indexed.

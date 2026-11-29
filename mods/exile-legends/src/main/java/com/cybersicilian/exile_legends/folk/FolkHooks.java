@@ -132,6 +132,21 @@ public final class FolkHooks implements TownEvents.Listener {
         }
     }
 
+    // --- names ---
+
+    /** Townsfolk carry their name from the moment they appear (shown when looked at, as vanilla does). */
+    public static void onJoin(net.neoforged.neoforge.event.entity.EntityJoinLevelEvent e) {
+        if (e.getLevel().isClientSide() || e.getEntity().hasCustomName()) return;
+        if (!(e.getEntity() instanceof com.cybersicilian.exile_commons.world.TownspersonEntity person)) return;
+        MinecraftServer server = e.getLevel().getServer();
+        if (server == null) return;
+        Towns.find(server, person.getUUID()).ifPresent(found -> {
+            Folk f = ensure(server, found.town().settlement, found.person());
+            person.setCustomName(Component.literal(f.name));
+            person.setCustomNameVisible(false);
+        });
+    }
+
     // --- talking and gifts ---
 
     public static void onInteract(PlayerInteractEvent.EntityInteract e) {
@@ -148,7 +163,7 @@ public final class FolkHooks implements TownEvents.Listener {
         long day = Towns.day(server);
         if (!target.hasCustomName()) {
             target.setCustomName(Component.literal(f.name));
-            target.setCustomNameVisible(true);
+            target.setCustomNameVisible(false);
         }
         if (f.refuses(player.getUUID(), day)) {
             player.sendSystemMessage(Component.translatable("exile_legends.folk.turns_away", f.name)

@@ -40,6 +40,7 @@ public final class FolkTraits extends SimplePreparableReloadListener<TraitBook> 
         List<Likes.Food> foods = new ArrayList<>();
         List<String> rooms = new ArrayList<>();
         List<String> given = new ArrayList<>();
+        List<String> female = new ArrayList<>(), male = new ArrayList<>();
         List<String> family = new ArrayList<>();
         for (String ns : rm.getNamespaces()) {
             Optional<Resource> res = rm.getResource(ResourceLocation.fromNamespaceAndPath(ns, "legends/traits.json"));

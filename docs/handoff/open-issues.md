@@ -76,7 +76,7 @@ Snapshot of every open issue in cybersicilian/friendsgiving-mc-27 when the rebui
 | [#98](https://github.com/cybersicilian/friendsgiving-mc-27/issues/98) | Exile Core: implement perk and feat verbs (315 branch nodes, 20 feats) |
 | [#99](https://github.com/cybersicilian/friendsgiving-mc-27/issues/99) | Exile Core: XP sources for Channeling, Summoning, Tailoring and Arcana inscription |
 | [#101](https://github.com/cybersicilian/friendsgiving-mc-27/issues/101) | RightClickHarvest: tie harvesting to Farming XP, soil fertility and Dynamic Trees |
-| [#106](https://github.com/cybersicilian/friendsgiving-mc-27/issues/106) | World in rings: biomes in act rings around the Foundry, all within ~5,000 blocks (Voronoi) |
+| [#106](https://github.com/cybersicilian/friendsgiving-mc-27/issues/106) | World in rings: biomes in act rings around the Foundry, out to a 10,000-block border (Voronoi) |
 | [#108](https://github.com/cybersicilian/friendsgiving-mc-27/issues/108) | Pack boot-test leftovers: Broken Bad duplicate, Advanced Electricity download, data errors |
 | [#109](https://github.com/cybersicilian/friendsgiving-mc-27/issues/109) | Wiki: vanilla sprites and names from a Minecraft client jar |
 | [#110](https://github.com/cybersicilian/friendsgiving-mc-27/issues/110) | Wiki: verify the progression ledger feeds acts, gates and stub pages |

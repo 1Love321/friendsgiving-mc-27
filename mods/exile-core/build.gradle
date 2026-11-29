@@ -90,6 +90,10 @@ dependencies {
     // In the dev run only with -PwithEnderIO (runs EnergyWireGameTest): without the pack's data pack, all of Ender IO's
     // machines and recipes are live there and skew the congruency audit the other GameTests check.
     if (project.hasProperty('withEnderIO')) localRuntime 'maven.modrinth:49ZofO4f:dwJgjnxp'
+    // Curios API 9.6.1+1.21.1 (project vvuO3ImH, version 8lywiRts; LGPL-3.0): the ammo slots are its `ammo` slot type.
+    // Soft: only compat/curios names its classes, behind ModList.isLoaded("curios"). Same version as pack/mods/curios.pw.toml.
+    compileOnly 'maven.modrinth:vvuO3ImH:8lywiRts'
+    localRuntime 'maven.modrinth:vvuO3ImH:8lywiRts'
 }
 
 var generateModMetadata = tasks.register('generateModMetadata', ProcessResources) {

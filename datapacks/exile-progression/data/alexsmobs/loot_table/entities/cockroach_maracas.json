@@ -1,0 +1,52 @@
+{
+  "pools": [
+    {
+      "entries": [
+        {
+          "functions": [
+            {
+              "count": {
+                "max": 1,
+                "min": 0
+              },
+              "function": "set_count"
+            },
+            {
+              "count": {
+                "max": 1,
+                "min": 0
+              },
+              "enchantment": "minecraft:looting",
+              "function": "minecraft:enchanted_count_increase"
+            }
+          ],
+          "name": "alexsmobs:cockroach_wing_fragment",
+          "type": "item",
+          "weight": 1
+        }
+      ],
+      "name": "roach_wing",
+      "rolls": 1
+    },
+    {
+      "entries": [
+        {
+          "functions": [
+            {
+              "count": {
+                "max": 1,
+                "min": 1
+              },
+              "function": "set_count"
+            }
+          ],
+          "name": "alexsmobs:maraca",
+          "type": "item",
+          "weight": 1
+        }
+      ],
+      "name": "cockroach_maraca",
+      "rolls": 1
+    }
+  ]
+}
