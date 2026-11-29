@@ -431,7 +431,7 @@ This is the detailed roster behind the spine's ladder; the spine diagram stays t
 | 3 | The Mossback Engine (ours) | Verdigris Wilds shrine, by repairing its heart with Create parts | Gearwork Heart | First electricity (Crafts and Additions) |
 | 4 | The Foundry Keeper (ours) | The Sunken Foundry dungeon, called by the bound Archivist | Keeper's Crucible | Tinkers foundry and alloying; opens the Descent, the only way into the Nether |
 | 5 | Mowzie's overworld bosses | Their own structures | Their cores (spine thread) | Per the spine |
-| 6 | The Warden, reworked | Ancient City arena, called with a Sculk Tuning Bell | Echo Heart | Echo resonators: enchanting and Ars tier |
+| 6 | The Warden, reworked | Ancient City arena, called with a Sculk Tuning Bell | Echo Heart (Deeper and Darker's Heart of the Deep, renamed; it also lights the Otherside portal) | Echo resonators: enchanting and Ars tier; the Otherside, the Warden's realm (#328) |
 | 7 | The Wither, reworked | Nether fortress altar | Nether Star | AE2 and Oritech power |
 | 8 | The Ender Dragon, reworked | The End | Seal Shard | Hardmode: the Second Starfall begins |
 | 9 | Second wave (later): three war engines of the old artificer order: the Siege Loom, the Cannon Walker and the Drill Abbot | Woken by the Second Starfall, each called at its buried hangar | One core each: Loom Core, Walker Core, Abbot Core | Late tech, the CelesTech space tier |

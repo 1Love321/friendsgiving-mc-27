@@ -665,6 +665,10 @@
     {
       "id": "alexsmobs:flutter",
       "required": false
+    },
+    {
+      "id": "aquamirae:golden_moth",
+      "required": false
     }
   ]
 }

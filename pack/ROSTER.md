@@ -50,6 +50,7 @@ Dependencies pulled in automatically are listed under the mod that needs them. P
 | YUNG's Better End Island | `yungs-better-end-island` | 1.21.1-NeoForge-3.1.2 | LGPL-3.0-only |  |
 | YUNG's Bridges | `yungs-bridges` | 1.21.1-NeoForge-5.1.1 | LGPL-3.0-only |  |
 | YUNG's Extras | `yungs-extras` | 1.21.1-NeoForge-5.1.1 | LGPL-3.0-only |  |
+| Aquamirae | `aquamirae` | 7.2.13 | LicenseRef-Obscuria-Modding-License (OML 1.3: modpacks, configs and data packs allowed; no re-hosting, no rebranding of the mod itself) | The oceans at Acts 3-5 (#327): the Ice Maze, Maze Mother (Act 4 mini), Captain Cornelia (Act 5, the Shell Horn); all its gear cut, materials kept for Tinkers (#347). Ledger: depths family |
 | Lootr | `lootr` | 1.21.1-1.11.38.127 | LicenseRef-All-Rights-Reserved |  |
 | Create: Let The Adventure Begin | `create-let-the-adventure-begin` | 4.1.1 | GPL-3.0-only |  |
 
@@ -230,6 +231,7 @@ Added 2026-11-29 from the hostile-mobs wave (`docs/inspiration/2026-11-29-hostil
 | Mod | Slug | Version | License | Notes |
 |---|---|---|---|---|
 | Immersive Portals for (Neo)Forge | `immersive-portals-neoforge` | 6.0.7 | Apache-2.0 | Needs our `exile_compat` alongside Sable (#107); boots with Create; in-play checks #150 |
+| Deeper and Darker | `deeperdarker` | 1.4.1-neoforge-1.21.1 | AGPL-3.0-only | The Otherside, the Warden's realm at Act 6 (#328): its Ancient City portal opens with the Heart of the Deep, the Warden's drop (rung 6's Echo Heart). Resonarium and Warden gear, Sonorous Staff and Soul Elytra cut; sculk transmitters cut for Create's redstone link. Ledger: depths family |
 
 ## Multiplayer and server
 
@@ -305,7 +307,8 @@ The look pass (#323). None of these adds a system; each is held to the fps budge
 | Cloth Config API | `cloth-config` | 15.0.140+neoforge | LGPL-3.0-only | immersive-portals-neoforge |
 | Create: Dragons Plus | `create-dragons-plus` | 1.11.9 | LGPL-3.0-or-later | create-enchantment-industry |
 | DragonLib | `dragonlib` | 3.0.29+1.21.1-neoforge | GPL-3.0-or-later | create-pantographs-and-wires |
-| Geckolib | `geckolib` | 4.9.5 | MIT | mowzies-mobs, oritech, create-pantographs-and-wires |
+| Geckolib | `geckolib` | 4.9.5 | MIT | mowzies-mobs, oritech, create-pantographs-and-wires, aquamirae |
+| Fragmentum | `fragmentum` | 5.4.0+1.21.1-neoforge | LicenseRef-Obscuria-Ecosystem | aquamirae |
 | GlitchCore | `glitchcore` | 2.1.0.2 (beta) | LicenseRef-All-Rights-Reserved | serene-seasons |
 | GuideME | `guideme` | 21.1.22 | LicenseRef-Multiple-OSS-Licenses | ae2 |
 | JamLib | `jamlib` | 1.3.6+1.21.1 | MIT | rightclickharvest |

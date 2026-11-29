@@ -62,7 +62,8 @@
           "[\"\",{\"translate\":\"exile_core.guide.bug_bible.40.title\",\"bold\":true},\"\\n\\n\",{\"translate\":\"exile_core.guide.bug_bible.40\"}]",
           "[\"\",{\"translate\":\"exile_core.guide.bug_bible.41.title\",\"bold\":true},\"\\n\\n\",{\"translate\":\"exile_core.guide.bug_bible.41\"}]",
           "[\"\",{\"translate\":\"exile_core.guide.bug_bible.42.title\",\"bold\":true},\"\\n\\n\",{\"translate\":\"exile_core.guide.bug_bible.42\"}]",
-          "[\"\",{\"translate\":\"exile_core.guide.bug_bible.43.title\",\"bold\":true},\"\\n\\n\",{\"translate\":\"exile_core.guide.bug_bible.43\"}]"
+          "[\"\",{\"translate\":\"exile_core.guide.bug_bible.43.title\",\"bold\":true},\"\\n\\n\",{\"translate\":\"exile_core.guide.bug_bible.43\"}]",
+          "[\"\",{\"translate\":\"exile_core.guide.bug_bible.44.title\",\"bold\":true},\"\\n\\n\",{\"translate\":\"exile_core.guide.bug_bible.44\"}]"
         ]
       },
       "minecraft:lore": [

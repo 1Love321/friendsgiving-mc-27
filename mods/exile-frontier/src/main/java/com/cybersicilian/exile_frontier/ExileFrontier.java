@@ -17,6 +17,7 @@ import com.cybersicilian.exile_frontier.foundry.FoundryStone;
 import com.cybersicilian.exile_frontier.foundry.FoundryWorld;
 import com.cybersicilian.exile_frontier.registry.FrontierRegistries;
 import com.cybersicilian.exile_commons.world.TownspersonEntity;
+import com.cybersicilian.exile_frontier.world.CutDrops;
 import com.cybersicilian.exile_frontier.world.NetherPortalLockout;
 import com.mojang.logging.LogUtils;
 import net.minecraft.resources.ResourceLocation;
@@ -49,6 +50,7 @@ public final class ExileFrontier {
         com.cybersicilian.exile_commons.world.DailyTick.setArrivalFlagPredicate(
                 (level, flag) -> com.cybersicilian.exile_frontier.foundry.FoundryData.get(level.getServer()).hasFlag(flag));
         NeoForge.EVENT_BUS.register(NetherPortalLockout.class);
+        NeoForge.EVENT_BUS.register(CutDrops.class);
         NeoForge.EVENT_BUS.register(FoundryWorld.class);
         NeoForge.EVENT_BUS.register(DescentDrop.class);
         NeoForge.EVENT_BUS.register(FoundrySpawns.class);

@@ -576,6 +576,12 @@
       "name": "Moobloom",
       "holder": "cage_baby",
       "where": "flower forest"
+    },
+    {
+      "id": "aquamirae:golden_moth",
+      "name": "Golden Moth",
+      "holder": "jar",
+      "where": "the Ice Maze, on frozen oceans"
     }
   ]
 }
