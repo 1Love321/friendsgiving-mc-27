@@ -120,7 +120,7 @@
       "early": {
         "kind": "trigger",
         "trigger": "pickup",
-        "match": "minecraft:flint|exile_tinkers:loose_*"
+        "match": "#exile_tinkers:knapping/hard_stones"
       },
       "notes": [
         "exile_core:first_knap_stone",

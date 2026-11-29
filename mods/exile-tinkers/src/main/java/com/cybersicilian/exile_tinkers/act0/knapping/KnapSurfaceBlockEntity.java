@@ -5,6 +5,7 @@ import com.cybersicilian.exile_core.keep.KeepsState;
 import com.cybersicilian.exile.rules.Skill;
 import com.cybersicilian.exile.rules.knapping.KnapGrid;
 import com.cybersicilian.exile_core.data.ExileXp;
+import com.cybersicilian.exile_core.hints.ExileHints;
 import com.cybersicilian.exile_tinkers.act0.Act0;
 import com.cybersicilian.exile_tinkers.act0.TinkersParts;
 import java.util.ArrayList;
@@ -151,6 +152,7 @@ public class KnapSurfaceBlockEntity extends BlockEntity {
                         0.25, 0.03, 0.25, 0.05);
                 server.removeBlock(worldPosition, false);
                 if (!head.isEmpty()) {
+                    ExileHints.fire(player, "pickup", head.copy());   // straight into the hand: no ground pickup
                     if (!player.getInventory().add(head)) {
                         player.drop(head, false);
                     }

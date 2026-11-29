@@ -105,7 +105,8 @@ hard = {
 }
 for fam, row in hard.items():
     w(f"data/{NS}/exile/knapping/stones/{fam}.json", dict(row, knappable=True))
-for fam in ["stone","diorite","tuff","deepslate","sandstone","limestone","calcite"]:
+SOFT = ["stone","diorite","tuff","deepslate","sandstone","limestone","calcite"]
+for fam in SOFT:
     w(f"data/{NS}/exile/knapping/stones/{fam}.json",
       {"items": [f"{NS}:loose_{fam}"], "knappable": False, "display": DISPLAY[fam]})
 
@@ -121,6 +122,10 @@ w(f"data/{NS}/tags/item/carving_knives.json", {"values": [f"#{NS}:fibre_cutters"
 # ---- tags
 w(f"data/{NS}/tags/item/loose_rocks.json", {"values": [f"{NS}:loose_{r}" for r in ROCKS]})
 w(f"data/{NS}/tags/item/knapping/verdigris_chert.json", {"values": []})
+# hard and soft as tags too, since the stone table is server data: the client tooltip and the first-stone hint read these
+w(f"data/{NS}/tags/item/knapping/hard_stones.json", {"values": [i for row in hard.values() for i in row.get("items", [])]
+    + [f"#{row['tag']}" for row in hard.values() if "tag" in row]})
+w(f"data/{NS}/tags/item/knapping/soft_stones.json", {"values": [f"{NS}:loose_{fam}" for fam in SOFT]})
 w(f"data/{NS}/tags/item/knapping_stones.json", {"values": [
     "minecraft:flint", "minecraft:obsidian", f"#{NS}:loose_rocks", f"#{NS}:knapping/verdigris_chert"]})
 w(f"data/{NS}/tags/item/hammerstones.json", {"values": [

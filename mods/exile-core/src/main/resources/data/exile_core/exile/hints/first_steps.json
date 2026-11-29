@@ -14,7 +14,7 @@
   },
   "first_knap_stone": {
     "trigger": "pickup",
-    "match": "minecraft:flint|*:*loose_*",
+    "match": "#exile_tinkers:knapping/hard_stones",
     "text": "exile_core.hint.first_knap_stone",
     "delay": 10,
     "order": 1

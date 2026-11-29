@@ -4,7 +4,6 @@ import com.cybersicilian.exile_tinkers.ExileTinkers;
 import com.cybersicilian.exile_tinkers.act0.Act0;
 import com.cybersicilian.exile_tinkers.act0.knapping.KnapTable;
 import java.util.List;
-import java.util.Optional;
 import net.minecraft.ChatFormatting;
 import net.minecraft.network.chat.Component;
 import net.minecraft.world.item.ItemStack;
@@ -24,9 +23,9 @@ public final class KnapTooltips {
         ItemStack stack = event.getItemStack();
         List<Component> lines = event.getToolTip();
         if (stack.is(Act0.KNAPPING_STONES)) {
-            // the table is server data: in single player it's here, on a remote client fall back to the tag alone
-            Optional<KnapTable.Stone> row = KnapTable.stoneFor(stack);
-            if (row.isPresent() && !row.get().knappable()) {
+            // the table is server data (here in single player); a remote client knows soft stones by their tag
+            boolean soft = stack.is(Act0.SOFT_STONES) || KnapTable.stoneFor(stack).map(s -> !s.knappable()).orElse(false);
+            if (soft) {
                 lines.add(Component.translatable("exile_tinkers.knapping.tip.soft").withStyle(ChatFormatting.GRAY));
             } else {
                 lines.add(Component.translatable("exile_tinkers.knapping.tip.lay").withStyle(ChatFormatting.GRAY));
