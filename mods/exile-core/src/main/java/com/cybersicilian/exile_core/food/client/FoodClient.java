@@ -7,24 +7,21 @@ import com.cybersicilian.exile_core.food.FoodStamp;
 import com.cybersicilian.exile_core.food.FoodStacks;
 import com.cybersicilian.exile_core.cue.client.CueRenderer;
 import com.cybersicilian.exile_core.hud.client.HudGauge;
+import com.cybersicilian.exile_core.hud.client.HudGlyph;
 import com.cybersicilian.exile_core.hud.client.HudPlate;
-import com.google.common.base.Suppliers;
 import java.util.Locale;
-import java.util.function.Supplier;
 import net.minecraft.ChatFormatting;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.player.LocalPlayer;
 import net.minecraft.network.chat.Component;
 import net.minecraft.resources.ResourceLocation;
-import net.minecraft.world.item.ItemStack;
-import net.minecraft.world.item.Items;
 import net.neoforged.bus.api.IEventBus;
 import net.neoforged.neoforge.common.NeoForge;
 import net.neoforged.neoforge.event.entity.player.ItemTooltipEvent;
 
 /**
  * The food system on the client: the spoilage stage and quality grade in food tooltips (Design tab: stages, not
- * timers), and the calorie row on the HUD plate in place of the vanilla hunger bar (Design tab: HUD; the plate hides
+ * timers), and calories, the HUD plate's primary reading, in place of the vanilla hunger bar (Design tab: HUD; the plate hides
  * vanilla's). The row reads the vanilla food level, which the server keeps as a 1..20 calorie gauge.
  */
 public final class FoodClient {
@@ -33,7 +30,7 @@ public final class FoodClient {
     private FoodClient() {}
 
     public static void init(IEventBus modBus) {
-        HudPlate.gauge(CALORIES, HudPlate.ORDER_CALORIES, FoodClient::calories);
+        HudPlate.primary(CALORIES, FoodClient::calories);
         NeoForge.EVENT_BUS.addListener(ItemTooltipEvent.class, FoodClient::onTooltip);
     }
 
@@ -55,11 +52,8 @@ public final class FoodClient {
         }
     }
 
-    /** Built on first draw, not at mod construction. */
-    static final Supplier<ItemStack> ICON = Suppliers.memoize(() -> new ItemStack(Items.BREAD));
-
     /**
-     * The calorie row, always the plate's bottom row. Too tired for that (a cue), the bar shudders; empty (no
+     * Calories, the plate's primary reading (tallies, a dial or lit segments, by face). Too tired for that (a cue), the bar shudders; empty (no
      * calories, so no XP), its track pulses red. This replaces the old "No calories, no XP" line: the bar says it.
      */
     static HudGauge.Reading calories(LocalPlayer player, long now) {
@@ -67,6 +61,6 @@ public final class FoodClient {
         int colour = fraction < 0.10f ? 0xFFB03A2E : fraction < 0.25f ? 0xFFD08A2E : 0xFFD9B44A;
         HudGauge.Signal signal = now < CueRenderer.shudderUntil ? HudGauge.Signal.SHUDDER
                 : fraction <= 0 ? HudGauge.Signal.LOW : HudGauge.Signal.NONE;
-        return new HudGauge.Reading(fraction, colour, ICON.get(), signal);
+        return new HudGauge.Reading(fraction, colour, HudGlyph.CALORIES, signal);
     }
 }

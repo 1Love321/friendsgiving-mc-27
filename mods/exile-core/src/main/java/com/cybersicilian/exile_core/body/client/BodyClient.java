@@ -18,18 +18,16 @@ import net.neoforged.neoforge.client.event.RegisterGuiLayersEvent;
 import net.neoforged.neoforge.common.NeoForge;
 
 /**
- * The body on the HUD (Design tab: The UI kit, HUD; The body). The HUD plate ({@code hud/client/HudPlate}) draws
- * {@link #figure} and {@link #sickness}; this class's own layer only darkens the edges of the view while the head is
- * hurt. No screen: the Ledger's Body page names parts, sicknesses and cures.
+ * The body on the HUD (Design tab: The UI kit, HUD; The body). The HUD plate ({@code hud/client/HudPlate}) draws the
+ * limb figure from {@link #readout} in its face's material (chalk, enamel or amber) and the sickness drops from
+ * {@link #sickness}; this class's own layer only darkens the edges of the view while the head is hurt. No screen: the
+ * Ledger's Body page names parts, sicknesses and cures.
  *
- * <p>The figure always shows, since it replaces the hearts. Each part is tinted by its health in the kit's palette
- * (sage when well, ochre at half, rust near zero); a broken part is dark with a red edge; a bandage is a pale band and
- * a splint a brown bar. Worn armour rims the parts it covers in steel, which replaces the vanilla armour bar.
- * Without First Aid (no part health) every part shows the player's overall health.
+ * <p>The figure always shows, since it replaces the hearts. Worn armour marks the parts it covers, which replaces
+ * the vanilla armour bar.
  */
 public final class BodyClient {
     static final ResourceLocation LAYER = ResourceLocation.fromNamespaceAndPath(ExileCore.MODID, "body");
-    private static final int OUTLINE = Bezel.OUTLINE, STEEL = 0xFFA8B0B8, BROKEN_EDGE = 0xFFB01010, BROKEN = 0xFF401010;
     static final int SAGE = 0x7A9A5A, OCHRE = 0xC89A3A, RUST = 0xB03A2A;
 
     private BodyClient() {}
@@ -68,17 +66,38 @@ public final class BodyClient {
         if (s.blur() > 0.01f) vignette(g, s.blur());
     }
 
-    /** The 16 x 27 body figure with its top left at x, y. */
-    public static void figure(GuiGraphics g, int x, int y, Player player) {
+    /**
+     * What the HUD faces draw the figure from: health per part (0..1, in {@link BodyPart} order) and bit masks, by
+     * part ordinal, of the parts covered by worn armour, bandaged and splinted.
+     */
+    public record Readout(float[] health, int armoured, int bandaged, int splinted) {
+        public boolean armoured(int part) { return (armoured & 1 << part) != 0; }
+
+        public boolean bandaged(int part) { return (bandaged & 1 << part) != 0; }
+
+        public boolean splinted(int part) { return (splinted & 1 << part) != 0; }
+
+        public boolean broken(int part) { return health[part] <= 0.001f; }
+    }
+
+    /** The body now. Without First Aid (no part health) every part reads the player's overall health. */
+    public static Readout readout(Player player) {
         BodySync s = BodyClientState.get();
         float overall = player.getMaxHealth() > 0 ? player.getHealth() / player.getMaxHealth() : 1f;
-        for (BodyPart p : BodyPart.values()) {
-            int i = p.ordinal();
-            float f = s.present() ? s.fractions()[i] : overall;
-            boolean armoured = !player.getItemBySlot(COVER[i]).isEmpty()
+        float[] health = new float[BodyPart.values().length];
+        int armoured = 0;
+        for (int i = 0; i < health.length; i++) {
+            health[i] = s.present() ? s.fractions()[i] : overall;
+            boolean worn = !player.getItemBySlot(COVER[i]).isEmpty()
                     || (COVER[i] == EquipmentSlot.LEGS && !player.getItemBySlot(EquipmentSlot.FEET).isEmpty());
-            part(g, x, y, BOXES[i], f, armoured, (s.bandaged() & 1 << i) != 0, (s.splinted() & 1 << i) != 0);
+            if (worn) armoured |= 1 << i;
         }
+        return new Readout(health, armoured, s.bandaged(), s.splinted());
+    }
+
+    /** x, y, width, height of a part in the 16 x 27 figure (seen from behind). */
+    public static int[] box(int part) {
+        return BOXES[part];
     }
 
     /**
@@ -98,15 +117,6 @@ public final class BodyClient {
             g.fill(x + 1, y + 2, x + 2, y + 3, a | 0xFFFFFF);   // the glint
             y += 7;
         }
-    }
-
-    private static void part(GuiGraphics g, int ox, int oy, int[] b, float f, boolean armoured, boolean bandaged, boolean splinted) {
-        int x = ox + b[0], y = oy + b[1], w = b[2], h = b[3];
-        boolean broken = f <= 0.001f;
-        g.fill(x - 1, y - 1, x + w + 1, y + h + 1, broken ? BROKEN_EDGE : armoured ? STEEL : OUTLINE);
-        g.fill(x, y, x + w, y + h, broken ? BROKEN : tint(f));
-        if (bandaged) g.fill(x, y + h / 2 - 1, x + w, y + h / 2 + 1, 0xFFF0F0E8);
-        if (splinted) g.fill(x + w / 2, y, x + w / 2 + 1, y + h, 0xFF8B5A2B);
     }
 
     /** The kit's health tint: sage at full, ochre at half, rust at zero (opaque ARGB). The Ledger's Body page uses it too. */

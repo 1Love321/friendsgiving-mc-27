@@ -3,8 +3,6 @@ package com.cybersicilian.exile_core.ledger.client;
 import com.cybersicilian.exile.rules.Skill;
 import com.cybersicilian.exile_core.hud.client.Bezel;
 import com.cybersicilian.exile_core.ledger.Ledger;
-import java.util.ArrayDeque;
-import java.util.Deque;
 import java.util.EnumMap;
 import java.util.Map;
 import net.minecraft.client.gui.GuiGraphics;
@@ -18,9 +16,9 @@ import net.minecraft.world.item.Items;
  * The Ledger's part of the HUD plate ({@code hud/client/HudPlate}), with no words or numbers (one-mod rule:
  * feedback is diegetic). Exact XP, levels and multipliers are the Ledger's.
  * <ul>
- *   <li><b>The skill you're training</b>, the plate's top row: the last skill that gained XP, as its icon and a bar
- *       filling toward the next level (gold, with a little hop, on a level-up). It stays, dimmed, once you stop.</li>
- *   <li><b>Other skills</b> trained in the last few seconds stack above the plate the same way and fade.</li>
+ *   <li><b>The skill you're training</b>: the last skill that gained XP, read by the plate as its icon and a pointer
+ *       riding a scale under the plate's brass rule (brighter, with a hop, on a level-up). It is the plate's smallest
+ *       piece on purpose, and it stays, dimmed, once you stop.</li>
  *   <li><b>A red bookmark</b> stands out of the plate's top edge while a perk, pick or feat waits, fluttering for a
  *       few seconds when one becomes free.</li>
  *   <li><b>A quill</b> beside it for a moment when a note is written.</li>
@@ -28,8 +26,8 @@ import net.minecraft.world.item.Items;
  */
 public final class LedgerHud {
     static final long SHOW_MS = 3500, LEVEL_MS = 6000, REMIND_MS = 8000, NOTE_MS = 4000, FADE_MS = 600;
-    static final int MAX_LINES = 3, LINE_H = 11, ICON = 10, IDLE_ALPHA = 150;
-    static final int GAIN = 0xFF6FA8D8, LEVEL = 0xFFFFD27A, RIBBON = 0xFF8A2A22, PAPER = 0xFFEADCB8, INK = 0xFF8C785A;
+    static final int IDLE_ALPHA = 140;
+    static final int LEVEL = 0xFFFFD27A, RIBBON = 0xFF8A2A22, PAPER = 0xFFEADCB8, INK = 0xFF8C785A;
 
     /** One skill's recent gains, merged. */
     static final class Line {
@@ -43,8 +41,7 @@ public final class LedgerHud {
         Line(Skill skill) { this.skill = skill; }
     }
 
-    static final Deque<Line> LINES = new ArrayDeque<>();
-    /** The skill you're training: the last line gained, kept after it expires. Null until the first gain. */
+    /** The skill you're training: the last one gained, kept after it goes quiet. Null until the first gain. */
     static Line training;
     static Ledger.Hud hud = Ledger.Hud.EMPTY;
     static long remindUntil, noteUntil;
@@ -84,15 +81,8 @@ public final class LedgerHud {
 
     static void gain(Ledger.Gain g) {
         long now = System.currentTimeMillis();
-        Line line = LINES.stream().filter(l -> l.skill == g.skillEnum() && l.until > now).findFirst().orElse(null);
-        if (line == null) {
-            line = new Line(g.skillEnum());
-            LINES.addFirst(line);
-            while (LINES.size() > MAX_LINES) LINES.removeLast();
-        } else {
-            LINES.remove(line);
-            LINES.addFirst(line);
-        }
+        Line line = training;
+        if (line == null || line.skill != g.skillEnum() || line.until <= now) line = new Line(g.skillEnum());
         line.amount += g.amount();
         line.level = g.level();
         line.fraction = g.fraction();
@@ -118,57 +108,35 @@ public final class LedgerHud {
 
     // ---- Drawing, called by the plate --------------------------------------------------------------------------
 
-    /**
-     * The plate's top row, {@code w} wide at x, y: the skill you're training. On the plate an empty track holds the
-     * place until the first gain and the row dims once idle; without the plate (creative) it fades out instead.
-     */
-    public static void renderTraining(GuiGraphics g, int x, int y, int w, boolean plate, long now) {
-        LINES.removeIf(l -> l.until <= now);
-        int barX = x + ICON + 2, barW = w - ICON - 2;
+    /** What the plate shows for the skill you're training: {@code alpha} is full while it's gaining, dimmed after. */
+    public record Training(Skill skill, float fraction, boolean levelled, int alpha) {}
+
+    /** The skill you're training now, or null before the first gain. */
+    public static Training training(long now) {
         Line l = training;
-        if (l == null) {
-            if (plate) Bezel.bar(g, barX, y + 4, barW, 3, 0f, GAIN, Bezel.TRACK, IDLE_ALPHA);
-            return;
-        }
-        int alpha = Math.round(255 * Mth.clamp((l.until - now) / (float) FADE_MS, 0f, 1f));
-        if (plate) alpha = Math.max(IDLE_ALPHA, alpha);
-        if (alpha <= 8) return;
-        line(g, l, x, y, barW, alpha, now);
+        if (l == null) return null;
+        boolean live = l.until > now;
+        int alpha = Math.max(IDLE_ALPHA, Math.round(255 * Mth.clamp((l.until - now) / (float) FADE_MS, 0f, 1f)));
+        return new Training(l.skill, l.fraction, live && l.leveled, alpha);
+    }
+
+    /** A hop for a fresh level-up, 0..2 pixels. */
+    public static int hop(Training t, long now) {
+        return t.levelled() ? Math.round(Math.abs(Mth.sin((now % 700) / 700f * Mth.PI)) * 2) : 0;
     }
 
     /** What stands above the plate whose top left is x, top and which is {@code w} wide. */
     public static void renderAbove(GuiGraphics g, int x, int top, int w, long now) {
-        int y = top - 3 - LINE_H;
-        for (Line l : LINES) {
-            if (l == training) continue;
-            int alpha = Math.round(255 * Mth.clamp((l.until - now) / (float) FADE_MS, 0f, 1f));
-            if (alpha > 8) line(g, l, x + Bezel.INSET, y, 36, alpha, now);
-            y -= LINE_H;
-        }
         if (hud.waiting()) bookmark(g, x + w - 12, top, now < remindUntil ? now : -1);
         if (now < noteUntil) quill(g, x + w - 27, top, Math.round(255 * Mth.clamp((noteUntil - now) / (float) FADE_MS, 0f, 1f)));
     }
 
-    /** A skill's icon and its bar, {@code barW} wide, at {@code alpha}. */
-    static void line(GuiGraphics g, Line l, int x, int y, int barW, int alpha, long now) {
-        boolean live = l.until > now;
-        int hop = live && l.leveled ? Math.round(Math.abs(Mth.sin((now % 700) / 700f * Mth.PI)) * 2) : 0;
-        skillIcon(g, l.skill, x, y - hop);
-        if (alpha < 255) {   // items ignore alpha, so dim the icon under a veil of the plate's own fill
-            g.pose().pushPose();
-            g.pose().translate(0, 0, 200);
-            g.fill(x, y - hop, x + ICON, y - hop + ICON, Bezel.fade(0xFF261C12, 255 - alpha));
-            g.pose().popPose();
-        }
-        Bezel.bar(g, x + ICON + 2, y + 4, barW, 3, l.fraction, live && l.leveled ? LEVEL : GAIN, Bezel.TRACK, alpha);
-    }
-
-    /** A skill's 10 x 10 icon: its Ledger sprite when the resource pack has one, else a stand-in item. */
-    static void skillIcon(GuiGraphics g, Skill skill, int x, int y) {
+    /** A skill's {@code size} x {@code size} icon: its Ledger sprite when the resource pack has one, else a stand-in item. */
+    public static void skillIcon(GuiGraphics g, Skill skill, int x, int y, int size) {
         ResourceLocation sprite = LedgerScreen.sprite("skill/" + skill.id());
         g.pose().pushPose();
         g.pose().translate(x, y, 0);
-        g.pose().scale(ICON / 16f, ICON / 16f, 1f);
+        g.pose().scale(size / 16f, size / 16f, 1f);
         if (Bezel.hasSprite(sprite)) g.blitSprite(sprite, 0, 0, 16, 16);
         else g.renderItem(new ItemStack(ICONS.getOrDefault(skill, Items.BOOK)), 0, 0);
         g.pose().popPose();
