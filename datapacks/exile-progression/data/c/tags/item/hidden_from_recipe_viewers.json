@@ -30262,7 +30262,15 @@
       "required": false
     },
     {
+      "id": "oritech:energy_pipe",
+      "required": false
+    },
+    {
       "id": "oritech:energy_pipe_connection",
+      "required": false
+    },
+    {
+      "id": "oritech:energy_pipe_duct_block",
       "required": false
     },
     {
@@ -30311,6 +30319,10 @@
     },
     {
       "id": "oritech:frame_gantry_arm",
+      "required": false
+    },
+    {
+      "id": "oritech:framed_energy_pipe",
       "required": false
     },
     {

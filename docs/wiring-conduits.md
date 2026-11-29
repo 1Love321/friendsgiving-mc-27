@@ -16,7 +16,9 @@ triggers, gates and actuators) stays Exile Core's own plan in #22; Ender IO's re
 | Seeing wires behind facades | 0 | hold Create's wrench | Create's wrench also configures and removes wires (Ender IO accepts any `#c:tools/wrench`) |
 
 Wires connect to any block that holds FE (Crafts & Additions, the Oritech fork, AE2's energy acceptor and,
-once built, Exile Core's power cells). Right-clicking a connection with the wrench opens Ender IO's energy screen (insert, extract, redstone
+once built, Exile Core's power cells). They replace Oritech's energy pipe, which is cut (#407): its charger and reactor
+energy port take any colour of wire, and Oritech's superconductor stays the Act 8 cable until a design call rules
+(`docs/progression/DESIGN-CALLS.md`, late-tech 9). Right-clicking a connection with the wrench opens Ender IO's energy screen (insert, extract, redstone
 control, priority). Energy text reads in J and W (`libs/exile-rules` `units/EnergyUnits`, 1 FE = 100 J,
 1 FE/t = 2000 W).
 

@@ -40,6 +40,8 @@ changes what data cannot:
 3. **Cables carry any FE (late-tech hook 12).** Cables pull from pure sources (storages that can be drained but not
    filled, such as another mod's generator), and `NeoforgeEnergyApiImpl.NeoforgeStorageWrapper` reports a foreign
    storage's real `canReceive`/`canExtract`. Batteries (both) are never pulled from, so energy cannot bounce.
+   Since #407 the pack cuts the energy pipe by data (the energy wires, Ender IO conduits, carry FE between mods), so
+   this change now serves only the superconductor; the code stays so the superconductor keeps taking any FE.
 4. **Ore chain names (#8, Materials tab).** Oritech's clump-and-gem chain is the third tier of the pack's chain:
    the pulverizer crushes (dust), the fragment forge washes ("Washed Iron Grit", was Iron Clump), the centrifuge
    refines ("Iron Concentrate", was Iron Gem), the foundry reduces. English names only; item ids are unchanged.
