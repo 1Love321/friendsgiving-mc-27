@@ -38,6 +38,8 @@ public final class ExileCore {
 
     public ExileCore(IEventBus modBus, ModContainer container) {
         ExileAttachments.TYPES.register(modBus);
+        com.cybersicilian.exile_core.gear.BrokenGear.init(modBus);
+        modBus.addListener((net.neoforged.neoforge.event.RegisterGameTestsEvent e) -> e.register(com.cybersicilian.exile_core.gear.GearGameTest.class));
         Alchemy.init(modBus);
         if (FMLEnvironment.dist == Dist.CLIENT) ExileClient.init(modBus);
         JevSetup.init(modBus, container);
@@ -51,6 +53,7 @@ public final class ExileCore {
         com.cybersicilian.exile_core.congruency.CongruencyInit.init(modBus);
 
         IEventBus game = NeoForge.EVENT_BUS;
+        game.register(new com.cybersicilian.exile_core.gear.GearEvents());
         game.register(new VanillaXpRemoval());
         game.register(new WorkEvents());
         game.register(new CombatEvents());

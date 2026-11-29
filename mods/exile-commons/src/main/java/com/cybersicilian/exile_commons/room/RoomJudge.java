@@ -175,6 +175,10 @@ public final class RoomJudge {
     static Set<String> allowedTypes(RoomTypeRules.Verdict rules, boolean withPictures) {
         Set<String> all = EnumSet.complementOf(EnumSet.of(RoomType.UNKNOWN)).stream()
                 .map(RoomType::id).collect(Collectors.toUnmodifiableSet());
+        if (rules.ranked().stream().noneMatch(s -> s.type() == RoomType.TOWN_HALL && s.score() > 0)) {
+            all = new HashSet<>(all);
+            all.remove(RoomType.TOWN_HALL.id());
+        }
         if (!withPictures) {
             return all;
         }

@@ -1,39 +1,19 @@
 {
   "entity": "exile_frontier:tolling_bell",
-  "act": 1,
   "kind": "monster",
-  "habitat": [
-    "minecraft:overworld"
-  ],
+  "act": 1,
+  "level": 8,
+  "habitat": ["minecraft:overworld"],
+  "drops": "exile_frontier:entities/tolling_bell",
+  "weaknesses": ["blunt"],
+  "resistances": ["fire", "piercing"],
   "lore": "exile_frontier.bestiary.tolling_bell.lore",
-  "tiers": [
-    {
-      "kills": 1,
-      "reveals": [
-        "name",
-        "lore",
-        "habitat"
-      ]
-    },
-    {
-      "kills": 10,
-      "exploration": 10,
-      "reveals": [
-        "drops",
-        "health"
-      ]
-    },
-    {
-      "kills": 30,
-      "exploration": 25,
-      "reveals": [
-        "weaknesses",
-        "behaviour"
-      ]
-    }
-  ],
-  "weaknesses": [
-    "blunt"
-  ],
-  "behaviour": "exile_frontier.bestiary.tolling_bell.behaviour"
+  "behaviour": "exile_frontier.bestiary.tolling_bell.behaviour",
+  "stages": [
+    {"at": 1, "reveals": ["name", "sketch"]},
+    {"at": 5, "reveals": ["habitat", "level", "health"]},
+    {"at": 10, "reveals": ["drops"]},
+    {"at": 20, "reveals": ["weaknesses", "resistances", "behaviour"]},
+    {"at": 30, "reveals": ["lore"]}
+  ]
 }

@@ -33,6 +33,14 @@ class RoomTest {
     }
 
     @Test
+    void townHallRequiresLedgerFixture() {
+        assertNotEquals(RoomType.TOWN_HALL, RoomTypeRules.classify(
+                room(Map.of("meeting_table", 3, "banner", 4), Set.of())).best());
+        assertEquals(RoomType.TOWN_HALL, RoomTypeRules.classify(
+                room(Map.of("town_ledger", 1), Set.of())).best());
+    }
+
+    @Test
     void mixedRoomIsNotConfident() {
         // A bed next to a stove: bedroom or kitchen?
         RoomTypeRules.Verdict v = RoomTypeRules.classify(room(Map.of("bed", 1, "stove", 1), Set.of()));
