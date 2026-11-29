@@ -1,0 +1,49 @@
+{
+  "variants": {
+    "facing=north,slope=steep": {
+      "model": "exile_core:block/mangrove_ramp_steep"
+    },
+    "facing=north,slope=low": {
+      "model": "exile_core:block/mangrove_ramp_low"
+    },
+    "facing=north,slope=high": {
+      "model": "exile_core:block/mangrove_ramp_high"
+    },
+    "facing=east,slope=steep": {
+      "model": "exile_core:block/mangrove_ramp_steep",
+      "y": 90
+    },
+    "facing=east,slope=low": {
+      "model": "exile_core:block/mangrove_ramp_low",
+      "y": 90
+    },
+    "facing=east,slope=high": {
+      "model": "exile_core:block/mangrove_ramp_high",
+      "y": 90
+    },
+    "facing=south,slope=steep": {
+      "model": "exile_core:block/mangrove_ramp_steep",
+      "y": 180
+    },
+    "facing=south,slope=low": {
+      "model": "exile_core:block/mangrove_ramp_low",
+      "y": 180
+    },
+    "facing=south,slope=high": {
+      "model": "exile_core:block/mangrove_ramp_high",
+      "y": 180
+    },
+    "facing=west,slope=steep": {
+      "model": "exile_core:block/mangrove_ramp_steep",
+      "y": 270
+    },
+    "facing=west,slope=low": {
+      "model": "exile_core:block/mangrove_ramp_low",
+      "y": 270
+    },
+    "facing=west,slope=high": {
+      "model": "exile_core:block/mangrove_ramp_high",
+      "y": 270
+    }
+  }
+}

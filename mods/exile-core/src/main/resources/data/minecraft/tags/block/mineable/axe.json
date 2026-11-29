@@ -17,6 +17,17 @@
     "exile_core:warped_crate",
     "exile_core:stockpile_stake",
     "exile_core:stick_post",
-    "#exile_core:crafting_stumps"
+    "#exile_core:crafting_stumps",
+    "exile_core:oak_ramp",
+    "exile_core:spruce_ramp",
+    "exile_core:birch_ramp",
+    "exile_core:jungle_ramp",
+    "exile_core:acacia_ramp",
+    "exile_core:dark_oak_ramp",
+    "exile_core:mangrove_ramp",
+    "exile_core:cherry_ramp",
+    "exile_core:bamboo_ramp",
+    "exile_core:crimson_ramp",
+    "exile_core:warped_ramp"
   ]
 }

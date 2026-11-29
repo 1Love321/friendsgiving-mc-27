@@ -806,5 +806,19 @@
   "exile_core.guide.bug_bible.35": "Bighorn lamb: Twilight Forest\nBoar piglet: Twilight Forest\nCalf: grassland\nFawn: Twilight Forest\nKid goat: mountains\nLamb: grassland\nMooshroom calf: mushroom fields\nPiglet: grassland",
   "exile_core.guide.bug_bible.36.title": "Keeping a Collection",
   "exile_core.guide.bug_bible.36": "Jars and bottles count toward a home's decor. A room of them is a small museum. When a new mod brings new critters, this book gains their pages.",
-  "exile_core.guide.bug_bible.lore": "Where every critter lives, and how to keep it"
+  "exile_core.guide.bug_bible.lore": "Where every critter lives, and how to keep it",
+  "block.exile_core.dirt_ramp": "Dirt Ramp",
+  "block.exile_core.cobblestone_ramp": "Cobblestone Ramp",
+  "block.exile_core.stone_brick_ramp": "Stone Brick Ramp",
+  "block.exile_core.oak_ramp": "Oak Ramp",
+  "block.exile_core.spruce_ramp": "Spruce Ramp",
+  "block.exile_core.birch_ramp": "Birch Ramp",
+  "block.exile_core.jungle_ramp": "Jungle Ramp",
+  "block.exile_core.acacia_ramp": "Acacia Ramp",
+  "block.exile_core.dark_oak_ramp": "Dark Oak Ramp",
+  "block.exile_core.mangrove_ramp": "Mangrove Ramp",
+  "block.exile_core.cherry_ramp": "Cherry Ramp",
+  "block.exile_core.bamboo_ramp": "Bamboo Ramp",
+  "block.exile_core.crimson_ramp": "Crimson Ramp",
+  "block.exile_core.warped_ramp": "Warped Ramp"
 }

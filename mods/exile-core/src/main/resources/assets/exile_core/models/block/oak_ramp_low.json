@@ -1,0 +1,8 @@
+{
+  "parent": "exile_core:block/ramp/low",
+  "textures": {
+    "side": "minecraft:block/oak_planks",
+    "top": "minecraft:block/oak_planks",
+    "particle": "minecraft:block/oak_planks"
+  }
+}

@@ -3,6 +3,7 @@
     "exile_core:clay_forming",
     "exile_core:pit_kiln",
     "exile_core:charcoal_pile",
-    "exile_core:charcoal_pit"
+    "exile_core:charcoal_pit",
+    "exile_core:dirt_ramp"
   ]
 }

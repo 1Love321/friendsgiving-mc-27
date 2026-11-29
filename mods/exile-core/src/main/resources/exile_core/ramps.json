@@ -1,0 +1,19 @@
+{
+  "_comment": "One ramp per row, Eco-style: <id>_ramp, made from its base block one for one. Read by building/RampRegistry at registration and by tools/ramps/gen_ramps.py, which writes the models, blockstates, loot, recipes, tags and names. Run the generator after editing.",
+  "ramps": [
+    {"id": "dirt", "name": "Dirt", "base": "minecraft:dirt", "side": "minecraft:block/dirt", "top": "minecraft:block/dirt_path_top", "tool": "shovel"},
+    {"id": "cobblestone", "name": "Cobblestone", "base": "minecraft:cobblestone", "side": "minecraft:block/cobblestone", "tool": "pickaxe"},
+    {"id": "stone_brick", "name": "Stone Brick", "base": "minecraft:stone_bricks", "side": "minecraft:block/stone_bricks", "tool": "pickaxe"},
+    {"id": "oak", "name": "Oak", "base": "minecraft:oak_planks", "side": "minecraft:block/oak_planks", "tool": "axe"},
+    {"id": "spruce", "name": "Spruce", "base": "minecraft:spruce_planks", "side": "minecraft:block/spruce_planks", "tool": "axe"},
+    {"id": "birch", "name": "Birch", "base": "minecraft:birch_planks", "side": "minecraft:block/birch_planks", "tool": "axe"},
+    {"id": "jungle", "name": "Jungle", "base": "minecraft:jungle_planks", "side": "minecraft:block/jungle_planks", "tool": "axe"},
+    {"id": "acacia", "name": "Acacia", "base": "minecraft:acacia_planks", "side": "minecraft:block/acacia_planks", "tool": "axe"},
+    {"id": "dark_oak", "name": "Dark Oak", "base": "minecraft:dark_oak_planks", "side": "minecraft:block/dark_oak_planks", "tool": "axe"},
+    {"id": "mangrove", "name": "Mangrove", "base": "minecraft:mangrove_planks", "side": "minecraft:block/mangrove_planks", "tool": "axe"},
+    {"id": "cherry", "name": "Cherry", "base": "minecraft:cherry_planks", "side": "minecraft:block/cherry_planks", "tool": "axe"},
+    {"id": "bamboo", "name": "Bamboo", "base": "minecraft:bamboo_planks", "side": "minecraft:block/bamboo_planks", "tool": "axe"},
+    {"id": "crimson", "name": "Crimson", "base": "minecraft:crimson_planks", "side": "minecraft:block/crimson_planks", "tool": "axe"},
+    {"id": "warped", "name": "Warped", "base": "minecraft:warped_planks", "side": "minecraft:block/warped_planks", "tool": "axe"}
+  ]
+}
