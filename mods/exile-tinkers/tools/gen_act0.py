@@ -218,7 +218,7 @@ w(f"{A}/models/block/loose_rock_template.json", {
   }})
 for r in ROCKS:
     w(f"{A}/models/block/loose_{r}.json", {"parent": f"{NS}:block/loose_rock_template", "textures": {"rock": TEX[r]}})
-    w(f"{A}/models/item/loose_{r}.json", {"parent": f"{NS}:block/loose_{r}"})
+    w(f"{A}/models/item/loose_{r}.json", {"parent": "minecraft:item/generated", "textures": {"layer0": f"{NS}:item/loose_{r}"}})
     w(f"{A}/blockstates/loose_{r}.json", {"variants": {"": [
         {"model": f"{NS}:block/loose_{r}"}, {"model": f"{NS}:block/loose_{r}", "y": 90},
         {"model": f"{NS}:block/loose_{r}", "y": 180}, {"model": f"{NS}:block/loose_{r}", "y": 270}]}})
@@ -241,3 +241,89 @@ w(f"{A}/blockstates/fallen_sticks.json", {"variants": {"": [
     {"model": f"{NS}:block/fallen_sticks", "y": 180}, {"model": f"{NS}:block/fallen_sticks", "y": 270}]}})
 w(f"{A}/models/block/knapping_surface.json", {"textures": {"particle": "minecraft:block/stone"}})
 w(f"{A}/blockstates/knapping_surface.json", {"variants": {"": {"model": f"{NS}:block/knapping_surface"}}})
+
+# ---- bindings by hand, in any biome (#156 follow-up; Ian: "some other way to get a binding ... without string or
+# vines"). Plant fibre from grass (bare hands 1 in 3, a blade 3 in 4 and up to two), twisted three to a cordage on
+# the stump; bark strips from stripping any log (Java: act0/BarkStrips); rawhide strips from hoofed animals.
+# Each binding is its own Tinkers material, tier 0, with a behaviour trait and no stats (bindings carry none).
+BINDINGS = {
+  # material: (item, items per binding, sort order, trait, color, palette 063..255)
+  "cordage": ("cordage", 2, 1, f"{NS}:retwined", "FFB9A062",
+              ["FF3B301A", "FF5E4E2C", "FF7F6A3D", "FF9C8450", "FFB9A062", "FFD6C083"]),
+  "bark": ("bark_strip", 2, 2, "tconstruct:stripping", "FF6B4F2F",
+           ["FF22180D", "FF3A2A17", "FF4F3A21", "FF6B4F2F", "FF85663F", "FFA08050"]),
+  "rawhide": ("rawhide_strip", 2, 3, "tconstruct:hydraulic", "FFC9A27E",
+              ["FF4A3324", "FF6E4D37", "FF8F6A4D", "FFAD8664", "FFC9A27E", "FFE2C3A2"]),
+}
+for mat, (item, count, order, trait, color, pal) in BINDINGS.items():
+    w(f"data/{NS}/tinkering/materials/definition/{mat}.json",
+      {"craftable": True, "hidden": False, "sortOrder": order, "tier": 0})
+    w(f"data/{NS}/tinkering/materials/stats/{mat}.json", {"stats": {"tconstruct:binding": {}}})
+    w(f"data/{NS}/tinkering/materials/traits/{mat}.json", {"default": [{"level": 1, "name": trait}]})
+    w(f"{A}/tinkering/materials/{mat}.json", {
+      "color": color, "fallbacks": ["primitive", "cloth"],
+      "generator": {"supported_stats": ["tconstruct:binding"], "transformer": {
+        "type": "tconstruct:recolor_sprite", "color_mapping": {"type": "tconstruct:grey_to_color", "palette": dict(
+          zip(["000", "063", "102", "140", "178", "216", "255"], ["FF000000"] + pal))}}}})
+    # The material's own item, so the part builder (Act 1) and Tinker Station repairs know it.
+    w(f"data/{NS}/recipe/tools/materials/{mat}.json", {"type": "tconstruct:material",
+      "ingredient": {"item": f"{NS}:{item}"}, "material": f"{NS}:{mat}", "needed": count, "value": 1})
+    w(f"data/{NS}/recipe/act0/tool_binding_{mat}.json", {"type": "minecraft:crafting_shapeless", "category": "equipment",
+      "ingredients": [{"item": f"{NS}:{item}"}] * count, "result": part("tconstruct:tool_binding", f"{NS}:{mat}")})
+# Loose fibre mends a cordage-bound tool (the retwined trait), six to a material's worth.
+w(f"data/{NS}/recipe/tools/materials/cordage_fibre.json", {"type": "tconstruct:material",
+  "ingredient": {"item": f"{NS}:plant_fibre"}, "material": f"{NS}:cordage", "needed": 6, "value": 1})
+# Retwined: the binding frays and is twisted back with a handful of grass. Same module as Tinkers' stringy.
+w(f"data/{NS}/tinkering/modifiers/retwined.json", {"level_display": "tconstruct:default", "modules": [
+  {"type": "tconstruct:material_repair", "durability": 60, "material": f"{NS}:cordage"}]})
+
+w(f"data/{NS}/recipe/act0/cordage.json", {"type": "minecraft:crafting_shapeless", "category": "misc",
+  "ingredients": [{"item": f"{NS}:plant_fibre"}] * 3, "result": {"id": f"{NS}:cordage", "count": 1}})
+
+# Cordage does a string's work in the Act 0 recipes that take #exile_core:cordage (Core owns the tag; this adds to it).
+w("data/exile_core/tags/item/cordage.json", {"replace": False, "values": ["#c:strings", f"{NS}:cordage"]})
+
+# Plant fibre from grass and ferns (Mantle's add_entry loot modifier, as Tinkers' own lustrous drops use).
+w(f"data/{NS}/tags/block/yields_plant_fibre.json", {"values": [
+  "minecraft:short_grass", "minecraft:tall_grass", "minecraft:fern", "minecraft:large_fern"]})
+w(f"data/{NS}/tags/item/fibre_cutters.json", {"values": [
+  "tconstruct:dagger", "tconstruct:sword", "tconstruct:cleaver", "tconstruct:scythe", "tconstruct:kama",
+  "#minecraft:swords", {"id": "#c:tools/knife", "required": False}]})
+cutter = {"condition": "minecraft:match_tool", "predicate": {"items": f"#{NS}:fibre_cutters"}}
+grass = {"condition": "mantle:block_tag", "tag": f"{NS}:yields_plant_fibre"}
+w(f"data/{NS}/loot_modifiers/plant_fibre.json", {"type": "mantle:add_entry",
+  "conditions": [grass, {"condition": "minecraft:inverted", "term": cutter}],
+  "entry": {"type": "minecraft:item", "name": f"{NS}:plant_fibre",
+            "conditions": [{"condition": "minecraft:random_chance", "chance": 0.34}]},
+  "functions": [], "post_conditions": []})
+w(f"data/{NS}/loot_modifiers/plant_fibre_cut.json", {"type": "mantle:add_entry",
+  "conditions": [grass, cutter],
+  "entry": {"type": "minecraft:item", "name": f"{NS}:plant_fibre",
+            "conditions": [{"condition": "minecraft:random_chance", "chance": 0.75}]},
+  "functions": [{"function": "minecraft:set_count", "add": False,
+                 "count": {"type": "minecraft:uniform", "min": 1.0, "max": 2.0}}],
+  "post_conditions": []})
+
+# Rawhide strips from hoofed animals (adults), as Tinkers' tasty bacon picks its pigs.
+w(f"data/{NS}/tags/entity_type/drops_rawhide.json", {"values": [
+  "minecraft:cow", "minecraft:mooshroom", "minecraft:pig", "minecraft:sheep", "minecraft:goat", "minecraft:horse",
+  "minecraft:donkey", "minecraft:mule", "minecraft:llama", "minecraft:trader_llama", "minecraft:camel",
+  "minecraft:hoglin",
+  {"id": "twilightforest:deer", "required": False}, {"id": "twilightforest:boar", "required": False},
+  {"id": "twilightforest:bighorn_sheep", "required": False}]})
+w(f"data/{NS}/loot_modifiers/rawhide.json", {"type": "mantle:add_entry",
+  "conditions": [
+    {"condition": "tconstruct:has_context_set", "set": "minecraft:entity"},
+    {"condition": "minecraft:entity_properties", "entity": "this",
+     "predicate": {"type": f"#{NS}:drops_rawhide", "flags": {"is_baby": False}}}],
+  "entry": {"type": "minecraft:item", "name": f"{NS}:rawhide_strip"},
+  "functions": [
+    {"function": "minecraft:set_count", "add": False, "count": {"type": "minecraft:uniform", "min": 1.0, "max": 2.0}},
+    {"function": "minecraft:enchanted_count_increase", "enchantment": "minecraft:looting",
+     "count": {"type": "minecraft:uniform", "min": 0.0, "max": 1.0}}],
+  "post_conditions": []})
+w("data/neoforge/loot_modifiers/global_loot_modifiers.json", {"replace": False, "entries": [
+  f"{NS}:plant_fibre", f"{NS}:plant_fibre_cut", f"{NS}:rawhide"]})
+
+for item in ["plant_fibre", "cordage", "bark_strip", "rawhide_strip"]:
+    w(f"{A}/models/item/{item}.json", {"parent": "minecraft:item/generated", "textures": {"layer0": f"{NS}:item/{item}"}})

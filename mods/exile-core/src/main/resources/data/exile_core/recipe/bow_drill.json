@@ -6,7 +6,7 @@
       "item": "minecraft:stick"
     },
     "C": {
-      "tag": "c:strings"
+      "tag": "exile_core:cordage"
     }
   },
   "pattern": [

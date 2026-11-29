@@ -73,6 +73,16 @@ folders; one line in `ExileTinkers` calls `Act0.register`.
 - **Handles and bindings**: on the crafting grid, since the part builder is gone at Act 0 (`recipe/act0/`): two
   sticks make a wood tool handle, three a tough handle, two string or two vines (or a Farmer's Delight rope) a
   binding, a stick two arrow shafts, a feather a fletching. Heads and these parts assemble at the Tinker Station.
+- **Bindings by hand, any biome**: short or tall grass and ferns drop plant fibre (bare hands 1 in 3; a blade in
+  `#exile_tinkers:fibre_cutters` 3 in 4, one or two), via Mantle `add_entry` loot modifiers
+  (`loot_modifiers/plant_fibre*.json`); three fibre twist into cordage on the stump. Stripping any log in
+  `#minecraft:logs` sheds a bark strip (`act0/BarkStrips`, a `BlockToolModificationEvent` listener). Adult hoofed
+  animals (`#exile_tinkers:drops_rawhide`) drop one or two rawhide strips (`loot_modifiers/rawhide.json`). Two of
+  any make a binding of its own tier 0 material: `exile_tinkers:cordage` (trait `exile_tinkers:retwined`, repairs
+  with fibre), `exile_tinkers:bark` (Tinkers' `stripping`), `exile_tinkers:rawhide` (Tinkers' `hydraulic`).
+  Cordage joins `#exile_core:cordage`, so it ties the bow drill, stakes and basket. The dagger needs no binding,
+  which keeps the first knife free of the loop. Walkthrough: `docs/act0-first-hour.md`. Placeholder textures:
+  `tools/gen_binding_textures.py`.
 - **Gates**: the part builder's recipe now needs an iron ingot (Act 1); vanilla wooden and stone tool recipes are
   removed. Redwood logs count as Tinkers wood and leave redwood planks.
 - **`TinkersParts.part(ResourceLocation part, String material)`**: builds a Tinkers part of a material (used by

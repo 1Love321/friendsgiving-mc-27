@@ -61,5 +61,18 @@
   "exile_tinkers.knapping.tip.lay": "Knappable: sneak-use on top of a solid block to lay a knapping stone.",
   "exile_tinkers.knapping.tip.choose": "Sneak-use the knapping stone to choose a head; strike away the chips outside the outline.",
   "exile_tinkers.knapping.tip.strike": "Use on a knapping stone's chips to strike them away.",
-  "exile_tinkers.knapping.tip.soft": "Too soft to knap; it crumbles."
+  "exile_tinkers.knapping.tip.soft": "Too soft to knap; it crumbles.",
+  "item.exile_tinkers.plant_fibre": "Plant Fibre",
+  "item.exile_tinkers.cordage": "Cordage",
+  "item.exile_tinkers.bark_strip": "Bark Strip",
+  "item.exile_tinkers.rawhide_strip": "Rawhide Strip",
+  "material.exile_tinkers.cordage": "Cordage",
+  "material.exile_tinkers.cordage.flavor": "Twisted from grass",
+  "material.exile_tinkers.bark": "Bark",
+  "material.exile_tinkers.bark.flavor": "Peeled from a log",
+  "material.exile_tinkers.rawhide": "Rawhide",
+  "material.exile_tinkers.rawhide.flavor": "Untanned, and it shows",
+  "modifier.exile_tinkers.retwined": "Retwined",
+  "modifier.exile_tinkers.retwined.flavor": "Frays, and is twisted back",
+  "modifier.exile_tinkers.retwined.description": "Tool can be repaired at the Tinker Station with plant fibre or cordage."
 }
