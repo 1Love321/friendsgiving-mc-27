@@ -38,6 +38,26 @@ or presses any key they were not already holding.
 - `KillCamGameTest`: a 55-block arrow to a zombie's head is a long shot with a headshot; a sword at arm's length is
   nothing; the same arrow while another zombie hunts the archer sends nothing.
 
+## Ammo slots ([#460](https://github.com/cybersicilian/friendsgiving-mc-27/issues/460))
+
+Dedicated worn slots for ammunition outside the 18-slot bag, so a full pack never leaves a bow dry. Rules in
+`libs/exile-rules` `Ammo`; the Minecraft side is `gear/AmmoSlots` (store-agnostic) and `compat/curios/CuriosAmmo`
+(the store: Curios' `ammo` slot type, loaded only with Curios).
+
+- Every player starts with **1** ammo slot; Leatherworker's **Quivers** (`tailoring.quivers`) and Outfitter's
+  **Pouches** (`tailoring.pouches`) perks each open one more, to **3**. Growth is a transient Curios slot modifier
+  (`exile_core:ammo_growth`) re-applied once a second, so it follows perks and survives relogs.
+- What fits: `#curios:ammo` (`data/curios/tags/item/ammo.json`): `#minecraft:arrows` (Tinkers' arrow is in it) and
+  firework rockets. The slot is defined in `data/exile_core/curios/slots/ammo.json` (size 1 = `Ammo.BASE`) and given
+  to players by `data/exile_core/curios/entities/ammo.json`; icon `textures/slot/empty_ammo_slot.png`.
+- Draw order (`LivingGetProjectileEvent`): ammo held in a hand first (a deliberate pick), then the ammo slots in
+  order, then the bag. Vanilla bows and crossbows and Tinkers' launchers all ask through `getProjectile`. The slots
+  take what a hand may hold, so a crossbow fires rockets from them (vanilla takes rockets only from a hand).
+- Pickups (`mixin/AmmoPickupMixin` on `Inventory.add(-1, stack)`, server only): items and arrows top up an ammo slot
+  already holding the same item before the bag; the rest goes to the bag. An empty ammo slot never fills itself.
+- Supplementaries' quiver keeps its own Curios belt slot; it is not ammo-slot ammo.
+- `AmmoSlotGameTest` (Curios is in Core's dev run): growth 1 to 3 and back, draw order for bow and crossbow, top-up.
+
 ## Broken gear (issue #37, partial)
 
 Ordinary items using `ItemStack.hurtAndBreak` retain their stack and a persistent broken marker at the break point;

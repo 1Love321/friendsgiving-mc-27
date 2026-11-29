@@ -25,7 +25,7 @@ import top.theillusivec4.curios.api.type.inventory.IDynamicStackHandler;
 public final class CuriosAmmo implements AmmoSlots.Store {
     static final ResourceLocation GROWTH = ResourceLocation.fromNamespaceAndPath(ExileCore.MODID, "ammo_growth");
 
-    private CuriosAmmo() {}
+    CuriosAmmo() {}
 
     /** Called from {@code ExileCompat} when Curios is loaded. */
     public static void init() {

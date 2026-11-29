@@ -88,7 +88,8 @@ public final class AmmoSlots {
             if (!found.isEmpty() && (found == p.getOffhandItem() || found == p.getMainHandItem())) return;
             ItemStack weapon = event.getProjectileWeaponItemStack();
             if (!(weapon.getItem() instanceof ProjectileWeaponItem launcher)) return;
-            ItemStack ammo = find(p, launcher.getAllSupportedProjectiles(weapon));
+            // The slots are a deliberate pick like a hand, so they take what a hand may hold (a crossbow's rockets too).
+            ItemStack ammo = find(p, launcher.getSupportedHeldProjectiles(weapon).or(launcher.getAllSupportedProjectiles(weapon)));
             if (!ammo.isEmpty()) event.setProjectileItemStack(ammo);
         }
 
