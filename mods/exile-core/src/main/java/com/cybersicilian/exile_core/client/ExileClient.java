@@ -29,6 +29,7 @@ public final class ExileClient {
         }));
         com.cybersicilian.exile_core.ui.client.GhostIcons.init();
         com.cybersicilian.exile_core.client.keys.KeyContexts.init(modBus);
+        com.cybersicilian.exile_core.client.wiki.WikiLookup.init(modBus);
         com.cybersicilian.exile_core.cue.client.CueRenderer.init();
         com.cybersicilian.exile_core.cue.client.SpeechRenderer.init();
         com.cybersicilian.exile_core.chemistry.client.MakeupTooltips.init(modBus);

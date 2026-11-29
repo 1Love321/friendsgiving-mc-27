@@ -602,6 +602,7 @@
   "exile_core.alchemy.clay_water_only": "A clay cauldron only holds water",
   "exile_core.hint.first_clay_cauldron": "Set the clay cauldron over a lit campfire and fill it with water. Herbs you add push the brew across the scheme; stir with a paddle, then work the bellows when it sits on a draught. Clay only reaches the middle of the map; an iron cauldron reaches all of it.",
   "key.exile_core.ledger": "Open the Ledger",
+  "key.exile_core.wiki": "Look up the item under the cursor on the wiki",
   "exile_core.ledger.title": "The Ledger",
   "exile_core.ledger.opening": "Turning to your pages...",
   "exile_core.ledger.tab.self": "Self",
