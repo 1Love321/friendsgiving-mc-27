@@ -87,7 +87,7 @@ MAT_ACT = {
     "minecraft:redstone": 1, "minecraft:bucket": 1, "minecraft:compass": 1, "minecraft:chain": 1, "minecraft:lantern": 1,
     "minecraft:gold_ingot": 2, "minecraft:gold_nugget": 2, "minecraft:raw_gold": 2, "minecraft:gold_block": 2,
     "minecraft:golden_apple": 2, "minecraft:golden_carrot": 2, "minecraft:glistering_melon_slice": 2,
-    "minecraft:clock": 2, "minecraft:amethyst_shard": 2, "minecraft:ender_pearl": 1, "minecraft:heart_of_the_sea": 2,
+    "minecraft:clock": 2, "minecraft:amethyst_shard": 1, "minecraft:ender_pearl": 1, "minecraft:heart_of_the_sea": 2,
     "minecraft:light_weighted_pressure_plate": 2, "minecraft:bell": 2, "minecraft:spyglass": 2, "minecraft:totem_of_undying": 2,
     "minecraft:lapis_lazuli": 3, "minecraft:prismarine_crystals": 3, "minecraft:prismarine_shard": 3,
     "minecraft:obsidian": 4, "minecraft:crying_obsidian": 4, "minecraft:quartz": 4, "minecraft:glowstone_dust": 4,

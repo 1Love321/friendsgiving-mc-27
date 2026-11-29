@@ -204,17 +204,17 @@
     },
     {
       "id": "minecraft:amethyst_cluster",
-      "act": 2,
+      "act": 1,
       "change": "keep",
       "skill": "mining",
-      "level": 10
+      "level": 5
     },
     {
       "id": "minecraft:amethyst_shard",
-      "act": 2,
+      "act": 1,
       "change": "keep",
       "skill": "mining",
-      "level": 10
+      "level": 5
     },
     {
       "id": "minecraft:ancient_debris",

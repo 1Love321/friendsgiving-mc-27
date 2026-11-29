@@ -317,6 +317,8 @@ minecraft,minecraft:netherite_block,Block of Netherite,block,5,Nine ingots,exile
 minecraft,minecraft:amethyst_*,Amethyst,block,2,Amethyst geodes (Act 2),,mining,10,keep,none,,
 minecraft,minecraft:*_amethyst_bud,Amethyst bud,block,2,Grows on budding amethyst,,mining,10,keep,none,,
 minecraft,minecraft:budding_amethyst,Budding Amethyst,block,2,Geodes only; can't be moved,,mining,10,keep,none,,
+minecraft,minecraft:amethyst_cluster,Amethyst Cluster,block,1,"Geodes under every ring; the shard's source, Act 1 for the tuning fork (#470)",,mining,5,keep,none,,
+minecraft,minecraft:amethyst_shard,Amethyst Shard,item,1,"Amethyst clusters in geodes under every ring (Act 1, the Tolling Ring's tuning fork, #470)",,mining,5,keep,none,,
 minecraft,minecraft:emerald,Emerald,item,-,Not in the pack,,,,cut,datapack,exile_commons:copper_coin,"Money is the four coins (rule 8): recipes off, loot gives coins, ore not placed. Other mods' emerald recipes are their families' to re-ingredient"
 minecraft,minecraft:emerald_block,Block of Emerald,block,-,Not in the pack,,,,cut,datapack,exile_commons:silver_coin,
 minecraft,minecraft:emerald_ore,Emerald Ore,block,-,Not placed (exile-ores),,,,cut,datapack,exile_commons:copper_coin,

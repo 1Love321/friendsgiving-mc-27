@@ -172,6 +172,8 @@ R("netherite_block", "Block of Netherite", "block", 5, "Nine ingots", FORGE, "sm
 R("amethyst_*", "Amethyst", "block", 2, "Amethyst geodes (Act 2)", "", "mining")
 R("*_amethyst_bud", "Amethyst bud", "block", 2, "Grows on budding amethyst", "", "mining")
 R("budding_amethyst", "Budding Amethyst", "block", 2, "Geodes only; can't be moved", "", "mining")
+R("amethyst_cluster", "Amethyst Cluster", "block", 1, "Geodes under every ring; the shard's source, Act 1 for the tuning fork (#470)", "", "mining")
+R("amethyst_shard", "Amethyst Shard", "item", 1, "Amethyst clusters in geodes under every ring (Act 1, the Tolling Ring's tuning fork, #470)", "", "mining")
 R("emerald", "Emerald", "item", "-", "Not in the pack", change="cut", mech="datapack", rep="exile_commons:copper_coin",
   notes="Money is the four coins (rule 8): recipes off, loot gives coins, ore not placed. Other mods' emerald recipes are their families' to re-ingredient")
 R("emerald_block", "Block of Emerald", "block", "-", "Not in the pack", change="cut", mech="datapack", rep="exile_commons:silver_coin")
