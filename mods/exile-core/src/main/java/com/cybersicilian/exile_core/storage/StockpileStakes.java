@@ -18,8 +18,9 @@ import net.minecraft.world.item.Items;
 import net.neoforged.neoforge.network.PacketDistributor;
 
 /**
- * Marking stockpiles with stakes. A new stake pairs with the nearest lone stake it can (see {@link StakeMatch}): one
- * on the same level, at most the size the placer's Construction allows as the opposite corner, whose area touches
+ * Marking stockpiles with stakes, which stand outside the stockpile at diagonal corners of its cordon (Ian, 29 Nov
+ * 2026). A new stake pairs with the nearest lone stake it can (see {@link StakeMatch}): one
+ * on the same level, at the opposite corner of ground at most the size the placer's Construction allows, whose ground touches
  * no other stockpile. Nearest first, ties to the smaller position key. With none it waits, as a lone stake, for one.
  * Lone stakes are just stakes with no partner, so they survive restarts with nothing extra saved.
  */
@@ -36,7 +37,7 @@ public final class StockpileStakes {
     }
 
     private static Stockpiles.Area areaBetween(BlockPos a, BlockPos b, int height) {
-        return Stockpiles.Area.between(StockpileData.pos(a), StockpileData.pos(b), height);
+        return Stockpiles.Area.inside(StockpileData.pos(a), StockpileData.pos(b), height);
     }
 
     private static boolean crossesAnother(StockpileData data, Stockpiles.Area area) {
@@ -50,7 +51,7 @@ public final class StockpileStakes {
         Stockpiles.Size size = sizeFor(player);
         if (!(level.getBlockEntity(pos) instanceof StockpileStakeBlockEntity self) || self.partner() != null) return;
 
-        for (StockpileStakeBlockEntity other : StakeMatch.lone(level, pos, size.maxSide() - 1, 0)) {
+        for (StockpileStakeBlockEntity other : StakeMatch.lone(level, pos, size.maxSide() + 1, 0)) {
             BlockPos o = other.getBlockPos();
             if (!StakeMatch.fits(o, pos, size.maxSide())) continue;
             Stockpiles.Area area = areaBetween(o, pos, size.maxHeight());
@@ -67,6 +68,8 @@ public final class StockpileStakes {
         }
         BlockPos near = around.get(0).getBlockPos();
         if (near.getY() != pos.getY()) say(player, Component.translatable("exile_core.stockpile.not_level"));
+        else if (Math.abs(near.getX() - pos.getX()) < 2 || Math.abs(near.getZ() - pos.getZ()) < 2)
+            say(player, Component.translatable("exile_core.stockpile.too_close"));
         else if (!StakeMatch.fits(near, pos, size.maxSide())) say(player, Component.translatable("exile_core.stockpile.too_big", size.maxSide(), size.maxSide()));
         else say(player, Component.translatable("exile_core.stockpile.overlaps"));
     }
@@ -74,8 +77,8 @@ public final class StockpileStakes {
     private static void mark(ServerPlayer player, ServerLevel level, StockpileData data, Stockpiles.Area area, int cap,
                              StockpileStakeBlockEntity other, StockpileStakeBlockEntity self) {
         data.add(area, cap);
-        other.pair(self.getBlockPos(), area.height());
-        self.pair(other.getBlockPos(), area.height());
+        other.pair(self.getBlockPos(), area.height(), area.stakesOutside());
+        self.pair(other.getBlockPos(), area.height(), area.stakesOutside());
         Stockpiles.Area live = StockpileWatcher.recompute(level, area);
         level.playSound(null, self.getBlockPos(), SoundEvents.WOOD_PLACE, SoundSource.BLOCKS, 1f, 1f);
         say(player, Component.translatable("exile_core.stockpile.marked",
@@ -87,7 +90,7 @@ public final class StockpileStakes {
         if (area == null) return;
         BlockPos a = StockpileData.block(area.stakeA()), b = StockpileData.block(area.stakeB());
         BlockPos other = a.equals(pos) ? b : a;
-        if (level.getBlockEntity(other) instanceof StockpileStakeBlockEntity be) be.pair(null, 0);
+        if (level.getBlockEntity(other) instanceof StockpileStakeBlockEntity be) be.pair(null, 0, false);
     }
 
     /** Using a stake with an empty hand: a lone stake says what it waits for; a paired one opens the stockpile's view. */

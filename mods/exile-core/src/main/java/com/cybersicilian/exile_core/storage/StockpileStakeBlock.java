@@ -26,8 +26,9 @@ import net.minecraft.world.phys.shapes.VoxelShape;
 
 /**
  * A stockpile stake: wooden stakes and twine driven into the ground. Place one at each of two opposite corners of a
- * floor area and the area between them becomes a stockpile (design bible: Storage). Breaking either stake unmarks it;
- * the blocks stay. Right-click a stake with an empty hand to read its tally. No screen.
+ * floor area, outside it, and the ground between them becomes a stockpile (design bible: Storage). A new stake pairs
+ * with the nearest lone stake it can (StockpileStakes). Breaking either stake unmarks it;
+ * the blocks stay. The owning stake carries a slate tally; right-click a stake with an empty hand to open the view.
  */
 public final class StockpileStakeBlock extends BaseEntityBlock {
     public static final MapCodec<StockpileStakeBlock> CODEC = simpleCodec(StockpileStakeBlock::new);
@@ -82,7 +83,7 @@ public final class StockpileStakeBlock extends BaseEntityBlock {
     @Override
     protected InteractionResult useWithoutItem(BlockState state, Level level, BlockPos pos, Player player, BlockHitResult hit) {
         if (level.isClientSide()) return InteractionResult.SUCCESS;
-        if (player instanceof ServerPlayer sp && level instanceof ServerLevel sl) StockpileStakes.tally(sp, sl, pos);
+        if (player instanceof ServerPlayer sp && level instanceof ServerLevel sl) StockpileStakes.use(sp, sl, pos);
         return InteractionResult.CONSUME;
     }
 }

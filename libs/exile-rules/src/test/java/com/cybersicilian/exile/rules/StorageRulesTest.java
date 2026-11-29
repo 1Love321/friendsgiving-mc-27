@@ -71,6 +71,25 @@ class StorageRulesTest {
     }
 
     @Test
+    void stakesStandOutsideTheGroundTheyMark() {
+        Stockpiles.Size s = new Stockpiles.Size(0, 3, 2);
+        assertTrue(Stockpiles.fitsOutside(new Pos(0, 64, 0), new Pos(4, 64, 4), s));
+        assertTrue(Stockpiles.fitsOutside(new Pos(0, 64, 0), new Pos(2, 64, 2), s));
+        assertFalse(Stockpiles.fitsOutside(new Pos(0, 64, 0), new Pos(5, 64, 2), s));
+        assertFalse(Stockpiles.fitsOutside(new Pos(0, 64, 0), new Pos(1, 64, 3), s));
+        assertFalse(Stockpiles.fitsOutside(new Pos(0, 64, 0), new Pos(3, 65, 3), s));
+        Stockpiles.Area a = Stockpiles.Area.inside(new Pos(4, 64, 0), new Pos(0, 64, 4), 2);
+        assertTrue(a.stakesOutside());
+        assertEquals(1, a.minX());
+        assertEquals(3, a.maxZ());
+        assertEquals(3 * 3 * 2, a.capacity());
+        assertTrue(a.holds(1, 64, 1));
+        assertFalse(a.holds(0, 64, 0));
+        assertEquals(1, a.withHeight(1).height());
+        assertFalse(Stockpiles.Area.between(new Pos(0, 64, 0), new Pos(2, 64, 2), 2).stakesOutside());
+    }
+
+    @Test
     void heightFollowsTheLowestCeiling() {
         boolean T = true, F = false;
         // Open sky: the cap.

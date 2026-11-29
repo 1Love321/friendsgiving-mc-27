@@ -115,6 +115,7 @@ public final class StockpileData extends SavedData {
             t.putLong("b", block(a.stakeB()).asLong());
             t.putInt("h", a.height());
             t.putInt("cap", cap(a));
+            if (a.stakesOutside()) t.putBoolean("outside", true);
             list.add(t);
         }
         tag.put("stockpiles", list);
@@ -127,7 +128,9 @@ public final class StockpileData extends SavedData {
         for (int i = 0; i < list.size(); i++) {
             CompoundTag t = list.getCompound(i);
             int h = Math.max(1, t.getInt("h"));
-            d.add(Stockpiles.Area.between(pos(BlockPos.of(t.getLong("a"))), pos(BlockPos.of(t.getLong("b"))), h),
+            Pos sa = pos(BlockPos.of(t.getLong("a"))), sb = pos(BlockPos.of(t.getLong("b")));
+            // Stockpiles marked before stakes went outside keep their old form (stakes in the footprint).
+            d.add(t.getBoolean("outside") ? Stockpiles.Area.inside(sa, sb, h) : Stockpiles.Area.between(sa, sb, h),
                     t.contains("cap") ? t.getInt("cap") : h);
         }
         d.setDirty(false);

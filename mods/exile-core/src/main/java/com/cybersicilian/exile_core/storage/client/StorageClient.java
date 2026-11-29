@@ -13,7 +13,7 @@ import net.neoforged.neoforge.client.event.ContainerScreenEvent;
 import net.neoforged.neoforge.client.event.EntityRenderersEvent;
 import net.neoforged.neoforge.common.NeoForge;
 
-/** Client side of storage: the stockpile outline on stakes, and the lock drawn over locked inventory slots. */
+/** Client side of storage: stakes (cordon, tally slate, preview), the stockpile view, and the lock on locked slots. */
 public final class StorageClient {
     private static final ResourceLocation LOCKED_SLOT =
             ResourceLocation.fromNamespaceAndPath(ExileCore.MODID, "textures/gui/locked_slot.png");
@@ -22,7 +22,8 @@ public final class StorageClient {
 
     public static void init(IEventBus modBus) {
         modBus.addListener((EntityRenderersEvent.RegisterRenderers e) ->
-                e.registerBlockEntityRenderer(StorageRegistry.STAKE_BE.get(), ctx -> new StockpileOutlineRenderer()));
+                e.registerBlockEntityRenderer(StorageRegistry.STAKE_BE.get(), StakeRenderer::new));
+        StockpileClient.init();
         NeoForge.EVENT_BUS.addListener(StorageClient::drawLocks);
     }
 

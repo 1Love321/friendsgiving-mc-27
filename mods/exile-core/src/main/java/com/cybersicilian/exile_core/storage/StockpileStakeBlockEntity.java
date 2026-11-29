@@ -37,6 +37,7 @@ public final class StockpileStakeBlockEntity extends BlockEntity {
 
     @Nullable private BlockPos partner;
     private int height;
+    private boolean outside;
     private int used, capacity, kinds;
     private List<TallyLine> lines = List.of();
 
@@ -60,18 +61,23 @@ public final class StockpileStakeBlockEntity extends BlockEntity {
     /** The stake that draws the cordon and carries the slate: of the pair, the one with the smaller position key. */
     public boolean drawsOutline() { return partner != null && worldPosition.asLong() < partner.asLong(); }
 
-    /** The stockpile's volume in world space, or null when this stake is unpaired. */
+    /** Whether the stakes stand outside the stockpile (the current form) or at corners inside it (the old form). */
+    public boolean outside() { return outside; }
+
+    /** The stockpile's storage volume in world space, or null when this stake is unpaired. */
     @Nullable
     public AABB volume() {
         if (partner == null) return null;
         BlockPos p = worldPosition;
-        return new AABB(Math.min(p.getX(), partner.getX()), p.getY(), Math.min(p.getZ(), partner.getZ()),
-                Math.max(p.getX(), partner.getX()) + 1, p.getY() + height, Math.max(p.getZ(), partner.getZ()) + 1);
+        int in = outside ? 1 : 0;
+        return new AABB(Math.min(p.getX(), partner.getX()) + in, p.getY(), Math.min(p.getZ(), partner.getZ()) + in,
+                Math.max(p.getX(), partner.getX()) + 1 - in, p.getY() + height, Math.max(p.getZ(), partner.getZ()) + 1 - in);
     }
 
-    void pair(@Nullable BlockPos other, int h) {
+    void pair(@Nullable BlockPos other, int h, boolean stakesOutside) {
         partner = other;
         height = other == null ? 0 : h;
+        outside = other != null && stakesOutside;
         if (other == null) {
             used = capacity = kinds = 0;
             lines = List.of();
@@ -110,6 +116,7 @@ public final class StockpileStakeBlockEntity extends BlockEntity {
         if (partner != null) {
             tag.putLong("partner", partner.asLong());
             tag.putInt("height", height);
+            if (outside) tag.putBoolean("outside", true);
             tag.putInt("tally_used", used);
             tag.putInt("tally_capacity", capacity);
             tag.putInt("tally_kinds", kinds);
@@ -129,6 +136,7 @@ public final class StockpileStakeBlockEntity extends BlockEntity {
         super.loadAdditional(tag, registries);
         partner = tag.contains("partner") ? BlockPos.of(tag.getLong("partner")) : null;
         height = tag.getInt("height");
+        outside = tag.getBoolean("outside");
         used = tag.getInt("tally_used");
         capacity = tag.getInt("tally_capacity");
         kinds = tag.getInt("tally_kinds");

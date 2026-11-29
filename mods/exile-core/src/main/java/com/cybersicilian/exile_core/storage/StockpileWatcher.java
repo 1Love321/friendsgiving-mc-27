@@ -97,7 +97,7 @@ public final class StockpileWatcher {
         int h = Stockpiles.liveHeight(cap, columns);
         Stockpiles.Area now = area;
         if (h != area.height()) {
-            now = Stockpiles.Area.between(area.stakeA(), area.stakeB(), h);
+            now = area.withHeight(h);
             if (!data.replace(area, now)) return area;
             if (h < area.height()) {
                 int left = Stockpiles.orphaned(columns, area.height(), h);

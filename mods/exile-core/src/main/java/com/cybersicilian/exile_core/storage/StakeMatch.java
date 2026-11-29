@@ -55,8 +55,8 @@ public final class StakeMatch {
         return out;
     }
 
-    /** Whether stakes at these two cells mark a stockpile within {@code maxSide}: same level, opposite corners. */
+    /** Whether stakes at these two cells mark a stockpile within {@code maxSide}: same level, diagonal corners outside ground at most {@code maxSide} across. */
     public static boolean fits(BlockPos a, BlockPos b, int maxSide) {
-        return Stockpiles.fits(StockpileData.pos(a), StockpileData.pos(b), new Stockpiles.Size(0, Math.max(1, maxSide), 1));
+        return Stockpiles.fitsOutside(StockpileData.pos(a), StockpileData.pos(b), new Stockpiles.Size(0, Math.max(1, maxSide), 1));
     }
 }
