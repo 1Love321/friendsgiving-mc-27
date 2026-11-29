@@ -81,6 +81,10 @@ configurations {
 }
 
 dependencies {
+    // EMI (the pin in pack/mods/emi.pw.toml), for the "@emi" tour step (LensEmi). Optional: the client that runs
+    // the tour brings EMI; Lens only names it behind ModList.isLoaded("emi").
+    compileOnly 'maven.modrinth:fRiHVvU7:5sIPA1To'
+
     // The world generation stack, as pinned in pack/mods/ (Modrinth version ids). Create: Let The Adventure Begin
     // is left out here because it needs Create, which joins with the first wave (#4).
     localRuntime 'maven.modrinth:lithostitched:cZu4cHY3'
