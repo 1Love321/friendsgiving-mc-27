@@ -1,0 +1,8 @@
+{
+  "guardians": [
+    {"entity": "minecraft:wither_skeleton", "weight": 35},
+    {"entity": "minecraft:stray", "weight": 30},
+    {"entity": "minecraft:cave_spider", "weight": 20},
+    {"entity": "minecraft:blaze", "weight": 15}
+  ]
+}

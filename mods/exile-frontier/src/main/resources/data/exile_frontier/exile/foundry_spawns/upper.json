@@ -1,0 +1,8 @@
+{
+  "guardians": [
+    {"entity": "minecraft:skeleton", "weight": 40},
+    {"entity": "minecraft:zombie", "weight": 35},
+    {"entity": "minecraft:spider", "weight": 15},
+    {"entity": "minecraft:silverfish", "weight": 10}
+  ]
+}

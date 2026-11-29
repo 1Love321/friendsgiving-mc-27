@@ -1,9 +1,12 @@
 package com.cybersicilian.exile_frontier;
 
+import com.cybersicilian.exile_frontier.bestiary.BestiaryCheck;
 import com.cybersicilian.exile_frontier.boss.FoundryKeeperEntity;
 import com.cybersicilian.exile_frontier.boss.TollingBellEntity;
 import com.cybersicilian.exile_frontier.boss.TollingRingEntity;
 import com.cybersicilian.exile_frontier.foundry.CryoWake;
+import com.cybersicilian.exile_frontier.foundry.FoundryClearing;
+import com.cybersicilian.exile_frontier.foundry.FoundrySpawnTable;
 import com.cybersicilian.exile_frontier.foundry.FoundrySpawns;
 import com.cybersicilian.exile_frontier.foundry.FoundryStone;
 import com.cybersicilian.exile_frontier.foundry.FoundryWorld;
@@ -45,6 +48,7 @@ public final class ExileFrontier {
         NeoForge.EVENT_BUS.register(FoundrySpawns.class);
         NeoForge.EVENT_BUS.register(FoundryStone.class);
         NeoForge.EVENT_BUS.register(CryoWake.class);
+        NeoForge.EVENT_BUS.register(FoundryClearing.class);
     }
 
     public static ResourceLocation id(String path) {
@@ -69,5 +73,7 @@ public final class ExileFrontier {
 
     private void reloadListeners(AddReloadListenerEvent event) {
         event.addListener(new ResidentDefinitions());
+        event.addListener(new FoundrySpawnTable());
+        event.addListener(new BestiaryCheck());
     }
 }

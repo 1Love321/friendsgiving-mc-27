@@ -1,6 +1,6 @@
 {
   "_comment": "Redwood groves (Exile Wilderness): fly to the nearest grove, look over the canopy, then stand on the floor and look up.",
-  "render_distance": 16,
+  "render_distance": 20,
   "wait_ticks": 240,
   "setup": [
     "gamemode spectator",

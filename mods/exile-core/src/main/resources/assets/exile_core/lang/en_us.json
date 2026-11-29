@@ -111,7 +111,7 @@
   "exile_core.alchemy.bench_hint": "Hold a brew in your main hand and a finishing ingredient in the other",
   "exile_core.alchemy.filled": "Filled with %s",
   "exile_core.alchemy.emptied": "You tip the cauldron out",
-  "exile_core.alchemy.status": "%s, %s effects brewed, %s",
+  "exile_core.alchemy.status": "%s, effects brewed: %s, %s",
   "exile_core.alchemy.fire_lit": "fire lit",
   "exile_core.alchemy.fire_out": "no fire below",
   "exile_core.alchemy.no_base": "The cauldron is empty: fill it with a base",
@@ -372,5 +372,10 @@
   "exile_core.cmd.legendary": "%s is Legendary: back to 15, its perk points returned",
   "exile_core.cmd.not_legendary": "%s must be at 99 to become Legendary",
   "exile_core.cmd.flaw_off": "Your flaw is bought off for 3 perk points",
-  "exile_core.cmd.flaw_kept": "You need a background and 3 free perk points"
+  "exile_core.cmd.flaw_kept": "You need a background and 3 free perk points",
+  "exile_core.audit.summary": "Congruency audit: %s gaps (full list in logs/exile-congruency.txt)",
+  "exile_core.alchemy.added": "%s goes in",
+  "exile_core.alchemy.added_ground": "%s goes in, ground %s%%",
+  "exile_core.alchemy.bottled": "Bottled: %s",
+  "exile_core.alchemy.scheme.sludge": "Spoiled: tip it out and start again"
 }
