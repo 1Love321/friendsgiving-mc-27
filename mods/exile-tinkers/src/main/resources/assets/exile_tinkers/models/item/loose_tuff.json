@@ -1,3 +1,6 @@
 {
-  "parent": "exile_tinkers:block/loose_tuff"
+  "parent": "minecraft:item/generated",
+  "textures": {
+    "layer0": "exile_tinkers:item/loose_tuff"
+  }
 }

@@ -14,6 +14,12 @@ import net.minecraft.core.Direction;
 import net.minecraft.world.item.ItemDisplayContext;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.block.state.BlockState;
+import net.minecraft.client.Minecraft;
+import net.minecraft.client.renderer.texture.MissingTextureAtlasSprite;
+import net.minecraft.client.renderer.texture.OverlayTexture;
+import net.minecraft.client.renderer.texture.TextureAtlasSprite;
+import net.minecraft.resources.ResourceLocation;
+import net.minecraft.world.inventory.InventoryMenu;
 import org.joml.Matrix4f;
 
 /**
@@ -23,6 +29,9 @@ import org.joml.Matrix4f;
 public class StumpRenderer implements BlockEntityRenderer<CraftingStumpBlockEntity> {
     private static final int OWNED = 0x58F2DCA6, BARE = 0x8C2A160A;
     private static final float INSET = 0.5f / 16f;
+    /** Art hooks: when these block textures exist they are drawn on the cells; until then the cells are tinted quads. */
+    static final ResourceLocation CELL_OWNED = ResourceLocation.fromNamespaceAndPath("exile_core", "block/stump_cell_owned");
+    static final ResourceLocation CELL_BARE = ResourceLocation.fromNamespaceAndPath("exile_core", "block/stump_cell_bare");
     private final ItemRenderer items;
 
     public StumpRenderer(BlockEntityRendererProvider.Context ctx) { this.items = ctx.getItemRenderer(); }
@@ -35,12 +44,23 @@ public class StumpRenderer implements BlockEntityRenderer<CraftingStumpBlockEnti
         Direction front = state.getValue(CraftingStumpBlock.FACING);
         float y = CraftingStumpBlock.TOP + 0.002f, half = CraftingStumpBlock.CELL / 2 - INSET;
 
-        VertexConsumer vc = buffers.getBuffer(RenderType.debugQuads());
+        TextureAtlasSprite owned = sprite(CELL_OWNED), bare = sprite(CELL_BARE);
         Matrix4f m = pose.last().pose();
-        for (int r = 0; r < CraftingStumpBlockEntity.SIZE; r++) {
-            for (int c = 0; c < CraftingStumpBlockEntity.SIZE; c++) {
-                float[] o = CraftingStumpBlock.cellCentre(front, r, c);
-                quad(vc, m, 0.5f + o[0], 0.5f + o[1], half, y, be.owns(r, c) ? OWNED : BARE);
+        if (owned != null && bare != null) {
+            VertexConsumer vc = buffers.getBuffer(RenderType.translucent());
+            for (int r = 0; r < CraftingStumpBlockEntity.SIZE; r++) {
+                for (int c = 0; c < CraftingStumpBlockEntity.SIZE; c++) {
+                    float[] o = CraftingStumpBlock.cellCentre(front, r, c);
+                    texturedQuad(vc, pose.last(), 0.5f + o[0], 0.5f + o[1], half, y, be.owns(r, c) ? owned : bare, light);
+                }
+            }
+        } else {
+            VertexConsumer vc = buffers.getBuffer(RenderType.debugQuads());
+            for (int r = 0; r < CraftingStumpBlockEntity.SIZE; r++) {
+                for (int c = 0; c < CraftingStumpBlockEntity.SIZE; c++) {
+                    float[] o = CraftingStumpBlock.cellCentre(front, r, c);
+                    quad(vc, m, 0.5f + o[0], 0.5f + o[1], half, y, be.owns(r, c) ? OWNED : BARE);
+                }
             }
         }
 
@@ -69,6 +89,23 @@ public class StumpRenderer implements BlockEntityRenderer<CraftingStumpBlockEnti
             pose.scale(0.4f, 0.4f, 0.4f);
             items.renderStatic(result, ItemDisplayContext.FIXED, light, overlay, pose, buffers, be.getLevel(), (int) be.getBlockPos().asLong());
             pose.popPose();
+        }
+    }
+
+    /** The atlas sprite, or null while the art isn't in the resource pack yet. */
+    private static TextureAtlasSprite sprite(ResourceLocation id) {
+        TextureAtlasSprite s = Minecraft.getInstance().getTextureAtlas(InventoryMenu.BLOCK_ATLAS).apply(id);
+        return s.contents().name().equals(MissingTextureAtlasSprite.getLocation()) ? null : s;
+    }
+
+    private static void texturedQuad(VertexConsumer vc, PoseStack.Pose pose, float cx, float cz, float half, float y,
+                                     TextureAtlasSprite s, int light) {
+        Matrix4f m = pose.pose();
+        float[][] p = {{cx - half, cz - half, 0, 0}, {cx - half, cz + half, 0, 1}, {cx + half, cz + half, 1, 1}, {cx + half, cz - half, 1, 0}};
+        for (float[] v : p) {
+            vc.addVertex(m, v[0], y, v[1]).setColor(255, 255, 255, 255)
+                    .setUv(s.getU0() + (s.getU1() - s.getU0()) * v[2], s.getV0() + (s.getV1() - s.getV0()) * v[3])
+                    .setOverlay(OverlayTexture.NO_OVERLAY).setLight(light).setNormal(pose, 0, 1, 0);
         }
     }
 
