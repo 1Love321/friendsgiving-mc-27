@@ -59,6 +59,11 @@ public final class ExileCompat {
         if (mods.isLoaded(CARRY_ON)) CarryOnCompat.init(game);
         if (mods.isLoaded(WEATHER2)) com.cybersicilian.exile_core.compat.weather2.Weather2Compat.init(modBus, game);
         if (mods.isLoaded(SERENE_SEASONS)) com.cybersicilian.exile_core.compat.sereneseasons.Seasons.init();
+        // The Resonance pool is Iron's mana bar (#284).
+        if (mods.isLoaded("irons_spellbooks")) {
+            com.cybersicilian.exile_core.compat.irons.IronsResonance.init(game);
+            com.cybersicilian.exile_core.compat.irons.IronsResonance.tests(modBus);
+        }
         // Liquid Resonance is CEI's fluid, so the faces need it too (compat/resonance).
         boolean resonance = mods.isLoaded(com.cybersicilian.exile_core.compat.resonance.LiquidResonance.MOD);
         if (resonance && mods.isLoaded(BOTANIA)) com.cybersicilian.exile_core.compat.botania.ManaPools.init(modBus);
