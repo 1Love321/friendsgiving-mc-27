@@ -51,6 +51,7 @@ public final class ExileCore {
         com.cybersicilian.exile_core.food.ExileFood.init(modBus);
 
         com.cybersicilian.exile_core.congruency.CongruencyInit.init(modBus);
+        com.cybersicilian.exile_core.storage.StorageRegistry.init(modBus, container);
 
         IEventBus game = NeoForge.EVENT_BUS;
         game.register(new com.cybersicilian.exile_core.gear.GearEvents());

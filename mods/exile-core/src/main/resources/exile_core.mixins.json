@@ -3,6 +3,8 @@
   "minVersion": "0.8",
   "package": "com.cybersicilian.exile_core.mixin",
   "compatibilityLevel": "JAVA_21",
-  "mixins": ["ItemStackBrokenMixin"],
+  "mixins": ["ItemStackBrokenMixin",
+    "storage.InventoryLockMixin", "storage.SlotItemsOnlyMixin", "storage.ShulkerBoxSlotItemsOnlyMixin",
+    "storage.ChestItemsOnlyMixin", "storage.BarrelItemsOnlyMixin", "storage.ShulkerBoxItemsOnlyMixin"],
   "injectors": {"defaultRequire": 1}
 }
