@@ -85,6 +85,7 @@ public final class ExileCore {
         com.cybersicilian.exile_core.storage.StorageRegistry.init(modBus, container);
         com.cybersicilian.exile_core.defense.DefenseRegistry.init(modBus);
         com.cybersicilian.exile_core.storage.StockpileRegistry.init(modBus);
+        com.cybersicilian.exile_core.multiblock.MultiblockRegistry.init(modBus);
         com.cybersicilian.exile_core.crafting.CraftingRegistry.init(modBus);
         com.cybersicilian.exile_core.keep.KeptState.init(modBus);
         com.cybersicilian.exile_core.world.FiniteWorld.init(modBus);

@@ -11,6 +11,7 @@ public final class ExileServices {
     private static volatile StockpileAccess stockpiles = StockpileAccess.NONE;
     private static volatile com.cybersicilian.exile.rules.RoomTyper roomTyper = com.cybersicilian.exile.rules.RoomTyper.HINTS;
     private static volatile TrophyWards trophyWards = TrophyWards.NONE;
+    private static volatile MultiblockAccess multiblocks = MultiblockAccess.NONE;
 
     private ExileServices() {}
 
@@ -31,6 +32,13 @@ public final class ExileServices {
     /** Exile Commons calls this once at construction; null restores the furniture-hint typer. */
     public static void installRoomTyper(com.cybersicilian.exile.rules.RoomTyper t) {
         roomTyper = t == null ? com.cybersicilian.exile.rules.RoomTyper.HINTS : t;
+    }
+
+    public static MultiblockAccess multiblocks() { return multiblocks; }
+
+    /** Set by Exile Core's multiblock framework when the mod loads (#16). */
+    public static void installMultiblocks(MultiblockAccess m) {
+        multiblocks = m == null ? MultiblockAccess.NONE : m;
     }
 
     /** Sets the judge; null or {@link JudgeService#NONE} turns it off. Exile Core's JevSetup calls it on server start and stop (#62). */

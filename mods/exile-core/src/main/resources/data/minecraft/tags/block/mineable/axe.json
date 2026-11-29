@@ -22,6 +22,8 @@
     "exile_core:ammo_crate",
     "exile_core:arrow_turret",
     "exile_core:weapon_rack",
-    "exile_core:armour_rack"
+    "exile_core:armour_rack",
+    "exile_core:storehouse_controller",
+    "exile_core:storehouse_rack"
   ]
 }

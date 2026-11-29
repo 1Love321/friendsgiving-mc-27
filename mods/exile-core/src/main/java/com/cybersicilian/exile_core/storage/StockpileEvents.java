@@ -70,7 +70,7 @@ public final class StockpileEvents {
         StockpileData data = StockpileData.get(level);
         Stockpiles.Area area = data.containing(pos);
         if (area == null) return false;
-        int per = StockpileSizeTable.INSTANCE.perCell();
+        int per = data.perCell(area);   // a storehouse's interior has its own density (#16)
         if (!StockpileMirror.piles(level, pos, stack, block, per)) return false;
         if (level.getBlockEntity(pos) instanceof StockpilePileBlockEntity pile) {
             pile.add(1);

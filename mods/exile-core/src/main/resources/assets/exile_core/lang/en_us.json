@@ -1993,5 +1993,9 @@
   "exile_core.bow_drill.too_wet": "The tinder is soaked. Get it under cover.",
   "exile_core.bow_drill.too_tired": "Too tired to draw the bow. Eat something.",
   "exile_core.character_level_up": "Character level %s. Perk points free: %s, attribute picks free: %s",
-  "exile_core.feat_earned": "A tenth level: a feat is yours to choose. Feats free: %s (/exile feat)"
+  "exile_core.feat_earned": "A tenth level: a feat is yours to choose. Feats free: %s (/exile feat)",
+  "block.exile_core.storehouse_controller": "Storehouse Controller",
+  "block.exile_core.storehouse_rack": "Storehouse Rack",
+  "exile_core.multiblock.formed": "The structure is complete.",
+  "exile_core.multiblock.unformed": "The structure is not complete."
 }
