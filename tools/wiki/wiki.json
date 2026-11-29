@@ -686,5 +686,28 @@
       "about_heading": "Getting coins",
       "about": "<p>There is one coin per metal: <b>copper</b>, <b>silver</b>, <b>gold</b> and <b>platinum</b>, each worth more than the last. Coins can't be crafted (no recipe or cast makes them): they come from loot chests, mob drops, trading with townsfolk and bounties. They live in the purse you carry, not in your inventory, and a stack placed in the world becomes a coin pile.</p><p>Create Deco's copper, iron and gold coins were merged into the copper, silver and gold coins; its other coins and coin stacks are cut.</p>"
     }
-  ]
+  ],
+  "chart_sources": {
+    "_about": "Chemist's Chart: for an element with no page of its own, the materials it comes from (design doc, Chemistry and alchemy / Materials). The square links to the first that has a page.",
+    "carbon": [
+      "Coal"
+    ],
+    "calcium": [
+      "Bone ash",
+      "Quicklime"
+    ],
+    "phosphorus": [
+      "Bone ash"
+    ],
+    "potassium": [
+      "Potash and lye"
+    ],
+    "sodium": [
+      "Salt"
+    ],
+    "chlorine": [
+      "Salt",
+      "Hydrogen, oxygen, chlorine"
+    ]
+  }
 }

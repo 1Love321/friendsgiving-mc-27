@@ -1609,6 +1609,7 @@ def read_ledger():
         fam, mod = r.get("_family", ""), r.get("mod") or ns_of(iid)
         if not iid:
             continue
+        LEDGER_ROWS[iid] = r
         pre = iid.split(":", 1)[0] if iid.count(":") >= 2 or iid.startswith(("mechanic:", "#")) else ""
         if iid.startswith("#"):
             pre = "tag"
@@ -1683,6 +1684,7 @@ def read_ledger():
 
 
 LEDGER_CHANGES: dict[str, list] = defaultdict(list)
+LEDGER_ROWS: dict[str, dict] = {}  # every ledger row by id (last wins), for readers that need rows without pages
 
 
 def read_pack():
@@ -2567,8 +2569,8 @@ def guides(doc: Doc) -> list[dict]:
         out.append({"s": g["slug"], "t": g["title"], "k": "guide", "blurb": g.get("blurb", ""), "gen": g.get("generated"),
                     "html": "\n".join(body)})
     if W.elements:
-        out.append({"s": "periodic-table", "t": "Periodic table", "k": "guide", "gen": "elements", "html": "",
-                    "blurb": "Every element: which the pack uses, from which act, and its page"})
+        out.append({"s": "periodic-table", "t": "The Chemist's Chart", "k": "guide", "gen": "elements", "html": "",
+                    "blurb": "The pack's periodic table: the 32 real elements it uses and the six the Starfall brought"})
     out.append({"s": "removed-content", "t": "Removed content", "k": "guide", "blurb": "What the pack cuts, hides or merges, and what replaces each",
                 "html": resolve_tokens(removed_html())})
     fam_dir = LEDGER_ROOT / "docs/progression/families"
@@ -2602,20 +2604,39 @@ def git_rev() -> str:
         return ""
 
 
-def element_table(pages: list[dict]) -> list[dict]:
-    """The periodic table's cells: each element links to its material page (every form of it), else its own
-    item (chemlib:<name>), else a page of that name that is an item, block or fluid."""
+def element_table(pages: list[dict], doc: Doc) -> list[dict]:
+    """The Chemist's Chart (design doc, Chemistry and alchemy): only the real elements the ledger names
+    (chemlib:<element>, its dust, ingot ...; everything else is hidden, so no dead squares), plus row 8, the
+    fantasy elements from the design and Materials tabs. Each square links to its material page, else its item."""
     by_title: dict[str, list[dict]] = defaultdict(list)
     for p in pages:
         by_title[p["t"].lower()].append(p)
     by_id = {p["id"]: p for p in pages if p.get("id")}
 
-    def find(name: str):
-        cands = by_title.get(name.lower(), [])
-        p = (next((q for q in cands if q["k"] == "material"), None) or by_id.get("chemlib:" + name.lower().replace(" ", "_"))
-             or next((q for q in cands if q["k"] in ("item", "block", "ingredient")), None))
-        return (p["s"], p.get("a")) if p else ("", None)
-    return E.table(W.elements, find)
+    def find(*names: str):
+        for name in names:
+            cands = by_title.get(name.lower(), [])
+            p = (next((q for q in cands if q["k"] == "material"), None) or by_id.get("chemlib:" + name.lower().replace(" ", "_"))
+                 or next((q for q in cands if q["k"] in ("item", "block", "ingredient")), None))
+            if p:
+                return p["s"], p.get("a")
+        return "", None
+
+    acts: dict[str, int] = {}
+    for iid, r in LEDGER_ROWS.items():
+        m = re.fullmatch(r"chemlib:([a-z]+?)(?:_(?:dust|ingot|nugget|plate|bucket|block))?", iid)
+        if m and str(r.get("act", "")).isdigit():
+            acts[m.group(1)] = min(acts.get(m.group(1), 99), int(r["act"]))
+    real = E.table([e for e in W.elements if e.get("name") in acts], lambda n: find(n))
+    for e in real:  # the ledger's act wins: it is when the element can be isolated, not when its metal shows up
+        e["a"] = acts.get(e["n"].lower(), e["a"])
+        srcs = CONF.get("chart_sources", {}).get(e["n"].lower(), [])
+        if not e["s"] and srcs:  # no page of its own: link the material it comes from
+            hit = next((t for t in srcs if find(t)[0]), "")
+            e["s"], e["src"] = (find(hit)[0], f"In {hit.lower()}") if hit else ("", "")
+    jobs = {r[0]: r for r in (doc.table("design.md", "Chemistry and alchemy") or ([], []))[1]}
+    mats = (doc.table("materials.md", "Fantasy elements") or ([], []))[1]
+    return real + E.fantasy(mats, jobs, find)
 
 
 def page_shell() -> str:
@@ -2669,7 +2690,7 @@ def main() -> int:
     finalize(doc, bool(a.vanilla))
     data = export()
     data["guides"] = guides(doc)
-    data["elements"] = element_table(data["pages"])
+    data["elements"] = element_table(data["pages"], doc)
     data["meta"] = {"title": CONF["title"], "tagline": CONF["tagline"], "built": dt.datetime.now(dt.timezone.utc).strftime("%Y-%m-%d %H:%M UTC"),
                     "rev": git_rev(), "ledger_rows": n_ledger, "design_doc": CONF["design_doc"], "compendium": CONF["compendium"],
                     "gallery": CONF["gallery"], "vanilla": bool(a.vanilla)}

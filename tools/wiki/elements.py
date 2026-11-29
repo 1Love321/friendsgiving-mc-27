@@ -1,4 +1,5 @@
 """The periodic table: where each element sits in the standard 18-column layout, and which page shows it.
+Row 8 is free for invented elements (`fantasy`), so a game can extend the real table without moving it.
 
 Independent of the wiki: give `table` element records (ChemLib's data/chemlib/elements.json shape: atomic_number,
 abbreviation, name, matter_state, metal_type, color) and a function that finds a page for an element name.
@@ -8,7 +9,8 @@ from __future__ import annotations
 
 from typing import Callable, TypedDict
 
-F_BLOCK = ((57, 71, 6), (89, 103, 7))  # lanthanides, actinides: (first, last, period); drawn on rows 9 and 10
+F_BLOCK = ((57, 71, 6), (89, 103, 7))  # lanthanides, actinides: (first, last, period); drawn on rows 10 and 11
+FANTASY_ROW, FANTASY_COL = 8, 4         # invented elements: row 8, from column 4 (columns 1-3 hold its label)
 
 
 class Element(TypedDict, total=False):
@@ -18,17 +20,21 @@ class Element(TypedDict, total=False):
     st: str       # matter state: solid, liquid, gas
     mt: str       # metal, metalloid, nonmetal
     col: str      # display colour, hex without '#'
-    r: int        # grid row (1-7 periods, 9-10 f-block)
+    r: int        # grid row (1-7 periods, 8 invented elements, 10-11 f-block)
     c: int        # grid column (1-18)
     s: str        # slug of the page that shows it ('' when none)
     a: int | None  # act it first appears in
+    fan: bool     # invented (no atomic number)
+    src: str      # where it comes from
+    job: str      # what it does
+    makes: str    # materials it makes
 
 
 def position(z: int) -> tuple[int, int]:
-    """(row, column), 1-based, of element z in the 18-column table; row 8 is the gap above the f-block."""
+    """(row, column), 1-based, of element z in the 18-column table; rows 8-9 sit between it and the f-block."""
     for lo, hi, period in F_BLOCK:
         if lo <= z <= hi:
-            return period + 3, z - lo + 3
+            return period + 4, z - lo + 3
     if z == 1:
         return 1, 1
     if z == 2:
@@ -65,8 +71,26 @@ def table(records: list[dict], find: Callable[[str], tuple[str, int | None]]) ->
     return out
 
 
+def fantasy(rows: list[list[str]], jobs: dict[str, list[str]], find: Callable[..., tuple[str, int | None]]) -> list[Element]:
+    """Invented elements on row 8, in the order given. `rows`: [name and symbol ("Resonium Rs"), act, source,
+    materials it makes, ...]; `jobs`: name -> [name, symbol, where from, what it does]. `find(*names)` -> (slug, act)."""
+    out: list[Element] = []
+    for i, r in enumerate(rows):
+        if len(r) < 4:
+            continue
+        name, _, sym = r[0].strip().rpartition(" ")
+        name, sym = (name, sym) if name else (r[0].strip(), r[0].strip()[:2])
+        job = jobs.get(name, [])
+        slug, _ = find(r[0].strip(), name)
+        out.append({"z": 0, "y": sym, "n": name, "st": "", "mt": "fantasy", "col": "8a6cff", "r": FANTASY_ROW,
+                    "c": FANTASY_COL + i, "s": slug, "a": int(r[1]) if r[1].strip().isdigit() else None, "fan": True,
+                    "src": (job[2] if len(job) > 2 else r[2]).strip(), "job": job[3].strip() if len(job) > 3 else "",
+                    "makes": r[3].strip()})
+    return out
+
+
 if __name__ == "__main__":  # self-check: every element gets a distinct cell inside the grid
     cells = {position(z) for z in range(1, 119)}
-    assert len(cells) == 118 and all(1 <= r <= 10 and r != 8 and 1 <= c <= 18 for r, c in cells), "layout broken"
-    assert position(26) == (4, 8) and position(79) == (6, 11) and position(118) == (7, 18) and position(57) == (9, 3)
+    assert len(cells) == 118 and all(1 <= r <= 11 and r not in (8, 9) and 1 <= c <= 18 for r, c in cells), "layout broken"
+    assert position(26) == (4, 8) and position(79) == (6, 11) and position(118) == (7, 18) and position(57) == (10, 3)
     print("ok: 118 elements, 118 cells")

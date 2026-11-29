@@ -226,21 +226,44 @@ function viewGuide(g) {
   h += `<details class="navbox" open><summary>Guides</summary><div class="nb-row"><b>${g.grp ? "Ledger notes" : "Guides"}</b><div>${W.guides.filter(x => (x.grp || "") === (g.grp || "")).map(x => `<a href="#${x.s}"${x.s === g.s ? ' class="cur"' : ""}>${esc(x.t)}</a>`).join("")}</div></div></details>`;
   return h;
 }
-function periodicTable() { // W.elements from build.py's elements.py: grid row/column, page slug, act
+function periodicTable() { // the Chemist's Chart: W.elements from build.py (elements.py), only what the pack uses
   const E = W.elements || [];
   if (!E.length) return `<p>No element data in this build: ChemLib's jar was not read.</p>`;
   const acts = [...new Set(E.map(e => e.a).filter(a => a !== null && a !== undefined))].sort((a, b) => a - b);
-  const inPack = E.filter(e => e.s).length;
-  const cell = e => {
-    const tip = `${e.n} (${e.z}), ${e.st || "?"}${e.s ? (e.a != null ? `, from Act ${e.a}` : "") : ", not in the pack"}`;
-    const inner = `<small>${e.z}</small><b>${esc(e.y)}</b><span>${esc(e.n)}</span>${e.a != null ? `<i>${e.a}</i>` : ""}`;
-    const at = `style="grid-row:${e.r};grid-column:${e.c};--el:#${esc(e.col)}" data-a="${e.a ?? ""}" title="${esc(tip)}"`;
-    return e.s ? `<a class="el ${esc(e.mt)}" href="#${e.s}" ${at}>${inner}</a>` : `<div class="el ${esc(e.mt)} out" ${at}>${inner}</div>`;
+  const real = E.filter(e => !e.fan), fan = E.filter(e => e.fan);
+  const cell = (e, i) => {
+    const inner = `<small>${e.fan ? "✦" : e.z}</small><b>${esc(e.y)}</b><span>${esc(e.n)}</span>${e.a != null ? `<i>${e.a}</i>` : ""}`;
+    const at = `style="grid-row:${e.r};grid-column:${e.c};--el:#${esc(e.col)}" data-a="${e.a ?? ""}" data-i="${i}" tabindex="0"`;
+    const cls = `el ${esc(e.mt)}${e.fan ? " fan" : ""}`;
+    return e.s ? `<a class="${cls}" href="#${e.s}" ${at}>${inner}</a>` : `<div class="${cls}" ${at}>${inner}</div>`;
   };
-  return `<p>${inPack} of the ${E.length} elements have a place in the pack; each links to its page (every form of it: ore, dust, ingot, gas). Faded squares are not in the pack. The corner number is the act it arrives in.</p>`
+  const marker = (lo, hi, row) => E.some(e => e.z >= lo && e.z <= hi) ? `<div class="pt-f" style="grid-row:${row};grid-column:3">${lo}–${hi}</div>` : "";
+  return `<p>Every material in the pack is made of the elements on this chart: the ${real.length} real ones its world uses, and on row 8 the ${fan.length} that only the Starfall brought. Nothing else is on it, so there are no dead squares. The corner number is the act you can first isolate it in. Point at a square for its card; click it for its page.</p>`
     + (acts.length > 1 ? `<div class="filters" id="ptf"><button class="chip on" data-a="">Everything</button>${acts.map(a => `<button class="chip" data-a="${a}">Reachable by Act ${a}</button>`).join("")}</div>` : "")
-    + `<div class="ptable">${E.map(cell).join("")}<div class="pt-f" style="grid-row:6;grid-column:3">57–71</div><div class="pt-f" style="grid-row:7;grid-column:3">89–103</div></div>`
-    + `<p class="pt-key"><span class="el metal"></span> metal <span class="el metalloid"></span> metalloid <span class="el nonmetal"></span> nonmetal</p>`;
+    + `<div class="ptable">${E.map(cell).join("")}<div class="pt-row8">Row 8<small>The Starfall</small></div>${marker(57, 71, 6)}${marker(89, 103, 7)}</div>`
+    + `<div class="ptcard" id="ptcard">${chartCard(fan[0] || E[0])}</div>`
+    + `<p class="pt-key"><span class="el metal"></span> metal <span class="el metalloid"></span> metalloid <span class="el nonmetal"></span> nonmetal <span class="el fantasy fan"></span> Starfall element</p>`;
+}
+function chartCard(e) {
+  if (!e) return "";
+  const kind = e.fan ? "Starfall element" : [e.st, e.mt].filter(Boolean).join(" ");
+  const row = (k, v) => v ? `<tr><th>${k}</th><td>${esc(v)}</td></tr>` : "";
+  return `<div class="pc-sym" style="--el:#${esc(e.col)}"><small>${e.fan ? "✦" : e.z}</small><b>${esc(e.y)}</b></div>`
+    + `<div><h3>${esc(e.n)}</h3><p class="sub">${esc(kind)}${e.a != null ? ` · from Act ${e.a}` : ""}</p>`
+    + `<table>${row("Where from", e.src)}${row("What it does", e.job)}${row("Makes", e.makes)}</table>`
+    + (e.s ? `<a href="#${e.s}">Open its page →</a>` : `<p class="sub">No page yet.</p>`) + `</div>`;
+}
+function wireChart(v) { // the chart's card follows the pointer and focus; the act chips dim what comes later
+  const t = $(".ptable", v); if (!t) return;
+  const show = ev => { const el = ev.target.closest(".el[data-i]"); if (el) $("#ptcard").innerHTML = chartCard(W.elements[+el.dataset.i]); };
+  t.addEventListener("mouseover", show); t.addEventListener("focusin", show);
+  const chips = $("#ptf", v);
+  if (chips) chips.addEventListener("click", e => {
+    const b = e.target.closest(".chip"); if (!b) return;
+    chips.querySelectorAll(".chip").forEach(c => c.classList.toggle("on", c === b));
+    const lim = b.dataset.a === "" ? Infinity : +b.dataset.a;
+    t.querySelectorAll(".el").forEach(el => el.classList.toggle("later", el.dataset.a !== "" && +el.dataset.a > lim));
+  });
 }
 function progressionTable(startOnly) {
   const acts = PAGES.filter(q => q.k === "act").sort((a, b) => a.a - b.a);
@@ -353,13 +376,7 @@ function route() {
   document.title = title;
   rail(s);
   $("#rail").classList.remove("open");
-  const pf = $("#ptf");
-  if (pf) pf.addEventListener("click", e => { // dim elements that arrive after the chosen act
-    const b = e.target.closest(".chip"); if (!b) return;
-    pf.querySelectorAll(".chip").forEach(c => c.classList.toggle("on", c === b));
-    const lim = b.dataset.a === "" ? Infinity : +b.dataset.a;
-    v.querySelectorAll(".ptable a.el").forEach(el => el.classList.toggle("later", el.dataset.a !== "" && +el.dataset.a > lim));
-  });
+  wireChart(v);
   const f = $("#actf");
   if (f) f.addEventListener("click", e => {
     const b = e.target.closest(".chip"); if (!b) return;
