@@ -26,5 +26,7 @@
   "block.exile_commons.copper_coin_pile": "Copper Coin Pile",
   "block.exile_commons.silver_coin_pile": "Silver Coin Pile",
   "block.exile_commons.gold_coin_pile": "Gold Coin Pile",
-  "block.exile_commons.platinum_coin_pile": "Platinum Coin Pile"
+  "block.exile_commons.platinum_coin_pile": "Platinum Coin Pile",
+  "exile_commons.ward.mounted": "Mounted in %s: no %s will spawn in town",
+  "exile_commons.ward.outside": "A %s trophy wards a town only when it hangs inside one"
 }

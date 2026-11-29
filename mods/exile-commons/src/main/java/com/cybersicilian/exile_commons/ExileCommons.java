@@ -42,6 +42,9 @@ public final class ExileCommons {
 
         NeoForge.EVENT_BUS.addListener((AddReloadListenerEvent event) -> event.addListener(EconomyData.INSTANCE));
         NeoForge.EVENT_BUS.register(DailyTick.class);
+        com.cybersicilian.exile_commons.world.TrophyWard.init();
+        modBus.addListener((net.neoforged.neoforge.event.RegisterGameTestsEvent e) ->
+                e.register(com.cybersicilian.exile_commons.world.TrophyWardGameTest.class));
         NeoForge.EVENT_BUS.register(CoinDrops.class);
         NeoForge.EVENT_BUS.addListener(CommonsCommands::register);
 

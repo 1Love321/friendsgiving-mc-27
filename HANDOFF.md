@@ -56,6 +56,8 @@ Prior work and decisions also sit in Ian's Engineering Journal (Composite), jour
 
 ## Current state
 
+Hunt trophies (#299, 2026-11-29, branch `claude/hunt-trophies-75d1a4`, stacked on `claude/inspiration-mods`): every 50th kill of a species (a per-player tally in Exile Core, `hunt/HuntTrophies`, apart from the bestiary's studies) drops its trophy to the killer. A trophy is a vanilla head (the five vanilla skulls, then Just Mob Heads) or a hunt banner: a vanilla banner coloured from the species' spawn egg and charged with our `exile_core:hunt_trophy` pattern. All trophies carry the `exile_core:trophy` component, which the placed block entity keeps. Bosses (`exile_core:hunt/no_trophy`, holding `#c:bosses`) earn none. In a Commons settlement a mounted trophy wards off natural spawns of its species (`world/TrophyWard`: one lookup in an immutable species index on `SpawnPlacementCheck`, which raids never reach). It scores as the `exile_core:hunt_trophy` furniture row. GameTests pass in Core (drop) and Commons (ward); the server boot is recorded in the PR. Left: the bestiary reveal (#364, waits on #19's branch), the museum (#365), and stands and pre-founding trophies (#367).
+
 Pack animals (2026-11-29, `main`, uncommitted at writing): a tamed donkey, mule or llama wearing chests within reach is nearby storage. Exile Core's `storage/PackAnimals` adds its chest slots (never the saddle slot) to `StockpileService`'s containers, the stump's `RecipeRack.sources` and the nearby panel's search, so the panel, Take, stack to nearby and craft-from-nearby all read it. Packs are not items-only: they carry blocks, which makes them the Act 0 way to haul stone and logs. `PackAnimalGameTest` passes (read, take, put back, untamed ignored); the Core run's one failure, `everyvarianthasitsmembersandtags`, is the existing redwood gap (Wilderness isn't in Core's dev run). Not yet seen in a client (comment on #219). Mount follow-ups wait on Ian's verdicts in #319 (saddle recipe, AstikorCarts Redux, Horseman, Create Horse Power).
 
 Starting kit (2026-11-29, `main`, uncommitted at writing): the Survivalist's Guide replaces the CelesTech Holotablet as what a player starts with. Exile Core's `kit/StarterKits` hands out every kit in `data/<ns>/exile/starter_kits/*.json` once per player (vanilla item stacks with components; received ids saved on the player, kept through death; a kit added later reaches existing players on next login). The guide is a vanilla written book with 16 translatable pages covering Act 0 (stump, cordage, knapping, tools, fire, clay forming, pit kiln, crucible and moulds, stockpiles), generated with its lang lines by `tools/guides/gen_survivalist_guide.py` (`--check` for staleness). `StarterKitGameTest` passes (one guide on the first login, none on a second). Not yet opened in a client. All 15 of the pack's server configs moved from `pack/defaultconfigs/` to `pack/config/`: NeoForge 21.1 reads server configs from `config/`, and `defaultconfigs/` only seeds a missing file, so none of them (CelesTech's `tabletaAlEntrar = false` included) had reached Ian's instance. The clay hint and kiln messages now name plant fibre, not the nonexistent dry grass. Act 0 audit follow-ups: #286 (clay controls), #287 (native copper), #288 (crucible pour tag), #289 (knapping clarity).
@@ -144,7 +146,7 @@ Human (Ian):
 - #58 small: review the flora, fauna and food draft.
 - #63 small: review the Alchemy tab (roster, cauldron map, Alchemy as its own skill; flask and draught properties now verbs).
 
-Blocked: none.
+Blocked: [#364](https://github.com/cybersicilian/friendsgiving-mc-27/issues/364) small: the hunt trophy's weaknesses reveal in the bestiary waits on #19's branch `claude/core-19-combat-bestiary` landing; done when the page shows a species' weaknesses near its mounted trophy.
 
 **Agents can pick up:**
 1. [#243](https://github.com/cybersicilian/friendsgiving-mc-27/issues/243) — small — land the arrival GameTest from its patch on `user/Ian`, guard Core's `ledger_hud` login payload for mock players, and fix the stale resident docs. Done when `:exile-frontier:runGameTestServer` passes with the mock player.
@@ -167,6 +169,7 @@ the pack ships as a packwiz export (`cd pack && packwiz modrinth export`). Serve
 - [#288](https://github.com/cybersicilian/friendsgiving-mc-27/issues/288): verify crucible pours: casting matches `#c:molten_copper`, the crucible makes `tconstruct:molten_copper`.
 - [#289](https://github.com/cybersicilian/friendsgiving-mc-27/issues/289): knapping clarity: soft-stone tooltip on servers, hint matches, empty chert tag, head hints.
 - [#274](https://github.com/cybersicilian/friendsgiving-mc-27/issues/274): Ian's verdicts on the inspiration wave in `docs/inspiration/`.
+- [#364](https://github.com/cybersicilian/friendsgiving-mc-27/issues/364), [#365](https://github.com/cybersicilian/friendsgiving-mc-27/issues/365), [#367](https://github.com/cybersicilian/friendsgiving-mc-27/issues/367): hunt trophy follow-ups (the bestiary reveal, museum exhibits, statues and trophies hung before founding).
 
 - #51: the Ledger. First slice landed (Self, Feats, Settle/Make/Fight with perk constellations, Meals and home, Body); Housing, Library, Bestiary and the in-hand first-person form remain.
 - #217: purse and Resonance on the Ledger. #218: Ledger and nearby-storage sprites (art). #219: nearby storage playtest and reach growth.
@@ -235,6 +238,7 @@ the pack ships as a packwiz export (`cd pack && packwiz modrinth export`). Serve
 
 ## Known issues and gotchas
 
+- Hunt trophies ward only once mounted: the place event mounts them, and break and explosion events take them down. A trophy moved by a piston or a command stays in the ward until a nearby player's bestiary check finds it gone (#367 covers trophies hung before a town is founded).
 - `tools/pack-audit/keeps_state.py` skips any path containing `.claude`, so it reports "All 0 block entities" when run from an agent worktree. Copy `mods/*/src/main/java` and the script out of the worktree to get a real result.
 - Stockpiles: only axis-aligned rectangles form. A pile added by using a block on a block flickers on the client until the server corrects it. The rope a player is holding is lost on restart (#228).
 

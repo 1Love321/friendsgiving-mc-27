@@ -9,8 +9,16 @@ import com.cybersicilian.exile.rules.JudgeService;
 public final class ExileServices {
     private static volatile JudgeService judge = JudgeService.NONE;
     private static volatile StockpileAccess stockpiles = StockpileAccess.NONE;
+    private static volatile TrophyWards trophyWards = TrophyWards.NONE;
 
     private ExileServices() {}
+
+    /** Mounted hunt trophies (#299); {@link TrophyWards#NONE} until Exile Commons installs its settlements' wards. */
+    public static TrophyWards trophyWards() { return trophyWards; }
+
+    public static void installTrophyWards(TrophyWards w) {
+        trophyWards = w == null ? TrophyWards.NONE : w;
+    }
 
     public static JudgeService judge() { return judge; }
 
