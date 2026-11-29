@@ -107,6 +107,82 @@ configs, and Exile Core's furniture table against every kept furniture piece.
    work counts but can't stand in for furniture. Where: Core's room scanner; today a `carving` furniture row with
    diminishing returns. Done when a room full of chiseled blocks scores no more than the cap.
 
+7. **Refuse hidden results**
+   What: the 42 Macaw's oak and stripped-oak recipes for hidden pieces (chairs, tables, desks, drawers, counters,
+   kitchen cabinets) stay live, because Every Compat copies them as templates for every other wood. So the oak pieces
+   can still be crafted if a player knows the shape, though EMI hides them. Why: rule 1. Where: Core's crafting
+   hook. It should refuse any result in `#c:hidden_from_recipe_viewers` unless a row allows it. Done when crafting
+   `mcwfurnitures:oak_chair` gives nothing and Every Compat still boots without template errors.
+
+## Wave 3
+
+Consolidation (WAVE3.md). The rule is about jobs, not looks. Totals: 45 hides, 62 merges, 15 cuts and 1 fold. In
+the data pack, 70 recipes are switched off and 12 are retargeted to the survivor. 61 block drops now give the
+survivor, and 42 Chipped bench tags were rewritten so that hidden copies leave their groups. `consolidate.py` now
+lists 17 lines, down from 147. Each remaining line is judged below.
+
+**Boot fix (Every Compat, 43 errors).** Every Compat uses Macaw's oak and stripped-oak recipes as templates for
+every other wood, and our data pack had switched them off.
+- Those 42 recipes are whole again.
+- The hidden Macaw's pieces are switched off for every wood twice: in `everycomp-entries.toml`, and in the new
+  `pack/config/everycomp-hazardous.toml` (`entryset.blacklist`). The second copy covers a server whose entries file
+  was generated before ours.
+- What is left over: the oak pieces can be crafted blind (hook 7).
+- The Twilight template (`twilightforest:stonecutting/birch_log/hollow_birch_log`) is twilight's file.
+- Every Compat makes no Twilight-style chests for other woods: its Twilight module covers only drying racks, hollow
+  logs and banisters.
+
+Merged, hidden or cut (survivor in brackets):
+- **Chipped exact copies, hidden (45):**
+  - 13 of vanilla blocks: polished andesite, basalt, blackstone, deepslate, diorite, granite and tuff; crying
+    obsidian; end stone, mud, prismarine and tuff bricks; muddy mangrove roots.
+  - 12 of Create's palette blocks: six pillars and six small bricks.
+  - 11 of Quark's brick families: ten bricks and polished calcite.
+  - 3 of Cataclysm's: obsidian bricks, polished obsidian and polished end stone.
+  - 5 of D&D's small bricks (D&D has their slabs, stairs and walls).
+  - Chipped's mud pieces and vertical planks stay: they are the survivors that Quark merged into.
+- **Catwalks and sheet metal (12):** D&D's andesite, brass, copper, iron, zinc and industrial catwalks and sheet
+  metal merge into Create Deco's. D&D's gold, netherite and dyed versions stay (no twin). The light-bulb addon's
+  catwalks are create-power's (already merged into Create Deco's).
+- **Pillars (5):** D&D's basalt, blackstone, netherrack, packed mud and stone pillars merge into Chipped's, where
+  Cataclysm's went. The andesite, calcite, diorite, granite, tuff and deepslate pillars all end at `create:*_pillar`,
+  as Quark's do.
+- **Create Deco (10):**
+  - Andesite, brass and copper bars go to Create's. The overlays, zinc and industrial iron bars stay.
+  - Andesite and brass doors go to Create's sliding doors. The locked doors now take Create's door.
+  - The industrial iron window and pane go to Create's.
+  - Netherite nugget goes to Tinkers'. Its ingot and nugget recipes are off.
+  - Zinc sheet goes to ChemLib's plate (the `c:plates/zinc` survivor).
+  - Iron ladder goes to Twilight's.
+  - The andesite sheet stays: it is the survivor that Create Encased's merged into.
+- **Create: Framed windows (8):** brass, copper, zinc and andesite alloy windows and panes merge into Create Deco's
+  full metal-window set. Cardboard, rose quartz and framed glass stay.
+- **Cushions (16):** Interiors' cushions merge into Handcrafted's. Interiors' chairs stay, because they are Create
+  seats.
+- **Bits 'n' Bobs:**
+  - Industrial and weathered iron encased cogwheel, large cogwheel and shaft (6) merge into Create Encased's. Their
+    flanged and piston-pole versions (6) are cut, with the config encasing flags off.
+  - The 4 deepslate tile pieces merge into vanilla's. The tiles flag covers every stone, so those recipes are off by
+    data.
+  - The throttle lever merges into Simulated's: it only sets a redstone level.
+  - The chain pulley and its magnet are cut for Create's rope pulley (config `chainPulley = false`).
+- **Dreams & Desires:**
+  - Cut: cog crank and large cog crank (to G&N Kinetics'), fluid hatch (to Dragons Plus'), multimeter (to Create's
+    goggles), omni gearbox (to Create's gearbox), omni speed controller (to Create's speed controller).
+  - Folded: the golden whisk is now part of the golden mixer recipe, with the same inputs.
+- **Copycats+:** `copycats:copycat_base` is hidden for `create:copycat_base`.
+
+Kept, different job:
+- **Macaw's bookshelves against Quark's (10 lines):** Macaw's are furniture (room-scanner shelves). Quark's are
+  enchanting-power bookshelves per wood. `chipped:oak_bookshelf` is a chisel variant of the vanilla bookshelf.
+- **`dndecor:belt`:** a full-block belt for building, placed from four of Create's belt connectors. It does not move
+  items.
+- **Industrial lamp:** the light-bulb addon's runs on electricity. D&D's is a redstone lamp in its metal lamp set.
+- **Magnifying glass:** Chisels & Bits' reads a chiseled block's bits. Things and Misc's is create-core's.
+- **Chisels & Bits wrench:** rotates and mirrors bit patterns, which Create's wrench can't do. It stays.
+- **`dndecor:text_plate` (deadend):** a placeable label plate. Being placed is its use.
+- **Harmonics record chains:** deployer then press is Create's sequenced verb, which is the point of the step.
+
 ## Wave 2
 
 - Requests done: Every Compat's Create window module stays on (create-core); Create Wooden Sails cut for Things and
@@ -118,6 +194,17 @@ configs, and Exile Core's furniture table against every kept furniture piece.
 
 ## Requests to other families
 
+- **Wave 3:**
+  - **quark:** merge `quark:polished_tuff` and `quark:tuff_bricks` into vanilla's, if not done.
+  - **twilight:** the Every Compat template `twilightforest:stonecutting/birch_log/hollow_birch_log` is switched off
+    in your files. Leave it whole, or cut your Every Compat hollow-log entries by config.
+  - **create-power:** confirm that the light-bulb addon's `industrial_lamp` is electric. If it is only a redstone
+    lamp, merge it into `dndecor:industrial_lamp`.
+  - **create-core:**
+    - `bits_n_bobs:deepslate_tile_slab_recycling` is a Bits 'n' Bobs file in the `create` namespace that uses a
+      merged slab. Switch it off if you like.
+    - Things and Misc's magnifying glass is yours to judge.
+    - Steel doors, Create Mixed Casing and Create Encased's pipes and gearboxes are yours (done).
 - **create-core:** hide `create:copycat_step` and `create:copycat_panel` (FramedBlocks' panel and slab edge do it);
   test whether Create's wrench rotates framed blocks (then `framedblocks:framed_wrench` can go); Copycats+ and many
   decor recipes use the stonecutter, so whoever owns it decides whether the masonry table absorbs it.
@@ -146,3 +233,8 @@ configs, and Exile Core's furniture table against every kept furniture piece.
    Blazing tier of that one chain with the same yields as washing. Recommend cut.
 3. **Interiors chairs beside Handcrafted chairs.** Kept because they are Create seats that ride contraptions and
    trains. Option: hide them and leave Create's plain seats for contraptions. Applied: keep.
+4. **Create Deco's hinged metal doors against Create's sliding doors (wave 3).** Both do a door's job. Applied: the
+   andesite and brass doors merge into Create's (Create owns the job, and its doors work on contraptions and
+   trains). Zinc and industrial iron doors stay (no twin). Option: keep all of Create Deco's doors as a look.
+5. **Macaw's oak templates stay live (wave 3).** Every Compat needs them, so the hidden oak pieces stay craftable
+   blind until hook 7 lands. Option: un-hide Macaw's oak pieces only (one wood), which is worse for rule 1.

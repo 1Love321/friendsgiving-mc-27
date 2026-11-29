@@ -742,7 +742,31 @@
       "required": false
     },
     {
+      "id": "bits_n_bobs:chain_pulley",
+      "required": false
+    },
+    {
+      "id": "bits_n_bobs:chain_pulley_magnet",
+      "required": false
+    },
+    {
       "id": "bits_n_bobs:cyan_chair",
+      "required": false
+    },
+    {
+      "id": "bits_n_bobs:deepslate_tile_slab",
+      "required": false
+    },
+    {
+      "id": "bits_n_bobs:deepslate_tile_stairs",
+      "required": false
+    },
+    {
+      "id": "bits_n_bobs:deepslate_tile_wall",
+      "required": false
+    },
+    {
+      "id": "bits_n_bobs:deepslate_tiles",
       "required": false
     },
     {
@@ -751,6 +775,30 @@
     },
     {
       "id": "bits_n_bobs:green_chair",
+      "required": false
+    },
+    {
+      "id": "bits_n_bobs:industrial_iron_encased_cogwheel",
+      "required": false
+    },
+    {
+      "id": "bits_n_bobs:industrial_iron_encased_flanged_cogwheel",
+      "required": false
+    },
+    {
+      "id": "bits_n_bobs:industrial_iron_encased_large_cogwheel",
+      "required": false
+    },
+    {
+      "id": "bits_n_bobs:industrial_iron_encased_large_flanged_cogwheel",
+      "required": false
+    },
+    {
+      "id": "bits_n_bobs:industrial_iron_encased_piston_extension_pole",
+      "required": false
+    },
+    {
+      "id": "bits_n_bobs:industrial_iron_encased_shaft",
       "required": false
     },
     {
@@ -787,6 +835,34 @@
     },
     {
       "id": "bits_n_bobs:test_rope",
+      "required": false
+    },
+    {
+      "id": "bits_n_bobs:throttle_lever",
+      "required": false
+    },
+    {
+      "id": "bits_n_bobs:weathered_iron_encased_cogwheel",
+      "required": false
+    },
+    {
+      "id": "bits_n_bobs:weathered_iron_encased_flanged_cogwheel",
+      "required": false
+    },
+    {
+      "id": "bits_n_bobs:weathered_iron_encased_large_cogwheel",
+      "required": false
+    },
+    {
+      "id": "bits_n_bobs:weathered_iron_encased_large_flanged_cogwheel",
+      "required": false
+    },
+    {
+      "id": "bits_n_bobs:weathered_iron_encased_piston_extension_pole",
+      "required": false
+    },
+    {
+      "id": "bits_n_bobs:weathered_iron_encased_shaft",
       "required": false
     },
     {
@@ -4654,11 +4730,51 @@
       "required": false
     },
     {
+      "id": "chipped:andesite_bricks",
+      "required": false
+    },
+    {
+      "id": "chipped:andesite_pillar",
+      "required": false
+    },
+    {
+      "id": "chipped:calcite_bricks",
+      "required": false
+    },
+    {
+      "id": "chipped:calcite_pillar",
+      "required": false
+    },
+    {
       "id": "chipped:chipped_emerald_block",
       "required": false
     },
     {
       "id": "chipped:chisel",
+      "required": false
+    },
+    {
+      "id": "chipped:cobblestone_bricks",
+      "required": false
+    },
+    {
+      "id": "chipped:crying_obsidian",
+      "required": false
+    },
+    {
+      "id": "chipped:deepslate_pillar",
+      "required": false
+    },
+    {
+      "id": "chipped:diorite_bricks",
+      "required": false
+    },
+    {
+      "id": "chipped:diorite_pillar",
+      "required": false
+    },
+    {
+      "id": "chipped:dirt_bricks",
       "required": false
     },
     {
@@ -4670,11 +4786,35 @@
       "required": false
     },
     {
+      "id": "chipped:end_stone_bricks",
+      "required": false
+    },
+    {
       "id": "chipped:engraved_emerald_block",
       "required": false
     },
     {
+      "id": "chipped:granite_bricks",
+      "required": false
+    },
+    {
+      "id": "chipped:granite_pillar",
+      "required": false
+    },
+    {
       "id": "chipped:layered_emerald_block",
+      "required": false
+    },
+    {
+      "id": "chipped:mossy_cobblestone_bricks",
+      "required": false
+    },
+    {
+      "id": "chipped:mud_bricks",
+      "required": false
+    },
+    {
+      "id": "chipped:muddy_mangrove_roots",
       "required": false
     },
     {
@@ -4686,7 +4826,39 @@
       "required": false
     },
     {
+      "id": "chipped:netherrack_bricks",
+      "required": false
+    },
+    {
+      "id": "chipped:obsidian_bricks",
+      "required": false
+    },
+    {
       "id": "chipped:plated_emerald_block",
+      "required": false
+    },
+    {
+      "id": "chipped:polished_andesite",
+      "required": false
+    },
+    {
+      "id": "chipped:polished_basalt",
+      "required": false
+    },
+    {
+      "id": "chipped:polished_blackstone",
+      "required": false
+    },
+    {
+      "id": "chipped:polished_calcite",
+      "required": false
+    },
+    {
+      "id": "chipped:polished_deepslate",
+      "required": false
+    },
+    {
+      "id": "chipped:polished_diorite",
       "required": false
     },
     {
@@ -4694,7 +4866,35 @@
       "required": false
     },
     {
+      "id": "chipped:polished_end_stone",
+      "required": false
+    },
+    {
+      "id": "chipped:polished_granite",
+      "required": false
+    },
+    {
+      "id": "chipped:polished_obsidian",
+      "required": false
+    },
+    {
+      "id": "chipped:polished_tuff",
+      "required": false
+    },
+    {
+      "id": "chipped:prismarine_bricks",
+      "required": false
+    },
+    {
+      "id": "chipped:red_sandstone_bricks",
+      "required": false
+    },
+    {
       "id": "chipped:reinforced_emerald_block",
+      "required": false
+    },
+    {
+      "id": "chipped:sandstone_bricks",
       "required": false
     },
     {
@@ -4710,7 +4910,59 @@
       "required": false
     },
     {
+      "id": "chipped:small_andesite_bricks",
+      "required": false
+    },
+    {
+      "id": "chipped:small_basalt_bricks",
+      "required": false
+    },
+    {
+      "id": "chipped:small_blackstone_bricks",
+      "required": false
+    },
+    {
+      "id": "chipped:small_calcite_bricks",
+      "required": false
+    },
+    {
+      "id": "chipped:small_deepslate_bricks",
+      "required": false
+    },
+    {
+      "id": "chipped:small_diorite_bricks",
+      "required": false
+    },
+    {
+      "id": "chipped:small_granite_bricks",
+      "required": false
+    },
+    {
+      "id": "chipped:small_netherrack_bricks",
+      "required": false
+    },
+    {
+      "id": "chipped:small_packed_mud_bricks",
+      "required": false
+    },
+    {
+      "id": "chipped:small_stone_bricks",
+      "required": false
+    },
+    {
+      "id": "chipped:small_tuff_bricks",
+      "required": false
+    },
+    {
       "id": "chipped:stacked_emerald_block",
+      "required": false
+    },
+    {
+      "id": "chipped:tuff_bricks",
+      "required": false
+    },
+    {
+      "id": "chipped:tuff_pillar",
       "required": false
     },
     {
@@ -4927,6 +5179,10 @@
     },
     {
       "id": "complicated_bees:woven_mesh",
+      "required": false
+    },
+    {
+      "id": "copycats:copycat_base",
       "required": false
     },
     {
@@ -10138,11 +10394,31 @@
       "required": false
     },
     {
+      "id": "createdeco:andesite_bars",
+      "required": false
+    },
+    {
+      "id": "createdeco:andesite_door",
+      "required": false
+    },
+    {
+      "id": "createdeco:brass_bars",
+      "required": false
+    },
+    {
       "id": "createdeco:brass_coin",
       "required": false
     },
     {
       "id": "createdeco:brass_coinstack",
+      "required": false
+    },
+    {
+      "id": "createdeco:brass_door",
+      "required": false
+    },
+    {
+      "id": "createdeco:copper_bars",
       "required": false
     },
     {
@@ -10174,11 +10450,23 @@
       "required": false
     },
     {
+      "id": "createdeco:industrial_iron_window",
+      "required": false
+    },
+    {
+      "id": "createdeco:industrial_iron_window_pane",
+      "required": false
+    },
+    {
       "id": "createdeco:iron_coin",
       "required": false
     },
     {
       "id": "createdeco:iron_coinstack",
+      "required": false
+    },
+    {
+      "id": "createdeco:iron_ladder",
       "required": false
     },
     {
@@ -10190,11 +10478,19 @@
       "required": false
     },
     {
+      "id": "createdeco:netherite_nugget",
+      "required": false
+    },
+    {
       "id": "createdeco:zinc_coin",
       "required": false
     },
     {
       "id": "createdeco:zinc_coinstack",
+      "required": false
+    },
+    {
+      "id": "createdeco:zinc_sheet",
       "required": false
     },
     {
@@ -10746,6 +11042,14 @@
       "required": false
     },
     {
+      "id": "createframed:andesite_alloy_window",
+      "required": false
+    },
+    {
+      "id": "createframed:andesite_alloy_window_pane",
+      "required": false
+    },
+    {
       "id": "createframed:aqua_cardboard_block",
       "required": false
     },
@@ -10887,6 +11191,22 @@
     },
     {
       "id": "createframed:bound_verdant_cardboard_block",
+      "required": false
+    },
+    {
+      "id": "createframed:brass_window",
+      "required": false
+    },
+    {
+      "id": "createframed:brass_window_pane",
+      "required": false
+    },
+    {
+      "id": "createframed:copper_window",
+      "required": false
+    },
+    {
+      "id": "createframed:copper_window_pane",
       "required": false
     },
     {
@@ -11799,6 +12119,14 @@
     },
     {
       "id": "createframed:vertical_verdant_stained_framed_glass_pane",
+      "required": false
+    },
+    {
+      "id": "createframed:zinc_window",
+      "required": false
+    },
+    {
+      "id": "createframed:zinc_window_pane",
       "required": false
     },
     {
@@ -13750,6 +14078,14 @@
       "required": false
     },
     {
+      "id": "dndecor:andesite_catwalk",
+      "required": false
+    },
+    {
+      "id": "dndecor:andesite_sheet_metal",
+      "required": false
+    },
+    {
       "id": "dndecor:aqua_cogwheel",
       "required": false
     },
@@ -13810,6 +14146,10 @@
       "required": false
     },
     {
+      "id": "dndecor:basalt_pillar",
+      "required": false
+    },
+    {
       "id": "dndecor:beige_cogwheel",
       "required": false
     },
@@ -13867,6 +14207,26 @@
     },
     {
       "id": "dndecor:beige_velvet_block",
+      "required": false
+    },
+    {
+      "id": "dndecor:blackstone_pillar",
+      "required": false
+    },
+    {
+      "id": "dndecor:brass_catwalk",
+      "required": false
+    },
+    {
+      "id": "dndecor:brass_sheet_metal",
+      "required": false
+    },
+    {
+      "id": "dndecor:copper_catwalk",
+      "required": false
+    },
+    {
+      "id": "dndecor:copper_sheet_metal",
       "required": false
     },
     {
@@ -14110,6 +14470,22 @@
       "required": false
     },
     {
+      "id": "dndecor:industrial_catwalk",
+      "required": false
+    },
+    {
+      "id": "dndecor:industrial_sheet_metal",
+      "required": false
+    },
+    {
+      "id": "dndecor:iron_catwalk",
+      "required": false
+    },
+    {
+      "id": "dndecor:iron_sheet_metal",
+      "required": false
+    },
+    {
       "id": "dndecor:maroon_cogwheel",
       "required": false
     },
@@ -14290,6 +14666,10 @@
       "required": false
     },
     {
+      "id": "dndecor:netherrack_pillar",
+      "required": false
+    },
+    {
       "id": "dndecor:olive_cogwheel",
       "required": false
     },
@@ -14347,6 +14727,10 @@
     },
     {
       "id": "dndecor:olive_velvet_block",
+      "required": false
+    },
+    {
+      "id": "dndecor:packed_mud_pillar",
       "required": false
     },
     {
@@ -14534,6 +14918,10 @@
       "required": false
     },
     {
+      "id": "dndecor:stone_pillar",
+      "required": false
+    },
+    {
       "id": "dndecor:tan_cogwheel",
       "required": false
     },
@@ -14714,6 +15102,14 @@
       "required": false
     },
     {
+      "id": "dndecor:zinc_catwalk",
+      "required": false
+    },
+    {
+      "id": "dndecor:zinc_sheet_metal",
+      "required": false
+    },
+    {
       "id": "dndesires:blasting_sail",
       "required": false
     },
@@ -14742,11 +15138,19 @@
       "required": false
     },
     {
+      "id": "dndesires:cog_crank",
+      "required": false
+    },
+    {
       "id": "dndesires:creative_gear_motor",
       "required": false
     },
     {
       "id": "dndesires:diamond_shard",
+      "required": false
+    },
+    {
+      "id": "dndesires:fluid_hatch",
       "required": false
     },
     {
@@ -14767,6 +15171,10 @@
     },
     {
       "id": "dndesires:gatling_breaker/item",
+      "required": false
+    },
+    {
+      "id": "dndesires:gold_whisk",
       "required": false
     },
     {
@@ -14803,6 +15211,22 @@
     },
     {
       "id": "dndesires:lapis_lazuli_shard",
+      "required": false
+    },
+    {
+      "id": "dndesires:large_cog_crank",
+      "required": false
+    },
+    {
+      "id": "dndesires:multimeter",
+      "required": false
+    },
+    {
+      "id": "dndesires:omni_gearbox",
+      "required": false
+    },
+    {
+      "id": "dndesires:omni_speed_controller",
       "required": false
     },
     {
@@ -15575,6 +15999,70 @@
     },
     {
       "id": "immersive_portals:portal_wand",
+      "required": false
+    },
+    {
+      "id": "interiors:black_cushion",
+      "required": false
+    },
+    {
+      "id": "interiors:blue_cushion",
+      "required": false
+    },
+    {
+      "id": "interiors:brown_cushion",
+      "required": false
+    },
+    {
+      "id": "interiors:cyan_cushion",
+      "required": false
+    },
+    {
+      "id": "interiors:gray_cushion",
+      "required": false
+    },
+    {
+      "id": "interiors:green_cushion",
+      "required": false
+    },
+    {
+      "id": "interiors:light_blue_cushion",
+      "required": false
+    },
+    {
+      "id": "interiors:light_gray_cushion",
+      "required": false
+    },
+    {
+      "id": "interiors:lime_cushion",
+      "required": false
+    },
+    {
+      "id": "interiors:magenta_cushion",
+      "required": false
+    },
+    {
+      "id": "interiors:orange_cushion",
+      "required": false
+    },
+    {
+      "id": "interiors:pink_cushion",
+      "required": false
+    },
+    {
+      "id": "interiors:purple_cushion",
+      "required": false
+    },
+    {
+      "id": "interiors:red_cushion",
+      "required": false
+    },
+    {
+      "id": "interiors:white_cushion",
+      "required": false
+    },
+    {
+      "id": "interiors:yellow_cushion",
       "required": false
     },
     {

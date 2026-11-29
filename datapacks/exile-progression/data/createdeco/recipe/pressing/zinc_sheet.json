@@ -1,13 +1,7 @@
 {
-  "ingredients": [
+  "neoforge:conditions": [
     {
-      "tag": "c:ingots/zinc"
+      "type": "neoforge:false"
     }
-  ],
-  "results": [
-    {
-      "id": "createdeco:zinc_sheet"
-    }
-  ],
-  "type": "create:pressing"
+  ]
 }

@@ -225,8 +225,12 @@ row(m, "mcwfurnitures:cabinet_door", 1, "Crafting part for wardrobes, at the car
 row(m, "mcwfurnitures:cabinet_drawer", 1, "Crafting part for bookshelf drawers, at the carpentry bench", "keep",
     "exile:carpentry_bench", "construction", kind="item")
 n_rm = 0
+EC_TEMPLATES = []
 for rid, v in recipes(m).items():
     if any(x in hidden_mcw for x in result_ids(v)):
+        if re.match(r"mcwfurnitures:(stripped_)?oak_", rid):
+            EC_TEMPLATES.append(rid)  # Every Compat copies the oak recipe for every other wood: leave it whole
+            continue
         remove_recipe(rid)
         n_rm += 1
 print("mcw recipes removed", n_rm, "hidden ids", len(hidden_mcw))
@@ -503,6 +507,10 @@ row(m, "mechanic:everycomp_gaps", 0, "Wood sets Every Compat has no module for: 
 row(m, "mechanic:everycomp_drawers_recipe", 3, "Every Compat's generated Storage Drawers must use the Resonium recipe shape storage set for oak drawers", "hook",
     replaced_by="storage family's drawer recipes (#76, #88)", kind="mechanic",
     notes="Storage request: check in game whether EC copies the overridden oak recipe; if not, write per-wood recipes")
+row(m, "mechanic:everycomp_mcw_templates", 1, "Macaw's oak and stripped oak recipes for the hidden pieces stay whole: Every Compat copies them for every other wood (boot test: 43 errors when they were off)",
+    "config", kind="mechanic", mechanism="config",
+    notes="Wave 3 fix. The hidden pieces are not generated for other woods: everycomp-entries.toml entries.wood_type.mcwfurnitures and everycomp-hazardous.toml entryset.blacklist both list them. "
+    "The 42 oak recipes stay live, so the hidden oak pieces can still be crafted blind (not in EMI): Core hook to refuse hidden results (hook H7 in families/decor.md)")
 
 # ---------------------------------------------------------------------------------------------------------------
 # Create Deco
@@ -803,6 +811,233 @@ for fpath, obj in WRITES.items():
         for k in obj:
             if not k.startswith("#") and k not in allids:
                 raise SystemExit(f"{fpath}: unknown {k}")
+
+# ---------------------------------------------------------------------------------------------------------------
+# Wave 3: consolidation (docs/progression/WAVE3.md). One item per job; looks stay where they differ.
+W3 = collections.Counter()
+MERGE = {}   # loser id -> survivor (item id or #tag), for retargeting
+LOSERS = set()
+
+
+def w3(mod, item, change, rb, gate, notes="", kind="block", mechanism=""):
+    row(mod, item, "-" if change == "cut" else act_of(item), gate, change, kind=kind, replaced_by=rb,
+        notes=notes, mechanism=mechanism)
+    W3[change] += 1
+    LOSERS.add(item)
+    if change == "merge" or change == "hide":
+        MERGE[item] = rb
+
+
+# acts for merge/hide rows: take the act the earlier rows gave the id, so the survivor's act is unchanged
+def act_of(i):
+    a = "0"
+    for r_ in ROWS:
+        if (r_["item"] == i or fnmatch.fnmatchcase(i, r_["item"])) and r_["act"] != "-":
+            a = r_["act"]
+    return a
+
+
+# 1. Chipped exact copies: hidden, the original as replaced_by
+CHIP_HIDE = {
+    # vanilla (vanilla family's request: 13)
+    **{f"chipped:polished_{s}": f"minecraft:polished_{s}" for s in ("andesite", "basalt", "blackstone", "deepslate", "diorite", "granite", "tuff")},
+    "chipped:crying_obsidian": "minecraft:crying_obsidian", "chipped:end_stone_bricks": "minecraft:end_stone_bricks",
+    "chipped:mud_bricks": "minecraft:mud_bricks", "chipped:muddy_mangrove_roots": "minecraft:muddy_mangrove_roots",
+    "chipped:prismarine_bricks": "minecraft:prismarine_bricks", "chipped:tuff_bricks": "minecraft:tuff_bricks",
+    # Create's palette blocks (Quark's pillars merged into these too)
+    **{f"chipped:{s}_pillar": f"create:{s}_pillar" for s in ("andesite", "calcite", "deepslate", "diorite", "granite", "tuff")},
+    **{f"chipped:small_{s}_bricks": f"create:small_{s}_bricks" for s in ("andesite", "calcite", "deepslate", "diorite", "granite", "tuff")},
+    # Quark's full brick families (quark family's request: 11)
+    **{f"chipped:{s}_bricks": f"quark:{s}_bricks" for s in ("andesite", "calcite", "cobblestone", "diorite", "dirt", "granite",
+                                                           "mossy_cobblestone", "netherrack", "red_sandstone", "sandstone")},
+    "chipped:polished_calcite": "quark:polished_calcite",
+    # Cataclysm's (bosses' request: those have slabs, stairs and walls)
+    "chipped:obsidian_bricks": "cataclysm:obsidian_bricks", "chipped:polished_obsidian": "cataclysm:polished_obsidian",
+    "chipped:polished_end_stone": "cataclysm:polished_end_stone",
+    # Design n' Decor's small bricks (D&D has their slabs, stairs and walls)
+    **{f"chipped:small_{s}_bricks": f"dndecor:small_{s}_bricks" for s in ("basalt", "blackstone", "netherrack", "packed_mud", "stone")},
+}
+for i, rb in sorted(CHIP_HIDE.items()):
+    assert i in IDS["chipped"], i
+    w3("chipped", i, "hide", rb, "Not offered: an exact copy of " + rb,
+       notes="Wave 3: Chipped's copy of an existing block (same name, same look); taken out of its bench group; block drops give " + rb)
+# take them out of the bench groups (item and block tags)
+d = DATA["chipped"]
+for k, v in d["tags"].items():
+    if not k.startswith(("chipped:item/", "chipped:block/")):
+        continue
+    vals = [x for x in v if (x if isinstance(x, str) else x["id"]) not in CHIP_HIDE]
+    if len(vals) != len(v):
+        kind_, base = k.split(":", 1)[1].split("/", 1)
+        WRITES[f"{DP}/chipped/tags/{kind_}/{base}.json"] = {"replace": True, "values": vals}
+        W3["chipped tag"] += 1
+
+# 2. Design n' Decor
+DD = {}
+for s in ("andesite", "brass", "copper", "iron", "zinc"):
+    DD[f"dndecor:{s}_catwalk"] = f"createdeco:{s}_catwalk"
+    DD[f"dndecor:{s}_sheet_metal"] = f"createdeco:{s}_sheet_metal"
+DD["dndecor:industrial_catwalk"] = "createdeco:industrial_iron_catwalk"
+DD["dndecor:industrial_sheet_metal"] = "createdeco:industrial_iron_sheet_metal"
+for s in ("basalt", "blackstone", "netherrack", "packed_mud", "stone"):
+    DD[f"dndecor:{s}_pillar"] = f"chipped:{s}_pillar"
+for i, rb in sorted(DD.items()):
+    assert i in IDS["dndecor"] and (not rb.startswith("createdeco:") or rb in IDS["createdeco"]), (i, rb)
+    job = "catwalk" if "catwalk" in i else "sheet metal" if "sheet_metal" in i else "pillar"
+    w3("dndecor", i, "merge", rb, "Merged into " + rb,
+       notes=f"Wave 3: one {job} per metal or stone ({'Create Deco owns catwalks and sheet metal' if job != 'pillar' else 'Chipped owns stone variants; Cataclysm pillars merged there too'}); "
+       "recipes off; block drops give the survivor. Gold, netherite and dyed ones stay (no twin)")
+
+# 3. Create Deco
+CD = {f"createdeco:{s}_bars": f"create:{s}_bars" for s in ("andesite", "brass", "copper")}
+CD.update({f"createdeco:{s}_door": f"create:{s}_door" for s in ("andesite", "brass")})
+CD.update({"createdeco:industrial_iron_window": "create:industrial_iron_window",
+           "createdeco:industrial_iron_window_pane": "create:industrial_iron_window_pane",
+           "createdeco:netherite_nugget": "tconstruct:netherite_nugget",
+           "createdeco:zinc_sheet": "chemlib:zinc_plate",
+           "createdeco:iron_ladder": "twilightforest:iron_ladder"})
+SURV_TAG = {"createdeco:netherite_nugget": "#c:nuggets/netherite", "createdeco:zinc_sheet": "#c:plates/zinc"}
+for i, rb in sorted(CD.items()):
+    assert i in IDS["createdeco"], i
+    w3("createdeco", i, "merge", rb, "Merged into " + rb, kind="item" if "nugget" in i or "sheet" in i else "block",
+       notes="Wave 3: " + {"bars": "Create's own metal bars", "door": "Create's sliding door does the door's job (and works on contraptions)",
+                          "window": "Create's industrial iron window", "nugget": "Tinkers makes netherite (gear family's request)",
+                          "sheet": "c:plates/zinc survivor is ChemLib's plate (materials, create-power)",
+                          "ladder": "Twilight's iron ladder is the one iron ladder (Quark's merged there too)"}[
+                              next(k for k in ("bars", "door", "window", "nugget", "sheet", "ladder") if k in i)]
+       + "; recipes off; uses retargeted" + ("; locked doors now take Create's door" if "door" in i else "")
+       + ("; the overlay, zinc and industrial iron bars stay" if "bars" in i else ""))
+for i, t in SURV_TAG.items():
+    MERGE[i] = t
+
+# 4. Create: Framed windows into Create Deco's
+CF = {f"createframed:{s}_window{p}": f"createdeco:{s}_window{p}" for s in ("brass", "copper", "zinc") for p in ("", "_pane")}
+CF.update({"createframed:andesite_alloy_window": "createdeco:andesite_window",
+           "createframed:andesite_alloy_window_pane": "createdeco:andesite_window_pane"})
+for i, rb in sorted(CF.items()):
+    assert i in IDS["createframed"] and rb in IDS["createdeco"], (i, rb)
+    w3("createframed", i, "merge", rb, "Merged into " + rb,
+       notes="Wave 3: one metal window per metal; Create Deco has the full set (andesite, iron, brass, copper, zinc). Cardboard and rose quartz windows stay (no twin)")
+
+# 5. Create: Interiors cushions into Handcrafted's
+for c in COL.split("|"):
+    i = f"interiors:{c}_cushion"
+    if i in IDS["interiors"]:
+        w3("interiors", i, "merge", f"handcrafted:{c}_cushion", "Merged into Handcrafted's cushion", kind="block",
+           notes="Wave 3: Handcrafted owns furniture; Interiors' cushion is a plain seat pad with no recipe use; chairs stay (Create seats)")
+
+# 6. Bits 'n' Bobs
+BB = {}
+for metal in ("industrial_iron", "weathered_iron"):
+    for p in ("cogwheel", "large_cogwheel", "shaft"):
+        BB[f"bits_n_bobs:{metal}_encased_{p}"] = ("merge", f"createcasing:{metal}_encased_{p}",
+                                                   "Create Encased is the casing mod (create-core); bits_n_bobs-common.toml industrialIronEncasing/weatheredIronEncasing = false")
+    for p, alt in (("flanged_cogwheel", "brass_encased_flanged_cogwheel"), ("large_flanged_cogwheel", "brass_encased_large_flanged_cogwheel"),
+                   ("piston_extension_pole", "brass_encased_piston_extension_pole")):
+        BB[f"bits_n_bobs:{metal}_encased_{p}"] = ("cut", f"bits_n_bobs:{alt}",
+                                                   "Goes with the encasing flag; andesite and brass encased versions stay")
+for p in ("tiles", "tile_slab", "tile_stairs", "tile_wall"):
+    BB[f"bits_n_bobs:deepslate_{p}"] = ("merge", f"minecraft:deepslate_{p}",
+                                        "Vanilla's deepslate tile set (vanilla family's request); the tiles flag covers every stone, so recipes are off by data")
+BB["bits_n_bobs:throttle_lever"] = ("merge", "simulated:throttle_lever",
+                                    "Only sets a redstone level, as Simulated's does (vehicles' request)")
+BB["bits_n_bobs:chain_pulley"] = ("cut", "create:rope_pulley", "A rope pulley with chain: same job; bits_n_bobs-common.toml chainPulley = false")
+BB["bits_n_bobs:chain_pulley_magnet"] = ("cut", "create:rope_pulley", "Part of the chain pulley")
+for i, (ch, rb, why) in sorted(BB.items()):
+    assert i in IDS["bits_n_bobs"], i
+    w3("bits_n_bobs", i, ch, rb, ("Merged into " if ch == "merge" else "Cut: ") + rb, notes="Wave 3: " + why,
+       mechanism="config" if "flag" in why or "toml" in why else "")
+
+# 7. Design n' Desires
+DS = {"dndesires:cog_crank": ("cut", "gnkinetics:cog_crank", "G&N Kinetics' cog crank (create-core's request)"),
+      "dndesires:large_cog_crank": ("cut", "gnkinetics:large_cog_crank", "G&N Kinetics' large cog crank"),
+      "dndesires:fluid_hatch": ("cut", "create_dragons_plus:fluid_hatch", "Create: Dragons Plus' fluid hatch (create-core's request)"),
+      "dndesires:multimeter": ("cut", "create:goggles", "A second meter: goggles read speed and stress (as for Create Stats' multimeter)"),
+      "dndesires:omni_gearbox": ("cut", "create:gearbox", "Create's gearbox and vertical gearbox route rotation; no new verb"),
+      "dndesires:omni_speed_controller": ("cut", "create:rotation_speed_controller", "Create's speed controller sets speed; no new verb"),
+      "dndesires:gold_whisk": ("cut", "dndesires:gold_mixer", "Folded: a one-use step with no new verb; the golden mixer takes the gold plates and andesite alloy directly")}
+for i, (ch, rb, why) in DS.items():
+    assert i in IDS["dndesires"], i
+    w3("dndesires", i, ch, rb, "Cut: " + rb, notes="Wave 3: " + why, kind="item" if "whisk" in i else "block")
+put("dndesires", "recipe", "crafting/gold_mixer", {
+    "type": "minecraft:crafting_shaped", "category": "misc",
+    "key": {"A": {"item": "create:andesite_alloy"}, "P": {"item": "create:precision_mechanism"},
+            "B": {"item": "create:brass_casing"}, "G": {"tag": "c:plates/gold"}},
+    "pattern": ["APA", "GBG", "GGG"], "result": {"count": 1, "id": "dndesires:gold_mixer"}})
+row("dndesires", "recipe:dndesires:crafting/gold_mixer", 2, "Precision mechanism, brass casing, gold plates and andesite alloy",
+    "recipe", "exile:engineering_bench", "engineering", kind="recipe", notes="Wave 3: the golden whisk folded in (same inputs)")
+W3["fold"] += 1
+
+# 8. Copycats+: its base block repeats Create's
+w3("copycats", "copycats:copycat_base", "hide", "create:copycat_base", "Not offered: Create's copycat base",
+   notes="Wave 3: same name and job as create:copycat_base")
+
+# Recipes: off where they make a loser, retargeted where they use one
+def has_loser_result(v):
+    return any(x in LOSERS for x in result_ids(v))
+
+
+def retarget(o):
+    n = [0]
+
+    def walk(x, in_result=False):
+        if isinstance(x, dict):
+            if not in_result and set(x.keys()) <= {"item", "count"} and x.get("item") in MERGE:
+                s = MERGE[x["item"]]
+                n[0] += 1
+                y = {"tag": s[1:]} if s.startswith("#") else {"item": s}
+                if "count" in x:
+                    y["count"] = x["count"]
+                return y
+            return {k: walk(v, in_result or k in ("result", "results")) for k, v in x.items()}
+        if isinstance(x, list):
+            return [walk(v, in_result) for v in x]
+        return x
+    return walk(o), n[0]
+
+
+W3MODS = ("chipped", "dndecor", "createdeco", "createframed", "interiors", "bits_n_bobs", "dndesires", "copycats",
+          "handcrafted", "mcwfurnitures", "framedblocks", "createharmonics", "chiselsandbits")
+for mm in W3MODS:
+    for rid, v in recipes(mm).items():
+        ns, p = rid.split(":", 1)
+        if ns not in (mm, "minecraft") or (ns == "minecraft" and mm not in ("chipped", "createdeco")):
+            continue
+        fp = f"{DP}/{ns}/recipe/{p}.json"
+        cur = WRITES.get(fp, v)
+        if cur == FALSE:
+            continue
+        if rid == "dndesires:crafting/gold_mixer":
+            continue
+        if has_loser_result(v):
+            WRITES[fp] = FALSE
+            W3["recipe off"] += 1
+            continue
+        v2, k = retarget(cur)
+        if k:
+            WRITES[fp] = v2
+            W3["recipe retarget"] += 1
+remove_recipe("createdeco:netherite_ingot")  # nine nuggets to an ingot: Tinkers' own recipe does it
+W3["recipe off"] += 1
+row("createdeco", "recipe:createdeco:netherite_ingot", "-", "Removed: Tinkers' nugget-to-ingot recipe does it", "cut",
+    kind="recipe", replaced_by="tconstruct:netherite_nugget", notes="Wave 3, with the nugget merge")
+# block drops give the survivor
+for i, s in MERGE.items():
+    if s.startswith("#"):
+        continue
+    ns, p = i.split(":")
+    lt = DATA[ns].get("loot_tables", {}).get(f"{ns}:blocks/{p}")
+    if lt:
+        put(ns, "loot_table", f"blocks/{p}", {"type": "minecraft:block", "pools": [{"rolls": 1, "bonus_rolls": 0,
+            "entries": [{"type": "minecraft:item", "name": s}], "conditions": [{"condition": "minecraft:survives_explosion"}]}]})
+        W3["block drop"] += 1
+# no furniture row for a loser
+for fpath, obj in WRITES.items():
+    if fpath.startswith(FURN):
+        for k in list(obj):
+            if k in LOSERS:
+                del obj[k]
+print("wave 3:", dict(W3))
 
 # ---------------------------------------------------------------------------------------------------------------
 # Write everything

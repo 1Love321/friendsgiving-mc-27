@@ -223,19 +223,13 @@
     },
     {
       "id": "bits_n_bobs:chain_pulley",
-      "act": 1,
-      "change": "keep",
-      "skill": "engineering",
-      "level": 5,
-      "station": "exile:engineering_bench"
+      "act": -1,
+      "change": "cut"
     },
     {
       "id": "bits_n_bobs:chain_pulley_magnet",
-      "act": 1,
-      "change": "keep",
-      "skill": "engineering",
-      "level": 5,
-      "station": "exile:engineering_bench"
+      "act": -1,
+      "change": "cut"
     },
     {
       "id": "bits_n_bobs:chain_rope",
@@ -309,34 +303,22 @@
     {
       "id": "bits_n_bobs:deepslate_tile_slab",
       "act": 0,
-      "change": "keep",
-      "skill": "construction",
-      "level": 1,
-      "station": "exile:masonry_table"
+      "change": "merge"
     },
     {
       "id": "bits_n_bobs:deepslate_tile_stairs",
       "act": 0,
-      "change": "keep",
-      "skill": "construction",
-      "level": 1,
-      "station": "exile:masonry_table"
+      "change": "merge"
     },
     {
       "id": "bits_n_bobs:deepslate_tile_wall",
       "act": 0,
-      "change": "keep",
-      "skill": "construction",
-      "level": 1,
-      "station": "exile:masonry_table"
+      "change": "merge"
     },
     {
       "id": "bits_n_bobs:deepslate_tiles",
       "act": 0,
-      "change": "keep",
-      "skill": "construction",
-      "level": 1,
-      "station": "exile:masonry_table"
+      "change": "merge"
     },
     {
       "id": "bits_n_bobs:diorite_tile_slab",
@@ -535,50 +517,32 @@
     {
       "id": "bits_n_bobs:industrial_iron_encased_cogwheel",
       "act": 1,
-      "change": "gate",
-      "skill": "construction",
-      "level": 5,
-      "station": "exile:masonry_table"
+      "change": "merge"
     },
     {
       "id": "bits_n_bobs:industrial_iron_encased_flanged_cogwheel",
-      "act": 1,
-      "change": "gate",
-      "skill": "construction",
-      "level": 5,
-      "station": "exile:masonry_table"
+      "act": -1,
+      "change": "cut"
     },
     {
       "id": "bits_n_bobs:industrial_iron_encased_large_cogwheel",
       "act": 1,
-      "change": "gate",
-      "skill": "construction",
-      "level": 5,
-      "station": "exile:masonry_table"
+      "change": "merge"
     },
     {
       "id": "bits_n_bobs:industrial_iron_encased_large_flanged_cogwheel",
-      "act": 1,
-      "change": "gate",
-      "skill": "construction",
-      "level": 5,
-      "station": "exile:masonry_table"
+      "act": -1,
+      "change": "cut"
     },
     {
       "id": "bits_n_bobs:industrial_iron_encased_piston_extension_pole",
-      "act": 1,
-      "change": "gate",
-      "skill": "construction",
-      "level": 5,
-      "station": "exile:masonry_table"
+      "act": -1,
+      "change": "cut"
     },
     {
       "id": "bits_n_bobs:industrial_iron_encased_shaft",
       "act": 1,
-      "change": "gate",
-      "skill": "construction",
-      "level": 5,
-      "station": "exile:masonry_table"
+      "change": "merge"
     },
     {
       "id": "bits_n_bobs:industrial_truss",
@@ -948,10 +912,7 @@
     {
       "id": "bits_n_bobs:throttle_lever",
       "act": 1,
-      "change": "keep",
-      "skill": "engineering",
-      "level": 5,
-      "station": "exile:engineering_bench"
+      "change": "merge"
     },
     {
       "id": "bits_n_bobs:tuff_tile_slab",
@@ -1028,50 +989,32 @@
     {
       "id": "bits_n_bobs:weathered_iron_encased_cogwheel",
       "act": 1,
-      "change": "gate",
-      "skill": "construction",
-      "level": 5,
-      "station": "exile:masonry_table"
+      "change": "merge"
     },
     {
       "id": "bits_n_bobs:weathered_iron_encased_flanged_cogwheel",
-      "act": 1,
-      "change": "gate",
-      "skill": "construction",
-      "level": 5,
-      "station": "exile:masonry_table"
+      "act": -1,
+      "change": "cut"
     },
     {
       "id": "bits_n_bobs:weathered_iron_encased_large_cogwheel",
       "act": 1,
-      "change": "gate",
-      "skill": "construction",
-      "level": 5,
-      "station": "exile:masonry_table"
+      "change": "merge"
     },
     {
       "id": "bits_n_bobs:weathered_iron_encased_large_flanged_cogwheel",
-      "act": 1,
-      "change": "gate",
-      "skill": "construction",
-      "level": 5,
-      "station": "exile:masonry_table"
+      "act": -1,
+      "change": "cut"
     },
     {
       "id": "bits_n_bobs:weathered_iron_encased_piston_extension_pole",
-      "act": 1,
-      "change": "gate",
-      "skill": "construction",
-      "level": 5,
-      "station": "exile:masonry_table"
+      "act": -1,
+      "change": "cut"
     },
     {
       "id": "bits_n_bobs:weathered_iron_encased_shaft",
       "act": 1,
-      "change": "gate",
-      "skill": "construction",
-      "level": 5,
-      "station": "exile:masonry_table"
+      "change": "merge"
     },
     {
       "id": "bits_n_bobs:weathered_metal_bracket",
@@ -1496,10 +1439,7 @@
     {
       "id": "chipped:andesite_bricks",
       "act": 0,
-      "change": "keep",
-      "skill": "construction",
-      "level": 1,
-      "station": "chipped:carpenters_table"
+      "change": "hide"
     },
     {
       "id": "chipped:andesite_gravel",
@@ -1520,10 +1460,7 @@
     {
       "id": "chipped:andesite_pillar",
       "act": 0,
-      "change": "keep",
-      "skill": "construction",
-      "level": 1,
-      "station": "chipped:carpenters_table"
+      "change": "hide"
     },
     {
       "id": "chipped:andesite_pillar_top",
@@ -6248,10 +6185,7 @@
     {
       "id": "chipped:calcite_bricks",
       "act": 0,
-      "change": "keep",
-      "skill": "construction",
-      "level": 1,
-      "station": "chipped:carpenters_table"
+      "change": "hide"
     },
     {
       "id": "chipped:calcite_mini_tiles",
@@ -6264,10 +6198,7 @@
     {
       "id": "chipped:calcite_pillar",
       "act": 0,
-      "change": "keep",
-      "skill": "construction",
-      "level": 1,
-      "station": "chipped:carpenters_table"
+      "change": "hide"
     },
     {
       "id": "chipped:calcite_pillar_top",
@@ -8858,10 +8789,7 @@
     {
       "id": "chipped:cobblestone_bricks",
       "act": 0,
-      "change": "keep",
-      "skill": "construction",
-      "level": 1,
-      "station": "chipped:carpenters_table"
+      "change": "hide"
     },
     {
       "id": "chipped:cobblestone_mini_tiles",
@@ -12450,10 +12378,7 @@
     {
       "id": "chipped:crying_obsidian",
       "act": 4,
-      "change": "gate",
-      "skill": "construction",
-      "level": 22,
-      "station": "chipped:alchemy_bench"
+      "change": "hide"
     },
     {
       "id": "chipped:crying_obsidian_bricks",
@@ -15178,10 +15103,7 @@
     {
       "id": "chipped:deepslate_pillar",
       "act": 0,
-      "change": "keep",
-      "skill": "construction",
-      "level": 1,
-      "station": "chipped:carpenters_table"
+      "change": "hide"
     },
     {
       "id": "chipped:deepslate_pillar_top",
@@ -15562,10 +15484,7 @@
     {
       "id": "chipped:diorite_bricks",
       "act": 0,
-      "change": "keep",
-      "skill": "construction",
-      "level": 1,
-      "station": "chipped:carpenters_table"
+      "change": "hide"
     },
     {
       "id": "chipped:diorite_mini_tiles",
@@ -15578,10 +15497,7 @@
     {
       "id": "chipped:diorite_pillar",
       "act": 0,
-      "change": "keep",
-      "skill": "construction",
-      "level": 1,
-      "station": "chipped:carpenters_table"
+      "change": "hide"
     },
     {
       "id": "chipped:diorite_pillar_top",
@@ -15610,10 +15526,7 @@
     {
       "id": "chipped:dirt_bricks",
       "act": 0,
-      "change": "keep",
-      "skill": "construction",
-      "level": 1,
-      "station": "chipped:carpenters_table"
+      "change": "hide"
     },
     {
       "id": "chipped:dirt_mini_tiles",
@@ -17332,10 +17245,7 @@
     {
       "id": "chipped:end_stone_bricks",
       "act": 8,
-      "change": "gate",
-      "skill": "construction",
-      "level": 55,
-      "station": "chipped:mason_table"
+      "change": "hide"
     },
     {
       "id": "chipped:end_stone_mini_tiles",
@@ -21649,10 +21559,7 @@
     {
       "id": "chipped:granite_bricks",
       "act": 0,
-      "change": "keep",
-      "skill": "construction",
-      "level": 1,
-      "station": "chipped:carpenters_table"
+      "change": "hide"
     },
     {
       "id": "chipped:granite_mini_tiles",
@@ -21665,10 +21572,7 @@
     {
       "id": "chipped:granite_pillar",
       "act": 0,
-      "change": "keep",
-      "skill": "construction",
-      "level": 1,
-      "station": "chipped:carpenters_table"
+      "change": "hide"
     },
     {
       "id": "chipped:granite_pillar_top",
@@ -28822,10 +28726,7 @@
     {
       "id": "chipped:mossy_cobblestone_bricks",
       "act": 0,
-      "change": "keep",
-      "skill": "construction",
-      "level": 1,
-      "station": "chipped:carpenters_table"
+      "change": "hide"
     },
     {
       "id": "chipped:mossy_cobblestone_mini_tiles",
@@ -28910,10 +28811,7 @@
     {
       "id": "chipped:mud_bricks",
       "act": 0,
-      "change": "keep",
-      "skill": "construction",
-      "level": 1,
-      "station": "chipped:carpenters_table"
+      "change": "hide"
     },
     {
       "id": "chipped:mud_bricks_bricks",
@@ -28974,10 +28872,7 @@
     {
       "id": "chipped:muddy_mangrove_roots",
       "act": 0,
-      "change": "keep",
-      "skill": "construction",
-      "level": 1,
-      "station": "chipped:carpenters_table"
+      "change": "hide"
     },
     {
       "id": "chipped:multimeter",
@@ -29352,10 +29247,7 @@
     {
       "id": "chipped:netherrack_bricks",
       "act": 4,
-      "change": "gate",
-      "skill": "construction",
-      "level": 22,
-      "station": "chipped:mason_table"
+      "change": "hide"
     },
     {
       "id": "chipped:netherrack_mini_tiles",
@@ -29680,10 +29572,7 @@
     {
       "id": "chipped:obsidian_bricks",
       "act": 4,
-      "change": "gate",
-      "skill": "construction",
-      "level": 22,
-      "station": "chipped:mason_table"
+      "change": "hide"
     },
     {
       "id": "chipped:obsidian_mini_tiles",
@@ -33477,10 +33366,7 @@
     {
       "id": "chipped:polished_andesite",
       "act": 0,
-      "change": "keep",
-      "skill": "construction",
-      "level": 1,
-      "station": "chipped:carpenters_table"
+      "change": "hide"
     },
     {
       "id": "chipped:polished_bamboo_planks",
@@ -33493,10 +33379,7 @@
     {
       "id": "chipped:polished_basalt",
       "act": 4,
-      "change": "gate",
-      "skill": "construction",
-      "level": 22,
-      "station": "chipped:mason_table"
+      "change": "hide"
     },
     {
       "id": "chipped:polished_birch_planks",
@@ -33509,10 +33392,7 @@
     {
       "id": "chipped:polished_blackstone",
       "act": 4,
-      "change": "gate",
-      "skill": "construction",
-      "level": 22,
-      "station": "chipped:mason_table"
+      "change": "hide"
     },
     {
       "id": "chipped:polished_blue_ice",
@@ -33541,10 +33421,7 @@
     {
       "id": "chipped:polished_calcite",
       "act": 0,
-      "change": "keep",
-      "skill": "construction",
-      "level": 1,
-      "station": "chipped:carpenters_table"
+      "change": "hide"
     },
     {
       "id": "chipped:polished_cherry_planks",
@@ -33613,18 +33490,12 @@
     {
       "id": "chipped:polished_deepslate",
       "act": 0,
-      "change": "keep",
-      "skill": "construction",
-      "level": 1,
-      "station": "chipped:carpenters_table"
+      "change": "hide"
     },
     {
       "id": "chipped:polished_diorite",
       "act": 0,
-      "change": "keep",
-      "skill": "construction",
-      "level": 1,
-      "station": "chipped:carpenters_table"
+      "change": "hide"
     },
     {
       "id": "chipped:polished_dirt",
@@ -33650,10 +33521,7 @@
     {
       "id": "chipped:polished_end_stone",
       "act": 8,
-      "change": "gate",
-      "skill": "construction",
-      "level": 55,
-      "station": "chipped:mason_table"
+      "change": "hide"
     },
     {
       "id": "chipped:polished_gilded_blackstone",
@@ -33674,10 +33542,7 @@
     {
       "id": "chipped:polished_granite",
       "act": 0,
-      "change": "keep",
-      "skill": "construction",
-      "level": 1,
-      "station": "chipped:carpenters_table"
+      "change": "hide"
     },
     {
       "id": "chipped:polished_ice",
@@ -33802,10 +33667,7 @@
     {
       "id": "chipped:polished_obsidian",
       "act": 4,
-      "change": "gate",
-      "skill": "construction",
-      "level": 22,
-      "station": "chipped:mason_table"
+      "change": "hide"
     },
     {
       "id": "chipped:polished_packed_ice",
@@ -33954,10 +33816,7 @@
     {
       "id": "chipped:polished_tuff",
       "act": 0,
-      "change": "keep",
-      "skill": "construction",
-      "level": 1,
-      "station": "chipped:carpenters_table"
+      "change": "hide"
     },
     {
       "id": "chipped:polished_warped_planks",
@@ -34514,10 +34373,7 @@
     {
       "id": "chipped:prismarine_bricks",
       "act": 5,
-      "change": "gate",
-      "skill": "construction",
-      "level": 30,
-      "station": "chipped:mason_table"
+      "change": "hide"
     },
     {
       "id": "chipped:prismarine_mini_tiles",
@@ -35842,10 +35698,7 @@
     {
       "id": "chipped:red_sandstone_bricks",
       "act": 0,
-      "change": "keep",
-      "skill": "construction",
-      "level": 1,
-      "station": "chipped:carpenters_table"
+      "change": "hide"
     },
     {
       "id": "chipped:red_sandstone_mini_tiles",
@@ -38879,10 +38732,7 @@
     {
       "id": "chipped:sandstone_bricks",
       "act": 0,
-      "change": "keep",
-      "skill": "construction",
-      "level": 1,
-      "station": "chipped:carpenters_table"
+      "change": "hide"
     },
     {
       "id": "chipped:sandstone_mini_tiles",
@@ -40838,18 +40688,12 @@
     {
       "id": "chipped:small_andesite_bricks",
       "act": 0,
-      "change": "keep",
-      "skill": "construction",
-      "level": 1,
-      "station": "chipped:carpenters_table"
+      "change": "hide"
     },
     {
       "id": "chipped:small_basalt_bricks",
       "act": 4,
-      "change": "gate",
-      "skill": "construction",
-      "level": 22,
-      "station": "chipped:mason_table"
+      "change": "hide"
     },
     {
       "id": "chipped:small_black_stained_glass",
@@ -40878,10 +40722,7 @@
     {
       "id": "chipped:small_blackstone_bricks",
       "act": 4,
-      "change": "gate",
-      "skill": "construction",
-      "level": 22,
-      "station": "chipped:mason_table"
+      "change": "hide"
     },
     {
       "id": "chipped:small_blue_ice_bricks",
@@ -40958,10 +40799,7 @@
     {
       "id": "chipped:small_calcite_bricks",
       "act": 0,
-      "change": "keep",
-      "skill": "construction",
-      "level": 1,
-      "station": "chipped:carpenters_table"
+      "change": "hide"
     },
     {
       "id": "chipped:small_clay_bricks",
@@ -41038,10 +40876,7 @@
     {
       "id": "chipped:small_deepslate_bricks",
       "act": 0,
-      "change": "keep",
-      "skill": "construction",
-      "level": 1,
-      "station": "chipped:carpenters_table"
+      "change": "hide"
     },
     {
       "id": "chipped:small_diamond_leaded_glass",
@@ -41062,10 +40897,7 @@
     {
       "id": "chipped:small_diorite_bricks",
       "act": 0,
-      "change": "keep",
-      "skill": "construction",
-      "level": 1,
-      "station": "chipped:carpenters_table"
+      "change": "hide"
     },
     {
       "id": "chipped:small_dirt_bricks",
@@ -41102,10 +40934,7 @@
     {
       "id": "chipped:small_granite_bricks",
       "act": 0,
-      "change": "keep",
-      "skill": "construction",
-      "level": 1,
-      "station": "chipped:carpenters_table"
+      "change": "hide"
     },
     {
       "id": "chipped:small_gray_stained_glass",
@@ -41334,10 +41163,7 @@
     {
       "id": "chipped:small_netherrack_bricks",
       "act": 4,
-      "change": "gate",
-      "skill": "construction",
-      "level": 22,
-      "station": "chipped:mason_table"
+      "change": "hide"
     },
     {
       "id": "chipped:small_obsidian_bricks",
@@ -41382,10 +41208,7 @@
     {
       "id": "chipped:small_packed_mud_bricks",
       "act": 0,
-      "change": "keep",
-      "skill": "construction",
-      "level": 1,
-      "station": "chipped:carpenters_table"
+      "change": "hide"
     },
     {
       "id": "chipped:small_pink_stained_glass",
@@ -41566,10 +41389,7 @@
     {
       "id": "chipped:small_stone_bricks",
       "act": 0,
-      "change": "keep",
-      "skill": "construction",
-      "level": 1,
-      "station": "chipped:carpenters_table"
+      "change": "hide"
     },
     {
       "id": "chipped:small_terracotta_tiles",
@@ -41582,10 +41402,7 @@
     {
       "id": "chipped:small_tuff_bricks",
       "act": 0,
-      "change": "keep",
-      "skill": "construction",
-      "level": 1,
-      "station": "chipped:carpenters_table"
+      "change": "hide"
     },
     {
       "id": "chipped:small_white_stained_glass",
@@ -51995,10 +51812,7 @@
     {
       "id": "chipped:tuff_bricks",
       "act": 0,
-      "change": "keep",
-      "skill": "construction",
-      "level": 1,
-      "station": "chipped:carpenters_table"
+      "change": "hide"
     },
     {
       "id": "chipped:tuff_mini_tiles",
@@ -52011,10 +51825,7 @@
     {
       "id": "chipped:tuff_pillar",
       "act": 0,
-      "change": "keep",
-      "skill": "construction",
-      "level": 1,
-      "station": "chipped:carpenters_table"
+      "change": "hide"
     },
     {
       "id": "chipped:tuff_pillar_top",
@@ -57493,10 +57304,7 @@
     {
       "id": "copycats:copycat_base",
       "act": 1,
-      "change": "keep",
-      "skill": "engineering",
-      "level": 5,
-      "station": "exile:engineering_bench"
+      "change": "hide"
     },
     {
       "id": "copycats:copycat_beam",
@@ -58212,10 +58020,7 @@
     {
       "id": "createdeco:andesite_bars",
       "act": 0,
-      "change": "keep",
-      "skill": "construction",
-      "level": 1,
-      "station": "exile:masonry_table"
+      "change": "merge"
     },
     {
       "id": "createdeco:andesite_bars_overlay",
@@ -58252,10 +58057,7 @@
     {
       "id": "createdeco:andesite_door",
       "act": 0,
-      "change": "keep",
-      "skill": "construction",
-      "level": 1,
-      "station": "exile:masonry_table"
+      "change": "merge"
     },
     {
       "id": "createdeco:andesite_hull",
@@ -58444,10 +58246,7 @@
     {
       "id": "createdeco:brass_bars",
       "act": 1,
-      "change": "gate",
-      "skill": "construction",
-      "level": 5,
-      "station": "exile:masonry_table"
+      "change": "merge"
     },
     {
       "id": "createdeco:brass_bars_overlay",
@@ -58494,10 +58293,7 @@
     {
       "id": "createdeco:brass_door",
       "act": 1,
-      "change": "gate",
-      "skill": "construction",
-      "level": 5,
-      "station": "exile:masonry_table"
+      "change": "merge"
     },
     {
       "id": "createdeco:brass_hull",
@@ -58582,10 +58378,7 @@
     {
       "id": "createdeco:copper_bars",
       "act": 0,
-      "change": "keep",
-      "skill": "construction",
-      "level": 1,
-      "station": "exile:masonry_table"
+      "change": "merge"
     },
     {
       "id": "createdeco:copper_bars_overlay",
@@ -59665,18 +59458,12 @@
     {
       "id": "createdeco:industrial_iron_window",
       "act": 1,
-      "change": "gate",
-      "skill": "construction",
-      "level": 5,
-      "station": "exile:masonry_table"
+      "change": "merge"
     },
     {
       "id": "createdeco:industrial_iron_window_pane",
       "act": 1,
-      "change": "gate",
-      "skill": "construction",
-      "level": 5,
-      "station": "exile:masonry_table"
+      "change": "merge"
     },
     {
       "id": "createdeco:iron_bars_overlay",
@@ -59731,10 +59518,7 @@
     {
       "id": "createdeco:iron_ladder",
       "act": 1,
-      "change": "gate",
-      "skill": "construction",
-      "level": 5,
-      "station": "exile:masonry_table"
+      "change": "merge"
     },
     {
       "id": "createdeco:iron_mesh_fence",
@@ -60413,7 +60197,7 @@
     {
       "id": "createdeco:netherite_nugget",
       "act": 5,
-      "change": "keep"
+      "change": "merge"
     },
     {
       "id": "createdeco:orange_placard",
@@ -61332,10 +61116,7 @@
     {
       "id": "createdeco:zinc_sheet",
       "act": 1,
-      "change": "keep",
-      "skill": "engineering",
-      "level": 5,
-      "station": "create:mechanical_press"
+      "change": "merge"
     },
     {
       "id": "createdeco:zinc_sheet_metal",
@@ -61438,18 +61219,12 @@
     {
       "id": "createframed:andesite_alloy_window",
       "act": 0,
-      "change": "gate",
-      "skill": "construction",
-      "level": 1,
-      "station": "exile:masonry_table"
+      "change": "merge"
     },
     {
       "id": "createframed:andesite_alloy_window_pane",
       "act": 0,
-      "change": "gate",
-      "skill": "construction",
-      "level": 1,
-      "station": "exile:masonry_table"
+      "change": "merge"
     },
     {
       "id": "createframed:aqua_cardboard_block",
@@ -61930,18 +61705,12 @@
     {
       "id": "createframed:brass_window",
       "act": 1,
-      "change": "gate",
-      "skill": "construction",
-      "level": 5,
-      "station": "exile:masonry_table"
+      "change": "merge"
     },
     {
       "id": "createframed:brass_window_pane",
       "act": 1,
-      "change": "gate",
-      "skill": "construction",
-      "level": 5,
-      "station": "exile:masonry_table"
+      "change": "merge"
     },
     {
       "id": "createframed:brown_cardboard_block",
@@ -62042,18 +61811,12 @@
     {
       "id": "createframed:copper_window",
       "act": 0,
-      "change": "gate",
-      "skill": "construction",
-      "level": 1,
-      "station": "exile:masonry_table"
+      "change": "merge"
     },
     {
       "id": "createframed:copper_window_pane",
       "act": 0,
-      "change": "gate",
-      "skill": "construction",
-      "level": 1,
-      "station": "exile:masonry_table"
+      "change": "merge"
     },
     {
       "id": "createframed:coral_cardboard_block",
@@ -65022,18 +64785,12 @@
     {
       "id": "createframed:zinc_window",
       "act": 1,
-      "change": "gate",
-      "skill": "construction",
-      "level": 5,
-      "station": "exile:masonry_table"
+      "change": "merge"
     },
     {
       "id": "createframed:zinc_window_pane",
       "act": 1,
-      "change": "gate",
-      "skill": "construction",
-      "level": 5,
-      "station": "exile:masonry_table"
+      "change": "merge"
     },
     {
       "id": "createharmonics:andesite_jukebox",
@@ -65242,10 +64999,7 @@
     {
       "id": "dndecor:andesite_catwalk",
       "act": 0,
-      "change": "keep",
-      "skill": "construction",
-      "level": 1,
-      "station": "exile:masonry_table"
+      "change": "merge"
     },
     {
       "id": "dndecor:andesite_cross_bolt",
@@ -65306,10 +65060,7 @@
     {
       "id": "dndecor:andesite_sheet_metal",
       "act": 0,
-      "change": "keep",
-      "skill": "construction",
-      "level": 1,
-      "station": "exile:masonry_table"
+      "change": "merge"
     },
     {
       "id": "dndecor:aqua_cogwheel",
@@ -65421,10 +65172,7 @@
     {
       "id": "dndecor:basalt_pillar",
       "act": 4,
-      "change": "gate",
-      "skill": "construction",
-      "level": 22,
-      "station": "exile:masonry_table"
+      "change": "merge"
     },
     {
       "id": "dndecor:beam",
@@ -65664,10 +65412,7 @@
     {
       "id": "dndecor:blackstone_pillar",
       "act": 4,
-      "change": "gate",
-      "skill": "construction",
-      "level": 22,
-      "station": "exile:masonry_table"
+      "change": "merge"
     },
     {
       "id": "dndecor:blue_cogwheel",
@@ -65808,10 +65553,7 @@
     {
       "id": "dndecor:brass_catwalk",
       "act": 1,
-      "change": "gate",
-      "skill": "construction",
-      "level": 5,
-      "station": "exile:masonry_table"
+      "change": "merge"
     },
     {
       "id": "dndecor:brass_cross_bolt",
@@ -65872,10 +65614,7 @@
     {
       "id": "dndecor:brass_sheet_metal",
       "act": 1,
-      "change": "gate",
-      "skill": "construction",
-      "level": 5,
-      "station": "exile:masonry_table"
+      "change": "merge"
     },
     {
       "id": "dndecor:breaker_switch",
@@ -66048,10 +65787,7 @@
     {
       "id": "dndecor:copper_catwalk",
       "act": 0,
-      "change": "keep",
-      "skill": "construction",
-      "level": 1,
-      "station": "exile:masonry_table"
+      "change": "merge"
     },
     {
       "id": "dndecor:copper_cross_bolt",
@@ -66112,10 +65848,7 @@
     {
       "id": "dndecor:copper_sheet_metal",
       "act": 0,
-      "change": "keep",
-      "skill": "construction",
-      "level": 1,
-      "station": "exile:masonry_table"
+      "change": "merge"
     },
     {
       "id": "dndecor:coral_cogwheel",
@@ -67676,10 +67409,7 @@
     {
       "id": "dndecor:industrial_catwalk",
       "act": 1,
-      "change": "keep",
-      "skill": "construction",
-      "level": 5,
-      "station": "exile:masonry_table"
+      "change": "merge"
     },
     {
       "id": "dndecor:industrial_cogwheel",
@@ -67756,10 +67486,7 @@
     {
       "id": "dndecor:industrial_sheet_metal",
       "act": 1,
-      "change": "keep",
-      "skill": "construction",
-      "level": 5,
-      "station": "exile:masonry_table"
+      "change": "merge"
     },
     {
       "id": "dndecor:iron_boiler",
@@ -67772,10 +67499,7 @@
     {
       "id": "dndecor:iron_catwalk",
       "act": 1,
-      "change": "gate",
-      "skill": "construction",
-      "level": 5,
-      "station": "exile:masonry_table"
+      "change": "merge"
     },
     {
       "id": "dndecor:iron_cross_bolt",
@@ -67836,10 +67560,7 @@
     {
       "id": "dndecor:iron_sheet_metal",
       "act": 1,
-      "change": "gate",
-      "skill": "construction",
-      "level": 5,
-      "station": "exile:masonry_table"
+      "change": "merge"
     },
     {
       "id": "dndecor:large_andesite_chain",
@@ -68837,10 +68558,7 @@
     {
       "id": "dndecor:netherrack_pillar",
       "act": 4,
-      "change": "gate",
-      "skill": "construction",
-      "level": 22,
-      "station": "exile:masonry_table"
+      "change": "merge"
     },
     {
       "id": "dndecor:ochrum_crushing_wheel",
@@ -69104,10 +68822,7 @@
     {
       "id": "dndecor:packed_mud_pillar",
       "act": 0,
-      "change": "keep",
-      "skill": "construction",
-      "level": 1,
-      "station": "exile:masonry_table"
+      "change": "merge"
     },
     {
       "id": "dndecor:pink_cogwheel",
@@ -70478,10 +70193,7 @@
     {
       "id": "dndecor:stone_pillar",
       "act": 0,
-      "change": "keep",
-      "skill": "construction",
-      "level": 1,
-      "station": "exile:masonry_table"
+      "change": "merge"
     },
     {
       "id": "dndecor:tan_cogwheel",
@@ -71079,10 +70791,7 @@
     {
       "id": "dndecor:zinc_catwalk",
       "act": 1,
-      "change": "gate",
-      "skill": "construction",
-      "level": 5,
-      "station": "exile:masonry_table"
+      "change": "merge"
     },
     {
       "id": "dndecor:zinc_checker_tiles",
@@ -71151,10 +70860,7 @@
     {
       "id": "dndecor:zinc_sheet_metal",
       "act": 1,
-      "change": "gate",
-      "skill": "construction",
-      "level": 5,
-      "station": "exile:masonry_table"
+      "change": "merge"
     },
     {
       "id": "dndesires:asphalt",
@@ -71289,11 +70995,8 @@
     },
     {
       "id": "dndesires:cog_crank",
-      "act": 0,
-      "change": "keep",
-      "skill": "engineering",
-      "level": 1,
-      "station": "exile:engineering_bench"
+      "act": -1,
+      "change": "cut"
     },
     {
       "id": "dndesires:creative_gear_motor",
@@ -71403,11 +71106,8 @@
     },
     {
       "id": "dndesires:fluid_hatch",
-      "act": 0,
-      "change": "keep",
-      "skill": "engineering",
-      "level": 1,
-      "station": "exile:engineering_bench"
+      "act": -1,
+      "change": "cut"
     },
     {
       "id": "dndesires:freezing_sail",
@@ -71468,11 +71168,8 @@
     },
     {
       "id": "dndesires:gold_whisk",
-      "act": 2,
-      "change": "gate",
-      "skill": "engineering",
-      "level": 10,
-      "station": "exile:engineering_bench"
+      "act": -1,
+      "change": "cut"
     },
     {
       "id": "dndesires:gray_asphalt",
@@ -71585,11 +71282,8 @@
     },
     {
       "id": "dndesires:large_cog_crank",
-      "act": 0,
-      "change": "keep",
-      "skill": "engineering",
-      "level": 1,
-      "station": "exile:engineering_bench"
+      "act": -1,
+      "change": "cut"
     },
     {
       "id": "dndesires:layered_breccia",
@@ -71665,27 +71359,18 @@
     },
     {
       "id": "dndesires:multimeter",
-      "act": 1,
-      "change": "gate",
-      "skill": "engineering",
-      "level": 5,
-      "station": "exile:engineering_bench"
+      "act": -1,
+      "change": "cut"
     },
     {
       "id": "dndesires:omni_gearbox",
-      "act": 1,
-      "change": "gate",
-      "skill": "engineering",
-      "level": 5,
-      "station": "exile:engineering_bench"
+      "act": -1,
+      "change": "cut"
     },
     {
       "id": "dndesires:omni_speed_controller",
-      "act": 2,
-      "change": "gate",
-      "skill": "engineering",
-      "level": 10,
-      "station": "exile:engineering_bench"
+      "act": -1,
+      "change": "cut"
     },
     {
       "id": "dndesires:orange_asphalt",
@@ -76266,10 +75951,7 @@
     {
       "id": "interiors:black_cushion",
       "act": 0,
-      "change": "keep",
-      "skill": "tailoring",
-      "level": 1,
-      "station": "exile:loom"
+      "change": "merge"
     },
     {
       "id": "interiors:black_floor_chair",
@@ -76290,10 +75972,7 @@
     {
       "id": "interiors:blue_cushion",
       "act": 0,
-      "change": "keep",
-      "skill": "tailoring",
-      "level": 1,
-      "station": "exile:loom"
+      "change": "merge"
     },
     {
       "id": "interiors:blue_floor_chair",
@@ -76314,10 +75993,7 @@
     {
       "id": "interiors:brown_cushion",
       "act": 0,
-      "change": "keep",
-      "skill": "tailoring",
-      "level": 1,
-      "station": "exile:loom"
+      "change": "merge"
     },
     {
       "id": "interiors:brown_floor_chair",
@@ -76338,10 +76014,7 @@
     {
       "id": "interiors:cyan_cushion",
       "act": 0,
-      "change": "keep",
-      "skill": "tailoring",
-      "level": 1,
-      "station": "exile:loom"
+      "change": "merge"
     },
     {
       "id": "interiors:cyan_floor_chair",
@@ -76362,10 +76035,7 @@
     {
       "id": "interiors:gray_cushion",
       "act": 0,
-      "change": "keep",
-      "skill": "tailoring",
-      "level": 1,
-      "station": "exile:loom"
+      "change": "merge"
     },
     {
       "id": "interiors:gray_floor_chair",
@@ -76386,10 +76056,7 @@
     {
       "id": "interiors:green_cushion",
       "act": 0,
-      "change": "keep",
-      "skill": "tailoring",
-      "level": 1,
-      "station": "exile:loom"
+      "change": "merge"
     },
     {
       "id": "interiors:green_floor_chair",
@@ -76434,10 +76101,7 @@
     {
       "id": "interiors:light_blue_cushion",
       "act": 0,
-      "change": "keep",
-      "skill": "tailoring",
-      "level": 1,
-      "station": "exile:loom"
+      "change": "merge"
     },
     {
       "id": "interiors:light_blue_floor_chair",
@@ -76458,10 +76122,7 @@
     {
       "id": "interiors:light_gray_cushion",
       "act": 0,
-      "change": "keep",
-      "skill": "tailoring",
-      "level": 1,
-      "station": "exile:loom"
+      "change": "merge"
     },
     {
       "id": "interiors:light_gray_floor_chair",
@@ -76482,10 +76143,7 @@
     {
       "id": "interiors:lime_cushion",
       "act": 0,
-      "change": "keep",
-      "skill": "tailoring",
-      "level": 1,
-      "station": "exile:loom"
+      "change": "merge"
     },
     {
       "id": "interiors:lime_floor_chair",
@@ -76506,10 +76164,7 @@
     {
       "id": "interiors:magenta_cushion",
       "act": 0,
-      "change": "keep",
-      "skill": "tailoring",
-      "level": 1,
-      "station": "exile:loom"
+      "change": "merge"
     },
     {
       "id": "interiors:magenta_floor_chair",
@@ -76530,10 +76185,7 @@
     {
       "id": "interiors:orange_cushion",
       "act": 0,
-      "change": "keep",
-      "skill": "tailoring",
-      "level": 1,
-      "station": "exile:loom"
+      "change": "merge"
     },
     {
       "id": "interiors:orange_floor_chair",
@@ -76554,10 +76206,7 @@
     {
       "id": "interiors:pink_cushion",
       "act": 0,
-      "change": "keep",
-      "skill": "tailoring",
-      "level": 1,
-      "station": "exile:loom"
+      "change": "merge"
     },
     {
       "id": "interiors:pink_floor_chair",
@@ -76578,10 +76227,7 @@
     {
       "id": "interiors:purple_cushion",
       "act": 0,
-      "change": "keep",
-      "skill": "tailoring",
-      "level": 1,
-      "station": "exile:loom"
+      "change": "merge"
     },
     {
       "id": "interiors:purple_floor_chair",
@@ -76602,10 +76248,7 @@
     {
       "id": "interiors:red_cushion",
       "act": 0,
-      "change": "keep",
-      "skill": "tailoring",
-      "level": 1,
-      "station": "exile:loom"
+      "change": "merge"
     },
     {
       "id": "interiors:red_floor_chair",
@@ -76642,10 +76285,7 @@
     {
       "id": "interiors:white_cushion",
       "act": 0,
-      "change": "keep",
-      "skill": "tailoring",
-      "level": 1,
-      "station": "exile:loom"
+      "change": "merge"
     },
     {
       "id": "interiors:white_floor_chair",
@@ -76666,10 +76306,7 @@
     {
       "id": "interiors:yellow_cushion",
       "act": 0,
-      "change": "keep",
-      "skill": "tailoring",
-      "level": 1,
-      "station": "exile:loom"
+      "change": "merge"
     },
     {
       "id": "interiors:yellow_floor_chair",

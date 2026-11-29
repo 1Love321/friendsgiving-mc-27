@@ -17,8 +17,8 @@
   ],
   "neoforge:conditions": [
     {
-      "modid": "biomesoplenty",
-      "type": "neoforge:mod_loaded"
+      "type": "neoforge:mod_loaded",
+      "modid": "biomesoplenty"
     }
   ],
   "results": [

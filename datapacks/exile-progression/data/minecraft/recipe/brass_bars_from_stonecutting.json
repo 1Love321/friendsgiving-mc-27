@@ -1,10 +1,7 @@
 {
-  "ingredient": {
-    "tag": "c:ingots/brass"
-  },
-  "result": {
-    "count": 4,
-    "id": "createdeco:brass_bars"
-  },
-  "type": "minecraft:stonecutting"
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:false"
+    }
+  ]
 }
