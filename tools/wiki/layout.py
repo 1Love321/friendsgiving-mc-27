@@ -159,7 +159,7 @@ def progression_table(site: Site, start_only: bool) -> str:
         n = sum(1 for q in site.pages if q.get("a") == a["a"] and q["k"] != "act")
         rows.append(f'<tr><td>{site.link(a["s"], a["t"])}</td><td>{site.fix_links(get("Gate"))}</td><td>{site.fix_links(get("Tech that opens"))}</td>'
                     f'<td>{site.fix_links(get("World that opens"))}</td><td class="num">{get("Level band")}</td><td class="num">{n}</td></tr>')
-    return ('<p>The pack is played in twelve acts. Each ends with a boss whose core the next act\'s tech needs. Open an act to see every page placed in it.</p>'
+    return ('<p>The pack is played in eleven acts. Each ends with a boss whose core the next act\'s tech needs. Open an act to see every page placed in it.</p>'
             '<div class="tw"><table class="wt"><thead><tr><th>Act</th><th>Gate</th><th>Tech that opens</th><th>World that opens</th><th class="num">Levels</th>'
             f'<th class="num">Pages</th></tr></thead><tbody>{"".join(rows)}</tbody></table></div>')
 
