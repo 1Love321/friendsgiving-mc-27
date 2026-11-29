@@ -62,7 +62,7 @@ def rim_top():
 def inner():
     """Glazed, smoke-darkened inside (also the toilet bowl): dark clay with two glints of glaze."""
     c = Canvas("fired_clay", 1)
-    c.idx[:] = clumps(1150, [0, 1, 2], [2, 4, 1], grain=2)
+    c.idx[:] = clumps(1150, [0, 1, 2], [2, 3, 1.5], grain=2)
     c.idx[4, 3:5], c.idx[10, 9:12] = 3, 3
     return c.render(RAMPS)
 

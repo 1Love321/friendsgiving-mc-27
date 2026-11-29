@@ -54,18 +54,18 @@ LOG_STAGES: dict[str, Spec] = {
         "bed": ([("ink", 1)] + lv("ash", 1, 2, 3, 4), [1, 2, 3, 3, 2]),
         "gap": (lv("ink", 0), [1]),
     },
-    # doused: soaked dark bark with a cold sheen, the bed a sludge of wet ash
+    # doused: soaked dark bark with a cold sheen, the bed stones dark and wet
     "campfire_log_wet": {
         "bark": ([("ink", 1)] + lv("wood", 0, 1, 2) + [("glass", 1)], [2, 3, 3, 2, 0.6]),
         "end": (lv("wood", 0, 1, 2, 3), [1, 2, 2, 1]),
-        "bed": ([("ink", 2)] + lv("stone", 0, 1, 2) + [("glass", 1)], [1, 3, 3, 2, 0.5]),
+        "bed": (lv("stone", 0, 1, 2), [3, 4, 2]),
         "gap": (lv("ink", 0), [1]),
     },
     # bark that has burned a while (the low and dying fires' outer logs)
     "campfire_log_scorched": {
         "bark": ([("ink", 2)] + lv("wood", 0, 1, 2, 3, 4), [1, 2, 3, 3, 2, 1]),
         "end": (lv("wood", 2, 3, 4, 5), [1, 2, 2, 1]),
-        "bed": (lv("stone", 0, 1, 2, 3, 4), [1, 3, 3, 2, 1]),
+        "bed": (lv("stone", 1, 2, 3), [3, 4, 2]),
         "gap": (lv("ink", 0), [1]),
     },
 }

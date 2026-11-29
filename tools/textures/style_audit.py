@@ -83,6 +83,8 @@ def judge(r: Report, kind: str) -> Report:
         r.flags.append(f"{r.colours} colours")
     if r.sat > MAX_SAT:
         r.flags.append(f"sat {r.sat:.2f}")
+    if kind == "overlay":
+        return r
     if r.dither > DITHER_SHARE:
         r.flags.append(f"dither {r.dither:.2f}")
     if kind == "item" and r.light < -0.06:
@@ -94,8 +96,15 @@ def judge(r: Report, kind: str) -> Report:
     return r
 
 
+OVERLAY_HINTS = ("modifiers", "overlay", "_liquid", "empty_slot_", "empty_armor_slot_")
+
+
 def kind_of(path: Path) -> str:
+    """block, item, gui, entity... or overlay: a partial layer drawn over another sprite (Tinkers modifier marks,
+    potion liquids, engraved slot icons), judged only on colour, since its edges are not a silhouette."""
     parts = path.parts
+    if any(h in part for part in parts[-3:] for h in OVERLAY_HINTS):
+        return "overlay"
     if "textures" in parts:
         sub = parts[parts.index("textures") + 1]
         return {"block": "block", "item": "item"}.get(sub, sub)

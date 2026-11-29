@@ -255,6 +255,13 @@ def raw_block(mat: str, seed: int, count: int, round_: float = 1.0, glints: int 
     return c
 
 
+def tone(c: Canvas, lut: list[int]) -> Canvas:
+    """Re-step a drawing's shades through `lut` (old index -> new): drops a material a shade and squeezes its
+    contrast without redrawing it."""
+    c.idx = np.asarray(lut)[np.clip(c.idx, 0, len(lut) - 1)]
+    return c
+
+
 def heaped(mat: str, seed: int, ridges: int, lit: int = 5) -> Canvas:
     """Heaped grain: fine clumps with dune crests (light) over their shadows (dark), and a few bright grains."""
     c = Canvas(mat, 3)
@@ -336,13 +343,12 @@ def fluxite_block() -> Canvas:
 
 # ---------------------------------------------------------------- ores and resource nodes
 
-HABITS: dict[str, list[list[str]]] = {  # the pieces a cluster is built from, by mineral habit
-    "nugget": [[".#.", "###", "##."], ["##", "##"], [".##", "###"], ["##.", "###", ".#."]],
-    "flake": [["..#", ".##", "##."], ["##.", ".##"], [".##", "##."], ["#..", "##.", ".##"]],
-    "shard": [[".#", "##", "##", "#."], ["#.", "##", "##"], [".#", "##", ".#"], ["#", "#"]],
-    "grain": [["#"], ["##"], ["#", "#"], [".#", "#."]],
+HABITS: dict[str, list[list[str]]] = {  # compact cluster shapes (5-8 px over 3-4 px), by mineral habit
+    "nugget": [[".##.", "####", ".##."], [".##", "###", "##."], ["##.", "###", ".##"], [".#.", "###", "##."]],
+    "flake": [[".###", "###."], ["###.", ".###"], ["##.", "###", "..#"], [".##", "###", "#.."]],
+    "shard": [[".#", "##", "##", "#."], ["#.", "##", "##", ".#"], [".#", "##", "##", "##"], ["#.", "##", "##"]],
+    "grain": [[".#.", "###"], ["##.", ".##"], ["#.", "##", ".#"], ["##", "##"]],
 }
-PIECES = {"nugget": (2, 3), "flake": (2, 3), "shard": (2, 3), "grain": (3, 5)}
 
 
 def _piece(art: list[str]) -> Mask:
@@ -354,47 +360,49 @@ def _piece(art: list[str]) -> Mask:
 
 
 def cluster_mask(seed: int, habit: str, count: int) -> list[Mask]:
-    """Non-touching clusters, each a few pieces of one habit scattered over about 5x5 px, placed by a fixed seed
-    (wrapping, so ores tile)."""
+    """`count` compact clusters of one habit, each clear of the others and of their lips by a pixel, placed by a
+    fixed seed (wrapping, so ores tile)."""
     r = rng(seed)
     taken = np.zeros((N, N), bool)
     out: list[Mask] = []
     tries = 0
-    lo, hi = PIECES[habit]
-    while len(out) < count and tries < 600:
+    while len(out) < count and tries < 2000:
         tries += 1
-        m = np.zeros((N, N), bool)
-        for _ in range(int(r.integers(lo, hi + 1))):
-            art = HABITS[habit][int(r.integers(0, len(HABITS[habit])))]
-            m |= roll(_piece(art), int(r.integers(0, 4)), int(r.integers(0, 5)))
-        m = roll(m, int(r.integers(0, N)), int(r.integers(0, N)))
-        halo = m | roll(m, 1, 0) | roll(m, -1, 0) | roll(m, 0, 1) | roll(m, 0, -1)
+        art = HABITS[habit][int(r.integers(0, len(HABITS[habit])))]
+        m = roll(_piece(art), int(r.integers(0, N)), int(r.integers(0, N)))
+        grown = m | roll(m, 1, 0) | roll(m, 0, 1) | roll(m, 1, 1)  # the cluster and its lip
+        halo = grown | roll(grown, 1, 0) | roll(grown, -1, 0) | roll(grown, 0, 1) | roll(grown, 0, -1)
         if (halo & taken).any():
             continue
-        taken |= halo
+        taken |= grown
         out.append(m)
     return out
 
 
-def ore_overlay(mat: str, seed: int, habit: str, count: int, levels: int = 7) -> Canvas:
-    """Clusters lit like little domes: top/left rims light, bottom rim the mineral's darkest, right rim dark."""
+def ore_overlay(mat: str, seed: int, habit: str, count: int, levels: int = 7) -> tuple[Canvas, Mask]:
+    """Clusters as vanilla builds them, each shaded on its own: a light top-left pixel, lit top/left rims, a mid
+    body and a dark bottom-right pixel. Returns the overlay and the lip: host pixels
+    below and below-right of each cluster, to be darkened so it reads as embedded."""
     s = lambda i: int(round(i * (levels - 1) / 6))  # noqa: E731  (7-shade indices onto a shorter ramp)
     c = Canvas(mat, s(3))
     c.alpha[:] = 0
+    lip = np.zeros((N, N), bool)
     r = rng(seed + 5)
-    for m in cluster_mask(seed, habit, count):
+    placed = cluster_mask(seed, habit, count)
+    assert len(placed) == count, f"{mat}: only {len(placed)} of {count} clusters fit"
+    for m in placed:
         top, left = m & ~roll(m, 1, 0), m & ~roll(m, 0, 1)
         bottom, right = m & ~roll(m, -1, 0), m & ~roll(m, 0, -1)
-        idx = np.full((N, N), s(int(r.choice([3, 4]))))
-        idx[right | bottom] = s(2)
-        idx[left & ~bottom] = s(4)
-        idx[top & ~right] = s(5)
-        idx[bottom & right] = s(1)
-        ys, xs = np.nonzero(top & left) if (top & left).any() else np.nonzero(top)
-        if len(ys):
-            idx[ys[0], xs[0]] = s(6)
+        idx = np.where(clumps(int(r.integers(0, 999)), [3, 4], [1, 2]) == 3, s(3), s(4))
+        idx[(top | left) & ~(bottom | right)] = s(5)
+        idx[(bottom | right) & ~(top | left)] = s(3)
+        ys, xs = np.nonzero(m)
+        k = np.argmin(ys + xs), np.argmax(ys + xs)
+        idx[ys[k[0]], xs[k[0]]] = s(6)
+        idx[ys[k[1]], xs[k[1]]] = s(2)
         c.idx[m], c.alpha[m] = idx[m], 255
-    return c
+        lip |= (roll(m, 1, 0) | roll(m, 1, 1)) & ~m
+    return c, lip
 
 
 def calm(host: Image.Image, keep: float, lift: float = 0.0) -> Image.Image:
@@ -406,9 +414,17 @@ def calm(host: Image.Image, keep: float, lift: float = 0.0) -> Image.Image:
     return Image.fromarray(np.uint8(np.round(a)), "RGBA")
 
 
-def on_host(host: Image.Image, overlay: Canvas, ramps: Ramps) -> Image.Image:
-    out = host.crop((0, 0, N, N)).convert("RGBA")
-    out.alpha_composite(overlay.render(ramps))
+def on_host(host: Image.Image, overlay: tuple[Canvas, Mask], ramps: Ramps, steps: int = 2) -> Image.Image:
+    """Clusters on the host stone; each lip pixel takes the host's own colour `steps` shades darker."""
+    a = np.asarray(host.crop((0, 0, N, N)).convert("RGBA")).copy()
+    cols = np.unique(a[..., :3].reshape(-1, 3), axis=0)
+    order = cols[np.argsort(cols @ np.array([0.299, 0.587, 0.114]))]
+    rank = {tuple(c): i for i, c in enumerate(order)}
+    canvas, lip = overlay
+    for y, x in zip(*np.nonzero(lip)):
+        a[y, x, :3] = order[max(rank[tuple(a[y, x, :3])] - steps, 0)]
+    out = Image.fromarray(a, "RGBA")
+    out.alpha_composite(canvas.render(ramps))
     return out
 
 
@@ -452,20 +468,20 @@ def designs(jar: VanillaJar, ramps: Ramps) -> dict[str, Design]:
         "plastic_block_side": flat(plastic_block_side),
         "raw_nickel_block": flat(lambda: raw_block("nickel", 131, 8)),
         "raw_platinum_block": flat(lambda: raw_block("platinum", 132, 6, round_=0.0, glints=3)),
-        "raw_uranium_block": flat(lambda: raw_block("uranium", 133, 11, glints=4)),
-        "uranium_dust_block": flat(lambda: heaped("uranium", 141, 7)),
+        "raw_uranium_block": flat(lambda: tone(raw_block("uranium", 133, 11, glints=4), [1, 1, 2, 2, 3, 4, 5])),
+        "uranium_dust_block": flat(lambda: tone(heaped("uranium", 141, 7), [1, 1, 1, 2, 3, 3, 4])),
         "biomass_block": flat(biomass_block),
         "adamant_block": flat(adamant_block), "energite_block": flat(energite_block),
         "fluxite_block": flat(fluxite_block),
-        "nickel_ore": ore("stone", "nickel", 151, "nugget", 4),
-        "deepslate_nickel_ore": ore("deepslate", "nickel", 152, "nugget", 4),
-        "deepslate_platinum_ore": ore("deepslate", "platinum", 153, "flake", 4),
-        "endstone_platinum_ore": ore("end_stone", "platinum", 154, "flake", 4),
-        "deepslate_uranium_ore": ore("deepslate", "uranium", 155, "shard", 4),
+        "nickel_ore": ore("stone", "nickel", 151, "nugget", 5),
+        "deepslate_nickel_ore": ore("deepslate", "nickel", 152, "nugget", 5),
+        "deepslate_platinum_ore": ore("deepslate", "platinum", 153, "flake", 5),
+        "endstone_platinum_ore": ore("end_stone", "platinum", 154, "flake", 5),
+        "deepslate_uranium_ore": ore("deepslate", "uranium", 155, "shard", 5),
     }
     for i, m in enumerate(NODE_HABIT):
         mat = f"v_{m}" if m in VANILLA_MINERALS else PALETTE_MINERALS.get(m, m)
-        out[f"resource_node_{m}"] = ore("bedrock", mat, 161 + i, NODE_HABIT[m], 5, keep=0.5, lift=22)
+        out[f"resource_node_{m}"] = ore("bedrock", mat, 161 + i, NODE_HABIT[m], 6, keep=0.5, lift=22)
     return out
 
 

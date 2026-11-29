@@ -175,7 +175,7 @@ def cauldron_top() -> Canvas:
 def cauldron_bottom() -> Canvas:
     """The pot's floor (seen from above inside the rim) and its underside: cast plate with two scrape marks."""
     c = Canvas("iron", 2)
-    paint(c, rows(0, 16), [("iron", 0), ("iron", 1), ("iron", 2)], [1, 5, 2], 5401, grain=2)
+    paint(c, rows(0, 16), [("iron", 0), ("iron", 1), ("iron", 2)], [2, 4, 2], 5401, grain=2)
     for pts in ([(3, 4), (6, 5), (8, 4)], [(9, 11), (12, 12)]):
         m = path(pts)
         c.set(m, 0)
@@ -202,7 +202,7 @@ def salt_pan_body() -> Canvas:
     """The pan's floor and walls: hand-pressed fired clay in broad blotches, a hairline crack, salt left in the
     pores."""
     c = Canvas("fired_clay", 3)
-    paint(c, rows(0, 16), [("fired_clay", 2), ("fired_clay", 3), ("fired_clay", 4)], [1, 5, 2], 6201, grain=2)
+    paint(c, rows(0, 16), [("fired_clay", 2), ("fired_clay", 3), ("fired_clay", 4)], [1.5, 4, 2.5], 6201, grain=2)
     m = path([(10, 9), (12, 10), (13, 12)])
     c.shift(np.roll(np.roll(m, 1, 0), 1, 1) & ~m, -1, 1)
     c.set(m, 1, "fired_clay")
@@ -250,11 +250,11 @@ def kiln_ash() -> Canvas:
 
 
 def twine() -> Canvas:
-    """Twine wound round a stake: 2 px cords, each twisted (diagonal strand grooves), the lower row in shadow.
+    """Twine wound round a stake: 2 px cords of short strands (a groove between each), the lower row in shadow.
     The stake's wrap samples rows 0-1 (one cord) on its sides and the 5x5 corner on top."""
     c = Canvas("rope", 3)
-    top = [4, 3, 3, 1]     # each strand lit on its upper left, a groove between strands
-    bottom = [1, 3, 2, 2]  # the same strands one pixel on: the grooves lean like a twist, the row in shadow
+    top = [4, 4, 3, 2]     # each strand lit on its left, a groove between strands
+    bottom = [3, 3, 2, 1]  # the lower row in shadow; cords start at random phases so the wraps never line up
     r = rng(6601)
     for k in range(N // 2):
         off = int(r.integers(0, 4))
@@ -340,16 +340,19 @@ DESIGNS: dict[str, Callable[[], Canvas]] = {
 
 # ---------------------------------------------------------------- review
 
+BEFORE = "HEAD"  # the git ref the review sheet shows as "before" (--before)
+
+
 def _head(rel: str) -> Image.Image | None:
     try:
-        raw = subprocess.run(["git", "show", f"HEAD:{rel}"], cwd=ROOT, capture_output=True, check=True).stdout
+        raw = subprocess.run(["git", "show", f"{BEFORE}:{rel}"], cwd=ROOT, capture_output=True, check=True).stdout
         return Image.open(io.BytesIO(raw)).convert("RGBA")
     except subprocess.CalledProcessError:
         return None
 
 
 def review(out: Path, extra: list[str]) -> None:
-    """Rows: vanilla comparison, before (HEAD), after, after tiled 3x3; then model elevations."""
+    """Rows: vanilla comparison, before (the --before ref), after, after tiled 3x3; then model elevations."""
     from model_view import elevation, tiled
     from sprite_kit import review_sheet, stack
     from vanilla_kit import VanillaJar
@@ -389,7 +392,10 @@ def main() -> None:
     ap = argparse.ArgumentParser()
     ap.add_argument("--sheet", type=Path)
     ap.add_argument("--extra", default="", help="comma list of other block textures to show on the sheet")
+    ap.add_argument("--before", default="HEAD", help="git ref for the sheet's before column")
     args = ap.parse_args()
+    global BEFORE
+    BEFORE = args.before
     for name, fn in DESIGNS.items():
         fn().render(RAMPS).save(OUT / f"{name}.png")
     print(f"wrote {len(DESIGNS)} textures to {OUT.relative_to(ROOT)}")
