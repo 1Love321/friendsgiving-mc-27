@@ -32,18 +32,39 @@ The starter on `main` has no gameplay registries, furniture/material/price table
 
 Bestiary (2026-11-29): [#18](https://github.com/cybersicilian/friendsgiving-mc-27/issues/18) is closed. All six living Exile Frontier types on `user/Ian` at 6155ce8 have a page that parses and validates against `BestiaryEntry`: tolling_ring, tolling_bell, foundry_keeper, slag_regent, gale_orrery and orrery_planet. This was checked by compiling `libs/exile-rules` and running `parse().problems()` over every page; it was not re-checked by booting the game. The Legends mobs (shade, peddler, wayfarer) have no pages yet; that is [#236](https://github.com/cybersicilian/friendsgiving-mc-27/issues/236). [#17](https://github.com/cybersicilian/friendsgiving-mc-27/issues/17) remains open: the AI hook is explicitly deferred, and its drop-in bundle acceptance has not been met.
 
+Frontier art (2026-11-29): [#14](https://github.com/cybersicilian/friendsgiving-mc-27/issues/14) is done on the local branch `claude/frontier-art-14` (commit 70c533f, based on `user/Ian` at 6155ce8). The branch has not been pushed because this agent was told not to push.
+
+What the branch does:
+- The Tolling Ring, the loose bell and the Foundry Keeper use real models, textures and glow layers, taken from the art workspace's batch 05b (`~/Documents/Projects/fg27-art/out/05b`). They have vanilla keyframe animations triggered by entity events, and GeckoLib is not used.
+- The five residents have painted skins (batch 04).
+- Eight items have their own textures: the first-slice items and scorchsteel.
+- The keeper seal, cast lock, ascent gate and descent gate have their own textures.
+- The four bestiary sketches are in `assets/exile_frontier/textures/bestiary/`.
+- `tools/model-preview/` bakes and poses entity models offline into a textured contact sheet.
+
+How it was checked: `./gradlew :exile-frontier:build --offline` passes, and every animation pose was rendered offline. It has not been seen in a game client.
+
+Frontier placeholders the branch does not touch:
+- The Foundry stone family and the cryopod belong to #66.
+- The Slag Regent, the Gale Orrery and five rung 5 items belong to #181.
+
 The active NeoForge pack is on `origin/user/Ian` (6155ce89 when checked); this `main` checkout remains the separate Forge starter. Issue [#20](https://github.com/cybersicilian/friendsgiving-mc-27/issues/20) must be continued on the pack baseline, not reimplemented here. Its issue comment revises the original no-grid requirement: inventory is 1x1 and station grids expand by purchased cells. Act 0 crafting is already present on that branch; the full overhaul remains open.
 
 Town folk (2026-11-29): [#11](https://github.com/cybersicilian/friendsgiving-mc-27/issues/11) is closed. On `user/Ian` at 1f6b468, Frontier has no resident code left. Its specialists are Commons data (`data/exile_frontier/exile/townsfolk/*.json`), and boss flags reach Commons through `DailyTick.setArrivalFlagPredicate`. A headless GameTest, run from a scratch export, showed the Wayfinder, Peddler (coin held) and Mender (potion held) arriving through `DailyTick.runDay` as Commons townsperson entities. A negative control (no coin) failed as expected. The test is not in the repo yet: its patch is on [#243](https://github.com/cybersicilian/friendsgiving-mc-27/issues/243), along with a mock-player login crash and stale resident docs. This was not checked in a client.
 
 ## Triage
-- Agents, small: [#243](https://github.com/cybersicilian/friendsgiving-mc-27/issues/243): land the arrival GameTest from its patch on `user/Ian`, guard Core's `ledger_hud` login payload for mock players, and fix the stale resident docs. Done when `:exile-frontier:runGameTestServer` passes with the mock player.
-- Agents, medium: [#1](https://github.com/cybersicilian/friendsgiving-mc-27/issues/1) — establish Java 25, locate or install Minecraft, register Modlab, build and run the client.
+**Agents can pick up:**
+1. [#243](https://github.com/cybersicilian/friendsgiving-mc-27/issues/243) — small — land the arrival GameTest from its patch on `user/Ian`, guard Core's `ledger_hud` login payload for mock players, and fix the stale resident docs. Done when `:exile-frontier:runGameTestServer` passes with the mock player.
+2. [#1](https://github.com/cybersicilian/friendsgiving-mc-27/issues/1) — medium — establish Java 25, locate or install Minecraft, register Modlab, build and run the client.
+
+**Needs a human:**
+1. [#14](https://github.com/cybersicilian/friendsgiving-mc-27/issues/14) — small — Ian: push the local branch `claude/frontier-art-14` (`git push origin claude/frontier-art-14`) and open a PR into `user/Ian`, then look once in a client at the Tolling Ring, a loose bell, the Foundry Keeper, the residents, the items and the gates. Done when the PR is merged and the client check passes.
 
 ## Set up/run/test/deploy
 Install Java 25; use `./gradlew build` and `./gradlew runClient`. No publishing or deployment configured.
 
 ## Open work
+- [#14](https://github.com/cybersicilian/friendsgiving-mc-27/issues/14): Frontier art. Done on the local branch `claude/frontier-art-14`; it still needs a push, a PR into `user/Ian` and one client check.
 - [#20](https://github.com/cybersicilian/friendsgiving-mc-27/issues/20): continue the crafting overhaul on the NeoForge integration baseline; verify the revised grid design and station recipe coverage in a dev world.
 - [#1](https://github.com/cybersicilian/friendsgiving-mc-27/issues/1): complete and verify setup.
 - [#243](https://github.com/cybersicilian/friendsgiving-mc-27/issues/243): land the townsfolk arrival GameTest, fix the mock-player login payload, tidy the resident docs (follow-up to #11).
