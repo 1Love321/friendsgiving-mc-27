@@ -21,7 +21,7 @@ Cohesion tests every mod must pass:
 1. It has a place on the spine: it gates something, or something gates it.
 2. Its materials and power trade with the other pillars, so no pillar is a dead end.
 3. It shows up in the quest book with a reason to engage.
-4. It doesn't duplicate a job another pillar already owns (one storage system, one main ore set, one power currency).
+4. It doesn't duplicate a job another pillar already owns (one storage system, one main ore set, one power currency). Its content can still come in, reworked into that pillar's system (Design tab, one-mod rule 7).
 
 ### Design principle: tech is physical, and it makes things better
 

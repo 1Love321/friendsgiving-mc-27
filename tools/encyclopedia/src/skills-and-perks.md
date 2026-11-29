@@ -47,11 +47,11 @@ Implants and augments write stats, never skill levels.
 
 ## Character level, perks and feats
 
-**One character level, fed by every skill.** As in Skyrim, each time any skill gains a level, you gain character XP equal to the skill's new level. Going from character level L to L+1 takes 12.5 × L + 62.5 character XP, Skyrim's own rule. Raising your best skills is the fastest way up, and every skill counts, whether you mine, cook or fight. Character level runs from 1 to 100. It is also the level the Craft to Exile core reads: monster bands, map tiers and drop levels stay keyed to the acts, as the content spec says.
+**One character level, fed by every skill.** As in Skyrim, each time any skill gains a level, you gain character XP equal to the skill's new level. Going from character level L to L+1 takes 12.5 × L + 62.5 character XP, Skyrim's own rule. Raising your best skills is the fastest way up, and every skill counts, whether you mine, cook or fight. Character level runs from 1, with no cap (Ian, 29 Nov 2026). It is also the level the Craft to Exile core reads: monster bands, map tiers and drop levels stay keyed to the acts, as the content spec says.
 
 **Each character level gives one perk point**, to spend in any skill's constellation. A node also needs that skill's level, so points go where you've trained.
 
-**Every tenth level gives a feat.** A feat is a verb that belongs to no one skill. You pick ten over a whole game, from a list of about twenty:
+**Every tenth level gives a feat.** A feat is a verb that belongs to no one skill. You pick twelve by the time every skill is 99, and more with each Legendary reset, from a list of about twenty:
 
 | Feat | What you can do |
 | --- | --- |

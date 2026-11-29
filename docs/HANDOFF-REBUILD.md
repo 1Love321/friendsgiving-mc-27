@@ -311,7 +311,7 @@ The design document is the source of truth for design: https://claude.ai/artifac
 
 Seed each file in [`docs/handoff/memory/`](handoff/memory/) as its own memory, verbatim. The index file is [`docs/handoff/memory/MEMORY.md`](handoff/memory/MEMORY.md). Paste its contents as the memory index. In the new project, update these lines:
 - the design doc, gallery and compendium links, to the new artifacts;
-- the line "One character level 1-100" in `friendsgiving-mc-27.md`, which is now uncapped;
+- the line about the character level in `friendsgiving-mc-27.md` (already updated to no cap, 2026-11-29);
 - add a line: "Rebuild handoff: docs/HANDOFF-REBUILD.md (2026-11-29)."
 
 Files: `MEMORY.md`, `art-pipeline.md`, `art-pipeline-history.md`, `design-principles.md`, `design-rulings.md`, `diegetic-feedback.md`, `exile-core-implementation.md`, `friendsgiving-mc-27.md`, `ledger-ui.md`, `living-world.md`, `pack-manifest.md`, `progression-ledger.md`, `repo-visibility.md`, `shaders.md`, `terraria-track.md`, `villages-economy.md`, `worldgen.md`.
