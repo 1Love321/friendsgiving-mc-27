@@ -26366,6 +26366,10 @@
       "required": false
     },
     {
+      "id": "minecraft:blast_furnace",
+      "required": false
+    },
+    {
       "id": "minecraft:blaze_spawn_egg",
       "required": false
     },
@@ -26563,6 +26567,14 @@
     },
     {
       "id": "minecraft:frog_spawn_egg",
+      "required": false
+    },
+    {
+      "id": "minecraft:furnace",
+      "required": false
+    },
+    {
+      "id": "minecraft:furnace_minecart",
       "required": false
     },
     {

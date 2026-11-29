@@ -33,7 +33,8 @@
     "elytra.PlayerBackFlightMixin",
     "elytra.ArmorSlotElytraMixin",
     "elytra.ElytraItemBackWearMixin",
-    "SlotPositionAccess"
+    "SlotPositionAccess",
+    "RetiredFurnaceMixin"
   ],
   "client": [
     "ActionBarMixin",
