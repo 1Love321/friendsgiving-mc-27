@@ -31,6 +31,8 @@ public final class Wildfires {
 
     /** One running front. */
     static final class Front {
+        private static long next = 1;
+        final long id = next++;
         double x, z;
         int steps, starved, lit;
 
@@ -95,7 +97,7 @@ public final class Wildfires {
         Front f = new Front(pos.getX() + 0.5, pos.getZ() + 0.5);
         fronts.add(f);
         step(level, f, rules.wildfire());
-        WeatherEvents.fire(WeatherEvents.Kind.WILDFIRE_LIT, level, pos, 0);
+        WeatherEvents.fire(WeatherEvents.Kind.WILDFIRE_LIT, level, pos, 0, f.id);
         return true;
     }
 
@@ -111,7 +113,9 @@ public final class Wildfires {
             Front f = it.next();
             if (!step(level, f, c)) {
                 it.remove();
-                WeatherEvents.fire(WeatherEvents.Kind.WILDFIRE_OUT, level, surface(level, (int) f.x, (int) f.z), f.steps);
+                WeatherEvents.fire(WeatherEvents.Kind.WILDFIRE_OUT, level, surface(level, (int) f.x, (int) f.z), f.steps, f.id);
+            } else if (f.lit > 0) {
+                WeatherEvents.fire(WeatherEvents.Kind.WILDFIRE_BURNS, level, surface(level, (int) f.x, (int) f.z), f.steps, f.id);
             }
         }
     }

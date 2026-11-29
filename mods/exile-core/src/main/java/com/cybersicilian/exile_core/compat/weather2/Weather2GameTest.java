@@ -8,22 +8,22 @@ import net.minecraft.gametest.framework.GameTest;
 import net.minecraft.gametest.framework.GameTestHelper;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.world.phys.Vec3;
-import net.neoforged.neoforge.gametest.GameTestHolder;
 import net.neoforged.neoforge.gametest.PrefixGameTestTemplate;
 import weather2.weathersystem.WeatherManagerServer;
 import weather2.weathersystem.storm.StormObject;
 
 /**
  * Checks against the real Weather, Storms &amp; Tornadoes (run with {@code -PwithWeather2}): Core's sky sees a storm it
- * summons, and a funnel near the Foundry is held to its ring's cap. Registered only when WS&amp;T is loaded.
+ * summons, and a funnel near the Foundry is held to its ring's cap. Registered only by {@code Weather2Compat}, when
+ * WS&amp;T is loaded: no {@code @GameTestHolder}, because NeoForge loads every holder class it finds, and this one
+ * can't load without WS&amp;T (it broke every other mod's GameTest run). The namespace is on each test instead.
  */
-@GameTestHolder(ExileCore.MODID)
 @PrefixGameTestTemplate(false)
 public final class Weather2GameTest {
     private Weather2GameTest() {}
 
     /** A summoned thunderstorm is a thunderstorm to Core's sky, over the spot, and it clears again. */
-    @GameTest(template = "empty", batch = "exile_weather2")
+    @GameTest(template = "empty", templateNamespace = ExileCore.MODID, batch = "exile_weather2")
     public static void aSummonedThunderstormIsThunderToTheSky(GameTestHelper h) {
         ServerLevel level = h.getLevel();
         BlockPos at = h.absolutePos(BlockPos.ZERO);
@@ -39,7 +39,7 @@ public final class Weather2GameTest {
     }
 
     /** An F4 funnel 100 blocks from the Foundry (the Wake: F0 at most) is held back a stage and capped. */
-    @GameTest(template = "empty", batch = "exile_weather2")
+    @GameTest(template = "empty", templateNamespace = ExileCore.MODID, batch = "exile_weather2")
     public static void aFunnelNearTheFoundryIsHeldToItsRingsCap(GameTestHelper h) {
         WeatherManagerServer wm = Weather2Sky.manager(h.getLevel());
         if (wm == null) { h.fail("No WS&T weather manager for the test world"); return; }

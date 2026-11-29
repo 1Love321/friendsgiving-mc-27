@@ -68,6 +68,13 @@ public final class WeatherGameTest {
         }
     }
 
+    /** Air over x0..x1, z0..z1 from relative y0 up eight blocks. */
+    private static void clearAbove(GameTestHelper h, int x0, int x1, int z0, int z1, int y0) {
+        for (int x = x0; x <= x1; x++) for (int z = z0; z <= z1; z++) for (int y = y0; y < y0 + 8; y++) {
+            h.setBlock(new BlockPos(x, y, z), Blocks.AIR);
+        }
+    }
+
     private static ServerPlayer walker(GameTestHelper h, GameProfile who, BlockPos rel) {
         ServerPlayer p = FakePlayerFactory.get(h.getLevel(), who);
         p.gameMode.changeGameModeForPlayer(GameType.SURVIVAL);
@@ -81,6 +88,8 @@ public final class WeatherGameTest {
     /** A wind-driven front lights the dry grass downwind of it, and none past a stone firebreak. */
     @GameTest(template = "empty", batch = BATCH)
     public static void aWildfireRunsDownwindAndStopsAtAFirebreak(GameTestHelper h) {
+        // The "empty" template is tiny, so blocks an earlier batch left round it are cleared first.
+        clearAbove(h, -2, 2, -2, 2, 2);
         for (int x = -2; x <= 2; x++) for (int z = -2; z <= 2; z++) {
             h.setBlock(new BlockPos(x, 0, z), x < 2 ? Blocks.GRASS_BLOCK : Blocks.STONE);
             h.setBlock(new BlockPos(x, 1, z), x < 2 ? Blocks.SHORT_GRASS : Blocks.AIR);
@@ -198,5 +207,37 @@ public final class WeatherGameTest {
         if (!r[0]) h.fail("A thunderstorm did not pour");
         else if (r[1] || r[2]) h.fail("A shower or a clear sky poured");
         else h.succeed();
+    }
+
+    /** With a local engine, vanilla's per-block rain and the weather_check condition follow the storm overhead (#481). */
+    @GameTest(template = "empty", batch = BATCH)
+    public static void vanillaRainFollowsTheStorm(GameTestHelper h) {
+        ServerLevel level = h.getLevel();
+        BlockPos open = h.absolutePos(new BlockPos(0, 1, 0)), roofed = h.absolutePos(new BlockPos(2, 1, 0));
+        clearAbove(h, -1, 3, -1, 1, 1);
+        h.setBlock(new BlockPos(2, 3, 0), Blocks.STONE);
+        // canSeeSky reads sky light, which the light engine settles over the next ticks.
+        h.runAfterDelay(20, () -> {
+            boolean[] r = new boolean[5];
+            under(new FixedSky(List.of(over(h, Storm.Kind.THUNDER, 1)), Vec3.ZERO), () -> {
+                r[0] = level.isRainingAt(open);
+                r[1] = level.isRainingAt(roofed);
+                r[2] = Boolean.TRUE.equals(Sky.weatherCheck(java.util.Optional.of(true), java.util.Optional.of(true), level, open));
+            });
+            under(new FixedSky(List.of(), Vec3.ZERO), () -> {
+                r[3] = level.isRainingAt(open);
+                r[4] = Boolean.TRUE.equals(Sky.weatherCheck(java.util.Optional.empty(), java.util.Optional.of(true), level, open));
+            });
+            String why = " (sees sky " + level.canSeeSky(open) + ", heightmap y "
+                    + level.getHeightmapPos(net.minecraft.world.level.levelgen.Heightmap.Types.MOTION_BLOCKING, open).getY()
+                    + " vs " + open.getY() + ", precipitation " + level.getBiome(open).value().getPrecipitationAt(open)
+                    + ", biome rains " + level.getBiome(open).value().hasPrecipitation() + ")";
+            if (!r[0]) h.fail("isRainingAt was false under a thunderstorm" + why);
+            else if (r[1]) h.fail("isRainingAt was true under a roof");
+            else if (!r[2]) h.fail("weather_check (rain, thunder) failed under a thunderstorm");
+            else if (r[3]) h.fail("isRainingAt was true under a clear local sky");
+            else if (r[4]) h.fail("weather_check (thunder) passed under a clear local sky");
+            else h.succeed();
+        });
     }
 }

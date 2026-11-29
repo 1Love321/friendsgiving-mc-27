@@ -176,5 +176,14 @@
   "block.exile_legends.rat_trap": "Rat Trap",
   "block.exile_legends.wet_stone": "Wet Stone",
   "block.exile_legends.seep": "Seep",
-  "exile_legends.wanderer.ringing": "Your ears ring; the ground won't hold still."
+  "exile_legends.wanderer.ringing": "Your ears ring; the ground won't hold still.",
+  "exile_legends.relief.head": "Relief wanted in %s:",
+  "exile_legends.relief.for": " (relief after the %s)",
+  "exile_legends.relief.disaster.fire": "fire",
+  "exile_legends.relief.disaster.flood": "flood",
+  "exile_legends.relief.disaster.tornado": "tornado",
+  "exile_legends.relief.struck.fire": "Fire has come to %s. Its notice board asks for relief.",
+  "exile_legends.relief.struck.flood": "The river has risen over %s. Its notice board asks for relief.",
+  "exile_legends.relief.struck.tornado": "A whirlwind has torn through %s. Its notice board asks for relief.",
+  "exile_legends.relief.met": "The relief is marked done. %s will remember who came."
 }

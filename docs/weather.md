@@ -57,6 +57,66 @@ per storm, for the worst storm whose course will carry it over them within a gam
 the west, before long." Plain rain is never worth a warning, and a storm already overhead is no news. The forecast block
 (WS&T's radar, Act 3) is the instrument for everyone else.
 
+## Vanilla's rain under a local sky
+
+WS&T keeps vanilla's world-wide rain off. With WS&T loaded, Core answers vanilla's own rain questions from `Sky` (`mixin/weather`, [#481](https://github.com/cybersicilian/friendsgiving-mc-27/issues/481)).
+
+- **`Level.isRainingAt(pos)`** (server side): rain falls on a block when all of these hold:
+  - a storm is precipitating over it
+  - the sky above it is open, with nothing motion-blocking overhead
+  - the biome rains there
+
+  So farmland drinks, entities count as in the rain (fire on them goes out), and a fishing bobber bites faster. Every mod that asks per block sees the storm.
+- **Fire:** vanilla first asks "is it raining anywhere", then "is it raining next to me". Under a local sky the first answer is always yes, so the storm overhead puts fire out and stops it spreading.
+- **The `weather_check` loot condition** (Channeling's "only in a thunderstorm", weather loot) is asked at the loot context's origin.
+
+Calls with no position (`level.isRaining()`, `isThundering()`) still get vanilla's answer, which is false under WS&T:
+- cauldrons don't fill
+- nobody can sleep through a daytime thunderstorm
+- vanilla's own lightning stays off (WS&T strikes its own)
+
+That gap is tracked in [#510](https://github.com/cybersicilian/friendsgiving-mc-27/issues/510).
+
+Without WS&T nothing changes, because `Sky.local()` is false. A re-entrant call (an engine asking vanilla back) gets vanilla's answer.
+
+## Disasters in a town, and relief
+
+Core fires `WeatherEvents` as disasters happen:
+- a wildfire when it is lit, and at every step it burns
+- a flood as it rises
+- a funnel once a second while it is on the ground, with its F scale
+
+Legends' `relief/ReliefHooks` listens. When one of these events falls inside a town (`SettlementData.townAt`, the town's 96-block radius), the town is struck. It can be struck by each kind only once every 6 days ([#482](https://github.com/cybersicilian/friendsgiving-mc-27/issues/482)). The numbers are in `relief/ReliefRules`.
+
+**Stores spoil.**
+
+| Disaster | Timber | Cloth | Grain | Produce | Glass | Stone |
+|---|---|---|---|---|---|---|
+| Fire | 30% | 25% | 15% | | | |
+| Flood | | 20% | 40% | 30% | | |
+| Funnel | 25% | | | | 30% | 15% |
+
+A flood that rises two blocks takes 1.5 times as much. A funnel's losses scale with its F scale: half as much at F0, up to 1.75 times at F5.
+
+**The town is shaken.** Safety falls by 8, more for a strong funnel or a two-block flood. Every townsperson gets a folk memory of -3 that fades over 6 days; it reaches Commons' mood through Legends' folk.
+
+**The Chronicle records it** ("the river rose over Brookmere."), and players within 384 blocks of the town hear of it.
+
+**Relief is asked for.** Two urgent asks go up on the town's notice board, due in 4 days:
+- They ask for the two goods the town loses most, at least one unit per townsperson.
+- They show in any town, even one too small for a reeve.
+- Goods go to them before the reeve's everyday asks.
+
+**When a relief ask is met,** everyone who brought at least a quarter of it counts as having brought relief:
+- Every townsperson's regard for them rises by 12 (`Relationship.Event.RELIEF`), the warmest a town gives, more than for a finished work order.
+- The town remembers them by name for 10 days.
+- The Chronicle names them ("Ada brought forty grain to Brookmere after the flood.").
+- The towns linked to it by road hear of it: each of their people gives a liked gift's +5.
+
+Smaller shares, and shares of relief that lapsed, count as a kindness (+5).
+
+**Relief that lapses** with less than half brought leaves the town feeling abandoned: a -4 memory, community down 5, and a Chronicle line.
+
 ## Bosses
 
 Frontier's Gale Orrery and the Recurrence asked vanilla for thunder, which WS&T locks off. They now ask `Sky`: the Storm
@@ -73,22 +133,26 @@ clears it at the end.
 - `datapacks/exile-progression/data/weather2/recipe/`: the instruments on Create parts (brass, copper sheets, electron
   tubes; the Deflector on steel and precision mechanisms). Cut: wind turbine (a second FE source), wind vane
   (Supplementaries' is the one), anemometer, sand layer. Ledger rows: `docs/progression/ledger/nature.csv`.
-- `WeatherEvents.listen` hears wildfires and floods start and end, for Legends' Chronicle and Commons' mood.
+- `WeatherEvents.listen` hears wildfires (lit, burning, out), floods (rising, receding) and funnels on the ground; Legends' relief listens.
 
 ## Tests
 
 - `libs/exile-rules`: `WeatherRulesTest` (12): arrival times, the worst storm wins, bearings, ring caps, drought by
   season and biome, fire runs downwind, flood rise and drain, soaking, whiteout hazards, frost caps.
-- Core GameTests, batch `exile_weather` (6): a front runs downwind and stops at a stone firebreak; rain puts it out; a
+- Core GameTests, batch `exile_weather` (7): a front runs downwind and stops at a stone firebreak; rain puts it out; a
   flood fills over a bank and drains to exactly what was there; a blizzard chills unless warm or roofed; a sandstorm
-  wears armour; only a storm pours.
+  wears armour; only a storm pours; vanilla's `isRainingAt` and `weather_check` follow a local storm (#481).
+- Legends: `ReliefRulesTest` (5): losses and relief asks, severity by size, who has brought relief, one disaster at a
+  time; GameTest `aFloodedTownAsksForReliefAndRemembersWhoBroughtIt`: a flood event spoils a town's grain, posts two
+  relief asks once, and 64 wheat on the board meets one and raises regard by 12, with both in the Chronicle.
 - With `-PwithWeather2`, batch `exile_weather2` (2): a summoned WS&T thunderstorm is thunder to `Sky` and clears; an F4
-  funnel near the Foundry is held back and capped at F0.
+  funnel near the Foundry is held back and capped at F0. `Weather2GameTest` has no `@GameTestHolder` (NeoForge loads
+  every holder class, and this one can't load without WS&T); `Weather2Compat` registers it.
 
 ## Open
 
 Nothing here has been seen in a client yet.
 
 - [#480](https://github.com/cybersicilian/friendsgiving-mc-27/issues/480): boot the pack with WS&T, a client tour of each storm kind, a spark profile to set the particle rates.
-- [#481](https://github.com/cybersicilian/friendsgiving-mc-27/issues/481): other mods (Tide's storm catches, farmland, Channeling, charged creepers) still ask vanilla for rain, which WS&T keeps off; recommended fix is a Core mixin on `Level.isRainingAt` that asks `Sky`.
-- [#482](https://github.com/cybersicilian/friendsgiving-mc-27/issues/482): wildfire and flood `WeatherEvents` into Legends' Chronicle and Commons' town mood; tornado touchdowns near towns.
+- [#510](https://github.com/cybersicilian/friendsgiving-mc-27/issues/510): vanilla weather calls with no position (`isRaining()`, `isThundering()`) under WS&T.
+- [#511](https://github.com/cybersicilian/friendsgiving-mc-27/issues/511): towns send relief to each other.

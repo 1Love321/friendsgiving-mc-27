@@ -1,6 +1,6 @@
 # Handoff
 
-**Last updated:** 2026-11-29 11:29 MST, by local-agent-mode-eng-journal: Aeronautics, Sable, Simulated, Offroad and Cosmonautics wired back in: matrix entries for all five, six weave hand-offs (incl. Earlier hand-offs are under Deltas and in `ej handoff log`.
+**Last updated:** 2026-11-29 11:59 MST, by local-agent-mode-eng-journal: On branch claude/weather-relief (uncommitted). Earlier hand-offs are under Deltas and in `ej handoff log`.
 
 ## Handoff policy
 
@@ -57,7 +57,7 @@ Prior work and decisions also sit in Ian's Engineering Journal (Composite), jour
 
 ## Current state
 
-Weather and natural disasters (2026-11-29, `main`, merged from `claude/weather`; #480, #481, #482): Weather, Storms & Tornadoes is the engine behind Core's `world/weather/Sky`; Core adds wildfire, flash floods, blizzard and sandstorm exposure, ring-capped funnels and a forecast. Tests pass; nothing seen in a client. Detail: [docs/weather.md](docs/weather.md).
+Weather, disasters and relief (2026-11-29, `main` via `claude/weather` and `claude/weather-relief`; #480, #510, #511): Weather, Storms & Tornadoes drives Core's `world/weather/Sky`; vanilla's per-block rain asks it (#481). Fire, flood and funnels hurt towns, post relief asks, and relief raises regard (#482, Legends `relief/`). Nothing seen in a client. Detail: [docs/weather.md](docs/weather.md).
 
 Guns, gunsmithing and brewing (2026-11-29, local branches `claude/gunsmithing` in `../fg-gunsmithing`, stacked on #400, and `claude/brewing-fluids` in `../fg-guns-brewing`, off `63cafa9b`; not pushed): Iron's Arms and Create: Gunsmithing guns built from Tinkers parts on the assembly bench and modified at a gunsmith's vise; Brewin' and Chewin's keg; beverages as fluids. Gun GameTests 15/15, Core builds, boot copy reached Done; nothing seen in a client. Detail: [docs/guns-and-brewing.md](docs/guns-and-brewing.md). Follow-ups #489 to #498.
 
@@ -140,7 +140,7 @@ Exile Frontier (2026-11-29; detail in [docs/handoff/frontier.md](docs/handoff/fr
 
 ## Triage
 
-- Agents: #481 medium: mods that read vanilla rain see none under WS&T; done when a `-PwithWeather2` GameTest shows `isRainingAt` follows WS&T storms.
+- Agents: #510 small: positionless `isRaining()`/`isThundering()` under WS&T (cauldrons, sleeping); done when a `-PwithWeather2` GameTest fills a cauldron under a storm only.
 - Agents: #480 medium (client): boot with WS&T, tour each storm, spark-profile one; done when the boot test passes and particle rates are set.
 
 - Agents: #490 medium: Create: Gunsmithing at runtime, then PRs for `claude/gunsmithing` and `claude/brewing-fluids` (Ian pushes); done when a nailgun plan builds and NTGL damage scales by barrel.
@@ -196,7 +196,7 @@ the pack ships as a packwiz export (`cd pack && packwiz modrinth export`). Serve
 
 ## Open work
 
-- Weather (docs/weather.md): #480 boot and client check; #481 mods that read vanilla rain; #482 disasters in the Chronicle and town mood.
+- Weather (docs/weather.md): #480 boot and client check; #510 positionless vanilla weather; #511 towns sending each other relief.
 
 - [#485](https://github.com/cybersicilian/friendsgiving-mc-27/issues/485) Named geography: in-game check, Tectonic trace cost, map drawing, one naming table, fords for #131.
 - [#452](https://github.com/cybersicilian/friendsgiving-mc-27/issues/452): townsfolk and merchants, first look in a client. [#453](https://github.com/cybersicilian/friendsgiving-mc-27/issues/453): village biome accents on outfits. [#454](https://github.com/cybersicilian/friendsgiving-mc-27/issues/454): specialists' personal names.
@@ -305,7 +305,7 @@ the pack ships as a packwiz export (`cd pack && packwiz modrinth export`). Serve
 
 ## Known issues and gotchas
 
-- Weather: with WS&T loaded `level.isRaining()` is nearly always false; ask `world/weather/Sky` (#481). WS&T loads in Core's GameTests only with `-PwithWeather2`. Tests in a batch run side by side: one FakePlayer profile each.
+- Weather: with WS&T loaded, positionless `level.isRaining()` is nearly always false; ask `world/weather/Sky` (#510). A `@GameTestHolder` class is loaded in every GameTest run, so one naming another mod's classes breaks runs without it: register it from compat instead (`Weather2GameTest`).
 - Boot tests: a server dying seconds after Done is Simple Voice Chat failing to bind UDP 24454 (another server holds it); `boot-test.sh` uses `BOOT_VOICE_PORT`. Test after ModernFix's "took N seconds to load", not Done (`pack/BOOT-TEST.md` run 19).
 - Named geography's core is in Exile Wilderness (`geo/`), not `libs/exile-rules`: Wilderness doesn't depend on Core (Lens's runtime lacks it). Commons gets the namer over IMC.
 - Exile Core `storage/StockpileService` sorts with lambdas, not `BlockPos::getY` references: since `BlockPos.getY(long)` came in with another session's work the references are ambiguous and Core would not compile. A Lens run that starts while another session rebuilds a jar it loads crashes with a `ClassNotFoundException` (seen with `Purse`); run it again. Lens shots came out as the pause menu until `pauseOnLostFocus:false` was set in `mods/exile-lens/run/options.txt` (the run folder is local); set it on a fresh checkout.
@@ -357,7 +357,6 @@ A temporary Java 25 runtime at `/private/tmp/friendsgiving-jdk25/Contents/Home` 
 
 ## Decisions
 
-- 2026-11-29 (weather, Ian chose WS&T as the engine and all four disasters): WS&T owns what the weather is, Core what it does; everything asks `Sky`, never `level.isRaining()`. Full: [docs/decisions.md](docs/decisions.md).
 - 2026-11-29 (named geography, #485): regions are clumps of ring cells, so they end where biomes change and never cross a ring; rivers are traced to their whole run so one river has one name; all from the seed, nothing saved; villages are named at their structure start so title and town agree.
 - 2026-11-29 (ammo stores and turrets): stores are tag-filtered storage boxes; turrets are one Core core with a launcher per ammo kind, and fire control only lays and fires a CBC mount (by reflection), so CBC stays the one mounted-gun family. Why: [docs/ammo-and-turrets.md](docs/ammo-and-turrets.md).
 - 2026-11-29 (settlements, Ian: "primitive, almost-post-apocalyptic settlement patterns; though I'd like a few larger than others to act as naturally growing hubs"; hubs grow "both" ways): equal villages per ring became steadings, hamlets and one hub per inner ring, sited for water, a crossing and a ruin. Growth uses Commons' existing rules (a free bedroom grows a town; unhappy people move to happier towns with beds), so only the builder's bedroom-making is new (#469): repair derelicts first, then build on plots. Only hubs have a builder and plots, so holdouts stay small without the player, and city tier stays the player's.
@@ -372,7 +371,7 @@ A temporary Java 25 runtime at `/private/tmp/friendsgiving-jdk25/Contents/Home` 
 
 <!-- composite:deltas · newest first; Composite rewrites this block on every merge (ej handoff merge / merge_handoff) -->
 - _Older hand-offs, a line each; `ej handoff log` has them whole:_
-- **2026-11-29 11:29 MST** · local-agent-mode-eng-journal · `h-bf596d` — Aeronautics, Sable, Simulated, Offroad and Cosmonautics wired back in: matrix entries for all five, six weave hand-offs (incl. **Next:** #203 client check of the idle-physics fix (world loaded, ship assembled then disassembled); #381 Offroad earthworks and client lag; #426 Void Worm and Wildfire calls; verify the two datapack override… **Issues:** closed #149, #397, #431.
+- **2026-11-29 11:59 MST** · local-agent-mode-eng-journal · `h-62b375` — On branch claude/weather-relief (uncommitted). **Next:** Commit claude/weather-relief and merge it into main when Ian says so (main still has the GameTestHolder crash). **Issues:** opened #510, #511; closed #481, #482.
 <!-- /composite:deltas -->
 
 Earlier plain-text deltas: [docs/handoff/deltas-archive.md](docs/handoff/deltas-archive.md).

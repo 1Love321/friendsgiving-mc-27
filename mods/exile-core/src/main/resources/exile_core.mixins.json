@@ -25,7 +25,10 @@
     "power.PoweredBlockMixin",
     "power.SignalNeedsPowerMixin",
     "vanity.InventoryMenuVanityMixin",
-    "vanity.SlotAccessor"
+    "vanity.SlotAccessor",
+    "weather.LevelRainMixin",
+    "weather.FireRainMixin",
+    "weather.WeatherCheckMixin"
   ],
   "client": [
     "CampfireFlamesMixin",

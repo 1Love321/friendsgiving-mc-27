@@ -1,0 +1,74 @@
+package com.cybersicilian.exile_legends.relief;
+
+import com.cybersicilian.exile_commons.town.Relationship;
+import com.cybersicilian.exile_commons.town.Townsperson;
+import com.cybersicilian.exile_commons.world.SettlementData;
+import com.cybersicilian.exile_core.world.weather.WeatherEvents;
+import com.cybersicilian.exile_legends.ExileLegends;
+import com.cybersicilian.exile_legends.chronicle.Chronicle;
+import com.cybersicilian.exile_legends.reeve.Ask;
+import com.cybersicilian.exile_legends.reeve.ReeveData;
+import com.cybersicilian.exile_legends.reeve.ReeveHooks;
+import com.cybersicilian.exile_legends.world.ChronicleData;
+import com.mojang.authlib.GameProfile;
+import java.util.List;
+import java.util.UUID;
+import net.minecraft.core.BlockPos;
+import net.minecraft.gametest.framework.GameTest;
+import net.minecraft.gametest.framework.GameTestHelper;
+import net.minecraft.server.MinecraftServer;
+import net.minecraft.server.level.ServerLevel;
+import net.minecraft.server.level.ServerPlayer;
+import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.item.Items;
+import net.neoforged.neoforge.common.util.FakePlayerFactory;
+import net.neoforged.neoforge.gametest.GameTestHolder;
+import net.neoforged.neoforge.gametest.PrefixGameTestTemplate;
+
+/** A flood reaches a town through Core's weather events; relief brought to its board warms the town to the giver. */
+@GameTestHolder(ExileLegends.MOD_ID)
+@PrefixGameTestTemplate(false)
+public final class ReliefGameTest {
+    private static final GameProfile GIVER =
+            new GameProfile(UUID.fromString("c0a71e00-0000-4000-8000-00000000e11e"), "relief_test");
+
+    private ReliefGameTest() {}
+
+    @GameTest(template = "empty")
+    public static void aFloodedTownAsksForReliefAndRemembersWhoBroughtIt(GameTestHelper h) {
+        ServerLevel level = h.getLevel();
+        MinecraftServer server = level.getServer();
+        BlockPos center = h.absolutePos(new BlockPos(1, 2, 1));
+        SettlementData.Town town = SettlementData.get(server).found(level, center, "Floodwick");
+        Townsperson ada = new Townsperson(UUID.randomUUID(), null);
+        town.settlement.people.add(ada);
+        town.settlement.market.setStock("grain", 100);
+        double safety = town.settlement.safety;
+
+        WeatherEvents.fire(WeatherEvents.Kind.FLOOD_RISES, level, center, 1, 0);
+        ReeveData data = ReeveData.get(server);
+        List<Ask> relief = data.relief(town.settlement.id);
+        if (relief.size() != 2) { h.fail("expected two relief asks, got " + relief.size()); return; }
+        if (town.settlement.market.stock("grain") != 60) { h.fail("the flood should spoil 40 grain, left " + town.settlement.market.stock("grain")); return; }
+        if (town.settlement.safety >= safety) { h.fail("a flood should cost the town safety"); return; }
+        WeatherEvents.fire(WeatherEvents.Kind.FLOOD_RISES, level, center, 2, 0);
+        if (data.relief(town.settlement.id).size() != 2) { h.fail("the same flood struck twice"); return; }
+
+        Ask grain = relief.stream().filter(a -> a.commodity.equals("grain")).findFirst().orElseThrow();
+        ServerPlayer giver = FakePlayerFactory.get(level, GIVER);
+        int before = ada.relationship(giver.getUUID());
+        ItemStack wheat = new ItemStack(Items.WHEAT, 64);
+        if (!ReeveHooks.deliver(level, center, giver, wheat)) { h.fail("the board refused wheat for grain relief"); return; }
+        if (data.asks().contains(grain)) { h.fail("the grain relief should be met by 64 wheat (asked " + grain.amount + ")"); return; }
+        int gain = ada.relationship(giver.getUUID()) - before;
+        if (gain != Relationship.Event.RELIEF.delta) { h.fail("relief should raise regard by " + Relationship.Event.RELIEF.delta + ", got " + gain); return; }
+        boolean chronicled = ChronicleData.get(server).chronicle.all().stream()
+                .anyMatch(e -> e.kind().equals("relief_brought") && e.args().getOrDefault("town", "").equals("Floodwick"));
+        boolean struck = ChronicleData.get(server).chronicle.all().stream()
+                .anyMatch(e -> e.kind().equals("disaster_flood") && e.args().getOrDefault("town", "").equals("Floodwick"));
+        data.asks().removeIf(a -> a.town.equals(town.settlement.id));
+        if (!struck) h.fail("the flood should be in the Chronicle");
+        else if (!chronicled) h.fail("the relief should be in the Chronicle");
+        else h.succeed();
+    }
+}

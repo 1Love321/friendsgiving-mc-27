@@ -3,9 +3,12 @@ package com.cybersicilian.exile_core.compat.weather2;
 import com.cybersicilian.exile.rules.weather.TornadoCaps;
 import com.cybersicilian.exile_core.ExileCore;
 import com.cybersicilian.exile_core.world.weather.Sky;
+import com.cybersicilian.exile_core.world.weather.WeatherEvents;
 import com.cybersicilian.exile_core.world.weather.WeatherTable;
 import com.cybersicilian.exile_core.world.weather.Wildfires;
+import net.minecraft.core.BlockPos;
 import net.minecraft.server.level.ServerLevel;
+import net.minecraft.world.level.levelgen.Heightmap;
 import net.neoforged.bus.api.IEventBus;
 import net.neoforged.neoforge.event.RegisterGameTestsEvent;
 import net.neoforged.neoforge.event.entity.EntityJoinLevelEvent;
@@ -38,7 +41,21 @@ public final class Weather2Compat {
     private static void onLevelTick(LevelTickEvent.Post e) {
         if (!(e.getLevel() instanceof ServerLevel level) || level.getGameTime() % CAP_TICKS != 0) return;
         WeatherManagerServer wm = Weather2Sky.manager(level);
-        if (wm != null) capFunnels(wm);
+        if (wm == null) return;
+        capFunnels(wm);
+        touchdowns(level, wm);
+    }
+
+    /** Every funnel on the ground is heard once a pass, at the ground under it, with its F scale. */
+    static void touchdowns(ServerLevel level, WeatherManagerServer wm) {
+        for (WeatherObject wo : wm.getStormObjects()) {
+            if (!(wo instanceof StormObject so) || so.isDead || so.pos == null) continue;
+            if (so.levelCurIntensityStage < Weather2Sky.FUNNEL_STAGE || so.stormType == StormObject.TYPE_WATER) continue;
+            int x = (int) Math.floor(so.pos.x), z = (int) Math.floor(so.pos.z);
+            if (!level.hasChunkAt(new BlockPos(x, 0, z))) continue;
+            BlockPos ground = level.getHeightmapPos(Heightmap.Types.MOTION_BLOCKING_NO_LEAVES, new BlockPos(x, 0, z));
+            WeatherEvents.fire(WeatherEvents.Kind.TORNADO, level, ground, so.levelCurIntensityStage - Weather2Sky.FUNNEL_STAGE, so.ID);
+        }
     }
 
     /** Holds every storm's funnel to its ring's cap; returns how many were held back this pass. */

@@ -2,10 +2,12 @@ package com.cybersicilian.exile_core.world.weather;
 
 import com.cybersicilian.exile.rules.weather.Storm;
 import java.util.List;
+import java.util.Optional;
 import net.minecraft.core.BlockPos;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.biome.Biome;
+import net.minecraft.world.level.levelgen.Heightmap;
 import net.minecraft.world.phys.Vec3;
 
 /**
@@ -43,6 +45,48 @@ public final class Sky {
 
     /** The source in use now (for tests and for compat that wraps it). */
     public static Source source() { return source; }
+
+    /**
+     * The weather is local: an engine (not vanilla's world-wide rain) decides where it rains, so vanilla's own rain
+     * checks must ask here ({@code mixin/weather}: {@code Level.isRainingAt}, fire, the {@code weather_check} loot
+     * condition). False with vanilla weather, so nothing changes without an engine.
+     */
+    public static boolean local() { return !(source instanceof VanillaSky); }
+
+    /** Set while a vanilla check is being answered here, so an engine that asks vanilla back gets vanilla's answer. */
+    private static final ThreadLocal<Boolean> ANSWERING = ThreadLocal.withInitial(() -> false);
+
+    /**
+     * Vanilla's {@code Level.isRainingAt} asked of the sky: rain (not snow) falls on this block, open to the sky and
+     * above every motion-blocking block. Null when vanilla should answer: no local engine, a client level, or a
+     * re-entrant call.
+     */
+    public static Boolean vanillaRainingAt(Level level, BlockPos pos) {
+        if (!local() || level.isClientSide() || ANSWERING.get()) return null;
+        ANSWERING.set(true);
+        try {
+            return precipitating(level, pos) && level.canSeeSky(pos)
+                    && level.getHeightmapPos(Heightmap.Types.MOTION_BLOCKING, pos).getY() <= pos.getY()
+                    && level.getBiome(pos).value().getPrecipitationAt(pos) == Biome.Precipitation.RAIN;
+        } finally {
+            ANSWERING.set(false);
+        }
+    }
+
+    /**
+     * Vanilla's {@code weather_check} loot condition asked at {@code pos} (Channeling, weather loot): wanted rain and
+     * thunder against the storm over the spot. Null when vanilla should answer (as {@link #vanillaRainingAt}).
+     */
+    public static Boolean weatherCheck(Optional<Boolean> raining, Optional<Boolean> thundering, Level level, BlockPos pos) {
+        if (!local() || level.isClientSide() || ANSWERING.get()) return null;
+        ANSWERING.set(true);
+        try {
+            if (raining.isPresent() && raining.get() != precipitating(level, pos)) return false;
+            return thundering.isEmpty() || thundering.get() == thunderingAt(level, pos);
+        } finally {
+            ANSWERING.set(false);
+        }
+    }
 
     /** Rain or snow is falling on this column now, in a biome that has any. Roofs don't count: see {@link #wetFromSky}. */
     public static boolean precipitating(Level level, BlockPos pos) {
