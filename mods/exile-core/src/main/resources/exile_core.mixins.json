@@ -17,7 +17,8 @@
     "storage.BarrelItemsOnlyMixin",
     "storage.ShulkerBoxItemsOnlyMixin",
     "CraftingMenuStationMixin",
-    "MerchantPurseMixin"
+    "MerchantPurseMixin",
+    "RetiredFurnaceMixin"
   ],
   "client": [
     "CampfireFlamesMixin",

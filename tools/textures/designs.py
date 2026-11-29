@@ -421,9 +421,135 @@ def redwood_sapling(seed=61):
     return c, None
 
 
+
+# ---------------------------------------------------------------- kilns and the blast furnace hearth
+
+BRICK = [(4, [8, 8], 0), (4, [8, 8], 4), (4, [8, 8], 0), (4, [8, 8], 4)]  # vanilla bricks' layout
+
+
+def brick_face(seed: int) -> Canvas:
+    c, _, joint = masonry("brick", BRICK, seed)
+    c.set(joint, clumps(seed + 3, [0, 1, 2], [2, 4, 2]), "mortar")
+    return c
+
+
+HATCH = [
+    "................",
+    "................",
+    "..ssssssssssss..",
+    "..sDDDDDDDDDDs..",
+    "..hhhDDDDDDDDs..",
+    "..sDDDDDDDDDDs..",
+    "..sDDggggggDDs..",
+    "..sDDDDDDDDDDs..",
+    "..sDDggggggDks..",
+    "..sDDDDDDDDDks..",
+    "..sDDggggggDDs..",
+    "..sDDDDDDDDDDs..",
+    "..hhhDDDDDDDDs..",
+    "..sDDDDDDDDDDs..",
+    "..ssssssssssss..",
+    "................",
+]
+
+
+def hatch(seed: int, lit: bool):
+    """An iron-hinged door set in brick: a plate with three draught slits, a latch, a dark seam round it. Lit, the
+    slits and the seam's lower half glow."""
+    c, m = brick_face(seed), stamp(HATCH)
+    door = m["D"]
+    c.set(door, clumps(seed + 5, [2, 3], [3, 2]), "iron")
+    c.idx[3, 3:13] = 4
+    c.idx[3:14, 3] = np.maximum(c.idx[3:14, 3], 3)
+    c.idx[13, 4:13] = 1
+    c.set(m["s"], 0, "iron")
+    c.set(m["g"], 0, "iron")
+    for ch, shades in (("h", [1, 3]), ("k", [2, 4])):
+        c.set(m[ch], np.where(np.roll(m[ch], 1, 0), shades[0], shades[1]), "iron")
+    if not lit:
+        return c, None
+    lower = np.zeros_like(door)
+    lower[9:, :] = True
+    glow = m["g"] | (m["s"] & lower)
+    c.set(glow, clumps(seed + 9, [2, 3, 4], [2, 3, 2]), "ember")
+    return c, glow
+
+
+def kiln_hatch_front(seed=71):
+    return hatch(seed, False)
+
+
+def kiln_hatch_front_lit(seed=71):
+    return hatch(seed, True)
+
+
+HEARTH = [
+    "................",
+    "................",
+    "................",
+    "................",
+    "................",
+    "................",
+    ".....LLLLLL.....",
+    "....LLLLLLLL....",
+    "....LooooooL....",
+    "....LooooooL....",
+    "....LooooooL....",
+    "....LooooooL....",
+    "....LooooooL....",
+    "....LooooooL....",
+    "...pppppppppp...",
+    "................",
+]
+HEAT = {1: ([0, 1], [3, 2]), 2: ([1, 2, 3], [2, 3, 2]), 3: ([3, 4, 5], [2, 3, 3])}
+
+
+def hearth(seed: int, stage: int):
+    """The hearth's tap arch: a fireclay surround, the throat, an iron lip below. The throat glows dull red, orange,
+    then white with the heat stage; at white the joints nearest the arch glow too."""
+    c, m = brick_face(seed), stamp(HEARTH)
+    c.set(m["L"], clumps(seed + 4, [3, 4, 5], [2, 4, 2]), "mortar")
+    c.idx[6, 5:11] = 6
+    throat = m["o"]
+    c.set(throat, clumps(seed + 6, [0, 1], [3, 2]), "forge")
+    c.idx[8, 5:11] = 0
+    c.set(m["p"], 3, "iron")
+    c.idx[14, 3:13] = np.where(np.arange(3, 13) % 3 == 0, 4, 3)
+    if stage == 0:
+        return c, None
+    hot = throat.copy()
+    hot[8, :] = stage == 3
+    levels, weights = HEAT[stage]
+    c.set(hot, clumps(seed + 8 + stage, levels, weights), "ember")
+    glow = hot
+    if stage == 3:
+        below = np.zeros_like(throat)
+        below[9:, :] = True
+        near = (c.mat == "mortar") & (c.idx <= 2) & below & (rings(7.5, 11.0, 2.0) < 7.5)
+        c.set(near, clumps(seed + 12, [1, 2], [2, 1]), "ember")
+        glow = glow | near
+    return c, glow
+
+
+def blast_furnace_front(seed=81):
+    return hearth(seed, 0)
+
+
+def blast_furnace_front_1(seed=81):
+    return hearth(seed, 1)
+
+
+def blast_furnace_front_2(seed=81):
+    return hearth(seed, 2)
+
+
+def blast_furnace_front_3(seed=81):
+    return hearth(seed, 3)
+
 DESIGNS = {f.__name__: f for f in (
     foundry_bricks, cracked_foundry_bricks, foundry_tiles, cracked_foundry_tiles, polished_foundry_stone,
     chiseled_foundry_stone, forge_bricks, cracked_forge_bricks, forge_stone, chiseled_forge_stone,
     redwood_log, redwood_log_top, stripped_redwood_log, stripped_redwood_log_top, redwood_heartwood,
     redwood_heartwood_top, redwood_planks, redwood_door_top, redwood_door_bottom, redwood_trapdoor,
-    redwood_leaves, redwood_sapling)}
+    redwood_leaves, redwood_sapling, kiln_hatch_front, kiln_hatch_front_lit, blast_furnace_front,
+    blast_furnace_front_1, blast_furnace_front_2, blast_furnace_front_3)}

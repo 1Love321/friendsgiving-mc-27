@@ -84,7 +84,7 @@ public class PitKilnBlockEntity extends BlockEntity {
     public int need() {
         int need = 0;
         for (ItemStack s : pieces) {
-            PotteryTables.Firing f = PotteryTables.firing(s);
+            PotteryTables.Firing f = KilnRecipes.firing(level, s, false);
             if (f != null) need = Math.max(need, f.energy() > 0 ? f.energy() : FuelTable.kilnDefaultEnergy());
         }
         return need > 0 ? need : FuelTable.kilnDefaultEnergy();
@@ -111,8 +111,8 @@ public class PitKilnBlockEntity extends BlockEntity {
     /** Sets one piece in (the server checks the firing table; the item tag is only the client's hint). */
     public boolean addPiece(ServerPlayer player, ItemStack stack) {
         if (stage() != PIECES || filled()) return false;
-        if (PotteryTables.firing(stack) == null) {
-            player.displayClientMessage(Component.translatable("exile_core.pottery.kiln.wont_fire"), true);
+        if (KilnRecipes.firing(level, stack, false) == null) {
+            player.displayClientMessage(Component.translatable(KilnRecipes.refusal(level, stack, false)), true);
             return false;
         }
         for (int i = 0; i < SLOTS; i++) {
@@ -196,7 +196,7 @@ public class PitKilnBlockEntity extends BlockEntity {
         }
         int ticks = 0;
         for (ItemStack s : pieces) {
-            PotteryTables.Firing f = PotteryTables.firing(s);
+            PotteryTables.Firing f = KilnRecipes.firing(level, s, false);
             if (f != null) ticks = Math.max(ticks, f.ticks());
         }
         burnTotal = ticks > 0 ? ticks : DEFAULT_TICKS;
@@ -291,7 +291,7 @@ public class PitKilnBlockEntity extends BlockEntity {
     private void fire() {
         for (int i = 0; i < SLOTS; i++) {
             ItemStack s = pieces.get(i);
-            PotteryTables.Firing f = PotteryTables.firing(s);
+            PotteryTables.Firing f = KilnRecipes.firing(level, s, false);
             if (f != null) pieces.set(i, new ItemStack(BuiltInRegistries.ITEM.get(f.result()), f.count() * s.getCount()));
         }
         clearFuel();
