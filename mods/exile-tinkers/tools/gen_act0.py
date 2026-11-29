@@ -261,7 +261,7 @@ BINDINGS = {
   # material: (item, items per binding, sort order, trait, color, palette 063..255)
   "cordage": ("cordage", 2, 1, f"{NS}:retwined", "FFB9A062",
               ["FF3B301A", "FF5E4E2C", "FF7F6A3D", "FF9C8450", "FFB9A062", "FFD6C083"]),
-  "bark": ("bark_strip", 2, 2, f"{NS}:kindling", "FF6B4F2F",
+  "bark": ("bark_strip", 2, 2, ["tconstruct:stripping", f"{NS}:kindling"], "FF6B4F2F",
            ["FF22180D", "FF3A2A17", "FF4F3A21", "FF6B4F2F", "FF85663F", "FFA08050"]),
   "rawhide": ("rawhide_strip", 2, 3, f"{NS}:shrink_tight", "FFC9A27E",
               ["FF4A3324", "FF6E4D37", "FF8F6A4D", "FFAD8664", "FFC9A27E", "FFE2C3A2"]),
@@ -270,7 +270,8 @@ for mat, (item, count, order, trait, color, pal) in BINDINGS.items():
     w(f"data/{NS}/tinkering/materials/definition/{mat}.json",
       {"craftable": True, "hidden": False, "sortOrder": order, "tier": 0})
     w(f"data/{NS}/tinkering/materials/stats/{mat}.json", {"stats": {"tconstruct:binding": {}}})
-    w(f"data/{NS}/tinkering/materials/traits/{mat}.json", {"default": [{"level": 1, "name": trait}]})
+    traits = trait if isinstance(trait, list) else [trait]
+    w(f"data/{NS}/tinkering/materials/traits/{mat}.json", {"default": [{"level": 1, "name": t} for t in traits]})
     w(f"{A}/tinkering/materials/{mat}.json", {
       "color": color, "fallbacks": ["primitive", "cloth"],
       "generator": {"supported_stats": ["tconstruct:binding"], "transformer": {
