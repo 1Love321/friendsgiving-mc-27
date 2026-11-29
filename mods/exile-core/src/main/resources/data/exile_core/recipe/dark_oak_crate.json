@@ -4,14 +4,14 @@
   "group": "exile_core:crate",
   "pattern": [
     "PP",
-    "SS"
+    "PC"
   ],
   "key": {
     "P": {
       "item": "minecraft:dark_oak_planks"
     },
-    "S": {
-      "tag": "c:rods/wooden"
+    "C": {
+      "tag": "exile_core:cordage"
     }
   },
   "result": {

@@ -1,25 +1,25 @@
 {
-  "_comment": "Stockpile size by Construction level (design bible: Storage). Act 0: 5 x 5, 2 high; Act 1 (Construction 5): 3 high. Rows past Act 1 are provisional until storehouses land.",
+  "_comment": "Stockpile size by Construction level (design bible: Storage). Storage is a premium (Ian, 29 Nov 2026): Act 0 starts at 3 x 3, 2 high, and grows with Construction; bigger storage is gated later (storehouses).",
   "sizes": [
     {
       "construction": 0,
-      "max_side": 5,
+      "max_side": 3,
       "max_height": 2
     },
     {
       "construction": 5,
+      "max_side": 5,
+      "max_height": 2
+    },
+    {
+      "construction": 15,
       "max_side": 7,
       "max_height": 3
     },
     {
-      "construction": 15,
+      "construction": 30,
       "max_side": 9,
       "max_height": 3
-    },
-    {
-      "construction": 30,
-      "max_side": 11,
-      "max_height": 4
     }
   ]
 }
