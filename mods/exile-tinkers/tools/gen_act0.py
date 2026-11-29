@@ -103,11 +103,14 @@ hard = {
   "granite": {"items": [f"{NS}:loose_granite"], "material": "tconstruct:rock#granite", "display": "minecraft:granite"},
   "verdigris_chert": {"tag": f"{NS}:knapping/verdigris_chert", "material": "tconstruct:flint", "display": "minecraft:oxidized_copper"},
 }
+# Uses a stone lasts as a hammerstone (in hand, knapping): soft rock wears out fast, hard rock lasts.
+HAMMER_USES = {"flint": 24, "obsidian": 12, "basalt": 64, "andesite": 64, "granite": 64, "verdigris_chert": 32,
+               "stone": 48, "diorite": 64, "tuff": 24, "deepslate": 64, "sandstone": 16, "limestone": 24, "calcite": 16}
 for fam, row in hard.items():
-    w(f"data/{NS}/exile/knapping/stones/{fam}.json", dict(row, knappable=True))
+    w(f"data/{NS}/exile/knapping/stones/{fam}.json", dict(row, knappable=True, hammer_uses=HAMMER_USES[fam]))
 for fam in ["stone","diorite","tuff","deepslate","sandstone","limestone","calcite"]:
-    w(f"data/{NS}/exile/knapping/stones/{fam}.json",
-      {"items": [f"{NS}:loose_{fam}"], "knappable": False, "display": DISPLAY[fam]})
+    w(f"data/{NS}/exile/knapping/stones/{fam}.json", {"items": [f"{NS}:loose_{fam}"], "knappable": False,
+      "display": DISPLAY[fam], "hammer_uses": HAMMER_USES[fam]})
 
 # ---- whittling and carving: a stick or bone laid with a knife in the other hand, cut at the pixel (act0/carving).
 # The patterns are the parts' own sprites, written by tools/gen_carving.py; here only the stock rows and tags.
@@ -318,7 +321,9 @@ w(f"data/{NS}/tags/entity_type/drops_rawhide.json", {"values": [
   "minecraft:donkey", "minecraft:mule", "minecraft:llama", "minecraft:trader_llama", "minecraft:camel",
   "minecraft:hoglin",
   {"id": "twilightforest:deer", "required": False}, {"id": "twilightforest:boar", "required": False},
-  {"id": "twilightforest:bighorn_sheep", "required": False}]})
+  {"id": "twilightforest:bighorn_sheep", "required": False}] + [
+  {"id": f"naturalist:{animal}", "required": False}
+  for animal in ["deer", "boar", "zebra", "giraffe", "rhino", "hippo", "elephant", "mammoth"]]})
 w(f"data/{NS}/loot_modifiers/rawhide.json", {"type": "mantle:add_entry",
   "conditions": [
     {"condition": "tconstruct:has_context_set", "set": "minecraft:entity"},
@@ -331,7 +336,8 @@ w(f"data/{NS}/loot_modifiers/rawhide.json", {"type": "mantle:add_entry",
      "count": {"type": "minecraft:uniform", "min": 0.0, "max": 1.0}}],
   "post_conditions": []})
 w("data/neoforge/loot_modifiers/global_loot_modifiers.json", {"replace": False, "entries": [
-  f"{NS}:plant_fibre", f"{NS}:plant_fibre_cut", f"{NS}:rawhide"]})
+  f"{NS}:plant_fibre", f"{NS}:plant_fibre_cut", f"{NS}:rawhide",
+  f"{NS}:raw_hide"]})  # raw_hide.json (leather becomes Core's raw hide) is hand-written, not generated here
 
 for item in ["plant_fibre", "cordage", "bark_strip", "rawhide_strip"]:
     w(f"{A}/models/item/{item}.json", {"parent": "minecraft:item/generated", "textures": {"layer0": f"{NS}:item/{item}"}})
