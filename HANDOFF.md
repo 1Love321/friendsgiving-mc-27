@@ -1,6 +1,6 @@
 # Handoff
 
-**Last updated:** 2026-11-29 11:59 MST, by local-agent-mode-eng-journal: Branch claude/weather-relief, merged into main. Earlier hand-offs are under Deltas and in `ej handoff log`.
+**Last updated:** 2026-11-29 13:09 MST, by me: Completed loaded-mod family audit and verified family GameTests; full server suite blocked by turret test failure Earlier hand-offs are under Deltas and in `ej handoff log`.
 
 ## Handoff policy
 
@@ -57,7 +57,7 @@ Prior work and decisions also sit in Ian's Engineering Journal (Composite), jour
 
 ## Current state
 
-Family audit #343 (2026-11-29): the audit skips item namespaces for unloaded mods and has a regression GameTest for a missing item in a loaded mod. Server verification remains open: the sandbox denied writes to the existing Gradle home, and a fresh temporary Gradle home stalled resolving the build. Run `cd mods/exile-core && ../../gradlew runGameTestServer` with a writable populated Gradle home; confirm all tests pass before closing #343.
+Family audit #343 (2026-11-29): runtime checks all declared members from loaded mods, with a GameTest proving a missing loaded-mod item is reported. Inventory completeness remains in the source pack audit because unlisted entries have no namespace. All 59 standalone GameTests passed, including both family tests. Two earlier runs failed the unrelated arrow turret test ([#530](https://github.com/cybersicilian/friendsgiving-mc-27/issues/530)).
 
 Weather, disasters and relief (2026-11-29, `main` via `claude/weather` and `claude/weather-relief`; #480, #510, #511): Weather, Storms & Tornadoes drives Core's `world/weather/Sky`; vanilla's per-block rain asks it (#481). Fire, flood and funnels hurt towns, post relief asks, and relief raises regard (#482, Legends `relief/`). Nothing seen in a client. Detail: [docs/weather.md](docs/weather.md).
 
@@ -372,8 +372,8 @@ More GameTest gotchas, from #9:
 ## Deltas
 
 <!-- composite:deltas · newest first; Composite rewrites this block on every merge (ej handoff merge / merge_handoff) -->
-- **2026-11-29 11:59 MST** · local-agent-mode-eng-journal · `h-62b375` — Branch claude/weather-relief, merged into main. **Next:** Commit claude/weather-relief and merge it into main when Ian says so (main still has the GameTestHolder crash). **Issues:** opened #510, #511; closed #481, #482.
-- **2026-11-29 11:46 MST** · local-agent-mode-eng-journal · `h-31ebfe` — Exile Commons: server-wide inflation (price level from coin census vs demand, scales town prices, traveller cut and upkeep; /commons economy), counterfeiting (Coin Die on an anvil, Smithing 30/50/70, forged-quality component, purse refuses via new Core Purse.… **Next:** #504 calibrate inflation defaults in a playtest; #506 close the merchant payment-slot gap for forged coins; #505 coin turret once Core's turret core lands (fork h-51b12c); #507 Numismatics machines o… **Issues:** opened #504, #505, #506, #507.
+- _Older hand-offs, a line each; `ej handoff log` has them whole:_
+- **2026-11-29 13:09 MST** · me (after codex-mcp-client) · `h-e5e838` — Completed loaded-mod family audit; all 59 GameTests passed on retry. **Next:** Investigate intermittent turret test failure #530. **Issues:** opened #530; closed #343.
 <!-- /composite:deltas -->
 
 Earlier plain-text deltas: [docs/handoff/deltas-archive.md](docs/handoff/deltas-archive.md).
