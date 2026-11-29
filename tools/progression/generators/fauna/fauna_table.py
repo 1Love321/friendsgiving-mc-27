@@ -190,6 +190,14 @@ OVERHAUL_ACTS = [("end", 8), ("crimson", 5), ("warped", 5), ("nether", 5), ("sou
 OVERHAUL_EXTRA = {"endermanoverhaul:scarab": (1, ["#c:is_desert"]),
                   "endermanoverhaul:spirit": (5, ["minecraft:soul_sand_valley"])}
 
+# Mid-bosses (Ian, 2026-11-29: both come in). No ladder rung and no core: only Frontier and the ladder add rungs.
+MIDBOSSES = {
+    "friendsandfoes:wildfire": ("Its citadel in the Nether; it wakes when you enter. Shields of four blazes",
+                                "Drops blaze rods and its crown fragments; no core, no ladder rung"),
+    "alexsmobs:void_worm": ("Summoned by dropping a Mysterious Worm into the End's void",
+                            "Drops its eye, mandible, beak and effigy; no core, no ladder rung"),
+}
+
 # Two mods ship the same animal: one spawn stays, the other is removed (neoforge:remove_spawns, which runs after
 # every add). The kept one has the richer verb; the other mod's items stay.
 DEDUPE = {
@@ -275,7 +283,7 @@ ITEMS = [
     ("alexsmobs:echolocator", "keep", 3, "Cachalot echo from the deep ocean", "", "Design call: locator; finds caves"),
     ("alexsmobs:endolocator", "keep", 8, "Ender residue in the End", "", "Design call: locator; finds End cities"),
     ("alexsmobs:pupfish_locator*", "keep", 1, "A desert pupfish", "", "Design call: locator"),
-    ("alexsmobs:void_worm_*", "keep", 8, "Void Worm drops (boss call in #426)", "", ""),
+    ("alexsmobs:void_worm_*", "keep", 8, "Void Worm drops (an End mid-boss)", "", "Decor and the Void Worm Effigy"),
     # Naturalist
     ("naturalist:capture_net", "cut", "-", "One catching verb", "supplementaries:jar and supplementaries:cage", "Critters go in jars and cages (Bug Collector's Bible)"),
     ("naturalist:knapsack*", "cut", "-", "One bag", "Sophisticated Backpacks", ""),

@@ -10,6 +10,15 @@
   "iron": ["2f2f34", "46464c", "616168", "85858d", "a9a9b0"],
   "leaves": ["404040", "4f4f4f", "6a6a6a", "848484", "989898", "a8a8a8"],
   "needle": ["1d3b22", "2a5030", "3a6840", "4f8550"],
+  "chalk": ["6c6d6e", "8a8a86", "a6a5a0", "bdbcb5", "d0cec6", "e0ded5", "eeece3"],
+  "flint": ["14161b", "20242b", "2e343e", "414a58", "5d6878", "8893a3", "f5f3ea"],
+  "hazel": ["302821", "42382f", "544a3f", "665b4e", "776c5d", "89806f", "9d9584"],
+  "hazel_wood": ["5e4b33", "7a6446", "958060", "ad9876", "c2ae8b", "d3c19f", "e0d1b2"],
+  "rush": ["24331c", "324626", "435b2f", "577139", "6d8746", "869d58"],
+  "rush_seed": ["3a2614", "553a1e", "72502a", "8c6838"],
+  "stake": ["241d18", "352b24", "4a3e33", "5e5142", "726452"],
+  "withy": ["2a2616", "3d3720", "524a2b", "676036", "7e7746", "968f5a"],
+  "hazel_leaf": ["1c331a", "27461f", "345a28", "437032", "548540", "699a4f"],
   "redwood_wood_tone": {"stops": ["4a2420", "5d2e2a", "7c3a2e", "9a4634", "b5553c", "cb6747", "d8794f", "e28d60", "eea073"], "key": "c8674a"}
  },
  "families": [
@@ -50,6 +59,22 @@
    {"out": "entity/signs/redwood", "from": "entity/signs/spruce", "ramp": "redwood_wood_tone", "pbr": "none"},
    {"out": "entity/signs/hanging/redwood", "from": "entity/signs/hanging/spruce", "pbr": "none", "regions": [{"like": "block/stripped_spruce_log", "ramp": "redwood_wood_tone"}]},
    {"out": "gui/hanging_signs/redwood", "from": "gui/hanging_signs/spruce", "pbr": "none", "regions": [{"like": "block/stripped_spruce_log", "ramp": "redwood_wood_tone"}]}
+  ]},
+  {"name": "chalk", "namespace": "exile_wilderness", "root": "mods/exile-wilderness/src/main/resources", "pbr": "stone", "members": [
+   {"out": "block/chalk", "draw": "chalk", "compare": "block/calcite"},
+   {"out": "block/flinty_chalk", "draw": "flinty_chalk", "compare": "block/coal_ore"},
+   {"out": "block/polished_chalk", "draw": "polished_chalk", "compare": "block/polished_diorite"},
+   {"out": "block/chalk_bricks", "draw": "chalk_bricks", "compare": "block/stone_bricks"}
+  ]},
+  {"name": "wild_plants", "namespace": "exile_wilderness", "root": "mods/exile-wilderness/src/main/resources", "pbr": "wood", "members": [
+   {"out": "block/rush", "draw": "rush", "compare": "block/short_grass", "pbr": "none"},
+   {"out": "block/coppice_stool_side", "draw": "coppice_stool_side", "compare": "block/oak_log"},
+   {"out": "block/coppice_stool_top", "draw": "coppice_stool_top", "compare": "block/oak_log_top"},
+   {"out": "block/coppice_shoots_1", "draw": "coppice_shoots_1", "compare": "block/sweet_berry_bush_stage1", "pbr": "none"},
+   {"out": "block/coppice_shoots_2", "draw": "coppice_shoots_2", "compare": "block/sweet_berry_bush_stage2", "pbr": "none"},
+   {"out": "block/coppice_shoots_3", "draw": "coppice_shoots_3", "compare": "block/sweet_berry_bush_stage3", "pbr": "none"},
+   {"out": "block/wattle", "draw": "wattle", "compare": "block/oak_planks"},
+   {"out": "item/withy", "draw": "withy", "compare": "item/stick", "pbr": "none"}
   ]}
  ]
 }

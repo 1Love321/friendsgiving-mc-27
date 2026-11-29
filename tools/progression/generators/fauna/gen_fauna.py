@@ -19,8 +19,8 @@ DIR is a content index of the mods' jars (tools/progression/index_jars.py). Writ
 import argparse, csv, fnmatch, glob, io, json, os, re, sys
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
-from fauna_table import (ALCHEMY, CRITTERS, DEDUPE, ENCHANTMENTS, FOODS, HIDES, ITEMS, MOBS, OVERHAUL_ACTS,  # noqa: E402
-                         OVERHAUL_EXTRA, TINKERS)
+from fauna_table import (ALCHEMY, CRITTERS, DEDUPE, ENCHANTMENTS, FOODS, HIDES, ITEMS, MIDBOSSES, MOBS,  # noqa: E402
+                         OVERHAUL_ACTS, OVERHAUL_EXTRA, TINKERS)
 
 ROOT = os.path.abspath(os.path.join(os.path.dirname(__file__), "../../../.."))
 DP = os.path.join(ROOT, "datapacks/exile-progression/data")
@@ -173,7 +173,12 @@ def mob_rows(idx, table, gen, sp):
         taxon = sp.get(e, "")
         lk = "boss" if kind == "b" else "mob"
         gate = f"Found in {habitat_words(hab)}; level band {max(1, act * 10)}"
-        if e in DEDUPE:
+        if e in MIDBOSSES:
+            where, drops = MIDBOSSES[e]
+            rows.append([ns, "mob:" + e, name(idx, "entity", e), "miniboss", act,
+                         f"{where}; level band {max(1, act * 10)}", "", "", "", "hook", "core-hook",
+                         "Bestiary entry (Exile Core #19)", f"Mid-boss. {drops}. Scientific name {taxon}"])
+        elif e in DEDUPE:
             rows.append([ns, "mob:" + e, name(idx, "entity", e), lk, act, gate + " (spawn removed)", "", "", "",
                          "worldgen", "datapack", DEDUPE[e], f"Duplicate animal; {taxon}. Page kept for eggs and kin"])
         else:

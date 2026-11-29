@@ -49,3 +49,22 @@ Moved out of HANDOFF.md's Triage on 2026-11-29 (size limit); HANDOFF.md keeps th
 - Agents: [#397](https://github.com/cybersicilian/friendsgiving-mc-27/issues/397) small: index the Cosmonautics and Aeronautics jars and add a CelesTech-to-rockets part hand-off; done when `check_weave.py` has no UNINDEXED line.
 - Agents: [#337](https://github.com/cybersicilian/friendsgiving-mc-27/issues/337) small: Horseman, with its whistle gated by Herder's Training perk; done when it boots and the gate is in place.
 - Agents: [#338](https://github.com/cybersicilian/friendsgiving-mc-27/issues/338) small: Create Horse Power; settle its hard JEI dependency (the pack uses EMI) first; done when it boots and ROSTER.md records the JEI call.
+
+
+## Moved from HANDOFF.md Triage (2026-11-29, second pass)
+
+- In flight (fan-out sessions, 2026-11-29, one worktree each): [#308](https://github.com/cybersicilian/friendsgiving-mc-27/issues/308) (the blocker: main fails at datapack load), #298, #299, #320, #322, #323/#324, #332, #327/#328. Review their PRs, #308 first; #298, #299, #320 and #323 stack on `claude/inspiration-mods`.
+- Agents: [#370](https://github.com/cybersicilian/friendsgiving-mc-27/issues/370) small: continence client check and rate tuning; done when each check passes or has a fix.
+- Agents: [#314](https://github.com/cybersicilian/friendsgiving-mc-27/issues/314) small: Bok's Butterflies is pinned and wired; in a dev world catch a butterfly, jar it in a Supplementaries jar (stays animated?) and check the room scanner counts jar and bottle as decor.
+- Agents: [#315](https://github.com/cybersicilian/friendsgiving-mc-27/issues/315) medium: mineral specimens from one data table; done when its GameTest drops one and the scanner counts it.
+- Agents: [#335](https://github.com/cybersicilian/friendsgiving-mc-27/issues/335) medium: AstikorCarts Redux as the Act 1 cart (supply cart as nearby storage, plow trains Farming); done when it boots and the cart's GameTest passes.
+- Agents: [#319](https://github.com/cybersicilian/friendsgiving-mc-27/issues/319) small: put the four accepted mount rows (all yes, Ian 2026-11-29) in the design document.
+- Human (Ian): [#404](https://github.com/cybersicilian/friendsgiving-mc-27/issues/404) small: settle material-role calls C1-C10 in `docs/progression/material-roles.md` (each has a recommendation; C10 is recipe ingredients); then agents put the chosen verbs on the Exile Tinkers rows (#6 hook 2) and move the C10 recipes. Done when every row is ok, restated or resolved.
+- Human (Ian): [#274](https://github.com/cybersicilian/friendsgiving-mc-27/issues/274) small: give a verdict on each row of the inspiration wave (shortlist first); done when the accepted rows are in the design document and each has an issue.
+- Human (Ian): #219 small — play the Ledger (J, or the red ribbon on the inventory), the HUD gain ticker and the nearby-storage sheet once; done when each works or has a fix issue.
+- Agents: [#395](https://github.com/cybersicilian/friendsgiving-mc-27/issues/395) small, after #308 merges: boot-test and craft the industry-weave keystones (core 1, coil, motor, inscriber, structure assembler); done when the boot log is clean, EMI shows one route each and `check_weave.py` passes.
+- Human (Ian): [#396](https://github.com/cybersicilian/friendsgiving-mc-27/issues/396) small: three industry-weave calls (Oritech at Act 7 or 3-4, crushed ore into Oritech, the weave rule in the design document); done when the design document and the ledger agree.
+- Agents: [#384](https://github.com/cybersicilian/friendsgiving-mc-27/issues/384) medium: Resonance Bridge fluid faces on mana pools, Source jars and the blood altar. Ars' rituals and turrets stay dead without it; done when its GameTest pumps Liquid Resonance in and out of each.
+- Agents: [#383](https://github.com/cybersicilian/friendsgiving-mc-27/issues/383) medium: Resonance Bridge body bar (Ars mana, Botania mana items and Neo Vitae sigils on Iron's pool); done when each lowers Iron's bar in a GameTest and the stand-in rows are cut.
+- Human (Ian): [#368](https://github.com/cybersicilian/friendsgiving-mc-27/issues/368) small: rule on the magic pass's design changes (`docs/progression/magic-by-act.md`). Done when the Magic and Design tabs match.
+- Human (Ian): #170 small — two calls: remove the vanilla crafting table outright or keep it as an ingredient; fire bricks and terracotta in the pit kiln instead of the furnace.

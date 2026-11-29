@@ -30,9 +30,11 @@ from vanilla_kit import (VanillaJar, brightest_in, classify, contact_sheet, dark
                          luminance, parse_ramp, sample_ramp, saturated, strip, tone_map)
 import pbr  # noqa: E402
 from designs import DESIGNS  # noqa: E402
+from designs_wild import DESIGNS as WILD_DESIGNS  # noqa: E402
 from pixel_style import clumps  # noqa: E402
 
 HERE = os.path.dirname(os.path.abspath(__file__))
+DESIGNS = {**DESIGNS, **WILD_DESIGNS}
 DIRS = ("north", "south", "east", "west", "up", "down")
 
 

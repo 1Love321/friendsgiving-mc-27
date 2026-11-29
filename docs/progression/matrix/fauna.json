@@ -14,8 +14,7 @@
           "role": "The End's roaming boss: the Act 8 fight whose drops keep their loot minus cut gear (#426 decides mid-boss or off).",
           "gap": "#426",
           "takes": [
-            {"from": "minecraft:end", "via": "place", "what": "summoned in the End"},
-            {"from": "alexsmobs:creatures", "via": "drop", "what": "called with the endolocator line's void matter"}
+            {"from": "minecraft:end", "via": "place", "what": "in the End"}
           ]}
       }
     },

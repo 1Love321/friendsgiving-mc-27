@@ -41,13 +41,16 @@ else echo "server-port=$PORT" >> server.properties; fi
 printf -- '-Xmx%s\n-Xlog:gc*:file=logs/gc.log:time,uptime\n' "${BOOT_XMX:-8G}" > user_jvm_args.txt
 rm -f boot.log
 mkfifo -m 600 console.fifo 2>/dev/null || true
-( sleep 900; echo stop ) > console.fifo &
+# Hold the console open for the whole run: when the last writer closes, the server reads end of input and its JVM
+# exits within seconds of Done, so BOOT_HOLD never held (found 29 Nov 2026). Every stop goes through fd 3.
+exec 3<>console.fifo
+( sleep 900; echo stop >&3 ) &
 TIMER=$!
 ./run.sh nogui < console.fifo 2>&1 | tee boot.log | while IFS= read -r line; do
   case "$line" in
     # BOOT_HOLD=<seconds> keeps the server ticking that long after Done (lazily loaded classes, such as entity
     # tracking, only apply their mixins once the world runs).
-    *"Done ("*) kill "$TIMER" 2>/dev/null; ( sleep "${BOOT_HOLD:-0}"; echo stop > console.fifo ) & ;;
+    *"Done ("*) kill "$TIMER" 2>/dev/null; ( sleep "${BOOT_HOLD:-0}"; echo stop >&3 ) & ;;
     # A crashed server can hang on non-daemon threads; kill this server's JVM (matched by working directory).
     *"This crash report has been saved to"*)
       ( sleep 20; for pid in $(pgrep -f "unix_args.txt nogui"); do
@@ -57,6 +60,7 @@ TIMER=$!
   esac
 done || echo "Server exited with an error"
 kill "$TIMER" 2>/dev/null || true
+exec 3>&-
 rm -f console.fifo
 grep -E "Done \(|ERROR|Exception|Mixin apply failed|Missing or unsupported mandatory dependencies" boot.log | head -200 > boot-summary.txt || true
 echo "Log: $RUN/server/boot.log  Summary: $RUN/server/boot-summary.txt"
