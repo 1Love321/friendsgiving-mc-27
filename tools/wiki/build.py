@@ -1,0 +1,1716 @@
+#!/usr/bin/env python3
+"""Build the Starfall Wiki: a Terraria-wiki-style site generated from the pack's own data.
+
+Reads, from this repository:
+  * every mod under mods/ and data pack under datapacks/ (lang, item/block models, textures,
+    recipes, tags, loot tables, Exile Core and Exile Frontier data),
+  * the design document's Markdown export (tools/encyclopedia/src, shared with the Compendium),
+  * the progression ledger (tools/wiki/ledger/*.csv|*.json), when it exists,
+  * the pack manifest (pack/mods/*.pw.toml),
+and writes dist/index.html (the site shell), dist/data/wiki.json (pages and recipes) and
+dist/data/sprites.json (textures as data URIs).
+
+    python3 tools/wiki/build.py                  # build
+    python3 tools/wiki/build.py --check          # build and print a report, write nothing
+    python3 tools/wiki/build.py --inline         # one self-contained HTML file (for local viewing)
+    python3 tools/wiki/build.py --vanilla PATH   # a Minecraft client jar or extracted assets dir, for vanilla sprites
+
+No third-party packages. See README.md.
+"""
+from __future__ import annotations
+
+import argparse
+import base64
+import csv
+import datetime as dt
+import html
+import json
+import re
+import subprocess
+import sys
+import zipfile
+from collections import defaultdict
+from pathlib import Path
+
+HERE = Path(__file__).resolve().parent
+ROOT = HERE.parent.parent
+
+CONF = json.loads((HERE / "wiki.json").read_text())
+MODS = CONF["mods"]
+
+TYPE_LABEL = {
+    "item": "Items", "block": "Blocks", "mob": "Mobs", "boss": "Bosses", "biome": "Biomes",
+    "npc": "Town folk", "potion": "Potions", "food": "Food", "skill": "Skills", "perk": "Perks",
+    "feat": "Feats", "background": "Backgrounds", "material": "Materials", "species": "Flora and fauna",
+    "ingredient": "Alchemy ingredients", "station": "Crafting stations", "vehicle": "Vehicles",
+    "room": "Rooms", "act": "Acts", "mod": "Mods", "chest": "Loot chests", "guide": "Guides",
+}
+ACT_NAMES: dict[int, str] = {}
+
+
+# ---------------------------------------------------------------- helpers
+
+def jload(p: Path):
+    try:
+        return json.loads(p.read_text(encoding="utf-8"))
+    except Exception as e:  # malformed data should not stop the build
+        WARN.append(f"unreadable JSON {p.relative_to(ROOT)}: {e}")
+        return None
+
+
+WARN: list[str] = []
+
+
+def ns_of(rid: str) -> str:
+    return rid.split(":", 1)[0] if ":" in rid else "minecraft"
+
+
+def path_of(rid: str) -> str:
+    return rid.split(":", 1)[1] if ":" in rid else rid
+
+
+def full(rid: str) -> str:
+    return rid if ":" in rid else "minecraft:" + rid
+
+
+def pretty(path: str) -> str:
+    words = re.sub(r"[_/]+", " ", path).strip().split()
+    small = {"of", "and", "the", "a", "in", "on", "to", "with"}
+    return " ".join(w if (i and w in small) else w[:1].upper() + w[1:] for i, w in enumerate(words))
+
+
+def esc(s) -> str:
+    return html.escape(str(s), quote=True)
+
+
+def norm(t: str) -> str:
+    t = re.sub(r"\((ours|ours, [^)]*)\)", "", t, flags=re.I)
+    t = re.sub(r"[*_`'\u2019]", "", t)
+    t = re.sub(r"\s*\([^)]*\)\s*$", "", t)
+    t = re.sub(r"^the\s+", "", t.strip(), flags=re.I)
+    return re.sub(r"[^a-z0-9]+", " ", t.lower()).strip()
+
+
+def slugify(t: str) -> str:
+    s = re.sub(r"[^a-z0-9]+", "-", t.lower()).strip("-")
+    return s or "page"
+
+
+def first_int(s) -> int | None:
+    m = re.search(r"\d+", str(s))
+    return int(m.group()) if m else None
+
+
+# ---------------------------------------------------------------- inline Markdown
+
+def md_inline(s: str) -> str:
+    s = html.unescape(s)
+    s = s.replace("\\|", "|").replace("&#91;", "[")
+    s = re.sub(r"\\([\[\]()*_`#>|-])", r"\1", s)
+    out = html.escape(s, quote=False)
+    out = re.sub(r"`([^`]+)`", r"<code>\1</code>", out)
+    out = re.sub(r"\*\*(.+?)\*\*", r"<b>\1</b>", out)
+    out = re.sub(r"(?<![\w*])\*(?!\s)(.+?)(?<!\s)\*(?![\w*])", r"<i>\1</i>", out)
+    out = re.sub(r"\[([^\]]+)\]\((https?://[^)\s]+)\)", r'<a href="\2" target="_blank" rel="noopener">\1</a>', out)
+    return out
+
+
+def md_block(text: str) -> str:
+    """A small Markdown renderer: paragraphs, ###-headings, lists, tables, quotes."""
+    lines = text.replace("\r\n", "\n").split("\n")
+    out: list[str] = []
+    i = 0
+    while i < len(lines):
+        st = lines[i].strip()
+        if not st:
+            i += 1
+            continue
+        if st.startswith("[embedded content") or st.startswith("&#91;embedded content"):
+            out.append('<p class="note">A diagram lives here in the design document.</p>')
+            i += 1
+            continue
+        m = re.match(r"^(#{2,6})\s+(.*)$", st)
+        if m:
+            lvl = min(4, len(m.group(1)) + 1)
+            out.append(f"<h{lvl}>{md_inline(m.group(2))}</h{lvl}>")
+            i += 1
+            continue
+        if st.startswith("|"):
+            rows = []
+            while i < len(lines) and lines[i].strip().startswith("|"):
+                rows.append(lines[i].strip())
+                i += 1
+            out.append(md_table(rows))
+            continue
+        if re.match(r"^([-*+]|\d+[.)])\s+", st):
+            ordered = bool(re.match(r"^\d", st))
+            items = []
+            while i < len(lines) and re.match(r"^\s*([-*+]|\d+[.)])\s+", lines[i]):
+                items.append(re.sub(r"^\s*([-*+]|\d+[.)])\s+", "", lines[i]))
+                i += 1
+                while i < len(lines) and lines[i].startswith("  ") and lines[i].strip() and not re.match(r"^\s*([-*+]|\d+[.)])\s+", lines[i]):
+                    items[-1] += " " + lines[i].strip()
+                    i += 1
+            tag = "ol" if ordered else "ul"
+            out.append(f"<{tag}>" + "".join(f"<li>{md_inline(x)}</li>" for x in items) + f"</{tag}>")
+            continue
+        if st.startswith(">"):
+            buf = []
+            while i < len(lines) and lines[i].strip().startswith(">"):
+                buf.append(lines[i].strip()[1:].strip())
+                i += 1
+            out.append(f"<blockquote>{md_inline(' '.join(buf))}</blockquote>")
+            continue
+        buf = [st]
+        i += 1
+        while i < len(lines) and lines[i].strip() and not re.match(r"^(#{1,6}\s|\||[-*+]\s|\d+[.)]\s|>)", lines[i].strip()):
+            buf.append(lines[i].strip())
+            i += 1
+        out.append(f"<p>{md_inline(' '.join(buf))}</p>")
+    return "\n".join(out)
+
+
+def split_row(row: str) -> list[str]:
+    row = row.strip().strip("|")
+    cells, cur, k = [], "", 0
+    while k < len(row):
+        ch = row[k]
+        if ch == "\\" and k + 1 < len(row):
+            cur += row[k:k + 2]
+            k += 2
+            continue
+        if ch == "|":
+            cells.append(cur.strip())
+            cur = ""
+        else:
+            cur += ch
+        k += 1
+    cells.append(cur.strip())
+    return cells
+
+
+def parse_table(rows: list[str]) -> tuple[list[str], list[list[str]]]:
+    head = [html.unescape(c) for c in split_row(rows[0])]
+    body = [split_row(r) for r in rows[1:] if not re.match(r"^\|?\s*:?-{3,}", r.strip())]
+    return head, body
+
+
+def md_table(rows: list[str]) -> str:
+    head, body = parse_table(rows)
+    h = "".join(f"<th>{md_inline(c)}</th>" for c in head)
+    b = "".join("<tr>" + "".join(f"<td>{md_inline(c)}</td>" for c in r) + "</tr>" for r in body)
+    return f'<div class="tw"><table class="wt"><thead><tr>{h}</tr></thead><tbody>{b}</tbody></table></div>'
+
+
+# ---------------------------------------------------------------- the design document
+
+class Doc:
+    """The design document's tabs, split into sections by heading."""
+
+    def __init__(self, src: Path):
+        self.sections: dict[tuple[str, str], str] = {}
+        self.order: list[tuple[str, str]] = []
+        for f in sorted(src.glob("*.md")):
+            heading, buf = None, []
+            for line in f.read_text(encoding="utf-8").split("\n"):
+                m = re.match(r"^(#{1,4})\s+(.*)$", line.strip())
+                if m:
+                    if heading:
+                        self._add(f.name, heading, buf)
+                    heading, buf = html.unescape(m.group(2)).strip(), []
+                else:
+                    buf.append(line)
+            if heading:
+                self._add(f.name, heading, buf)
+
+    def _add(self, fname, heading, buf):
+        key = (fname, heading)
+        self.sections[key] = "\n".join(buf)
+        self.order.append(key)
+
+    def get(self, fname, heading) -> str | None:
+        return self.sections.get((fname, heading))
+
+    def table(self, fname, heading):
+        body = self.get(fname, heading)
+        if body is None:
+            return None
+        rows = [l.strip() for l in body.split("\n") if l.strip().startswith("|")]
+        # first table in the section only
+        tbl, started = [], False
+        for l in body.split("\n"):
+            if l.strip().startswith("|"):
+                tbl.append(l.strip())
+                started = True
+            elif started:
+                break
+        return parse_table(tbl) if tbl else None
+
+    def prose(self, fname, heading) -> str:
+        """The paragraphs of a section before its first table (for summaries)."""
+        body = self.get(fname, heading) or ""
+        paras = []
+        for block in re.split(r"\n\s*\n", body):
+            b = block.strip()
+            if not b or b.startswith("|") or b.startswith("[embedded") or b.startswith("&#91;"):
+                if b.startswith("|"):
+                    break
+                continue
+            paras.append(b)
+        return md_block("\n\n".join(paras[:2]))
+
+
+# ---------------------------------------------------------------- the pages
+
+class Wiki:
+    def __init__(self):
+        self.pages: dict[str, dict] = {}       # key -> page
+        self.by_id: dict[str, str] = {}        # game id -> key
+        self.by_norm: dict[str, str] = {}      # normalized title -> key
+        self.recipes: list[dict] = []
+        self.tags: dict[str, set[str]] = defaultdict(set)   # "item:c:ingots/steel" -> ids
+        self.tex: dict[str, Path | bytes] = {}            # texture id -> file
+        self.lang: dict[str, str] = {}
+        self.models: dict[str, dict] = {}                 # "ns:item/x" -> model json
+        self.blockstates: set[str] = set()
+        self.used_tex: set[str] = set()
+        self.art: dict[str, str] = {}
+
+    # -- pages
+    def page(self, key: str, **kw) -> dict:
+        p = self.pages.get(key)
+        if p is None:
+            p = {"key": key, "t": kw.get("t", key), "k": kw.get("k", "item"), "ib": [], "sec": [],
+                 "cat": set(), "src": set()}
+            self.pages[key] = p
+            self.by_norm.setdefault(norm(p["t"]), key)
+        for k, v in kw.items():
+            if v is None:
+                continue
+            if k == "t" and p.get("t") and p["t"] != key:
+                continue
+            p[k] = v
+        if p.get("id"):
+            self.by_id[p["id"]] = key
+        return p
+
+    def item_page(self, rid: str, kind: str | None = None) -> dict:
+        rid = full(rid)
+        key = self.by_id.get(rid) or rid
+        p = self.pages.get(key)
+        if p is None:
+            p = self.page(key, t=self.name(rid), k=kind or ("block" if self.is_block(rid) else "item"), id=rid, m=ns_of(rid))
+            if not any(f"{pre}.{ns_of(rid)}.{path_of(rid)}" in self.lang for pre in ("item", "block", "entity", "biome")):
+                p["auto_t"] = True
+        elif kind and p["k"] in ("item", "block") and kind not in ("item", "block"):
+            p["k"] = kind
+        return p
+
+    def find(self, title: str) -> dict | None:
+        k = self.by_norm.get(norm(title))
+        return self.pages.get(k) if k else None
+
+    def name(self, rid: str) -> str:
+        rid = full(rid)
+        ns, pth = ns_of(rid), path_of(rid)
+        for pre in ("item", "block", "entity", "biome", "fluid", "effect"):
+            v = self.lang.get(f"{pre}.{ns}.{pth}")
+            if v:
+                return v
+        return pretty(pth)
+
+    def is_block(self, rid: str) -> bool:
+        return full(rid) in self.blockstates
+
+    def add_ib(self, p: dict, label: str, value: str, front=False):
+        if not value:
+            return
+        for row in p["ib"]:
+            if row[0] == label:
+                return
+        (p["ib"].insert(0, [label, value]) if front else p["ib"].append([label, value]))
+
+    def add_sec(self, p: dict, heading: str, body: str):
+        if body and body.strip():
+            p["sec"].append([heading, body])
+
+    def link(self, rid_or_key: str, text: str | None = None) -> str:
+        """A wiki link token. Resolved to a slug in finalize()."""
+        return f"\u0001{rid_or_key}\u0002{esc(text) if text else ''}\u0003"
+
+    def ilink(self, rid: str, count=None) -> str:
+        """An item link with its sprite."""
+        c = f"\u0004{count}" if count not in (None, 1, "1") else ""
+        return f"\u0005{full(rid)}{c}\u0006"
+
+
+W = Wiki()
+
+
+# ---------------------------------------------------------------- reading the mods
+
+def resource_roots(mod_dir: Path) -> list[Path]:
+    roots = []
+    for rel in ("src/main/resources", "src/main/generated", "common/src/main/resources", "common/src/main/generated",
+                "neoforge/src/main/resources", "neoforge/src/main/generated", ""):
+        p = mod_dir / rel if rel else mod_dir
+        if (p / "assets").is_dir() or (p / "data").is_dir():
+            roots.append(p)
+    return roots
+
+
+def all_roots() -> list[tuple[str, Path]]:
+    out = []
+    for base in ("mods", "datapacks"):
+        for d in sorted((ROOT / base).iterdir()):
+            if d.is_dir():
+                for r in resource_roots(d):
+                    out.append((d.name, r))
+    return out
+
+
+def read_assets(roots):
+    for _, r in roots:
+        a = r / "assets"
+        if not a.is_dir():
+            continue
+        for nsd in a.iterdir():
+            ns = nsd.name
+            lang = nsd / "lang" / "en_us.json"
+            if lang.is_file():
+                d = jload(lang) or {}
+                W.lang.update({k: v for k, v in d.items() if isinstance(v, str)})
+            for kind in ("item", "block"):
+                md = nsd / "models" / kind
+                if md.is_dir():
+                    for f in md.rglob("*.json"):
+                        rel = f.relative_to(md).with_suffix("").as_posix()
+                        W.models[f"{ns}:{kind}/{rel}"] = jload(f) or {}
+            bs = nsd / "blockstates"
+            if bs.is_dir():
+                for f in bs.glob("*.json"):
+                    W.blockstates.add(f"{ns}:{f.stem}")
+            tx = nsd / "textures"
+            if tx.is_dir():
+                for f in tx.rglob("*.png"):
+                    W.tex[f"{ns}:{f.relative_to(tx).with_suffix('').as_posix()}"] = f
+
+
+def read_vanilla(path: str | None):
+    if not path:
+        return
+    p = Path(path).expanduser()
+    if p.is_file() and p.suffix == ".jar":
+        z = zipfile.ZipFile(p)
+        for n in z.namelist():
+            m = re.match(r"assets/minecraft/textures/((?:item|block)/.+)\.png$", n)
+            if m:
+                W.tex.setdefault("minecraft:" + m.group(1), z.read(n))
+            m = re.match(r"assets/minecraft/models/((?:item|block)/.+)\.json$", n)
+            if m:
+                W.models.setdefault("minecraft:" + m.group(1), json.loads(z.read(n)))
+            m = re.match(r"assets/minecraft/blockstates/(.+)\.json$", n)
+            if m:
+                W.blockstates.add("minecraft:" + m.group(1))
+        lang = "assets/minecraft/lang/en_us.json"
+        if lang in z.namelist():
+            for k, v in json.loads(z.read(lang)).items():
+                W.lang.setdefault(k, v)
+    elif p.is_dir():
+        base = p / "assets" / "minecraft" if (p / "assets").is_dir() else p
+        for f in (base / "textures").rglob("*.png"):
+            W.tex.setdefault("minecraft:" + f.relative_to(base / "textures").with_suffix("").as_posix(), f)
+        for kind in ("item", "block"):
+            for f in (base / "models" / kind).rglob("*.json"):
+                W.models.setdefault(f"minecraft:{kind}/" + f.relative_to(base / "models" / kind).with_suffix("").as_posix(), jload(f) or {})
+        for f in (base / "blockstates").glob("*.json"):
+            W.blockstates.add("minecraft:" + f.stem)
+    else:
+        WARN.append(f"--vanilla {path}: not a jar or directory")
+
+
+def model_textures(mid: str, depth=0) -> dict:
+    """The merged texture map of a model and its parents."""
+    if depth > 8:
+        return {}
+    m = W.models.get(full(mid))
+    if m is None:
+        return {}
+    tx = {}
+    if m.get("parent"):
+        tx.update(model_textures(m["parent"], depth + 1))
+    tx.update(m.get("textures", {}) or {})
+    return tx
+
+
+def parent_chain(mid: str) -> list[str]:
+    out, cur = [], full(mid)
+    for _ in range(8):
+        m = W.models.get(cur)
+        if not m or not m.get("parent"):
+            break
+        cur = full(m["parent"])
+        out.append(cur)
+    return out
+
+
+def resolve_ref(tx: dict, v: str, depth=0) -> str | None:
+    while isinstance(v, str) and v.startswith("#") and depth < 8:
+        v = tx.get(v[1:])
+        depth += 1
+    return full(v) if isinstance(v, str) else None
+
+
+def sprite_for(rid: str):
+    """Sprite spec for an item: {'i': tex} flat, {'b': [top, side]} a block cube, or None."""
+    rid = full(rid)
+    ns, pth = ns_of(rid), path_of(rid)
+    im = f"{ns}:item/{pth}"
+    if im in W.models:
+        chain = parent_chain(im)
+        tx = model_textures(im)
+        block_parent = next((c for c in chain if ":block/" in c), None)
+        if "layer0" in tx and not block_parent:
+            t = resolve_ref(tx, tx["layer0"])
+            return {"i": t} if t else None
+        if block_parent:
+            return block_sprite(block_parent) or ({"i": resolve_ref(tx, tx["layer0"])} if "layer0" in tx else None)
+    bm = f"{ns}:block/{pth}"
+    if bm in W.models:
+        return block_sprite(bm)
+    # conventional fallbacks
+    for cand in (f"{ns}:item/{pth}", f"{ns}:block/{pth}"):
+        if cand in W.tex:
+            return {"i": cand} if ":item/" in cand else {"b": [cand, cand]}
+    if ns == "minecraft":
+        return {"i": f"minecraft:item/{pth}"} if f"minecraft:item/{pth}" in W.tex else None
+    return None
+
+
+def block_sprite(bm: str):
+    tx = model_textures(bm)
+    if not tx:
+        return None
+    def g(*names):
+        for n in names:
+            if n in tx:
+                r = resolve_ref(tx, tx[n])
+                if r:
+                    return r
+        return None
+    top = g("top", "end", "up", "all", "texture", "particle", "side")
+    side = g("side", "front", "north", "all", "texture", "particle", "top")
+    if not (top or side):
+        return None
+    chain = [bm] + parent_chain(bm)
+    flat = any(re.search(r"(cross|flower_pot_cross|tinted_cross|crop|door|pane|rail|torch|carpet)", c) for c in chain)
+    if flat:
+        return {"i": g("cross", "plant", "texture", "all", "particle", "side") or side or top}
+    return {"b": [top or side, side or top]}
+
+
+def read_tags(roots):
+    for _, r in roots:
+        d = r / "data"
+        if not d.is_dir():
+            continue
+        for nsd in d.iterdir():
+            for reg in ("item", "block", "entity_type", "items", "blocks"):
+                td = nsd / "tags" / reg
+                if not td.is_dir():
+                    continue
+                kind = reg.rstrip("s") if reg in ("items", "blocks") else reg
+                for f in td.rglob("*.json"):
+                    j = jload(f) or {}
+                    tag = f"{nsd.name}:{f.relative_to(td).with_suffix('').as_posix()}"
+                    for v in j.get("values", []):
+                        if isinstance(v, dict):
+                            v = v.get("id")
+                        if isinstance(v, str):
+                            W.tags[f"{kind}:{tag}"].add(v)
+
+
+def tag_members(tag: str, kind="item", seen=None) -> list[str]:
+    seen = seen or set()
+    if tag in seen:
+        return []
+    seen.add(tag)
+    out = []
+    for v in sorted(W.tags.get(f"{kind}:{tag}", ())):
+        if v.startswith("#"):
+            out += tag_members(v[1:], kind, seen)
+        else:
+            out.append(full(v))
+    if not out and kind == "item":
+        out = tag_members(tag, "block", seen)
+    return list(dict.fromkeys(out))
+
+
+# ---------------------------------------------------------------- recipes
+
+STATION_NAMES = {
+    "minecraft:crafting_shaped": "Crafting grid", "minecraft:crafting_shapeless": "Crafting grid",
+    "minecraft:smelting": "Furnace", "minecraft:blasting": "Blast furnace", "minecraft:smoking": "Smoker",
+    "minecraft:campfire_cooking": "Campfire", "minecraft:stonecutting": "Stonecutter",
+    "minecraft:smithing_transform": "Smithing table", "minecraft:smithing_trim": "Smithing table",
+}
+SKIP_RECIPE_TYPES = {"minecraft:crafting_special_", "neoforge:conditional"}
+
+
+def slot_from(ing) -> dict | None:
+    """One ingredient slot: {'o': [ids], 'tag': '...', 'n': count, 'fl': fluid}."""
+    if ing is None:
+        return None
+    if isinstance(ing, list):
+        opts, tag = [], None
+        for x in ing:
+            s = slot_from(x)
+            if s:
+                opts += s.get("o", [])
+                tag = tag or s.get("tag")
+        return {"o": list(dict.fromkeys(opts)), **({"tag": tag} if tag else {})} if opts or tag else None
+    if isinstance(ing, str):
+        if ing.startswith("#"):
+            return {"tag": ing[1:], "o": tag_members(ing[1:])}
+        return {"o": [full(ing)]}
+    if not isinstance(ing, dict):
+        return None
+    n = ing.get("count") or ing.get("amount")
+    inner = ing.get("ingredient") or ing.get("basePredicate")
+    if inner and not ("item" in ing or "tag" in ing or "id" in ing):
+        s = slot_from(inner)
+    elif "tag" in ing:
+        s = {"tag": ing["tag"], "o": tag_members(ing["tag"])}
+    elif "item" in ing:
+        s = {"o": [full(ing["item"])]}
+    elif "items" in ing and isinstance(ing["items"], (list, str)):
+        s = slot_from(ing["items"])
+    elif "id" in ing and isinstance(ing["id"], str):
+        s = {"o": [full(ing["id"])]}
+    elif "fluid" in ing:
+        s = {"fl": full(ing["fluid"]) if isinstance(ing["fluid"], str) else str(ing["fluid"])}
+    elif "fluidName" in ing:
+        s = {"fl": full(ing["fluidName"])}
+    else:
+        return None
+    if s is None:
+        return None
+    if n and n != 1:
+        s["n"] = n
+    return s
+
+
+def results_from(j: dict) -> list[dict]:
+    out = []
+    for key in ("result", "results", "output", "outputs", "itemOutput", "fluidOutput", "fluidOutputs"):
+        v = j.get(key)
+        if v is None:
+            continue
+        for x in (v if isinstance(v, list) else [v]):
+            s = slot_from(x)
+            if s:
+                if isinstance(x, dict) and x.get("chance"):
+                    s["ch"] = x["chance"]
+                out.append(s)
+    return out
+
+
+def add_recipe(rid: str, j: dict, mod: str):
+    rtype = full(j.get("type", "")) if j.get("type") else ""
+    if not rtype or any(rtype.startswith(s) for s in SKIP_RECIPE_TYPES) or "trim" in rtype:
+        return
+    if ns_of(rtype) not in MODS:
+        return  # compat recipes for machines of mods that are not in the pack
+    r = {"id": rid, "ty": rtype, "m": mod}
+    station = STATION_NAMES.get(rtype)
+    if not station:
+        station = pretty(path_of(rtype))
+        if ns_of(rtype) not in ("minecraft",):
+            station = f"{MODS.get(ns_of(rtype), {}).get('short', pretty(ns_of(rtype)))} {station}"
+    r["st"] = station
+    ins: list[dict] = []
+    if rtype == "minecraft:crafting_shaped":
+        key = {k: slot_from(v) for k, v in (j.get("key") or {}).items()}
+        pat = j.get("pattern", [])
+        grid = []
+        for row in pat:
+            grid.append([key.get(ch) if ch != " " else None for ch in row])
+        r["g"] = grid
+        counts: dict[str, int] = defaultdict(int)
+        for row in pat:
+            for ch in row:
+                if ch != " ":
+                    counts[ch] += 1
+        for ch, c in counts.items():
+            s = key.get(ch)
+            if s:
+                s = dict(s)
+                s["n"] = c
+                ins.append(s)
+    else:
+        for k in ("ingredients", "ingredient", "input", "inputs", "base", "addition", "template", "fluidInput", "fluidInputs", "itemInput"):
+            v = j.get(k)
+            if v is None:
+                continue
+            if k in ("ingredients", "inputs", "fluidInputs") and isinstance(v, list):
+                for x in v:
+                    s = slot_from(x)
+                    if s:
+                        ins.append(s)
+            else:
+                s = slot_from(v)
+                if s:
+                    ins.append(s)
+        # merge repeats (four amethyst slots -> amethyst x4)
+        merged: list[dict] = []
+        for s in ins:
+            hit = next((m for m in merged if m.get("o") == s.get("o") and m.get("tag") == s.get("tag") and m.get("fl") == s.get("fl")), None)
+            if hit and "fl" not in s:
+                hit["n"] = hit.get("n", 1) + s.get("n", 1)
+            else:
+                merged.append(dict(s))
+        ins = merged
+    outs = results_from(j)
+    if not outs or not ins:
+        return
+    r["in"], r["out"] = ins, outs
+    for k in ("time", "cookingtime", "processingTime", "duration"):
+        if j.get(k):
+            r["time"] = j[k]
+            break
+    W.recipes.append(r)
+
+
+def read_recipes(roots):
+    seen = {}
+    for mod, r in roots:
+        d = r / "data"
+        if not d.is_dir():
+            continue
+        for nsd in d.iterdir():
+            for rd in (nsd / "recipe", nsd / "recipes"):
+                if not rd.is_dir():
+                    continue
+                for f in rd.rglob("*.json"):
+                    rid = f"{nsd.name}:{f.relative_to(rd).with_suffix('').as_posix()}"
+                    seen[rid] = (f, nsd.name)  # later roots (neoforge) win over common
+    for rid, (f, ns) in sorted(seen.items()):
+        j = jload(f)
+        if isinstance(j, dict):
+            if j.get("type") == "neoforge:conditional" and j.get("recipes"):
+                j = j["recipes"][0].get("recipe", {})
+            add_recipe(rid, j, ns)
+
+
+# ---------------------------------------------------------------- loot tables
+
+def count_text(fns) -> str:
+    for fn in fns or []:
+        if full(fn.get("function", "")) == "minecraft:set_count":
+            c = fn.get("count")
+            if isinstance(c, (int, float)):
+                return str(int(c))
+            if isinstance(c, dict) and "min" in c:
+                return f"{int(c['min'])}–{int(c['max'])}"
+    return "1"
+
+
+def loot_entries(table: dict) -> list[dict]:
+    """Flatten a loot table into [{'id', 'n', 'p'}] with per-roll chance."""
+    out = []
+
+    def walk(entries, share, rolls):
+        tw = sum(e.get("weight", 1) for e in entries if e.get("type") not in ("minecraft:alternatives",)) or 1
+        for e in entries:
+            t = full(e.get("type", "minecraft:item"))
+            p = share * e.get("weight", 1) / tw
+            for c in e.get("conditions", []) or []:
+                if full(c.get("condition", "")) in ("minecraft:random_chance", "minecraft:random_chance_with_enchanted_bonus"):
+                    ch = c.get("chance", c.get("unenchanted_chance", 1))
+                    p *= ch if isinstance(ch, (int, float)) else 1
+            if t == "minecraft:item":
+                out.append({"id": full(e["name"]), "n": count_text(e.get("functions")), "p": round(p, 4), "r": rolls})
+            elif t == "minecraft:tag":
+                for m in tag_members(e["name"])[:1]:
+                    out.append({"id": m, "n": count_text(e.get("functions")), "p": round(p, 4), "r": rolls})
+            elif t in ("minecraft:alternatives", "minecraft:group", "minecraft:sequence"):
+                walk(e.get("children", []), p if t != "minecraft:alternatives" else share, rolls)
+
+    for pool in table.get("pools", []):
+        rolls = pool.get("rolls", 1)
+        if isinstance(rolls, dict):
+            rolls = f"{int(rolls.get('min', 1))}–{int(rolls.get('max', 1))}"
+        walk(pool.get("entries", []), 1.0, rolls)
+    return out
+
+
+def read_loot(roots):
+    for mod, r in roots:
+        d = r / "data"
+        if not d.is_dir():
+            continue
+        for nsd in d.iterdir():
+            ld = nsd / "loot_table"
+            if not ld.is_dir():
+                continue
+            for f in ld.rglob("*.json"):
+                rel = f.relative_to(ld).with_suffix("").as_posix()
+                kind, _, rest = rel.partition("/")
+                j = jload(f) or {}
+                entries = loot_entries(j)
+                if not entries:
+                    continue
+                src_id = f"{nsd.name}:{rest}"
+                if kind == "blocks":
+                    if all(e["id"] == src_id for e in entries):
+                        continue  # drops itself: nothing to say
+                    p = W.item_page(src_id, "block")
+                    p.setdefault("drops", []).extend(entries)
+                    for e in entries:
+                        W.item_page(e["id"]).setdefault("from", []).append(["Mined from", src_id])
+                elif kind == "entities":
+                    p = W.item_page(src_id, "mob")
+                    p["drops"] = entries
+                    for e in entries:
+                        W.item_page(e["id"]).setdefault("from", []).append(["Dropped by", src_id])
+                elif kind == "chests":
+                    title = pretty(rest) + " chest"
+                    key = f"chest:{nsd.name}:{rest}"
+                    p = W.page(key, t=title, k="chest", m=nsd.name)
+                    p["drops"] = entries
+                    p["cat"].add("Loot chests")
+                    for e in entries:
+                        W.item_page(e["id"]).setdefault("from", []).append(["Found in", key])
+
+
+# ---------------------------------------------------------------- Exile data
+
+def exile_dirs(name: str) -> list[Path]:
+    out = []
+    for _, r in ALL_ROOTS:
+        d = r / "data"
+        if d.is_dir():
+            for nsd in d.iterdir():
+                p = nsd / "exile" / name
+                if p.is_dir():
+                    out.append(p)
+    return out
+
+
+def read_skills():
+    area_names = {"settle": "Settle", "make": "Make", "fight": "Fight"}
+    xp_by_skill: dict[str, list] = defaultdict(list)
+    for d in exile_dirs("skill_xp"):
+        for f in sorted(d.glob("*.json")):
+            j = jload(f) or {}
+            sk = j.get("skill")
+            for k, v in (j.get("entries") or {}).items():
+                if isinstance(v, dict) and sk:
+                    xp_by_skill[sk].append((k, v, f.stem))
+            if not sk:
+                for k, v in j.items():
+                    if isinstance(v, dict) and v.get("skill"):
+                        xp_by_skill[v["skill"]].append((k, v, f.stem))
+    for d in exile_dirs("skills"):
+        for f in sorted(d.glob("*.json")):
+            j = jload(f) or {}
+            sid = j.get("skill", f.stem)
+            name = j.get("root", {}).get("name") or pretty(sid)
+            area = area_names.get(j.get("area", ""), pretty(j.get("area", "")))
+            p = W.page(f"skill:{sid}", t=name, k="skill", m="exile_core", sub=area)
+            p["cat"].add(f"{area} skills")
+            W.add_ib(p, "Area", W.link(f"guide-skills", area))
+            W.add_ib(p, "Trained by", esc(j.get("trained_by", "")))
+            W.add_ib(p, "Stations", esc(j.get("stations", "")))
+            W.add_ib(p, "Levels", "1–99")
+            p["d"] = f"<p><b>{esc(name)}</b> is one of the seven <b>{esc(area)}</b> skills of Exile Core. It levels from 1 to 99 as you {esc(j.get('trained_by', 'use it').lower())}.</p>"
+            if j.get("bonuses"):
+                rows = "".join(f"<tr><td>{esc(b.get('text', b.get('stat')))}</td><td class='num'>+{round(b.get('at99', 0) * 100)}%</td></tr>" for b in j["bonuses"])
+                W.add_sec(p, "Flat bonuses", f"<p>Raw skill level grants these evenly from level 1, reaching the full value at 99.</p><div class='tw'><table class='wt'><thead><tr><th>Bonus</th><th>At 99</th></tr></thead><tbody>{rows}</tbody></table></div>")
+            if j.get("unlocks"):
+                rows = "".join(f"<tr><td class='num'>{u.get('level')}</td><td>{esc(u.get('text'))}</td></tr>" for u in j["unlocks"])
+                W.add_sec(p, "Fixed unlocks", f"<div class='tw'><table class='wt'><thead><tr><th>Level</th><th>Unlocks</th></tr></thead><tbody>{rows}</tbody></table></div>")
+            branches = j.get("branches", [])
+            if branches:
+                head = "".join(f"<th>{esc(b['name'])}</th>" for b in branches)
+                levels = sorted({n.get("level") for b in branches for n in b.get("nodes", [])})
+                body = ""
+                for lv in levels:
+                    cells = ""
+                    for b in branches:
+                        n = next((n for n in b.get("nodes", []) if n.get("level") == lv), None)
+                        cells += f"<td>{W.link(f'perk:{sid}:{n['id']}', n['name'])}<div class='sub'>{esc(n['text'])}</div></td>" if n else "<td></td>"
+                    body += f"<tr><th class='num'>{lv}</th>{cells}</tr>"
+                W.add_sec(p, "Perk constellation", f"<p>Each branch spends perk points from the character level. A node needs the skill level shown.</p><div class='tw'><table class='wt perks'><thead><tr><th>Level</th>{head}</tr></thead><tbody>{body}</tbody></table></div>")
+                for b in branches:
+                    for n in b.get("nodes", []):
+                        pk = W.page(f"perk:{sid}:{n['id']}", t=n["name"], k="perk", m="exile_core", sub=b["name"])
+                        pk["skill"] = f"skill:{sid}"
+                        W.add_ib(pk, "Skill", W.link(f"skill:{sid}", name))
+                        W.add_ib(pk, "Branch", esc(b["name"]))
+                        W.add_ib(pk, "Skill level", str(n.get("level")))
+                        cap = n.get("level") == max(x.get("level", 0) for x in b.get("nodes", []))
+                        if cap:
+                            W.add_ib(pk, "Node", "Capstone")
+                        pk["d"] = f"<p><b>{esc(n['name'])}</b> is a perk in the <b>{esc(b['name'])}</b> branch of {W.link(f'skill:{sid}', name)}, open from skill level {n.get('level')}. Effect: {esc(n['text'])}.</p>"
+                        pk["cat"].update({f"{name} perks", "Capstone perks"} if cap else {f"{name} perks"})
+                        pk["nav"] = f"skill:{sid}"
+            xp = xp_by_skill.get(sid)
+            if xp:
+                rows = ""
+                for k, v, src in xp[:80]:
+                    what = (W.link_tag(k) if k.startswith("#") else W.ilink(k))
+                    rows += f"<tr><td>{what}</td><td class='num'>{v.get('xp', '')}</td><td class='num'>{v.get('calories', '')}</td><td>{esc(MODS.get(src, {}).get('name', pretty(src)))}</td></tr>"
+                W.add_sec(p, "How it earns XP", f"<div class='tw'><table class='wt'><thead><tr><th>Action on</th><th>XP</th><th>Calories</th><th>Data</th></tr></thead><tbody>{rows}</tbody></table></div>")
+    for d in exile_dirs("feats"):
+        for f in d.glob("*.json"):
+            for ft in (jload(f) or {}).get("feats", []):
+                p = W.page(f"feat:{ft['id']}", t=ft["name"], k="feat", m="exile_core")
+                p["d"] = f"<p><b>{esc(ft['name'])}</b> is a feat, picked at every tenth character level. {esc(ft['text'])}.</p>"
+                W.add_ib(p, "Gained", "Every 10th character level")
+    for d in exile_dirs("backgrounds"):
+        for f in d.glob("*.json"):
+            for b in (jload(f) or {}).get("backgrounds", []):
+                p = W.page(f"background:{b['id']}", t=b["name"], k="background", m="exile_core")
+                W.add_ib(p, "Head start", ", ".join(W.link(f"skill:{s}", pretty(s)) for s in b.get("head_start", [])))
+                W.add_ib(p, "Trait", esc(b.get("trait_text", "")))
+                W.add_ib(p, "Flaw", esc(b.get("flaw_text", "")))
+                p["d"] = f"<p><b>{esc(b['name'])}</b> is a starting background, chosen when you first wake in the Wake Hall.</p>"
+
+
+def link_tag(tag: str) -> str:
+    t = tag.lstrip("#")
+    mem = tag_members(t)
+    if mem:
+        return f"\u0005#{t}\u0006"
+    return f"<span class='tag'>#{esc(t)}</span>"
+
+
+W.link_tag = link_tag  # type: ignore[attr-defined]
+
+
+def read_food():
+    for d in exile_dirs("foods"):
+        for f in sorted(d.glob("*.json")):
+            for rid, v in (jload(f) or {}).items():
+                if not isinstance(v, dict) or ":" not in rid:
+                    continue
+                p = W.item_page(rid, "food")
+                p["k"] = "food"
+                p["food"] = v
+                p["cat"].add(f"{pretty(v.get('tier', 'food'))} food")
+                if v.get("group"):
+                    p["cat"].add(f"Food: {v['group']}")
+    for d in exile_dirs("kitchen_recipes"):
+        for f in sorted(d.glob("*.json")):
+            for rid, v in (jload(f) or {}).items():
+                if not isinstance(v, dict):
+                    continue
+                ins = [slot_from({"item": x["item"], "count": x.get("count", 1)}) for x in v.get("ingredients", [])]
+                needs = v.get("needs", [])
+                W.recipes.append({"id": f"kitchen:{rid}", "ty": "exile_core:kitchen", "m": "exile_core",
+                                  "st": "Kitchen: " + " + ".join(pretty(n) for n in needs) if needs else "Kitchen",
+                                  "in": [s for s in ins if s], "out": [{"o": [full(rid)], **({"n": v["count"]} if v.get("count") else {})}],
+                                  **({"time": f"{v['seconds']} s"} if v.get("seconds") else {})})
+
+
+def read_alchemy():
+    ingredients = {}
+    for d in exile_dirs("alchemy_ingredients"):
+        for f in d.glob("*.json"):
+            ingredients.update((jload(f) or {}).get("ingredients", {}))
+    for iid, v in ingredients.items():
+        p = W.page(f"ingredient:{iid}", t=pretty(iid), k="ingredient", m="exile_core")
+        p["auto_t"] = True
+        p["alch"] = v
+        items = v.get("items", [])
+        if items:
+            W.add_ib(p, "Stand-in item", ", ".join(W.ilink(i) for i in items))
+            p["s"] = sprite_for(items[0])
+            p["placeholder"] = True
+        legs = v.get("path", [])
+        if legs:
+            p["path"] = legs
+    effects = {}
+    for d in exile_dirs("alchemy_effects"):
+        for f in d.glob("*.json"):
+            effects.update((jload(f) or {}).get("effects", {}))
+    groups: dict[str, list] = defaultdict(list)
+    for eid, v in effects.items():
+        base = re.sub(r"_\d+$", "", eid)
+        groups[base].append((eid, v))
+    for base, tiers in groups.items():
+        kind = tiers[0][1].get("kind", "brew")
+        p = W.page(f"potion:{base}", t=pretty(base), k="potion", m="exile_core", sub=pretty(kind))
+        p["auto_t"] = True
+        p["cat"].add(f"{pretty(kind)}s")
+        acts = [v.get("act") for _, v in tiers if isinstance(v.get("act"), int)]
+        if acts:
+            p["a"] = min(acts)
+        ings = list(dict.fromkeys(i for _, v in tiers for i in v.get("ingredients", [])))
+        W.add_ib(p, "Kind", esc(pretty(kind)))
+        W.add_ib(p, "Brewed at", W.link("exile_core:alchemist_cauldron", "Alchemist Cauldron"))
+        if ings:
+            W.add_ib(p, "Ingredients", ", ".join(W.link(f"ingredient:{i}", pretty(i)) for i in ings))
+            for i in ings:
+                ip = W.pages.get(f"ingredient:{i}")
+                if ip is not None:
+                    ip.setdefault("usedby", []).append(f"potion:{base}")
+        skip = {"kind", "act", "ingredients"}
+        cols = list(dict.fromkeys(k for _, v in tiers for k in v if k not in skip))
+        if len(tiers) > 1 or cols:
+            head = "<th>Tier</th><th>Act</th>" + "".join(f"<th>{esc(pretty(c))}</th>" for c in cols)
+            body = ""
+            for eid, v in sorted(tiers, key=lambda t: (t[1].get("act", 0), t[0])):
+                tier = re.search(r"_(\d+)$", eid)
+                body += f"<tr><td>{['', 'I', 'II', 'III', 'IV', 'V', 'VI'][int(tier.group(1))] if tier and int(tier.group(1)) < 7 else esc(eid)}</td><td class='num'>{W.link(f'act:{v.get('act')}', str(v.get('act', '')))}</td>" + "".join(f"<td>{esc(fmt_val(v.get(c, '')))}</td>" for c in cols) + "</tr>"
+            W.add_sec(p, "Tiers", f"<div class='tw'><table class='wt'><thead><tr>{head}</tr></thead><tbody>{body}</tbody></table></div>")
+        p["nav"] = "potions"
+    for d in exile_dirs("alchemy_finishes"):
+        for f in d.glob("*.json"):
+            for fid, items in (jload(f) or {}).get("finishes", {}).items():
+                p = W.page(f"finish:{fid}", t=pretty(fid), k="potion", m="exile_core", sub="Finish")
+                p["auto_t"] = True
+                p["cat"].add("Finishes")
+                W.add_ib(p, "Kind", "Finish")
+                W.add_ib(p, "Added with", ", ".join(W.ilink(i) for i in items))
+                W.add_ib(p, "Applied at", W.link("exile_core:alchemy_bench", "Alchemy Bench"))
+                p["nav"] = "potions"
+
+
+def fmt_val(v):
+    if isinstance(v, list):
+        return ", ".join(fmt_val(x) for x in v)
+    if isinstance(v, dict):
+        return ", ".join(f"{pretty(k)} {fmt_val(x)}" for k, x in v.items())
+    if isinstance(v, str) and ":" in v:
+        return W.name(v)
+    return v
+
+
+def read_frontier():
+    for d in exile_dirs("bestiary"):
+        for f in sorted(d.glob("*.json")):
+            j = jload(f) or {}
+            eid = full(j.get("entity", f.stem))
+            kind = "boss" if j.get("kind") == "boss" else "mob"
+            p = W.item_page(eid, kind)
+            p["k"] = kind
+            if isinstance(j.get("act"), int):
+                p["a"] = j["act"]
+            p["best"] = j
+            for h in j.get("habitat", []):
+                hp = W.item_page(h, "biome") if h not in W.by_id else W.pages[W.by_id[h]]
+                p.setdefault("hab", []).append(hp["key"])
+                hp.setdefault("mobs", []).append(p["key"])
+            lore = W.lang.get(j.get("lore", ""), "")
+            if lore:
+                p["d"] = f"<p>{esc(lore)}</p>"
+            beh = W.lang.get(j.get("behaviour", ""), "")
+            if beh:
+                W.add_sec(p, "Behaviour", f"<p>{esc(beh)}</p>")
+            if j.get("weaknesses"):
+                W.add_ib(p, "Weak to", ", ".join(esc(pretty(w)) for w in j["weaknesses"]))
+            if j.get("tiers"):
+                rows = ""
+                for t in j["tiers"]:
+                    need = f"{t.get('kills')} kills" + (f", Exploration {t['exploration']}" if t.get("exploration") else "")
+                    rows += f"<tr><td>{esc(need)}</td><td>{esc(', '.join(pretty(x) for x in t.get('reveals', [])))}</td></tr>"
+                W.add_sec(p, "Bestiary entry", f"<p>Its bestiary page fills in as you hunt it.</p><div class='tw'><table class='wt'><thead><tr><th>Needs</th><th>Reveals</th></tr></thead><tbody>{rows}</tbody></table></div>")
+    for d in exile_dirs("foundry_spawns"):
+        for f in sorted(d.glob("*.json")):
+            j = jload(f) or {}
+            place = W.page("place:sunken_foundry_" + f.stem, t=f"Sunken Foundry ({f.stem} halls)", k="biome", m="exile_frontier", sub="Dungeon floor")
+            tot = sum(g.get("weight", 1) for g in j.get("guardians", [])) or 1
+            rows = ""
+            for g in j.get("guardians", []):
+                mp = W.item_page(g["entity"], "mob")
+                mp["k"] = "mob" if mp["k"] in ("item", "block") else mp["k"]
+                mp.setdefault("hab", []).append(place["key"])
+                rows += f"<tr><td>{W.link(mp['key'])}</td><td class='num'>{round(100 * g.get('weight', 1) / tot)}%</td></tr>"
+            W.add_sec(place, "Guardians", f"<p>The Foundry's own spawner is the only source of monsters here.</p><div class='tw'><table class='wt'><thead><tr><th>Mob</th><th>Share</th></tr></thead><tbody>{rows}</tbody></table></div>")
+            place["a"] = 4 if f.stem == "deep" else 0
+    for _, r in ALL_ROOTS:
+        d = r / "data"
+        if not d.is_dir():
+            continue
+        for nsd in d.iterdir():
+            rd = nsd / "residents"
+            if rd.is_dir():
+                for f in sorted(rd.glob("*.json")):
+                    read_resident(nsd.name, f)
+            bd = nsd / "worldgen" / "biome"
+            if bd.is_dir():
+                for f in bd.glob("*.json"):
+                    bid = f"{nsd.name}:{f.stem}"
+                    p = W.item_page(bid, "biome")
+                    p["k"] = "biome"
+                    p["t"] = W.lang.get(f"biome.{nsd.name}.{f.stem}", pretty(f.stem))
+                    j = jload(f) or {}
+                    eff = j.get("effects", {})
+                    p["biome"] = {"sky": eff.get("sky_color"), "fog": eff.get("fog_color"), "water": eff.get("water_color"),
+                                  "grass": eff.get("grass_color"), "foliage": eff.get("foliage_color"),
+                                  "temp": j.get("temperature"), "rain": j.get("downfall")}
+                    feats = [x for step in j.get("features", []) for x in (step if isinstance(step, list) else [step])]
+                    ours = [x for x in feats if isinstance(x, str) and not x.startswith("minecraft:")]
+                    if ours:
+                        W.add_sec(p, "Features", "<ul>" + "".join(f"<li>{esc(pretty(path_of(x)))}</li>" for x in ours) + "</ul>")
+                    W.by_norm[norm(p["t"])] = p["key"]
+
+
+def read_resident(ns: str, f: Path):
+    j = jload(f) or {}
+    name = j.get("name", pretty(f.stem))
+    p = W.page(f"npc:{ns}:{f.stem}", t=name, k="npc", m=ns)
+    W.by_norm[norm(name)] = p["key"]
+    tex = f"{ns}:entity/resident/{f.stem}"
+    if tex in W.tex:
+        p["s"] = {"f": tex}
+    arr = j.get("arrival", {})
+    if arr:
+        if arr.get("type") == "player_has_item":
+            W.add_ib(p, "Arrives when", "A player carries " + " or ".join(W.ilink(i) for i in arr.get("items", [])))
+        else:
+            W.add_ib(p, "Arrives when", esc(pretty(arr.get("type", ""))))
+    trades = j.get("trades", [])
+    if trades:
+        rows = ""
+        for t in trades:
+            res = t.get("result", {})
+            cost = t.get("cost", {})
+            ex = t.get("extra_cost")
+            costh = W.ilink(cost.get("items", ["?"])[0], cost.get("count", 1))
+            if ex:
+                costh += " + " + W.ilink(ex.get("items", ["?"])[0], ex.get("count", 1))
+            rows += f"<tr><td>{W.ilink(res.get('items', ['?'])[0], res.get('count', 1))}</td><td>{costh}</td></tr>"
+            for it in res.get("items", [])[:1]:
+                W.item_page(it).setdefault("from", []).append(["Sold by", p["key"]])
+        W.add_sec(p, "Shop", f"<div class='tw'><table class='wt'><thead><tr><th>Sells</th><th>Price</th></tr></thead><tbody>{rows}</tbody></table></div>")
+    if j.get("lines"):
+        W.add_sec(p, "Quotes", "".join(f"<blockquote>“{esc(l)}”</blockquote>" for l in j["lines"]))
+        p["quotes"] = j["lines"]
+    p["nav"] = "npcs"
+
+
+def read_ores():
+    for _, r in ALL_ROOTS:
+        f = r / "data" / "exile_ores" / "ore_table.json"
+        if not f.is_file():
+            continue
+        for o in (jload(f) or {}).get("ores", []):
+            for b in o.get("blocks", []):
+                p = W.item_page(b, "block")
+                p.setdefault("a", o.get("act"))
+                p["ore"] = o
+                p["cat"].add("Ores")
+
+
+def read_machine_xp():
+    for d in exile_dirs("machine_xp"):
+        for f in d.glob("*.json"):
+            for rid, v in (jload(f) or {}).items():
+                if isinstance(v, dict) and ":" in rid and rid in W.by_id:
+                    W.pages[W.by_id[rid]].setdefault("mxp", v)
+
+
+# ---------------------------------------------------------------- design tables
+
+def read_design_tables(doc: Doc):
+    for t in CONF["tables"]:
+        tb = doc.table(t["file"], t["heading"])
+        if not tb:
+            WARN.append(f"design table not found: {t['file']} / {t['heading']}")
+            continue
+        head, rows = tb
+        tcol = head.index(t["title"]) if t["title"] in head else 0
+        heading_act = first_int(t["heading"]) if re.search(r"Acts? \d", t["heading"]) else None
+        for row in rows:
+            if len(row) <= tcol:
+                continue
+            raw = html.unescape(row[tcol]).replace("\\", "")
+            title = re.sub(r"\*\*|\*", "", raw)
+            title = re.sub(r"\s*\([^)]*\)\s*", " ", title).strip()
+            act = None
+            if t["type"] == "act":
+                n = first_int(title)
+                if n is None:
+                    continue
+                ACT_NAMES[n] = re.sub(r"^\d+\s*", "", title)
+                key = f"act:{n}"
+                p = W.page(key, t=f"Act {n}: {ACT_NAMES[n]}", k="act", a=n)
+                W.by_norm[norm(f"act {n}")] = key
+            else:
+                if not title or len(title) > 80:
+                    continue
+                for sub in [s.strip() for s in re.split(r",\s+| and (?=[A-Z])", title)] if t["type"] == "species" and "," in title else [title]:
+                    pass
+                p = W.find(title)
+                if p is None or (p["k"] not in (t["type"], "item", "block", "mob") and not (t["type"] == "boss" and p["k"] == "mob")):
+                    key = f"{t['type']}:{slugify(title)}"
+                    p = W.page(key, t=title, k=t["type"])
+                else:
+                    if t["type"] == "boss":
+                        p["k"] = "boss"
+                    if p.get("auto_t"):
+                        p["t"] = title[:1].upper() + title[1:]
+                        p.pop("auto_t")
+            if t.get("sub"):
+                p.setdefault("sub", t["sub"])
+            if t.get("region"):
+                W.add_ib(p, "Region", esc(t["region"]))
+            p["src"].add(f"{t['file']}#{t['heading']}")
+            for ci, h in enumerate(head):
+                if ci == tcol or ci >= len(row) or h in t.get("drop", []):
+                    continue
+                val = row[ci].strip()
+                if not val or val in ("-", "—"):
+                    continue
+                if h.lower() in ("act", "acts", "order"):
+                    n = first_int(val)
+                    if t["type"] == "boss" and h == "Order":
+                        p["order"] = n
+                        continue
+                    if n is not None:
+                        act = n
+                    W.add_ib(p, "Act", val if n is None else W.link(f"act:{n}", val))
+                    continue
+                if h.lower() == "kind" and t["type"] == "species":
+                    p["sub"] = html.unescape(val)
+                W.add_ib(p, html.unescape(h), "\u0007" + md_inline(val))
+            if act is None:
+                act = t.get("act", heading_act)
+            if t["type"] == "act":
+                act = p["a"]
+            if act is not None and p.get("a") is None:
+                p["a"] = act
+            if t["type"] == "boss" and p.get("order") is not None:
+                p["a"] = BOSS_ACT.get(p["order"], p.get("a"))
+            if not p.get("d"):
+                p["d"] = ""
+            p.setdefault("mod_hint", "design")
+
+
+BOSS_ACT = {1: 1, 2: 2, 3: 3, 4: 4, 5: 5, 6: 6, 7: 7, 8: 8, 9: 9, 10: 11}
+
+
+# ---------------------------------------------------------------- ledger and pack
+
+def read_ledger():
+    """The progression ledger: docs/progression/ledger/<family>.csv (schema in docs/progression/README.md).
+
+    Columns: mod,item,name,kind,act,gate,station,skill,level,change,mechanism,replaced_by,notes.
+    item is an id, a mob: id, or a glob/tag/structure:/loot:/recipe:/mechanic: row (not a page; skipped).
+    act is 0-11, or "-" for a cut row.
+    """
+    rows = []
+    for rel in CONF.get("ledger", []):
+        d = (ROOT / rel)
+        files = sorted(d.glob("*.csv")) + sorted(d.glob("*.json")) if d.is_dir() else []
+        for f in files:
+            if f.suffix == ".csv":
+                with f.open(newline="", encoding="utf-8") as fh:
+                    rows += [dict(r, _family=f.stem) for r in csv.DictReader(fh)]
+            else:
+                j = jload(f)
+                rows += [dict(r, _family=f.stem) for r in (j if isinstance(j, list) else (j or {}).get("rows", []))]
+    used = 0
+    for r in rows:
+        r = {str(k).strip().lower(): (v.strip() if isinstance(v, str) else v) for k, v in r.items() if k}
+        iid = r.get("item") or r.get("id") or ""
+        kind = (r.get("kind") or "").lower() or None
+        if iid.startswith("mob:"):
+            iid, kind = iid[4:], "mob"
+        if not iid or iid.startswith(("#", "structure:", "loot:", "recipe:", "mechanic:")) or "*" in iid or iid.count(":") != 1:
+            continue
+        if kind not in (None, "item", "block", "mob", "boss", "food", "material"):
+            kind = None
+        p = W.item_page(iid, kind)
+        used += 1
+        if r.get("name") and p.get("auto_t", True):
+            p["t"] = r["name"]
+        act = r.get("act")
+        if act == "-" or (r.get("change") or "").lower() == "cut":
+            p["cut"] = True
+        elif act not in (None, ""):
+            n = first_int(act)
+            if n is not None:
+                p["a"] = n
+        for k in ("gate", "change", "notes", "station", "skill", "level", "mechanism", "replaced_by"):
+            if r.get(k) and r[k] != "-":
+                p.setdefault("led", {})[k] = r[k]
+        if r.get("_family"):
+            p.setdefault("led", {})["family"] = r["_family"]
+        p["ledger"] = True
+        if r.get("mod") and not p.get("m"):
+            p["m"] = r["mod"]
+    return used
+
+
+def read_pack():
+    md = ROOT / "pack" / "mods"
+    if not md.is_dir():
+        return
+    for f in sorted(md.glob("*.pw.toml")):
+        txt = f.read_text(encoding="utf-8")
+        name = re.search(r'^name\s*=\s*"([^"]+)"', txt, re.M)
+        fname = re.search(r'^filename\s*=\s*"([^"]+)"', txt, re.M)
+        side = re.search(r'^side\s*=\s*"([^"]+)"', txt, re.M)
+        nm = name.group(1) if name else pretty(f.stem.replace(".pw", ""))
+        p = W.page(f"mod:{f.stem.replace('.pw', '')}", t=nm, k="mod")
+        p["sub"] = "In the pack"
+        W.add_ib(p, "File", f"<code>{esc(fname.group(1))}</code>" if fname else "")
+        W.add_ib(p, "Side", esc(side.group(1)) if side else "")
+        mr = re.search(r'mod-id\s*=\s*"([^"]+)"', txt)
+        if mr:
+            W.add_ib(p, "Modrinth", f"<a href='https://modrinth.com/mod/{esc(mr.group(1))}' target='_blank' rel='noopener'>{esc(mr.group(1))}</a>")
+        p["d"] = f"<p><b>{esc(nm)}</b> is a third-party mod pinned in the pack manifest.</p>"
+
+
+def read_our_mods():
+    for ns, m in MODS.items():
+        if not m.get("dir"):
+            continue
+        d = ROOT / m["dir"]
+        p = W.page(f"mod:{ns}", t=m["name"], k="mod", m=ns)
+        p["sub"] = "Our own" if ns.startswith("exile") else "Pack fork"
+        W.add_ib(p, "Namespace", f"<code>{esc(ns)}</code>")
+        W.add_ib(p, "Source", f"<code>{esc(m['dir'])}</code>")
+        rd = d / "README.md"
+        if rd.is_file():
+            txt = rd.read_text(encoding="utf-8")
+            txt = re.sub(r"^#\s.*\n", "", txt, count=1)
+            paras = [b for b in re.split(r"\n\s*\n", txt) if b.strip() and not b.strip().startswith(("#", "```", "|"))]
+            p["d"] = md_block("\n\n".join(paras[:2]))
+
+
+# ---------------------------------------------------------------- lang-driven entries
+
+def read_lang_entries():
+    for key, val in list(W.lang.items()):
+        m = re.match(r"^(item|block|entity)\.([a-z0-9_]+)\.([a-z0-9_/]+)$", key)
+        if not m:
+            continue
+        kind, ns, pth = m.groups()
+        if ns not in MODS or ns == "minecraft":
+            continue
+        if pth.endswith("_spawn_egg") or "wall_" in pth and kind == "block" and W.lang.get(f"block.{ns}.{pth.replace('wall_', '')}"):
+            continue
+        rid = f"{ns}:{pth}"
+        p = W.item_page(rid, {"item": "item", "block": "block", "entity": "mob"}[kind])
+        if kind == "block" and p["k"] == "item":
+            p["k"] = "block"
+        if kind == "entity" and p["k"] in ("item", "block"):
+            p["k"] = "mob"
+        p["t"] = val
+        W.by_norm[norm(val)] = p["key"]
+        for suf in ("tooltip", "desc", "description", "lore"):
+            for k2 in (f"{kind}.{ns}.{pth}.{suf}", f"tooltip.{ns}.{pth}", f"tooltip.{ns}.{pth}_desc"):
+                if k2 in W.lang and not p.get("tip"):
+                    p["tip"] = W.lang[k2]
+
+
+# ---------------------------------------------------------------- finalize
+
+def finalize(doc: Doc, vanilla_ok: bool):
+    # Recipes -> crafted-from / used-in.
+    for i, r in enumerate(W.recipes):
+        for s in r["out"]:
+            for o in s.get("o", [])[:1]:
+                W.item_page(o).setdefault("rc", []).append(i)
+        for s in r["in"]:
+            for o in s.get("o", [])[:12]:
+                if o in W.by_id or ns_of(o) in MODS and ns_of(o) != "minecraft":
+                    W.item_page(o).setdefault("ru", []).append(i)
+                elif ns_of(o) == "minecraft":
+                    W.item_page(o).setdefault("ru", []).append(i)
+    # Every page gets a mod, a sprite, categories and an infobox header.
+    for p in W.pages.values():
+        if p.get("id") and not p.get("s"):
+            p["s"] = sprite_for(p["id"])
+        if p["k"] == "mob" and p.get("id") and not p.get("s"):
+            ns, pth = ns_of(p["id"]), path_of(p["id"])
+            for cand in (f"{ns}:entity/{pth}", f"{ns}:entity/{pth}/{pth}"):
+                if cand in W.tex:
+                    p["s"] = {"e": cand}
+        if p.get("id") in CONF.get("art", {}):
+            a = CONF["art"][p["id"]]
+            img = (HERE / a["image"]).resolve()
+            if img.is_file():
+                W.art[p["id"]] = data_uri(img)
+                p["art"] = {"src": p["id"], "cap": a.get("caption", "")}
+        if p.get("a") is None and p.get("m") in CONF.get("default_act", {}) and p["k"] not in ("skill", "perk", "feat", "background", "mod"):
+            p["a"] = CONF["default_act"][p["m"]]
+    # Categories.
+    for p in W.pages.values():
+        p["cat"].add(TYPE_LABEL.get(p["k"], pretty(p["k"])))
+        if p.get("sub") and p["k"] not in ("act", "skill", "perk", "mod"):
+            p["cat"].add(p["sub"] if p["sub"].endswith("s") else p["sub"] + "s")
+        if p.get("m") and p["m"] in MODS:
+            p["cat"].add(MODS[p["m"]]["name"])
+        elif p.get("mod_hint") == "design":
+            p["cat"].add("Planned (design document)")
+        if p.get("a") is not None and p["k"] != "act":
+            p["cat"].add(f"Act {p['a']}")
+        if p.get("ledger"):
+            p["cat"].add("In the progression ledger")
+        if p.get("cut"):
+            p["cat"].add("Cut from the pack")
+        if p.get("id") and not p.get("s"):
+            p["cat"].add("Pages without a sprite")
+        if p.get("placeholder"):
+            p["cat"].add("Placeholder art")
+    assign_slugs()
+
+
+def sprite_texes(sp) -> list[str]:
+    out = []
+    for v in (sp or {}).values():
+        out += v if isinstance(v, list) else [v]
+    return [t for t in out if isinstance(t, str)]
+
+
+def data_uri(path: Path | bytes) -> str:
+    raw = path if isinstance(path, bytes) else path.read_bytes()
+    mime = "image/jpeg" if not isinstance(path, bytes) and path.suffix.lower() in (".jpg", ".jpeg") else "image/png"
+    return f"data:{mime};base64,{base64.b64encode(raw).decode()}"
+
+
+RESERVED = {"settings", "sidebar", "customize", "upgrade", "downloads"}
+
+
+def assign_slugs():
+    used = set(RESERVED) | {g["slug"] for g in CONF["guides"]} | {"main", "search", "all"}
+    order = sorted(W.pages.values(), key=lambda p: (0 if p.get("m", "").startswith("exile") else 1, p["k"] == "item", p["key"]))
+    for p in order:
+        base = slugify(p["t"])
+        if p["k"] == "perk":
+            base = slugify(p["t"])
+        s = base
+        if s in used or s.startswith("comment-") or s.startswith("cat-"):
+            suffix = MODS.get(p.get("m", ""), {}).get("short") or p["k"]
+            s = f"{base}-{slugify(suffix)}"
+            n = 2
+            while s in used:
+                s = f"{base}-{n}"
+                n += 1
+        used.add(s)
+        p["slug"] = s
+
+
+TOKEN_LINK = re.compile("\u0001([^\u0002]*)\u0002([^\u0003]*)\u0003")
+TOKEN_ITEM = re.compile("\u0005([^\u0004\u0006]*)(?:\u0004([^\u0006]*))?\u0006")
+
+
+def resolve_tokens(s: str) -> str:
+    def lk(m):
+        key, text = m.group(1), m.group(2)
+        p = W.pages.get(key) or (W.pages.get(W.by_id.get(key, "")) if key else None)
+        if key.startswith("act:") and p is None:
+            return text or esc(key)
+        if p is None and key.startswith("guide-"):
+            return f"<a href='#{key}'>{text or esc(key)}</a>"
+        if p is None:
+            return text or esc(key)
+        return f"<a href='#{p['slug']}'>{text or esc(p['t'])}</a>"
+
+    def it(m):
+        rid, cnt = m.group(1), m.group(2)
+        return f"<span class='il' data-i='{esc(rid)}'{f' data-n={chr(39)}{esc(cnt)}{chr(39)}' if cnt else ''}></span>"
+    return TOKEN_ITEM.sub(it, TOKEN_LINK.sub(lk, s))
+
+
+def autolink(html_text: str, titles_re, self_key: str, linked: set) -> str:
+    """Link the first mention of other page titles in prose (outside tags and links)."""
+    if not html_text:
+        return html_text
+    parts = re.split(r"(<a\b.*?</a>|<[^>]+>)", html_text, flags=re.S)
+    for i in range(0, len(parts), 2):
+        seg = parts[i]
+        if not seg.strip():
+            continue
+
+        def rep(m):
+            k = TITLE_MAP.get(m.group(0).lower())
+            if not k or k == self_key or k in linked:
+                return m.group(0)
+            linked.add(k)
+            return f"<a href='#{W.pages[k]['slug']}'>{m.group(0)}</a>"
+        parts[i] = titles_re.sub(rep, seg)
+    return "".join(parts)
+
+
+TITLE_MAP: dict[str, str] = {}
+
+
+def build_title_re():
+    for k, p in W.pages.items():
+        t = p["t"]
+        if len(t) < 4 or p["k"] in ("perk", "feat") or t.lower() in ("none", "fire", "water", "stone", "wood", "oven"):
+            continue
+        if p["k"] in ("item", "block") and ns_of(p.get("id", "x:y")) == "minecraft" and not p.get("rc") and not p.get("food"):
+            continue
+        TITLE_MAP.setdefault(t.lower(), k)
+        if t.lower().startswith("the "):
+            TITLE_MAP.setdefault(t.lower()[4:], k)
+    alts = sorted(TITLE_MAP, key=len, reverse=True)
+    if not alts:
+        return re.compile(r"(?!x)x")
+    return re.compile(r"(?<![\w-])(" + "|".join(re.escape(a) for a in alts) + r")(?![\w-])", re.I)
+
+
+def summary_for(p: dict) -> str:
+    if p.get("d"):
+        return p["d"]
+    kind = {"item": "an item", "block": "a block", "mob": "a mob", "boss": "a boss", "biome": "a place",
+            "npc": "a town folk resident", "potion": "a brew", "food": "a food", "material": "a material",
+            "species": "a species", "ingredient": "an alchemy ingredient", "station": "a crafting station",
+            "vehicle": "a vehicle", "room": "a room type", "chest": "a loot chest", "mod": "a mod"}.get(p["k"], "a page")
+    src = MODS.get(p.get("m", ""), {}).get("name")
+    sub = f" ({esc(p['sub'].lower())})" if p.get("sub") and p["k"] not in ("item",) else ""
+    if p.get("mod_hint") == "design" and not p.get("id"):
+        src = None
+        tail = " It is planned in the design document and not yet in the game."
+    else:
+        tail = ""
+    actt = f", from Act {p['a']}" if p.get("a") is not None else ""
+    return f"<p><b>{esc(p['t'])}</b> is {kind}{sub}{f' from {esc(src)}' if src else ''}{actt}.{tail}</p>"
+
+
+def export() -> dict:
+    title_re = build_title_re()
+    out_pages = []
+    for p in W.pages.values():
+        linked: set = set()
+        d = resolve_tokens(summary_for(p))
+        if p.get("tip"):
+            d += f"<p class='tip'>“{esc(p['tip'])}”</p>"
+        d = autolink(d, title_re, p["key"], linked)
+        ib = []
+        for lab, val in p["ib"]:
+            v = val
+            if v.startswith("\u0007"):
+                v = autolink(v[1:], title_re, p["key"], linked)
+            ib.append([lab, resolve_tokens(v)])
+        sec = [[h, autolink(resolve_tokens(b), title_re, p["key"], linked)] for h, b in p["sec"]]
+        rec = {"s": p["slug"], "t": p["t"], "k": p["k"], "d": d}
+        for k in ("id", "m", "a", "sub", "s", "led", "cut", "food", "ore", "biome", "art", "path", "order", "mxp"):
+            v = p.get(k)
+            if v is not None and k != "s":
+                rec[k] = v
+        if p.get("s"):
+            rec["sp"] = p["s"]
+            W.used_tex.update(sprite_texes(p["s"]))
+        if ib:
+            rec["ib"] = ib
+        if sec:
+            rec["sec"] = sec
+        rec["c"] = sorted(p["cat"])
+        for k in ("rc", "ru"):
+            if p.get(k):
+                rec[k] = sorted(set(p[k]))
+        if p.get("drops"):
+            rec["dr"] = p["drops"]
+        if p.get("from"):
+            seen, fr = set(), []
+            for how, key in p["from"]:
+                if (how, key) in seen:
+                    continue
+                seen.add((how, key))
+                fr.append([how, W.pages[W.by_id.get(key, key)]["slug"] if W.by_id.get(key, key) in W.pages else key])
+            rec["fr"] = fr
+        for k in ("hab", "mobs", "usedby"):
+            if p.get(k):
+                rec[k] = sorted({W.pages[x]["slug"] for x in p[k] if x in W.pages})
+        if p.get("nav"):
+            rec["nav"] = p["nav"] if p["nav"] not in W.pages else W.pages[p["nav"]]["slug"]
+        if p.get("skill"):
+            rec["skill"] = W.pages[p["skill"]]["slug"]
+        if p.get("quotes"):
+            rec["q"] = p["quotes"]
+        out_pages.append(rec)
+    # Items referenced by recipes, drops and links need names and sprites even without pages.
+    items = {}
+    def need(rid):
+        if rid in items or not rid or rid.startswith("#"):
+            return
+        key = W.by_id.get(rid)
+        sp = W.pages[key].get("s") if key else sprite_for(rid)
+        if sp:
+            W.used_tex.update(sprite_texes(sp))
+        items[rid] = {"t": W.pages[key]["t"] if key else W.name(rid), **({"s": W.pages[key]["slug"]} if key else {}), **({"sp": sp} if sp else {})}
+    for r in W.recipes:
+        for s in r["in"] + r["out"]:
+            for o in s.get("o", [])[:16]:
+                need(o)
+    for p in W.pages.values():
+        for e in p.get("drops", []):
+            need(e["id"])
+        if p.get("id"):
+            need(p["id"])
+    for rec in out_pages:
+        for blob in [rec.get("d", "")] + [v for _, v in rec.get("ib", [])] + [b for _, b in rec.get("sec", [])]:
+            for m in re.finditer(r"data-i='([^']+)'", blob):
+                v = html.unescape(m.group(1))
+                if v.startswith("#"):
+                    for o in tag_members(v[1:])[:16]:
+                        need(o)
+                else:
+                    need(v)
+    tags = {}
+    for r in W.recipes:
+        for s in r["in"]:
+            if s.get("tag"):
+                tags[s["tag"]] = s.get("o", [])[:16]
+    for rec in out_pages:
+        for blob in [v for _, v in rec.get("ib", [])] + [b for _, b in rec.get("sec", [])]:
+            for m in re.finditer(r"data-i='#([^']+)'", blob):
+                tags[m.group(1)] = tag_members(m.group(1))[:16]
+    # Fluids: plain names.
+    fluids = {}
+    for r in W.recipes:
+        for s in r["in"] + r["out"]:
+            if s.get("fl"):
+                fluids[s["fl"]] = W.name(s["fl"])
+    navs = build_navs()
+    return {"pages": out_pages, "recipes": W.recipes, "items": items, "tags": tags, "fluids": fluids,
+            "acts": {str(k): v for k, v in sorted(ACT_NAMES.items())}, "navs": navs,
+            "mods": {k: v["name"] for k, v in MODS.items()}}
+
+
+def build_navs() -> dict:
+    """Navboxes: grouped link tables shown at the foot of member pages."""
+    navs = {}
+    def by(pred, group):
+        g = defaultdict(list)
+        for p in W.pages.values():
+            if pred(p):
+                g[group(p)].append(p)
+        return [[k, [[x["slug"], x["t"]] for x in sorted(v, key=lambda x: (x.get("a") if x.get("a") is not None else 99, x["t"]))]]
+                for k, v in sorted(g.items(), key=lambda kv: str(kv[0]))]
+    def act_label(p):
+        return f"Act {p['a']}" if p.get("a") is not None else "Unplaced"
+    def act_sort(groups):
+        return sorted(groups, key=lambda g: (int(g[0].split()[1]) if g[0].startswith("Act ") else 99))
+    navs["bosses"] = {"t": "Bosses", "g": [["Ladder", [[p["slug"], p["t"]] for p in sorted((p for p in W.pages.values() if p["k"] == "boss"), key=lambda p: (p.get("order") or 50, p["t"]))]]]}
+    navs["skills"] = {"t": "Skills", "g": by(lambda p: p["k"] == "skill", lambda p: p.get("sub", ""))}
+    navs["potions"] = {"t": "Alchemy", "g": by(lambda p: p["k"] in ("potion", "ingredient"), lambda p: (p.get("sub") or "Brew") + ("s" if p["k"] == "potion" and not (p.get("sub") or "").endswith("s") else "") if p["k"] == "potion" else "Ingredients")}
+    navs["npcs"] = {"t": "Town folk", "g": by(lambda p: p["k"] == "npc", lambda p: MODS.get(p.get("m", ""), {}).get("name", "Planned"))}
+    navs["biomes"] = {"t": "Places", "g": by(lambda p: p["k"] == "biome", lambda p: p.get("sub") or "Biomes and places")}
+    navs["materials"] = {"t": "Materials", "g": act_sort(by(lambda p: p["k"] == "material", act_label))}
+    navs["food"] = {"t": "Food", "g": by(lambda p: p["k"] == "food", lambda p: pretty((p.get("food") or {}).get("tier", "") or p.get("sub") or "Dishes"))}
+    navs["species"] = {"t": "Flora and fauna", "g": act_sort(by(lambda p: p["k"] == "species", act_label))}
+    navs["feats"] = {"t": "Feats and backgrounds", "g": by(lambda p: p["k"] in ("feat", "background"), lambda p: TYPE_LABEL[p["k"]])}
+    for sk in [p for p in W.pages.values() if p["k"] == "skill"]:
+        g = defaultdict(list)
+        for pk in W.pages.values():
+            if pk["k"] == "perk" and pk.get("skill") == sk["key"]:
+                g[pk["sub"]].append(pk)
+        navs[sk["slug"]] = {"t": f"{sk['t']} perks", "g": [[b, [[x["slug"], x["t"]] for x in v]] for b, v in g.items()]}
+    for ns, m in MODS.items():
+        mem = [p for p in W.pages.values() if p.get("m") == ns and p["k"] in ("item", "block", "mob", "boss", "food", "biome", "npc")]
+        if mem and ns != "minecraft":
+            g = defaultdict(list)
+            for p in mem:
+                g[TYPE_LABEL[p["k"]]].append([p["slug"], p["t"]])
+            navs["mod-" + ns] = {"t": m["name"], "g": [[k, sorted(v, key=lambda x: x[1])] for k, v in sorted(g.items())]}
+    return navs
+
+
+def nav_for(p) -> list[str]:
+    return []
+
+
+def guides(doc: Doc) -> list[dict]:
+    out = []
+    for g in CONF["guides"]:
+        body = []
+        for fname, heading in g.get("from", []):
+            sec = doc.get(fname, heading)
+            if sec is None:
+                WARN.append(f"guide section not found: {fname} / {heading}")
+                continue
+            body.append(f"<h2>{esc(heading)}</h2>" + md_block(sec))
+        out.append({"s": g["slug"], "t": g["title"], "k": "guide", "blurb": g.get("blurb", ""), "gen": g.get("generated"),
+                    "html": "\n".join(body)})
+    title_re = build_title_re()
+    for g in out:
+        g["html"] = autolink(g["html"], title_re, "", set())
+    return out
+
+
+# ---------------------------------------------------------------- main
+
+ALL_ROOTS: list[tuple[str, Path]] = []
+
+
+def git_rev() -> str:
+    try:
+        return subprocess.run(["git", "-C", str(ROOT), "rev-parse", "--short", "HEAD"], capture_output=True, text=True).stdout.strip()
+    except Exception:
+        return ""
+
+
+def main() -> int:
+    ap = argparse.ArgumentParser()
+    ap.add_argument("--check", action="store_true")
+    ap.add_argument("--inline", action="store_true", help="also write dist/wiki-inline.html with the data embedded")
+    ap.add_argument("--vanilla", default=CONF.get("vanilla_assets"))
+    a = ap.parse_args()
+
+    ALL_ROOTS.extend(all_roots())
+    read_assets(ALL_ROOTS)
+    read_vanilla(a.vanilla)
+    read_tags(ALL_ROOTS)
+    doc = Doc((HERE / CONF["design_src"]).resolve())
+    read_lang_entries()
+    read_our_mods()
+    read_recipes(ALL_ROOTS)
+    read_loot(ALL_ROOTS)
+    read_skills()
+    read_food()
+    read_alchemy()
+    read_frontier()
+    read_ores()
+    read_machine_xp()
+    read_design_tables(doc)
+    read_pack()
+    n_ledger = read_ledger()
+    finalize(doc, bool(a.vanilla))
+    data = export()
+    data["guides"] = guides(doc)
+    data["meta"] = {"title": CONF["title"], "tagline": CONF["tagline"], "built": dt.datetime.now(dt.timezone.utc).strftime("%Y-%m-%d %H:%M UTC"),
+                    "rev": git_rev(), "ledger_rows": n_ledger, "design_doc": CONF["design_doc"], "compendium": CONF["compendium"],
+                    "gallery": CONF["gallery"], "vanilla": bool(a.vanilla)}
+    sprites = {t: data_uri(W.tex[t]) for t in sorted(W.used_tex) if t in W.tex}
+    sprites.update({"art:" + k: v for k, v in W.art.items()})
+    data["meta"]["sprites"] = len(sprites)
+
+    counts = defaultdict(int)
+    for p in data["pages"]:
+        counts[p["k"]] += 1
+    report = (f"{len(data['pages'])} pages ({', '.join(f'{k} {v}' for k, v in sorted(counts.items()))}), "
+              f"{len(data['recipes'])} recipes, {len(data['guides'])} guides, {len(sprites)} sprites, ledger rows {n_ledger}")
+    if a.check:
+        print(report)
+        for w in WARN[:40]:
+            print("warning:", w)
+        return 0
+    dist = HERE / "dist"
+    (dist / "data").mkdir(parents=True, exist_ok=True)
+    wj = json.dumps(data, separators=(",", ":"), ensure_ascii=False)
+    sj = json.dumps(sprites, separators=(",", ":"))
+    (dist / "data" / "wiki.json").write_text(wj, encoding="utf-8")
+    (dist / "data" / "sprites.json").write_text(sj, encoding="utf-8")
+    shell = (HERE / "template.html").read_text(encoding="utf-8")
+    (dist / "index.html").write_text(shell.replace("/*__INLINE__*/", ""), encoding="utf-8")
+    if a.inline:
+        inline = f"window.__WIKI__={wj.replace('</', '<\\/')};window.__SPRITES__={sj};"
+        (dist / "wiki-inline.html").write_text(shell.replace("/*__INLINE__*/", inline), encoding="utf-8")
+    print(report)
+    for w in WARN[:40]:
+        print("warning:", w)
+    return 0
+
+
+if __name__ == "__main__":
+    sys.exit(main())

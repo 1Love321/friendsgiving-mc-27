@@ -1,0 +1,56 @@
+# Starfall Wiki
+
+A Terraria-wiki-style site for the Friendsgiving 2027 pack: a page per item, block, mob, boss, place, town folk resident, brew, ingredient, food, material, species, skill, perk, feat and background, with infoboxes, recipe tables ("Crafting" and "Used in"), drop tables, navboxes, categories, search and progression guides. Generated entirely from the repository, so it regenerates as content changes.
+
+- Published: https://claude.ai/artifact/1sJisFTpNyRpw1MKppP9h4
+- Look: the pack's UI kit (dark parchment, brass trim, Resonance blue), Pixelify Sans headings, light and dark themes.
+
+## Sources
+
+| Source | Gives |
+| --- | --- |
+| `mods/*`, `datapacks/*` (`assets/<ns>/lang`, `models`, `blockstates`, `textures`) | Every registered item, block and entity, its name and its sprite (flat items, isometric blocks, skin faces) |
+| `data/<ns>/recipe` (all mods, Oritech's generated ones too) | Recipe tables. Shaped, shapeless, furnace family, stonecutter, smithing, and any machine recipe with `ingredients`/`input(s)` and `result(s)`/`output(s)`. Recipes for machines of mods not listed in `wiki.json` are skipped |
+| `data/<ns>/tags` | Tag slots that cycle through their members |
+| `data/<ns>/loot_table` | Block drops, mob drops, loot chests ("Obtained from") |
+| Exile Core `data/exile_core/exile/*` | Skills (bonuses, unlocks, perk constellations, XP sources), perks, feats, backgrounds, foods (calories), kitchen recipes, alchemy effects, ingredients (cauldron map paths), finishes, machine XP |
+| Exile Frontier `exile/bestiary`, `exile/foundry_spawns`, `residents`, `worldgen/biome` | Bosses and mobs (lore, behaviour, bestiary tiers, weaknesses), Foundry spawns, town folk (arrival, shop, quotes), biomes (climate, colours) |
+| `datapacks/exile-ores/.../ore_table.json` | Ore heights, vein sizes and acts |
+| Design document export, `tools/encyclopedia/src/*.md` (shared with the Compendium) | Planned content from the tables listed in `wiki.json` → `tables`, the 12 acts, and the guide pages in `wiki.json` → `guides` |
+| Progression ledger, `docs/progression/ledger/*.csv` | Act, gate, change, station, skill, replaced-by for every item it lists; stub pages for third-party items; "Cut from the pack" |
+| `pack/mods/*.pw.toml` | A page per third-party mod in the manifest |
+| `wiki.json` → `art` | Approved concept art from the Art Gallery, shown in infoboxes |
+
+A page made from data merges with a design-document row of the same name (case, "the" and apostrophes ignored), so a boss that exists in code keeps its design notes.
+
+## Build
+
+```
+python3 tools/wiki/build.py            # writes tools/wiki/dist/{index.html,data/wiki.json,data/sprites.json}
+python3 tools/wiki/build.py --check    # report only
+python3 tools/wiki/build.py --inline   # also dist/wiki-inline.html, one file you can open locally
+python3 tools/wiki/build.py --vanilla ~/path/to/client.jar   # vanilla sprites and names (otherwise vanilla items show as glyphs)
+```
+
+Python 3.12+, no packages. `dist/` is gitignored.
+
+## Publish
+
+Publish `tools/wiki/dist/index.html` with the Artifact tool, passing `files: {"data/wiki.json": "tools/wiki/dist/data/wiki.json", "data/sprites.json": "tools/wiki/dist/data/sprites.json"}` and the wiki's `url` so the link stays the same.
+
+## Refresh the design document first
+
+The design tables come from `tools/encyclopedia/src/`. Refresh it as the Compendium's README says (Claude Docs `export` per tab), then rebuild both.
+
+## Adding a source
+
+- A new design-doc table: add `{file, heading, type, title}` to `wiki.json` → `tables` (`sub` sets a subtype, `drop` hides columns, `act` sets a fixed act).
+- A new guide: add `{slug, title, blurb, from: [[file, heading], ...]}` to `guides`. Slugs must be plain `a-z0-9-`.
+- A new Exile data folder: add a reader in `build.py` next to `read_food`/`read_frontier`.
+- A new mod namespace: add it to `wiki.json` → `mods`.
+
+## Gotchas
+
+- Hash links: only `#slug` works inside an artifact. Slugs come from page titles; a clash appends the mod's short name.
+- Entity models are not rendered; residents show their skin's face, others a glyph.
+- Animated textures show their first frame.

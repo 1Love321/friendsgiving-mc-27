@@ -46,6 +46,7 @@ Prior work and decisions also sit in Ian's Engineering Journal (Composite), jour
 - `mods/exile-wilderness/`: redwoods (wood set, 1x1 to 7x7 saplings, grove biome via TerraBlender, hollow elders), #71.
 - `mods/exile-lens/`: dev-only client mod that makes a world, flies a camera tour and saves screenshots (not in the pack).
 - Remote: https://github.com/cybersicilian/friendsgiving-mc-27 (private). Working branch `user/Ian`; `main` still holds the old Forge 26.3 starter.
+- `tools/wiki/`: the Starfall Wiki, a Terraria-wiki-style site generated from the repo (mods, data packs, Exile data, recipes, tags, loot), the design document's tables (via `tools/encyclopedia/src`), the progression ledger (`docs/progression/ledger`) and the pack manifest. Published at https://claude.ai/artifact/1sJisFTpNyRpw1MKppP9h4. `python3 tools/wiki/build.py`; see its README to republish.
 - `tools/encyclopedia/`: the Artificer's Compendium, the design document bound as a book-style encyclopaedia (published at https://claude.ai/artifact/FesyNqMGPSZNGhyqssWj8m). `python3 tools/encyclopedia/build.py`; to regenerate, see its README.
 - Ian's local checkout: `~/Documents/Projects/friendsgiving-mc-27`. Modlab workspace: `~/Documents/Projects/modlab`.
 
@@ -74,7 +75,7 @@ data pack places eight ores from one table and passes `datapacks/tools/check_dat
 and lava finite. Exile Lens tours run on the Mac (survey and redwoods, seed 2027). Exile Wilderness (redwoods, #71, full wood family)
 compiles and generates groves; the boat enum extension loads but is untested in use. The shots are being judged now. Every decision is recorded on the
 Engineering Journal page "Friendsgiving 2027 design log" (a copy is in `docs/journal/`).
-The design document is also bound as the Artificer's Compendium (`tools/encyclopedia/`, published 2026-11-28 from that day's six tabs). It must be regenerated after the skill-tree rework and cryopod intro land (#68).
+The design document is also bound as the Artificer's Compendium (`tools/encyclopedia/`, published 2026-11-28 from that day's six tabs). It must be regenerated after the skill-tree rework and cryopod intro land (#68). The Starfall Wiki (`tools/wiki/`, first published 2026-11-29) reads the same exports plus the repo's data: about 1,700 pages and 820 recipes. Vanilla sprites (#109), the ledger (#110, not merged yet) and boss portraits (#111) are still to come.
 
 ## Triage
 
@@ -103,6 +104,9 @@ Agents:
 - #27 large: wire Commons to Core's room scanner, stockpiles and judge (after #5, #16).
 - #68 small: regenerate the Compendium once the skill-tree rework and cryopod intro are in the doc; done when the published book matches the doc.
 - #69 medium: draw the 5 embedded diagrams as Compendium plates.
+- #110 small: once the progression ledger merges, rebuild and republish the Starfall Wiki and check acts, gates and cut rows; done when the ledger categories fill.
+- #109 small: build the wiki with the 1.21.1 client jar on the Mac for vanilla sprites; done when only entities and planned content lack sprites.
+- #111 medium: boss and mob portraits for the wiki (Exile Lens renders).
 - #9-#15: Exile Frontier work, claimed by the Terraria-track thread.
 
 Human (Ian):
@@ -162,6 +166,9 @@ the pack ships as a packwiz export (`cd pack && packwiz modrinth export`). Serve
 - #63 Alchemy: flasks, draughts and coatings brewed on a cauldron map (Alchemy tab)
 - #68 Regenerate the Artificer's Compendium after the skill-tree rework and cryopod intro
 - #69 Draw the five embedded diagrams as Compendium plates
+- #109 Wiki: vanilla sprites and names from a Minecraft client jar
+- #110 Wiki: verify the progression ledger feeds acts, gates and stub pages
+- #111 Wiki: render boss and mob portraits
 - #89 Magic items and weapons: one magic system on Iron's Spells, Channeling and Summoning (Magic tab)
 - #90 Logical completion: family manifest, pack test and gap fill
 - #79 Jev follow-ups; #80 body follow-ups; #81 wiring follow-ups; #84 food follow-ups; #86 alchemy follow-ups
@@ -204,10 +211,12 @@ the pack ships as a packwiz export (`cd pack && packwiz modrinth export`). Serve
 - 2026-11-28: world generation is judged by eye first (Ian: make it pretty before adding more); every worldgen change lands with an Exile Lens tour. Stack: Tectonic + Lithostitched, Terralith, TerraBlender, Incendium + Amplified Nether, Nullscape, YUNG's set, Create: Let The Adventure Begin. Out: When Dungeons Arise and village packs (second style, licences, room rules). Vanilla villages are replaced by Commons-ready pools, not reskinned. Lore books are logged in the Ledger; treatises raise a skill one level once (#45). Exile Core's jar carries the data packs as built-in, always-on packs instead of a loader mod (agreed with the plan thread, #7).
 - 2026-11-28: logical completion (Ian): a new material gets its full block family. Wood: the vanilla set in our mod, other mods' families via Every Compat (data-driven, no per-mod work). Stone: our own generator (#88); Core's congruency audit checks the families (#90).
 - 2026-11-28: congruency (Ian: every piece works with every system its siblings do, unless there is a very good reason). Exile Core audits 25 families (logs, ores, ingots, foods and others) for shared tags, recipe types, fuel, compost, food table, skill XP and furniture, using `libs/exile-rules` CongruencyAudit. A game test fails on any gap. Exceptions are globs in `data/exile_core/exile/congruency/pack.json`, each with its reason. `/exile audit [family]` and `logs/exile-congruency.txt` list the gaps.
+- 2026-11-29: the Starfall Wiki is generated, never hand-edited: every page comes from repo data, the design document's tables, or the progression ledger, and a data page merges with a design row of the same name. Own look (the pack's UI kit), not Terraria branding.
 - Detailed design decisions are in the plan doc's "Open questions and decisions".
 
 ## Deltas
 
+- 2026-11-29: tools/wiki (the Starfall Wiki generator) added and published; #109, #110, #111 opened.
 - 2026-11-28: tools/encyclopedia (the Artificer's Compendium generator) added and published; #68 and #69 opened.
 - 2026-11-28: libs/exile-rules (tested) and Exile Core first slice code (uncompiled, #2, #5).
 
