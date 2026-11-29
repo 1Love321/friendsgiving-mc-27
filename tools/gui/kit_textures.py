@@ -9,7 +9,8 @@ slot icons (armour, shield, smithing, every Curios slot type) are re-inked as ma
 brass and outline colours are Exile Core's Bezel constants (hud/client/Bezel.java), so the inventory and the HUD
 plate are one material; the parchment grain is the same function as storage/client/StorageClient.grain.
 
-Also writes Exile Core's own inventory sprites in the same style (the backpack mark on locked rows).
+Also writes Exile Core's own inventory in the same style: the six-row panel with the accessory column's pieces, and
+the blocked-slot sprite (ui/client/BlockedSlot.java).
 
 Usage: python3 tools/gui/kit_textures.py [client.jar [curios.jar]]
 (defaults: the jars NeoForge's Gradle cache keeps). Writes under mods/exile-core/src/main/resources/assets/, which
@@ -41,6 +42,7 @@ RAMP = [
     (0xFF, 0xEEDFB8),    # highlights
 ]
 PANEL, GRAIN, SHADOW = 0xB9A47C, 0xAC966E, 0x6B553A
+HATCH = 0x9C8662   # a blocked slot's hatching: grain-dark, so it reads as filled in, not as a slot
 # An engraved mark: the cut in dark ink, its lower-right lip catching the light.
 ENGRAVE, LIP = 0x4A3826, 0xA38C64
 
@@ -61,33 +63,6 @@ CURIOS = [
 PANEL_RECTS = {"assets/curios/textures/gui/curios/inventory.png": [(0, 0, 32, 256), (92, 0, 124, 256)]}
 # Creative tabs and the game-mode switcher keep vanilla's look: their tabs and icons are sprites this ramp doesn't reach.
 SKIP = ("/creative_inventory/", "/gamemode_switcher.png")
-
-# Exile Core's own marks, drawn here so they share the engraving: '#' is the cut. A mark that names a source icon in
-# MARK_FROM uses that icon instead when its jar is there, so the locked rows show the very mark of the back slot.
-MARKS = {
-    "assets/exile_core/textures/gui/sprites/inventory/backpack.png": [
-        "................",
-        "......####......",
-        ".....#....#.....",
-        "...##########...",
-        "..#..........#..",
-        "..#.########.#..",
-        "..#.#......#.#..",
-        "..#..######..#..",
-        "..#.....#....#..",
-        "..#..........#..",
-        "..#..######..#..",
-        "..#..#....#..#..",
-        "..#..######..#..",
-        "..#..........#..",
-        "...##########...",
-        "................",
-    ],
-}
-
-
-MARK_FROM = {"assets/exile_core/textures/gui/sprites/inventory/backpack.png": "assets/curios/textures/slot/empty_back_slot.png"}
-
 
 def grain(x, y):
     """Parchment grain, in texture pixels; StorageClient.grain is the same function, so patches match the panel."""
@@ -244,25 +219,73 @@ def recolour(jar, rules):
     return count
 
 
-def marks(curios=None):
-    sources = zipfile.ZipFile(curios) if curios else None
-    for name, rows in MARKS.items():
-        source = MARK_FROM.get(name)
-        if sources is not None and source in sources.namelist():
-            im = Image.open(io.BytesIO(sources.read(source)))
-        else:
-            im = Image.new("RGBA", (len(rows[0]), len(rows)))
-            for y, row in enumerate(rows):
-                for x, ch in enumerate(row):
-                    if ch == "#":
-                        im.putpixel((x, y), (0, 0, 0, 255))
-        write(name, engrave(im))
-    return len(MARKS)
+# The pack's inventory (inventory/InventoryLayout.java): vanilla's top, then six slot rows (the worn pack's four, your
+# own row, the hotbar) instead of four, so 206 tall; the accessory column's pieces to its right at u 176.
+INVENTORY = "assets/exile_core/textures/gui/container/inventory.png"
+BLOCKED = "assets/exile_core/textures/gui/sprites/inventory/blocked.png"
+ROW, GAP, BOTTOM = (83, 101), (137, 141), (159, 166)   # vanilla's slot row, its gap above the hotbar, its bottom edge
+
+
+def tall_inventory(z):
+    """Vanilla's inventory panel, grown to six rows, in greys (the ramp runs after)."""
+    src = Image.open(io.BytesIO(z.read("assets/minecraft/textures/gui/container/inventory.png"))).convert("RGBA")
+    out = Image.new("RGBA", (256, 256))
+    parts = [(0, 83)] + [ROW] * 4 + [GAP, ROW, GAP, ROW, BOTTOM]
+    y = 0
+    for y0, y1 in parts:
+        out.paste(src.crop((0, y0, 176, y1)), (0, y))
+        y += y1 - y0
+    assert y == 206, y
+    return src, out
+
+
+def column_pieces(src, slots=3):
+    """The accessory column: vanilla's left edge, one well, parchment, and its right edge far enough out to be cut
+    off, so only the left, top and bottom carry the brass band. Returns top cap, one slot band, bottom cap."""
+    h = 7 + 18 * slots + 7
+    col = Image.new("RGBA", (40, h))
+    band = src.crop((0, ROW[0], 25, ROW[1])).copy()
+    fill = src.crop((25 + 8, ROW[0] + 8, 25 + 9, ROW[0] + 9)).resize((8, 18))   # panel grey, from inside a gap
+    for k in range(slots):
+        col.paste(band, (0, 7 + 18 * k))
+        col.paste(fill, (25, 7 + 18 * k))
+    col.paste(src.crop((0, 0, 33, 7)), (0, 0))
+    col.paste(src.crop((0, BOTTOM[0], 33, BOTTOM[1])), (0, h - 7))
+    for y in range(h):   # vanilla's right edge, past the crop
+        col.paste(src.crop((169, min(max(y, 7), 20), 176, min(max(y, 7), 20) + 1)), (33, y))
+    col = kit(col, True).crop((0, 0, 32, h))
+    return col.crop((0, 0, 32, 7)), col.crop((0, 7 + 18, 32, 7 + 36)), col.crop((0, h - 7, 32, h))
+
+
+def blocked(panel):
+    """A blocked-out slot: the well's rim kept, filled level with the parchment and hatched."""
+    well = panel.crop((7, ROW[0], 25, ROW[1])).copy()
+    px = well.load()
+    for y in range(1, 17):
+        for x in range(1, 17):
+            hatch = (x + y) % 4 == 0
+            px[x, y] = (*rgb(GRAIN if grain(x, y) else PANEL), 255) if not hatch else (*rgb(HATCH), 255)
+    return well
+
+
+def inventory(client):
+    with zipfile.ZipFile(client) as z:
+        src, tall = tall_inventory(z)
+    panel = kit(tall.crop((0, 0, 176, 206)), True)
+    out = Image.new("RGBA", (256, 256))
+    out.paste(panel, (0, 0))
+    top, band, bottom = column_pieces(src)
+    out.paste(top, (176, 0))
+    out.paste(band, (176, 7))
+    out.paste(bottom, (176, 25))
+    write(INVENTORY, out)
+    write(BLOCKED, blocked(panel))
+    return 2
 
 
 def main(client=CLIENT_JAR, curios=None):
     curios = curios or next(iter(sorted(CACHE.glob(CURIOS_GLOB))), None)
-    count = recolour(client, VANILLA) + marks(curios)
+    count = recolour(client, VANILLA) + inventory(client)
     if curios:
         count += recolour(curios, CURIOS)
     else:

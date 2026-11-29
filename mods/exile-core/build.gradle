@@ -95,6 +95,9 @@ dependencies {
     // Curios 9.6.1: the inventory screen shows accessory slots (ui/client compat names its API, behind its loaded-mod guard).
     compileOnly 'maven.modrinth:vvuO3ImH:8lywiRts'
     localRuntime 'maven.modrinth:vvuO3ImH:8lywiRts'
+    // Sophisticated Backpacks 3.26.23 and Core 1.5.43 (the pack's pins): the worn pack's rows show in the inventory.
+    compileOnly 'maven.modrinth:TyCTlI4b:8YikAvYD'
+    compileOnly 'maven.modrinth:nmoqTijg:h272jVeM'
 }
 
 var generateModMetadata = tasks.register('generateModMetadata', ProcessResources) {

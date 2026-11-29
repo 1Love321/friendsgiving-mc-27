@@ -1,105 +1,94 @@
 #!/usr/bin/env python3
-"""Pixel mock of the inventory in the UI kit at the start of the game: the hotbar and one row open, your backpack
-carrying the rest, and the accessory column (Curios' view, which the pack opens as the inventory).
+"""Pixel mock of the pack's inventory (inventory/client/ExileInventoryScreen.java), side by side in two states: the
+start of the game (nothing on your back: the four pack rows blocked), and the elytra worn on the back (it carries
+nothing, so the rows stay blocked).
+Both show the accessory column (the back slot, the pool of 3 with 3 more blocked) and your own grid's one cell.
 
-Reads the kit textures kit_textures.py writes and draws what Exile Core adds at runtime: the parchment patch over
-locked rows (storage/client/StorageClient.patch), the inlaid wood over the hand grid's locked cells
-(crafting/client/CraftingClient.inlay) and the engraved empty-slot icons. Text is Minecraft's own font (mcfont.py).
+Reads the textures kit_textures.py writes and the layout numbers of inventory/InventoryLayout.java; the vanilla item
+art (the elytra) comes from the client jar. Text is Minecraft's own font (mcfont.py).
 Usage: python3 tools/gui/inventory_mock.py [docs/media/gui/inventory-mock.png]
 """
+import io
 import sys
+import zipfile
 from pathlib import Path
 
-from PIL import Image, ImageDraw
+from PIL import Image
 
+from kit_textures import CLIENT_JAR
 from mcfont import Font
 
 ROOT = Path(__file__).resolve().parents[2]
 ASSETS = ROOT / "mods/exile-core/src/main/resources/assets"
-TEX = ASSETS / "minecraft/textures/gui/container/inventory.png"
-CURIOS = ASSETS / "curios/textures/gui/curios/inventory.png"
-PANEL, PANEL_GRAIN, ENGRAVE, LIP = 0xB9A47C, 0xAC966E, 0x4A3826, 0xA38C64
-WOOD, GRAIN, EDGE = 0x9C7448, 0x84603A, 0x5A3E22
-ICONS = {   # slot (x, y) -> its empty icon, as the inventory menu places them
+TEX = ASSETS / "exile_core/textures/gui/container/inventory.png"
+BLOCKED = ASSETS / "exile_core/textures/gui/sprites/inventory/blocked.png"
+
+# InventoryLayout.java
+WIDTH, HEIGHT, SLOT, LEFT = 176, 206, 18, 8
+CRAFT_X, CRAFT_Y, PACK_Y, PACK_ROWS, PACK_MAX = 98, 18, 84, 4, 36
+COLUMN_X, COLUMN_Y, COLUMN_INSET, CAP = -21, 8, 8, 7
+ICONS = {   # slot (x, y) -> its empty icon
     (8, 8): "minecraft/textures/item/empty_armor_slot_helmet.png",
     (8, 26): "minecraft/textures/item/empty_armor_slot_chestplate.png",
     (8, 44): "minecraft/textures/item/empty_armor_slot_leggings.png",
     (8, 62): "minecraft/textures/item/empty_armor_slot_boots.png",
     (77, 62): "minecraft/textures/item/empty_armor_slot_shield.png",
 }
-ACCESSORIES = ["curios/textures/slot/empty_back_slot.png"] + ["curios/textures/slot/empty_curio_slot.png"] * 3
+COLUMN = [("back", True)] + [("curio", True)] * 3 + [("curio", False)] * 3
+COLUMN_ICONS = {"back": "curios/textures/slot/empty_back_slot.png", "curio": "curios/textures/slot/empty_curio_slot.png"}
 
 
-def rgb(c):
-    return (c >> 16 & 0xFF, c >> 8 & 0xFF, c & 0xFF, 255)
+def pack_xy(i):
+    return LEFT + (i % 9) * SLOT, PACK_Y + (PACK_ROWS - 1 - i // 9) * SLOT
 
 
-def fill(d, x0, y0, x1, y1, c):
-    if x1 > x0 and y1 > y0:
-        d.rectangle([x0, y0, x1 - 1, y1 - 1], fill=rgb(c))
+def icon(im, img, x, y):
+    im.alpha_composite(img.convert("RGBA"), (x, y))
 
 
-def grain(x, y):
-    return ((x * 31 + y * 17) ^ (x * y)) % 11 == 0
-
-
-def patch(im, d, x0, y0, x1, y1):
-    """StorageClient.patch: parchment with the panel's grain, an engraved edge, the backpack mark in the middle."""
-    fill(d, x0, y0, x1, y1, PANEL)
-    for y in range(y0, y1):
-        for x in range(x0, x1):
-            if grain(x, y):
-                fill(d, x, y, x + 1, y + 1, PANEL_GRAIN)
-    ex0, ey0, ex1, ey1 = x0 + 2, y0 + 2, x1 - 3, y1 - 3
-    for a, b, c, e, col in ((ex0 + 2, ey0 + 1, ex1, ey0 + 2, LIP), (ex0 + 2, ey1 + 1, ex1, ey1 + 2, LIP),
-                            (ex0 + 1, ey0 + 2, ex0 + 2, ey1, LIP), (ex1 + 1, ey0 + 2, ex1 + 2, ey1, LIP),
-                            (ex0 + 1, ey0, ex1, ey0 + 1, ENGRAVE), (ex0 + 1, ey1, ex1, ey1 + 1, ENGRAVE),
-                            (ex0, ey0 + 1, ex0 + 1, ey1, ENGRAVE), (ex1, ey0 + 1, ex1 + 1, ey1, ENGRAVE)):
-        fill(d, a, b, c, e, col)
-    icon(im, ASSETS / "exile_core/textures/gui/sprites/inventory/backpack.png", (x0 + x1) // 2 - 8, (y0 + y1) // 2 - 8)
-
-
-def icon(im, path, x, y):
-    im.alpha_composite(Image.open(path).convert("RGBA"), (x, y))
-
-
-def inlay(d, x, y):
-    fill(d, x - 1, y - 1, x + 17, y + 17, EDGE)
-    fill(d, x, y, x + 16, y + 16, WOOD)
-    fill(d, x + 1, y + 4, x + 15, y + 5, GRAIN)
-    fill(d, x + 3, y + 9, x + 13, y + 10, GRAIN)
-    fill(d, x + 2, y + 13, x + 9, y + 14, GRAIN)
-
-
-def accessory_column(n):
-    """Curios' slot column for n slots: its top and n slot rows, then its bottom cap, from the kit's Curios atlas."""
-    atlas = Image.open(CURIOS).convert("RGBA")
-    bottom = max(y for y in range(atlas.height) if atlas.getpixel((10, y))[3])
-    col = Image.new("RGBA", (32, 7 + 18 * n + 7))
-    col.alpha_composite(atlas.crop((0, 0, 32, 7 + 18 * n)), (0, 0))
-    col.alpha_composite(atlas.crop((0, bottom - 6, 32, bottom + 1)), (0, 7 + 18 * n))
-    return col
+def screen(pack, back_item=None):
+    """One state of the screen, with room on the left for the column."""
+    tex = Image.open(TEX).convert("RGBA")
+    blocked = Image.open(BLOCKED).convert("RGBA")
+    left = COLUMN_INSET - COLUMN_X
+    im = Image.new("RGBA", (left + WIDTH, HEIGHT), (0, 0, 0, 0))
+    cx = left + COLUMN_X - COLUMN_INSET   # the column, under the panel
+    im.alpha_composite(tex.crop((176, 0, 208, CAP)), (cx, 0))
+    for k in range(len(COLUMN)):
+        im.alpha_composite(tex.crop((176, CAP, 208, CAP + SLOT)), (cx, CAP + k * SLOT))
+    im.alpha_composite(tex.crop((176, CAP + SLOT, 208, CAP * 2 + SLOT)), (cx, CAP + len(COLUMN) * SLOT))
+    im.alpha_composite(tex.crop((0, 0, WIDTH, HEIGHT)), (left, 0))
+    for (x, y), path in ICONS.items():
+        icon(im, Image.open(ASSETS / path), left + x, y)
+    for n, (kind, open_) in enumerate(COLUMN):
+        x, y = left + COLUMN_X, COLUMN_Y + n * SLOT
+        if not open_:
+            icon(im, blocked, x - 1, y - 1)
+        elif kind == "back" and back_item is not None:
+            icon(im, back_item, x, y)
+        else:
+            icon(im, Image.open(ASSETS / COLUMN_ICONS[kind]), x, y)
+    for i in range(pack, PACK_MAX):
+        x, y = pack_xy(i)
+        icon(im, blocked, left + x - 1, y - 1)
+    for x, y in ((CRAFT_X + SLOT, CRAFT_Y), (CRAFT_X, CRAFT_Y + SLOT), (CRAFT_X + SLOT, CRAFT_Y + SLOT)):
+        icon(im, blocked, left + x - 1, y - 1)
+    Font().draw(im, "Crafting", left + 97, 6, (0x40, 0x40, 0x40, 255))
+    return im
 
 
 def main(out):
-    im = Image.open(TEX).convert("RGBA").crop((0, 0, 176, 166))
-    d = ImageDraw.Draw(im)
-    for x, y in ((116, 18), (98, 36), (116, 36)):   # the 2x2 grid's three locked cells (one cell stays open)
-        inlay(d, x, y)
-    for (x, y), path in ICONS.items():
-        icon(im, ASSETS / path, x, y)
-    patch(im, d, 8 - 1, 102 - 1, 8 + 8 * 18 + 17, 120 + 17)   # main rows two and three: the backpack carries them
-    # The screen draws only its title, at titleLabelX 97, titleLabelY 6 (no "Inventory" label)
-    Font().draw(im, "Crafting", 97, 6, (0x40, 0x40, 0x40, 255))
-    col = accessory_column(len(ACCESSORIES))
-    for k, path in enumerate(ACCESSORIES):
-        icon(col, ASSETS / path, 8, 8 + 18 * k)
-    left = col.width - 4   # the column tucks under the panel's brass edge
-    sheet = Image.new("RGBA", (left + 176 + 16, 166 + 16), (34, 30, 26, 255))
-    sheet.alpha_composite(col, (8, 8))
-    sheet.alpha_composite(im, (8 + left, 8))
+    with zipfile.ZipFile(CLIENT_JAR) as z:
+        elytra = Image.open(io.BytesIO(z.read("assets/minecraft/textures/item/elytra.png")))
+    states = [screen(0), screen(0, elytra)]
+    w = sum(s.width for s in states) + 8 * (len(states) + 1)
+    sheet = Image.new("RGBA", (w, HEIGHT + 16), (34, 30, 26, 255))
+    x = 8
+    for s in states:
+        sheet.alpha_composite(s, (x, 8))
+        x += s.width + 8
     Path(out).parent.mkdir(parents=True, exist_ok=True)
-    sheet.resize((sheet.width * 4, sheet.height * 4), Image.NEAREST).save(out)
+    sheet.resize((sheet.width * 3, sheet.height * 3), Image.NEAREST).save(out)
 
 
 if __name__ == "__main__":

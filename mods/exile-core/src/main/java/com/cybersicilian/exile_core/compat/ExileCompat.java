@@ -19,6 +19,8 @@ public final class ExileCompat {
     public static final String DYNAMIC_TREES = "dynamictrees";
     public static final String APOTHEOSIS = "apotheosis";
     public static final String TINKERS = "tconstruct";
+    public static final String CURIOS = "curios";
+    public static final String SOPHISTICATED_BACKPACKS = "sophisticatedbackpacks";
 
     private ExileCompat() {}
 
@@ -36,6 +38,8 @@ public final class ExileCompat {
         if (mods.isLoaded(DYNAMIC_TREES)) DynamicTreesCompat.init(game);
         if (mods.isLoaded(APOTHEOSIS)) ApotheosisCompat.init(game);
         if (mods.isLoaded(TINKERS)) TinkersCompat.init(game);
+        if (mods.isLoaded(CURIOS)) CuriosAccessories.init();
+        if (mods.isLoaded(SOPHISTICATED_BACKPACKS)) SophisticatedPacks.init();
         ExileCore.LOGGER.info("Exile Core compat: machine namespaces {}", MachineBuilding.watched());
     }
 }

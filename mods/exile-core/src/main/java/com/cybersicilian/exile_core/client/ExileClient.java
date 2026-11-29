@@ -26,11 +26,14 @@ public final class ExileClient {
         com.cybersicilian.exile_core.cue.client.CueRenderer.init();
         com.cybersicilian.exile_core.hud.client.HudPlate.init(modBus);
         com.cybersicilian.exile_core.stamina.client.StaminaClient.init();
+        com.cybersicilian.exile_core.inventory.client.InventoryClient.init(modBus);
         if (net.neoforged.fml.ModList.get().isLoaded("irons_spellbooks")) {
             com.cybersicilian.exile_core.compat.client.IronsSpellbooksCompat.init();
         }
         if (net.neoforged.fml.ModList.get().isLoaded("curios")) {
             com.cybersicilian.exile_core.compat.client.CuriosCompat.init();
+            modBus.addListener((FMLClientSetupEvent e) -> e.enqueueWork(
+                    com.cybersicilian.exile_core.elytra.client.ElytraBackRenderer::register));
         }
     }
 

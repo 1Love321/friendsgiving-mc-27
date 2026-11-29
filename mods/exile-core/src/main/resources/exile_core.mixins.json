@@ -5,6 +5,10 @@
   "compatibilityLevel": "JAVA_21",
   "mixins": [
     "StaminaSprintMixin",
+    "elytra.LivingEntityBackFlightMixin",
+    "elytra.PlayerBackFlightMixin",
+    "elytra.ArmorSlotElytraMixin",
+    "elytra.ElytraItemBackWearMixin",
     "ItemStackBrokenMixin",
     "CampfireColdMixin",
     "CampfireRainMixin",
@@ -21,6 +25,7 @@
     "MerchantPurseMixin"
   ],
   "client": [
+    "elytra.LocalPlayerBackFlightMixin",
     "CampfireFlamesMixin",
     "CampfireSmokeMixin"
   ],

@@ -10,6 +10,7 @@ import java.util.HashMap;
 import java.util.List;
 import java.util.Locale;
 import java.util.Map;
+import java.util.Optional;
 import javax.annotation.Nullable;
 import net.minecraft.core.HolderLookup;
 import net.minecraft.core.registries.Registries;
@@ -20,8 +21,12 @@ import net.minecraft.tags.TagKey;
 import net.minecraft.util.profiling.ProfilerFiller;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.item.crafting.CraftingInput;
+import net.minecraft.world.item.crafting.CraftingRecipe;
 import net.minecraft.world.item.crafting.Ingredient;
 import net.minecraft.world.item.crafting.RecipeHolder;
+import net.minecraft.world.item.crafting.RecipeType;
+import net.minecraft.world.level.Level;
 
 /**
  * Which station each crafting recipe belongs to (design: Crafting, "every shaped and shapeless recipe is assigned to a
@@ -135,6 +140,23 @@ public final class StationAssignments extends SimpleJsonResourceReloadListener {
     /** Whether the recipe is this station's own (not just one it can also do), so it wins a tie on the same items. */
     public boolean owns(ResourceLocation station, RecipeHolder<?> holder, HolderLookup.Provider registries) {
         return assign(holder, registries).station().equals(station);
+    }
+
+    /**
+     * The recipe your own grid makes from what is in it, given vanilla's first match: a recipe named for
+     * {@link #HAND} wins; otherwise the first match the hand may make. Empty when vanilla found none or none is yours.
+     */
+    public Optional<RecipeHolder<CraftingRecipe>> forOwnGrid(
+            Optional<RecipeHolder<CraftingRecipe>> found,
+            Level level, CraftingInput input) {
+        if (found.isEmpty()) return found;
+        RecipeHolder<CraftingRecipe> allowed = null;
+        for (RecipeHolder<CraftingRecipe> h : level.getRecipeManager()
+                .getRecipesFor(RecipeType.CRAFTING, input, level)) {
+            if (owns(HAND, h, level.registryAccess())) return Optional.of(h); // named for your own grid
+            if (allowed == null && allows(HAND, h, level.registryAccess())) allowed = h;
+        }
+        return Optional.ofNullable(allowed);
     }
 
     public static int ingredients(RecipeHolder<?> holder) {

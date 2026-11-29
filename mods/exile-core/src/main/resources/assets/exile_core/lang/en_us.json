@@ -437,7 +437,7 @@
   "exile_core.stockpile.marked": "Stockpile marked: %s x %s, %s high, room for %s blocks.",
   "exile_core.stockpile.tally": "%s of %s blocks stored, %s kinds.",
   "exile_core.inventory.rows": "Inventory: %s of %s rows open (%s slots).",
-  "exile_core.inventory.pack_rows": "Your backpack carries the rest. Wear one in the back slot.",
+  "exile_core.inventory.pack_rows": "Your backpack's rows are in your inventory.",
   "block.exile_core.oak_crafting_stump": "Oak Crafting Stump",
   "block.exile_core.spruce_crafting_stump": "Spruce Crafting Stump",
   "block.exile_core.birch_crafting_stump": "Birch Crafting Stump",
@@ -704,5 +704,10 @@
   "exile_core.stockpile.view.buried": "Buried under other blocks",
   "exile_core.ledger.tab.notes": "Notes",
   "exile_core.ledger.notes": "Notes",
-  "exile_core.ledger.no_notes": "Nothing written down yet. What you learn as you go is noted here."
+  "exile_core.ledger.no_notes": "Nothing written down yet. What you learn as you go is noted here.",
+  "exile_core.inventory.pack_none": "Wear a backpack on your back to carry more.",
+  "exile_core.inventory.pack_more": "A bigger backpack carries more.",
+  "exile_core.inventory.hand_grid": "Your own grid is one cell. Stations have bigger grids.",
+  "exile_core.inventory.accessory_closed": "An accessory slot you haven't opened yet.",
+  "container.exile_core.inventory": "Inventory"
 }
