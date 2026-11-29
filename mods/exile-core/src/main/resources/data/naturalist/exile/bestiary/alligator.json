@@ -4,9 +4,14 @@
   "act": 1,
   "level": 10,
   "habitat": [
-    "#c:is_swamp"
+    "#c:is_swamp",
+    "minecraft:mangrove_swamp",
+    "minecraft:river",
+    "minecraft:swamp"
   ],
   "drops": "naturalist:entities/alligator",
+  "lore": "exile_core.bestiary.naturalist.alligator.lore",
+  "behaviour": "exile_core.bestiary.naturalist.alligator.behaviour",
   "weaknesses": [
     "cold"
   ]

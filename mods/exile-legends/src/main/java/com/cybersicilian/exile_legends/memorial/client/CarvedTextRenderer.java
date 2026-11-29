@@ -26,7 +26,7 @@ import net.minecraft.world.phys.Vec3;
  * until it is carved. Text fades out past {@link #READ_DISTANCE} blocks, as cut letters do.
  */
 public final class CarvedTextRenderer<T extends BlockEntity> implements BlockEntityRenderer<T> {
-    static final int CUT = 0xFF2E2A26, SCRATCH = 0x80403A34, SIGNED = 0xFF4A443C;
+    static final int CUT = 0xFF14110E, SCRATCH = 0x80302A24, SIGNED = 0xFF2C2620;
     static final double READ_DISTANCE = 10;
     /** Face sizes in pixels (of 16): width of the writing area, its top and bottom, and the face's depth from the block centre. */
     record Face(float width, float top, float bottom, float depth) {}

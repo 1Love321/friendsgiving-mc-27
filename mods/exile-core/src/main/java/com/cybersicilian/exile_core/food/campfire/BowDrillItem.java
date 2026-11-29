@@ -109,7 +109,7 @@ public final class BowDrillItem extends Item {
             stack.hurtAndBreak(1, player, LivingEntity.getSlotForHand(player.getUsedItemHand()));
         }
         boolean wet = Sky.precipitating(level, pos);
-        boolean open = level.canSeeSky(pos.above());
+        boolean open = CampWeather.openSky(level, pos);
         double chance = player.isCreative() ? 1.0 : CampRules.bowDrillChance(Cooking.baseLevel(player), wet, open);
         if (player.getRandom().nextDouble() < chance) {
             ignite(level, player, spark, stack);

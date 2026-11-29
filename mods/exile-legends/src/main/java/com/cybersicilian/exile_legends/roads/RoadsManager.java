@@ -1,5 +1,6 @@
 package com.cybersicilian.exile_legends.roads;
 
+import com.cybersicilian.exile_core.cue.Cue;
 import com.cybersicilian.exile_commons.economy.Coins;
 import com.cybersicilian.exile_commons.economy.Commodity;
 import com.cybersicilian.exile_commons.registry.CommonsRegistries;
@@ -25,6 +26,8 @@ import javax.annotation.Nullable;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.network.chat.Component;
+import net.minecraft.sounds.SoundEvents;
+import net.minecraft.sounds.SoundSource;
 import net.minecraft.resources.ResourceKey;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.server.MinecraftServer;
@@ -331,8 +334,7 @@ public final class RoadsManager {
                         ServerPlayer p = server.getPlayerList().getPlayer(u);
                         if (p != null) {
                             giveCoins(p, each);
-                            p.sendSystemMessage(Component.translatable("message.exile_legends.pilgrims.paid",
-                                    t.toName, Coins.format(each)));
+                            p.playNotifySound(SoundEvents.CHAIN_PLACE, SoundSource.PLAYERS, 0.7F, 1.6F);
                         }
                     }
                     record(level, "pilgrims_guided", at, Map.of("from", t.fromName, "place", t.toName, "who", escortNames),
@@ -362,7 +364,7 @@ public final class RoadsManager {
                 case REFUGEE -> "message.exile_legends.refugees.talk";
                 case PILGRIM -> "message.exile_legends.pilgrims.talk";
             };
-            player.sendSystemMessage(Component.translatable(key, t.fromName, t.toName, Coins.format(t.purse)));
+            Cue.say(e, Component.translatable(key, t.fromName, t.toName, Coins.format(t.purse)));
         });
     }
 

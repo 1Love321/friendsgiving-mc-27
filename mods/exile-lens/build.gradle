@@ -94,6 +94,10 @@ configurations {
 }
 
 dependencies {
+    // EMI (the pin in pack/mods/emi.pw.toml), for the "@emi" tour step (LensEmi). Optional: the client that runs
+    // the tour brings EMI; Lens only names it behind ModList.isLoaded("emi").
+    compileOnly 'maven.modrinth:fRiHVvU7:5sIPA1To'
+
     if (!lensPack) {
         // The world generation stack, as pinned in pack/mods/ (Modrinth version ids). Create: Let The Adventure Begin
         // is left out here because it needs Create, which joins with the first wave (#4).
@@ -122,6 +126,15 @@ dependencies {
     // Tours that judge a mod's look in the world (tours/doors.json needs exile-core) name it here.
     (project.findProperty('lensMods') ?: '').toString().split(',').findAll { it.trim() }.each { m ->
         localRuntime fileTree(dir: "../${m.trim()}/build/libs", include: '*.jar', exclude: '*-sources.jar')
+    }
+    // -PlensWithFoundry adds the Sunken Foundry (Exile Frontier, with Core and Commons from this composite) and
+    // Immersive Portals with its Cloth Config, for tours of the Foundry and the Descent drop (tours/descent.json).
+    if (project.hasProperty('lensWithFoundry')) {
+        localRuntime 'com.cybersicilian.exile_core:exile_core:0.1.0'
+        localRuntime 'com.cybersicilian.exile_commons:exile_commons:0.1.0'
+        localRuntime 'com.cybersicilian.exile_frontier:exile_frontier:0.1.0'
+        localRuntime 'maven.modrinth:immersive-portals-neoforge:HbBv6YVB'
+        localRuntime 'maven.modrinth:cloth-config:izKINKFg'
     }
 }
 

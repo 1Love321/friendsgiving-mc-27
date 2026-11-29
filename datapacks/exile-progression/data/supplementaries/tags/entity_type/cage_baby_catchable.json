@@ -85,6 +85,18 @@
     {
       "id": "friendsandfoes:moobloom",
       "required": false
+    },
+    {
+      "id": "hybrid_birds:turkey",
+      "required": false
+    },
+    {
+      "id": "hybrid_birds:peacock",
+      "required": false
+    },
+    {
+      "id": "hybrid_birds:swan",
+      "required": false
     }
   ]
 }
