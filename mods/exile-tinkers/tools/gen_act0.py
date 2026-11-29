@@ -261,9 +261,9 @@ BINDINGS = {
   # material: (item, items per binding, sort order, trait, color, palette 063..255)
   "cordage": ("cordage", 2, 1, f"{NS}:retwined", "FFB9A062",
               ["FF3B301A", "FF5E4E2C", "FF7F6A3D", "FF9C8450", "FFB9A062", "FFD6C083"]),
-  "bark": ("bark_strip", 2, 2, "tconstruct:stripping", "FF6B4F2F",
+  "bark": ("bark_strip", 2, 2, f"{NS}:kindling", "FF6B4F2F",
            ["FF22180D", "FF3A2A17", "FF4F3A21", "FF6B4F2F", "FF85663F", "FFA08050"]),
-  "rawhide": ("rawhide_strip", 2, 3, "tconstruct:hydraulic", "FFC9A27E",
+  "rawhide": ("rawhide_strip", 2, 3, f"{NS}:shrink_tight", "FFC9A27E",
               ["FF4A3324", "FF6E4D37", "FF8F6A4D", "FFAD8664", "FFC9A27E", "FFE2C3A2"]),
 }
 for mat, (item, count, order, trait, color, pal) in BINDINGS.items():
@@ -287,6 +287,17 @@ w(f"data/{NS}/recipe/tools/materials/cordage_fibre.json", {"type": "tconstruct:m
 # Retwined: the binding frays and is twisted back with a handful of grass. Same module as Tinkers' stringy.
 w(f"data/{NS}/tinkering/modifiers/retwined.json", {"level_display": "tconstruct:default", "modules": [
   {"type": "tconstruct:material_repair", "durability": 60, "material": f"{NS}:cordage"}]})
+
+# Shrink-tight (rawhide, #212): wet rawhide tightens as it dries, so a tool used wet (feet in water, or out in the
+# rain) wears half as fast. Kindling (bark, #212): no module; once the tool breaks it burns as kindling
+# (Java: modifier/Kindling, a fuel burn time any fire reads).
+WET = {"type": "tconstruct:conditional", "condition_type": "mantle:feet_in_water", "if_true": 0.5,
+       "if_false": {"type": "tconstruct:conditional", "condition_type": "mantle:raining_at", "if_true": 0.5,
+                    "if_false": 0.0}}
+w(f"data/{NS}/tinkering/modifiers/shrink_tight.json", {"level_display": "tconstruct:single_level", "modules": [
+  {"type": "tconstruct:reduce_tool_damage", "formula": ["$wet"], "reinforced_tooltip": True,
+   "variables": {"wet": dict(WET, type="tconstruct:entity", entity_type="tconstruct:conditional", fallback=0.0)}}]})
+w(f"data/{NS}/tinkering/modifiers/kindling.json", {"level_display": "tconstruct:single_level", "modules": []})
 
 w(f"data/{NS}/recipe/act0/cordage.json", {"type": "minecraft:crafting_shapeless", "category": "misc",
   "ingredients": [{"item": f"{NS}:plant_fibre"}] * 3, "result": {"id": f"{NS}:cordage", "count": 1}})
