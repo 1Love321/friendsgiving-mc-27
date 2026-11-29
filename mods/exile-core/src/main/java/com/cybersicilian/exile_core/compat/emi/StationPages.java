@@ -2,6 +2,7 @@ package com.cybersicilian.exile_core.compat.emi;
 
 import static com.cybersicilian.exile_core.compat.emi.ExileEmi.*;
 
+import com.cybersicilian.exile.rules.CraftGrid;
 import com.cybersicilian.exile_core.crafting.CraftingRegistry;
 import com.cybersicilian.exile_core.crafting.StationAssignments;
 import dev.emi.emi.api.recipe.EmiRecipeCategory;
@@ -41,6 +42,23 @@ final class StationPages {
             return n;
         }
 
+        /**
+         * Where each filled cell goes on your own 3x3 grid, in input order: a shaped recipe's own places, a shapeless
+         * one's in ring order (the top-left cell, then the 2x2, then the 3x3), so it fills the smallest ring it can.
+         */
+        int[] ownCells() {
+            int[] out = new int[used()];
+            int k = 0;
+            if (!shapeless) {
+                for (int i = 0; i < 9; i++) if (!cells.get(i).isEmpty()) out[k++] = i;
+                return out;
+            }
+            for (int ring = 1; ring <= 3 && k < out.length; ring++) {
+                for (int i = 0; i < 9 && k < out.length; i++) if (CraftGrid.ringOf(i / 3, i % 3) == ring) out[k++] = i;
+            }
+            return out;
+        }
+
         /** Cells of the outer ring (row or column 3) the recipe needs, set into the top-left corner. */
         int outerCells() {
             if (shapeless) return Math.max(0, used() - 4);
@@ -74,8 +92,13 @@ final class StationPages {
         }
     }
 
+    /** A page your own grid (the inventory's 3x3) can make: where each input goes on it ({@link OwnGridHandler}). */
+    interface OwnGrid {
+        int[] ownCells();
+    }
+
     /** Your own grid: one cell, one ingredient. */
-    static final class Hand extends Page {
+    static final class Hand extends Page implements OwnGrid {
         private final EmiIngredient input;
         private final EmiStack output;
 
@@ -90,6 +113,9 @@ final class StationPages {
         }
 
         @Override
+        public int[] ownCells() { return new int[]{0}; }
+
+        @Override
         protected void draw(WidgetHolder w) {
             w.addDrawable(6, 7, 16, 16, (g, mx, my, d) -> HAND_ICON.render(g, 0, 0, d));
             w.addTooltipText(List.of(tr("hand.tip")), 6, 7, 16, 16);
@@ -99,8 +125,11 @@ final class StationPages {
         }
     }
 
-    /** The crafting stump: the 3x3 on the stump's top; ring 3 cells drawn inlaid when the recipe needs them. */
-    static final class Stump extends Page {
+    /**
+     * The crafting stump: the 3x3 on the stump's top; ring 3 cells drawn inlaid when the recipe needs them. A recipe
+     * your own grid may also make ({@code StationAssignments.allows(HAND, ...)}) fills it from EMI too.
+     */
+    static class Stump extends Page {
         private final Grid grid;
         private final boolean byHandToo;
         private final StationAssignments.Cost cost;
@@ -152,9 +181,21 @@ final class StationPages {
             if (inlay != null) inkWrapped(w, inlay, 4, 64, 120, RED_INK);
         }
 
+        Grid grid() { return grid; }
+
         private static String tagName(StationAssignments.Cost cost) {
             ResourceLocation t = cost.tag().location();
             return "tag.item." + t.getNamespace() + "." + t.getPath().replace('/', '.');
         }
+    }
+
+    /** A stump page whose recipe your own grid may make too. */
+    static final class OwnStump extends Stump implements OwnGrid {
+        OwnStump(EmiRecipeCategory category, ResourceLocation id, Grid grid, boolean byHandToo, StationAssignments.Cost cost) {
+            super(category, id, grid, byHandToo, cost);
+        }
+
+        @Override
+        public int[] ownCells() { return grid().ownCells(); }
     }
 }
