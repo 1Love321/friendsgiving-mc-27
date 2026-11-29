@@ -189,6 +189,10 @@ file = "config/mowziesmobs-common.toml"
 hash = "c75e0fae7bc013413e442fa4209b01ba2ab98f8172e69ec38a9180cc9502921a"
 
 [[files]]
+file = "config/mysticalagriculture-common.toml"
+hash = "6db7df035e9de47f5fbdd48608fee0dd08b507604954c2893241c6701524c0cc"
+
+[[files]]
 file = "config/oritech-common.toml"
 hash = "9987168d6d7ffc8964d41d1d7ae92e5724c331f799680dfe3b67de13c2220a72"
 
@@ -657,6 +661,11 @@ hash = "b7014aba5bdcac0f1dac35ea9962d959995a162f89213c1dbffc5214d24eac42"
 metafile = true
 
 [[files]]
+file = "mods/cucumber.pw.toml"
+hash = "b2059d79bf6e41281a26b5b75a8f0cb20804079fe49a22042a26aa5ce28ba7f5"
+metafile = true
+
+[[files]]
 file = "mods/curios.pw.toml"
 hash = "9ba9429afe373ac3b955325120adfd18d5cb342db0f7e12fb7774839a05c587d"
 metafile = true
@@ -884,6 +893,11 @@ metafile = true
 [[files]]
 file = "mods/mowzies-mobs.pw.toml"
 hash = "02aa4dcb8fa24cffcd2182c66683c2a476a95abf53002373f953a49737a587e3"
+metafile = true
+
+[[files]]
+file = "mods/mystical-agriculture.pw.toml"
+hash = "27f1f04ff481189d2c1d725a07c791f2f19e10b5c68a0180a4e61a07e2d5a636"
 metafile = true
 
 [[files]]

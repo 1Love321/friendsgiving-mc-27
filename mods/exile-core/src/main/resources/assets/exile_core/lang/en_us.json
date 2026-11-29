@@ -806,5 +806,6 @@
   "exile_core.guide.bug_bible.35": "Bighorn lamb: Twilight Forest\nBoar piglet: Twilight Forest\nCalf: grassland\nFawn: Twilight Forest\nKid goat: mountains\nLamb: grassland\nMooshroom calf: mushroom fields\nPiglet: grassland",
   "exile_core.guide.bug_bible.36.title": "Keeping a Collection",
   "exile_core.guide.bug_bible.36": "Jars and bottles count toward a home's decor. A room of them is a small museum. When a new mod brings new critters, this book gains their pages.",
-  "exile_core.guide.bug_bible.lore": "Where every critter lives, and how to keep it"
+  "exile_core.guide.bug_bible.lore": "Where every critter lives, and how to keep it",
+  "exile_core.item_text.formerly": "Formerly %s"
 }
