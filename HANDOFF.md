@@ -53,8 +53,6 @@ Prior work and decisions also sit in Ian's Engineering Journal (Composite), jour
 
 ## Current state
 
-**Last updated:** 2026-11-29 05:27 MST, by claude-code: #9 Frontier first-slice playtest passes headless (local branch `claude/frontier-playtest-9`); earlier, codex merged main into commons-market. Earlier hand-offs are under Deltas and in `ej handoff log`.
-
 The Tinkers slice is recorded in the 2026-11-28 delta below.
 
 On `claude/commons-market`, #26/#28 are partial: Charter placement, a town hall fixture, reloadable economy tables and a Trade Post item capability are implemented; Commons builds offline with the copied Gradle cache. Player counter trading and refusal pages remain unimplemented pending integration with the townsperson entity and Core's player Ledger (#51). The Trade Post uses abstract commodity stock, not Core stockpiles, and has not been exercised in a running world. Keep both issues open pending integration and playtest.
