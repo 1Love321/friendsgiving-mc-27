@@ -46,12 +46,14 @@ The Fishing table on Tide (#353):
 | 15 bait from Create mixers | Bait, lucky and magnetic bait are `create:mixing` recipes (data pack), ledger level 15 |
 | 45 size on the line, release small fish | Not yet: needs its own issue (Tide's fish length is there) |
 | Bonuses: power, bite speed | Luck and lure speed at cast |
-| Tide Reader (Deepwater 30) | The Ledger's Fishing page (#350) |
+| Tide Reader (Deepwater 30) | Best hours, weather and moon on the Ledger's Fishing page (#350) |
 | Angler, Netter and the other Deepwater nodes | Not yet: need their own issues |
 
 ## What the data pack and configs change
 
-- `pack/config/tide/tide_server.json`: `giveJournal=false` (the journal is a screen; the Ledger instead, #350).
+- `pack/config/tide/tide_server.json`: `giveJournal=false` (the journal is a screen). The Ledger's Fish ribbon
+  (#350, `ledger/FishingPage`) lists every species caught (the `catch:<item>` firsts) with its water, and which waters
+  are open; with the Tide Reader node each catch's tooltip gives its best hours, weather and moon from Tide's fish data.
 - Recipes off (`datapacks/exile-progression/data/tide/recipe/`): the journal and fishy notes (#350), the fish satchel
   (backpacks are the one portable storage), the Starlight Bow and Dragonfin Boots (rule 6, gear is Tinkers), and the
   fish-to-material conversions (iron, gold, lapis, amethyst, ender eye, ender pearl, obsidian: rule 5, finite early;
@@ -64,8 +66,9 @@ The Fishing table on Tide (#353):
 
 ## Open
 
-- Interim: Tide's own rods and angling table are the only way to cast Tide's hook; the Tinkers rod still casts its own
-  and gets vanilla loot (#349).
+- The Tinkers rod casts Tide's hook (`#tide:casts_tide_hook`, FORK.md change 5; Exile Tinkers' `TideRodGameTest`).
+  Interim: hooks, lines and bobbers still reach a rod only at Tide's angling table and on Tide's rods, so those stay
+  until they become Tinkers rod parts or modifiers (#349); then they are cut and `overrideVanillaRod` goes off.
 - Renaming Tide's off-style fish (the planet names: Neptune Koi, Pluto Snail, Saturn Cuttlefish, Uranias Pisces,
   Marstilus, Sun Emblem; and others) waits for Ian's list (#351). New Frontier species need item art.
 - Size and release (Fishing 45) and the perk nodes other than Abyssal and Tide Reader (#353 follow-ups).

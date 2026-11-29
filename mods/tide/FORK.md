@@ -61,6 +61,13 @@ Every pack change is marked `Friendsgiving fork (FORK.md, change N)` in the sour
    the hook's luck and lure speed when `TideFishingHook` is cast. Exile Core sends the Fishing skill's
    `fishing.power` and `fishing.bite_speed` bonuses (#353; `FishingRules.luck` and `lure`).
 
+5. **Other mods' rods cast Tide's hook.** A rod in `#tide:casts_tide_hook` (Exile Tinkers puts the Tinkers rod there,
+   #349) is handled by `compat/ForeignRods` on NeoForge's right-click-item event, before the rod's own `use`: it casts
+   a `TideFishingHook` at once (no hold-to-cast charge; the foreign item owns its use duration), and while the hook is
+   out the clicks drive Tide's minigame and reel in. The logic is borrowed from Tide's stone rod item; the hook keeps
+   the foreign stack, so accessories, bait and durability are that stack's. `TideFishingHook.getRodItem` and
+   `clearHookItem` accept a foreign rod.
+
 Configuration instead of code: `pack/config/tide/tide_server.json` turns off the fishing journal (`giveJournal=false`;
 a screen, against the no-menus rule; the Ledger gets a Fishing page instead, #350). Recipe cuts (journal, fishy notes,
 satchel, Starlight Bow, Dragonfin Boots, the fish-to-ore conversions) are in the progression data pack
@@ -69,9 +76,9 @@ treasure loot is overridden there too (`data/tide/loot_table/`, from `tools/fish
 
 ## Still to do (issues)
 
-- #349: the Tinkers rod casts Tide's hook; hooks, lines and bait become Tinkers rod parts; then Tide's rods and the
-  angling table are cut and `overrideVanillaRod` goes off.
-- #350: the Ledger's Fishing page.
+- #349: the Tinkers rod casts Tide's hook (change 5). Still to do: hooks, lines and bobbers onto the Tinkers rod (rod
+  parts or modifiers) and bait by hand; only then cut Tide's rods and the angling table and turn `overrideVanillaRod`
+  off, since a lava or void hook can reach a rod only through them today.
 - #351: Frontier's per-biome fish data is in (`tools/fishing/gen_frontier_fish.py`); the renames wait for Ian.
 - #352: Create: Integrated Farming's net as the trawler (river fish only).
 - #353: bait from mixers and the bonuses are in; size and release and the perk nodes are still to do.

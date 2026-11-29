@@ -3,6 +3,7 @@ package com.li64.tide.registries.entities.misc.fishing;
 import com.google.common.collect.ImmutableList;
 import com.li64.tide.Tide;
 import com.li64.tide.compat.CatchGates;
+import com.li64.tide.compat.ForeignRods;
 import com.li64.tide.compat.CompatHelper;
 import com.li64.tide.compat.seasons.SeasonsCompat;
 import com.li64.tide.data.TideCriteriaTriggers;
@@ -899,8 +900,8 @@ public class TideFishingHook extends Projectile {
     }
 
     public TideFishingRodItem getRodItem() {
-        if (rod.getItem() instanceof TideFishingRodItem rodItem) return rodItem;
-        return null;
+        // Friendsgiving fork (FORK.md, change 5): a foreign rod in #tide:casts_tide_hook runs a Tide rod's logic.
+        return ForeignRods.rodItem(rod);
     }
 
     public ItemStack getBobber() {
@@ -935,10 +936,10 @@ public class TideFishingHook extends Projectile {
     public void clearHookItem() {
         ItemStack mainHandItem = getPlayerOwner().getMainHandItem();
         ItemStack offhandItem = getPlayerOwner().getOffhandItem();
-        if (mainHandItem.getItem() instanceof TideFishingRodItem) {
+        if (ForeignRods.rodItem(mainHandItem) != null) {
             CustomRodManager.setHook(mainHandItem, null);
             getPlayerOwner().setItemInHand(InteractionHand.MAIN_HAND, mainHandItem);
-        } else if (offhandItem.getItem() instanceof TideFishingRodItem) {
+        } else if (ForeignRods.rodItem(offhandItem) != null) {
             CustomRodManager.setHook(offhandItem, null);
             getPlayerOwner().setItemInHand(InteractionHand.OFF_HAND, offhandItem);
         }

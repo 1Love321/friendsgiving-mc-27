@@ -115,6 +115,15 @@ dependencies {
     // Frontier requires Exile Commons at runtime (its townsfolk), and localRuntime is not transitive.
     localRuntime "com.cybersicilian.exile_commons:exile_commons:0.1.0"
     localRuntime "com.cybersicilian.exile_core:exile_core:0.1.0"
+    // -PwithTide (dev only): the Tide fork's jar (build mods/tide first, FORK.md) and Cloth Config 15.0.140 (Modrinth
+    // izKINKFg, as pack/mods pins), for TideRodGameTest (#349). Tide is its own Gradle build, outside the composite.
+    if (project.hasProperty('withTide')) {
+        localRuntime files('../tide/versions/1.21.1-neoforge/build/libs/tide-neoforge-1.21.1-2.1.1.jar')
+        localRuntime 'maven.modrinth:cloth-config:izKINKFg'
+        // Until #508: Exile Core's GameTest classes name Weather 2's, so a run with Core on it needs WS&T and CoroUtil.
+        localRuntime 'maven.modrinth:dv5SFk5T:yjf2exnB'
+        localRuntime 'maven.modrinth:rLLJ1OZM:H2YXCYUY'
+    }
     // Exile Lens (dev only), for unattended tours of this client: only with -PlensTour, never in the jar.
     if (project.findProperty('lensTour')) localRuntime "com.cybersicilian.exile_lens:exile_lens:0.1.0"
     // Act 0 (act0/): knapping's fit rule (com.cybersicilian.exile.rules.knapping) and Smithing XP (ExileXp) come
