@@ -141,6 +141,10 @@ file = "config/createdieselgenerators-server.toml"
 hash = "5bf145e3bcd193e2ddcb59bcb0546c39aa91589c3625d4b26778adf3a06184e7"
 
 [[files]]
+file = "config/deeperdarker-common.toml"
+hash = "2a2d7a4d5939e4c5c6d6b634119c225920d78a5ebf8f114d2ef552d3ced7d25c"
+
+[[files]]
 file = "config/dynamictrees-common.toml"
 hash = "476cf01bddc074534d273113c372c5106f249780c6812d2d65e1d471c192dae2"
 
