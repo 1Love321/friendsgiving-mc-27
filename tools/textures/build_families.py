@@ -187,7 +187,8 @@ def build_family(jar: VanillaJar, fam: dict, ramps: dict, out: Out, sheet_rows: 
             if glow_img.height > 16 and meta:
                 for suffix in ("_glow", "_glow_n", "_glow_s"):
                     out.write(stem + suffix + ".png.mcmeta", meta)
-            out.json(os.path.join(root, "assets", ns, "models", m["out"] + ".json"), glow_model(ns, m["out"]))
+            if m.get("glow_model", True):  # a face texture (one side of an orientable block) has its own model
+                out.json(os.path.join(root, "assets", ns, "models", m["out"] + ".json"), glow_model(ns, m["out"]))
         out.png(path, img)
         kind = m.get("pbr", fam.get("pbr", "none"))
         if kind != "none":

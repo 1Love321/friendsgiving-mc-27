@@ -4,9 +4,12 @@
   "act": 3,
   "level": 30,
   "habitat": [
-    "#c:is_deep_ocean"
+    "#c:is_deep_ocean",
+    "#minecraft:is_ocean"
   ],
   "drops": "naturalist:entities/blobfish",
+  "lore": "exile_core.bestiary.naturalist.blobfish.lore",
+  "behaviour": "exile_core.bestiary.naturalist.blobfish.behaviour",
   "weaknesses": [
     "lightning"
   ]

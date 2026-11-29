@@ -28,9 +28,22 @@
     "vanity.SlotAccessor",
     "weather.LevelRainMixin",
     "weather.FireRainMixin",
-    "weather.WeatherCheckMixin"
+    "weather.WeatherCheckMixin",
+    "stack.ItemStackCountMixin",
+    "stack.StackComponentCodecMixin",
+    "stack.ContainerStackMixin",
+    "stack.ItemEntityStackMixin",
+    "stack.ItemHandlerStackMixin",
+    "StaminaSprintMixin",
+    "elytra.LivingEntityBackFlightMixin",
+    "elytra.PlayerBackFlightMixin",
+    "elytra.ArmorSlotElytraMixin",
+    "elytra.ElytraItemBackWearMixin",
+    "SlotPositionAccess",
+    "RetiredFurnaceMixin"
   ],
   "client": [
+    "ActionBarMixin",
     "CampfireFlamesMixin",
     "CampfireSmokeMixin",
     "SwingStartMixin",
@@ -38,7 +51,8 @@
     "vanity.ArmorLayerVanityMixin",
     "vanity.HeadLayerVanityMixin",
     "vanity.CapeLayerCloakMixin",
-    "vanity.CreativeVanityMixin"
+    "vanity.CreativeVanityMixin",
+    "elytra.LocalPlayerBackFlightMixin"
   ],
   "injectors": {
     "defaultRequire": 1
