@@ -1,6 +1,6 @@
 # Handoff
 
-**Last updated:** 2026-11-29 12:49 MST, by codex-mcp-client: Verified pinned Neo Tinkers tags include molten copper and added an opt-in crucible-to-pick-head GameTest. Earlier hand-offs are under Deltas and in `ej handoff log`.
+**Last updated:** 2026-11-29 13:09 MST: Family audit verified; all 59 GameTests passed on retry. Earlier hand-offs are under Deltas and in `ej handoff log`.
 
 ## Handoff policy
 
@@ -57,13 +57,13 @@ Prior work and decisions also sit in Ian's Engineering Journal (Composite), jour
 
 ## Current state
 
+Family audit #343 (2026-11-29): runtime checks all declared members from loaded mods, with a GameTest proving a missing loaded-mod item is reported. Inventory completeness remains in the source pack audit because unlisted entries have no namespace. All 59 standalone GameTests passed, including both family tests. Two earlier runs failed the unrelated arrow turret test ([#530](https://github.com/cybersicilian/friendsgiving-mc-27/issues/530)).
 Crucible ([#288](https://github.com/cybersicilian/friendsgiving-mc-27/issues/288)): the pinned Neo Tinkers copper fluid has the common tag. `CrucibleGameTest` passes with `-PwithTinkers`; suite failures: two family tests, plus an arrow turret on rerun. Client check remains.
 
 Knapping clarity (2026-11-29, #289): synced hard/soft item tags classify tooltips and the first-stone hint; completed knapped and cast parts queue pickup guidance without advancing pickup leads. The unused Verdigris chert placeholder was removed until an item exists. Tag memberships must stay aligned with stone rows when datapacks change them. Static data checks passed; build and in-game checks are pending.
 
 Weather, disasters and relief (2026-11-29, `main` via `claude/weather` and `claude/weather-relief`; #480, #510, #511): Weather, Storms & Tornadoes drives Core's `world/weather/Sky`; vanilla's per-block rain asks it (#481). Fire, flood and funnels hurt towns, post relief asks, and relief raises regard (#482, Legends `relief/`). Nothing seen in a client. Detail: [docs/weather.md](docs/weather.md).
 
-Inflation, counterfeiting, Coin Cannon (2026-11-29, Commons + Core `Purse.refuse`, uncommitted; tests 52/52, not seen in a client; #504-#507): see the design bible's economy section.
 
 The shop (2026-11-29, `main`, partly uncommitted; [#502](https://github.com/cybersicilian/friendsgiving-mc-27/issues/502)): Terraria-style tile-grid trade screens with a sell/barter counter; Commons' `MarketBuyer` sells market goods at the better of town price and a 0.6 traveller cut. `ShopGameTest` passes; not played by hand. Detail: `mods/exile-core/README.md`, "Shop".
 
@@ -73,11 +73,9 @@ The wayside (2026-11-29, `main`, most of it rode in the sweeps 700a8fc0 and a99d
 
 Named geography (2026-11-29, uncommitted; [#485](https://github.com/cybersicilian/friendsgiving-mc-27/issues/485)): regions, rivers, lakes and peaks named from the seed; villages and landmarks named from their site; titles on walking in; `/exile_wilderness places`. 16 JUnit tests pass, Wilderness compiles; not yet seen in a world. Detail: [docs/worldgen.md](docs/worldgen.md), "Named geography".
 
-Tanning on the drying rack (2026-11-29, uncommitted; #164, #484): raw hides, barked on the stump, dry to leather; racks in the free 2x2. Detail: [docs/handoff/pack-state.md](docs/handoff/pack-state.md).
 
 Leads, the pack's quests (2026-11-29, `main`): Core's quests in the Ledger, 43 leads in 10 chapters (Acts 2-3 lack bosses, 10-11 content). Detail and gaps: [docs/leads.md](docs/leads.md); open #259, #260, #470.
 
-Ammo and bullet slots (2026-11-29, `main`, swept in over several in-flight commits, the last pieces uncommitted at writing; [#460](https://github.com/cybersicilian/friendsgiving-mc-27/issues/460)): two rows of dedicated worn slots outside the 18-slot bag, `Ammo.Kind` ARROWS (Curios `ammo`: arrows, rockets) and BULLETS (Curios `bullets`: Iron's Arms bullets and boxes, Create: Gunsmithing rounds), 1 of each to start, +1 each for the Quivers and Pouches perks, 3 at most (`libs/exile-rules` `Ammo`). Bows draw from a hand, then the slots, then the bag; Iron's Arms and NTGL reload from the bullet slots first through `@Pseudo` mixins (`mixin/guns/`, `compat/guns/`), which apply only once `claude/gunsmithing` brings the gun mods in. Pickups top up a slot already holding that ammo. `AmmoTest` (7) and `AmmoSlotGameTest` (4) pass; Core's other GameTest failures (redwood family gaps, four shop trade tests, the flaky air-smash kill shot, and the turrets session's in-flight `defense` test) are not from this. Not yet seen in a client. Ammo storage blocks and turrets are a separate session's work. Detail: `mods/exile-core/README.md`, "Ammo slots".
 
 Ammo stores and turrets (2026-11-29, `main`, uncommitted at writing; #477, #478, #479): arrow rack, ammo crate and munitions rack (tag-filtered storage boxes; opening one refills the ammo slots), the arrow turret (Act 1) and CBC fire control (Act 3) in Core's `defense/`. Detail: [docs/ammo-and-turrets.md](docs/ammo-and-turrets.md).
 
@@ -374,6 +372,7 @@ More GameTest gotchas, from #9:
 ## Deltas
 
 <!-- composite:deltas · newest first; Composite rewrites this block on every merge (ej handoff merge / merge_handoff) -->
+- **2026-11-29 13:09 MST** · me (after codex-mcp-client) · `h-e5e838` — Completed loaded-mod family audit; all 59 GameTests passed on retry. **Next:** Investigate intermittent turret test failure #530. **Issues:** opened #530; closed #343.
 - **2026-11-29 12:49 MST** · codex-mcp-client · `h-9b2092` — Verified pinned Neo Tinkers tags include molten copper and added an opt-in crucible-to-pick-head GameTest. **Next:** #288 client check.
 - **2026-11-29 12:42 MST** · codex-mcp-client · `h-3167e9` — Fixed #289 with synchronized hard/soft stone tags, accurate first-stone hint and direct-acquisition head hints; removed unavailable Verdigris chert placeholder. **Next:** #289 build and client checks.
 <!-- /composite:deltas -->

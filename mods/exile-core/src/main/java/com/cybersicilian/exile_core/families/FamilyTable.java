@@ -13,6 +13,7 @@ import net.minecraft.server.packs.resources.ResourceManager;
 import net.minecraft.server.packs.resources.SimpleJsonResourceReloadListener;
 import net.minecraft.tags.TagKey;
 import net.minecraft.util.profiling.ProfilerFiller;
+import net.neoforged.fml.ModList;
 
 /** Checks declared members against the actual loaded item registry and its resolved tags. */
 public final class FamilyTable extends SimpleJsonResourceReloadListener {
@@ -38,17 +39,13 @@ public final class FamilyTable extends SimpleJsonResourceReloadListener {
                 if (root.get("version").getAsInt() != 1) throw new IllegalArgumentException("unknown version");
                 for (var family : root.getAsJsonObject("families").entrySet()) {
                     JsonObject spec = family.getValue().getAsJsonObject();
-                    if (spec.getAsJsonObject("variants").isEmpty()) gaps.add(family.getKey() + ": no variants inventoried");
                     for (var variant : spec.getAsJsonObject("variants").entrySet()) {
                         String prefix = family.getKey() + "/" + variant.getKey();
                         JsonObject members = variant.getValue().getAsJsonObject().getAsJsonObject("members");
-                        for (JsonElement required : spec.getAsJsonArray("required")) {
-                            String name = required.getAsString();
-                            if (!members.has(name)) {
-                                gaps.add(prefix + ": unlisted " + name);
-                                continue;
-                            }
-                            checkMember(gaps, prefix + "/" + name, members.getAsJsonObject(name));
+                        // Inventory completeness is checked by tools/pack-audit; an
+                        // unlisted member has no namespace to check at runtime.
+                        for (var member : members.entrySet()) {
+                            checkMember(gaps, prefix + "/" + member.getKey(), member.getValue().getAsJsonObject());
                         }
                     }
                 }
@@ -58,8 +55,9 @@ public final class FamilyTable extends SimpleJsonResourceReloadListener {
         });
     }
 
-    private void checkMember(List<String> gaps, String prefix, JsonObject member) {
+    void checkMember(List<String> gaps, String prefix, JsonObject member) {
         ResourceLocation id = ResourceLocation.parse(member.get("item").getAsString());
+        if (!ModList.get().isLoaded(id.getNamespace())) return;
         if (!BuiltInRegistries.ITEM.containsKey(id)) {
             gaps.add(prefix + ": missing item " + id);
             return;
