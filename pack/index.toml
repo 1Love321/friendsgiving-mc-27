@@ -262,11 +262,11 @@ hash = "476cf01bddc074534d273113c372c5106f249780c6812d2d65e1d471c192dae2"
 
 [[files]]
 file = "config/everycomp-entries.toml"
-hash = "18e38c701413550f485e6d600e0aa2a2c09c9dcf640c3bd14720cdd38a3fb94e"
+hash = "e262d96927bd38d560e8b5dc3732090047822cab0589edaef3c3e148639c40c2"
 
 [[files]]
 file = "config/everycomp-hazardous.toml"
-hash = "09e041318eb64a788dde57fd411c10156de005b1e5c70be1cdf0b3f66a5f1555"
+hash = "f302701d20cddab587936ffed568d1fe30fa6f08eb3a93c7eff4dee8e284733e"
 
 [[files]]
 file = "config/extendedae-common.toml"
@@ -563,6 +563,11 @@ hash = "a14aa30b199bcc4fb3b382327be7cabb22ce03d8e780f68c3b8307136f0589d7"
 metafile = true
 
 [[files]]
+file = "mods/azurelib.pw.toml"
+hash = "657a6084cf1182147733898726828d28583ca4362abd3bdce5b679444a66d17a"
+metafile = true
+
+[[files]]
 file = "mods/balm.pw.toml"
 hash = "fc8954e0d3fa66b917d2c84ee04d07b073a9eb6f719d09e1ff85527c1d61a10e"
 metafile = true
@@ -595,6 +600,11 @@ metafile = true
 [[files]]
 file = "mods/betterf3.pw.toml"
 hash = "c9aca350959a8936b054c7164fb55d789ab1e0d38cff2af48b78f70af2bc0c6d"
+metafile = true
+
+[[files]]
+file = "mods/biolith.pw.toml"
+hash = "cc79b689faf345a5aa19ead3423726b6f87c267d686fb5807738e0cd20756679"
 metafile = true
 
 [[files]]
@@ -1018,6 +1028,11 @@ hash = "b065a8cb99a887abb2c434b84e3fa84f1e62cf500b1b9f50c86a4b48e4bdcc4f"
 metafile = true
 
 [[files]]
+file = "mods/crops-love-rain.pw.toml"
+hash = "330afccb46443c0dd5ec8c5fa5f03e8694db62f7c7ca362338cff8241b83378b"
+metafile = true
+
+[[files]]
 file = "mods/cucumber.pw.toml"
 hash = "b2059d79bf6e41281a26b5b75a8f0cb20804079fe49a22042a26aa5ce28ba7f5"
 metafile = true
@@ -1115,6 +1130,11 @@ metafile = true
 [[files]]
 file = "mods/e4mc.pw.toml"
 hash = "1b82e1c400dfda938188d108d48ad3b570f3bce996be92e6b00f9b3fb2536efd"
+metafile = true
+
+[[files]]
+file = "mods/effecttimerplus.pw.toml"
+hash = "37b9a90822a2a8c0d38f49c0f427f1c61b9c6dcf572b572b60a3d6ede86a2b99"
 metafile = true
 
 [[files]]
@@ -1263,6 +1283,11 @@ hash = "0004feab868f7b873c12db05aae0d0dac6c87b497490b48bb66480e7c8d0f340"
 metafile = true
 
 [[files]]
+file = "mods/healing-campfire.pw.toml"
+hash = "742d709975ec28bb22491d3abb5bc3009fbd75b8ccb2751b54f4e359a7018e73"
+metafile = true
+
+[[files]]
 file = "mods/hybrid-api.pw.toml"
 hash = "d2a5dbd90b927d700febdfb08bd2ce5ef1ab5684fa1eee5ca2dc5e1a412f6551"
 metafile = true
@@ -1363,8 +1388,103 @@ hash = "5a96006110f4cdd98460a994373153909a5f0bf6cb68c5ac3a64adbda86eb302"
 metafile = true
 
 [[files]]
+file = "mods/lets-do-alpine-whispers.pw.toml"
+hash = "1e4078278d88d4d8113b2df2689e700673b71c08a1c14fb1c28c59cb01ae7e56"
+metafile = true
+
+[[files]]
+file = "mods/lets-do-bakery-farmcharm-compat.pw.toml"
+hash = "ca591d21e0c5031f95ebf8293fb89d90466078a56986af00323e6e6d3815991a"
+metafile = true
+
+[[files]]
+file = "mods/lets-do-beachparty.pw.toml"
+hash = "fd2a321d4abc440ff159e477dc75ebc9d32a9efa246e61ceeb6142391c55bfcf"
+metafile = true
+
+[[files]]
+file = "mods/lets-do-bloomingnature.pw.toml"
+hash = "be08ab330d5441c443c0333db6a58606c6b68c6511f2dfcb8561b2e4809286c4"
+metafile = true
+
+[[files]]
+file = "mods/lets-do-brewery-farmcharm-compat.pw.toml"
+hash = "ab40d78ea7ea67a4d5af72a509680d50f0fee9492933969c97cebdb945c0d8b5"
+metafile = true
+
+[[files]]
+file = "mods/lets-do-camping.pw.toml"
+hash = "394ce083c460909f31cb21069b9b8c767e94f896214bc294a1c42f84054f004a"
+metafile = true
+
+[[files]]
+file = "mods/lets-do-candlelight-farmcharm-compat.pw.toml"
+hash = "7de945741c35a7162ffe6b03ef1a2ad371784be665aa6b8be8cc04b59c0b432a"
+metafile = true
+
+[[files]]
+file = "mods/lets-do-farm-charm.pw.toml"
+hash = "5b2f7c2cc1486ae75c04fdf49ed07cb8b770a3307e7559de4b162b1861189cb5"
+metafile = true
+
+[[files]]
+file = "mods/lets-do-foundation.pw.toml"
+hash = "eede425f26764e520d80d6d76f132b450eab91b1c3ac642b62f2e613444a3818"
+metafile = true
+
+[[files]]
+file = "mods/lets-do-furniture.pw.toml"
+hash = "d59e92a3c0ffd24f5f9fcc6a7e3ebae18f7f9565173e56a27ed9ecd836206969"
+metafile = true
+
+[[files]]
+file = "mods/lets-do-hearth-timber.pw.toml"
+hash = "d42e49233e2541d4f8e127bea8d196fc3cb3520b212ae3d19456798633f0a98e"
+metafile = true
+
+[[files]]
+file = "mods/lets-do-herbalbrews.pw.toml"
+hash = "4b9615192f59c2c77291e11c1fba829d94866758816424c8c3ac072d89c875bc"
+metafile = true
+
+[[files]]
+file = "mods/lets-do-legacy.pw.toml"
+hash = "0d2a98acb0eb5b87172c58d48f05855f5693cc825156460ec768ccf5afe1d9b4"
+metafile = true
+
+[[files]]
+file = "mods/lets-do-lilis-lucky-lures.pw.toml"
+hash = "342ae32185f9f5b0256ad860f97acaae1baa23702041c6f76157c85abe014747"
+metafile = true
+
+[[files]]
+file = "mods/lets-do-lilis-pottery.pw.toml"
+hash = "d0e9a5bc43924824cd1c4896187db97f8f4ddf430af38593f1afb063ca6a0736"
+metafile = true
+
+[[files]]
+file = "mods/lets-do-meadow.pw.toml"
+hash = "04c83d18406bb973b64b44e68e3156993789dfe88bb3b912decefc57a6b34db5"
+metafile = true
+
+[[files]]
+file = "mods/lets-do-smoker.pw.toml"
+hash = "47c6073a6b1e73d238aac4af3680d819786633caf4e835cb8e8fb50286c137aa"
+metafile = true
+
+[[files]]
 file = "mods/lets-do-vinery.pw.toml"
 hash = "9ea5eb69af8278115237331a30c9692f338c614d4f09479581fc4eaf28312150"
+metafile = true
+
+[[files]]
+file = "mods/lets-do-wildernature.pw.toml"
+hash = "1e04e66687eb316ae36cef1c083adf89b7e646d15cd759b05c8134558febad9b"
+metafile = true
+
+[[files]]
+file = "mods/lets-do-wok-bowl.pw.toml"
+hash = "6c1c3f30265e1b5037e08ef8ef1b00be579c8c6d12b0456e7958959b045fed15"
 metafile = true
 
 [[files]]
@@ -1470,6 +1590,11 @@ metafile = true
 [[files]]
 file = "mods/midnightlib.pw.toml"
 hash = "5c4078f8ff8f2ec7aeba3e6b4066a9a67e0d57be42afe16871fd32f0c4429347"
+metafile = true
+
+[[files]]
+file = "mods/mobs-of-mythology.pw.toml"
+hash = "50cd603d30350db9126baf45151ce068c04cc183c66eb5e3479194829b35bb0a"
 metafile = true
 
 [[files]]
@@ -1598,6 +1723,11 @@ hash = "215d597764d5c5db89e700fc3495b72dc0a7f09c975de19dc8c580bde3469a5e"
 metafile = true
 
 [[files]]
+file = "mods/perception.pw.toml"
+hash = "378f188dd4dd616783418b9169e6016d5eff359a13c6debeb64c82093637e8e9"
+metafile = true
+
+[[files]]
 file = "mods/petrolpark.pw.toml"
 hash = "810cdae131108d4365b10fa5cbbbc8c10486dcda28a7e0f9d1ac0441b118f7c4"
 metafile = true
@@ -1668,8 +1798,18 @@ hash = "7815e5a589de0c02a62ae83590e1f75f4d0c269e48f2435ce2ac448976ddf49f"
 metafile = true
 
 [[files]]
+file = "mods/rustic-delight.pw.toml"
+hash = "ac9db8b319aa7a53d06c5209998dcf8a2d9a6bd17fbd14c3f6dd859727d434a7"
+metafile = true
+
+[[files]]
 file = "mods/sable.pw.toml"
 hash = "fadb5c9cfe145e51992894fe57209fc8f1696ef892ee9702a24c6205f042e9b2"
+metafile = true
+
+[[files]]
+file = "mods/scholar.pw.toml"
+hash = "dba3f7968ab168ac443542ad28e3d4df82cc941a045eadf43b18a82207d82998"
 metafile = true
 
 [[files]]
@@ -1685,6 +1825,11 @@ metafile = true
 [[files]]
 file = "mods/simple-voice-chat.pw.toml"
 hash = "8eae737eb20a0488e9b57b6a59f0681d142732bcb22fc896ad4e5ff924ec5683"
+metafile = true
+
+[[files]]
+file = "mods/smartbrainlib.pw.toml"
+hash = "6e7ce9c2aee5bb72d2698eb89035c9b2458d20daa0782e1a03cfba7a6647621e"
 metafile = true
 
 [[files]]
@@ -1720,6 +1865,11 @@ metafile = true
 [[files]]
 file = "mods/species.pw.toml"
 hash = "09c0fa564f5c36ff70ed3981dfb11f6a3ec97a9d5337a253d1f07e64455985bb"
+metafile = true
+
+[[files]]
+file = "mods/stack-refill.pw.toml"
+hash = "1986d4303ca24193e2ccfaa19e3c902872bb69582ede061b270269e3f404f84f"
 metafile = true
 
 [[files]]
@@ -1800,6 +1950,11 @@ metafile = true
 [[files]]
 file = "mods/what-are-they-up-to.pw.toml"
 hash = "9ce52d07c0c3d146a2a44f8bc187138ce7a5558a4e3ab540c86234702b6de274"
+metafile = true
+
+[[files]]
+file = "mods/woodworks.pw.toml"
+hash = "c528ce61fc0e0036a7b6055ad71b1a5bf1cb388537397b6852464b9855d69345"
 metafile = true
 
 [[files]]

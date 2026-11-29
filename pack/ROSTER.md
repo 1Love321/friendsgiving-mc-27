@@ -24,6 +24,7 @@ Dependencies pulled in automatically are listed under the mod that needs them. P
 | Sophisticated Core | `sophisticated-core` | 1.21.1-1.5.43.2504 | ARR | Library for Sophisticated Backpacks |
 | Polymorph | `polymorph` | 1.1.0+1.21.1 | LGPL-3.0-or-later |  |
 | Crafting Tweaks | `crafting-tweaks` | 21.1.11+neoforge-1.21.1 | LicenseRef-All-Rights-Reserved | Both sides (Ian, 2026-11-29). Rotate, balance, clear and spread buttons and keys on crafting grids. Grids are bought cell by cell (#20), so check it never moves items into locked cells (#571). Needs Balm |
+| Stack Refill | `stack-refill` | 1.21.1-6.2 | LicenseRef-All-Rights-Reserved | Both sides (Ian, 2026-11-29). Refills the hand from the inventory when its last item is used; Quark's Automatic Tool Restock is already off. Backpack and Curios check: #608. Needs Collective |
 
 ## Magic (rooted in tech)
 
@@ -73,6 +74,7 @@ Added 2026-11-29 from the hostile-mobs wave (`docs/inspiration/2026-11-29-hostil
 | Ender Zoology | `ender-zoology` | v21.1.4-1.21.1-NeoForge | CC0-1.0 | Fallen Knights, Wither Witches, Dire Wolves; Hunting Bow and its enchantments cut (fauna family) |
 | Alex's Mobs Continued | `alexs-mobs-continued` | 2.3.0+1.21.1-neoforge | GPL-3.0-only | The unofficial 1.21.1 continuation of Alex's Mobs (89 mobs). The Void Worm is a mid-boss or switched off |
 | Naturalist | `naturalist` | 2.0.7 (neoforge-1.21.1) | Custom (Starfish Studios) | 47 wild animals (Ian, 2026-11-29: take both it and Alex's). Ten duplicate spawns are removed and the capture net is cut (`docs/progression/families/fauna.md`) |
+| Mobs of Mythology | `mobs-of-mythology` | 3.1.0 | ARR | Eight mythic mobs (Ian, 2026-11-29): Automaton, Kobold and Kobold Warrior, Chupacabra, Drake, Sporeling, Basilisk, Pegasus. Owes Systema names, act placement and a Lens tour; its bronze ingot is folded into the pack's Act 3 bronze, and the Kobold Spear goes through the Tinkers gear rule (#604). Needs AzureLib and SmartBrainLib |
 
 ## Terraria wave
 
@@ -83,6 +85,7 @@ Added 2026-11-29 from Part 8 of `docs/inspiration/2026-11-29-games-and-mods.md` 
 | Enhanced Celestials | `enhanced-celestials` | 6.0.2.6 | LGPL-3.0-only | Lunar events. Exile Core adds three quiet nights (Moth Night, Glow Tide, Aurora: fewer monsters, more critters; #458). Its own blood and harvest moons stay until the boot test |
 | Exposure | `exposure` | 1.9.21 | MIT | Cameras and photographs. A photo of a room carries its survey, which the Builder judges for commissions (#459) |
 | [ETF] Entity Texture Features | `entitytexturefeatures` | 7.2.8 | LGPL-3.0-only | Client only. Draws gilded critters gold by name (#457), and is the route for retexturing outlier mobs |
+| Effect Timer Plus | `effecttimerplus` | 2.2.7+1.21 | LGPL-3.0-only | Client only (Ian, 2026-11-29). Countdown and potency on status effect icons. UI kit check: #608 |
 
 ## World generation
 
@@ -235,6 +238,7 @@ Added 2026-11-29 from Part 8 of `docs/inspiration/2026-11-29-games-and-mods.md` 
 | Diagonal Windows | `diagonal-windows` | v21.1.1-1.21.1-NeoForge | MPL-2.0 | Decor (Ian, 2026-11-29, #274); panes and bars connect diagonally |
 | Macaw's Roofs | `macaws-roofs` | 2.3.2 | LicenseRef-All-Rights-Reserved | Roofs, gutters and awnings for every vanilla wood and many stones (#320); Every Compat adds roofs for modded woods. ARR: modpack use allowed with credit and a link to its Modrinth page. Thatch roofs take `#c:thatch` (Quark's) |
 | Stoneworks | `stoneworks` | v21.1.0-1.21.1-NeoForge | MPL-2.0 | Cobbled, bricks, tiles, pillars, shingles, pavers and plates for every vanilla stone, from the stonecutter (#320). Where a block already in the pack shares a name (Quark's bricks, Create's pillars, Bits 'n' Bobs and Supplementaries tiles), Stoneworks' copy is hidden; its blocks join each stone's Chipped group; needs Puzzles Lib |
+| Woodworks | `woodworks` | 4.0.2 | LicenseRef-Abnormals-License | Sawmill, wood-type ladders, beehives, chests, bookshelves, boards and leaf piles (Ian, 2026-11-29). Every Compat gives modded woods their sets; Quark's variant chests are already off. Chipped groups, decor ledger and whether the sawmill stays: #608. Needs Blueprint |
 | Macaw's Windows | `macaws-windows` | 2.4.2 | LicenseRef-All-Rights-Reserved | Every Macaw's mod is in (Ian, 2026-11-29). Same ARR terms as Roofs: credit and a link. Not yet in the decor ledger (#570) |
 | Macaw's Fences and Walls | `macaws-fences-and-walls` | 1.2.1 | LicenseRef-All-Rights-Reserved | Ledger and overlap with Diagonal Fences/Walls: #570 |
 | Macaw's Bridges | `macaws-bridges` | 3.1.2 | LicenseRef-All-Rights-Reserved | Ledger: #570 |
@@ -259,6 +263,9 @@ Added 2026-11-29 from Part 8 of `docs/inspiration/2026-11-29-games-and-mods.md` 
 | Tide (our fork) | — (built from `mods/tide`) | 2.1.1 (upstream 876b95f) | MPL-2.0 | The one fishing engine (#322): catch tables by biome, depth, weather, time and moon, lava and void fishing, the minigame. Fork adds catch gates (Fishing opens waters by level, Exile Core) and crate catches; journal off by config (Ledger page #350); needs Cloth Config. Ledger `fishing.csv` |
 | Farmer's Delight | `farmers-delight` | 1.21.1-1.3.4 | MIT | Comfort and Nourishment cut by config |
 | Ocean's Delight | `oceans-delight` | 1.0.4 | MIT | Farmer's Delight dishes from squid, guardians and the sea (Ian, 2026-11-29). Not yet in the food ledger (#577) |
+| Rustic Delight | `rustic-delight` | 1.7.1 | MIT | Bell peppers in eight colours, coffee, cotton, calamari, pancakes and cheesecakes (Ian, 2026-11-29). Owes food ledger rows, climate bands, and unification of its coffee and cotton (#605) |
+| Healing Campfire | `healing-campfire` | 1.21.1-7.1 | ARR | Server only (Ian, 2026-11-29). Lit campfires regenerate nearby players and passive mobs. Only Exile Core's lit, fuelled campfires should heal; radius and strength still to tune (#605). Needs Collective |
+| Crops Love Rain | `crops-love-rain` | 3.2.2 | MIT | Server only (Ian, 2026-11-29). Crops grow faster in rain; check against the rainfall bands (#21) and irrigation (#475) so they don't stack (#605) |
 | Immersive Melodies | `immersive-melodies` | 0.8.5+1.21.1 | GPL-3.0-only | Playable instruments with songs and animations, for the Bard (Ian, 2026-11-29). How they become the Bard's instruments: #576 |
 | [Let's Do] Vinery | `lets-do-vinery` | 1.5.6 | LicenseRef-custom | Winemaking (Ian, 2026-11-29, lean fit). The Brewin' and Chewin' keg stays the fermenter; Vinery's barrel only makes and ages wine. Apple press hidden (one cider), winemaker trader and its trees off. Food rows, Cooking XP, Serene Seasons tags and decor in the furniture catalogue (#572) |
 | Alex's Mobs Continued Delight | `alexs-mobs-continued-delight` | 1.0.1+1.21.1-neoforge | CC-BY-NC-ND-4.0 | Farmer's Delight dishes from Alex's Mobs drops; dishes from cut items get cut (#575) |
@@ -270,6 +277,38 @@ Added 2026-11-29 from Part 8 of `docs/inspiration/2026-11-29-games-and-mods.md` 
 | Bok's Banging Butterflies | `boks-butterflies` | 7.10.12 | MIT on Modrinth; its jar's mods.toml says All Rights Reserved | Bug collecting (#314): net, bottled critters as decor 2, jar_catchable for Supplementaries jars; peacemaker lair loose of gear and XP (nature ledger) |
 | Carry On | `carry-on` | 2.2.6 | LGPL-3.0-only | Blocks only (entity whitelist empty), Lootr containers forbidden; Construction gates the weight (#298) |
 | Just Mob Heads | `just-mob-heads` | 1.21.1-9.7 | ARR | Random drops off (chance 0); heads drop every 50 kills as hunt trophies that ward towns (#299) |
+
+## Let's Do (satisfyu), 2026-11-29
+
+Ian: "Let's pull in all the Let's Do mods." Every first-party Let's Do mod with a NeoForge 1.21.1 build, added as
+upstream ships them; Vinery's row stays under food. Each still needs its fit pass against the pack's rules (one
+fermenter, one fishing engine, one animal per mod, the furniture catalogue, worldgen rings), tracked by area: kitchen #579, drinks #580,
+worldgen #581, fauna #582, decor #583, gear #584. Bakery, Brewery and Candlelight are the "Farm & Charm compat" lines, the only 1.21.1 builds
+(the plain ones are Legacy, 1.20.1). NetherVinery has no 1.21.1 build. The community addons (Ninjdai's and others)
+are not part of this set; Let's Do EMI Compat is in, under the EMI addons.
+
+| Mod | Slug | Version | License | Notes |
+|---|---|---|---|---|
+| [Let's Do] Foundation | `lets-do-foundation` | 1.1.0-neoforge | ARR | The shared library (HUD panels, seats, storage, food, tooltips); needed by most of the set |
+| [Let's Do] Farm & Charm | `lets-do-farm-charm` | 1.1.30 | Custom | Husbandry: feeding troughs, mincer, grains and fruit (planned in `docs/inspiration/2026-11-29-games-and-mods.md`). Its cooking pot and dishes against Farmer's Delight (#579) |
+| [Let's Do] Bakery | `lets-do-bakery-farmcharm-compat` | 2.1.12 | Custom | Breads, cupcakes, cakes; placeable food. Food ledger and Cooking XP (#579) |
+| [Let's Do] Brewery | `lets-do-brewery-farmcharm-compat` | 2.1.14 | Custom | Beer and pub food. Its brewing against the one fermenter (Brewin' and Chewin's keg) (#580) |
+| [Let's Do] Candlelight | `lets-do-candlelight-farmcharm-compat` | 2.1.16 | Custom | Fine dining, cooking and table decor (#579) |
+| [Let's Do] HerbalBrews | `lets-do-herbalbrews` | 1.1.4 | Custom | Tea, coffee, flasks. Against the keg and the beverage table (#580) |
+| [Let's Do] Smoker | `lets-do-smoker` | 1.0.3 | Custom | Smoking station: wood kinds add saturation or effects to food (#579) |
+| [Let's Do] Wok & Bowl | `lets-do-wok-bowl` | 1.0.1 | Custom | East Asian cooking: woks, steamers, sticky rice (#579) |
+| [Let's Do] Meadow | `lets-do-meadow` | 1.4.11 | Custom | Meadow sub-biomes, water buffalo and other stock, cheese making (the fauna wave's second wave). Cheese against Brewin' and Chewin's (#580, #581, #582) |
+| [Let's Do] BloomingNature | `lets-do-bloomingnature` | 1.1.13 | Custom | Overworld sub-biomes and plants through Biolith. Worldgen against the rings (#581) |
+| [Let's Do] Alpine Whispers | `lets-do-alpine-whispers` | 1.0.4 | Custom | Alpine biomes, wildlife, trees, flowers and stone. Worldgen against the rings (#581, #582) |
+| [Let's Do] WilderNature | `lets-do-wildernature` | 1.1.9 (beta, the only 1.21.1 build) | Custom | Wildlife, hunting, bounties and trophies. One animal, one mod (Naturalist) and Just Mob Heads' trophies (#582) |
+| [Let's Do] Beachparty | `lets-do-beachparty` | 2.1.5 | Custom | Beach decor, drinks and wear (uses Curios) (#584, #583) |
+| [Let's Do] Camping | `lets-do-camping` | 2.1.7 | ARR | Backpacks, tents, grill, sleeping bag (uses Curios). Backpack against the back slot (#584, #583) |
+| [Let's Do] Lili's Lucky Lures | `lets-do-lilis-lucky-lures` | 1.1.6 | ARR | Fishing gear, fish and rubble pools, decor. Against Tide, the one fishing engine (#584) |
+| [Let's Do] Furniture | `lets-do-furniture` | 1.1.11 | Custom | Furniture in the Let's Do style. Into the furniture catalogue and its act tiers (#583) |
+| [Let's Do] Hearth & Timber | `lets-do-hearth-timber` | 1.0.5 | Custom | Timber-frame building: beams, frames, wooden details (#583) |
+| [Let's Do] Lili's Pottery | `lets-do-lilis-pottery` | 1.0.3 | Custom | Glazed ceramics from clay (#583) |
+| [Let's Do] Legacy | `lets-do-legacy` | 1.0.3 | Custom | Cosmetic titles over the name and a journal of firsts and server milestones (#584) |
+| Biolith | `biolith` | 3.0.14 | LGPL-3.0-only | Dependency: biome placement for BloomingNature |
 
 ## Dimensions and portals
 
@@ -289,6 +328,7 @@ Added 2026-11-29 from Part 8 of `docs/inspiration/2026-11-29-games-and-mods.md` 
 | Chat Heads | `chat-heads` | 0.15.7 | MPL-2.0 | Client only. The speaker's head beside each chat line (Ian, 2026-11-29) |
 | Let Me Despawn | `lmd` | 1.26.11.1 | LGPL-3.0-only | Server only. Mobs that picked up an item despawn as usual, dropping it, so they don't pile up and cost ticks (Ian, 2026-11-29). Needs Almanac |
 | What Are They Up To | `what-are-they-up-to` | 1.21.0-1.2.7 | LicenseRef-All-Rights-Reserved | Both sides. Shows what other players are doing (typing, in a menu, idle) with poses and icons above them. Needs CoroUtil, already in (Ian, 2026-11-29) |
+| Scholar | `scholar` | 1.2.11 | GPL-3.0-only | Both sides (Ian, 2026-11-29). Two-page book editing and reading, formatting, coloured books. Check it leaves the guide books alone (#605) |
 
 ## Feel and animation (client only)
 
@@ -299,6 +339,7 @@ Subtle motion, added 2026-11-29 (Ian: "Door animations please and other subtle a
 | Particular ✨ Reforged | `particular-reforged` | 1.21.1-NeoForge-1.6.1 | LGPL-3.0-only | Falling leaves with ripples, fireflies at dusk, pollen and spores, waterfall foam, cold breath, footstep dust, campfire embers. Taken over Falling Leaves and Subtle Effects: one mod, configurable per effect |
 | Better Animations Collection | `better-animations-collection` | v21.1.1-1.21.1-NeoForge | MPL-2.0 | Vanilla mobs' parts move (ghast and squid tentacles, wolf tails, wings). Needs Puzzles Lib |
 | Not Enough Animations | `not-enough-animations` | 1.12.7 | LicenseRef-tr7zw-Protective-License | First-person animations seen in third person (the Ledger, maps, eating) |
+| Perception | `perception` | 0.2.1 | LicenseRef-All-Rights-Reserved | Client only (Ian, 2026-11-29). Trails behind projectiles and entities, directional screen shake from loud sounds. Fps budget and a shake off switch: #608 |
 
 ## Performance and shaders
 
@@ -368,6 +409,8 @@ with the hostile and wild mobs above; where this wave and that fauna pass disagr
 | Moog's Structure Lib | `moogs-structure-lib` | 3.4.2 | MIT | For Moog's Voyager Structures |
 | MidnightLib | `midnightlib` | 1.10.0+1.21.1 | MIT | For Cull Leaves; client only |
 | Almanac | `almanac` | 1.26.11.1 | LGPL-3.0-only | For Let Me Despawn; server only |
+| AzureLib | `azurelib` | 3.2.10 | MIT | For Mobs of Mythology |
+| SmartBrainLib | `smartbrainlib` | 1.16.11 | MPL-2.0 | For Mobs of Mythology |
 | MezzConfig | `mezzconfig` | 0.7.1 (1.21.1 NeoForge) | MIT | jei (required `>=0.6.10 <1.0.0`, #553) |
 | CorgiLib | `corgilib` | 5.0.0.10 | LGPL-3.0-only | enhanced-celestials |
 | Data Anchor | `data-anchor` | 2.0.0.18 | MPL-2.0 | enhanced-celestials |
