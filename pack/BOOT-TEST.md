@@ -128,7 +128,6 @@ Compat warns that Chipped plus Every Compat "can easily explode" the block count
 | Mod | Woods |
 |---|---|
 | Ars Nouveau | archwood (gone now that Ars is removed) |
-| L_Ender's Cataclysm | chorus |
 | Create: Diesel Generators | chip_wood |
 | Create: Garnished | sepia, nut |
 | Quark | azalea, ancient, blossom |
