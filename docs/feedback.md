@@ -9,6 +9,8 @@ the Ledger (key J) and in tooltips. Remove text, don't restyle it.
 - `player.displayClientMessage(..., true)` (the action bar) in any Exile mod.
 - `sendSystemMessage` (chat) for game information. Commands (and Exile Lens, a dev capture tool) are the exception.
 - Words or numbers on the HUD.
+- Action-bar text from any mod: Exile Core's client drops every overlay message (`mixin/ActionBarMixin`) and logs each distinct key once as `Dropped action-bar text: <key>` in `logs/latest.log`. Read that after a playthrough to find third-party messages that deserve a cue (#245).
+- The Oritech fork reports through `rearth.oritech.util.Cues`, which calls this kit by reflection when Exile Core is loaded.
 
 ## Use the cue kit (`exile_core/cue/Cue.java`)
 
