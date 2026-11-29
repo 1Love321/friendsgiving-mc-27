@@ -157,4 +157,4 @@ tide,recipe:tide:eye_from_endergazer,Ender Eye from a fish,recipe,-,Not offered,
 tide,recipe:tide:pearl_from_enderfin,Ender Pearl from a fish,recipe,-,Not offered,,,,cut,datapack,The ore chain and mob drops,"Rule 5, finite early: fishing is renewable"
 tide,recipe:tide:obsidian_from_fragments,Obsidian from a fish,recipe,-,Not offered,,,,cut,datapack,The ore chain and mob drops,"Rule 5, finite early: fishing is renewable"
 tide,recipe:tide:*_smelting,"Fish smelting, smoking and campfire",recipe,0,"Vanilla cooking, as cod",,,,keep,none,,Also *_smoking and *_campfire_cooking; the kitchen rows are the pack's way
-tide,loot:tide:*,Tide fishing and crate loot,loot,0,Catches,,,,loot,datapack,,Gear and enchanted books to strip (#354)
+tide,loot:tide:*,Tide fishing and crate loot,loot,0,Catches,,,,loot,datapack,,"Vanilla family's loot rules by act of depth and medium (lava act 8): gear becomes Tinkers casts, enchanted books plain books, emeralds coins; crates get coin pools; fishy notes out (tools/fishing/tide_loot.py, #354)"

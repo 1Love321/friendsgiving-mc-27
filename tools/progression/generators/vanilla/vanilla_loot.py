@@ -6,8 +6,16 @@ import copy, json, os, re, sys
 
 ROOT = sys.argv[1] if len(sys.argv) > 1 else "."
 IDX = "/home/user/content-index/"
-V = json.load(open(IDX + "server-1.21.1-20240808.144430-extra.json"))["loot_tables"]
-LTAB = json.load(open(IDX + "create_ltab-4.1.1.json"))["loot_tables"]
+
+
+def _index(name):
+    """A content-index table set; empty when the index is absent, so the rules below import anywhere (tide_loot.py)."""
+    path = IDX + name
+    return json.load(open(path))["loot_tables"] if os.path.exists(path) else {}
+
+
+V = _index("server-1.21.1-20240808.144430-extra.json")
+LTAB = _index("create_ltab-4.1.1.json")
 OUT = os.path.join(ROOT, "datapacks/exile-progression/data/minecraft/loot_table")
 
 ACT = {
@@ -232,13 +240,24 @@ def fix_entry(e, act):
     return e
 
 
+def strip_enchants(o):
+    """Pool- and table-level enchant functions (Tide's crates enchant a whole pool) would enchant the plain books."""
+    fs = [f for f in o.get("functions", []) if f.get("function") not in ENCHANT_FUNCS]
+    if fs:
+        o["functions"] = fs
+    else:
+        o.pop("functions", None)
+
+
 def fix_table(t, act):
     t = copy.deepcopy(t)
+    strip_enchants(t)
     pools = []
     for p in t.get("pools", []):
         ents = [x for x in (fix_entry(e, act) for e in p.get("entries", [])) if x]
         if ents:
             p["entries"] = ents
+            strip_enchants(p)
             pools.append(p)
     if "pools" in t:
         t["pools"] = pools

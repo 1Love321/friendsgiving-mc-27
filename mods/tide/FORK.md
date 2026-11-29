@@ -55,7 +55,8 @@ Every pack change is marked `Friendsgiving fork (FORK.md, change N)` in the sour
 Configuration instead of code: `pack/config/tide/tide_server.json` turns off the fishing journal (`giveJournal=false`;
 a screen, against the no-menus rule; the Ledger gets a Fishing page instead, #350). Recipe cuts (journal, fishy notes,
 satchel, Starlight Bow, Dragonfin Boots, the fish-to-ore conversions) are in the progression data pack
-(`datapacks/exile-progression/data/tide/recipe/`), from the ledger `docs/progression/ledger/fishing.csv`.
+(`datapacks/exile-progression/data/tide/recipe/`), from the ledger `docs/progression/ledger/fishing.csv`. Tide's crate and
+treasure loot is overridden there too (`data/tide/loot_table/`, from `tools/fishing/tide_loot.py`; rerun after an update).
 
 ## Still to do (issues)
 
@@ -65,4 +66,3 @@ satchel, Starlight Bow, Dragonfin Boots, the fish-to-ore conversions) are in the
 - #351: Frontier's per-biome fish data and renames.
 - #352: Create: Integrated Farming's net as the trawler (river fish only).
 - #353: the rest of the Fishing skill on Tide (bait from mixers, size and release, bonuses, perk nodes).
-- #354: Tide's crate and treasure loot without vanilla gear and enchanted books.
