@@ -21,6 +21,8 @@ public final class FrontierClient {
         event.registerEntityRenderer(FrontierRegistries.TOLLING_BELL.get(), BellRingRenderer::single);
         event.registerEntityRenderer(FrontierRegistries.FOUNDRY_KEEPER.get(), FoundryKeeperRenderer::new);
         event.registerEntityRenderer(FrontierRegistries.CAST_COPY.get(), c -> new ThrownItemRenderer<>(c, 1.25F, true));
+        event.registerEntityRenderer(FrontierRegistries.SLAG_REGENT.get(), SlagRegentRenderer::new);
+        event.registerEntityRenderer(FrontierRegistries.MOLTEN_GLOB.get(), c -> new ThrownItemRenderer<>(c, 1.5F, true));
         event.registerBlockEntityRenderer(FrontierRegistries.CRYOPOD_ENTITY.get(), CryopodRenderer::new);
     }
 

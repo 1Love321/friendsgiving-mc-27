@@ -32,7 +32,8 @@ public final class BestiaryCheck extends SimpleJsonResourceReloadListener {
      */
     public static final List<DeferredHolder<EntityType<?>, ? extends EntityType<?>>> LIVING = List.of(
             FrontierRegistries.RESIDENT, FrontierRegistries.TOLLING_RING, FrontierRegistries.TOLLING_BELL,
-            FrontierRegistries.FOUNDRY_KEEPER);
+            FrontierRegistries.FOUNDRY_KEEPER,
+            FrontierRegistries.SLAG_REGENT);
 
     private static final Gson GSON = new GsonBuilder().create();
     private static volatile Map<ResourceLocation, BestiaryEntry> entries = Map.of();
