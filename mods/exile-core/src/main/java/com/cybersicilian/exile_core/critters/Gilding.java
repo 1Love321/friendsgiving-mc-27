@@ -49,6 +49,7 @@ public final class Gilding {
     public static void init(IEventBus modBus, ModContainer container) {
         container.registerConfig(ModConfig.Type.COMMON, SPEC, "exile_core-critters.toml");
         NeoForge.EVENT_BUS.addListener(Gilding::onSpawn);
+        GiltBrushing.init();
         NeoForge.EVENT_BUS.addListener((RegisterCommandsEvent e) -> e.getDispatcher().register(Commands.literal("exile")
                 .then(Commands.literal("gild").requires(s -> s.hasPermission(2)).executes(ctx -> gildNearest(ctx.getSource())))));
     }

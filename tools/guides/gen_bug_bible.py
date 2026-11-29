@@ -74,6 +74,9 @@ INTRO = [
     ("Gilded Critters",
      "Rarely, one in some four hundred, a critter is born gilded: gold from wing to toe. The Systema names it the "
      "variety aurum of its kind (Apis mellifera var. aurum). It never wanders off, and stays gilded in a jar."),
+    ("Gilt",
+     "Draw a brush over a living gilded critter and it gives a pinch of gilt, once a day. At the Alchemy bench, gilt "
+     "makes a draught Gilded: whoever drinks it shares it with everyone close by, for half as long each."),
     ("Reading the Lists",
      "Each line names a species, when it flies and the flower it eats. Rare species are marked (rare). A species "
      "can live in more than one place. Clippers come in twelve colours."),
