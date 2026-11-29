@@ -38,6 +38,8 @@ public final class Traveler {
     public final Map<String, Integer> cargo = new LinkedHashMap<>();
     /** People walking (refugees, pilgrims). */
     public int people;
+    /** Refugees' townsperson ids, so they keep who they are in the town they reach. */
+    public final java.util.List<UUID> folk = new java.util.ArrayList<>();
     /** Copper the traveler can pay out: a pilgrim's guide fee. */
     public long purse;
     /** A pilgrim's landmark (the Chronicle entry it walks to), or 0. */
