@@ -332,3 +332,34 @@ Each slice is checked by itself and can be cut without breaking the others. The 
 7. Mastery: marks and ranks, then the Apprentice verbs; the rest in waves; traditions.
 8. Learning and charges: loot and the scribe, then unravelling, copying and charges.
 9. Master spells, overreach and Sanctums.
+
+## Built so far (2026-11-29, #528)
+
+Exile Core's `spellcraft/` package carries the rules out in the world; each mod's adapter is a thin file behind
+`ModList.isLoaded` (`compat/irons/IronsSpellcraft`, `compat/ars/ArsSpellcraft`, `compat/vitae/SigilConcentration`).
+`SpellBody` is the one seam: Iron's installs the bar, school power and focus schools, and nothing else names Iron's.
+
+- **Damage glyphs** back under their schools (slice 1, `9b0163a4`), and the glyph-school table in the progression
+  datapack, read by `GlyphSchools`.
+- **One book, one scaling**, Core's way (Ars 'n Spells was weighed on #529 and not taken: its affinity, progression,
+  "Resonance" bonus and cooldowns each duplicate a verb Spellcraft already owns). Ars' pool mirrors Iron's bar every
+  tick (Ars' own regeneration off, its maximum the bar's), and Ars damage is multiplied by Iron's spell power times the
+  school's. Ars sentences in Iron's spellbook slots wait for the deck runtime (cards on tomes, Building order 3).
+- **Concentration**: `Concentrating` holds one sustained spell per player. Self-buffs are `#exile_core:concentration`
+  (Iron's Oakskin, Evasion, Charged and the like), Neo Vitae's switched-on sigils and Ars' Linger and Wall entities
+  report through their adapters. A hit for a quarter of max health breaks it unless Channeling holds; the Spellguard
+  charm is a hook (`Concentrating.spellguard`) until the charm exists.
+- **Dual-cast**: an Iron's spellbook cast, or an Ars spell book cast, whose words are one school, with a focus of that
+  school in the off hand, goes out one level higher (Iron's) or with a free Empowered on each word (Ars), at twice the
+  Resonance (both Ars' checked and charged costs).
+- **Stains**: Wet from rain and water on every creature; spell hits from either mod react through `Reactions.DEFAULT`
+  (the `reactions.json` data file is still to come). Flask card and liquids wait for the deck runtime.
+- **Fallen stars**: `exile_core:fallen_star` falls near players on clear nights in the open and fades at dawn; using
+  one refills 40 Resonance; three make a mana flask in Core alchemy (the `fallen_star` ingredient). A mana flask's
+  Resonance (`AlchemyData.takeMana`) now reaches the bar, with Mana Sickness (spells at 75% for 10 s).
+- **Marks**: every cast banks a mark in its school (the `spell_mastery` attachment); ranks and verbs are Mastery's slice.
+- **Words**: the inflections read Empowered, Extended, Twinned, Widened, Hastened, Piercing, Muted and Careful (Core's
+  `assets/ars_nouveau/lang` override); a school's reagent says "Component: writes Fire words". Every kept boss drops one
+  word of its act (`tools/progression/generators/magic/spellcraft_words.py`: an Iron's scroll of an open school, or an
+  Ars glyph whose act has come, the newly opened school weighted three to one), and Iron's library and bookshelf chests
+  hold a tier I glyph one time in four. The town Scribe's stock waits for the town act system.
