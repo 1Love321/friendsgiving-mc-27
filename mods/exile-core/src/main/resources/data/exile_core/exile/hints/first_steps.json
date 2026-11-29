@@ -40,6 +40,12 @@
     "text": "exile_core.hint.first_clay",
     "delay": 10
   },
+  "first_unfired": {
+    "trigger": "pickup",
+    "match": "exile_core:unfired_*",
+    "text": "exile_core.hint.first_unfired",
+    "delay": 10
+  },
   "first_copper": {
     "trigger": "pickup",
     "match": "*:*native_copper*",
