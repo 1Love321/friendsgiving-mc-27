@@ -236,6 +236,37 @@ pressure plate, button, signs, hanging signs, boat and chest boat. Every other m
 Supplementaries, Macaw's, Handcrafted, Farmer's Delight, Create and the rest) comes from Every Compat, which
 generates them from our planks and log. New stone families need a generator of our own (#88).
 
+**The world in rings (Ian, #106).** Biomes are laid out in rings around the Sunken Foundry, act rising outward, and
+everything progression needs lies within about 5,000 blocks. `mods/exile-wilderness` wraps the overworld's biome
+source at server start (`world/rings/`), and the layout is data: `data/exile_wilderness/rings/overworld.json`.
+
+- **The climate map still decides first.** Tectonic's terrain, Terralith's biomes and ours (through TerraBlender)
+  pick every column as before. The ring layer only filters, so terrain shape never changes.
+- **Rings, drafted until the progression pass confirms the acts:**
+
+  | Ring | Radius | Acts | Brings |
+  |---|---|---|---|
+  | Wake | 0 to 600 | 0 | Plains, forests, birch, flower forest, gentle Terralith valleys; meadow on high ground. Holds the Foundry's 512-block exclusion. |
+  | Settling | 600 to 1,500 | 1 to 2 | Taiga, dark forest, swamp, savanna, lavender and moonlight groves; windswept hills. |
+  | Frontier | 1,500 to 2,700 | 3 to 4 | Redwood groves, old growth taiga, jungles, Verdigris Wilds, mangroves, desert, badlands; the first true peaks. |
+  | Hardlands | 2,700 to 3,900 | 5 to 6 | Snow and ice, eroded and wooded badlands, bamboo; frozen and painted peaks. Unlisted Terralith biomes start here. |
+  | Reaches | 3,900 to 5,000 | 7 to 10 | Volcanic craters and peaks, Yellowstone, skylands, amethyst canyon, cloud forest, caldera, mushroom fields. |
+  | Beyond | 5,000 and out | | Everything, unlimited. |
+
+- **Voronoi cells, not circles.** The map is cut into cells of about 320 blocks with jittered centres and noise-bent
+  edges. Each cell belongs to one ring, chosen from its centre's distance with a per-cell offset, so ring borders
+  wander and the pattern never repeats. `tools/ring_map.py` draws it for any seed.
+- **What a ring does to a column.** Oceans, rivers, beaches and caves always pass through, so coasts and caves follow
+  the terrain. A land or mountain biome from a later ring is swapped for one of this ring's biomes of the same kind
+  (land for land, mountain for mountain), one choice per cell, so a swap reads as a region. A ring allows its own
+  biomes and every inner ring's.
+- **Every biome is guaranteed.** Each ring's biomes get two anchor cells round the ring's middle at seed-rotated
+  angles, where that biome is forced on the matching ground.
+- **Climate and soil** come from the biome (Exile Core), so they follow the rings: the world warms, dries, freezes and
+  turns volcanic as you go out. **Redwood groves** sit in the Frontier ring. **The Reaches ring** is where the four
+  Reach keys' biomes live. Which Reach takes which quadrant waits on the progression pass and Frontier.
+- **Existing worlds** keep their wrapper in level.dat. Changing the JSON changes only chunks not yet generated.
+
 ## How we look at it
 
 `mods/exile-lens` is a dev-only client mod (not in the pack). With the worldgen stack on its runtime classpath,

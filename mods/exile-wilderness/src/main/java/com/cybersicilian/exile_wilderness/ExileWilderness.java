@@ -2,6 +2,9 @@ package com.cybersicilian.exile_wilderness;
 
 import com.cybersicilian.exile_wilderness.block.WildBlocks;
 import com.cybersicilian.exile_wilderness.world.WildFeatures;
+import com.cybersicilian.exile_wilderness.world.rings.RingInstaller;
+import com.cybersicilian.exile_wilderness.world.rings.WildBiomeSources;
+import net.neoforged.neoforge.common.NeoForge;
 import com.mojang.logging.LogUtils;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.item.CreativeModeTabs;
@@ -26,6 +29,8 @@ public final class ExileWilderness {
         WildBlocks.BLOCKS.register(modBus);
         WildBlocks.ITEMS.register(modBus);
         WildFeatures.FEATURES.register(modBus);
+        WildBiomeSources.SOURCES.register(modBus);
+        NeoForge.EVENT_BUS.addListener(RingInstaller::onServerAboutToStart);
         modBus.addListener(this::commonSetup);
         modBus.addListener(this::creativeTabs);
     }
