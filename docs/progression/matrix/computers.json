@@ -1,6 +1,6 @@
 {
   "family": "computers",
-  "about": "CC: Tweaked as the pack's programmable control layer (#534): Lua computers and monitors at Act 3 read and drive Create, Crafts & Additions and Oritech blocks; turtles and the colour tier at Act 4. No mining, felling or crafting turtles: those jobs stay with Create's drills and mechanical crafters and Tinkers tools.",
+  "about": "CC: Tweaked as the pack's programmable control layer (#534): Lua computers and monitors at Act 3 read and drive Create, Crafts & Additions and Oritech blocks; turtles and the colour tier at Act 4. Tool turtles take Tinkers tools (mining, felling, digging, farming, fighting); no crafting turtle.",
   "mods": {
     "computercraft": {
       "name": "CC: Tweaked",
@@ -29,11 +29,12 @@
             {"from": "oritech:machines", "via": "host", "what": "Oritech machines as generic energy, item and fluid peripherals (Act 7)"}
           ]},
         "turtles": {"name": "Turtles", "pillar": "build", "act": 4,
-          "role": "A program on legs: a turtle moves, places, sorts and scouts, and carries a modem or speaker; digging and crafting are left to Create.",
+          "role": "A program on legs: a turtle moves, places, sorts and scouts, carries a modem or speaker, and mines, fells, digs, farms or fights with a Tinkers tool it keeps whole; crafting is left to Create's mechanical crafters.",
           "leaf": "Workers; nothing is made from them.",
           "takes": [
             {"from": "computercraft:computers", "via": "part", "what": "a computer, components kept"},
             {"from": "alloyed:alloys", "via": "material", "what": "a steel body (#c:plates/steel)"},
+            {"from": "tconstruct:tools", "via": "hook", "what": "any Tinkers tool as its tool upgrade, materials and modifiers kept (exile_core:turtle_tools)"},
             {"from": "exile_core:skills", "via": "gate", "what": "Engineering 22"}
           ]},
         "colour": {"name": "Colour tier: advanced computers, monitors, pocket computers and turtles; the ender modem", "pillar": "make", "act": 4,

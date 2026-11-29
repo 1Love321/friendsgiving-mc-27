@@ -35,7 +35,13 @@ gold recipes for that tier are off: gold's role is gilding, not electronics.
 
 - `datapacks/exile-progression/data/computercraft/recipe/`: 17 rewritten recipes, each with a `mod_loaded` condition,
   and 17 switched off: the command computer, the two player-head easter eggs, the from-scratch gold advanced
-  computer and pocket computer, and the twelve turtle tool and crafting upgrade display recipes.
+  computer and pocket computer, and the twelve display recipes for CC's diamond tool and crafting table upgrades.
+- `datapacks/exile-progression/data/exile_core/computercraft/turtle_upgrade/tinkers_*.json`: the five Tinkers tool
+  upgrades (below), each loaded only with Tinkers. Their job tags are Exile Core's
+  `data/exile_core/tags/item/turtle_tools[/<job>].json`.
+- `mods/exile-core/.../mixin/compat/computercraft/TurtleToolDamageMixin.java` (with `compat/computercraft/
+  TurtleToolStats`): a tool turtle hits with its tool's attack damage. CC's fake player never ticks, so it never
+  picks up the held tool's attribute modifiers and every turtle would hit for the same 1 times CC's multiplier.
 - `mods/exile-core/.../tags/block/needs_power.json`: computers, advanced computers, turtles and the redstone relay.
   Like a lever, they emit redstone only with a charged cell, wire or FE block beside them (`PowerCells`). No code was
   needed, because the mixin covers every block.
@@ -60,13 +66,31 @@ gold recipes for that tier are off: gold's role is gilding, not electronics.
 
 ## Design calls
 
-1. **No mining, felling, farming, fighting or crafting turtles.** CC builds those upgrades from vanilla diamond tools
-   and the crafting table, and both are cut (rule 6, #170). Tinkers tools can't stand in, because CC keeps only a
-   tool's enchantments and damage, so a Tinkers tool would lose its materials. Options: (a) cut them, and let
-   turtles move, place, sort and scout with a modem or speaker, while digging stays with Create's drills and
-   crafting with mechanical crafters; (b) give turtles a pack tool of their own, such as an Exile Core "turtle drill
-   head" item at Act 4 registered as a `computercraft:tool` upgrade, which would be new content. **Default applied:
-   (a).** The display recipes are off. A crafting table or diamond tool found in loot would still upgrade a turtle
-   through CC's dynamic upgrade recipe. That is rare and harmless.
+1. **Tool turtles take Tinkers tools.** **Decided (Ian, 29 Nov 2026): "work turtles; but genericized to tinkers
+   tools".** CC's own tool upgrades are vanilla diamond tools, which are cut (rule 6). The pack adds one upgrade per
+   job, each taking any Tinkers tool of that kind, whatever its materials and modifiers:
+
+   | Turtle | Tinkers tools (`exile_core:turtle_tools/<job>`) | Breaks |
+   | --- | --- | --- |
+   | Mining | pickaxe, sledge hammer, pickadze, war pick | anything |
+   | Felling | hand axe, broad axe, mattock, minotaur axe | anything |
+   | Digging | excavator | CC's shovel blocks |
+   | Farming | kama, scythe | CC's hoe blocks |
+   | Fighting | dagger, sword, cleaver, swasher | CC's sword blocks |
+
+   The tags are disjoint, because Tinkers' own pickaxe, axe and shovel tags overlap (the mattock and pickadze are in
+   two), so a tool always makes one kind of turtle. The vein hammer is cut (gear ledger), and so it is left out.
+   The upgrade goes on with CC's upgrade recipe (the tool beside the turtle in a crafting grid) or `turtle.equipLeft()`.
+
+   CC stores the whole stack and writes it back after each dig or attack (`consumeDurability: always`). The tool
+   keeps its materials, modifiers and wear inside the turtle, and comes back the same when unequipped. The turtle's
+   fake player breaks blocks holding the real tool, so Tinkers' own harvest logic decides speed, drops and modifiers
+   such as autosmelt and luck. A turtle hits with the tool's attack damage (the mixin above), times 1.
+
+   Still to check in game (#534): area tools (sledge hammer, excavator, broad axe) take their face from the player's
+   last click side, which a turtle never sets, so a hammer turtle may clear the wrong plane; on-hit modifiers don't
+   fire, because CC calls `hurt` directly; a broken tool stays on the turtle and digs nothing.
+
+   The crafting turtle stays cut: it is made from the crafting table (#170). Mechanical crafters do that job.
 2. **The terminal is an allowed menu** (#38), like the AE2 terminals and the Chipped bench. Monitors are the
    in-world surface. **Default applied.**
