@@ -37,6 +37,7 @@ public final class ExileCommons {
         modBus.addListener(CommonsRegistries::creativeTab);
         modBus.addListener(CommonsRegistries::capabilities);
         modBus.addListener(RoomViewNetwork::register);
+        com.cybersicilian.exile_commons.room.CommonsRoomTyper.install();   // Core names every room through Commons (#27)
         modBus.addListener((net.neoforged.neoforge.event.entity.EntityAttributeCreationEvent event) ->
                 event.put(CommonsRegistries.TOWNSPERSON.get(), TownspersonEntity.createAttributes().build()));
         NeoForge.EVENT_BUS.addListener((net.neoforged.neoforge.event.AddReloadListenerEvent event) ->
