@@ -134,11 +134,16 @@ public final class SpeechRenderer {
         int ink = Math.max(8, (int) (fade * 255)) << 24 | INK;
         int paper = (int) (fade * 0xD8) << 24 | PAPER;
         float top = -rows.size() * 10f;
-        for (int i = 0; i < rows.size(); i++) {
-            FormattedCharSequence row = rows.get(i);
-            float x = -font.width(row) / 2f;
-            font.drawInBatch(row, x, top + i * 10f, ink, false, m, buffers, Font.DisplayMode.NORMAL, paper,
-                    LightTexture.FULL_BRIGHT);
+        // Two passes, as vanilla name tags do: the paper (with the ink under it), then the ink again with a polygon
+        // offset so the paper can't cover it (one pass left the words faint behind the paper in game, #246).
+        for (int pass = 0; pass < 2; pass++) {
+            for (int i = 0; i < rows.size(); i++) {
+                FormattedCharSequence row = rows.get(i);
+                float x = -font.width(row) / 2f;
+                font.drawInBatch(row, x, top + i * 10f, ink, false, m, buffers,
+                        pass == 0 ? Font.DisplayMode.NORMAL : Font.DisplayMode.POLYGON_OFFSET, pass == 0 ? paper : 0,
+                        LightTexture.FULL_BRIGHT);
+            }
         }
     }
 }
