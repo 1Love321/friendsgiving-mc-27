@@ -49,6 +49,8 @@ final class AlchemyPages {
         private final EmiIngredient base;
         private final EmiStack output;
         private final boolean clay;
+        private final Component name, vessel;
+        private static final int LINE = 150 - (CHART + 10) - 4;
 
         Brew(EmiRecipeCategory category, AlchemyTables.MapEntry map, AlchemyMap.Node node) {
             super(category, id("/alchemy/" + map.map().id() + "/" + node.id()), 150, CHART + 8);
@@ -76,7 +78,13 @@ final class AlchemyPages {
             if (clay) catalysts.add(EmiStack.of(AlchemyRegistry.CLAY_CAULDRON_ITEM.get()));
             catalysts.add(EmiStack.of(AlchemyRegistry.CAULDRON_ITEM.get()));
             if (!output.isEmpty()) outputs.add(output);
+            this.name = Component.translatable("exile_core.alchemy.effect." + node.id());
+            this.vessel = tr(clay ? "alchemy.clay_ok" : "alchemy.iron_only");
+            this.height = Math.max(CHART + 8, 48 + textHeight(name, LINE) + textHeight(vessel, LINE) + 2);
         }
+
+        /** No item fills the cauldron with this map's base yet (a later act's base): nothing to brew. */
+        boolean brewable() { return !base.isEmpty(); }
 
         @Override
         protected void draw(WidgetHolder w) {
@@ -90,8 +98,8 @@ final class AlchemyPages {
             int cx = x + 50;
             if (clay) w.addSlot(EmiStack.of(AlchemyRegistry.CLAY_CAULDRON_ITEM.get()), cx, 25).catalyst(true);
             w.addSlot(EmiStack.of(AlchemyRegistry.CAULDRON_ITEM.get()), clay ? cx + 18 : cx, 25).catalyst(true);
-            ink(w, Component.translatable("exile_core.alchemy.effect." + node.id()), x, 48);
-            ink(w, tr(clay ? "alchemy.clay_ok" : "alchemy.iron_only"), x, 58, clay ? GREEN_INK : FADED);
+            int y = inkWrapped(w, name, x, 48, LINE, INK);
+            inkWrapped(w, vessel, x, y, LINE, clay ? GREEN_INK : FADED);
         }
 
         private void chart(GuiGraphics g) {
@@ -139,6 +147,8 @@ final class AlchemyPages {
             this.items = anyOf(keys);
             inputs.add(items);
             catalysts.add(EmiStack.of(AlchemyRegistry.BENCH_ITEM.get()));
+            String name = finish.name().toLowerCase(Locale.ROOT);
+            this.height = Math.max(34, 14 + textHeight(Component.translatable("exile_core.emi.finish." + name), 98) + 2);
         }
 
         @Override

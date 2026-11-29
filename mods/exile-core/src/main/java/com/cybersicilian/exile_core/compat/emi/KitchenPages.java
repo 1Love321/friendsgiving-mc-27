@@ -46,6 +46,11 @@ final class KitchenPages {
             catalysts.add(EmiStack.of(ExileFood.COOKS_TABLE_ITEM.get()));
             catalysts.addAll(appliances);
             outputs.add(output);
+            this.height = 66 + textHeight(line(), 142) + 2;
+        }
+
+        private Component line() {
+            return tr("kitchen.line", recipe.ring(), recipe.ring(), recipe.ring(), time((int) Math.round(recipe.seconds() * 20)));
         }
 
         @Override
@@ -60,7 +65,7 @@ final class KitchenPages {
                         .appendTooltip(Component.translatable("exile_core.emi.kitchen.kind." + kind));
                 x += 18;
             }
-            ink(w, tr("kitchen.line", recipe.ring(), recipe.ring(), recipe.ring(), time((int) Math.round(recipe.seconds() * 20))), x + 4, 49, FADED);
+            inkWrapped(w, line(), 4, 66, 142, FADED);
         }
     }
 }

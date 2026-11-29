@@ -95,7 +95,7 @@ final class StationPages {
             w.addTooltipText(List.of(tr("hand.tip")), 6, 7, 16, 16);
             w.addSlot(input, 26, 6);
             w.addTexture(EmiTexture.EMPTY_ARROW, 46, 7);
-            w.addSlot(output, 70, 2).large(false).recipeContext(this);
+            w.addSlot(output, 70, 6).recipeContext(this);
         }
     }
 
@@ -104,12 +104,17 @@ final class StationPages {
         private final Grid grid;
         private final boolean byHandToo;
         private final StationAssignments.Cost cost;
+        private final Component inlay;
 
         Stump(EmiRecipeCategory category, ResourceLocation id, Grid grid, boolean byHandToo, StationAssignments.Cost cost) {
-            super(category, id, 128, grid.outerCells() > 0 ? 72 : 62);
+            super(category, id, 128, 64);
             this.grid = grid;
             this.byHandToo = byHandToo;
             this.cost = cost;
+            int n = grid.outerCells();
+            this.inlay = n == 0 ? null : cost == null ? tr("stump.inlay", n)
+                    : tr("stump.inlay_cost", n, cost.count(), Component.translatable(tagName(cost)));
+            if (inlay != null) this.height = 64 + textHeight(inlay, 120) + 2;
             for (EmiIngredient i : grid.cells()) if (!i.isEmpty()) inputs.add(i);
             outputs.add(grid.output());
         }
@@ -121,10 +126,13 @@ final class StationPages {
             // the stump's top, a little wider than the grid, with the inlaid ring where the recipe reaches it
             w.addDrawable(4, 4, 58, 58, (g, mx, my, d) -> {
                 g.fill(0, 0, 58, 58, 0xFF3A2414);
-                if (top != null) drawBlock(g, top, 1, 1, 56, 56);
+                if (top != null) drawBlockTop(g, top, 1, 1, 56, 56);
                 if (outer) {
+                    // the outer ring inlaid, as the stump shows it, edged in brass so it reads at a glance
                     for (int r = 0; r < 3; r++) for (int c = 0; c < 3; c++) {
-                        if (r == 2 || c == 2) g.blit(INLAY, 2 + c * 18, 2 + r * 18, 0, 0, 18, 18, 18, 18);
+                        if (r != 2 && c != 2) continue;
+                        g.blit(INLAY, 2 + c * 18, 2 + r * 18, 0, 0, 18, 18, 18, 18);
+                        frame(g, 2 + c * 18, 2 + r * 18, 18, 18, BRASS);
                     }
                 }
             });
@@ -141,12 +149,7 @@ final class StationPages {
                 w.addDrawable(110, 4, 16, 16, (g, mx, my, d) -> HAND_ICON.render(g, 0, 0, d));
                 w.addTooltipText(List.of(tr("stump.by_hand_too")), 110, 4, 16, 16);
             }
-            if (outer) {
-                int n = grid.outerCells();
-                Component line = cost == null ? tr("stump.inlay", n)
-                        : tr("stump.inlay_cost", n, cost.count(), Component.translatable(tagName(cost)));
-                inkWrapped(w, line, 4, 64, 120, RED_INK);
-            }
+            if (inlay != null) inkWrapped(w, inlay, 4, 64, 120, RED_INK);
         }
 
         private static String tagName(StationAssignments.Cost cost) {

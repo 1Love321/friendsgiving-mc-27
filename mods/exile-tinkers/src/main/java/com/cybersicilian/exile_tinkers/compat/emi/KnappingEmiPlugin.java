@@ -3,6 +3,7 @@ package com.cybersicilian.exile_tinkers.compat.emi;
 import static com.cybersicilian.exile_core.compat.emi.ExileEmi.*;
 
 import com.cybersicilian.exile.rules.knapping.KnapGrid;
+import com.cybersicilian.exile_core.compat.emi.GuidePages;
 import com.cybersicilian.exile_tinkers.ExileTinkers;
 import com.cybersicilian.exile_tinkers.act0.Act0;
 import com.cybersicilian.exile_tinkers.act0.TinkersParts;
@@ -36,6 +37,7 @@ public final class KnappingEmiPlugin implements EmiPlugin {
     @Override
     public void register(EmiRegistry registry) {
         registry.addCategory(KNAPPING);
+        GuidePages.register(registry, List.of(KNAPPING));   // how to lay a stone and strike it, before the patterns
         List<EmiIngredient> hammers = new ArrayList<>();
         for (KnapTable.Stone stone : KnapTable.stones()) {
             EmiIngredient items = stoneItems(stone);

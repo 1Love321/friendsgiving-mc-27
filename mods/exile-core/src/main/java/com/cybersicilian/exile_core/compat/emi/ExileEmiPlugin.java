@@ -75,13 +75,14 @@ public final class ExileEmiPlugin implements EmiPlugin {
         return oak != null ? oak.get().asItem() : Items.OAK_LOG;
     }
 
+    private static final List<EmiRecipeCategory> CATEGORIES = List.of(HAND, STUMP, CLAY_FORMING, PIT_KILN, FIRE_FUEL,
+            CHARCOAL_PIT, CRUCIBLE, MOULD_CASTING, FIRE_LIGHTING, SALT_PAN, STOCKPILE, ALCHEMY, ALCHEMY_FINISH, COOKS_TABLE);
+
     @Override
     public void register(EmiRegistry registry) {
-        for (EmiRecipeCategory c : List.of(HAND, STUMP, CLAY_FORMING, PIT_KILN, FIRE_FUEL, CHARCOAL_PIT, CRUCIBLE,
-                MOULD_CASTING, FIRE_LIGHTING, SALT_PAN, STOCKPILE, ALCHEMY, ALCHEMY_FINISH, COOKS_TABLE)) {
-            registry.addCategory(c);
-        }
+        CATEGORIES.forEach(registry::addCategory);
         workstations(registry);
+        safely("guide", () -> GuidePages.register(registry, CATEGORIES));   // first, so each guide leads its category
         safely("stations", () -> stations(registry));
         safely("pottery", () -> pottery(registry));
         safely("camp", () -> camp(registry));
@@ -175,7 +176,10 @@ public final class ExileEmiPlugin implements EmiPlugin {
         int i = 0;
         for (PotteryTables.Firing f : PotteryTables.firings()) r.addRecipe(new PotteryPages.Kiln(PIT_KILN, f, i++));
         i = 0;
-        for (PotteryTables.Melting m : PotteryTables.meltings()) r.addRecipe(new PotteryPages.Crucible(CRUCIBLE, m, i++));
+        for (PotteryTables.Melting m : PotteryTables.meltings()) {
+            PotteryPages.Crucible page = new PotteryPages.Crucible(CRUCIBLE, m, i++);
+            if (!page.getInputs().get(0).isEmpty()) r.addRecipe(page);   // no item in the pack is that metal yet
+        }
         i = 0;
         for (PotteryTables.Casting c : PotteryTables.castings()) {
             PotteryPages.Casting page = new PotteryPages.Casting(MOULD_CASTING, c, i++);
@@ -196,7 +200,10 @@ public final class ExileEmiPlugin implements EmiPlugin {
 
     private static void alchemy(EmiRegistry r) {
         for (AlchemyTables.MapEntry m : AlchemyTables.maps()) {
-            for (AlchemyMap.Node n : m.map().nodes()) r.addRecipe(new AlchemyPages.Brew(ALCHEMY, m, n));
+            for (AlchemyMap.Node n : m.map().nodes()) {
+                AlchemyPages.Brew page = new AlchemyPages.Brew(ALCHEMY, m, n);
+                if (page.brewable()) r.addRecipe(page);
+            }
         }
         for (Map.Entry<AlchemyFinish, List<String>> f : AlchemyTables.finishes().entrySet()) {
             AlchemyPages.Finish page = new AlchemyPages.Finish(ALCHEMY_FINISH, f.getKey(), f.getValue());

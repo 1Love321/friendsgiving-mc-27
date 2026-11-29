@@ -121,6 +121,14 @@ public final class ExileEmi {
 
     public static void ink(WidgetHolder w, Component text, int x, int y) { ink(w, text, x, y, INK); }
 
+    /**
+     * How tall text is when wrapped to a width (10 a line). Pages measure their words while they are built and size
+     * themselves to fit, since a translation or a bigger number can always run longer than the English did.
+     */
+    public static int textHeight(Component text, int width) {
+        return Minecraft.getInstance().font.split(text, width).size() * 10;
+    }
+
     /** Wrapped ink text; returns the y below it. */
     public static int inkWrapped(WidgetHolder w, Component text, int x, int y, int width, int colour) {
         Font font = Minecraft.getInstance().font;
@@ -136,6 +144,23 @@ public final class ExileEmi {
         TextureAtlasSprite sprite = Minecraft.getInstance().getBlockRenderer()
                 .getBlockModel(block.defaultBlockState()).getParticleIcon();
         g.blit(x, y, 0, w, h, sprite);
+    }
+
+    /** A block's top face tiled into a rectangle (a worktop seen from above), or its particle sprite if it has none. */
+    public static void drawBlockTop(GuiGraphics g, Block block, int x, int y, int w, int h) {
+        var state = block.defaultBlockState();
+        var model = Minecraft.getInstance().getBlockRenderer().getBlockModel(state);
+        var quads = model.getQuads(state, net.minecraft.core.Direction.UP, net.minecraft.util.RandomSource.create(42L));
+        TextureAtlasSprite sprite = quads.isEmpty() ? model.getParticleIcon() : quads.get(0).getSprite();
+        g.blit(x, y, 0, w, h, sprite);
+    }
+
+    /** A one-pixel frame. */
+    public static void frame(GuiGraphics g, int x, int y, int w, int h, int colour) {
+        g.fill(x, y, x + w, y + 1, colour);
+        g.fill(x, y + h - 1, x + w, y + h, colour);
+        g.fill(x, y, x + 1, y + h, colour);
+        g.fill(x + w - 1, y, x + w, y + h, colour);
     }
 
     /** A thin ink rule. */

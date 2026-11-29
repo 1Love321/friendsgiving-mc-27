@@ -14,6 +14,7 @@ import dev.emi.emi.api.stack.EmiStack;
 import dev.emi.emi.api.widget.WidgetHolder;
 import java.util.List;
 import net.minecraft.core.registries.BuiltInRegistries;
+import net.minecraft.network.chat.Component;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.item.Items;
 import net.minecraft.world.level.block.Blocks;
@@ -21,6 +22,9 @@ import net.minecraft.world.level.block.Blocks;
 /** The camp: lighting a fire with the bow drill, the salt pan, and roping a stockpile. */
 final class CampPages {
     private CampPages() {}
+
+    /** Text width on a 140-wide page. */
+    private static final int TEXT = 132;
 
     /** Campfires are placed cold; the bow drill lights them (chance with Cooking, worse in damp air, never in rain). */
     static final class Lighting extends Page {
@@ -34,6 +38,7 @@ final class CampPages {
             inputs.add(cold);
             catalysts.add(drill);
             outputs.add(lit);
+            this.height = 26 + textHeight(tr("lighting.how"), TEXT) + 2;
         }
 
         @Override
@@ -47,7 +52,7 @@ final class CampPages {
             w.addTexture(EmiTexture.EMPTY_ARROW, 60, 5);
             w.addAnimatedTexture(EmiTexture.FULL_FLAME, 88, 6, 2500, false, true, true);
             w.addSlot(lit, 104, 4).recipeContext(this).appendTooltip(tr("lighting.lit", time(FuelTable.campfireLightEnergy() * FuelTable.campfireTicksPerUnit())));
-            inkWrapped(w, tr("lighting.how"), 4, 26, 132, FADED);
+            inkWrapped(w, tr("lighting.how"), 4, 26, TEXT, FADED);
         }
     }
 
@@ -64,6 +69,7 @@ final class CampPages {
             inputs.add(water);
             catalysts.add(pan);
             outputs.add(salt);
+            this.height = 26 + textHeight(tr("salt.how"), TEXT) + 2;
         }
 
         @Override
@@ -74,7 +80,7 @@ final class CampPages {
             w.addTooltipText(List.of(tr("salt.fire")), 46, 5, 16, 16);
             w.addFillingArrow(66, 5, 8000);
             w.addSlot(salt, 96, 4).recipeContext(this);
-            inkWrapped(w, tr("salt.how"), 4, 26, 132, FADED);
+            inkWrapped(w, tr("salt.how"), 4, 26, TEXT, FADED);
         }
     }
 
@@ -89,7 +95,10 @@ final class CampPages {
             this.cordage = EmiIngredient.of(StockpileRegistry.CORDAGE);
             inputs.add(sticks);
             inputs.add(cordage);
+            this.height = 48 + 10 * (1 + StockpileSizeTable.INSTANCE.sizes().size()) + 4 + textHeight(how(), TEXT) + 2;
         }
+
+        private static Component how() { return tr("stockpile.how", StockpileSizeTable.INSTANCE.perCell()); }
 
         @Override
         public boolean supportsRecipeTree() { return false; }
@@ -110,12 +119,14 @@ final class CampPages {
                 for (int[] p : new int[][] {{1, 1}, {34, 1}, {1, 34}, {34, 34}}) g.fill(p[0], p[1], p[0] + 5, p[1] + 5, 0xFF5A3A1A);
             });
             w.addTooltipText(List.of(tr("stockpile.plan")), 28, 4, 40, 40);
-            int y = 4;
+            // the largest pile at each Construction level, under the plan
+            int y = 48;
+            ink(w, tr("stockpile.sizes"), 4, y);
             for (Stockpiles.Size s : StockpileSizeTable.INSTANCE.sizes()) {
-                ink(w, tr("stockpile.size", s.minLevel(), s.maxSide(), s.maxHeight()), 74, y, s.minLevel() == 0 ? INK : FADED);
                 y += 10;
+                ink(w, tr("stockpile.size", s.minLevel(), s.maxSide(), s.maxHeight()), 10, y, s.minLevel() == 0 ? INK : FADED);
             }
-            inkWrapped(w, tr("stockpile.how", StockpileSizeTable.INSTANCE.perCell()), 4, 48, 132, FADED);
+            inkWrapped(w, how(), 4, y + 14, TEXT, FADED);
         }
     }
 }

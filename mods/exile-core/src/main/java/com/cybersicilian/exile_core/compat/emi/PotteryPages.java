@@ -31,6 +31,9 @@ import net.minecraft.world.level.material.Fluid;
 final class PotteryPages {
     private PotteryPages() {}
 
+    /** Text width on a 140-wide page. */
+    private static final int TEXT = 132;
+
     /** Clay forming: every layer of the form, bottom first, drawn in clay; balls of clay in, the piece out. */
     static final class Forming extends Page {
         private static final int CELL = 3, GRID = 8 * CELL, GAP = 4, PER_ROW = 4;
@@ -46,7 +49,7 @@ final class PotteryPages {
             this.clay = EmiIngredient.of(PotteryRegistry.CLAY, balls);
             this.output = EmiStack.of(BuiltInRegistries.ITEM.get(form.result()), form.count());
             this.rows = Math.max(1, (form.pattern().height() + PER_ROW - 1) / PER_ROW);
-            this.height = Math.max(40, 18 + rows * (GRID + GAP + 8));
+            this.height = Math.max(72, 18 + rows * (GRID + GAP + 8));   // the output sits at y 50
             inputs.add(clay);
             outputs.add(output);
         }
@@ -87,6 +90,7 @@ final class PotteryPages {
         private final EmiIngredient input, kindling;
         private final EmiStack output;
         private final int energy;
+        private final Component heatLine, fuelLine, timeLine;
 
         Kiln(EmiRecipeCategory category, PotteryTables.Firing firing, int index) {
             super(category, id("/pit_kiln/" + index), 140, 64);
@@ -99,6 +103,10 @@ final class PotteryPages {
             catalysts.add(kindling);
             catalysts.add(EmiIngredient.of(PotteryRegistry.IGNITERS));
             outputs.add(output);
+            this.heatLine = tr("kiln.heat", energy);
+            this.fuelLine = tr("kiln.fuel_like", count(Items.STICK), count(Items.OAK_LOG), count(Items.CHARCOAL));
+            this.timeLine = tr("kiln.time", time(firing.ticks()));
+            this.height = 26 + textHeight(heatLine, TEXT) + 7 + textHeight(fuelLine, TEXT) + textHeight(timeLine, TEXT) + 3;
         }
 
         @Override
@@ -111,11 +119,10 @@ final class PotteryPages {
             w.addSlot(kindling, 96, 4).catalyst(true).appendTooltip(tr("kiln.kindling"));
             w.addSlot(EmiIngredient.of(PotteryRegistry.IGNITERS), 116, 4).catalyst(true).appendTooltip(tr("kiln.light"));
             // the heat gauge: how much fuel must be packed in, in sticks, logs and charcoal
-            int y = 26;
-            ink(w, tr("kiln.heat", energy), 4, y);
-            w.addDrawable(4, y + 10, 132, 4, (g, mx, my, d) -> heat(g, 0, 0, 132, energy / (float) Math.max(energy, 1600)));
-            ink(w, tr("kiln.fuel_like", count(Items.STICK), count(Items.OAK_LOG), count(Items.CHARCOAL)), 4, y + 17, FADED);
-            ink(w, tr("kiln.time", time(firing.ticks())), 4, y + 27, FADED);
+            int y = inkWrapped(w, heatLine, 4, 26, TEXT, INK);
+            w.addDrawable(4, y, TEXT, 4, (g, mx, my, d) -> heat(g, 0, 0, TEXT, energy / (float) Math.max(energy, 1600)));
+            y = inkWrapped(w, fuelLine, 4, y + 7, TEXT, FADED);
+            inkWrapped(w, timeLine, 4, y, TEXT, FADED);
         }
 
         private int count(net.minecraft.world.item.Item item) {
@@ -126,13 +133,17 @@ final class PotteryPages {
 
     /** One fuel: the heat it gives the pit kiln, a campfire and the crucible's fire. */
     static final class Fuel extends Page {
+        private static final int LINE = 94;
         private final EmiStack fuel;
         private final int energy;
+        private final Component campfire;
 
         Fuel(EmiRecipeCategory category, ItemStack stack, int energy) {
             super(category, id("/fire_fuel/" + BuiltInRegistries.ITEM.getKey(stack.getItem()).toString().replace(':', '/')), 140, 26);
             this.fuel = EmiStack.of(stack);
             this.energy = energy;
+            this.campfire = tr("fuel.campfire", time(energy * FuelTable.campfireTicksPerUnit()));
+            this.height = Math.max(26, 14 + textHeight(campfire, LINE) + 2);
             inputs.add(fuel);
         }
 
@@ -144,8 +155,7 @@ final class PotteryPages {
             w.addSlot(fuel, 4, 4);
             w.addTexture(EmiTexture.FULL_FLAME, 25, 6);
             ink(w, tr("fuel.heat", energy), 42, 4);
-            int campfireTicks = energy * FuelTable.campfireTicksPerUnit();
-            ink(w, tr("fuel.campfire", time(campfireTicks)), 42, 14, FADED);
+            inkWrapped(w, campfire, 42, 14, LINE, FADED);
         }
     }
 
@@ -164,6 +174,7 @@ final class PotteryPages {
             catalysts.add(seal);
             catalysts.add(EmiIngredient.of(PotteryRegistry.IGNITERS));
             outputs.add(output);
+            this.height = 26 + textHeight(tr("charcoal.how"), TEXT) + 10 + 4;
         }
 
         @Override
@@ -173,7 +184,7 @@ final class PotteryPages {
             w.addSlot(EmiIngredient.of(PotteryRegistry.IGNITERS), 44, 4).catalyst(true).appendTooltip(tr("charcoal.light"));
             w.addFillingArrow(66, 5, 6000);
             w.addSlot(output, 96, 4).recipeContext(this).appendTooltip(tr("charcoal.each"));
-            int y = inkWrapped(w, tr("charcoal.how"), 4, 26, 132, INK);
+            int y = inkWrapped(w, tr("charcoal.how"), 4, 26, TEXT, INK);
             ink(w, tr("kiln.time", time(CharcoalPitBlockEntity.TICKS)), 4, y, FADED);
         }
     }
@@ -185,7 +196,7 @@ final class PotteryPages {
         private final EmiStack output;
 
         Crucible(EmiRecipeCategory category, PotteryTables.Melting melting, int index) {
-            super(category, id("/crucible/" + index), 118, 40);
+            super(category, id("/crucible/" + index), 140, 40);
             this.melting = melting;
             this.input = key(melting.input(), 1);
             Fluid fluid = BuiltInRegistries.FLUID.get(melting.fluid());
@@ -193,7 +204,10 @@ final class PotteryPages {
             inputs.add(input);
             catalysts.add(EmiStack.of(PotteryRegistry.CRUCIBLE_ITEM.get()));
             outputs.add(output);
+            this.height = Math.max(40, 27 + textHeight(line(), TEXT) + 3);
         }
+
+        private Component line() { return tr("crucible.line", melting.amount(), time(melting.ticks())); }
 
         @Override
         protected void draw(WidgetHolder w) {
@@ -201,7 +215,7 @@ final class PotteryPages {
             w.addSlot(EmiStack.of(PotteryRegistry.CRUCIBLE_ITEM.get()), 26, 4).catalyst(true).appendTooltip(tr("crucible.over_fire"));
             w.addFillingArrow(48, 5, Math.max(1000, melting.ticks() * 50));
             w.addSlot(output, 78, 4).recipeContext(this);
-            ink(w, tr("crucible.line", melting.amount(), time(melting.ticks())), 4, 27, FADED);
+            inkWrapped(w, line(), 4, 27, TEXT, FADED);
         }
     }
 
@@ -212,7 +226,7 @@ final class PotteryPages {
         private final EmiStack output;
 
         Casting(EmiRecipeCategory category, PotteryTables.Casting casting, int index) {
-            super(category, id("/mould_casting/" + index), 118, 40);
+            super(category, id("/mould_casting/" + index), 140, 40);
             this.casting = casting;
             this.mould = key(casting.mould().toString(), 1);
             this.metal = fluidKey(casting.fluid(), casting.amount());
@@ -221,7 +235,10 @@ final class PotteryPages {
             inputs.add(mould);
             inputs.add(metal);
             outputs.add(output);
+            this.height = Math.max(40, 27 + textHeight(line(), TEXT) + 3);
         }
+
+        private Component line() { return tr("casting.line", casting.amount(), time(casting.coolTicks())); }
 
         @Override
         protected void draw(WidgetHolder w) {
@@ -229,7 +246,7 @@ final class PotteryPages {
             w.addSlot(mould, 24, 4).appendTooltip(tr("casting.one_use"));
             w.addFillingArrow(46, 5, Math.max(1000, casting.coolTicks() * 50));
             w.addSlot(output, 76, 4).recipeContext(this);
-            ink(w, tr("casting.line", casting.amount(), time(casting.coolTicks())), 4, 27, FADED);
+            inkWrapped(w, line(), 4, 27, TEXT, FADED);
         }
 
         /** A fluid id or {@code #tag} as an ingredient of so many mB. */
