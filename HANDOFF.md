@@ -109,6 +109,7 @@ The design document is also bound as the Artificer's Compendium (`tools/encyclop
 
 - Agents: #209 small — check the one-handle merge in a dev client (slots, EMI, smeltery); Ian decides whether broad axe, sledge hammer, warhammer and spear take 2 handles.
 - Agents: #215 small — compile `claude/act0-animations` on the Mac, confirm the bow drill enum extension loads and tune the Act 0 animations with two clients.
+- Agents: #221 small — compile `claude/fuel-energy` on the Mac and play the kiln fill, campfire burn-down and hammerstone wear once each; done when its boxes are ticked.
 - Agents: #164 medium — playtest Act 0 by hand in a dev world (runtime mixins, the full loose-stone-to-copper-pick path, sounds); done when each check passes or has a fix issue.
 - Agents: #165 medium — ledger rows and station data for the ~80 new Act 0 ids, drop part builder references in Core's gear data, the station-coverage test.
 - Agents: #168 medium — by-hand follow-ups (obsidian shard, chert, grid binding, charcoal heat, native copper and malachite nuggets in the ore table, roof shingles, hint ids).
@@ -267,6 +268,8 @@ the pack ships as a packwiz export (`cd pack && packwiz modrinth export`). Serve
 - Add later decisions to the journal page "Friendsgiving 2027 design log" (the journal is sometimes unreachable from cloud sessions; then append to `docs/journal/`).
 
 ## Decisions
+
+- **Fuel is energy, not recipes (Ian, 2026-11-29).** Nothing fuelled asks for a fixed combo: anything that burns adds its vanilla/NeoForge burn time (1 energy = 1 furnace burn tick, factor and named overrides in `data/exile_core/exile/fuel/fuel.json`, rules in `libs/exile-rules/.../FireRules.java`). The pit kiln lights once it holds its firing's `energy` (`exile/kiln_firing`, default 1600) and has at least one kindling; campfires keep a fuel store (a light gives about 2 minutes, cap 30 minutes) and go out at zero or in rain; hand tools wear (hammerstones split one stone off the stack and give it vanilla durability, `hammer_uses` per knapping stone row; the bow drill has 32). The charcoal pit (its logs are the charge) and the crucible (heated by a lit fire, which now burns down) count no fuel of their own. Branch `claude/fuel-energy`, uncompiled; compile and playtest is #221.
 
 - **Blocks keep their state (Ian, 2026-11-29).** Every block entity in our mods implements Exile Core's `keep/KeepsState`: breaking drops the block's item carrying its saved state (survival through the `exile_core:keep_state` global loot modifier, creative through the break event), contents still spill (`spilledKeys`), and placing restores it via vanilla block_entity_data. Worksites and fixtures are `@KeepsState.Exempt("reason")`. Audited by `python3 tools/pack-audit/keeps_state.py`; third-party blocks are #207.
 

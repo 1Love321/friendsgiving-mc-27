@@ -1,5 +1,6 @@
 package com.cybersicilian.exile_core.pottery;
 
+import com.cybersicilian.exile_core.fire.FuelTable;
 import com.mojang.serialization.MapCodec;
 import javax.annotation.Nullable;
 import net.minecraft.core.BlockPos;
@@ -33,12 +34,14 @@ import net.minecraft.world.phys.shapes.VoxelShape;
 
 /**
  * A pit kiln (By hand tab): a one-block pit lined with non-flammable blocks. Sneak-use unfired pieces on its floor to
- * set them in (up to four), then fill it: dry grass, then sticks, then fuel (logs or charcoal), and light it. It burns
+ * set them in (up to four), then pack it with kindling and anything that burns until it holds the energy the firing
+ * needs ({@link PitKilnBlockEntity}; stages 1 to 3 show how full it is), and light it. It burns
  * for most of a day; rain puts it out (and the fuel is spent), and embers can catch nearby wood. When it burns down
  * the pieces are fired; take them out by hand, and the pit is left as ash.
  */
 public class PitKilnBlock extends BaseEntityBlock {
     public static final MapCodec<PitKilnBlock> CODEC = simpleCodec(PitKilnBlock::new);
+    /** Stages 0 to 3 are the fill level (empty, under half, half or more, ready); the names are the models'. */
     public static final int PIECES = 0, GRASS = 1, STICKS = 2, FUELLED = 3, BURNING = 4, FIRED = 5;
     public static final IntegerProperty STAGE = IntegerProperty.create("stage", 0, 5);
     public static final BooleanProperty LIT = BlockStateProperties.LIT;
@@ -91,26 +94,24 @@ public class PitKilnBlock extends BaseEntityBlock {
                                               InteractionHand hand, BlockHitResult hit) {
         if (!(level.getBlockEntity(pos) instanceof PitKilnBlockEntity kiln)) return ItemInteractionResult.PASS_TO_DEFAULT_BLOCK_INTERACTION;
         int stage = state.getValue(STAGE);
-        boolean wants = (stage == PIECES && kiln.fills() == 0 && stack.is(PotteryRegistry.FIRABLE))
-                || (stage == PIECES && stack.is(PotteryRegistry.KINDLING))
-                || (stage == GRASS && stack.is(PotteryRegistry.STICKS))
-                || (stage == STICKS && stack.is(PotteryRegistry.KILN_FUEL))
-                || (stage == FUELLED && stack.is(PotteryRegistry.IGNITERS));
-        if (!wants) return ItemInteractionResult.PASS_TO_DEFAULT_BLOCK_INTERACTION;
+        // Fuel is energy: anything that burns goes in (FuelTable.burnable agrees on both sides: synced burn times
+        // and tags); an igniter lights a ready kiln; a firable piece is set in before any fuel.
+        boolean ignite = stage == FUELLED && stack.is(PotteryRegistry.IGNITERS);
+        boolean piece = !ignite && stage == PIECES && !kiln.filled() && stack.is(PotteryRegistry.FIRABLE)
+                && !FuelTable.burnable(stack);
+        boolean fuel = !ignite && !piece && stage <= FUELLED && FuelTable.burnable(stack);
+        if (!ignite && !piece && !fuel) return ItemInteractionResult.PASS_TO_DEFAULT_BLOCK_INTERACTION;
         if (level.isClientSide()) return ItemInteractionResult.SUCCESS;
         ServerPlayer sp = (ServerPlayer) player;
-        if (stage == FUELLED) {
+        if (ignite) {
             if (kiln.light(sp)) {
                 if (stack.isDamageableItem()) stack.hurtAndBreak(1, player, LivingEntity.getSlotForHand(hand));
                 else if (!stack.is(net.minecraft.world.item.Items.TORCH) && !player.getAbilities().instabuild) stack.shrink(1);
             }
             return ItemInteractionResult.SUCCESS;
         }
-        if (stage == PIECES && kiln.fills() == 0 && !stack.is(PotteryRegistry.KINDLING)) {
-            kiln.addPiece(sp, stack);
-        } else {
-            kiln.addFill(sp, stack);
-        }
+        if (piece) kiln.addPiece(sp, stack);
+        else kiln.addFuel(sp, stack);
         return ItemInteractionResult.SUCCESS;
     }
 

@@ -4,5 +4,6 @@
   ],
   "material": "tconstruct:flint#basalt",
   "display": "minecraft:basalt",
-  "knappable": true
+  "knappable": true,
+  "hammer_uses": 64
 }

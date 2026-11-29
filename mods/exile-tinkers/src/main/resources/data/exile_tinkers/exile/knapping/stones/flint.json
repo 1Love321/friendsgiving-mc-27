@@ -4,5 +4,6 @@
   ],
   "material": "tconstruct:flint",
   "display": "minecraft:blackstone",
-  "knappable": true
+  "knappable": true,
+  "hammer_uses": 24
 }

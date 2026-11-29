@@ -3,5 +3,6 @@
     "exile_tinkers:loose_deepslate"
   ],
   "knappable": false,
-  "display": "minecraft:deepslate"
+  "display": "minecraft:deepslate",
+  "hammer_uses": 64
 }
