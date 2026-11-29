@@ -1,6 +1,6 @@
 # Handoff
 
-**Last updated:** 2026-11-29 03:18 MST, by claude-code: Checked #18 on user/Ian at 6155ce8. Earlier hand-offs are under Deltas and in `ej handoff log`.
+**Last updated:** 2026-11-29 05:01 MST, by claude-code: #14 Frontier art done on the LOCAL branch claude/frontier-art-14 (70c533f, off user/Ian 6155ce8; not pushed, this harness forbids pushing). Earlier hand-offs are under Deltas and in `ej handoff log`.
 
 ## Handoff policy
 
@@ -32,13 +32,34 @@ The starter on `main` has no gameplay registries, furniture/material/price table
 
 Bestiary (2026-11-29): [#18](https://github.com/cybersicilian/friendsgiving-mc-27/issues/18) is closed. All six living Exile Frontier types on `user/Ian` at 6155ce8 have a page that parses and validates against `BestiaryEntry`: tolling_ring, tolling_bell, foundry_keeper, slag_regent, gale_orrery and orrery_planet. This was checked by compiling `libs/exile-rules` and running `parse().problems()` over every page; it was not re-checked by booting the game. The Legends mobs (shade, peddler, wayfarer) have no pages yet; that is [#236](https://github.com/cybersicilian/friendsgiving-mc-27/issues/236). [#17](https://github.com/cybersicilian/friendsgiving-mc-27/issues/17) remains open: the AI hook is explicitly deferred, and its drop-in bundle acceptance has not been met.
 
+Frontier art (2026-11-29): [#14](https://github.com/cybersicilian/friendsgiving-mc-27/issues/14) is done on the local branch `claude/frontier-art-14` (commit 70c533f, based on `user/Ian` at 6155ce8). The branch has not been pushed because this agent was told not to push.
+
+What the branch does:
+- The Tolling Ring, the loose bell and the Foundry Keeper use real models, textures and glow layers, taken from the art workspace's batch 05b (`~/Documents/Projects/fg27-art/out/05b`). They have vanilla keyframe animations triggered by entity events, and GeckoLib is not used.
+- The five residents have painted skins (batch 04).
+- Eight items have their own textures: the first-slice items and scorchsteel.
+- The keeper seal, cast lock, ascent gate and descent gate have their own textures.
+- The four bestiary sketches are in `assets/exile_frontier/textures/bestiary/`.
+- `tools/model-preview/` bakes and poses entity models offline into a textured contact sheet.
+
+How it was checked: `./gradlew :exile-frontier:build --offline` passes, and every animation pose was rendered offline. It has not been seen in a game client.
+
+Frontier placeholders the branch does not touch:
+- The Foundry stone family and the cryopod belong to #66.
+- The Slag Regent, the Gale Orrery and five rung 5 items belong to #181.
+
 ## Triage
-- Agents, medium: [#1](https://github.com/cybersicilian/friendsgiving-mc-27/issues/1) — establish Java 25, locate or install Minecraft, register Modlab, build and run the client.
+**Agents can pick up:**
+1. [#1](https://github.com/cybersicilian/friendsgiving-mc-27/issues/1) — medium — establish Java 25, locate or install Minecraft, register Modlab, build and run the client.
+
+**Needs a human:**
+1. [#14](https://github.com/cybersicilian/friendsgiving-mc-27/issues/14) — small — Ian: push the local branch `claude/frontier-art-14` (`git push origin claude/frontier-art-14`) and open a PR into `user/Ian`, then look once in a client at the Tolling Ring, a loose bell, the Foundry Keeper, the residents, the items and the gates. Done when the PR is merged and the client check passes.
 
 ## Set up/run/test/deploy
 Install Java 25; use `./gradlew build` and `./gradlew runClient`. No publishing or deployment configured.
 
 ## Open work
+- [#14](https://github.com/cybersicilian/friendsgiving-mc-27/issues/14): Frontier art. Done on the local branch `claude/frontier-art-14`; it still needs a push, a PR into `user/Ian` and one client check.
 - [#1](https://github.com/cybersicilian/friendsgiving-mc-27/issues/1): complete and verify setup.
 - [#236](https://github.com/cybersicilian/friendsgiving-mc-27/issues/236): bestiary pages for the Legends shade, peddler and wayfarer.
 - [#17](https://github.com/cybersicilian/friendsgiving-mc-27/issues/17): keep future registries, value tables and Ledger objectives data-driven; later implement and validate drop-in generated content against the design bible.
@@ -56,6 +77,7 @@ Do not build the AI content hook yet. As gameplay systems are introduced, define
 ## Deltas
 
 <!-- composite:deltas · newest first; Composite rewrites this block on every merge (ej handoff merge / merge_handoff) -->
+- **2026-11-29 05:01 MST** · claude-code · `ej/20261129-041942-87ac34` at `ef52f7b`, no commits · `h-79252a` — #14 Frontier art done on the LOCAL branch claude/frontier-art-14 (70c533f, off user/Ian 6155ce8; not pushed, this harness forbids pushing). Tolling Ring, loose bell and Foundry Keeper now render real models, textures and glow from art batch 05b, as vanilla HierarchicalModels with keyframe animations (Ring sway, toll synced to the telegraph, bells breaking off at phases 2 and 3; bell wobble and lunge; Keeper walk, slam, pour, throw and death slump) triggered by entity events. BellRingRenderer and the player-model Keeper are removed. Painted resident skins (batch 04); textures for 8 items (first-slice items plus scorchsteel) and 4 blocks (keeper_seal, cast_lock, ascent_gate, descent_gate); 4 bestiary sketches. New tools/model-preview bakes and poses models offline into a textured contact sheet. `./gradlew :exile-frontier:build --offline` passes and every pose was rendered offline. Not yet seen in a game client. Status comment posted on #14. **Next:** Ian: git push origin claude/frontier-art-14, open a PR into user/Ian, and check in a client: the Ring (toll and break), a loose bell, the Keeper (pour, slam, death, glow), residents, items, and the ascent and descent gates as a pair. Then close #14. Remaining Frontier placeholders: #66 (Foundry stone, cryopod) and #181 (Slag Regent, Gale Orrery, rung 5 items). Use tools/model-preview for #181's models. **Decided:** Vanilla keyframe models instead of GeckoLib. Batch 05b was built that way, vanilla covers every animation needed, and Frontier avoids a hard GeckoLib dependency. Animation triggers are server entity events: vanilla's 4 for melee, our own 70 (toll), 71 (pour) and 72 (throw), and vanilla's death event for the slump. The bell-layout constants moved to the plain class boss/TollingRingBells, so client code and tools can read them without a bootstrapped game. The Keeper's torso now pivots at the hip, so pours and the death slump don't tilt the legs. The death pose was corrected after the offline render showed the arms going through the floor. I did not drive a game client on Ian's Mac, so his screen was not taken over; the client check is his.
 - **2026-11-29 03:18 MST** · claude-code · `ej/20261129-024006-931338` at `2126791`, no commits · `h-74a8cf` — Checked #18 on user/Ian at 6155ce8. All 6 living Exile Frontier entity types have bestiary pages that validate against BestiaryEntry (lib compiled, parse().problems() run over every page). Closed #18 with the evidence. Opened #236 for the Legends mobs that have no pages. HANDOFF.md now records that the Exile pack code lives on user/Ian, not main. **Next:** #236: Legends bestiary pages. New Frontier mobs (#13, #53, #55, #56, #182) each need a page plus a BestiaryCheck.LIVING entry. Re-confirm with a server boot ("0 Frontier mobs without one"). **Decided:** Closed #18 on data validation alone, without an in-game boot. PR #137 already logged a clean boot for the first 4 pages, and the rung 5 pages use the same format and check. Projectiles (MISC) need no page. **Issues:** opened #236; closed #18.
 - **2026-11-28 16:02 MST** · local-agent-mode-eng-journal · `main` at `2126791`, no commits · `h-4dc5e5` — Exile Core implementation in six draft PRs into user/Ian, all compiled and server-started on the Mac: skills/character level/perks/attributes (#77, base for the rest), Jev client (#78, closes #62), body on First Aid New (#82), roster wiring (#83), food tiers/spoilage/Cook's Table (#85), alchemy cauldron map (#87). Build fix for copyToDist under the configuration cache. **Next:** Ian reviews and merges #77 first, then the rest; play each system once in a dev client. Then the follow-up issues: #81 (first-run mixins, Resonance bridge, placed-block XP), #84, #86, #80 (First Aid pack config), #79 (Jev live check). **Decided:** Skill progress lives in exile-rules Progress; all boosts and firsts live there (food and alchemy delegate, no second store). ExileXp.award is the only XP door; fake players train nothing. Body uses First Aid New as a soft dependency (no second health mod). Felling pays per tree, sqrt-capped at 400 logs (giant redwoods). Perks spent by typing until the Ledger's star pages exist. **Issues:** opened #79, #80, #81, #84, #86.
 - **2026-11-28 13:17 MST** · codex-mcp-client · `ej/20261128-131654-d2342d` at `06a50a0`, no commits · `h-90d219` — Reviewed #17 against the starter; documented its data-driven constraint and deferred acceptance in HANDOFF.md. No gameplay registries or content validator exist yet. **Next:** When gameplay systems are built, use data packs/JSON for registries, value tables and Ledger objectives; later implement and verify generated-bundle validation against the design bible. **Decided:** Respect the explicit not-now scope for AI hooks; do not invent schemas ahead of the gameplay systems.
