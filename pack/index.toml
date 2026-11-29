@@ -105,6 +105,14 @@ file = "config/createcobblestone-common.toml"
 hash = "4577540adf17d95d8f76fe7ae7d4b004efba591fc91822ee30f77dc1283014ae"
 
 [[files]]
+file = "config/defaultoptions/extra/config/iris.properties"
+hash = "1673b1e9ca60de26cb0c6c246e7d9a37819469f3e0e56bbc4137b15d0b50dcb7"
+
+[[files]]
+file = "config/defaultoptions/keybindings.txt"
+hash = "14363ed7d6b08fd6975339bcbaeb1f67520eecea4bcd32758aeab2dda1c8da36"
+
+[[files]]
 file = "config/dynamictrees-common.toml"
 hash = "476cf01bddc074534d273113c372c5106f249780c6812d2d65e1d471c192dae2"
 
@@ -314,6 +322,11 @@ metafile = true
 [[files]]
 file = "mods/azimuth-api.pw.toml"
 hash = "a14aa30b199bcc4fb3b382327be7cabb22ce03d8e780f68c3b8307136f0589d7"
+metafile = true
+
+[[files]]
+file = "mods/balm.pw.toml"
+hash = "9dc62dd203ebfd015be887fb2b90569c974942a9c2738e7a4314a65b770f9601"
 metafile = true
 
 [[files]]
@@ -654,6 +667,11 @@ metafile = true
 [[files]]
 file = "mods/curios.pw.toml"
 hash = "9ba9429afe373ac3b955325120adfd18d5cb342db0f7e12fb7774839a05c587d"
+metafile = true
+
+[[files]]
+file = "mods/default-options.pw.toml"
+hash = "a6967d761dde867ccc1af53dc9f4e530eb9917a9cb21d0fc15708e8cd2c0f2ba"
 metafile = true
 
 [[files]]
@@ -1100,3 +1118,7 @@ metafile = true
 file = "mods/zeta.pw.toml"
 hash = "4a7817ccda08202a8eeb61e696b4be8e6e9c5ea144c535940f78bade1032bb55"
 metafile = true
+
+[[files]]
+file = "shaderpacks/ExileLantern.zip"
+hash = "7134f4cb50c58d05c8290cf0d659b9d7da48a8082de74308e27f9b5e35981f4e"
