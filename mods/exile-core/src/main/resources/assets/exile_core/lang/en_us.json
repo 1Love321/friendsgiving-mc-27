@@ -528,5 +528,7 @@
   "tag.item.exile_core.hides": "Hides",
   "exile_core.hint.first_container": "This holds loose things only. Anything you can place goes in a stockpile.",
   "exile_core.hint.first_hide": "A hide. Three of them and some cordage make a Hide Sack, which you can pick up with everything still inside.",
-  "exile_core.hint.first_unfired": "Unfired. Dig a one-block pit lined with stone or earth and sneak-use the piece on its floor. Pack in 2 grass or fibre, 4 sticks and 4 logs, then light it with the bow drill."
+  "exile_core.hint.first_unfired": "Unfired. Dig a one-block pit lined with stone or earth and sneak-use the piece on its floor. Pack in 2 grass or fibre, 4 sticks and 4 logs, then light it with the bow drill.",
+  "exile_core.storage.slots": "Holds %s stacks of loose things",
+  "exile_core.storage.carried": "Picked up with everything inside"
 }
