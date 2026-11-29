@@ -99,7 +99,10 @@ public final class Settlement {
         Optional<UUID> migrant = pickMigrant();
         Tier before = tier;
         tier = Tier.of(population(), features);
-        return new DayReport(produced, food[0], (int) food[1], newcomer, migrant, tier, tier != before);
+        newcomer.flatMap(this::person).ifPresent(p -> TownEvents.arrived(this, p));
+        DayReport report = new DayReport(produced, food[0], (int) food[1], newcomer, migrant, tier, tier != before);
+        TownEvents.dayStepped(this, report);
+        return report;
     }
 
     private Map<String, Double> produce(CommodityRegistry goods, Map<String, Profession> professions) {
@@ -191,6 +194,7 @@ public final class Settlement {
             p.needs.work = smooth(p.needs.work, work);
             p.needs.safety = smooth(p.needs.safety, safety);
             p.needs.community = smooth(p.needs.community, community);
+            p.needs.modifier = MoodModifiers.total(this, p);
         }
     }
 

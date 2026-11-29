@@ -81,6 +81,8 @@ dependencies {
     localRuntime "com.cybersicilian.exile_frontier:exile_frontier:0.1.0"
 
     // Plain JUnit for the legends logic (chronicle, memories, the record), which has no Minecraft types.
+    // The townsfolk, dead and reeve rules build on Commons' pure town and economy types.
+    testImplementation "com.cybersicilian.exile_commons:exile_commons:0.1.0"
     testImplementation 'org.junit.jupiter:junit-jupiter:5.11.3'
     testRuntimeOnly 'org.junit.platform:junit-platform-launcher'
 }

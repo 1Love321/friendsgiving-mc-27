@@ -1,0 +1,4 @@
+{
+  "exile_legends:coffin": { "category": "coffin", "value": 2, "room": "any", "act": 0 },
+  "exile_legends:headstone": { "category": "headstone", "value": 2, "room": "any", "act": 0 }
+}
