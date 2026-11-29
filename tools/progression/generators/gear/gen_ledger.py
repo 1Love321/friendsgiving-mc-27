@@ -97,13 +97,19 @@ R(T, "tconstruct:blank_*cast", "Blank casts", "item", 1, "Sand blanks; carved in
 for p, a, g in [("pick_head", 0, ""), ("small_axe_head", 0, ""), ("small_blade", 0, ""), ("adze_head", 0, ""), ("tool_handle", 0, ""),
                 ("tool_binding", 0, ""), ("arrow_head", 0, ""), ("arrow_shaft", 0, ""), ("fletching", 0, ""), ("repair_kit", 0, ""),
                 ("bowstring", 1, ""), ("bow_limb", 1, ""), ("bow_grip", 1, ""), ("hammer_head", 1, "heavy part"), ("broad_blade", 1, "heavy part"),
-                ("broad_axe_head", 1, "heavy part"), ("large_plate", 1, "heavy part"), ("tough_handle", 1, "heavy part"), ("tough_binding", 1, "heavy part"),
+                ("broad_axe_head", 1, "heavy part"), ("large_plate", 1, "heavy part"), ("tough_binding", 1, "heavy part"),
                 ("helmet_plating", 1, "cast metal"), ("chestplate_plating", 1, "cast metal"), ("leggings_plating", 1, "cast metal"),
                 ("boots_plating", 1, "cast metal"), ("maille", 1, "cast metal"), ("shield_core", 1, "cast metal"),
                 ("laces", 4, "slimesuit"), ("ribcage", 4, "slimesuit"), ("shell", 4, "slimesuit")]:
     R(T, f"tconstruct:{p}", p.replace("_", " ").title(), "item", a,
       f"Part builder from a Tinkers material of the act (stone, flint, wood at Act 0), or cast in the smeltery from Act 1{'; ' + g if g else ''}",
       "keep", PB if a == 0 else SMELT, "smithing", LV[a])
+# One handle part (Ian, 29 Nov 2026): the tough handle is merged into the tool handle; heavy tools take 2 handles.
+R(T, "tconstruct:tough_handle", "Tough Handle", "item", 1, "Not offered: see replaced_by", "merge", mechanism="datapack",
+  replaced_by="tconstruct:tool_handle", notes="One handle part (Ian, 29 Nov 2026): every tool that took a tough handle takes a tool handle in that slot; heavy tools take 2 handles. Recipes off, out of piglin bartering (exile-tinkers tools/gen_one_handle.py)")
+for c, nm, a in [("cast", "Gold Cast", 2), ("sand_cast", "Sand Cast", 1), ("red_sand_cast", "Red Sand Cast", 1)]:
+    R(T, f"tconstruct:tough_handle_{c}", f"Tough Handle {nm}", "item", a, "Not offered: see replaced_by", "merge",
+      mechanism="datapack", replaced_by=f"tconstruct:tool_handle_{c}", notes="cast creation off with the tough handle")
 R(T, "tconstruct:fake_ingot", "Material ingot placeholder", "item", 0, "Recipe placeholder for travelers' gear", "keep")
 R(T, "tconstruct:fake_storage_block", "Material block placeholder", "block", 0, "Recipe placeholder for the anvils", "keep")
 
@@ -114,9 +120,9 @@ TOOLS = [("pickaxe", 0, "Pick head, handle, binding"), ("hand_axe", 0, "Small ax
          ("javelin", 0, "The thrown spear that replaces the trident; Polearms (Exile Tinkers adds Loyalty, Riptide, Channeling)"),
          ("shuriken", 0, "Flint throwing star"), ("arrow", 0, "Tinkers arrows replace vanilla arrows"),
          ("longbow", 1, "Bow limbs and string; Archery"), ("crossbow", 2, "Bow parts and a tough binding; Archery"),
-         ("sledge_hammer", 1, "Hammer head, tough handle; Blunt; interim mace until Exile Tinkers' hammer (#6)"),
-         ("excavator", 1, "Large plate; 3x3 digging"), ("broad_axe", 1, "Broad axe head; Blades"), ("scythe", 1, "Tough parts; Farming"),
-         ("cleaver", 1, "Broad blade; Blades"), ("battlesign", 1, "Large plate; Blunt"), ("throwing_axe", 1, "Small axe head; Polearms (thrown)"),
+         ("sledge_hammer", 1, "Hammer head, tool handle; Blunt; interim mace until Exile Tinkers' hammer (#6)"),
+         ("excavator", 1, "Large plate; takes 2 tool handles; 3x3 digging"), ("broad_axe", 1, "Broad axe head; Blades"), ("scythe", 1, "Broad blade and tough binding; takes 2 tool handles; Farming"),
+         ("cleaver", 1, "Broad blade; takes 2 tool handles; Blades"), ("battlesign", 1, "Large plate; Blunt"), ("throwing_axe", 1, "Small axe head; Polearms (thrown)"),
          ("war_pick", 3, "Pick and crossbow; Archery"), ("swasher", 3, "Blade and launcher; Blades"),
          ("melting_pan", 4, "Melts drops; needs the foundry's heat"), ("minotaur_axe", 5, "Twilight Forest compat axe; Blades")]
 for tl, a, g in TOOLS:

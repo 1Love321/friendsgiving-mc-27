@@ -105,6 +105,7 @@ The design document is also bound as the Artificer's Compendium (`tools/encyclop
 
 ## Triage
 
+- Agents: #209 small — check the one-handle merge in a dev client (slots, EMI, smeltery); Ian decides whether broad axe, sledge hammer, warhammer and spear take 2 handles.
 - Agents: #164 medium — playtest Act 0 by hand in a dev world (runtime mixins, the full loose-stone-to-copper-pick path, sounds); done when each check passes or has a fix issue.
 - Agents: #165 medium — ledger rows and station data for the ~80 new Act 0 ids, drop part builder references in Core's gear data, the station-coverage test.
 - Agents: #168 medium — by-hand follow-ups (obsidian shard, chert, grid binding, charcoal heat, native copper and malachite nuggets in the ore table, roof shingles, hint ids).
@@ -189,6 +190,7 @@ the pack ships as a packwiz export (`cd pack && packwiz modrinth export`). Serve
 - #108 Boot-test leftovers: Broken Bad duplicate (Ian's call), Advanced Electricity manual download, broken recipes and loot tables
 - #5 Exile Core: first slice (stats, skills, room scanner)
 - #6 Exile Tinkers: first slice (bridge, spear, hammer, wings, rod; draft PR, needs a client check)
+- #209 One handle: in-game check of the tough handle merge; Ian to decide 2 handles for single-handle heavy tools
 - #141 Exile Tinkers: forging step; #142 Resonance pays enchanting and anvil costs; #143 Curios slot group and accessory affixes; #144 own tool and material art; #145 remove vanilla gear; #146 bridge sync hooks and game test
 - #65 Foundry stone breaker: wired from Exile Tinkers (cobalt-family heads); Frontier owner to check in a dev world
 - #7 The one ore data pack
@@ -260,6 +262,7 @@ the pack ships as a packwiz export (`cd pack && packwiz modrinth export`). Serve
 
 ## Decisions
 
+- Tough Handle merged into Tool Handle (Ian, 29 Nov 2026); heavy tools take 2 handles. One handle part in the pack: Tinkers' tools that took tough handles take tool handles in the same slots (cleaver, excavator, scythe: 2), every tough handle recipe and cast is off and it is hidden via the ledger (`mods/exile-tinkers/tools/gen_one_handle.py`, branch `claude/one-handle`). In-game check and whether single-handle heavy tools should take 2: #209.
 - 2026-11-29: Create Aeronautics, Sable and Create Cosmonautics are out of the manifest for now (Ian). Sable's physics step dominated the Server thread in the first-look client and made block break/place lag. Cleanup, titanium source and the vehicles route are #203. Feature order cycle in redwood_grove is #199.
 
 - 2026-11-29 (Ian): L_Ender's Cataclysm is out. Ian's "Cataclysm and Thorium" meant the Terraria Calamity and Thorium mods. The jar, Lionfish API (its only dependent), its 226 bosses.csv rows, the `exile-progression` cataclysm overrides, its c: tag entries (black steel as steel, ancient metal as bronze) and its furniture and food rows are gone. Chipped's obsidian bricks, polished obsidian and polished end stone are back in their bench groups. The Withering modifier now takes a wither skeleton skull. Rung 5 keeps Mowzie's; the boss-ladder rework adds our own Frontier bosses there. `tools/progression/generators/bosses/` still emits Cataclysm rows, so don't rerun it until that rework replaces it.

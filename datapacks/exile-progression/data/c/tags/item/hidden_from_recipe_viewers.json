@@ -25890,6 +25890,22 @@
       "required": false
     },
     {
+      "id": "tconstruct:tough_handle",
+      "required": false
+    },
+    {
+      "id": "tconstruct:tough_handle_cast",
+      "required": false
+    },
+    {
+      "id": "tconstruct:tough_handle_red_sand_cast",
+      "required": false
+    },
+    {
+      "id": "tconstruct:tough_handle_sand_cast",
+      "required": false
+    },
+    {
       "id": "tconstruct:vein_hammer",
       "required": false
     },
