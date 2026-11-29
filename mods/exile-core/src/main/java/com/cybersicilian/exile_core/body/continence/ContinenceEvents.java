@@ -121,6 +121,27 @@ public final class ContinenceEvents {
         return add;
     }
 
+    /** Goes into a toilet; returns the night soil it now holds. What doesn't fit spills out of the front. */
+    public static int goIntoToilet(ServerPlayer p, BlockPos pos, BlockState state) {
+        if (!state(p).meter.canGo(CFG)) {
+            p.displayClientMessage(Component.translatable("exile_core.continence.not_yet"), true);
+            return state.getValue(ToiletBlock.NIGHT_SOIL);
+        }
+        ServerLevel level = p.serverLevel();
+        int waste = state(p).meter.relieve(CFG);
+        int was = state.getValue(ToiletBlock.NIGHT_SOIL);
+        int now = Math.min(ToiletBlock.CAPACITY, was + waste);
+        level.setBlock(pos, state.setValue(ToiletBlock.NIGHT_SOIL, now), Block.UPDATE_ALL);
+        if (was + waste > now) {
+            Block.popResourceFromFace(level, pos, state.getValue(ToiletBlock.FACING), nightSoil(was + waste - now));
+        }
+        level.playSound(null, pos, SoundEvents.DECORATED_POT_INSERT, SoundSource.BLOCKS, 1.0f, 0.7f);
+        p.displayClientMessage(Component.translatable(was + waste > now
+                ? "exile_core.continence.toilet_overflow" : "exile_core.continence.relieved_toilet"), true);
+        update(p);
+        return now;
+    }
+
     /** Goes on open ground: the night soil lands at {@code at}. */
     public static void goOnGround(ServerPlayer p, BlockPos at) {
         int waste = state(p).meter.relieve(CFG);

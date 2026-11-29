@@ -1,4 +1,4 @@
-"""Night soil (item, 16x16) and Soiled (mob effect, 18x18), hand-placed pixel maps in vanilla's item style:
+"""Night soil and the unfired toilet (items, 16x16) and Soiled (mob effect, 18x18), hand-placed pixel maps in vanilla's item style:
 a dark outline, light from the top left, four to five shades per material. Run from the repo root."""
 from pathlib import Path
 from PIL import Image
@@ -9,6 +9,8 @@ OUT = Path("mods/exile-core/src/main/resources/assets/exile_core/textures")
 PALETTE = {
     "o": (38, 24, 14), "1": (64, 42, 24), "2": (86, 58, 33), "3": (108, 75, 43), "4": (131, 94, 56),
     "5": (152, 114, 70), "s": (176, 152, 92), "g": (148, 160, 96), "h": (118, 132, 74),
+    # raw clay, the unfired pottery greys (as unfired_crock)
+    "O": (44, 42, 41), "D": (71, 67, 63), "M": (138, 132, 123), "L": (176, 170, 159),
 }
 
 NIGHT_SOIL = [
@@ -52,6 +54,27 @@ SOILED = [
 ]
 
 
+# side view: tank at the back (left), bowl and seat to the right, a narrow foot
+UNFIRED_TOILET = [
+    "................",
+    "..OOOOO.........",
+    ".OLLLLLO........",
+    ".OOOOOOO........",
+    "..OLMMO.........",
+    "..OLMMO.........",
+    "..OLMMOOOOOOOOO.",
+    "..OLMMLLLLLLLLLO",
+    "..OLMMOOOOOOOOOO",
+    "..OLMMMMMMMMMMDO",
+    "...OLMMMMMMMMDO.",
+    "....OOMMMMMMDO..",
+    "......OLMMDO....",
+    "......OLMMDO....",
+    ".....OLMMMDDO...",
+    ".....OOOOOOOO...",
+]
+
+
 def draw(rows: list[str], path: Path) -> None:
     w, h = len(rows[0]), len(rows)
     assert all(len(r) == w for r in rows), path
@@ -67,3 +90,4 @@ def draw(rows: list[str], path: Path) -> None:
 if __name__ == "__main__":
     draw(NIGHT_SOIL, OUT / "item/night_soil.png")
     draw(SOILED, OUT / "mob_effect/soiled.png")
+    draw(UNFIRED_TOILET, OUT / "item/unfired_toilet.png")

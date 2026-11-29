@@ -15,7 +15,15 @@ import net.minecraft.world.effect.MobEffectCategory;
 import net.minecraft.world.entity.ai.attributes.AttributeModifier;
 import net.minecraft.world.entity.ai.attributes.Attributes;
 import net.minecraft.world.item.CreativeModeTabs;
+import net.minecraft.world.item.BlockItem;
+import net.minecraft.world.item.Item;
 import net.minecraft.world.level.block.Block;
+import net.minecraft.world.level.block.SoundType;
+import net.minecraft.world.level.block.state.BlockBehaviour;
+import net.minecraft.world.level.material.MapColor;
+import net.neoforged.neoforge.capabilities.Capabilities;
+import net.neoforged.neoforge.capabilities.RegisterCapabilitiesEvent;
+import net.neoforged.neoforge.items.wrapper.SidedInvWrapper;
 import net.neoforged.api.distmarker.Dist;
 import net.neoforged.bus.api.IEventBus;
 import net.neoforged.fml.loading.FMLEnvironment;
@@ -24,13 +32,14 @@ import net.neoforged.neoforge.common.NeoForge;
 import net.neoforged.neoforge.event.BuildCreativeModeTabContentsEvent;
 import net.neoforged.neoforge.event.RegisterCommandsEvent;
 import net.neoforged.neoforge.network.event.RegisterPayloadHandlersEvent;
+import net.neoforged.neoforge.registries.DeferredBlock;
 import net.neoforged.neoforge.registries.DeferredHolder;
 import net.neoforged.neoforge.registries.DeferredItem;
 import net.neoforged.neoforge.registries.DeferredRegister;
 import net.neoforged.neoforge.registries.NeoForgeRegistries;
 
 /**
- * Continence, after Abiotic Factor's (part of the body system): the meter, night soil, the Soiled effect, the HUD bar
+ * Continence, after Abiotic Factor's (part of the body system): the meter, night soil, the toilet, the Soiled effect, the HUD bar
  * and {@code /exilecontinence <fill>} for testing. Night soil closes the loop into farming: bone meal on crops, compost
  * in a composter, and the soil's nitrogen once N-P-K lands. {@link #init} is the one line ExileCore calls.
  */
@@ -38,6 +47,7 @@ public final class ExileContinence {
     static final DeferredRegister<AttachmentType<?>> ATTACHMENTS =
             DeferredRegister.create(NeoForgeRegistries.ATTACHMENT_TYPES, ExileCore.MODID);
     static final DeferredRegister.Items ITEMS = DeferredRegister.createItems(ExileCore.MODID);
+    static final DeferredRegister.Blocks BLOCKS = DeferredRegister.createBlocks(ExileCore.MODID);
     static final DeferredRegister<MobEffect> EFFECTS = DeferredRegister.create(Registries.MOB_EFFECT, ExileCore.MODID);
 
     public static final Supplier<AttachmentType<ContinenceState>> STATE =
@@ -45,6 +55,14 @@ public final class ExileContinence {
 
     public static final DeferredItem<NightSoilItem> NIGHT_SOIL =
             ITEMS.registerItem("night_soil", NightSoilItem::new);
+
+    /** Fired clay, like the crock: formed on the clay table as {@link #UNFIRED_TOILET}, fired in the pit kiln. */
+    public static final DeferredBlock<ToiletBlock> TOILET = BLOCKS.registerBlock("toilet", ToiletBlock::new,
+            BlockBehaviour.Properties.of().mapColor(MapColor.TERRACOTTA_WHITE).strength(0.8f)
+                    .sound(SoundType.DECORATED_POT).noOcclusion());
+    public static final DeferredItem<BlockItem> TOILET_ITEM = ITEMS.registerSimpleBlockItem(TOILET);
+    public static final DeferredItem<Item> UNFIRED_TOILET =
+            ITEMS.registerSimpleItem("unfired_toilet", new Item.Properties().stacksTo(16));
 
     /** Ground you can go on when there is no composter: dirt, sand and farmland by default. */
     public static final TagKey<Block> GROUND =
@@ -66,11 +84,20 @@ public final class ExileContinence {
     public static void init(IEventBus modBus) {
         ATTACHMENTS.register(modBus);
         ITEMS.register(modBus);
+        BLOCKS.register(modBus);
         EFFECTS.register(modBus);
+        // pipes, funnels and hoppers take night soil out of the bottom (hoppers also through WorldlyContainerHolder)
+        modBus.addListener((RegisterCapabilitiesEvent e) -> e.registerBlock(Capabilities.ItemHandler.BLOCK,
+                (level, pos, state, be, side) -> side == null ? null
+                        : new SidedInvWrapper(TOILET.get().getContainer(state, level, pos), side), TOILET.get()));
         modBus.addListener((RegisterPayloadHandlersEvent e) -> e.registrar("1").playToClient(ContinenceSync.TYPE,
                 ContinenceSync.CODEC, (msg, ctx) -> ctx.enqueueWork(() -> ContinenceSync.clientFill = msg.fill())));
         modBus.addListener((BuildCreativeModeTabContentsEvent e) -> {
-            if (e.getTabKey() == CreativeModeTabs.INGREDIENTS) e.accept(NIGHT_SOIL.get());
+            if (e.getTabKey() == CreativeModeTabs.INGREDIENTS) {
+                e.accept(NIGHT_SOIL.get());
+                e.accept(UNFIRED_TOILET.get());
+            }
+            if (e.getTabKey() == CreativeModeTabs.FUNCTIONAL_BLOCKS) e.accept(TOILET_ITEM.get());
         });
         NeoForge.EVENT_BUS.register(new ContinenceEvents());
         NeoForge.EVENT_BUS.addListener((RegisterCommandsEvent e) -> e.getDispatcher().register(

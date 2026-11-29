@@ -105,4 +105,38 @@ public final class ContinenceGameTest {
         }
         helper.succeed();
     }
+
+    /** A toilet holds two full goes, spills the third, gives its night soil out of the bottom, and is fired in the kiln. */
+    @GameTest(template = "empty")
+    public static void aToiletHoldsNightSoilForAHopper(GameTestHelper helper) {
+        BlockPos rel = SPOT.south(2);
+        helper.setBlock(rel, ExileContinence.TOILET.get().defaultBlockState());
+        BlockPos at = helper.absolutePos(rel);
+        ServerPlayer p = goer(helper, 1.0);
+        ContinenceEvents.goIntoToilet(p, at, helper.getLevel().getBlockState(at));
+        helper.assertBlockProperty(rel, ToiletBlock.NIGHT_SOIL, 4);
+        ContinenceEvents.state(p).set(1.0);
+        ContinenceEvents.goIntoToilet(p, at, helper.getLevel().getBlockState(at));
+        ContinenceEvents.state(p).set(1.0);
+        ContinenceEvents.goIntoToilet(p, at, helper.getLevel().getBlockState(at));
+        helper.assertBlockProperty(rel, ToiletBlock.NIGHT_SOIL, ToiletBlock.CAPACITY);
+        int spilled = nightSoilNear(helper, rel);
+        if (spilled != 4) {
+            helper.fail("A full toilet should spill the third go's 4 night soil, spilled " + spilled);
+            return;
+        }
+        var outlet = ExileContinence.TOILET.get().getContainer(helper.getLevel().getBlockState(at), helper.getLevel(), at);
+        ItemStack taken = outlet.removeItem(0, 1);
+        outlet.setChanged();
+        if (!taken.is(ExileContinence.NIGHT_SOIL.get()) || taken.getCount() != 1) {
+            helper.fail("The outlet gave " + taken);
+            return;
+        }
+        helper.assertBlockProperty(rel, ToiletBlock.NIGHT_SOIL, ToiletBlock.CAPACITY - 1);
+        if (com.cybersicilian.exile_core.pottery.PotteryTables.firing(new ItemStack(ExileContinence.UNFIRED_TOILET.get())) == null) {
+            helper.fail("No pit kiln firing for the unfired toilet");
+            return;
+        }
+        helper.succeed();
+    }
 }
