@@ -256,3 +256,5 @@ redrawn by `tools/textures/mystical_agriculture.py` (contact sheets in `docs/med
    in the generator (#360).
 2. Grist farmland keeps MA's code tint (it reuses vanilla farmland and dirt with a tint per grade); a texture override
    can't change the tint.
+3. Air, earth, water and fire grist, their compounds and MA's templates are grey textures that MA tints in code with
+   its own saturated colours; calming them needs an item and block colour override in Exile Core (checked in #361).
