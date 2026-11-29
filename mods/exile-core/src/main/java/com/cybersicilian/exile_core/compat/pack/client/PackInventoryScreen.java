@@ -28,7 +28,7 @@ import net.p3pp3rf1y.sophisticatedcore.client.gui.utils.GuiHelper;
  * storage and your rows for the body: armour, the player and your own 3x3 grid, laid out as in Exile's inventory. The
  * accessory column stands left of the upgrade column. What you don't have yet is blocked out ({@link BlockedSlot}) and
  * says how it opens when you point at it, as in Exile's own inventory, and the inventory's controls are the same
- * ({@link InventoryControls}: sort right of your rows, below the settings tabs; empty the grid; the work line).
+ * ({@link InventoryControls}: sort right of your rows, below the settings tabs; empty the grid; the work on the result).
  *
  * <p>Sophisticated works out how many storage rows fit from the window's height; {@code StorageScreenBandMixin} takes
  * the band off that height first, so the screen still fits.
@@ -51,7 +51,7 @@ public final class PackInventoryScreen extends BackpackScreen {
         addRenderableWidget(InventoryControls.sort(leftPos + imageWidth + 2, topPos + imageHeight - 83));
         PackInventoryMenu m = pack();
         addRenderableWidget(InventoryControls.clearGrid(leftPos + CRAFT_X + HandGrid.SIZE * SLOT - KitButton.SIZE - 1,
-                topPos + bandY() + HandGrid.SIZE * SLOT + 1, m, m::handCells));
+                topPos + bandY() + HandGrid.SIZE * SLOT + 1, m, m));
     }
 
     /** Called from the super constructor too, so never through a field. */
@@ -111,8 +111,21 @@ public final class PackInventoryScreen extends BackpackScreen {
         InventoryScreen.renderEntityInInventoryFollowsMouse(g, x + 26, y + band - 1, x + 75, y + band + 4 * SLOT - 1, 30,
                 0.0625F, mouseX, mouseY, minecraft.player);
         blocked((bx, by, why) -> BlockedSlot.draw(g, x + bx, y + by));
-        InventoryControls.craftLine(g, x + CRAFT_X + HandGrid.SIZE * SLOT + 1, y + band + SLOT + 16,
-                pack().getExtraSlots().get(0).hasItem(), pack().craftProgress());
+        InventoryControls.workArrow(g, x + CRAFT_X + HandGrid.SIZE * SLOT + 1, y + band + SLOT + 2, pack());
+    }
+
+    @Override
+    protected void renderSlot(GuiGraphics g, Slot slot) {
+        super.renderSlot(g, slot);
+        InventoryControls.workVeil(g, slot, pack());
+    }
+
+    @Override
+    protected void renderTooltip(GuiGraphics g, int mouseX, int mouseY) {
+        List<Component> working = hoveredSlot == null ? null : InventoryControls.workTooltip(hoveredSlot, menu.getCarried(), pack(),
+                getTooltipFromContainerItem(hoveredSlot.getItem()));
+        if (working != null) g.renderComponentTooltip(font, working, mouseX, mouseY);
+        else super.renderTooltip(g, mouseX, mouseY);
     }
 
     /** What's blocked now, and why: grid cells past your ring, your locked rows, the closed accessory places. */

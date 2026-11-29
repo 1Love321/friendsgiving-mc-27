@@ -65,6 +65,22 @@ public final class HandGrid {
 
     public boolean ready() { return worked.get() >= needed.get(); }
 
+    /** Ticks the current result still needs, and needs in all (both 0 with nothing to make). */
+    public int ticksLeft() { return Math.max(0, needed.get() - worked.get()); }
+
+    public int ticksNeeded() { return needed.get(); }
+
+    /** A menu that hosts your own grid, for the screens' controls and work indicators. */
+    public interface Host {
+        HandGrid handGrid();
+
+        /** The grid's result slot. */
+        Slot handResult();
+
+        /** The grid's nine cells, top-left first. */
+        List<Slot> handCells();
+    }
+
     /** Each server tick: the ring from the perks taken, and a tick more of work on the result. */
     public void tick() {
         if (!(player instanceof ServerPlayer sp)) return;

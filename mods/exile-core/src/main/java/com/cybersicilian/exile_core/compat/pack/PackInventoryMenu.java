@@ -26,7 +26,7 @@ import net.p3pp3rf1y.sophisticatedbackpacks.common.gui.BackpackContext;
  * which would reset them after the super constructor) and handed back on every rebuild. Extra slots carry no
  * position: {@code PackInventoryScreen} places them, since where the band sits depends on the storage rows shown.
  */
-public final class PackInventoryMenu extends BackpackContainer {
+public final class PackInventoryMenu extends BackpackContainer implements HandGrid.Host {
     /** The worn pack's context: the Curios back slot, opened as the inventory (not "from the inventory"). */
     public static BackpackContext worn() {
         return new BackpackContext.Item(PackHosting.CURIOS_HANDLER, PackHosting.BACK, 0);
@@ -115,10 +115,13 @@ public final class PackInventoryMenu extends BackpackContainer {
 
     public int handRing() { return grid.ringNow(); }
 
-    /** How far your own grid's work on its result is, 0 to 1. */
-    public float craftProgress() { return grid.progress(); }
+    @Override
+    public HandGrid handGrid() { return grid; }
 
-    /** Your own grid's nine cells, top-left first. */
+    @Override
+    public Slot handResult() { return result; }
+
+    @Override
     public List<Slot> handCells() { return body.subList(CELLS, ARMOUR); }
 
     @Override

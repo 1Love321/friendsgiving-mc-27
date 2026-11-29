@@ -14,6 +14,7 @@ from pathlib import Path
 
 from PIL import Image
 
+import kit_controls as kit
 from kit_textures import CACHE, CLIENT_JAR, OUTLINE
 from mcfont import Font
 
@@ -27,7 +28,8 @@ W, H = 176, 114 + ROWS * SLOT + BAND                 # StorageScreenBase: 114 + 
 BAND_Y = H - 96 - BAND + 5                           # PackInventoryScreen.bandY()
 COLUMN_X, COLUMN_Y = -21 - 26, 8                     # InventoryLayout.columnX(0) + COLUMN_SHIFT
 COLUMN = [("back", True)] + [("curio", True)] * 3 + [("curio", False)] * 3
-LEFT = 60                                            # room for the two columns
+LEFT = 64                                            # room for the two columns and the eyes
+EYE_LEFT = 7 + 9                                     # CuriosCompat.EYE_LEFT
 
 
 def rgba(c):
@@ -44,7 +46,7 @@ def main(out):
     controls = Image.open(SOPH / "gui_controls.png").convert("RGBA")
     blocked = Image.open(ASSETS / "exile_core/textures/gui/sprites/inventory/blocked.png").convert("RGBA")
     vanilla = Image.open(ASSETS / "minecraft/textures/gui/container/inventory.png").convert("RGBA")
-    im = Image.new("RGBA", (LEFT + W, H), (0, 0, 0, 0))
+    im = Image.new("RGBA", (LEFT + W + kit.SIZE + 3, H), (0, 0, 0, 0))
 
     # The accessory column and the upgrade column, under the panel's edge.
     col_h = len(COLUMN) * SLOT + 8
@@ -102,6 +104,21 @@ def main(out):
     for row in range(3 - OWN_OPEN):
         for c in range(9):
             im.alpha_composite(blocked, (LEFT + 8 + c * SLOT - 1, own_y + row * SLOT - 1))
+
+    # Two planks being worked into sticks in your own grid; the controls (kit_controls.py).
+    with zipfile.ZipFile(CLIENT_JAR) as z:
+        planks = Image.open(io.BytesIO(z.read("assets/minecraft/textures/block/oak_planks.png"))).convert("RGBA")
+        stick = Image.open(io.BytesIO(z.read("assets/minecraft/textures/item/stick.png"))).convert("RGBA")
+    for r in range(2):
+        im.alpha_composite(planks, (LEFT + 80, BAND_Y + r * SLOT))
+    im.alpha_composite(stick, (LEFT + 152, BAND_Y + SLOT))
+    kit.work_arrow(im, LEFT + 135, BAND_Y + SLOT + 2, 0.3)
+    kit.veil(im, LEFT + 152, BAND_Y + SLOT)
+    kit.stud(im, LEFT + W + 2, H - 83, "sort")
+    kit.stud(im, LEFT + 80 + 3 * SLOT - kit.SIZE - 1, BAND_Y + 3 * SLOT + 1, "empty_grid")
+    for n, (kind, open_) in enumerate(COLUMN):
+        if open_:
+            kit.stud(im, LEFT + COLUMN_X - EYE_LEFT, COLUMN_Y + n * SLOT + 4, "eye_shut" if n == 2 else "eye", kit.SMALL)
 
     font = Font(CLIENT_JAR)
     ink = (0x3A, 0x2A, 0x1C, 255)
