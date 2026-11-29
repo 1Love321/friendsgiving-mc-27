@@ -10,9 +10,7 @@ import com.cybersicilian.exile_frontier.foundry.FoundrySpawns;
 import com.cybersicilian.exile_frontier.foundry.FoundryStone;
 import com.cybersicilian.exile_frontier.foundry.FoundryWorld;
 import com.cybersicilian.exile_frontier.registry.FrontierRegistries;
-import com.cybersicilian.exile_frontier.resident.ArrivalScheduler;
-import com.cybersicilian.exile_frontier.resident.ResidentDefinitions;
-import com.cybersicilian.exile_frontier.resident.ResidentEntity;
+import com.cybersicilian.exile_commons.world.TownspersonEntity;
 import com.cybersicilian.exile_frontier.world.NetherPortalLockout;
 import com.mojang.logging.LogUtils;
 import net.minecraft.resources.ResourceLocation;
@@ -41,7 +39,9 @@ public final class ExileFrontier {
         modBus.addListener(this::commonSetup);
 
         NeoForge.EVENT_BUS.addListener(this::reloadListeners);
-        NeoForge.EVENT_BUS.register(ArrivalScheduler.class);
+        TownspersonEntity.setBoundInteraction(com.cybersicilian.exile_frontier.foundry.BoundCaptives::interact);
+        com.cybersicilian.exile_commons.world.DailyTick.setArrivalFlagPredicate(
+                (level, flag) -> com.cybersicilian.exile_frontier.foundry.FoundryData.get(level.getServer()).hasFlag(flag));
         NeoForge.EVENT_BUS.register(NetherPortalLockout.class);
         NeoForge.EVENT_BUS.register(FoundryWorld.class);
         NeoForge.EVENT_BUS.register(FoundrySpawns.class);
@@ -55,7 +55,6 @@ public final class ExileFrontier {
     }
 
     private void attributes(EntityAttributeCreationEvent event) {
-        event.put(FrontierRegistries.RESIDENT.get(), ResidentEntity.createAttributes().build());
         event.put(FrontierRegistries.TOLLING_RING.get(), TollingRingEntity.createAttributes().build());
         event.put(FrontierRegistries.TOLLING_BELL.get(), TollingBellEntity.createAttributes().build());
         event.put(FrontierRegistries.FOUNDRY_KEEPER.get(), FoundryKeeperEntity.createAttributes().build());
@@ -71,7 +70,6 @@ public final class ExileFrontier {
     }
 
     private void reloadListeners(AddReloadListenerEvent event) {
-        event.addListener(new ResidentDefinitions());
         event.addListener(new FoundrySpawnTable());
     }
 }
