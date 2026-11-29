@@ -1,6 +1,6 @@
 # The Echoes of the fallen stars
 
-**Rung / act / level band:** rung 11, Afterlight (optional, after the Hollow Star), Act 11 the Dark Realm, monster
+**Rung / act / level band:** rung 11, Afterlight (optional, after the Hollow Star), Act 10 (the final act) in the Dark Realm, monster
 level 100 (band 95-100). **Fight:** three separate fights, any order, each 5-6 minutes (target 5.5 for four on-band
 players), 3 phases each (100-50%, 50-25%, 25-0%), as the Reach bosses before them; Dissonant changes the third.
 **Status:** new (issue #182).
@@ -71,7 +71,7 @@ fork rule). One Echo fight at a time per shard.
 ## Model
 
 All three are boxes only, Box UV, 1/16 texel, no scaled parts, typed `HierarchicalModel` classes with vanilla
-`AnimationDefinition`s through `Keys`. Palette from Act 11: void-black shell (the Hollow Star's Nullium, cracked and
+`AnimationDefinition`s through `Keys`. Palette from the Dark Realm: void-black shell (the Hollow Star's Nullium, cracked and
 clinging), with each star's own light. Every core glows Resonance blue-white, because they are stars; the second
 colour tells them apart. Dissonant parts take the Dissonance's ink-violet.
 
@@ -529,7 +529,7 @@ and the Hall has sixteen figures.
 2. **Order and gate.** The plan lets the three be fought in any order, and the twelfth pod opens when the Hollow Star
    falls, as the roster says. Should the Archon's pod instead need all three Echo Cores set into the Wake Hall floor,
    so "three Echoes, then the Archon" is a gate and not only a suggestion?
-3. **Act 11's material.** Rule 9 asks for a Tinkers material, but the progression map gives Act 11 no materials and
+3. **Afterlight's material.** Rule 9 asks for a Tinkers material, but the progression map gives the Dark Realm no materials and
    makes the Starforge transfer its gear verb. The plan drops **Echo glass** as the Starforge's fuel instead. The
    other options: a real material (afterglass, binding and armor, whose one role would be holding a blow as the
    Afterimage modifier does), or nothing beyond the cores, trophy, gems and coins.

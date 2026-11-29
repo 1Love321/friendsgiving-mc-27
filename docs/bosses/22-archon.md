@@ -86,7 +86,7 @@ The wings are thin glass and drawn see-through, so they take no hits. In phase 3
 his dimensions change to 1.0 × 2.75 (16 × 44 px) with the model. The Long Fork's sweep is a damage volume whose radius
 is the tines' tip at 5 blocks, timed from the same pose track the client plays (see Build plan).
 
-**Texture:** 128×128 Box UV plus a 128×128 glow sheet. **Palette** (the order at its end, against Act 11's void black):
+**Texture:** 128×128 Box UV plus a 128×128 glow sheet. **Palette** (the order at its end, against the Dark Realm's void black):
 coat oil-black #1B1D24, lining deep-space violet #2C2440, brass fittings #B8923F, pod enamel #E6E4DC, chrome #A9B2BC,
 rime #DCEBF5. **Glow:** the visor, the fifteen lamps, the chest digit and the tines, all in Resonance blue-white
 #CFE3FF. Not multipart: he is humanoid, and one box hierarchy with one hitbox per phase matches what is drawn.

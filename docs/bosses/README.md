@@ -227,7 +227,7 @@ merge when the second is built), SplitPool (Matriarch), Toll (Ring, plus the Cho
 **21 Echoes**
 - Fight size: 3 phases, 5 to 6 minutes each (plan, after review), or the Reach bosses' 6 to 8 minutes.
 - Gate: any order, with the pod opening on the Hollow Star (roster), or the Archon needs all three Echo Cores.
-- Act 11 material: Echo glass as Starforge fuel (plan), afterglass (holding a blow), or nothing.
+- Afterlight material: Echo glass as Starforge fuel (plan), afterglass (holding a blow), or nothing.
 
 **22 Archon**
 - Summon: the hatch opens on the Hollow Star with the Echoes optional (roster; plan), or the three Echo Cores set in the pod's panel (changes the roster's gate).

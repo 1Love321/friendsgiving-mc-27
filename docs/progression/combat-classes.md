@@ -58,7 +58,7 @@ Key: ✓ built, ◇ designed elsewhere (named source), ✚ new in this pass.
 | 8 Ender Dragon | ✚ **Displace** (Enderite trait), on a lunge | ✚ **Displace** on an arrow | ◇ Void staff, Codex | trophy ✚ **Perch crystal** (sentry) |
 | 9 Second wave | trophy ✚ **Abbot's bore**. Sentinel: trophy ✚ **Loomed pavise** | trophy ✚ **Walker's breech** | ◇ mana implants (magic-by-act 8) | ◇ Starling |
 | 10 The four Reaches | ◇ Tensium (a stored strike). Sentinel: trophy ✚ **Escapement plate** | ◇ Fulgurium (energy weapons); trophy ✚ **Tyrant's coil** | ◇ Reach foci, Hollow seal. Healer: trophy ✚ **Choir prism** | trophy ✚ **Wyrm core** |
-| 11 Dark Realm, Afterlight | ✚ **Starforge transfer** (all four, below) | same | trophy ✚ **Echo focus** (the Echoes) | same |
+| 10 Dark Realm, Afterlight | ✚ **Starforge transfer** (all four, below) | same | trophy ✚ **Echo focus** (the Echoes) | same |
 
 Magic gets the fewest trophies because it already gets a new focus at nearly every act from crafting.
 
@@ -129,7 +129,7 @@ its own verb:
 Sentry acts (Summoning 70 still needed to place one): Spark post 3 (electricity), Frost spire 4 (the first grown
 ice crystal), Grave bell 5 (blood), Storm coil 7 (Oritech power).
 
-### Act 11: the Starforge transfer
+### After the Hollow Star (Act 10, Afterlight): the Starforge transfer
 
 The Archon's Starforge is the top Tinkers tier. Its verb: lift one trophy part's modifier onto any tool of another
 archetype, once per tool. A Sentinel can carry the Gale limb's gust on a shield, or a Bard the Slag maw's slag on a
