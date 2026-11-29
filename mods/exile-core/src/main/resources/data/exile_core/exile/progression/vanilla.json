@@ -1231,10 +1231,10 @@
     {
       "id": "minecraft:brick",
       "act": 0,
-      "change": "keep",
+      "change": "recipe",
       "skill": "construction",
       "level": 1,
-      "station": "minecraft:furnace"
+      "station": "exile_core:pit_kiln"
     },
     {
       "id": "minecraft:brick_slab",
@@ -2291,10 +2291,7 @@
     {
       "id": "minecraft:crafting_table",
       "act": 0,
-      "change": "hook",
-      "skill": "construction",
-      "level": 1,
-      "station": "exile:workbench"
+      "change": "cut"
     },
     {
       "id": "minecraft:creeper_banner_pattern",
@@ -8994,10 +8991,10 @@
     {
       "id": "minecraft:terracotta",
       "act": 0,
-      "change": "keep",
+      "change": "recipe",
       "skill": "construction",
       "level": 1,
-      "station": "exile:masonry_table"
+      "station": "exile_core:pit_kiln"
     },
     {
       "id": "minecraft:tinted_glass",

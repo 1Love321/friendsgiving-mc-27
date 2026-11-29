@@ -14,7 +14,8 @@
     "storage.ChestItemsOnlyMixin",
     "storage.BarrelItemsOnlyMixin",
     "storage.ShulkerBoxItemsOnlyMixin",
-    "CraftingMenuStationMixin"
+    "CraftingMenuStationMixin",
+    "MerchantPurseMixin"
   ],
   "injectors": {
     "defaultRequire": 1

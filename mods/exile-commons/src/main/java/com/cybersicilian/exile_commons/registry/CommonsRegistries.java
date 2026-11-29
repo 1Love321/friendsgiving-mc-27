@@ -64,6 +64,12 @@ public final class CommonsRegistries {
     public static final DeferredItem<CoinItem> PLATINUM_COIN = ITEMS.register("platinum_coin",
             () -> new CoinItem(Coins.Kind.PLATINUM, new Item.Properties().stacksTo(100).rarity(Rarity.RARE)));
 
+    // Coin piles: a coin set down on a block (Create Deco's coin stacks, merged into the pack's four coins).
+    public static final DeferredBlock<com.cybersicilian.exile_commons.world.CoinPileBlock> COPPER_COIN_PILE = pile("copper", Coins.Kind.COPPER, MapColor.COLOR_ORANGE);
+    public static final DeferredBlock<com.cybersicilian.exile_commons.world.CoinPileBlock> SILVER_COIN_PILE = pile("silver", Coins.Kind.SILVER, MapColor.METAL);
+    public static final DeferredBlock<com.cybersicilian.exile_commons.world.CoinPileBlock> GOLD_COIN_PILE = pile("gold", Coins.Kind.GOLD, MapColor.GOLD);
+    public static final DeferredBlock<com.cybersicilian.exile_commons.world.CoinPileBlock> PLATINUM_COIN_PILE = pile("platinum", Coins.Kind.PLATINUM, MapColor.DIAMOND);
+
     public static final DeferredItem<OutpostDeedItem> OUTPOST_DEED = ITEMS.register("outpost_deed",
             () -> new OutpostDeedItem(new Item.Properties().stacksTo(1).rarity(Rarity.UNCOMMON)));
 
@@ -79,6 +85,21 @@ public final class CommonsRegistries {
 
     public static void capabilities(RegisterCapabilitiesEvent event) {
         event.registerBlockEntity(Capabilities.ItemHandler.BLOCK, TRADE_POST_ENTITY.get(), (post, side) -> post.items());
+    }
+
+    private static DeferredBlock<com.cybersicilian.exile_commons.world.CoinPileBlock> pile(String metal, Coins.Kind kind, MapColor color) {
+        return BLOCKS.registerBlock(metal + "_coin_pile", p -> new com.cybersicilian.exile_commons.world.CoinPileBlock(kind, p),
+                BlockBehaviour.Properties.of().mapColor(color).strength(0.3f).sound(SoundType.CHAIN).noOcclusion()
+                        .pushReaction(net.minecraft.world.level.material.PushReaction.DESTROY));
+    }
+
+    public static com.cybersicilian.exile_commons.world.CoinPileBlock pile(Coins.Kind kind) {
+        return switch (kind) {
+            case COPPER -> COPPER_COIN_PILE.get();
+            case SILVER -> SILVER_COIN_PILE.get();
+            case GOLD -> GOLD_COIN_PILE.get();
+            case PLATINUM -> PLATINUM_COIN_PILE.get();
+        };
     }
 
     public static CoinItem coin(Coins.Kind kind) {

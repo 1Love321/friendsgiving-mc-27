@@ -5074,6 +5074,10 @@
       "required": false
     },
     {
+      "id": "create:crafting_blueprint",
+      "required": false
+    },
+    {
       "id": "create:creative_blaze_cake",
       "required": false
     },
@@ -19595,6 +19599,10 @@
     },
     {
       "id": "minecraft:cow_spawn_egg",
+      "required": false
+    },
+    {
+      "id": "minecraft:crafting_table",
       "required": false
     },
     {

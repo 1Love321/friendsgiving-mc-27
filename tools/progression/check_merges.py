@@ -26,6 +26,8 @@ def main(argv):
         t = tgt.group(0)
         if t.startswith("#"):
             continue
+        if t not in allids and t.split(":")[0].startswith("exile_"):
+            continue  # the pack's own mods aren't in the jar index
         if t not in allids:
             print(f"missing  {i} -> {t} ({r['_family']})"); bad += 1
             continue

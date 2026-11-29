@@ -1,0 +1,7 @@
+{
+  "replace": false,
+  "values": [
+    {"id": "exile_commons:silver_coin", "required": false},
+    {"id": "#c:coins/silver", "required": false}
+  ]
+}

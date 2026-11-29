@@ -132,7 +132,7 @@ public final class CraftingStumpBlockEntity extends BlockEntity {
             return;
         }
         StationAssignments.Cost cost = StationAssignments.INSTANCE.station(StationAssignments.STUMP).cellCost(ring);
-        if (cost != null && !player.getAbilities().instabuild && !pay(player.getInventory(), cost)) {
+        if (cost != null && !player.getAbilities().instabuild && !pay(player, cost)) {
             player.displayClientMessage(Component.translatable("exile_core.crafting.cell_cost", cost.count(), coinName(cost)), true);
             return;
         }
@@ -157,6 +157,12 @@ public final class CraftingStumpBlockEntity extends BlockEntity {
     private static Component coinName(StationAssignments.Cost cost) {
         return Component.translatable("tag.item." + cost.tag().location().getNamespace() + "."
                 + cost.tag().location().getPath().replace('/', '.'));
+    }
+
+    private static boolean pay(ServerPlayer player, StationAssignments.Cost cost) {
+        long each = com.cybersicilian.exile_core.purse.Purse.value(cost.tag());
+        if (each > 0) return com.cybersicilian.exile_core.purse.Purse.pay(player, each * cost.count());
+        return pay(player.getInventory(), cost);
     }
 
     private static boolean pay(Inventory inv, StationAssignments.Cost cost) {
