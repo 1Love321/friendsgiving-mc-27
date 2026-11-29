@@ -319,7 +319,7 @@
     "kind": "monster",
     "job": "proposed",
     "lore": "The desert's dead do not burn. They walk under the noon sun and leave you hungry.",
-    "behaviour": "A zombie that does not burn in sunlight; its hit causes Hunger, and one that drowns becomes a zombie. Drops rotten flesh, and rarely iron, carrots or potatoes."
+    "behaviour": "A zombie that does not burn in sunlight; its hit causes Hunger, and one that drowns becomes a zombie. Drops rotten flesh, and rarely copper (not iron), carrots or potatoes."
   },
   "minecraft:guardian": {
     "kind": "monster",

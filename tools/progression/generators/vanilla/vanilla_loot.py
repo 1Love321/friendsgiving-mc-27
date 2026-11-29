@@ -54,6 +54,11 @@ for k in V:
     p = k.split(":", 1)[1]
     if p.startswith("entities/"):
         ACT[p] = MOB_ACT[p.split("/")[1]]
+# Loot that follows a mob's family rather than its own act: the husk (act 3, deserts) drops as the zombie it is, copper
+# for iron, so the zombie family drops the same wherever it walks (#438).
+LOOT_FAMILY = {"entities/husk": "entities/zombie"}
+for p, family in LOOT_FAMILY.items():
+    ACT[p] = ACT[family]
 
 GEAR_RE = re.compile(r"minecraft:(.*_(sword|pickaxe|axe|shovel|hoe|helmet|chestplate|leggings|boots)|bow|crossbow|"
                      r"shield|trident|mace|elytra|fishing_rod|shears|flint_and_steel)$")

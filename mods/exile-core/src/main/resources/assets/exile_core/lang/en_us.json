@@ -1154,7 +1154,7 @@
   "exile_core.bestiary.minecraft.ravager.lore": "The raiders ride this beast, feed it and point it at your walls. Leaves and crops go down in front of it.",
   "exile_core.bestiary.minecraft.ravager.behaviour": "Comes with raids, sometimes with a rider; it rams and bites, roars to throw back everything near after a shield stuns it, and tramples crops and leaves. Drops a saddle.",
   "exile_core.bestiary.minecraft.husk.lore": "The desert's dead do not burn. They walk under the noon sun and leave you hungry.",
-  "exile_core.bestiary.minecraft.husk.behaviour": "A zombie that does not burn in sunlight; its hit causes Hunger, and one that drowns becomes a zombie. Drops rotten flesh, and rarely iron, carrots or potatoes.",
+  "exile_core.bestiary.minecraft.husk.behaviour": "A zombie that does not burn in sunlight; its hit causes Hunger, and one that drowns becomes a zombie. Drops rotten flesh, and rarely copper (not iron), carrots or potatoes.",
   "exile_core.bestiary.minecraft.guardian.lore": "Guardians circle the ocean monuments and burn intruders with a slow beam. Their spines bite back.",
   "exile_core.bestiary.minecraft.guardian.behaviour": "Charges a beam that cannot miss once it locks on, and its raised spikes hurt whoever strikes it; out of water it flops helplessly. Drops prismarine shards and crystals, and sometimes a fish.",
   "exile_core.bestiary.minecraft.bogged.lore": "The swamp's skeletons grow moss and mushrooms and poison their arrows. Shear them before they shoot.",

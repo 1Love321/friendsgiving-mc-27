@@ -775,7 +775,7 @@ minecraft,dimension:minecraft:overworld,The Overworld,dimension,0,The start; act
 minecraft,dimension:minecraft:the_nether,The Nether,dimension,4,Only through the Descent under the Sunken Foundry,,,,hook,core-hook,the Descent (Frontier),Portal lockout is done in Frontier; the rework is #41 (bosses family's row too)
 minecraft,dimension:minecraft:the_end,The End,dimension,8,After the Wither; Hardmode,,,,hook,core-hook,Frontier's gate on the End portal,
 minecraft,loot:minecraft:chests/*,Structure chests,loot,0,"Act of where each is found; gear becomes Tinkers casts, emeralds coins, diamonds and gold the act's material; coin pools added",,,,loot,datapack,,
-minecraft,loot:minecraft:entities/*,Mob drops,loot,0,"Zombie iron becomes copper, witch glowstone goes, emeralds become coins; coins for player kills come from Commons' CoinDrops",,,,loot,datapack,,
+minecraft,loot:minecraft:entities/*,Mob drops,loot,0,"Zombie and husk iron becomes copper, witch glowstone goes, emeralds become coins; coins for player kills come from Commons' CoinDrops",,,,loot,datapack,,
 minecraft,loot:minecraft:gameplay/*,Gameplay loot,loot,0,"Fishing, bartering and hero gifts lose gear, enchanted books and brewed potions",,,,loot,datapack,,
 minecraft,loot:minecraft:archaeology/*,Archaeology,loot,0,"Emeralds become coins; diamonds become lapis (deserts, act 3); hoes and axes become casts",,,,loot,datapack,,
 minecraft,loot:minecraft:equipment/*,Trial chamber equipment,loot,0,Emptied: no vanilla armor or weapons; the gear family's bridge equips Tinkers builds,,,,loot,datapack,,
