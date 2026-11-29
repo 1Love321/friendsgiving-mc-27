@@ -75,7 +75,7 @@ public final class DescentDropGameTest {
     }
 
     /** With Immersive Portals: the gate opens the floor, a portal covers it, and a pig walked in is carried away. */
-    @GameTest(template = "empty", timeoutTicks = 100)
+    @GameTest(template = "empty", timeoutTicks = 300)
     public static void floorDropsIntoTheNether(GameTestHelper helper) {
         if (SeeThroughPortals.get().isEmpty()) {
             ExileFrontier.LOG.info("floorDropsIntoTheNether: no Immersive Portals in this run, nothing to check");
@@ -105,9 +105,17 @@ public final class DescentDropGameTest {
         Pig pig = EntityType.PIG.create(overworld);
         pig.moveTo(gate.getX() + 0.5, gate.getY() + 1.5, gate.getZ() + 0.5);
         overworld.addFreshEntity(pig);
+        // Game tests land at random far coordinates whose chunks are often never promoted to entity ticking; tick
+        // the pig by hand there so it falls through the floor as it would in a world.
+        helper.onEachTick(() -> {
+            if (!pig.isRemoved() && !overworld.isPositionEntityTicking(pig.blockPosition())) {
+                pig.tick();
+            }
+        });
         helper.succeedWhen(() -> {
             helper.assertTrue(pig.getRemovalReason() == Entity.RemovalReason.CHANGED_DIMENSION,
-                    "pig not carried through: at " + pig.position() + ", removed " + pig.getRemovalReason());
+                    "pig not carried through: at " + pig.position() + ", removed " + pig.getRemovalReason()
+                            + ", entity ticking " + overworld.isPositionEntityTicking(pig.blockPosition()));
             portals.forEach(Entity::discard);
             town.setDescentOpen(false);
         });
