@@ -1128,6 +1128,11 @@ hash = "1b82e1c400dfda938188d108d48ad3b570f3bce996be92e6b00f9b3fb2536efd"
 metafile = true
 
 [[files]]
+file = "mods/effecttimerplus.pw.toml"
+hash = "37b9a90822a2a8c0d38f49c0f427f1c61b9c6dcf572b572b60a3d6ede86a2b99"
+metafile = true
+
+[[files]]
 file = "mods/emi.pw.toml"
 hash = "67bb77eae0b644960be3b1074178ceb5d54facbb42f326981b9d94625238a54a"
 metafile = true
@@ -1618,6 +1623,11 @@ hash = "215d597764d5c5db89e700fc3495b72dc0a7f09c975de19dc8c580bde3469a5e"
 metafile = true
 
 [[files]]
+file = "mods/perception.pw.toml"
+hash = "378f188dd4dd616783418b9169e6016d5eff359a13c6debeb64c82093637e8e9"
+metafile = true
+
+[[files]]
 file = "mods/petrolpark.pw.toml"
 hash = "810cdae131108d4365b10fa5cbbbc8c10486dcda28a7e0f9d1ac0441b118f7c4"
 metafile = true
@@ -1758,6 +1768,11 @@ hash = "09c0fa564f5c36ff70ed3981dfb11f6a3ec97a9d5337a253d1f07e64455985bb"
 metafile = true
 
 [[files]]
+file = "mods/stack-refill.pw.toml"
+hash = "1986d4303ca24193e2ccfaa19e3c902872bb69582ede061b270269e3f404f84f"
+metafile = true
+
+[[files]]
 file = "mods/stoneworks.pw.toml"
 hash = "5f34acf1abde884e2e955103bcadfbd03652e0cd1d3e224ced4c4a1e9e1664c6"
 metafile = true
@@ -1830,6 +1845,11 @@ metafile = true
 [[files]]
 file = "mods/what-are-they-up-to.pw.toml"
 hash = "9ce52d07c0c3d146a2a44f8bc187138ce7a5558a4e3ab540c86234702b6de274"
+metafile = true
+
+[[files]]
+file = "mods/woodworks.pw.toml"
+hash = "c528ce61fc0e0036a7b6055ad71b1a5bf1cb388537397b6852464b9855d69345"
 metafile = true
 
 [[files]]
