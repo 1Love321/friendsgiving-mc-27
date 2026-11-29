@@ -41,7 +41,7 @@ public final class RecipeRack {
     private RecipeRack() {}
 
     private static final int MAX_CARDS = 120;
-    private static final int MAX_SETS = 64;
+    static final int MAX_SETS = 64;
 
     /** Sends the player the cards this stump can show now. */
     static void open(ServerPlayer player, CraftingStumpBlockEntity stump) {
@@ -78,18 +78,29 @@ public final class RecipeRack {
         Level level = player.level();
         if (!(level.getBlockEntity(pick.pos()) instanceof CraftingStumpBlockEntity stump)) return;
         if (player.distanceToSqr(Vec3.atCenterOf(pick.pos())) > 64) return;
-        RecipeHolder<?> any = level.getRecipeManager().byKey(pick.recipe()).orElse(null);
-        if (any == null || !(any.value() instanceof CraftingRecipe recipe)) return;
-        if (!StationAssignments.INSTANCE.allows(StationAssignments.STUMP, any, level.registryAccess())) return;
-        List<int[]> cells = layout(recipe, stump.grid());
-        if (cells == null) return;
         stump.returnAll(player);
+        if (layOut(player, stump, pick.recipe(), pick.max() ? MAX_SETS : 1) == 0) {
+            player.displayClientMessage(Component.translatable("exile_core.crafting.rack.missing"), true);
+        }
+    }
+
+    /**
+     * Lays up to {@code maxSets} whole sets of a recipe's ingredients onto the stump's (empty) grid, from the
+     * player's inventory and the storage in reach; returns how many sets went down (0 if not even one).
+     */
+    static int layOut(ServerPlayer player, CraftingStumpBlockEntity stump, net.minecraft.resources.ResourceLocation id, int maxSets) {
+        Level level = player.level();
+        RecipeHolder<?> any = level.getRecipeManager().byKey(id).orElse(null);
+        if (any == null || !(any.value() instanceof CraftingRecipe recipe)) return 0;
+        if (!StationAssignments.INSTANCE.allows(StationAssignments.STUMP, any, level.registryAccess())) return 0;
+        List<int[]> cells = layout(recipe, stump.grid());
+        if (cells == null) return 0;
         List<Ingredient> ings = ingredients(recipe);
 
         // Plan against a snapshot of every source slot, one whole set at a time, so a short set takes nothing.
         record Source(IItemHandler handler, int slot, ItemStack stack) {}
         List<Source> pool = new ArrayList<>();
-        for (IItemHandler h : sources(player, level, pick.pos())) {
+        for (IItemHandler h : sources(player, level, stump.getBlockPos())) {
             for (int i = 0; i < h.getSlots(); i++) {
                 ItemStack s = h.getStackInSlot(i);
                 if (!s.isEmpty()) pool.add(new Source(h, i, s.copy()));
@@ -100,7 +111,7 @@ public final class RecipeRack {
         ItemStack[] kind = new ItemStack[ings.size()];
         Map<Long, Integer> take = new HashMap<>(); // (cell index << 32 | pool index) -> count
         int sets = 0;
-        while (sets < (pick.max() ? MAX_SETS : 1)) {
+        while (sets < maxSets) {
             int[] spare = left.clone();
             ItemStack[] chosen = kind.clone();
             List<long[]> set = new ArrayList<>();
@@ -126,10 +137,7 @@ public final class RecipeRack {
             for (long[] e : set) take.merge((e[0] << 32) | e[1], 1, Integer::sum);
             sets++;
         }
-        if (sets == 0) {
-            player.displayClientMessage(Component.translatable("exile_core.crafting.rack.missing"), true);
-            return;
-        }
+        if (sets == 0) return 0;
         for (Map.Entry<Long, Integer> e : take.entrySet()) {
             int k = (int) (e.getKey() >>> 32), j = (int) (e.getKey() & 0xFFFFFFFFL);
             Source src = pool.get(j);
@@ -142,6 +150,7 @@ public final class RecipeRack {
             else player.getInventory().placeItemBackInInventory(got);
         }
         stump.changed();
+        return sets;
     }
 
     /** Where a recipe's ingredients go on these cells, in {@link #ingredients} order, or null if it can't fit. */
