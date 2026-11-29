@@ -99,6 +99,11 @@ public final class DescentDropGameTest {
         }
         helper.assertTrue(overworld.getBlockState(gate.below(4)).is(FrontierRegistries.FORGE_BRICKS.get()),
                 "pit has no floor");
+        helper.assertTrue(overworld.getBlockState(gate.offset(2, -1, 2)).is(Blocks.CHISELED_POLISHED_BLACKSTONE),
+                "no chiseled corner on the rim");
+        helper.assertTrue(overworld.getBlockState(gate.offset(2, -1, 0)).is(Blocks.GILDED_BLACKSTONE), "no gilded rim");
+        helper.assertTrue(overworld.getBlockState(gate.offset(2, -2, 0)).is(Blocks.CRYING_OBSIDIAN), "no weeping lip");
+        helper.assertTrue(overworld.getBlockState(gate.offset(-2, 2, -2)).is(Blocks.SOUL_LANTERN), "no corner lantern");
         List<Entity> portals = overworld.getEntities((Entity) null, new AABB(gate).inflate(2),
                 e -> !(e instanceof LivingEntity));
         helper.assertTrue(!portals.isEmpty(), "no portal entity over the hole");

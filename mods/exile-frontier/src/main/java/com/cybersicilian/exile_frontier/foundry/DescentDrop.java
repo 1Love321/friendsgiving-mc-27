@@ -129,7 +129,10 @@ public final class DescentDrop {
         }
     }
 
-    /** The Overworld side: a pit under the gate, walled so it never opens into a labyrinth room below. */
+    /**
+     * The Overworld side: a framed hole where the gate stood (a blackstone rim, a weeping crying-obsidian lip, lantern
+     * posts at the corners) over a pit walled so it never opens into a labyrinth room below.
+     */
     private static void carvePit(ServerLevel overworld, BlockPos gate) {
         Block brick = FrontierRegistries.FORGE_BRICKS.get();
         for (int d = 0; d <= PIT; d++) {
@@ -140,13 +143,38 @@ public final class DescentDrop {
                     boolean hole = Math.abs(dx) <= HALF && Math.abs(dz) <= HALF;
                     if (hole && d < PIT) {
                         overworld.setBlock(p, Blocks.AIR.defaultBlockState(), Block.UPDATE_ALL);
-                    } else if (d > 0) {
-                        overworld.setBlock(p, brick.defaultBlockState(), Block.UPDATE_CLIENTS);
+                    } else if (d == 0) {
+                        overworld.setBlock(p, rim(dx, dz), Block.UPDATE_CLIENTS);
+                    } else {
+                        // The first course under the rim weeps: the hole's edge glows violet like a portal's frame.
+                        BlockState wall = d == 1 && !hole ? Blocks.CRYING_OBSIDIAN.defaultBlockState()
+                                : brick.defaultBlockState();
+                        overworld.setBlock(p, wall, Block.UPDATE_CLIENTS);
                     }
                 }
             }
         }
         overworld.setBlock(gate, Blocks.AIR.defaultBlockState(), Block.UPDATE_ALL);
+        // Four lantern posts at the rim's corners, where the floor around them is free to take one.
+        int r = HALF + 1;
+        for (int[] corner : new int[][]{{-r, -r}, {r, -r}, {-r, r}, {r, r}}) {
+            BlockPos base = gate.offset(corner[0], 0, corner[1]);
+            if (overworld.getBlockState(base).isAir() && overworld.getBlockState(base.above()).isAir()
+                    && overworld.getBlockState(base.above(2)).isAir()) {
+                overworld.setBlock(base, Blocks.POLISHED_BLACKSTONE_WALL.defaultBlockState(), Block.UPDATE_ALL);
+                overworld.setBlock(base.above(), Blocks.POLISHED_BLACKSTONE_WALL.defaultBlockState(), Block.UPDATE_ALL);
+                overworld.setBlock(base.above(2), Blocks.SOUL_LANTERN.defaultBlockState(), Block.UPDATE_ALL);
+            }
+        }
+    }
+
+    /** The rim around the hole, level with the floor: chiseled corners, gilded mid-sides, blackstone brick between. */
+    static BlockState rim(int dx, int dz) {
+        if (Math.abs(dx) == Math.abs(dz)) {
+            return Blocks.CHISELED_POLISHED_BLACKSTONE.defaultBlockState();
+        }
+        return dx == 0 || dz == 0 ? Blocks.GILDED_BLACKSTONE.defaultBlockState()
+                : Blocks.POLISHED_BLACKSTONE_BRICKS.defaultBlockState();
     }
 
     /** Puts the floor and the gate back (the portal mod was removed, or the portal failed). */
