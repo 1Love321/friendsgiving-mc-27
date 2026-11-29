@@ -20,8 +20,10 @@ import net.minecraft.tags.FluidTags;
 import net.minecraft.tags.ItemTags;
 import net.minecraft.tags.TagKey;
 import net.minecraft.util.Mth;
+import net.minecraft.world.entity.EquipmentSlot;
 import net.minecraft.world.entity.player.Inventory;
 import net.minecraft.world.item.Item;
+import net.minecraft.world.item.ItemStack;
 import net.neoforged.bus.api.IEventBus;
 import net.neoforged.neoforge.client.event.RegisterGuiLayersEvent;
 import net.neoforged.neoforge.client.event.RenderGuiLayerEvent;
@@ -44,6 +46,9 @@ import net.neoforged.neoforge.common.NeoForge;
  *   │ ▣ ──┴──▼────┴──────       │  the skill you're training, small
  *   └───────────────────────────┘
  * </pre>
+ *
+ * Against its left edge a narrow plate of the same face carries what you wear ({@link HudStrip}): armour with its
+ * durability, then accessories.
  *
  * <b>Hierarchy:</b> the limbs (where you're hurt) and the four vital bars beside them (how much you have: health,
  * stamina, mana, calories, through {@link #vital}) are the big pieces; secondary readings (adrenaline, air, and other
@@ -110,6 +115,19 @@ public final class HudPlate {
         });
         vital(id("health"), ORDER_HEALTH, HudPlate::health);
         gauge(id("air"), ORDER_AIR, HudPlate::air);
+        HudStrip.add(id("armour"), HudStrip.ORDER_ARMOUR, HudPlate::armour);
+    }
+
+    static final EquipmentSlot[] ARMOUR = {EquipmentSlot.HEAD, EquipmentSlot.CHEST, EquipmentSlot.LEGS, EquipmentSlot.FEET};
+
+    /** Worn armour, head to feet, each with its durability (#326). */
+    static List<HudBadge> armour(LocalPlayer p, float partialTick) {
+        List<HudBadge> out = new ArrayList<>(ARMOUR.length);
+        for (EquipmentSlot slot : ARMOUR) {
+            ItemStack s = p.getItemBySlot(slot);
+            if (!s.isEmpty()) out.add(HudBadge.worn(s, p.getCooldowns().getCooldownPercent(s.getItem(), partialTick)));
+        }
+        return out;
     }
 
     /**
@@ -218,9 +236,11 @@ public final class HudPlate {
         int bodyH = Math.max(FIG_H, vitalsH + (rows.isEmpty() ? 0 : rows.size() * HudFace.SECONDARY_H + TIER_GAP));
         int innerH = PAD + bodyH + TIER_GAP + 2 + 1 + HudFace.TAPE_H + PAD;   // body, gap, rule, gap, tape
         int h = innerH + Bezel.INSET * 2;
+        List<List<HudBadge>> worn = HudStrip.read(p, delta.getGameTimeDeltaPartialTick(true));
+        int stripRows = HudStrip.rows(innerH), stripW = HudStrip.width(HudStrip.columns(worn, stripRows));
         int x = g.guiWidth() - MARGIN - W;
         int bottom = g.guiHeight() - MARGIN;
-        if (x < g.guiWidth() / 2 + 91 + 4) bottom -= 23;   // too narrow: above the hotbar's right end
+        if (x - stripW - 1 < g.guiWidth() / 2 + 91 + 4) bottom -= 23;   // too narrow: above the hotbar's right end
         int y = bottom - h;
         int ix = x + Bezel.INSET, iy = y + Bezel.INSET;
 
@@ -245,6 +265,7 @@ public final class HudPlate {
         tape(g, f, ox, ty + 3, dt, now);
         f.overlay(g, ix, iy, INNER_W, innerH, now);
         Bezel.frame(g, x, y, W, h);
+        if (stripW > 0) HudStrip.render(g, f, worn, stripRows, x - 1, y, stripW, h, now);
         LedgerHud.renderAbove(g, x, y, W, now);
     }
 
