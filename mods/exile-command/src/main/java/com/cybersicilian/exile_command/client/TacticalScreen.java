@@ -4,6 +4,8 @@ import com.cybersicilian.exile_command.logic.ControlGroups;
 import com.cybersicilian.exile_command.logic.ScreenRect;
 import com.cybersicilian.exile_command.net.CommandNetwork;
 import com.cybersicilian.exile_command.net.UnitState;
+import com.cybersicilian.exile_command.logic.Territory;
+import com.cybersicilian.exile_command.order.Lookout;
 import com.cybersicilian.exile_command.order.Sight;
 import com.mojang.blaze3d.platform.InputConstants;
 import java.util.ArrayList;
@@ -39,6 +41,8 @@ public final class TacticalScreen extends Screen {
 
     final BlockPos post;
     final int range;
+    /** The town's land: orders stop at its edge, which {@link TerritoryLayer} draws. */
+    final Territory land;
     final List<PathfinderMob> inSight = new ArrayList<>();
     final Set<Integer> selected = new LinkedHashSet<>();
     final ControlGroups groups = new ControlGroups();
@@ -55,18 +59,20 @@ public final class TacticalScreen extends Screen {
     @Nullable private Component toast;
     private long toastAt;
 
-    private TacticalScreen(BlockPos post, int range) {
+    private TacticalScreen(BlockPos post, int range, Territory land) {
         super(Component.translatable("screen.exile_command.tactical"));
         this.post = post;
         this.range = range;
+        this.land = land;
     }
 
-    public static void open(BlockPos post, int range) {
+    public static void open(BlockPos post, int range, Territory land) {
         Minecraft mc = Minecraft.getInstance();
         if (mc.player == null) return;
         TacticalView.begin(post, range, mc.player.getYRot());
         FogOfWar.begin(post, range);
-        mc.setScreen(new TacticalScreen(post, range));
+        TerritoryLayer.begin(land);
+        mc.setScreen(new TacticalScreen(post, range, land));
     }
 
     public static void closeFromServer() {
@@ -90,6 +96,7 @@ public final class TacticalScreen extends Screen {
     public void removed() {
         TacticalView.end();
         FogOfWar.end();
+        TerritoryLayer.end();
         if (!fromServer && Minecraft.getInstance().getConnection() != null) {
             PacketDistributor.sendToServer(CommandNetwork.LeaveView.INSTANCE);
         }
@@ -98,7 +105,10 @@ public final class TacticalScreen extends Screen {
     @Override
     public void tick() {
         Minecraft mc = Minecraft.getInstance();
-        if (mc.level != null && mc.player != null) FogOfWar.tick(mc.level, Sight.viewpoint(mc.player, post));
+        if (mc.level != null && mc.player != null) {
+            FogOfWar.tick(mc.level, Lookout.of(mc.level, mc.player, post, range, land));
+            TerritoryLayer.tick(mc.level);
+        }
         if (ticks++ % 5 == 0) refresh();
     }
 
@@ -106,10 +116,10 @@ public final class TacticalScreen extends Screen {
     private void refresh() {
         Minecraft mc = Minecraft.getInstance();
         if (mc.level == null || mc.player == null) return;
-        Vec3 eye = Sight.viewpoint(mc.player, post);
+        Lookout look = Lookout.of(mc.level, mc.player, post, range, land);
         inSight.clear();
         inSight.addAll(mc.level.getEntitiesOfClass(PathfinderMob.class, new AABB(post).inflate(range),
-                e -> Sight.commandable(e, mc.player) && Sight.sees(mc.level, eye, range, e)));
+                e -> Sight.commandable(e, mc.player) && look.sees(mc.level, e)));
         selected.removeIf(id -> inSight.stream().noneMatch(e -> e.getId() == id));
     }
 
