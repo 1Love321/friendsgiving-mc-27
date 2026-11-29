@@ -91,7 +91,7 @@ On `claude/commons-market`, #26/#28 are partial: Charter placement, a town hall 
 
 The repo was restructured on `user/Ian` from the old Forge 26.3 starter into the layout above. Detail: [docs/handoff/pack-state.md](docs/handoff/pack-state.md).
 
-Own textures for the Foundry and redwood (2026-11-29, branch `claude/project-thread-fv1hee`): Detail: [docs/handoff/pack-state.md](docs/handoff/pack-state.md).
+Block art in vanilla style (2026-11-29, branch `claude/block-art-style`, #297): the Foundry stone, forge stone and redwood block textures are original designs drawn by vanilla's rules (`tools/textures/designs.py`, `pixel_style.py`), built with `python3 tools/textures/build_families.py` (writes LabPBR maps, forge emissive overlays and models, and the Chipped groups `exile_frontier:chipped/foundry_stone` and `exile_frontier:chipped/forge_stone`). The Chipped data loads on a pack dedicated server; nothing has been seen in a client. Redwood entity and item textures are still vanilla recolours. Earlier texture history: [docs/handoff/pack-state.md](docs/handoff/pack-state.md).
 
 The Exile pack lives on `origin/user/Ian` (see Known issues). Before you conclude that a system is missing, check that branch, for example with `git ls-tree -r --name-only origin/user/Ian`. On that branch, the bestiary format is `libs/exile-rules/.../bestiary/BestiaryEntry.java` (spec in `docs/bestiary.md`). Pages go in `data/<ns>/exile/bestiary/<entity>.json`, and Frontier's per-mob checklist is `BestiaryCheck.LIVING` in `mods/exile-frontier/.../bestiary/`.
 
@@ -107,6 +107,7 @@ Exile Frontier (2026-11-29; detail in [docs/handoff/frontier.md](docs/handoff/fr
 
 ## Triage
 
+- Agents: #297 medium — check the new Foundry, forge and redwood art in a client beside vanilla (and Chipped bench conversion), then draw the remaining blocks (Act 0, coin piles, #250) with `tools/textures/designs.py`; done when every block texture is a design and passes in game.
 - Agents: #228 medium — compile and playtest roped stockpiles (posts, rope cost, piles of 8, live height, slate/floor, the view, old stakes converting); done when it passes or each gap has an issue.
 - Agents: #226 medium — ghost icons for third-party filtered slots (Tinkers' stations; Oritech after #8) through `GhostIcons.register`.
 
