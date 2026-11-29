@@ -1,5 +1,6 @@
 package rearth.oritech.client.ui;
 
+import rearth.oritech.util.Cues;
 import com.mojang.blaze3d.systems.RenderSystem;
 import net.minecraft.ChatFormatting;
 import net.minecraft.client.Minecraft;
@@ -343,7 +344,6 @@ public class PlayerModifierScreen extends OritechWidgetScreen<PlayerModifierScre
             }
         }
         
-        this.menu.player.sendSystemMessage(Component.translatable("text.oritech.loaded_augments", loadedAugmentsCount));
         this.onClose();
     }
     
