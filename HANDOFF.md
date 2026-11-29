@@ -55,6 +55,8 @@ Prior work and decisions also sit in Ian's Engineering Journal (Composite), jour
 
 ## Current state
 
+Accessories (2026-11-29, branch `claude/accessories` off `claude/hud-plate`, #418 #419 #420): one generic accessory pool. Every mod's accessory (rings, necklaces, belts, charms, hats, gloves, shoes, Create's goggles) fits the Curios `curio` pool through Exile Core's `exile_core:pool` validator, with no retagging; the per-kind slots that 14 mods give the player are taken off by data written by `tools/accessories/gen_slots.py`; backpacks and wings keep the back slot; Iron's spellbook keeps its own. In the pool an accessory also gets the stats it would give in its own slot (Iron's rings). Armour slots take armour only: using goggles puts them in the pool. Artifacts 13.2.5 (MIT, about 45 Terraria-style accessories) is pinned and ledgered as family `accessories` (4 cut). Accessories roll Apotheosis affixes from the pool and from combined parts (Exile Tinkers registers the Curios slots with Apothic Attributes; 8 accessory affixes). Combinations: `exile_core:accessory_combo` crafting recipes on the stump join accessories into one; parts are worn as mirrors in a hidden slot and written back (`libs/exile-rules` `accessory/`, 11 tests pass; both GameTests pass); 13 combinations. Not yet seen in a client (#419). Spec: [docs/accessories.md](docs/accessories.md).
+
 Oritech fork (#8, 2026-11-29 05:57, claude-code): #8 Oritech fork, first pass (24f62b77, 72244945 on main via this branch; mods/oritech/FORK.md lists the changes).
 
 Exile Core world systems (#16, 2026-11-29): Detail: [docs/handoff/pack-state.md](docs/handoff/pack-state.md).
@@ -103,6 +105,8 @@ Oritech fork (2026-11-29, #8): the fork in `mods/oritech` now has its first pack
 Exile Frontier (2026-11-29; detail in [docs/handoff/frontier.md](docs/handoff/frontier.md)): Detail: [docs/handoff/pack-state.md](docs/handoff/pack-state.md).
 
 ## Triage
+
+- Agents: #419 small (needs a client): check the accessory pool, Iron's ring stats, goggles to the pool, armour-only slots, a combination worn and on death, and an affix from the pool; done when each check on #419 passes or has an issue.
 
 - Agents: #246 medium — compile `claude/project-thread-vllzhc` on the Mac and playtest the diegetic cues (ghosts, glance dial, Notes, carved text, HUD); done when each check passes or has a fix.
 - Agents: #280 small — playtest the HUD plate, vitals, stamina, mana, kit screens, both inventories (plain and backpack-hosted) and 256 stacks on `claude/hud-plate` (PR #290) in a dev client (checks on #280 and #386); done when each passes or has a fix issue.
@@ -173,13 +177,15 @@ the pack ships as a packwiz export (`cd pack && packwiz modrinth export`). Serve
 - #76 Storage Drawers: Resonium-gated, drawers count as stockpiles
 - #91 Chipped: variants for our woods and stones
 - #95 Sophisticated Backpacks: accessory slot, act-gated tiers, upgrade rulings
+- #418 Artifacts loot split by act; #419 accessories client check; #420 more combinations, across mods and Frontier's own
+- #424 Foundry: the Nether landing still generates its chunks on the server thread, so the watchdog kills a fresh server at start (boot tests: `max-tick-time=-1` until fixed)
 - #101 RightClickHarvest: works with every crop, Farming XP, soil
 - #107 Immersive Portals vs Sable: server won't boot with both (compat mixin)
 - #108 Boot-test leftovers: Broken Bad duplicate (Ian's call), Advanced Electricity manual download, broken recipes and loot tables
 - #5 Exile Core: first slice (stats, skills, room scanner)
 - #6 Exile Tinkers: first slice (bridge, spear, hammer, wings, rod; draft PR, needs a client check)
 - #209 One handle: in-game check of the tough handle merge; Ian to decide 2 handles for single-handle heavy tools
-- #141 Exile Tinkers: forging step; #142 Resonance pays enchanting and anvil costs; #143 Curios slot group and accessory affixes; #144 own tool and material art; #145 remove vanilla gear; #146 bridge sync hooks and game test
+- #141 Exile Tinkers: forging step; #142 Resonance pays enchanting and anvil costs; #143 Curios slot group and accessory affixes (code on `claude/accessories`, in-game check #419); #144 own tool and material art; #145 remove vanilla gear; #146 bridge sync hooks and game test
 - #65 Foundry stone breaker: wired from Exile Tinkers (cobalt-family heads); Frontier owner to check in a dev world
 - #7 The one ore data pack
 - #8 Oritech: fork and fit it as the multiblock tier; #266 Roast step and chain yields; #267 the fork on `user/Ian` and the 4 + 4 netherite; #268 retexture to the pack look
@@ -273,6 +279,8 @@ More GameTest gotchas, from #9:
 A temporary Java 25 runtime at `/private/tmp/friendsgiving-jdk25/Contents/Home` was used for the build; this is not a durable installation. A Minecraft launcher installation has not been found. The development client created the Minecraft assets cache but failed before rendering because SDL reported no available video device. Composite CLI access was hanging; Modlab does not list a Minecraft-specific template. Do not claim the project has been registered or launched without checking.
 
 ## Decisions
+
+- 2026-11-29 (accessories, Ian): all accessories go in the generic pool; backpacks and wings keep the back slot (Ian chose wings there, so you fly or carry); armour slots take armour only; Create's goggles are an accessory; Artifacts is the main content source. Combinations are a crafting recipe on the stump, not a new bench (no menus, and they show in EMI). The host keeps its affixes, and parts are worn as hidden mirrors, so any mod's accessory works combined with no per-mod code.
 
 - 2026-11-29 (HUD plate): the bible's "same corner every time" is the bottom-right corner, since chat owns the bottom left, and effects and toasts the top right. The limb figure always shows, replacing the 2026-11-29 "only while hurt" rule, because hearts are hidden and it is now the health readout. Ian asked for the HUD to be diegetic, match the tech level, and have cohesion and hierarchy. So the bezel and layout are fixed (cohesion), the face inside is the instrument you carry (diegetic, tech level; chosen by item tags, **not by act**: Ian, "acts are a rough positioning thing for quests, we don't need to key hard things off of it"), and the limbs and calories are big while the rest is thin or small (hierarchy). Other mods' meters join through `HudPlate.gauge` instead of drawing their own bars. First Aid's status text stays until #283 replaces it, because its death countdown matters.
 - 2026-11-29 (#16): inventory growth is the worn backpack (design call 3, #95, #167), not new pack-frame items: one system grows carried storage. The mob-loot rule runs on LivingDropsEvent at low priority, so equipment and other mods' drops are filtered too; fake players count as no player. Soil fertility stays with #21/#101 (one soil system). This branch merged `origin/user/Ian` into `main`, so `main` carries the pack.

@@ -710,5 +710,20 @@
   "exile_core.inventory.hand_grid": "Your own grid grows with Construction's carpentry perks.",
   "exile_core.inventory.accessory_closed": "An accessory slot you haven't opened yet.",
   "container.exile_core.inventory": "Inventory",
-  "exile_core.inventory.own_rows": "Tailoring's pocket perks open more rows of your own."
+  "exile_core.inventory.own_rows": "Tailoring's pocket perks open more rows of your own.",
+  "tooltip.exile_core.combo": "Combination: %s",
+  "tooltip.exile_core.combo.part": "  holds %s",
+  "combo.exile_core.combo.diving_kit": "Diver's Kit",
+  "combo.exile_core.combo.guardian_locket": "Guardian's Locket",
+  "combo.exile_core.combo.engineers_night_goggles": "Engineer's Night Goggles",
+  "combo.exile_core.combo.wavestrider_shoes": "Wavestrider Shoes",
+  "combo.exile_core.combo.skyhopper_boots": "Skyhopper Boots",
+  "combo.exile_core.combo.brawlers_gauntlet": "Brawler's Gauntlet",
+  "combo.exile_core.combo.delvers_claws": "Delver's Claws",
+  "combo.exile_core.combo.gamblers_regalia": "Gambler's Regalia",
+  "combo.exile_core.combo.rootbound_spikes": "Rootbound Spikes",
+  "combo.exile_core.combo.skyborne_boots": "Skyborne Boots",
+  "combo.exile_core.combo.molten_skull": "Molten Skull",
+  "combo.exile_core.combo.wayfarers_treads": "Wayfarer's Treads",
+  "combo.exile_core.combo.pendant_of_retribution": "Pendant of Retribution"
 }

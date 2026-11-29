@@ -1,5 +1,7 @@
 package com.cybersicilian.exile_core.inventory;
 
+import com.cybersicilian.exile_core.accessory.ArmorSlots;
+
 import com.cybersicilian.exile_core.storage.InventoryLock;
 import com.mojang.datafixers.util.Pair;
 import java.util.function.BooleanSupplier;
@@ -85,7 +87,7 @@ public final class BodySlots {
         public boolean mayPlace(ItemStack stack) {
             if (shut.getAsBoolean()) return false;
             if (!equipment.isArmor()) return true;
-            return stack.canEquip(equipment, owner()) && !PackRows.wornOnBack(stack);
+            return stack.canEquip(equipment, owner()) && ArmorSlots.accepts(stack);
         }
 
         @Override
