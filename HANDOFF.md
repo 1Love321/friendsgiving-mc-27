@@ -56,6 +56,8 @@ Prior work and decisions also sit in Ian's Engineering Journal (Composite), jour
 
 ## Current state — 2026-11-29
 
+Act 0, by hand (2026-11-29, branch `claude/project-thread-en4zi6`, closes #156): the first hour after the Wake Hall is built and compiles on the Mac (Core, Frontier, Tinkers, rules tests), but has not been played (#164). Exile Core: the inventory crafting grid is 1x1; a log in it makes a crafting stump per wood (`crafting/`), which crafts on the block (cells bought with copper coins via `CraftGrid`, a recipe-card rack is the only screen, craft from containers within 4 blocks, recipes assigned to stations in `data/*/exile/stations/*.json`, Construction XP); stockpile stakes mark 5x5x2 floor areas (`storage/`, `StockpileService` behind `ExileServices.stockpiles()`), chests, barrels, shulkers, baskets, crates and pots refuse placeable blocks (`StorageRules`), and the inventory opens the hotbar plus one row; the campfire tier (`food/campfire/`): campfires place unlit and a bow drill lights them, rain douses open fires, a salt pan, weather on Twilight Forest's drying rack (the pack's one rack), ash flatbread, herb tea; pottery (`pottery/`): clay forming on an 8x8 layered grid, pit kiln, charcoal pit, crocks and storage jars that slow spoilage, a crucible that melts copper on a fire and pours into one-use moulds giving Tinkers copper heads; first-hour action-bar hints from data (`hints/`). Exile Tinkers (`act0/`): knapping on the ground into Tinkers heads (hard stones by data table), loose rocks and fallen sticks as ground clutter, handle and binding recipes from sticks and cord, vanilla wooden and stone tools removed, the part builder moved to Act 1. Exile Frontier: the wake log is data and rewritten for the by-hand first hour, starter barrels audited, procedural cryopod sounds (`tools/sounds/`). Specs: design document By hand tab; working notes in the project folder `act0/`.
+
 Progression ledger (PR #113, 2026-11-29): 8,430 rows across 16 families cover all 27,535 item and block ids in the pack's jars, after three waves (placement, cross-family rulings, consolidation plus the shared frameworks). `build.py --check` reports 0 errors, `check_holes.py` finds no real holes (known false positives: fluid, material and modifier ids read as items), and `check_datapacks.py` passes (about 9,755 files). Consolidation took look-alikes from 549 to 137, dead ends to 8 and single-use chains from 95 to 83; the rest are listed per family in `docs/progression/consolidate/`. Boot test 2 on the Mac reached Done with the data pack on; its 47 pack errors (outside the 154 coin errors that wait on the Exile mods) are fixed by `fixup_datapack.py` and direct edits, and boot test 3 checks that. Code hooks are filed as one checklist issue per family, #114-#128. Design calls with their applied defaults are in `docs/progression/DESIGN-CALLS.md`. Fission (Ian, 2026-11-29): Oritech's uranium reactor is the one fission reactor, and New Age's thorium reactor is cut.
 
 #37 partial on `claude/broken-not-gone`: Exile Core preserves vanilla `hurtAndBreak` items, marks them broken and offers initial anvil material repair. Pure rules tests, Core build and a headless shield break/repair game test pass. This does not yet satisfy #37: see its triage item before merging.
@@ -95,6 +97,11 @@ The design document is also bound as the Artificer's Compendium (`tools/encyclop
 
 ## Triage
 
+- Agents: #164 medium — playtest Act 0 by hand in a dev world (runtime mixins, the full loose-stone-to-copper-pick path, sounds); done when each check passes or has a fix issue.
+- Agents: #165 medium — ledger rows and station data for the ~80 new Act 0 ids, drop part builder references in Core's gear data, the station-coverage test.
+- Agents: #168 medium — by-hand follow-ups (obsidian shard, chert, grid binding, charcoal heat, native copper and malachite nuggets in the ore table, roof shingles, hint ids).
+- Agents: #167 medium, #169 medium, #166 small, #170 small — Act 0 storage, food, wood completion and stump follow-ups.
+- Human (Ian): #170 small — two calls: remove the vanilla crafting table outright or keep it as an ingredient; fire bricks and terracotta in the pit kiln instead of the furnace.
 - Agents: [#26](https://github.com/cybersicilian/friendsgiving-mc-27/issues/26) large — integrate the other branch's townsperson with a physical market counter, coin/change, service gates and the single Ledger's refusal objectives; test player trades and factory automation in a world.
 - Agents: [#28](https://github.com/cybersicilian/friendsgiving-mc-27/issues/28) medium — playtest Charter, town hall and datapack reload; replace placeholder assets/recipes and verify the item act/input/output requirements.
 
@@ -212,6 +219,7 @@ the pack ships as a packwiz export (`cd pack && packwiz modrinth export`). Serve
 - #89 Magic items and weapons: one magic system on Iron's Spells, Channeling and Summoning (Magic tab)
 - #90 Logical completion: family manifest, pack test and gap fill
 - #79 Jev follow-ups; #80 body follow-ups; #81 wiring follow-ups; #84 food follow-ups; #86 alchemy follow-ups
+- #164-#170 Act 0 by hand: playtest, ledger rows, wood completion, storage, by-hand, food and stump follow-ups
 - #114-#128 Progression hooks by family: bosses, create-core, create-power, decor, food, gear, late-tech, magic, materials, nature, quark, storage, twilight, vanilla, vehicles; #139 frameworks (fluid units, gas venting, in-place dye routes, hidden results)
 
 ## Known issues and gotchas
@@ -234,6 +242,7 @@ the pack ships as a packwiz export (`cd pack && packwiz modrinth export`). Serve
 
 ## Decisions
 
+- 2026-11-29 (Ian): Act 0 is made by hand, Vintage Story-style mechanics with our own content (design document By hand tab, #156). Tinkers' part builder is removed at Act 0; first tools come from knapping and moulds. The inventory grid is 1x1 and the crafting stump is the first station, per the Design tab's grid table. Twilight Forest's drying rack is the one rack, vanilla campfires roast (no skewers), and Create's existing andesite alloy recipe already takes copper nuggets. The vanilla crafting table stays as an ingredient but crafts only on the stump (#170 asks Ian).
 - 2026-11-29: progression ledger (PR #113). Every mod's content sits on the twelve acts. Changes ship as the `exile-progression` data pack plus configs, with no KubeJS. Nothing is cut without a working replacement; it is a `hook` until the replacement lands. Cross-family rulings (`docs/progression/WAVE2.md`):
   - R1: Oritech's refinery is the one oil chain, and Diesel's engine is the one combustion engine.
   - R2: trains are Act 5, gated by cobalt.
@@ -283,6 +292,7 @@ the pack ships as a packwiz export (`cd pack && packwiz modrinth export`). Serve
 
 ## Deltas
 
+- 2026-11-29: Act 0 by hand: crafting stump and 1x1 grid, stockpiles and items-only storage, inventory rows, campfire tier and bow drill, knapping, clay forming, pit kiln, charcoal pit, crucible and moulds, first-hour hints, wake log, cryopod sounds. Closes #156; opens #164-#170.
 - 2026-11-29: wiki renders 3D inventory icons (Java model elements, GeckoLib machines, Bedrock vanilla mob geometry) and adds in-game tooltips, ponder steps and advancements; ~300 pages still lack an icon (mostly Twilight Forest and Cataclysm mobs drawn by code, and our own exile_frontier items without art). sync_art.py refreshes the PixelLab art zip.
 - 2026-11-29: wiki groups every material's forms on one page; sprites from the client jar, all mod jars (CI fetches them) and the PixelLab art packs; reads the merged ledger (last row per id wins); served from GitHub Pages (custom domain optional). Closes #109, #110.
 - 2026-11-29: wiki clusters variants onto one page and drops content the ledger does not place (5,700 pages, 617 recipes).
