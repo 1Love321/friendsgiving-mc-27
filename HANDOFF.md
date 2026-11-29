@@ -87,6 +87,7 @@ The active NeoForge pack is on `origin/user/Ian` (6155ce89 when checked); `main`
 
 Exile Frontier (2026-11-29; detail in [docs/handoff/frontier.md](docs/handoff/frontier.md)):
 - Slices 1 and 2 are on `user/Ian`: the Sunken Foundry, Wake Hall and cryopods, the Keeper and the Descent.
+- Recurrence (#182): the boss rush runs the Tolling Ring, Foundry Keeper, Slag Regent and Gale Orrery in order at one arena, holds night and thunder, suppresses boss drops and ends on the group’s third death. Clearing it teaches `/recall` to return to the player’s cryopod with a ten-minute cooldown and no new Iteration. Operators use `/recurrence start` until the Archon’s Key exists. Afterlight and the Archon remain open under #182.
 - Bestiary: #18 is closed. #236 covers the Legends mobs that still have no pages.
 - Town folk: #11 is closed. Its arrival GameTest lands under #243.
 - Art: #14 is done on the local branch `claude/frontier-art-14`, which is not pushed and has not been checked in a client.
@@ -120,7 +121,7 @@ Agents:
 - #54 large: bees and genetics (one genome in exile-rules, Complicated Bees fork); done when two bee species cross with Ledger odds the tests verify.
 - #90 large: logical completion: the `exile/families` manifest, a pack test and gap fill (Design tab rules 5 and 6); done when the test is green.
 - #59 medium: split the Abiotic Factor verdicts into owner-mod work (bench attachments into #20, research into #22, hazards, raids).
-- #52 large: complete material inventory and alloy adapters, heat and processing runtime; audit loaded Tinkers/ore registries and all recipes, then verify EMI and gameplay. The checked table and three mixer recipes are a partial foundation.
+- #52 large: materials as data (one table, one alloy recipe set, heat ladder, processing chain); done when the pack test finds no material without a row and no alloy with two recipes.
 - #24 medium: playtest Exile Commons' first slice in a server (build and 25 tests already green on the Mac); done when the checks in the issue pass.
 - #27 large: wire Commons to Core's room scanner, stockpiles and judge (after #5, #16).
 - #68 small: regenerate the Compendium once the skill-tree rework and cryopod intro are in the doc; done when the published book matches the doc.
@@ -254,7 +255,7 @@ A temporary Java 25 runtime at `/private/tmp/friendsgiving-jdk25/Contents/Home` 
 - 2026-11-28: no vanilla XP, blocks only in stockpiles, finite world before Act 7, inventory grows by act (#16).
 - 2026-11-28: Oritech (open source, NeoForge 1.21.1) is forked privately and reshaped to the pack's rules rather than written from scratch (#8).
 - 2026-11-28: alchemy is chemistry on one periodic table (ChemLib, six fantasy elements); Alchemistry's machines cut (#34).
-- 2026-11-28: materials map (Materials tab of the design document, #52): one heat ladder (Fire, Hot, Blazing, Starfire), one processing chain with three tiers, one alloy recipe each, one anvil; electrum Au+Ag, steel Fe+C at Act 4, fluxite merged into fluix, pig iron becomes cast iron, Tinkers slime metals retained by the later Materials tab decision, flasks owned by Exile Core.
+- 2026-11-28: materials map (Materials tab of the design document, #52): one heat ladder (Fire, Hot, Blazing, Starfire), one processing chain with three tiers, one alloy recipe each, one anvil; electrum Au+Ag, steel Fe+C at Act 4, fluxite merged into fluix, pig iron becomes cast iron, Tinkers slime metals cut, flasks owned by Exile Core.
 - 2026-11-28: one unit system (J, W, mB, °C, Cal) with fixed conversions (#35); GUI scale 3 set once on first launch by Exile Core; Sodium plus Iris with a light shader pack and a measured fps budget (#36).
 - 2026-11-28: crafting grids are bought cell by cell (inventory 1x1, stations 2x2 up to 6x6 by multiblock), revising 'no vanilla grid' (#20); spoilage by batch day so food still stacks (#21); broken items stay and are repaired (#37).
 - 2026-11-28: no menus, every interface is an in-world surface (#38); Oritech forked into mods/oritech (#8); second wave of mods approved, Modonomicon dropped for no-menus (#39).

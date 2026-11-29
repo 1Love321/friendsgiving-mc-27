@@ -136,7 +136,8 @@ No KubeJS (ROSTER.md: data packs instead). In order of preference:
 - **Config** `pack/config/<file>` (common and client configs) and `pack/defaultconfigs/<file>` (server configs).
   Write only the keys the pack changes, with a comment saying why; NeoForge fills in the rest.
 - **Exile Core data** (per-mod files only): `exile/skill_xp/<mod>.json`, `exile/furniture/<mod>.json`,
-  `exile/machine_xp/<mod>.json` (see `docs/wiring.md`).
+  `exile/machine_xp/<mod>.json` (see `docs/wiring.md`). Crafting recipes are assigned to stations in
+  `exile/stations/<station>.json` (by recipe, output tag or mod; see `mods/exile-core/README.md`, Crafting at Act 0).
 - **Hooks and forks**: anything data can't do becomes a `hook` row and an item in the family notes for an issue.
 
 ## Content index
@@ -179,7 +180,7 @@ configs are in `/home/user/pack-configs/server/config/`. Vanilla's data is `serv
 | `gear` | tconstruct, mantle, apotheosis, apothic_enchanting, apothic_attributes, apothic_spawners, create_sa, creategoggles, bettercombat, firstaid, parcool, gravestone, ftbultimine; and every tool, weapon and armor item in every other mod |
 | `late-tech` | oritech, celestech, creatingspace, rocketnautics; Oritech is our fork in mods/oritech, Cosmonautics is rocketnautics |
 | `magic` | irons_spellbooks, irons_lib, create_enchantment_industry, patchouli, guideme |
-| `bosses` | cataclysm, mowziesmobs, incendium, nullscape, amplified_nether, terralith, tectonic, lithostitched, create_ltab, lootr, immersive_portals_core, betterdungeons, bettermineshafts, betterstrongholds, betteroceanmonuments, betterdeserttemples, betterjungletemples, betterwitchhuts, betterfortresses, betterendisland, yungsbridges, yungsextras |
+| `bosses` | mowziesmobs, incendium, nullscape, amplified_nether, terralith, tectonic, lithostitched, create_ltab, lootr, immersive_portals_core, betterdungeons, bettermineshafts, betterstrongholds, betteroceanmonuments, betterdeserttemples, betterjungletemples, betterwitchhuts, betterfortresses, betterendisland, yungsbridges, yungsextras |
 | `twilight` | twilightforest |
 | `quark` | quark, zeta, supplementaries, amendments |
 | `decor` | handcrafted, mcwfurnitures, chipped, chiselsandbits, framedblocks, copycats, everycomp, createdeco, dndecor, dndesires, createframed, interiors, create_wooden_sails, createharmonics, bits_n_bobs |

@@ -1,0 +1,20 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "equipment",
+  "key": {
+    "S": {
+      "item": "minecraft:stick"
+    },
+    "C": {
+      "tag": "c:strings"
+    }
+  },
+  "pattern": [
+    "SC",
+    "S "
+  ],
+  "result": {
+    "id": "exile_core:bow_drill",
+    "count": 1
+  }
+}
