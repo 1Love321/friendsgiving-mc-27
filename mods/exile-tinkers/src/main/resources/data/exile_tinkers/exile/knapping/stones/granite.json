@@ -4,5 +4,6 @@
   ],
   "material": "tconstruct:rock#granite",
   "display": "minecraft:granite",
-  "knappable": true
+  "knappable": true,
+  "hammer_uses": 64
 }

@@ -6,7 +6,7 @@
       "entries": [
         {
           "type": "minecraft:item",
-          "name": "exile_core:alchemist_cauldron"
+          "name": "exile_core:cauldron"
         }
       ],
       "conditions": [

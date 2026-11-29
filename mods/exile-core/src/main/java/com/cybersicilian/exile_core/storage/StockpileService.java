@@ -55,11 +55,11 @@ public final class StockpileService implements StockpileAccess {
     }
 
     /** What one stockpile cell holds: a kind and how many. */
-    record Held(Item item, int count) {}
+    public record Held(Item item, int count) {}
 
     /** What the cell at {@code bp} holds: a pile's contents, or a plain block's units; null for nothing. */
     @Nullable
-    static Held held(Level level, BlockPos bp, BlockState s) {
+    public static Held held(Level level, BlockPos bp, BlockState s) {
         if (s.is(StockpileRegistry.PILE.get())) {
             return level.getBlockEntity(bp) instanceof StockpilePileBlockEntity p && p.count() > 0 ? new Held(p.item(), p.count()) : null;
         }

@@ -54,6 +54,11 @@ public final class CraftingStumpBlockEntity extends BlockEntity implements Keeps
     private net.minecraft.resources.ResourceLocation last;
     /** One batch never makes more than this many crafts (four stacks of most things). */
     static final int BATCH_CAP = 256;
+    /**
+     * Counts finished crafts, for the client only (sent in the update tag, never saved): when it changes the
+     * renderer lifts the last-seen grid items into the result (crafting/client/StumpRenderer).
+     */
+    private int crafts;
 
     public CraftingStumpBlockEntity(BlockPos pos, BlockState state) { super(CraftingRegistry.STUMP_BE.get(), pos, state); }
 
@@ -68,6 +73,9 @@ public final class CraftingStumpBlockEntity extends BlockEntity implements Keeps
 
     /** What the grid makes now (empty when nothing). */
     public ItemStack result() { return result; }
+
+    /** Finished crafts as last synced (client animation only). */
+    public int crafts() { return crafts; }
 
     /** The last recipe worked on this stump, or null. */
     @Nullable
@@ -230,6 +238,7 @@ public final class CraftingStumpBlockEntity extends BlockEntity implements Keeps
         StationAssignments.Station station = StationAssignments.INSTANCE.station(StationAssignments.STUMP);
         if (all && gridEmpty() && last != null) RecipeRack.layOut(player, this, last, RecipeRack.MAX_SETS);
         int made = 0;
+        ItemStack shown = ItemStack.EMPTY;
         for (int n = 0; n < (all ? BATCH_CAP : 1); n++) {
             Layout layout = layout();
             RecipeHolder<CraftingRecipe> h = match(layout);
@@ -262,6 +271,7 @@ public final class CraftingStumpBlockEntity extends BlockEntity implements Keeps
             out.onCraftedBy(level, player, out.getCount());
             double xp = used * station.xpPerIngredient();
             String key = "make:" + BuiltInRegistries.ITEM.getKey(out.getItem());
+            if (shown.isEmpty()) shown = out.copy();
             give(player, out);
             if (n == 0) ExileXp.awardFirst(player, station.skill(), xp, key);
             else ExileXp.award(player, station.skill(), xp);
@@ -273,7 +283,24 @@ public final class CraftingStumpBlockEntity extends BlockEntity implements Keeps
         }
         if (all) player.displayClientMessage(Component.translatable("exile_core.crafting.batch_done", made), true);
         sound(SoundEvents.WOOD_HIT, 0.9f, 0.8f);
+        crafted(shown);
         changed();
+    }
+
+    /**
+     * The finish everyone nearby sees and hears: a second, lighter tap of the mallet and a burst of the made thing
+     * where the grid's items meet. The lift-and-merge tween is the renderer's, keyed off {@link #crafts}.
+     */
+    private void crafted(ItemStack shown) {
+        crafts++;
+        if (!(level instanceof net.minecraft.server.level.ServerLevel server)) return;
+        sound(SoundEvents.WOOD_PLACE, 0.6f, 1.5f + server.random.nextFloat() * 0.2f);
+        double x = worldPosition.getX() + 0.5, y = worldPosition.getY() + CraftingStumpBlock.TOP + 0.4, z = worldPosition.getZ() + 0.5;
+        if (!shown.isEmpty()) {
+            server.sendParticles(new net.minecraft.core.particles.ItemParticleOption(net.minecraft.core.particles.ParticleTypes.ITEM,
+                    shown.copyWithCount(1)), x, y, z, 8, 0.08, 0.05, 0.08, 0.06);
+        }
+        server.sendParticles(net.minecraft.core.particles.ParticleTypes.POOF, x, y, z, 3, 0.1, 0.05, 0.1, 0.01);
     }
 
     private void updateResult() {
@@ -318,10 +345,15 @@ public final class CraftingStumpBlockEntity extends BlockEntity implements Keeps
         ContainerHelper.loadAllItems(tag, items, registries);
         result = tag.contains("result") ? ItemStack.parseOptional(registries, tag.getCompound("result")) : ItemStack.EMPTY;
         last = tag.contains("last") ? net.minecraft.resources.ResourceLocation.tryParse(tag.getString("last")) : null;
+        if (tag.contains("crafts")) crafts = tag.getInt("crafts");
     }
 
     @Override
-    public CompoundTag getUpdateTag(HolderLookup.Provider registries) { return saveWithoutMetadata(registries); }
+    public CompoundTag getUpdateTag(HolderLookup.Provider registries) {
+        CompoundTag tag = saveWithoutMetadata(registries);
+        tag.putInt("crafts", crafts);
+        return tag;
+    }
 
     @Override
     public Packet<ClientGamePacketListener> getUpdatePacket() { return ClientboundBlockEntityDataPacket.create(this); }

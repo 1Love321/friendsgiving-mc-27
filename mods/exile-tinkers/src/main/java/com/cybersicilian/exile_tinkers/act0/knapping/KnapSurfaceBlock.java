@@ -31,7 +31,8 @@ import org.jetbrains.annotations.Nullable;
 
 /**
  * A stone laid flat on the ground to knap: an 8x8 grid of chips, drawn by {@code client/KnapSurfaceRenderer}.
- * Use it with a stone in hand to strike off the chip you point at; sneak-use it to turn to the next head
+ * Use it with a stone in hand to strike off the chip you point at (each strike wears the hammerstone,
+ * {@link HammerWear}); sneak-use it to turn to the next head
  * ({@link KnapEvents}). Two players can work one piece together. Breaking an untouched surface gives the stone back.
  */
 public class KnapSurfaceBlock extends BaseEntityBlock {
@@ -73,7 +74,9 @@ public class KnapSurfaceBlock extends BaseEntityBlock {
         if (!level.isClientSide && player instanceof ServerPlayer server
                 && level.getBlockEntity(pos) instanceof KnapSurfaceBlockEntity surface) {
             int[] cell = cell(pos, hit.getLocation());
-            surface.strike(server, cell[0], cell[1]);
+            if (surface.strike(server, cell[0], cell[1])) {
+                HammerWear.strike(server, hand);
+            }
         }
         return ItemInteractionResult.sidedSuccess(level.isClientSide);
     }

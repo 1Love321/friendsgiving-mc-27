@@ -56,9 +56,9 @@ r(ISS, "mechanic:upgrade_orbs", "Item upgrades (+school power, +mana, +cooldown)
 r(ISS, "mechanic:scroll_merging", "Merging scrolls to raise level", "mechanic", "-", "removed", "cut", mech="config",
   rep="Higher ink in the Create mixer", notes="scrollMerging = false")
 r(ISS, "mechanic:cauldron_potion_brewing", "Vanilla potions in the alchemist cauldron", "mechanic", "-", "removed", "cut",
-  mech="config", rep="exile_core:alchemist_cauldron (cauldron map, #63)", notes="allowCauldronBrewing = false")
+  mech="config", rep="exile_core:cauldron (cauldron map, #63)", notes="allowCauldronBrewing = false")
 r(ISS, "mechanic:scroll_recycling", "Scroll recycling in the alchemist cauldron", "mechanic", 1, "Act 1", "hook", mech="core-hook",
-  rep="exile_core:alchemist_cauldron or the Create mixer (#63)", notes="Rides on the Iron's cauldron until it goes")
+  rep="exile_core:cauldron or the Create mixer (#63)", notes="Rides on the Iron's cauldron until it goes")
 r(ISS, "mechanic:wandering_trader_trades", "Wandering trader scroll and ink trades", "mechanic", "-", "removed", "cut",
   mech="config", rep="Exile Commons Scribe trades in coins (#26)", notes="additionalWanderingTraderTrades = false; emeralds (rule 8)")
 r(ISS, "mechanic:spell_griefing", "Spells break terrain", "mechanic", "-", "removed", "cut", mech="config",
@@ -81,9 +81,9 @@ r(ISS, i("scroll_forge"), "Scroll Forge", "block", 1, "brass sheet and glass len
 r(ISS, i("arcane_anvil"), "Arcane Anvil", "block", "-", "", "cut", mech="datapack",
   rep="tconstruct:modifier_worktable (combining) and the inscription table (spells)", notes="Upgrades, imbuing and merging are numbers or foci")
 r(ISS, i("alchemist_cauldron"), "Alchemist Cauldron", "block", 1, "iron, essences", "hook", station="exile:alchemy_bench", skill="alchemy",
-  mech="core-hook", rep="exile_core:alchemist_cauldron (#63, PR #87)", notes="Ink moved to the Create mixer now; elixirs, blood vials, recycling ride here until #87 merges")
+  mech="core-hook", rep="exile_core:cauldron (#63, PR #87)", notes="Ink moved to the Create mixer now; elixirs, blood vials, recycling ride here until #87 merges")
 r(ISS, i("blood_cauldron"), "Blood Cauldron", "block", 5, "catacombs; blood school", "hook", mech="core-hook",
-  rep="exile_core:alchemist_cauldron (#63)", notes="Fills blood vials from mobs killed beside it; blood focus Act 5")
+  rep="exile_core:cauldron (#63)", notes="Fills blood vials from mobs killed beside it; blood focus Act 5")
 r(ISS, i("pedestal"), "Pedestal", "block", 0, "merged", "merge", mech="datapack", rep="supplementaries:pedestal",
   notes="Wave 3: same display pedestal from stone bricks; recipe off, the block drops Supplementaries' pedestal")
 

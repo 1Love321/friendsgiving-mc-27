@@ -3,5 +3,6 @@
     "exile_tinkers:loose_sandstone"
   ],
   "knappable": false,
-  "display": "minecraft:sandstone"
+  "display": "minecraft:sandstone",
+  "hammer_uses": 16
 }
