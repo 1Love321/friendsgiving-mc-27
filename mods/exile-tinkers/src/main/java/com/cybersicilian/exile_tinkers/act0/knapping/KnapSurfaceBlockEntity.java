@@ -134,6 +134,7 @@ public class KnapSurfaceBlockEntity extends BlockEntity {
                 chips = strike.chips();
                 play(look.getSoundType().getHitSound(), 0.7F, 0.9F + server.random.nextFloat() * 0.4F);
                 server.sendParticles(dust, cx, cy, cz, 5, 0.03, 0.02, 0.03, 0.05);
+                crack(server, dust, look, cx, cy, cz);
                 sync();
             }
             case RUINED -> {
@@ -156,6 +157,21 @@ public class KnapSurfaceBlockEntity extends BlockEntity {
                     train(player, chosen);
                 }
             }
+        }
+    }
+
+    /**
+     * The strike's crack (Ian, 2026-11-29: skeuomorphic actions are animated): a sharp high snap of the stone over the
+     * dull hit, and a few chips flung up and away from the stone's centre. The renderer draws the struck flake flying.
+     */
+    private void crack(ServerLevel server, BlockParticleOption dust, BlockState look, double cx, double cy, double cz) {
+        play(look.getSoundType().getBreakSound(), 0.35F, 1.7F + server.random.nextFloat() * 0.2F);
+        double ox = cx - (worldPosition.getX() + 0.5);
+        double oz = cz - (worldPosition.getZ() + 0.5);
+        for (int i = 0; i < 3; i++) {
+            // count 0: the spread arguments are the particle's velocity
+            server.sendParticles(dust, cx, cy, cz, 0, ox * 0.6 + (server.random.nextDouble() - 0.5) * 0.12,
+                    0.18 + server.random.nextDouble() * 0.1, oz * 0.6 + (server.random.nextDouble() - 0.5) * 0.12, 1.0);
         }
     }
 
