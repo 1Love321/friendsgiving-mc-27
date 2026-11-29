@@ -34,6 +34,7 @@ with everything except Immersive Portals, and run 9 showed Immersive Portals boo
 | 17 | as 15, plus the Accessories Compatibility Layer | every mod constructs, no Accessories or Curios errors (833 errors vs 832 in the control); stops at #308 |
 | 18 | `claude/carry-on-construction-937020` (#298) control: as 17 on port 25602, `BOOT_SKIP=exile_core` | every mod constructs; 833 errors; stops at #308 |
 | 19 | as 18 with Exile Core (Carry On gated by Construction) | every mod constructs, `CarryOnCompat` loads; 833 errors and the same 75 tag errors as the control (no `exile:carry` tag errors); stops at #308 |
+| 14 (main, 2026-11-29) | `main` plus Bok's Banging Butterflies 7.10.12 (#314); install cloned from the earlier pack-run, synced by packwiz, port 25611 | Butterfly Mod loaded with no errors of its own; then `Failed to load datapacks` at Create's sequenced-assembly parser (IndexOutOfBounds, the #308 failure already on `main`), so no world. Data packs are not in this boot, so the jar tag and loot override were not exercised |
 
 ## Fixes made
 
