@@ -1,0 +1,63 @@
+{
+  "_comment": "Bosses family (docs/progression/families/bosses.md, 2026-11-29 structure mods): Act 0 (trek:overworld/medium/dirt_hut). No vanilla gear (Tinkers casts), no emeralds (coins), no XP bottles, no enchanted books or brewed potions, nothing above the act.",
+  "pools": [
+    {
+      "entries": [
+        {
+          "functions": [
+            {
+              "count": {
+                "max": 3,
+                "min": 1
+              },
+              "function": "minecraft:set_count"
+            }
+          ],
+          "name": "minecraft:rotten_flesh",
+          "type": "minecraft:item",
+          "weight": 1
+        }
+      ],
+      "rolls": 2
+    },
+    {
+      "entries": [
+        {
+          "functions": [
+            {
+              "count": {
+                "max": 2,
+                "min": 1
+              },
+              "function": "minecraft:set_count"
+            }
+          ],
+          "name": "minecraft:string",
+          "type": "minecraft:item",
+          "weight": 1
+        }
+      ],
+      "rolls": 1
+    },
+    {
+      "entries": [
+        {
+          "functions": [
+            {
+              "count": {
+                "max": 2,
+                "min": 1
+              },
+              "function": "minecraft:set_count"
+            }
+          ],
+          "name": "minecraft:wheat_seeds",
+          "type": "minecraft:item",
+          "weight": 1
+        }
+      ],
+      "rolls": 2
+    }
+  ],
+  "type": "minecraft:chest"
+}

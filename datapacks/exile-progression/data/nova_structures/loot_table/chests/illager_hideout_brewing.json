@@ -1,0 +1,66 @@
+{
+  "_comment": "Bosses family (docs/progression/families/bosses.md, 2026-11-29 structure mods): Act 2 (via nova_structures:chests/illager_hideout_random). No vanilla gear (Tinkers casts), no emeralds (coins), no XP bottles, no enchanted books or brewed potions, nothing above the act.",
+  "functions": [
+    {
+      "function": "minecraft:reference",
+      "name": "nova_structures:loot_modifier"
+    }
+  ],
+  "pools": [
+    {
+      "entries": [
+        {
+          "functions": [
+            {
+              "add": false,
+              "count": {
+                "max": 2.0,
+                "min": 1.0,
+                "type": "minecraft:uniform"
+              },
+              "function": "minecraft:set_count"
+            }
+          ],
+          "name": "minecraft:fermented_spider_eye",
+          "type": "minecraft:item"
+        },
+        {
+          "functions": [
+            {
+              "add": false,
+              "count": {
+                "max": 2,
+                "min": 1,
+                "type": "minecraft:uniform"
+              },
+              "function": "minecraft:set_count"
+            }
+          ],
+          "name": "minecraft:glistering_melon_slice",
+          "type": "minecraft:item"
+        },
+        {
+          "name": "minecraft:rabbit_foot",
+          "type": "minecraft:item"
+        },
+        {
+          "functions": [
+            {
+              "add": false,
+              "count": {
+                "max": 5.0,
+                "min": 3.0,
+                "type": "minecraft:uniform"
+              },
+              "function": "minecraft:set_count"
+            }
+          ],
+          "name": "minecraft:golden_carrot",
+          "type": "minecraft:item"
+        }
+      ],
+      "rolls": 3
+    }
+  ],
+  "type": "minecraft:chest"
+}

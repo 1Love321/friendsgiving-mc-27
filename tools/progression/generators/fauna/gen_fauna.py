@@ -198,11 +198,19 @@ def mob_rows(idx, table, gen, sp):
 
 
 def write_ledger(rows):
+    """The generated rows, then every row already in the ledger for a mod this generator doesn't write (Species and the
+    trough are hand-written there), so a rerun never drops another pass's rows."""
+    path = os.path.join(ROOT, "docs/progression/ledger/fauna.csv")
+    owned = {r[0] for r in rows}
+    kept = []
+    if os.path.exists(path):
+        with open(path, newline="", encoding="utf-8") as f:
+            kept = [r for r in list(csv.reader(f))[1:] if r and r[0] not in owned]
     buf = io.StringIO()
     w = csv.writer(buf, lineterminator="\n")
     w.writerow(["mod", "item", "name", "kind", "act", "gate", "station", "skill", "level", "change", "mechanism",
                 "replaced_by", "notes"])
-    w.writerows(rows)
+    w.writerows(rows + kept)
     emit(os.path.join(ROOT, "docs/progression/ledger/fauna.csv"), buf.getvalue())
 
 

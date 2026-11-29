@@ -1,0 +1,38 @@
+{
+  "_comment": "Bosses family (docs/progression/families/bosses.md, 2026-11-29 structure mods): nova_structures:witch_villa's own biomes from the settling ring outward (Act 2); optional entries so a missing biome never breaks the load.",
+  "replace": true,
+  "values": [
+    {
+      "id": "clifftree:bog",
+      "required": false
+    },
+    {
+      "id": "minecraft:mangrove_swamp",
+      "required": false
+    },
+    {
+      "id": "minecraft:swamp",
+      "required": false
+    },
+    {
+      "id": "regions_unexplored:bayou",
+      "required": false
+    },
+    {
+      "id": "regions_unexplored:fen",
+      "required": false
+    },
+    {
+      "id": "regions_unexplored:flooded_plains",
+      "required": false
+    },
+    {
+      "id": "regions_unexplored:fungal_fen",
+      "required": false
+    },
+    {
+      "id": "regions_unexplored:giant_bayou",
+      "required": false
+    }
+  ]
+}

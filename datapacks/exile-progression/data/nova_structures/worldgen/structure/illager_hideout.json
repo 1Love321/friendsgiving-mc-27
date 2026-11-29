@@ -1,0 +1,20 @@
+{
+  "_comment": "Bosses family (docs/progression/families/bosses.md, 2026-11-29 structure mods): ring floor: settling and out (Act 2, levels 12-20); was #nova_structures:illager_hideout.",
+  "biomes": "#nova_structures:exile_ring/illager_hideout",
+  "dimension_padding": {
+    "bottom": 3,
+    "top": 300
+  },
+  "liquid_settings": "ignore_waterlogging",
+  "max_distance_from_center": 100,
+  "size": 6,
+  "spawn_overrides": {},
+  "start_height": {
+    "absolute": -32
+  },
+  "start_pool": "nova_structures:illager_hideout_heart",
+  "step": "underground_structures",
+  "terrain_adaptation": "encapsulate",
+  "type": "minecraft:jigsaw",
+  "use_expansion_hack": false
+}

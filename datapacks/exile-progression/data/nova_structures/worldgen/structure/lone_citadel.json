@@ -1,0 +1,16 @@
+{
+  "_comment": "Bosses family (docs/progression/families/bosses.md, 2026-11-29 structure mods): ring floor: hardlands and out (Act 5, levels 36-45); was #nova_structures:collections/snowy_structures.",
+  "biomes": "#nova_structures:exile_ring/lone_citadel",
+  "liquid_settings": "ignore_waterlogging",
+  "max_distance_from_center": 128,
+  "size": 20,
+  "spawn_overrides": {},
+  "start_height": {
+    "absolute": 106
+  },
+  "start_jigsaw_name": "nova_structures:lone_citadel_frame_anchor",
+  "start_pool": "nova_structures:lone_citadel/start",
+  "step": "underground_decoration",
+  "type": "minecraft:jigsaw",
+  "use_expansion_hack": false
+}

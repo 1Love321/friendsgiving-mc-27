@@ -1,0 +1,78 @@
+{
+  "pools": [
+    {
+      "bonus_rolls": 0,
+      "entries": [
+        {
+          "functions": [
+            {
+              "count": {
+                "max": 2,
+                "min": 1
+              },
+              "function": "minecraft:set_count"
+            }
+          ],
+          "name": "minecraft:phantom_membrane",
+          "type": "minecraft:item",
+          "weight": 2
+        },
+        {
+          "name": "minecraft:skeleton_skull",
+          "type": "minecraft:item"
+        },
+        {
+          "name": "species:springling_egg",
+          "type": "minecraft:item"
+        },
+        {
+          "name": "minecraft:sniffer_egg",
+          "type": "minecraft:item"
+        },
+        {
+          "name": "minecraft:turtle_scute",
+          "type": "minecraft:item"
+        },
+        {
+          "functions": [
+            {
+              "count": {
+                "max": 3,
+                "min": 1
+              },
+              "function": "minecraft:set_count"
+            }
+          ],
+          "name": "minecraft:raw_iron",
+          "type": "minecraft:item"
+        },
+        {
+          "functions": [
+            {
+              "count": {
+                "max": 3,
+                "min": 1
+              },
+              "function": "minecraft:set_count"
+            }
+          ],
+          "name": "minecraft:nautilus_shell",
+          "type": "minecraft:item"
+        },
+        {
+          "name": "minecraft:amethyst_shard",
+          "type": "minecraft:item"
+        },
+        {
+          "name": "minecraft:coal",
+          "type": "minecraft:item",
+          "weight": 2
+        }
+      ],
+      "rolls": 1
+    }
+  ],
+  "random_sequence": "species:archaeology/paleontology_dig_site/rare",
+  "type": "minecraft:archaeology",
+  "_comment": "Fauna family: the dig sites are Act 1 (badlands); raw gold is Act 2, so it leaves the rare finds."
+}

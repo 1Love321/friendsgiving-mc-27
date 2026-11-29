@@ -1,0 +1,30 @@
+{
+  "_comment": "Bosses family (docs/progression/families/bosses.md, 2026-11-29 structure mods): nova_structures:badlands_miner_outpost's own biomes from the frontier ring outward (Act 3); optional entries so a missing biome never breaks the load.",
+  "replace": true,
+  "values": [
+    {
+      "id": "byg:atacama_desert",
+      "required": false
+    },
+    {
+      "id": "minecraft:badlands",
+      "required": false
+    },
+    {
+      "id": "minecraft:wooded_badlands",
+      "required": false
+    },
+    {
+      "id": "regions_unexplored:arid_mountains",
+      "required": false
+    },
+    {
+      "id": "regions_unexplored:outback",
+      "required": false
+    },
+    {
+      "id": "terralith:savanna_badlands",
+      "required": false
+    }
+  ]
+}

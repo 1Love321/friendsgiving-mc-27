@@ -1,0 +1,41 @@
+{
+  "pools": [
+    {
+      "bonus_rolls": 0.0,
+      "entries": [
+        {
+          "type": "minecraft:empty"
+        }
+      ],
+      "rolls": {
+        "max": 1,
+        "min": 0
+      }
+    },
+    {
+      "entries": [
+        {
+          "type": "minecraft:loot_table",
+          "value": "alexscaves:chests/underground_cabin",
+          "weight": 15
+        },
+        {
+          "functions": [
+            {
+              "function": "minecraft:set_custom_data",
+              "tag": "{CaveBiome:\"alexscaves:forlorn_hollows\"}"
+            }
+          ],
+          "name": "alexscaves:cave_tablet",
+          "type": "minecraft:item",
+          "weight": 10
+        }
+      ],
+      "name": "underground_cabin_forlorn_hollows",
+      "rolls": {
+        "max": 22,
+        "min": 12
+      }
+    }
+  ]
+}

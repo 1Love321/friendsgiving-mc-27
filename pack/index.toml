@@ -33,6 +33,10 @@ file = "config/Weather2/Wind.toml"
 hash = "d1408bc6718126bf2a794c25520c87152e781987da8a12af4703a88c305dce51"
 
 [[files]]
+file = "config/accdelight.json"
+hash = "a1b31e07d9a68db706efc28a11a667543b8c166d41f4f18f1d6201c33c324658"
+
+[[files]]
 file = "config/aether-client.toml"
 hash = "f12705548bf3c00a7e7fd6d57b1ff9575d18bdd07978ce5f1bd659babb60e068"
 
@@ -43,6 +47,10 @@ hash = "485a590d4e49958b833448b7379df1da6919a235ffd441b2b2e3d177eece8742"
 [[files]]
 file = "config/aether-server.toml"
 hash = "e17152b5124d6e641739a694b01a14e6946c57eb002f0eed877eb02b06721fe4"
+
+[[files]]
+file = "config/alexscaves-general.toml"
+hash = "fe8c7bc9a0d7d05403b35bfe33fd4219da77639935a146054d1704814a6aa3ab"
 
 [[files]]
 file = "config/almostunified/placeholders.json"
@@ -59,6 +67,10 @@ hash = "4b0e2eb9318e39a40a011adb1c033c394d49a607624eab1d266d3175f800cb80"
 [[files]]
 file = "config/almostunified/unification/materials.json"
 hash = "ce84413ceb7535ed407210e180f18a62d89029f5c70b4ec578e64f51e33db79d"
+
+[[files]]
+file = "config/amcdelight.json"
+hash = "fabe75fdb1f3bfd2a57e57805cf58de5dd5ed451eadb195d4f69e522723d7d7e"
 
 [[files]]
 file = "config/amendments-common.toml"
@@ -285,6 +297,10 @@ file = "config/everycomp-hazardous.toml"
 hash = "f4fb1c7383451603f4565004d31219998961ad7f65137323ff83496b810f6406"
 
 [[files]]
+file = "config/exposure-server.toml"
+hash = "ecb881cf0f8827931c9a148b41d4d84dab760b0863c34ea8abaee08b4f9f09af"
+
+[[files]]
 file = "config/extendedae-common.toml"
 hash = "6141b4c72c47749b4249c46221dd789d6cb990df359a306c691a5a640fc7405e"
 
@@ -339,6 +355,10 @@ hash = "d0986145b8c48a15546fe14fb555c6fe6fc4bb26ae435c43c6f8c0d0babca8e7"
 [[files]]
 file = "config/horseman-server.toml"
 hash = "dc0fae1fec5cb0863b402a732cccad44a0fef99cf3c0f23338243c5dd15a5ff6"
+
+[[files]]
+file = "config/immersive_melodies.json"
+hash = "80507a5abd8ab605ab8e52ffa5d43157facb06902b56f39b3f28e8defec68b42"
 
 [[files]]
 file = "config/immersive_portals.json"
@@ -459,6 +479,10 @@ hash = "e5a0c895128eb4bc373d70944f044372003bd17f400b1e01d804ac277724b256"
 [[files]]
 file = "config/twilightforest-common.toml"
 hash = "d702ec7b8a124a526ed773c9f023c496f0d2740acfc0d5e8718f1c752fb1bf72"
+
+[[files]]
+file = "config/vinery-common.toml"
+hash = "e9677cdcf21a36ab21e6f42a4cc21bb4d16d6277f508a0cf2f8f2091f2f0c7f3"
 
 [[files]]
 file = "mods/3dskinlayers.pw.toml"

@@ -427,3 +427,133 @@ hybrid_birds,hybrid_birds:cooked_puffin,Cooked Puffin,item,0,"Hunting, fishing o
 hybrid_birds,hybrid_birds:cooked_egg,Cooked Egg,item,0,"Hunting, fishing or livestock; cooked at a campfire",,,,keep,none,,Food row in foods/hybrid_birds.json (150 kcal)
 hybrid_birds,hybrid_birds:cooked_turducken,Cooked Turducken,item,0,"Hunting, fishing or livestock; cooked at a campfire",,,,keep,none,,Food row in foods/hybrid_birds.json (1600 kcal)
 crittersandcompanions,crittersandcompanions:koi_fish,Koi Fish,item,0,"Hunting, fishing or livestock; cooked at a campfire",,,,keep,none,,Food row in foods/crittersandcompanions.json (150 kcal)
+species,species:*,,item,1,"Dropped by its mob, found in its structure, or made from those drops",,,,keep,none,,Catch-all; rows below override
+species,species:*_spawn_egg,,item,0,Creative only,,,,hide,datapack,,Every mob has its own mob: row
+species,species:v1,,item,0,Not an item: a model or icon file only (never registered),,,,hide,datapack,,
+species,species:v2,,item,0,Not an item: a model or icon file only (never registered),,,,hide,datapack,,
+species,species:v3,,item,0,Not an item: a model or icon file only (never registered),,,,hide,datapack,,
+species,species:v4,,item,0,Not an item: a model or icon file only (never registered),,,,hide,datapack,,
+species,species:tab,,item,0,Not an item: a model or icon file only (never registered),,,,hide,datapack,,
+species,species:logo,,item,0,Not an item: a model or icon file only (never registered),,,,hide,datapack,,
+species,species:logo_trinkets,,item,0,Not an item: a model or icon file only (never registered),,,,hide,datapack,,
+species,species:large_handheld,,item,0,Not an item: a model or icon file only (never registered),,,,hide,datapack,,
+species,species:whenEaten,,item,0,Not an item: a model or icon file only (never registered),,,,hide,datapack,,
+species,species:crankbow_pulling_*,,item,0,Not an item: a model or icon file only (never registered),,,,hide,datapack,,
+species,species:crankbow_standby,,item,0,Not an item: a model or icon file only (never registered),,,,hide,datapack,,
+species,species:crankbow_template,,item,0,Not an item: a model or icon file only (never registered),,,,hide,datapack,,
+species,species:crankbow_small_template,,item,0,Not an item: a model or icon file only (never registered),,,,hide,datapack,,
+species,species:spectralibur_[0-5],,item,0,Not an item: a model or icon file only (never registered),,,,hide,datapack,,
+species,species:coil_placing,,item,0,Not an item: a model or icon file only (never registered),,,,hide,datapack,,
+species,species:coil_not_placing,,item,0,Not an item: a model or icon file only (never registered),,,,hide,datapack,,
+species,species:harpoon_cast,,item,0,Not an item: a model or icon file only (never registered),,,,hide,datapack,,
+species,species:harpoon_not_cast,,item,0,Not an item: a model or icon file only (never registered),,,,hide,datapack,,
+species,species:ricoshield_blocking,,item,0,Not an item: a model or icon file only (never registered),,,,hide,datapack,,
+species,species:wicked_mask_worn,,item,0,Not an item: a model or icon file only (never registered),,,,hide,datapack,,
+species,species:gem_apple,,item,0,Not an item: a model or icon file only (never registered),,,,hide,datapack,,
+species,species:enchanted_gem_apple,,item,0,Not an item: a model or icon file only (never registered),,,,hide,datapack,,
+species,species:advanced_potion,,item,0,Not an item: a model or icon file only (never registered),,,,hide,datapack,,
+species,species:totem_of_dying,,item,0,Not an item: a model or icon file only (never registered),,,,hide,datapack,,
+species,species:tide_monk_bucket,,item,0,Not an item: a model or icon file only (never registered),,,,hide,datapack,,
+species,mob:species:birt,Birt,mob,0,Found in birch and flower forests (birted birch trees); level band 1,,,,hook,core-hook,Bestiary entry (Exile Core #19),Scientific name Betulavis loquax. Cage critter (request); its eggs count as #c:eggs
+species,mob:species:flaminco,Flaminco,mob,0,"Found in swamp, mangrove swamp, river, beach; level band 1",,,,hook,core-hook,Bestiary entry (Exile Core #19),Scientific name Phoenicopterus gyrans. No loot table
+species,mob:species:deepfish,Deepfish,mob,1,Found in underground water; level band 10,,,,hook,core-hook,Bestiary entry (Exile Core #19),Scientific name Abyssopiscis ululans. Bucketable; drops slime
+species,mob:species:limpet,Limpet,mob,1,Found in cave stone (not the deep dark); level band 10,,,,hook,core-hook,Bestiary entry (Exile Core #19),Scientific name Gemmipatella lapidaria. Rockhounding: its shell holds coal or amethyst only (mechanic row)
+species,mob:species:stackatick,Stackatick,mob,1,"Found in badlands, savanna; level band 10",,,,hook,core-hook,Bestiary entry (Exile Core #19),"Scientific name Cumulixodes turritus. Tamed with honeycomb, bred on honeycomb blocks"
+species,mob:species:treeper,Treeper,mob,1,Found in old growth spruce and pine taiga; level band 10,,,,hook,core-hook,Bestiary entry (Exile Core #19),Scientific name Silvambulus pinifer. Drops the ancient pinecone
+species,mob:species:trooper,Trooper,mob,1,Found in grown from a planted ancient pinecone; level band 10,,,,hook,core-hook,Bestiary entry (Exile Core #19),Scientific name Silvambulus pinifer. The treeper's sapling form; tameable
+species,mob:species:goober,Goober,mob,1,Found in hatched from a petrified egg (paleontology dig sites); level band 10,,,,hook,core-hook,Bestiary entry (Exile Core #19),Scientific name Sternutosaurus somnolentus. Its sneeze (goober goo) turns blocks alphacene
+species,mob:species:springling,Springling,mob,1,Found in hatched from a springling egg (dig sites); level band 10,,,,hook,core-hook,Bestiary entry (Exile Core #19),Scientific name Spiracollis extensibilis. Tamed with saplings
+species,mob:species:cruncher,Cruncher,mob,2,"Found in hatched from a cruncher egg (dig sites, epic finds); level band 20",,,,hook,core-hook,Bestiary entry (Exile Core #19),"Scientific name Frangosaurus vorax. Fed meat, it hunts and coughs up pellets of its kills' drops"
+species,mob:species:mammutilation,Mammutilation,mob,2,"Found in remnants in frozen peaks, ice spikes, frozen rivers and oceans; woken by lightning; level band 20",,,,hook,core-hook,Bestiary entry (Exile Core #19),Scientific name Mammuthus fulminatus. Gives ichor; kin of Naturalist's mammoth
+species,mob:species:wraptor,Wraptor,mob,5,"Found in warped forest (the Nether), wraptor coops; level band 50",,,,hook,core-hook,Bestiary entry (Exile Core #19),Scientific name Plumiraptor distortus. Sheared for feathers; eggs hatch under an anvil
+species,mob:species:ghoul,Ghoul,mob,1,Found in overworld at night; level band 10,,,,hook,core-hook,Bestiary entry (Exile Core #19),Scientific name Ghula vigilans. Hostile
+species,mob:species:wicked,Wicked,mob,1,Found in overworld at night; level band 10,,,,hook,core-hook,Bestiary entry (Exile Core #19),Scientific name Obsessor nequam. Hostile; drops wicked wax
+species,mob:species:bewereager,Bewereager,mob,1,Found in overworld; tamed wolves turn on full-moon nights; level band 10,,,,hook,core-hook,Bestiary entry (Exile Core #19),Scientific name Castor lycanthropus. Hostile; drops werefang and iron
+species,mob:species:cliff_hanger,Cliff Hanger,mob,1,Found in overworld stone and cliffs; level band 10,,,,hook,core-hook,Bestiary entry (Exile Core #19),Scientific name Pendulator insidians rupestris. Hostile ambusher; drops coil
+species,mob:species:leaf_hanger,Leaf Hanger,mob,1,"Found in swamp, mangrove swamp, lush caves; level band 10",,,,hook,core-hook,Bestiary entry (Exile Core #19),Scientific name Pendulator insidians frondicola. Hostile ambusher; drops coil
+species,mob:species:droul,Droul,mob,2,Found in overworld; besieges at night; level band 20,,,,hook,core-hook,Bestiary entry (Exile Core #19),Scientific name Ghula sanguinaria. Hostile
+species,mob:species:quake,Quake,mob,2,Found in overworld at night; level band 20,,,,hook,core-hook,Bestiary entry (Exile Core #19),Scientific name Tremor percussor. Hostile; drops the kinetic core and the Spawner disc
+species,mob:species:spectre,Spectre,mob,2,Found in the Spectralibur Chamber (forests); released by Spectralibur; level band 20,,,,hook,core-hook,Bestiary entry (Exile Core #19),Scientific name Phantasma gladiatorium. Hostile; drops broken links
+species,mob:species:fracture,Fracture,mob,2,Found in a fractured item in a jukebox (unverified); level band 20,,,,hook,core-hook,Bestiary entry (Exile Core #19),No Systema name yet: proposed Fractura dissonans (request); fractures music discs
+species,structure:species:paleontology_dig_site,Paleontology Dig Site,structure,1,Badlands (mesa mineshaft biomes); brushed red suspicious sand gives fossils and ancient eggs,,,,loot,datapack,,Rare finds lose raw gold (Act 2)
+species,structure:species:libra,Libra,structure,1,"Taiga, mountains, dark forest",,,,loot,datapack,,Chest loses XP bottles (rule 8) and the Scattershot book
+species,structure:species:spectralibur_chamber,Spectralibur Chamber,structure,2,Forests; waves of spectres guard Spectralibur on its pedestal,,,,hook,core-hook,"Spectralibur becomes a Tinkers summoning modifier (gear family, #578)",Its prize is gear (rule 6)
+species,structure:species:wraptor_coop,Wraptor Coop,structure,5,Warped forest (the Nether),,,,keep,none,,"Chest: gold, netherite scrap and a wither skull, all Act 4-5"
+species,loot:species:chests/libra_chest,Libra chest,loot,1,Libra,,,,loot,datapack,,XP bottles out; book plain
+species,loot:species:archaeology/paleontology_dig_site/rare,Dig site rare finds,loot,1,Paleontology dig site brushing,,,,loot,datapack,,Raw gold out
+species,mechanic:species:birted_birch,Birted birch trees,mechanic,0,Birch and flower forests: a birch with a birt dwelling,,,,keep,none,,A vanilla-shaped birch beside Dynamic Trees' birches (nature family check)
+species,mechanic:species:mammutilation_remnant,Mammutilation remnant,mechanic,2,Frozen biomes: frozen meat and hair under the ice,,,,keep,none,,Lightning wakes the Mammutilation
+species,mechanic:species:limpet_ores,Limpet ores,mechanic,1,"A limpet's shell holds coal or amethyst; lapis, diamond, emerald and uranium entries are off",,,,config,datapack,,"data/species/gameplay/limpet_ores overrides. Lapis is Act 3, diamond Act 6, emerald cut (rule 8)"
+species,mechanic:species:cruncher_pellets,Cruncher pellets,mechanic,2,A fed cruncher coughs up a pellet holding the drops of the mobs it ate,,,,keep,none,,The drops are those mobs' own; mob heads come this way
+species,mechanic:species:goober_goo,Goober goo,mechanic,1,"A tickled goober sneezes goo that turns grass, moss and mushrooms alphacene",,,,keep,none,,
+species,mechanic:species:bewereager_full_moon,Full-moon wolves,mechanic,1,Tamed wolves turn into bewereagers on full-moon nights,,,,keep,none,,Server config tamedWolvesTransform (default true); a design call
+species,mechanic:species:wicked_mask_disguise,Wicked Mask disguise,mechanic,1,"The mask imprints a mob; worn, you look and sound like it",,,,keep,none,,A stealth verb no other item has; a design call
+species,mechanic:species:enchantments,Crankbow enchantments,mechanic,-,"Capacity, Quick Crank, Sparing, Scattershot: on no table, trade or loot (the vanilla family's enchantment tags replace every jar's lists)",,,,cut,datapack,Tinkers modifiers (gear family),
+species,species:crankbow,Crankbow,item,-,No mod gear (rule 6),,,,cut,datapack,tconstruct:crossbow,Ask gear: werefang as an input to Tinkers' Quick Charge
+species,species:ricoshield,Ricoshield,item,-,No mod gear (rule 6),,,,cut,datapack,tconstruct:travelers_shield,Ask gear: kinetic core as an input to Tinkers' Reflecting
+species,species:harpoon,Harpoon,item,-,No mod gear (rule 6),,,,cut,datapack,tconstruct:javelin,Reeling in stays with the fauna Grapple modifier
+species,species:spectralibur,Spectralibur,item,2,The Spectralibur Chamber's prize; kills fill it with souls it releases as spectres,,,,hook,core-hook,"A Tinkers summoning modifier (gear family, #578)",Stays until the modifier exists (rule 9)
+species,species:spectralibur_pedestal,Spectralibur Pedestal,block,2,The chamber's pedestal; not craftable,,,,keep,none,,
+species,species:cranktrap,Cranktrap,block,1,Werefangs and iron (#c:ingots/iron),exile:forge,smithing,5,recipe,datapack,,"A placed jaw trap, not hand gear"
+species,species:deflector_dummy,Deflector Dummy,item,2,"A kinetic core (quake), a carved pumpkin and a slab",exile:workbench,construction,10,keep,none,,"Powered, it soaks 80 damage"
+species,species:wicked_mask,Wicked Mask,item,1,Wicked wax and string,exile:loom,tailoring,5,keep,none,,"Disguise, no armour; a design call"
+species,species:smoke_bomb,Smoke Bomb,item,1,Wicked wax and gunpowder,,,,keep,none,,Thrown
+species,species:wicked_swapper,Wicked Swapper,item,1,Wicked wax and an ender pearl,,,,keep,none,,Thrown: swaps places
+species,recipe:species:arrow_from_werefang,Arrows from a werefang,recipe,-,Removed,,,,cut,datapack,tconstruct:arrow,Vanilla arrows are Tinkers'
+species,recipe:species:leather_from_frozen_meat,Leather smelted from frozen meat,recipe,-,Removed,,,,cut,datapack,minecraft:leather,Leather is tanned on the drying rack; frozen meat into #exile_core:raw_hides is a request
+species,species:werefang,Werefang,item,1,Dropped by bewereagers,,,,keep,none,,"Bone meal, cranktraps, wicked treats"
+species,species:ghoul_tongue,Ghoul Tongue,item,1,Dropped by ghouls,,,,keep,none,,"Food row in foods/species.json (90 kcal, never eat); Alchemy request"
+species,species:wicked_wax,Wicked Wax,item,1,Dropped by the wicked,,,,keep,none,,
+species,species:wicked_dope,Wicked Dope,item,1,Wicked wax around a bone,exile:alchemy_bench,alchemy,5,keep,none,,A tonic: raises the levels of your Wicked effects
+species,species:wicked_treat,Wicked Treat,item,1,Werefangs and wicked wax,,,,keep,none,,Fed to a mob
+species,species:monster_meal,Monster Meal,item,1,Wicked wax and rotten flesh,exile:kitchen,cooking,5,keep,none,,Food row in foods/species.json (120 kcal); a random Wicked effect
+species,species:kinetic_core,Kinetic Core,item,2,Dropped by quakes,,,,keep,none,,
+species,species:broken_links,Broken Links,item,2,Dropped by spectres,,,,keep,none,,Two make two chain: salvage of a chain drop
+species,species:coil,Coil,item,1,Dropped by hangers,,,,keep,none,,A line strung between two points
+species,species:ichor*,Ichor,item,2,Bottled from the Mammutilation,,,,keep,none,,Alchemy request; the youth potion's base
+species,species:youth_potion,Youth Potion,item,2,"Ichor, an egg (#c:eggs) and phantom membrane",exile:alchemy_bench,alchemy,10,keep,none,,Turns a mob into its young
+species,species:frozen_hair,Frozen Hair,block,2,Mammutilation remnants,,,,keep,none,,Two brown wool
+species,species:frozen_meat,Frozen Meat,block,2,Mammutilation remnants,,,,keep,none,,Its leather shortcut is cut
+species,species:ancient_pinecone,Ancient Pinecone,item,1,Dropped by treepers,,,,keep,none,,"Planted, a trooper grows"
+species,species:trooper,Trooper,block,1,A planted ancient pinecone,,,,keep,none,,
+species,species:potted_trooper,Potted Trooper,block,1,A trooper in a flower pot,,,,keep,none,,Furniture: decor
+species,species:cruncher_pellet,Cruncher Pellet,block,2,Coughed up by a fed cruncher,,,,keep,none,,"Broken, it gives its kills' drops"
+species,species:deepfish_bucket,Bucket of Deepfish,item,1,A water bucket on a deepfish,,,,keep,none,,
+species,species:birt_egg,Birt Egg,item,0,Laid in birt dwellings,,,,keep,none,,"Thrown, it roots a mob in place; in #c:eggs, so it bakes like an egg"
+species,species:birt_dwelling,Birt Dwelling,block,0,Birt eggs around a birch log; also in birted birches,,,,keep,none,,Furniture: decor
+species,species:birtday_cake,Birtday Cake,block,1,"Milk, birt eggs, iron (#c:ingots/iron) and redstone (#c:dusts/redstone)",exile:kitchen,cooking,5,recipe,datapack,,Placed and sliced
+species,species:birtday_cake_slice,Birtday Cake Slice,item,1,A slice of the placed cake,exile:kitchen,cooking,5,keep,none,,Food row in foods/species.json (220 kcal); roots you in place briefly
+species,species:cracked_wraptor_egg,Cracked Wraptor Egg,item,5,A wraptor egg cracked open,,,,keep,none,,Food row in foods/species.json (320 kcal)
+species,species:wraptor_egg,Wraptor Egg,block,5,"Laid by wraptors on soul soil, magma or warped nylium",,,,keep,none,,Hatches under an anvil
+species,species:petrified_egg,Petrified Egg,block,1,Dig site epic finds,,,,keep,none,,Hatches by fire into a goober
+species,species:cruncher_egg,Cruncher Egg,block,1,Dig site epic finds,,,,keep,none,,The cruncher itself is Act 2: it must be fed meat
+species,species:springling_egg,Springling Egg,block,1,Dig site rare and epic finds,,,,keep,none,,
+species,species:red_suspicious_sand,Red Suspicious Sand,block,1,Placed in dig sites; brushed,,,,keep,none,,Brush is Act 0 copper
+species,species:fossilized_*,Fossils,block,1,Dig site common finds,,,,keep,none,,#species:fossils
+species,species:*_fossil_mount,Fossil mounts,block,1,Two fossil kinds on planks,exile:carpentry_bench,construction,5,keep,none,,Furniture: museum trophy (value 5)
+species,species:fossil_stand,Fossil Stand,item,1,Two fossils,exile:carpentry_bench,construction,5,keep,none,,"A display entity, like a painting"
+species,species:alphacene_*,Alphacene blocks,block,1,"Goober goo on grass, moss or mushrooms",,,,keep,none,,Prehistoric look; dirt and sniffer tags as their vanilla kin
+species,species:bone_*,"Bone blocks (bark, spike, vertebra)",block,0,Bone blocks and bones,,,,keep,none,,Building blocks; each crafts back to bone
+species,species:chaindelier,Chaindelier,block,2,"Broken links, chain and candles",,,,keep,none,,Furniture: lamp
+species,species:hopelight,Hopelight,block,2,Broken links and glass panes,,,,keep,none,,Furniture: lamp; dyeable
+species,species:speclight,Speclight,block,2,Broken links and a torch,,,,keep,none,,Furniture: lamp; dyeable
+species,species:wicked_*candle,Wicked Candle,block,1,The wicked's head: a fed cruncher's pellet,,,,keep,none,,Furniture: lamp
+species,species:ghoul_*head,Ghoul Head,block,1,A fed cruncher's pellet of ghoul remains,,,,keep,none,,Furniture: trophy
+species,species:bewereager_*head,Bewereager Head,block,1,A fed cruncher's pellet of bewereager remains,,,,keep,none,,Furniture: trophy; missing from #neoforge:heads (request)
+species,species:quake_*head,Quake Head,block,2,A fed cruncher's pellet of quake remains,,,,keep,none,,Furniture: trophy
+species,species:music_disc_dial,Music Disc (Dial),item,6,Disc fragments (ancient cities) around a birt egg,,,,keep,none,,
+species,species:music_disc_lapidarian,Music Disc (Lapidarian),item,1,Dig site epic finds,,,,keep,none,,
+species,species:music_disk_spawner,Music Disk (Spawner),item,2,Dropped by quakes,,,,keep,none,,
+species,species:music_disc_fractured,Fractured Music Disc,item,2,A music disc a fracture has held,,,,keep,none,,
+species,species:painting/the_composition,The Composition,item,0,A painting variant,,,,keep,none,,
+species,species:hopeful_banner,Hopeful Banner,block,1,Libra chests (an illager banner),,,,keep,none,,
+animal_feeding_trough,animal_feeding_trough:feeding_trough,Feeding Trough,block,1,"Wooden slabs at the carpentry bench, Farming 5",exile:carpentry_bench,farming,5,keep,none,,"The pack's one trough (Quark's is cut): fill it, or a hopper fills it, and penned animals walk to it, eat and breed while a player is near. Ian asked for it 2026-11-29"
+animal_feeding_trough,mechanic:animal_feeding_trough:self_feeding,Self-feeding,mechanic,1,Penned animals eat from the trough and fall in love,,,,hook,core-hook,Exile Core regional animal populations (#21),Breeding stays capped by love cooldown and a nearby player until Core's population caps land; it also banks breeding XP orbs (rule 8 check)
+alexsmobs,recipe:alexsmobs:flint_n_steel_dropbear_claw,Flint and steel from a dropbear claw,recipe,-,Removed,,,,cut,datapack,tconstruct:flint_and_brick,Made the cut vanilla flint and steel
+alexsmobs,alexsmobs:chorus_on_a_stick,Chorus on a Stick,item,8,A rod from #c:tools/fishing_rod (Tinkers' rod) and chorus fruit,exile:workbench,construction,55,recipe,datapack,,The vanilla rod is cut (gear)
+alexsmobs,recipe:alexsmobs:frontier_cap*,Frontiersman's cap,recipe,1,"Bear fur, a raccoon tail and tanned leather (#c:leathers)",,,,recipe,datapack,,Was a leather helmet (cut); the cap is vanity only
+friendsandfoes,recipe:friendsandfoes:trident,Trident from barnacle teeth,recipe,-,Removed,,,,cut,datapack,tconstruct:javelin,Made the cut vanilla trident; barnacle tooth as a Tinkers input is a gear request
+naturalist,recipe:naturalist:cooked_duck*,Naturalist duck cooking,recipe,-,Removed,,,,cut,datapack,hybrid_birds:cooked_duck,Its duck never spawns
+naturalist,recipe:naturalist:cake,Cake with a duck egg,recipe,-,Removed,,,,cut,datapack,minecraft:cake,Needed the cut duck egg
+naturalist,recipe:naturalist:pumpkin_pie,Pumpkin pie with a duck egg,recipe,-,Removed,,,,cut,datapack,farmersdelight:pumpkin_pie_from_pie_crust,Needed the cut duck egg
+crittersandcompanions,recipe:crittersandcompanions:slime_ball_from_snail_slime_bottle,Slime ball from snail slime,recipe,-,Removed,,,,cut,datapack,minecraft:slime_ball,Its snail never spawns

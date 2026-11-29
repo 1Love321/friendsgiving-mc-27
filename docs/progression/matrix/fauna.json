@@ -115,6 +115,30 @@
             {"from": "minecraft:terrain", "via": "place", "what": "rivers (#c:is_river) and swamps"}
           ]}
       }
+    },
+    "species": {
+      "name": "Let's Do Species (The Species)",
+      "subsystems": {
+        "animals": {"name": "Species wildlife", "pillar": "explore", "act": 0,
+          "role": "Prehistoric and odd wildlife (wraptors, cruncher, goobers, limpets): eggs and hides for husbandry, limpets that carry coal and amethyst only.",
+          "leaf": "Its drops join the shared #c: tags (meat, feathers, eggs), so takers link to the tags, not the mod.",
+          "takes": [
+            {"from": "terralith:biomes", "via": "place", "what": "spawns in its biomes"}
+          ]}
+      }
+    },
+    "animal_feeding_trough": {
+      "name": "Animal Feeding Trough",
+      "subsystems": {
+        "trough": {"name": "The feeding trough", "pillar": "settle", "act": 1,
+          "role": "Self-feeding pens: animals eat from the trough, the one husbandry automation before Create.",
+          "leaf": "A pen fixture: it feeds animals and is taken by nothing.",
+          "takes": [
+            {"from": "minecraft:farming", "via": "host", "what": "feeds the farm's animals"},
+            {"from": "exile_core:stations", "via": "gate", "what": "exile:carpentry_bench"},
+            {"from": "exile_core:skills", "via": "gate", "what": "Farming"}
+          ]}
+      }
     }
   },
   "excluded": {

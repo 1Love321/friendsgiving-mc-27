@@ -72,3 +72,31 @@ The Fishing table on Tide (#353):
 - Renaming Tide's off-style fish (the planet names: Neptune Koi, Pluto Snail, Saturn Cuttlefish, Uranias Pisces,
   Marstilus, Sun Emblem; and others) waits for Ian's list (#351). New Frontier species need item art.
 - Size and release (Fishing 45) and the perk nodes other than Abyssal and Tide Reader (#353 follow-ups).
+
+## Create: Integrated Farming, 2026-11-29 (weave pass, #352)
+
+All 21 ids have rows (8 in `ledger/fishing.csv`; the five older rows rewritten).
+
+- **Fishing net (Act 3)**: recipe rewritten from Farmer's Delight's safety net and andesite alloy to cordage on a
+  bronze frame (bronze faces water; rule 7, no other mod's item), two per craft. With Tide loaded the jar fishes
+  through Tide (`TideFishingNetCatchProvider`) as `FishingNetFakePlayer`, a `ServerPlayer`; Core's fish and medium
+  gates treat it as a Fishing 1 angler, so the net should catch only river-and-lake fish and no lava, and `ExileXp`
+  pays it nothing. Engineering 8 for building one (`exile/machine_xp/create_integrated_farming.json`).
+- **Roost (Act 0)**: Farmer's Delight's canvas became hay (the mod's own fallback recipe). A roosted chicken lays
+  into an item handler and eats `#minecraft:chicken_food` or plant oil (its data maps), so eggs need feed (rule 5).
+  The fishing rows had it at Act 3 with the net; its materials are Act 0.
+- **Cut**: the lava fishing net (Tide's lava fishing, Fishing 60) and the vacuum harvester (Create's harvester with a
+  funnel); both recipes off.
+- **Hidden**: 16 roosts for ducks, geese, turkeys and cold or warm chickens of mods not in the pack.
+
+### #352 checklist
+
+- [x] Mod added and roster row (earlier).
+- [x] Hide everything but the net and roosts (lava net and vacuum harvester cut, foreign roosts hidden).
+- [ ] The net catches common fish only in a dev world: expected through the fish gate above; not run (no game).
+- [ ] Boot test with the mod: not run.
+
+**Check (issue):** in a dev world, a net on a moving contraption in river water catches only fish with no
+`exile_core:fishing/<water>` tag, in sea water catches none of the sea fish, and pays no Fishing XP. If the fake player
+is not gated (Core's gate skips it, or Tide's net context passes no player), add a rule in `skills/Fishing.java`:
+a `FakePlayer` may fish river and lake only.

@@ -1,0 +1,17 @@
+{
+  "_comment": "Bosses family (docs/progression/families/bosses.md, 2026-11-29 structure mods): ring floor: settling and out (Act 2, levels 12-20); was #nova_structures:collections/spooky_forests.",
+  "biomes": "#nova_structures:exile_ring/illager_manor",
+  "liquid_settings": "ignore_waterlogging",
+  "max_distance_from_center": 127,
+  "project_start_to_heightmap": "WORLD_SURFACE_WG",
+  "size": 11,
+  "spawn_overrides": {},
+  "start_height": {
+    "absolute": 0
+  },
+  "start_jigsaw_name": "nova_structures:manor_anchor",
+  "start_pool": "minecraft:illager_mansion/illager_mansion_entry",
+  "step": "surface_structures",
+  "type": "minecraft:jigsaw",
+  "use_expansion_hack": false
+}

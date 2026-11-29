@@ -1,0 +1,17 @@
+{
+  "_comment": "Bosses family (docs/progression/families/bosses.md, 2026-11-29 structure mods): ring floor: frontier and out (Act 3, levels 20-28); was #nova_structures:collections/taiga.",
+  "biomes": "#nova_structures:exile_ring/creeping_crypt",
+  "liquid_settings": "ignore_waterlogging",
+  "max_distance_from_center": 128,
+  "project_start_to_heightmap": "WORLD_SURFACE_WG",
+  "size": 7,
+  "spawn_overrides": {},
+  "start_height": {
+    "absolute": 0
+  },
+  "start_pool": "nova_structures:creeping_crypt/crypt_house",
+  "step": "surface_structures",
+  "terrain_adaptation": "none",
+  "type": "minecraft:jigsaw",
+  "use_expansion_hack": false
+}

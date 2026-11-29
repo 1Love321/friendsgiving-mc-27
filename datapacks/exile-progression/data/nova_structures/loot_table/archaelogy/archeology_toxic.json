@@ -1,0 +1,288 @@
+{
+  "_comment": "Bosses family (docs/progression/families/bosses.md, 2026-11-29 structure mods): Act 3 (nova_structures:toxic_lair). No vanilla gear (Tinkers casts), no emeralds (coins), no XP bottles, no enchanted books or brewed potions, nothing above the act.",
+  "functions": [
+    {
+      "function": "minecraft:reference",
+      "name": "nova_structures:loot_modifier"
+    }
+  ],
+  "pools": [
+    {
+      "bonus_rolls": 0.0,
+      "entries": [
+        {
+          "name": "minecraft:explorer_pottery_sherd",
+          "type": "minecraft:item",
+          "weight": 1
+        },
+        {
+          "name": "minecraft:friend_pottery_sherd",
+          "type": "minecraft:item",
+          "weight": 1
+        },
+        {
+          "name": "minecraft:heartbreak_pottery_sherd",
+          "type": "minecraft:item",
+          "weight": 1
+        },
+        {
+          "name": "minecraft:brewer_pottery_sherd",
+          "type": "minecraft:item",
+          "weight": 1
+        },
+        {
+          "name": "minecraft:angler_pottery_sherd",
+          "type": "minecraft:item",
+          "weight": 1
+        },
+        {
+          "name": "minecraft:archer_pottery_sherd",
+          "type": "minecraft:item",
+          "weight": 1
+        },
+        {
+          "name": "minecraft:skull_pottery_sherd",
+          "type": "minecraft:item",
+          "weight": 1
+        },
+        {
+          "name": "tconstruct:tool_handle_cast",
+          "type": "minecraft:item",
+          "weight": 1
+        },
+        {
+          "name": "tconstruct:tool_binding_cast",
+          "type": "minecraft:item",
+          "weight": 1
+        },
+        {
+          "name": "tconstruct:adze_head_cast",
+          "type": "minecraft:item",
+          "weight": 1
+        },
+        {
+          "name": "minecraft:spruce_boat",
+          "type": "minecraft:item",
+          "weight": 1
+        },
+        {
+          "type": "minecraft:loot_table",
+          "value": "nova_structures:keys/toxic_key",
+          "weight": 2
+        },
+        {
+          "type": "minecraft:loot_table",
+          "value": "nova_structures:keys/ominous_toxic_key",
+          "weight": 2
+        },
+        {
+          "name": "minecraft:paper",
+          "type": "minecraft:item",
+          "weight": 3
+        },
+        {
+          "name": "minecraft:feather",
+          "type": "minecraft:item",
+          "weight": 3
+        },
+        {
+          "name": "minecraft:stick",
+          "type": "minecraft:item",
+          "weight": 3
+        },
+        {
+          "name": "minecraft:glass_bottle",
+          "type": "minecraft:item",
+          "weight": 3
+        },
+        {
+          "name": "minecraft:fermented_spider_eye",
+          "type": "minecraft:item",
+          "weight": 3
+        },
+        {
+          "name": "minecraft:purple_dye",
+          "type": "minecraft:item",
+          "weight": 3
+        },
+        {
+          "name": "minecraft:green_dye",
+          "type": "minecraft:item",
+          "weight": 3
+        },
+        {
+          "name": "minecraft:lime_dye",
+          "type": "minecraft:item",
+          "weight": 3
+        },
+        {
+          "name": "minecraft:brown_dye",
+          "type": "minecraft:item",
+          "weight": 3
+        },
+        {
+          "name": "minecraft:red_dye",
+          "type": "minecraft:item",
+          "weight": 3
+        },
+        {
+          "name": "minecraft:black_dye",
+          "type": "minecraft:item",
+          "weight": 3
+        },
+        {
+          "name": "minecraft:candle",
+          "type": "minecraft:item",
+          "weight": 3
+        },
+        {
+          "name": "minecraft:brown_candle",
+          "type": "minecraft:item",
+          "weight": 3
+        },
+        {
+          "name": "minecraft:green_candle",
+          "type": "minecraft:item",
+          "weight": 3
+        },
+        {
+          "name": "minecraft:lime_candle",
+          "type": "minecraft:item",
+          "weight": 3
+        },
+        {
+          "name": "minecraft:purple_candle",
+          "type": "minecraft:item",
+          "weight": 3
+        },
+        {
+          "name": "minecraft:magenta_candle",
+          "type": "minecraft:item",
+          "weight": 3
+        },
+        {
+          "name": "minecraft:white_candle",
+          "type": "minecraft:item",
+          "weight": 3
+        },
+        {
+          "name": "minecraft:name_tag",
+          "type": "minecraft:item",
+          "weight": 3
+        },
+        {
+          "name": "minecraft:spruce_planks",
+          "type": "minecraft:item",
+          "weight": 3
+        },
+        {
+          "name": "minecraft:exposed_copper",
+          "type": "minecraft:item",
+          "weight": 3
+        },
+        {
+          "name": "minecraft:exposed_copper_grate",
+          "type": "minecraft:item",
+          "weight": 3
+        },
+        {
+          "name": "minecraft:exposed_cut_copper",
+          "type": "minecraft:item",
+          "weight": 3
+        },
+        {
+          "name": "minecraft:exposed_copper_trapdoor",
+          "type": "minecraft:item",
+          "weight": 3
+        },
+        {
+          "name": "minecraft:name_tag",
+          "type": "minecraft:item",
+          "weight": 3
+        },
+        {
+          "name": "minecraft:brick",
+          "type": "minecraft:item",
+          "weight": 2
+        },
+        {
+          "name": "minecraft:charcoal",
+          "type": "minecraft:item",
+          "weight": 3
+        },
+        {
+          "name": "minecraft:wheat",
+          "type": "minecraft:item",
+          "weight": 3
+        },
+        {
+          "name": "minecraft:poisonous_potato",
+          "type": "minecraft:item",
+          "weight": 3
+        },
+        {
+          "name": "minecraft:dried_kelp",
+          "type": "minecraft:item",
+          "weight": 3
+        },
+        {
+          "name": "minecraft:bone",
+          "type": "minecraft:item",
+          "weight": 2
+        },
+        {
+          "name": "minecraft:skeleton_skull",
+          "type": "minecraft:item",
+          "weight": 1
+        },
+        {
+          "name": "minecraft:lead",
+          "type": "minecraft:item",
+          "weight": 2
+        },
+        {
+          "name": "minecraft:oak_log",
+          "type": "minecraft:item",
+          "weight": 2
+        },
+        {
+          "name": "minecraft:exposed_chiseled_copper",
+          "type": "minecraft:item",
+          "weight": 3
+        },
+        {
+          "name": "minecraft:moss_block",
+          "type": "minecraft:item",
+          "weight": 3
+        },
+        {
+          "name": "minecraft:mossy_cobblestone",
+          "type": "minecraft:item",
+          "weight": 3
+        },
+        {
+          "name": "minecraft:cauldron",
+          "type": "minecraft:item",
+          "weight": 3
+        },
+        {
+          "name": "minecraft:string",
+          "type": "minecraft:item",
+          "weight": 3
+        },
+        {
+          "name": "minecraft:honeycomb",
+          "type": "minecraft:item",
+          "weight": 3
+        },
+        {
+          "name": "minecraft:mud",
+          "type": "minecraft:item",
+          "weight": 3
+        }
+      ],
+      "rolls": 1.0
+    }
+  ],
+  "type": "minecraft:archaeology"
+}

@@ -1,0 +1,122 @@
+{
+  "_comment": "Bosses family (docs/progression/families/bosses.md, 2026-11-29 structure mods): Act 0 (trek:overworld/medium/plains_cottage). No vanilla gear (Tinkers casts), no emeralds (coins), no XP bottles, no enchanted books or brewed potions, nothing above the act.",
+  "pools": [
+    {
+      "entries": [
+        {
+          "name": "minecraft:orange_tulip",
+          "type": "minecraft:item",
+          "weight": 1
+        },
+        {
+          "name": "minecraft:pink_tulip",
+          "type": "minecraft:item",
+          "weight": 1
+        },
+        {
+          "name": "minecraft:red_tulip",
+          "type": "minecraft:item",
+          "weight": 1
+        },
+        {
+          "name": "minecraft:white_tulip",
+          "type": "minecraft:item",
+          "weight": 1
+        },
+        {
+          "name": "minecraft:cornflower",
+          "type": "minecraft:item",
+          "weight": 1
+        }
+      ],
+      "rolls": 4
+    },
+    {
+      "entries": [
+        {
+          "name": "minecraft:apple",
+          "type": "minecraft:item",
+          "weight": 1
+        }
+      ],
+      "rolls": 1
+    },
+    {
+      "entries": [
+        {
+          "functions": [
+            {
+              "count": {
+                "max": 3,
+                "min": 1
+              },
+              "function": "minecraft:set_count"
+            }
+          ],
+          "name": "minecraft:honeycomb",
+          "type": "minecraft:item",
+          "weight": 1
+        },
+        {
+          "functions": [
+            {
+              "count": {
+                "max": 3,
+                "min": 1
+              },
+              "function": "minecraft:set_count"
+            }
+          ],
+          "type": "minecraft:tag",
+          "weight": 1,
+          "name": "c:nuggets/copper",
+          "expand": true
+        }
+      ],
+      "rolls": 1
+    },
+    {
+      "entries": [
+        {
+          "functions": [
+            {
+              "count": {
+                "max": 2,
+                "min": 1
+              },
+              "function": "minecraft:set_count"
+            }
+          ],
+          "name": "minecraft:flint",
+          "type": "minecraft:item",
+          "weight": 1
+        }
+      ],
+      "rolls": 1
+    },
+    {
+      "entries": [
+        {
+          "functions": [
+            {
+              "count": {
+                "max": 2,
+                "min": 1
+              },
+              "function": "minecraft:set_count"
+            }
+          ],
+          "name": "minecraft:copper_ingot",
+          "type": "minecraft:item",
+          "weight": 1
+        },
+        {
+          "type": "minecraft:empty",
+          "weight": 7
+        }
+      ],
+      "rolls": 1
+    }
+  ],
+  "type": "minecraft:chest"
+}

@@ -158,8 +158,11 @@
     },
     {
       "id": "alexsmobs:chorus_on_a_stick",
-      "act": 0,
-      "change": "keep"
+      "act": 8,
+      "change": "recipe",
+      "skill": "construction",
+      "level": 55,
+      "station": "exile:workbench"
     },
     {
       "id": "alexsmobs:cockroach_ootheca",
@@ -1535,6 +1538,14 @@
       "id": "alexsmobs:warped_muscle",
       "act": 0,
       "change": "keep"
+    },
+    {
+      "id": "animal_feeding_trough:feeding_trough",
+      "act": 1,
+      "change": "keep",
+      "skill": "farming",
+      "level": 5,
+      "station": "exile:carpentry_bench"
     },
     {
       "id": "creeperoverhaul:badlands_creeper_spawn_egg",
@@ -3730,6 +3741,715 @@
       "id": "naturalist:zebra_spawn_egg",
       "act": 0,
       "change": "hide"
+    },
+    {
+      "id": "species:advanced_potion",
+      "act": 0,
+      "change": "hide"
+    },
+    {
+      "id": "species:alphacene_grass",
+      "act": 1,
+      "change": "keep"
+    },
+    {
+      "id": "species:alphacene_grass_block",
+      "act": 1,
+      "change": "keep"
+    },
+    {
+      "id": "species:alphacene_moss_block",
+      "act": 1,
+      "change": "keep"
+    },
+    {
+      "id": "species:alphacene_moss_carpet",
+      "act": 1,
+      "change": "keep"
+    },
+    {
+      "id": "species:alphacene_mushroom",
+      "act": 1,
+      "change": "keep"
+    },
+    {
+      "id": "species:alphacene_mushroom_block",
+      "act": 1,
+      "change": "keep"
+    },
+    {
+      "id": "species:alphacene_mushroom_growth",
+      "act": 1,
+      "change": "keep"
+    },
+    {
+      "id": "species:alphacene_tall_grass",
+      "act": 1,
+      "change": "keep"
+    },
+    {
+      "id": "species:ancient_pinecone",
+      "act": 1,
+      "change": "keep"
+    },
+    {
+      "id": "species:bewereager_head",
+      "act": 1,
+      "change": "keep"
+    },
+    {
+      "id": "species:bewereager_spawn_egg",
+      "act": 0,
+      "change": "hide"
+    },
+    {
+      "id": "species:bewereager_wall_head",
+      "act": 1,
+      "change": "keep"
+    },
+    {
+      "id": "species:birt_dwelling",
+      "act": 0,
+      "change": "keep"
+    },
+    {
+      "id": "species:birt_egg",
+      "act": 0,
+      "change": "keep"
+    },
+    {
+      "id": "species:birt_spawn_egg",
+      "act": 0,
+      "change": "hide"
+    },
+    {
+      "id": "species:birtday_cake",
+      "act": 1,
+      "change": "recipe",
+      "skill": "cooking",
+      "level": 5,
+      "station": "exile:kitchen"
+    },
+    {
+      "id": "species:birtday_cake_slice",
+      "act": 1,
+      "change": "keep",
+      "skill": "cooking",
+      "level": 5,
+      "station": "exile:kitchen"
+    },
+    {
+      "id": "species:bone_bark",
+      "act": 0,
+      "change": "keep"
+    },
+    {
+      "id": "species:bone_spike",
+      "act": 0,
+      "change": "keep"
+    },
+    {
+      "id": "species:bone_vertebra",
+      "act": 0,
+      "change": "keep"
+    },
+    {
+      "id": "species:broken_links",
+      "act": 2,
+      "change": "keep"
+    },
+    {
+      "id": "species:chaindelier",
+      "act": 2,
+      "change": "keep"
+    },
+    {
+      "id": "species:cliff_hanger_spawn_egg",
+      "act": 0,
+      "change": "hide"
+    },
+    {
+      "id": "species:coil",
+      "act": 1,
+      "change": "keep"
+    },
+    {
+      "id": "species:coil_not_placing",
+      "act": 0,
+      "change": "hide"
+    },
+    {
+      "id": "species:coil_placing",
+      "act": 0,
+      "change": "hide"
+    },
+    {
+      "id": "species:cracked_wraptor_egg",
+      "act": 5,
+      "change": "keep"
+    },
+    {
+      "id": "species:crankbow",
+      "act": -1,
+      "change": "cut"
+    },
+    {
+      "id": "species:crankbow_pulling_0",
+      "act": 0,
+      "change": "hide"
+    },
+    {
+      "id": "species:crankbow_pulling_1",
+      "act": 0,
+      "change": "hide"
+    },
+    {
+      "id": "species:crankbow_pulling_2",
+      "act": 0,
+      "change": "hide"
+    },
+    {
+      "id": "species:crankbow_pulling_3",
+      "act": 0,
+      "change": "hide"
+    },
+    {
+      "id": "species:crankbow_pulling_4",
+      "act": 0,
+      "change": "hide"
+    },
+    {
+      "id": "species:crankbow_small_template",
+      "act": 0,
+      "change": "hide"
+    },
+    {
+      "id": "species:crankbow_standby",
+      "act": 0,
+      "change": "hide"
+    },
+    {
+      "id": "species:crankbow_template",
+      "act": 0,
+      "change": "hide"
+    },
+    {
+      "id": "species:cranktrap",
+      "act": 1,
+      "change": "recipe",
+      "skill": "smithing",
+      "level": 5,
+      "station": "exile:forge"
+    },
+    {
+      "id": "species:cruncher_egg",
+      "act": 1,
+      "change": "keep"
+    },
+    {
+      "id": "species:cruncher_fossil_mount",
+      "act": 1,
+      "change": "keep",
+      "skill": "construction",
+      "level": 5,
+      "station": "exile:carpentry_bench"
+    },
+    {
+      "id": "species:cruncher_pellet",
+      "act": 2,
+      "change": "keep"
+    },
+    {
+      "id": "species:cruncher_spawn_egg",
+      "act": 0,
+      "change": "hide"
+    },
+    {
+      "id": "species:deepfish_bucket",
+      "act": 1,
+      "change": "keep"
+    },
+    {
+      "id": "species:deepfish_spawn_egg",
+      "act": 0,
+      "change": "hide"
+    },
+    {
+      "id": "species:deflector_dummy",
+      "act": 2,
+      "change": "keep",
+      "skill": "construction",
+      "level": 10,
+      "station": "exile:workbench"
+    },
+    {
+      "id": "species:droul_spawn_egg",
+      "act": 0,
+      "change": "hide"
+    },
+    {
+      "id": "species:enchanted_gem_apple",
+      "act": 0,
+      "change": "hide"
+    },
+    {
+      "id": "species:flaminco_spawn_egg",
+      "act": 0,
+      "change": "hide"
+    },
+    {
+      "id": "species:fossil_stand",
+      "act": 1,
+      "change": "keep",
+      "skill": "construction",
+      "level": 5,
+      "station": "exile:carpentry_bench"
+    },
+    {
+      "id": "species:fossilized_footprint",
+      "act": 1,
+      "change": "keep"
+    },
+    {
+      "id": "species:fossilized_plant",
+      "act": 1,
+      "change": "keep"
+    },
+    {
+      "id": "species:fossilized_shell",
+      "act": 1,
+      "change": "keep"
+    },
+    {
+      "id": "species:fossilized_spike",
+      "act": 1,
+      "change": "keep"
+    },
+    {
+      "id": "species:fossilized_vertebra",
+      "act": 1,
+      "change": "keep"
+    },
+    {
+      "id": "species:fractured_spawn_egg",
+      "act": 0,
+      "change": "hide"
+    },
+    {
+      "id": "species:frozen_hair",
+      "act": 2,
+      "change": "keep"
+    },
+    {
+      "id": "species:frozen_meat",
+      "act": 2,
+      "change": "keep"
+    },
+    {
+      "id": "species:gem_apple",
+      "act": 0,
+      "change": "hide"
+    },
+    {
+      "id": "species:ghoul_head",
+      "act": 1,
+      "change": "keep"
+    },
+    {
+      "id": "species:ghoul_spawn_egg",
+      "act": 0,
+      "change": "hide"
+    },
+    {
+      "id": "species:ghoul_tongue",
+      "act": 1,
+      "change": "keep"
+    },
+    {
+      "id": "species:ghoul_wall_head",
+      "act": 1,
+      "change": "keep"
+    },
+    {
+      "id": "species:goober_fossil_mount",
+      "act": 1,
+      "change": "keep",
+      "skill": "construction",
+      "level": 5,
+      "station": "exile:carpentry_bench"
+    },
+    {
+      "id": "species:goober_spawn_egg",
+      "act": 0,
+      "change": "hide"
+    },
+    {
+      "id": "species:harpoon",
+      "act": -1,
+      "change": "cut"
+    },
+    {
+      "id": "species:harpoon_cast",
+      "act": 0,
+      "change": "hide"
+    },
+    {
+      "id": "species:harpoon_not_cast",
+      "act": 0,
+      "change": "hide"
+    },
+    {
+      "id": "species:hopeful_banner",
+      "act": 1,
+      "change": "keep"
+    },
+    {
+      "id": "species:hopelight",
+      "act": 2,
+      "change": "keep"
+    },
+    {
+      "id": "species:ichor",
+      "act": 2,
+      "change": "keep"
+    },
+    {
+      "id": "species:ichor_bottle",
+      "act": 2,
+      "change": "keep"
+    },
+    {
+      "id": "species:kinetic_core",
+      "act": 2,
+      "change": "keep"
+    },
+    {
+      "id": "species:large_handheld",
+      "act": 0,
+      "change": "hide"
+    },
+    {
+      "id": "species:leaf_hanger_spawn_egg",
+      "act": 0,
+      "change": "hide"
+    },
+    {
+      "id": "species:limpet_spawn_egg",
+      "act": 0,
+      "change": "hide"
+    },
+    {
+      "id": "species:logo",
+      "act": 0,
+      "change": "hide"
+    },
+    {
+      "id": "species:logo_trinkets",
+      "act": 0,
+      "change": "hide"
+    },
+    {
+      "id": "species:mammutilation_spawn_egg",
+      "act": 0,
+      "change": "hide"
+    },
+    {
+      "id": "species:monster_meal",
+      "act": 1,
+      "change": "keep",
+      "skill": "cooking",
+      "level": 5,
+      "station": "exile:kitchen"
+    },
+    {
+      "id": "species:music_disc_dial",
+      "act": 6,
+      "change": "keep"
+    },
+    {
+      "id": "species:music_disc_fractured",
+      "act": 2,
+      "change": "keep"
+    },
+    {
+      "id": "species:music_disc_lapidarian",
+      "act": 1,
+      "change": "keep"
+    },
+    {
+      "id": "species:music_disk_spawner",
+      "act": 2,
+      "change": "keep"
+    },
+    {
+      "id": "species:painting/the_composition",
+      "act": 0,
+      "change": "keep"
+    },
+    {
+      "id": "species:petrified_egg",
+      "act": 1,
+      "change": "keep"
+    },
+    {
+      "id": "species:potted_trooper",
+      "act": 1,
+      "change": "keep"
+    },
+    {
+      "id": "species:quake_head",
+      "act": 2,
+      "change": "keep"
+    },
+    {
+      "id": "species:quake_spawn_egg",
+      "act": 0,
+      "change": "hide"
+    },
+    {
+      "id": "species:quake_wall_head",
+      "act": 2,
+      "change": "keep"
+    },
+    {
+      "id": "species:red_suspicious_sand",
+      "act": 1,
+      "change": "keep"
+    },
+    {
+      "id": "species:ricoshield",
+      "act": -1,
+      "change": "cut"
+    },
+    {
+      "id": "species:ricoshield_blocking",
+      "act": 0,
+      "change": "hide"
+    },
+    {
+      "id": "species:smoke_bomb",
+      "act": 1,
+      "change": "keep"
+    },
+    {
+      "id": "species:sniffer_fossil_mount",
+      "act": 1,
+      "change": "keep",
+      "skill": "construction",
+      "level": 5,
+      "station": "exile:carpentry_bench"
+    },
+    {
+      "id": "species:speclight",
+      "act": 2,
+      "change": "keep"
+    },
+    {
+      "id": "species:spectralibur",
+      "act": 2,
+      "change": "hook"
+    },
+    {
+      "id": "species:spectralibur_0",
+      "act": 1,
+      "change": "keep"
+    },
+    {
+      "id": "species:spectralibur_1",
+      "act": 1,
+      "change": "keep"
+    },
+    {
+      "id": "species:spectralibur_2",
+      "act": 1,
+      "change": "keep"
+    },
+    {
+      "id": "species:spectralibur_3",
+      "act": 1,
+      "change": "keep"
+    },
+    {
+      "id": "species:spectralibur_4",
+      "act": 1,
+      "change": "keep"
+    },
+    {
+      "id": "species:spectralibur_5",
+      "act": 1,
+      "change": "keep"
+    },
+    {
+      "id": "species:spectralibur_[0-5]",
+      "act": 0,
+      "change": "hide"
+    },
+    {
+      "id": "species:spectralibur_pedestal",
+      "act": 2,
+      "change": "keep"
+    },
+    {
+      "id": "species:spectre_spawn_egg",
+      "act": 0,
+      "change": "hide"
+    },
+    {
+      "id": "species:springling_egg",
+      "act": 1,
+      "change": "keep"
+    },
+    {
+      "id": "species:springling_fossil_mount",
+      "act": 1,
+      "change": "keep",
+      "skill": "construction",
+      "level": 5,
+      "station": "exile:carpentry_bench"
+    },
+    {
+      "id": "species:springling_spawn_egg",
+      "act": 0,
+      "change": "hide"
+    },
+    {
+      "id": "species:stackatick_spawn_egg",
+      "act": 0,
+      "change": "hide"
+    },
+    {
+      "id": "species:tab",
+      "act": 0,
+      "change": "hide"
+    },
+    {
+      "id": "species:tide_monk_bucket",
+      "act": 0,
+      "change": "hide"
+    },
+    {
+      "id": "species:tide_monk_spawn_egg",
+      "act": 0,
+      "change": "hide"
+    },
+    {
+      "id": "species:totem_of_dying",
+      "act": 0,
+      "change": "hide"
+    },
+    {
+      "id": "species:treeper_spawn_egg",
+      "act": 0,
+      "change": "hide"
+    },
+    {
+      "id": "species:trooper",
+      "act": 1,
+      "change": "keep"
+    },
+    {
+      "id": "species:trooper_spawn_egg",
+      "act": 0,
+      "change": "hide"
+    },
+    {
+      "id": "species:v1",
+      "act": 0,
+      "change": "hide"
+    },
+    {
+      "id": "species:v2",
+      "act": 0,
+      "change": "hide"
+    },
+    {
+      "id": "species:v3",
+      "act": 0,
+      "change": "hide"
+    },
+    {
+      "id": "species:v4",
+      "act": 0,
+      "change": "hide"
+    },
+    {
+      "id": "species:werefang",
+      "act": 1,
+      "change": "keep"
+    },
+    {
+      "id": "species:whenEaten",
+      "act": 0,
+      "change": "hide"
+    },
+    {
+      "id": "species:wicked_candle",
+      "act": 1,
+      "change": "keep"
+    },
+    {
+      "id": "species:wicked_dope",
+      "act": 1,
+      "change": "keep",
+      "skill": "alchemy",
+      "level": 5,
+      "station": "exile:alchemy_bench"
+    },
+    {
+      "id": "species:wicked_mask",
+      "act": 1,
+      "change": "keep",
+      "skill": "tailoring",
+      "level": 5,
+      "station": "exile:loom"
+    },
+    {
+      "id": "species:wicked_mask_worn",
+      "act": 0,
+      "change": "hide"
+    },
+    {
+      "id": "species:wicked_spawn_egg",
+      "act": 0,
+      "change": "hide"
+    },
+    {
+      "id": "species:wicked_swapper",
+      "act": 1,
+      "change": "keep"
+    },
+    {
+      "id": "species:wicked_treat",
+      "act": 1,
+      "change": "keep"
+    },
+    {
+      "id": "species:wicked_wall_candle",
+      "act": 1,
+      "change": "keep"
+    },
+    {
+      "id": "species:wicked_wax",
+      "act": 1,
+      "change": "keep"
+    },
+    {
+      "id": "species:wraptor_egg",
+      "act": 5,
+      "change": "keep"
+    },
+    {
+      "id": "species:wraptor_spawn_egg",
+      "act": 0,
+      "change": "hide"
+    },
+    {
+      "id": "species:youth_potion",
+      "act": 2,
+      "change": "keep",
+      "skill": "alchemy",
+      "level": 10,
+      "station": "exile:alchemy_bench"
     },
     {
       "id": "variantsandventures:gelid_spawn_egg",

@@ -1,0 +1,55 @@
+{
+  "_comment": "Bosses family (docs/progression/families/bosses.md, 2026-11-29 structure mods): Act 0 (nova_structures:remnant_big_remnant; nova_structures:remnant_big_remnant_2; nova_structures:remnant_big_remnant_3; nova_structures:remnant_birch_graveyard; nova). No vanilla gear (Tinkers casts), no emeralds (coins), no XP bottles, no enchanted books or brewed potions, nothing above the act.",
+  "functions": [
+    {
+      "function": "minecraft:reference",
+      "name": "nova_structures:loot_modifier"
+    }
+  ],
+  "pools": [
+    {
+      "entries": [
+        {
+          "type": "minecraft:loot_table",
+          "value": "nova_structures:chests/dungeon_1"
+        },
+        {
+          "type": "minecraft:loot_table",
+          "value": "nova_structures:chests/dungeon_2"
+        },
+        {
+          "type": "minecraft:loot_table",
+          "value": "nova_structures:chests/dungeon_3"
+        },
+        {
+          "type": "minecraft:loot_table",
+          "value": "nova_structures:chests/dungeon_4"
+        },
+        {
+          "type": "minecraft:loot_table",
+          "value": "nova_structures:chests/dungeon_5"
+        },
+        {
+          "type": "minecraft:loot_table",
+          "value": "nova_structures:chests/dungeon_6"
+        },
+        {
+          "type": "minecraft:loot_table",
+          "value": "nova_structures:chests/dungeon_7"
+        }
+      ],
+      "rolls": 1
+    },
+    {
+      "bonus_rolls": 0.0,
+      "entries": [
+        {
+          "type": "minecraft:empty",
+          "weight": 200
+        }
+      ],
+      "rolls": 1
+    }
+  ],
+  "type": "minecraft:chest"
+}

@@ -1,0 +1,5 @@
+{
+  "_comment": "Bosses family (docs/progression/families/bosses.md, 2026-11-29 structure mods): mob equipment emptied: no vanilla gear (rule 6), as the vanilla family does for trial chambers.",
+  "type": "minecraft:equipment",
+  "pools": []
+}

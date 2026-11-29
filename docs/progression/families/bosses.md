@@ -301,3 +301,117 @@ Mowzie's thatch.
 - **decor (Supplementaries):** none needed; its stone tiles stay as the survivor.
 - **magic:** noted: Tyros has no interim core now that cinder essence is blaze powder. Hook 1 gives both of Iron's bosses
   their cores.
+
+## 2026-11-29: structure mods (Dungeons and Taverns, Explorify, Trek, Moog's Voyager Structures)
+
+The bosses family owns structure mods. These four have no items or blocks of their own, so coverage is clean by
+construction; every structure, loot table and notable mechanic still has a row (398 rows, `mod` = namespace). The
+generator is `tools/progression/generators/bosses/structures/gen_structs.py` (its README says how to run it); it reads every structure, set, template pool and `.nbt` template
+from the jars and reuses the vanilla family's loot rules (`generators/vanilla/vanilla_loot.py`).
+
+**What was checked.** 389 structures (D&T 96 with its three `minecraft:` ones, Trek 133 plus 7 `minecraft:` overrides,
+Explorify 23, Moog's 130), their sets and spacing, their biomes resolved through every jar's tags to rings
+(`rings/overworld.json`; water biomes count only when a structure has no land biome, since they follow the land's climate),
+the loot tables, spawners, entities and traders inside their templates, and every `minecraft:` path they ship.
+
+**Acts.** A structure's act is its earliest ring's act (Wake 0, Settling 1, Frontier 3, Hardlands 5, Outlands 7); Nether
+structures Act 4 (D&T's Nether Keep and Piglin Donjon 5), End 8. Ring floors, written as a biome tag
+`<ns>:exile_ring/<path>` (the structure's own biomes from that ring outward, optional entries) and the structure pointed
+at it:
+
+| Structure | Act | Floor |
+| --- | --- | --- |
+| Combat shrine tiers 1 and 2, shrine tower | 1, 2, 2 | Settling |
+| Combat shrine tiers 3 and 4, Creeping Crypt, Toxic Lair, Badlands miner outpost | 3, 4, 3, 3, 3 | Frontier |
+| Combat shrine tier 5, Lone Citadel, Stray Fort | 5 | Hardlands |
+| Illager camp, hideout and manor, witch villa | 1, 2, 2, 2 | Settling |
+
+Oceans and caves pass any biome filter, so these wait on hook 2 (rows say `hook`): Trident Trial Monument Act 5
+(Hardlands), Conduit Ruin Act 2 (Settling), Trek's Sunken City Act 3 (Frontier); D&T's undead crypt, underground house
+and deepslate camp sit under every ring and are held to Act 1 like YUNG's dungeons (hook 3).
+
+**Duplicates cut (one structure per job; set entries removed or the set at frequency 0).**
+- Villages, Ian's "villages off": Trek's eight and D&T's birch, jungle and swamp villages. Vanilla villages stay until
+  Commons settlements generate (#131).
+- Wells (D&T 6, Trek 3, Moog's 15) to our Old Well; witch huts (D&T mangrove, Explorify mangrove, Trek witch tower) to the
+  Hedge House; igloos (Moog's 3, Trek igloo village) to the Trapper's Lodge; outposts (Trek desert and jungle outposts and
+  its four `minecraft:pillager_outpost_*`, Moog's small pillager tower) to the Hollowed Watch; pyramids (Trek's two,
+  Explorify badlands) to the Reliquary; campsites (Explorify, Moog's 3, Trek 5) to the Cold Camp; apiaries (Trek beehive
+  house, Moog's bee dome, D&T bee-keeper remnant) to our Apiary.
+- Kept the better of two: D&T firewatch towers over seven lookout towers; D&T taverns over Explorify's; D&T End ship over
+  Explorify's wreck; D&T crypts over Explorify's mausoleum; D&T graveyards over Trek's; Moog's stalls over Trek's; vanilla
+  shipwrecks over Moog's small ship; YUNG's jungle temples over Trek's Maya temple; D&T's manor and the vanilla mansion
+  over Trek's pillager mansion; YUNG's strongholds over Trek's `stronghold_big`; YUNG's dungeons over Trek's eight
+  monster rooms.
+- Moog's 17 static and dead trees (Dynamic Trees owns trees), three floating islands (worldgen rule 2), Moog's crimson
+  enchanting-table shrine (the table is held back).
+- Kept for the Lens tour: Trek's medium and rare sets (75 now adopted as landmarks, #158), D&T's shrines, crypts, Nether
+  and End sets, Explorify's settlements, ruins and supply caches, Moog's houses, lanterns, log piles and novelties.
+
+**`minecraft:` collisions and who wins.** World data packs load above every mod jar, alphabetically (exile-ores,
+exile-progression, exile-world); between jars, mod order decides, which is not fixed.
+
+| Path | Theirs | Ours | Winner |
+| --- | --- | --- | --- |
+| `structure_set/villages` | Trek adds 7 villages | exile-world lists only vanilla's 5 | exile-world (data pack); Trek's villages also get `biomes: []` in `trek:` so it holds as mod data too |
+| `structure_set/pillager_outposts` | Trek, frequency 0.2 plus 6 variants | Exile Wilderness (mod), frequency 0 | mod order: request a copy in exile-world; Trek's desert and jungle outposts get `biomes: []` |
+| `structure_set/end_cities` | Trek, vanilla 20/11 | none; Nullscape's 26/18 | mod order: request |
+| `structure_set/strongholds` | Trek adds `stronghold_big` | none | Trek: request a reset |
+| `structure/pillager_outpost`, 4 new outpost structures and 9 template pools | Trek | outposts off (frequency 0) | inert while the set is off |
+| `placed_feature/monster_room(_deep)` | Trek, count 0 | none | Trek; harmless (YUNG's dungeons) |
+| `structure/village_taiga`, `structure_set/woodland_mansions` | D&T widens biomes, adds its manor | none | D&T; fine |
+| `tags/enchantment/{treasure,on_mob_spawn_equipment}` | D&T adds its enchantments | exile-progression `replace: true` | ours: D&T's drop out (wanted) |
+| `tags/function/load` | D&T | exile-world | merge: both run |
+| 19 `loot_table/chests/...`, `archaelogy/...` | D&T new paths | none | D&T: act fixes requested (below) |
+
+**Loot.** 325 of the 390 tables change (D&T 204, Trek 89, Moog's 29, Explorify 3); the rest were clean. Rules: vanilla
+gear to Tinkers casts (387), emeralds to coins at the act's coin (145), XP bottles to copper coins (33), enchanted books to
+books (127), brewed potions dropped (200), out-of-act materials swapped down the vanilla chain (353) or dropped when the
+ledger puts them above the act (205), hidden or cut items dropped (87, arrows among them). Casts follow the ledger: sand
+casts from Act 1, gold casts from Act 2 (82 gold casts became sand; Act 0 tables lose the slot). Mob equipment tables are
+emptied, as the vanilla family does for trial chambers. Trial keys and D&T's keyed vault keys stay at any act (they open
+the structure's own vaults); exploration maps stay. No new coin pools.
+
+**Hooks (each can become an issue).**
+8. **Commons trades for structure traders.** What: D&T's tavern quest trader and remnant villagers, Trek's trader camps and
+   trading posts sell for emeralds. Where: Exile Commons townsperson and caravan merchant (#25, #26, #29). Done when their
+   trades use coins or are replaced by Commons merchants.
+9. **Placed cut blocks and fixed gear.** What: templates place crafting tables, furnaces, brewing stands, enchanting
+   tables, emerald and diamond blocks, and armour stands or item frames holding vanilla gear. Where: a Core
+   structure-template pass or processor lists per mod. Done when a Lens tour of each finds none.
+10. **Hook 2 entries:** `nova_structures:trident_trial_monument` hardlands, `nova_structures:conduit_ruin` settling,
+    `trek:overworld/rare/sunken_city` frontier.
+
+**Requests.**
+- **world generation:** `datapacks/exile-world/data/minecraft/worldgen/structure_set/pillager_outposts.json` at frequency 0
+  (today only Exile Wilderness's mod copy holds it against Trek's); `strongholds.json` back to vanilla's single entry;
+  `end_cities.json` pinned to Nullscape's 26/18; hook 2 entries above; `minecraft:stronghold_big` and the four
+  `minecraft:pillager_outpost_*` structures from Trek given `biomes: []`; decide whether Trek's Terralith-only biome tags
+  should include Exile Frontier's biomes (#573).
+- **vanilla:** take the 17 D&T `minecraft:` tables (mansion, fortress, jungle and swamp village houses, archaeology); the
+  rewritten files are in `tools/progression/generators/bosses/structures/request_minecraft_loot/`. Also: `vanilla_loot.py` gives gold casts from
+  Act 1 and sand casts at Act 0, while the ledger puts them at Acts 2 and 1.
+- **gear:** Tinkers modifiers to carry D&T's player enchantments (ghasted, gravity, outreach, photosynthesis, wax wings,
+  antidote, traveler), if any are worth keeping.
+- **docs and roster:** verdicts for the four mods in `pack/ROSTER.md` and `docs/worldgen.md` (#573 item 7); adopt D&T's,
+  Explorify's and Moog's larger structures in `landmarks/adopted.json` (#158).
+
+**Lens tours (checks to run in game).**
+1. Every kept structure against the palette and "no floating junk": D&T, Trek medium/rare, Explorify, Moog's (#569, #573).
+2. `/locate structure trek:village/plains` and `nova_structures:village_birch` find nothing; vanilla villages still do.
+3. `/locate structure minecraft:pillager_outpost` and `trek:overworld/medium/desert_outpost` find nothing.
+4. A shrine survey: no combat shrine in Wake; tier 5 only past 5400 blocks.
+5. Spacing: no Trek or D&T structure inside the Foundry's 512 blocks (none is in `exile_frontier:allowed_near_foundry`),
+   and Trek's sets (24/30/48/16/96 chunks) do not crowd YUNG's or D&T's.
+6. Open one chest of each D&T, Trek and Moog's table kind through Lootr: no vanilla gear, emeralds, XP bottles, enchanted
+   books or brewed potions; coins only where emeralds were.
+
+**Design calls (default applied).**
+- D&T's birch, jungle and swamp villages: cut with Trek's under "villages off" (default), or keep as vanilla-village
+  variants until Commons settlements.
+- Coins: only emeralds and XP bottles become coins in these tables (default); the vanilla family also adds a coin pool to
+  every chest, which here would mean about 300 more coin sources.
+- Mob equipment in D&T's shrines, citadel and keep: emptied like trial chambers (default), or Tinkers gear once hook 4
+  lands.
+- Trek's many snowy and icy pieces resolve to Wake through broad biome tags (Terralith shrublands); kept at Act 0
+  (default) rather than floored to Hardlands. The Lens survey decides.

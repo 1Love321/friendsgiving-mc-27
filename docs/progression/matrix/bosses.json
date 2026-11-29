@@ -214,11 +214,61 @@
             {"from": "minecraft:end", "via": "place", "what": "the End dimension"}
           ]}
       }
+    },
+    "nova_structures": {
+      "name": "Dungeons and Taverns",
+      "subsystems": {
+        "structures": {"name": "Taverns, crypts, firewatch towers, illager camps, combat shrines", "pillar": "explore", "act": 0,
+          "role": "The pack's roadside and dungeon structures, each floored at its ring's act; taverns hold its traders.",
+          "leaf": "Places to find: their loot (held to the act) ends in the player, and takers link to the materials, not the structure.",
+          "takes": [
+            {"from": "terralith:biomes", "via": "place", "what": "ring biomes, floored by exile_ring biome tags"},
+            {"from": "lootr:per_player_loot", "via": "host", "what": "per-player chests"},
+            {"from": "exile_commons:market", "via": "trade", "what": "tavern traders sell for coins", "optional": true}
+          ]}
+      }
+    },
+    "explorify": {
+      "name": "Explorify",
+      "subsystems": {
+        "structures": {"name": "Small ruins and dungeons", "pillar": "explore", "act": 0,
+          "role": "Small finds along the roads: ruins, dungeons and outposts not already covered by the YUNG's or D&T versions.",
+          "leaf": "Places to find: their loot (held to the act) ends in the player, and takers link to the materials, not the structure.",
+          "takes": [
+            {"from": "terralith:biomes", "via": "place", "what": "ring biomes"},
+            {"from": "lootr:per_player_loot", "via": "host", "what": "per-player chests"}
+          ]}
+      }
+    },
+    "trek": {
+      "name": "Trek",
+      "subsystems": {
+        "structures": {"name": "Trek's structures", "pillar": "explore", "act": 0,
+          "role": "Landmarks across the rings, kept where no other structure does the job; its villages and duplicates are cut.",
+          "leaf": "Places to find: their loot (held to the act) ends in the player, and takers link to the materials, not the structure.",
+          "takes": [
+            {"from": "terralith:biomes", "via": "place", "what": "ring biomes"},
+            {"from": "lootr:per_player_loot", "via": "host", "what": "per-player chests"}
+          ]}
+      }
+    },
+    "mvs": {
+      "name": "Moog's Voyager Structures",
+      "subsystems": {
+        "structures": {"name": "Moog's Voyager Structures", "pillar": "explore", "act": 0,
+          "role": "Many small structures (stalls, ruins, towers) as wayside finds, floored by ring.",
+          "leaf": "Places to find: their loot (held to the act) ends in the player, and takers link to the materials, not the structure.",
+          "takes": [
+            {"from": "terralith:biomes", "via": "place", "what": "ring biomes"},
+            {"from": "lootr:per_player_loot", "via": "host", "what": "per-player chests"}
+          ]}
+      }
     }
   },
   "excluded": {
     "lithostitched": "World generation library; no content.",
     "betterdeserttemples": "All content cut: its structure set is off (frequency 0 in Exile Wilderness), replaced by the Reliquary (#157); the jar leaves the roster once the rebuild passes the tour.",
-    "betterwitchhuts": "All content cut: its structure set is off (frequency 0 in Exile Wilderness), replaced by the hedge hut (#157); the jar leaves the roster once the rebuild passes the tour."
+    "betterwitchhuts": "All content cut: its structure set is off (frequency 0 in Exile Wilderness), replaced by the hedge hut (#157); the jar leaves the roster once the rebuild passes the tour.",
+    "moogs_structures": "Library for Moog's Voyager Structures; no content."
   }
 }
