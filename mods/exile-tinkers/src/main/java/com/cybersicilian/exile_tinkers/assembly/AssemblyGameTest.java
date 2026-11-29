@@ -2,7 +2,9 @@ package com.cybersicilian.exile_tinkers.assembly;
 
 import com.cybersicilian.exile.rules.assembly.Fitting;
 import com.cybersicilian.exile.rules.forging.ForgeQuality;
+import com.cybersicilian.exile.rules.knapping.PixelMask;
 import com.cybersicilian.exile_tinkers.ExileTinkers;
+import com.cybersicilian.exile_tinkers.forge.Carved;
 import com.cybersicilian.exile_tinkers.forge.Craft;
 import com.cybersicilian.exile_tinkers.forge.Forge;
 import com.cybersicilian.exile_tinkers.forge.Forged;
@@ -56,6 +58,11 @@ public final class AssemblyGameTest {
             helper.fail("expected a Superior pickaxe with no fit mark, got " + stack.getUpgrades());
             return;
         }
+        Carved.Parts marks = tool.get(Forge.PART_MARKS.get());
+        if (marks == null || !NICKED.equals(marks.byIndex().get(1)) || marks.byIndex().size() != 1) {
+            helper.fail("expected the handle's carved pixels on the pickaxe as part 1, got " + marks);
+            return;
+        }
         helper.succeed();
     }
 
@@ -105,8 +112,8 @@ public final class AssemblyGameTest {
         ResourceLocation iron = ResourceLocation.parse("tconstruct:iron");
         for (ItemStack part : List.of(
                 stamped(part("tconstruct:pick_head", "tconstruct:iron"), ForgeQuality.SUPERIOR, iron, Craft.FORGED),
-                stamped(part("tconstruct:tool_handle", "tconstruct:wood"), ForgeQuality.SUPERIOR,
-                        ResourceLocation.parse("tconstruct:wood"), Craft.WHITTLED),
+                carved(stamped(part("tconstruct:tool_handle", "tconstruct:wood"), ForgeQuality.SUPERIOR,
+                        ResourceLocation.parse("tconstruct:wood"), Craft.WHITTLED)),
                 part("tconstruct:tool_binding", "tconstruct:iron"))) {
             if (!parts.add(smith, part)) {
                 helper.fail("the bench refused " + part);
@@ -164,6 +171,15 @@ public final class AssemblyGameTest {
 
     private static ItemStack stamped(ItemStack part, ForgeQuality grade, ResourceLocation material, Craft craft) {
         part.set(Forge.FORGED.get(), Forged.byHand(grade, "Tester", material, craft));
+        return part;
+    }
+
+    /** A handle missing one pixel, as a nick leaves it. */
+    private static final Carved NICKED = new Carved(PixelMask.EMPTY.with(10, 2).with(11, 2), PixelMask.EMPTY.with(10, 2),
+            PixelMask.EMPTY);
+
+    private static ItemStack carved(ItemStack part) {
+        part.set(Forge.CARVED.get(), NICKED);
         return part;
     }
 

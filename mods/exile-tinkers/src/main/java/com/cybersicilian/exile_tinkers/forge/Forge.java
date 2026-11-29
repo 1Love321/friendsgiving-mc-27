@@ -46,6 +46,12 @@ public final class Forge {
             b -> b.persistent(Work.CODEC).networkSynchronized(Work.STREAM));
     public static final Supplier<DataComponentType<Forged>> FORGED = COMPONENTS.registerComponentType("forged",
             b -> b.persistent(Forged.CODEC).networkSynchronized(Forged.STREAM));
+    /** A whittled or carved part's pixels: the holes and splinters it shows ({@link Carved}). */
+    public static final Supplier<DataComponentType<Carved>> CARVED = COMPONENTS.registerComponentType("carved",
+            b -> b.persistent(Carved.CODEC).networkSynchronized(Carved.STREAM));
+    /** A hand-assembled tool's carved parts' marks, by part index, so the tool shows them too. */
+    public static final Supplier<DataComponentType<Carved.Parts>> PART_MARKS = COMPONENTS.registerComponentType(
+            "part_marks", b -> b.persistent(Carved.Parts.CODEC).networkSynchronized(Carved.Parts.STREAM));
 
     /** What strikes the piece: Tinkers' hammers, the warhammer, and at Act 0 a hammerstone. */
     public static final TagKey<Item> HAMMERS = TagKey.create(Registries.ITEM, ExileTinkers.id("forging/hammers"));

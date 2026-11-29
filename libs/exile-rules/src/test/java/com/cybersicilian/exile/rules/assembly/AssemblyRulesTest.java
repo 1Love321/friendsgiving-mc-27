@@ -5,8 +5,6 @@ import static org.junit.jupiter.api.Assertions.assertFalse;
 import static org.junit.jupiter.api.Assertions.assertTrue;
 
 import com.cybersicilian.exile.rules.forging.ForgeQuality;
-import com.cybersicilian.exile.rules.knapping.CarveGrid;
-import com.cybersicilian.exile.rules.knapping.KnapGrid;
 import java.util.List;
 import org.junit.jupiter.api.Test;
 
@@ -90,54 +88,5 @@ class AssemblyRulesTest {
         assertEquals(F, ToolGrade.ofParts(List.of(S, P)));
         assertEquals(P, ToolGrade.ofParts(List.of(F, P)));     // 1.5 rounds half down
         assertEquals(S, ToolGrade.ofParts(List.of(M, F)));
-    }
-
-    private static long rows(String... rows) {
-        return KnapGrid.parse(List.of(rows));
-    }
-
-    @Test
-    void cuttingFromTheEndsTearsNothing() {
-        long pattern = rows("...##...");   // two cells of row 0 kept
-        long chips = KnapGrid.FULL;
-        for (int x : new int[]{0, 1, 2}) {
-            CarveGrid.Cut c = CarveGrid.cut(chips, pattern, x, 0, 0, true);
-            assertFalse(c.tore(), "cut " + x);
-            chips = c.chips();
-        }
-        CarveGrid.Cut end = CarveGrid.cut(chips, pattern, 7, 0, 0, true);
-        assertFalse(end.tore());
-    }
-
-    @Test
-    void cuttingIntoTheGrainTearsEast() {
-        long pattern = rows("...##...");
-        CarveGrid.Cut c = CarveGrid.cut(KnapGrid.FULL, pattern, 2, 0, 0, true);
-        assertTrue(c.tore());
-        assertEquals(1, c.nicks());   // the tear took (3, 0), a kept cell
-        assertFalse(KnapGrid.has(c.chips(), 3, 0));
-        CarveGrid.Cut bone = CarveGrid.cut(KnapGrid.FULL, pattern, 2, 0, 0, false);
-        assertFalse(bone.tore());
-        assertEquals(0, bone.nicks());
-    }
-
-    @Test
-    void nicksGradeAndSplit() {
-        long pattern = rows("...##...");
-        CarveGrid.Cut c = CarveGrid.cut(KnapGrid.FULL, pattern, 3, 0, 2, false);
-        assertEquals(KnapGrid.Outcome.RUINED, c.outcome());
-        assertEquals(ForgeQuality.SUPERIOR, CarveGrid.grade(0, true, false));
-        assertEquals(ForgeQuality.MASTERWORK, CarveGrid.grade(0, true, true));
-        assertEquals(ForgeQuality.FINE, CarveGrid.grade(0, false, true));
-        assertEquals(ForgeQuality.PLAIN, CarveGrid.grade(1, false, false));
-        assertEquals(ForgeQuality.ROUGH, CarveGrid.grade(2, true, false));
-    }
-
-    @Test
-    void doneWhenNothingOutsideIsLeft() {
-        long pattern = KnapGrid.FULL & ~KnapGrid.bit(0, 0);
-        CarveGrid.Cut c = CarveGrid.cut(KnapGrid.FULL, pattern, 0, 0, 0, true);
-        assertEquals(KnapGrid.Outcome.DONE, c.outcome());
-        assertEquals(0, c.nicks());
     }
 }

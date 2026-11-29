@@ -1,8 +1,12 @@
 package com.cybersicilian.exile_tinkers.assembly;
 
+import com.cybersicilian.exile_tinkers.forge.Carved;
+import com.cybersicilian.exile_tinkers.forge.Forge;
 import java.util.ArrayList;
 import java.util.Comparator;
+import java.util.HashMap;
 import java.util.List;
+import java.util.Map;
 import java.util.Optional;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.resources.ResourceLocation;
@@ -37,15 +41,29 @@ public final class ToolPlans {
             return recipe.getOutput().asItem();
         }
 
-        /** The tool, built from the parts' materials; empty if Tinkers refuses the materials. */
+        /**
+         * The tool, built from the parts' materials, carrying each carved part's pixels by part index so it shows them
+         * ({@link Forge#PART_MARKS}); empty if Tinkers refuses the materials.
+         */
         public ItemStack build() {
             List<MaterialVariant> materials = new ArrayList<>();
-            for (ItemStack part : ordered) {
-                MaterialVariantId id = IMaterialItem.getMaterialFromStack(part);
-                materials.add(MaterialVariant.of(id));
+            Map<Integer, Carved> marks = new HashMap<>();
+            for (int i = 0; i < ordered.size(); i++) {
+                ItemStack part = ordered.get(i);
+                materials.add(MaterialVariant.of(IMaterialItem.getMaterialFromStack(part)));
+                Carved carved = part.get(Forge.CARVED.get());
+                if (carved != null) {
+                    marks.put(i, carved);
+                }
             }
             ItemStack tool = ToolBuildHandler.buildItemFromMaterials(recipe.getOutput(), new MaterialNBT(materials));
-            return tool.isEmpty() ? ItemStack.EMPTY : tool;
+            if (tool.isEmpty()) {
+                return ItemStack.EMPTY;
+            }
+            if (!marks.isEmpty()) {
+                tool.set(Forge.PART_MARKS.get(), new Carved.Parts(marks));
+            }
+            return tool;
         }
     }
 

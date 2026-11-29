@@ -109,15 +109,8 @@ for fam in ["stone","diorite","tuff","deepslate","sandstone","limestone","calcit
     w(f"data/{NS}/exile/knapping/stones/{fam}.json",
       {"items": [f"{NS}:loose_{fam}"], "knappable": False, "display": DISPLAY[fam]})
 
-# ---- whittling and carving: a stick or bone laid with a knife in the other hand, cut on the same grid (Medium)
-carved = {
-  "tool_handle": (20, "tconstruct:tool_handle", ["wood", "bone"], [
-    "........", "........", "........", "########", "########", "........", "........", "........"]),
-  "tool_binding": (21, "tconstruct:tool_binding", ["bone"], [
-    "........", "........", "..####..", "..#..#..", "..#..#..", "..####..", "........", "........"]),
-}
-for name, (order, result, media, rows) in carved.items():
-    w(f"data/{NS}/exile/knapping/{name}.json", {"order": order, "result": result, "media": media, "pattern": rows})
+# ---- whittling and carving: a stick or bone laid with a knife in the other hand, cut at the pixel (act0/carving).
+# The patterns are the parts' own sprites, written by tools/gen_carving.py; here only the stock rows and tags.
 w(f"data/{NS}/exile/knapping/stones/stick.json", {"tag": "c:rods/wooden", "medium": "wood",
   "material": "tconstruct:wood", "display": "minecraft:stripped_oak_log", "knappable": True})
 w(f"data/{NS}/exile/knapping/stones/bone.json", {"items": ["minecraft:bone"], "medium": "bone",

@@ -1,6 +1,7 @@
 package com.cybersicilian.exile_tinkers.act0.knapping;
 
 import com.cybersicilian.exile.rules.knapping.KnapGrid;
+import com.cybersicilian.exile.rules.knapping.PixelMask;
 import com.cybersicilian.exile_tinkers.ExileTinkers;
 import com.cybersicilian.exile_tinkers.act0.TinkersParts;
 import com.google.gson.Gson;
@@ -29,7 +30,8 @@ import org.jetbrains.annotations.Nullable;
  * Knapping's data, under {@code data/<ns>/exile/knapping/}:
  * <ul>
  *   <li>{@code <name>.json}: a head pattern. {@code pattern} is up to 8 rows of {@code #} (kept) and {@code .}
- *       (struck off); {@code result} is the Tinkers part it makes, of the knapped stone's material; {@code order}
+ *       (struck off), or, for a part whittled or carved, 16 rows of 16: the part's own item sprite, pixel for pixel
+ *       ({@code tools/gen_carving.py}); {@code result} is the Tinkers part it makes, of the knapped stone's material; {@code order}
  *       sorts the wheel; {@code materials} (optional) limits it to those Tinkers materials (arrowheads: flint);
  *       {@code media} (optional, default {@code ["stone"]}) are the {@link Medium}s it can be cut from.</li>
  *   <li>{@code stones/<family>.json}: one row per stone family. {@code items} and/or {@code tag} say which items;
@@ -46,8 +48,13 @@ public final class KnapTable extends SimpleJsonResourceReloadListener {
     private static final String STONES = "stones/";
 
     /** A head pattern. */
-    public record Pattern(ResourceLocation id, long mask, Item result, int order, List<String> materials,
-                          List<Medium> media) {
+    public record Pattern(ResourceLocation id, long mask, PixelMask pixels, Item result, int order,
+                          List<String> materials, List<Medium> media) {
+        /** Whether this is cut at the pixel with a knife ({@link #pixels}) rather than knapped ({@link #mask}). */
+        public boolean carved() {
+            return media.stream().anyMatch(Medium::carved);
+        }
+
         /** Whether this pattern can be cut from the row's stock (its medium, its material, the part's stat types). */
         public boolean accepts(Stone stone) {
             return accepts(stone.material(), stone.medium());
@@ -121,7 +128,6 @@ public final class KnapTable extends SimpleJsonResourceReloadListener {
         for (JsonElement row : json.getAsJsonArray("pattern")) {
             rows.add(row.getAsString());
         }
-        long mask = KnapGrid.parse(rows);
         ResourceLocation resultId = ResourceLocation.parse(json.get("result").getAsString());
         Item result = BuiltInRegistries.ITEM.getOptional(resultId)
                 .orElseThrow(() -> new IllegalArgumentException("no item " + resultId));
@@ -141,7 +147,16 @@ public final class KnapTable extends SimpleJsonResourceReloadListener {
         } else {
             media.add(Medium.STONE);
         }
-        return new Pattern(id, mask, result, order, List.copyOf(materials), List.copyOf(media));
+        boolean carved = media.stream().anyMatch(Medium::carved);
+        if (carved && media.stream().anyMatch(m -> !m.carved())) {
+            throw new IllegalArgumentException("a pattern is knapped from stone or cut with a knife, not both");
+        }
+        long mask = carved ? 0L : KnapGrid.parse(rows);
+        PixelMask pixels = carved ? PixelMask.parse(rows) : PixelMask.EMPTY;
+        if (carved && pixels.isEmpty()) {
+            throw new IllegalArgumentException("the pattern keeps no pixels");
+        }
+        return new Pattern(id, mask, pixels, result, order, List.copyOf(materials), List.copyOf(media));
     }
 
     private static Stone stone(ResourceLocation id, JsonObject json) {

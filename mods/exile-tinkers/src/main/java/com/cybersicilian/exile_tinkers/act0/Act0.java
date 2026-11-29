@@ -1,6 +1,8 @@
 package com.cybersicilian.exile_tinkers.act0;
 
 import com.cybersicilian.exile_tinkers.ExileTinkers;
+import com.cybersicilian.exile_tinkers.act0.carving.CarvingBlock;
+import com.cybersicilian.exile_tinkers.act0.carving.CarvingBlockEntity;
 import com.cybersicilian.exile_tinkers.act0.knapping.KnapEvents;
 import com.cybersicilian.exile_tinkers.act0.knapping.KnapSurfaceBlock;
 import com.cybersicilian.exile_tinkers.act0.knapping.KnapSurfaceBlockEntity;
@@ -112,6 +114,15 @@ public final class Act0 {
             BLOCK_ENTITIES.register("knapping_surface",
                     () -> BlockEntityType.Builder.of(KnapSurfaceBlockEntity::new, KNAP_SURFACE.get()).build(null));
 
+    /** A stick or bone laid flat to whittle or carve, cut pixel by pixel to its part's sprite. Never an item. */
+    public static final DeferredBlock<CarvingBlock> CARVING = BLOCKS.registerBlock("carving",
+            CarvingBlock::new, BlockBehaviour.Properties.of().mapColor(MapColor.WOOD).strength(0.2F)
+                    .sound(SoundType.WOOD).noOcclusion().noLootTable().pushReaction(PushReaction.DESTROY));
+
+    public static final Supplier<BlockEntityType<CarvingBlockEntity>> CARVING_ENTITY =
+            BLOCK_ENTITIES.register("carving",
+                    () -> BlockEntityType.Builder.of(CarvingBlockEntity::new, CARVING.get()).build(null));
+
     public static final DeferredHolder<Feature<?>, LooseRockFeature> LOOSE_ROCK_FEATURE =
             FEATURES.register("loose_rock", LooseRockFeature::new);
 
@@ -132,6 +143,9 @@ public final class Act0 {
         // High: a stick laid to whittle (knife in the other hand) must win over Core's sneak-use stick post.
         NeoForge.EVENT_BUS.addListener(EventPriority.HIGH, KnapEvents::onRightClickBlock);
         NeoForge.EVENT_BUS.addListener(EventPriority.LOWEST, BarkStrips::onToolModify);
+        if (!net.neoforged.fml.loading.FMLEnvironment.production) {
+            NeoForge.EVENT_BUS.addListener(com.cybersicilian.exile_tinkers.act0.carving.CarvingDemo::register);
+        }
         // Knapping's patterns and stones go to joining clients too, for the recipe viewer (Exile Core's ViewerTables).
         com.cybersicilian.exile_core.viewer.ViewerTables.share("exile/knapping", files -> new KnapTable().load(files));
     }

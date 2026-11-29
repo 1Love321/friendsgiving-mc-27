@@ -3,13 +3,7 @@ package com.cybersicilian.exile_tinkers.act0.knapping;
 import com.cybersicilian.exile_core.cue.Cue;
 import com.cybersicilian.exile_core.keep.KeepsState;
 import com.cybersicilian.exile.rules.Skill;
-import com.cybersicilian.exile.rules.forging.ForgeQuality;
-import com.cybersicilian.exile.rules.knapping.CarveGrid;
 import com.cybersicilian.exile.rules.knapping.KnapGrid;
-import com.cybersicilian.exile_core.skills.ExileSkills;
-import com.cybersicilian.exile_tinkers.forge.Forge;
-import com.cybersicilian.exile_tinkers.forge.Forged;
-import com.cybersicilian.exile_tinkers.forge.Smith;
 import com.cybersicilian.exile_core.data.ExileXp;
 import com.cybersicilian.exile_tinkers.act0.Act0;
 import com.cybersicilian.exile_tinkers.act0.TinkersParts;
@@ -41,10 +35,7 @@ import org.jetbrains.annotations.Nullable;
  * A knapping surface's work: which chips are left ({@link KnapGrid}), the stone it was laid from, the Tinkers
  * material its heads are made of, and the head being worked. The chips, the display block and the chosen head's
  * mask go to the client for the renderer; the pattern table itself stays on the server.
- *
- * <p>Wood and bone are laid the same way and worked with a knife ({@link Medium}): a cut into the piece nicks it, wood
- * tears along its grain when cut against it ({@link CarveGrid}), and the finished part carries a grade
- * ({@link Forged}, whittled or carved).
+ * Wood and bone are cut at the pixel instead, on a carving ({@code act0/carving}).
  */
 @KeepsState.Exempt("A worksite: a stone laid down to knap; breaking it returns the stone.")
 public class KnapSurfaceBlockEntity extends BlockEntity {
@@ -52,8 +43,6 @@ public class KnapSurfaceBlockEntity extends BlockEntity {
     static final double XP_PER_HEAD = 6.0;
     /** Knapping trains Smithing only at its lowest levels; past this it gives nothing. */
     static final int XP_LEVEL_CAP = 10;
-    /** Construction XP for a whittled or carved part (no level cap: woodwork is Construction's own). */
-    static final double XP_PER_CARVING = 5.0;
 
     private long chips = KnapGrid.FULL;
     private ItemStack source = ItemStack.EMPTY;
@@ -63,10 +52,6 @@ public class KnapSurfaceBlockEntity extends BlockEntity {
     private ResourceLocation pattern;
     /** The chosen head's kept chips (0 when none is chosen): the client draws its outline. */
     private long patternMask;
-    private Medium medium = Medium.STONE;
-    /** Cuts and tears that went into a carved piece, and whether the grain has torn at all. */
-    private int nicks;
-    private boolean tore;
 
     public KnapSurfaceBlockEntity(BlockPos pos, BlockState state) {
         super(Act0.KNAP_SURFACE_ENTITY.get(), pos, state);
@@ -84,10 +69,6 @@ public class KnapSurfaceBlockEntity extends BlockEntity {
         return display;
     }
 
-    public Medium medium() {
-        return medium;
-    }
-
     ItemStack source() {
         return source.copy();
     }
@@ -101,9 +82,6 @@ public class KnapSurfaceBlockEntity extends BlockEntity {
         this.source = stone.copyWithCount(1);
         this.material = row.material();
         this.display = row.display();
-        this.medium = row.medium();
-        this.nicks = 0;
-        this.tore = false;
         this.chips = KnapGrid.FULL;
         this.pattern = null;
         this.patternMask = 0;
@@ -112,7 +90,7 @@ public class KnapSurfaceBlockEntity extends BlockEntity {
 
     /** Sneak-use: turns to the next head this stone can still become, and shows its outline. */
     void cycle(ServerPlayer player) {
-        List<KnapTable.Pattern> patterns = KnapTable.patternsFor(material, medium);
+        List<KnapTable.Pattern> patterns = KnapTable.patternsFor(material, Medium.STONE);
         if (patterns.isEmpty()) {
             Cue.no(player, worldPosition);
             return;
@@ -131,9 +109,9 @@ public class KnapSurfaceBlockEntity extends BlockEntity {
     /** Strikes the chip at (x, y) with a stone; true when the stone hit stone (and so wears, {@link HammerWear}). */
     boolean strike(ServerPlayer player, int x, int y) {
         ServerLevel server = (ServerLevel) level;
-        List<KnapTable.Pattern> patterns = KnapTable.patternsFor(material, medium);
+        List<KnapTable.Pattern> patterns = KnapTable.patternsFor(material, Medium.STONE);
         KnapTable.Pattern chosen = pattern == null ? null : KnapTable.pattern(pattern);
-        if (chosen == null || !chosen.accepts(material, medium)) {
+        if (chosen == null || !chosen.accepts(material, Medium.STONE)) {
             // The first chip struck picks the head: the first on the wheel that does not keep it.
             int i = KnapGrid.choose(chips, masks(patterns), x, y);
             if (i < 0) {
@@ -144,19 +122,7 @@ public class KnapSurfaceBlockEntity extends BlockEntity {
             choose(chosen);   // its outline appears on the stone
         }
         BlockState look = display.defaultBlockState();
-        KnapGrid.Strike strike;
-        if (medium.carved()) {
-            CarveGrid.Cut cut = CarveGrid.cut(chips, chosen.mask(), x, y, nicks, medium.grain());
-            if (cut.tore()) {
-                tore = true;
-                // the grain lets go: a splintering crack over the cut
-                play(look.getSoundType().getBreakSound(), 0.6F, 1.9F);
-            }
-            nicks = cut.nicks();
-            strike = new KnapGrid.Strike(cut.outcome(), cut.chips());
-        } else {
-            strike = KnapGrid.strike(chips, chosen.mask(), x, y);
-        }
+        KnapGrid.Strike strike = KnapGrid.strike(chips, chosen.mask(), x, y);
         double cx = worldPosition.getX() + (x + 0.5) / KnapGrid.SIZE;
         double cz = worldPosition.getZ() + (y + 0.5) / KnapGrid.SIZE;
         double cy = worldPosition.getY() + KnapSurfaceBlock.HEIGHT;
@@ -180,9 +146,6 @@ public class KnapSurfaceBlockEntity extends BlockEntity {
             }
             case DONE -> {
                 ItemStack head = TinkersParts.part(chosen.result(), material);
-                if (!head.isEmpty()) {
-                    stamp(player, head);
-                }
                 play(look.getSoundType().getBreakSound(), 0.8F, 1.5F);
                 server.sendParticles(dust, worldPosition.getX() + 0.5, cy, worldPosition.getZ() + 0.5, 12,
                         0.25, 0.03, 0.25, 0.05);
@@ -213,26 +176,7 @@ public class KnapSurfaceBlockEntity extends BlockEntity {
         }
     }
 
-    /** A whittled or carved part gets its grade, from its nicks and whether the grain ever tore. */
-    private void stamp(ServerPlayer player, ItemStack part) {
-        medium.craft().ifPresent(craft -> {
-            boolean clean = !tore;
-            boolean masterwork = clean && nicks == 0
-                    && ExileSkills.level(player, medium.skill()) >= Smith.MASTERWORK_LEVEL
-                    && player.getRandom().nextDouble() < Smith.MASTERWORK_CHANCE;
-            ForgeQuality grade = CarveGrid.grade(nicks, clean, masterwork);
-            int hash = material.indexOf('#');
-            ResourceLocation base = ResourceLocation.parse(hash < 0 ? material : material.substring(0, hash));
-            part.set(Forge.FORGED.get(), Forged.byHand(grade, player.getGameProfile().getName(), base, craft));
-        });
-    }
-
     private void train(ServerPlayer player, KnapTable.Pattern pattern) {
-        if (medium.carved()) {
-            ExileXp.awardFirst(player, medium.skill(), XP_PER_CARVING,
-                    medium.id() + ":" + BuiltInRegistries.ITEM.getKey(pattern.result()));
-            return;
-        }
         if (ExileXp.of(player).progress().level(Skill.SMITHING) >= XP_LEVEL_CAP) {
             return;
         }
@@ -284,8 +228,6 @@ public class KnapSurfaceBlockEntity extends BlockEntity {
         super.saveAdditional(tag, registries);
         writeShared(tag);
         tag.putString("Material", material);
-        tag.putInt("Nicks", nicks);
-        tag.putBoolean("Tore", tore);
         if (pattern != null) {
             tag.putString("Pattern", pattern.toString());
         }
@@ -301,9 +243,6 @@ public class KnapSurfaceBlockEntity extends BlockEntity {
         patternMask = tag.getLong("PatternMask");
         display = BuiltInRegistries.BLOCK.get(ResourceLocation.parse(
                 tag.contains("Display") ? tag.getString("Display") : "minecraft:stone"));
-        medium = Medium.byId(tag.getString("Medium")).orElse(Medium.STONE);
-        nicks = tag.getInt("Nicks");
-        tore = tag.getBoolean("Tore");
         if (tag.contains("Material")) {
             material = tag.getString("Material");
         }
@@ -320,7 +259,6 @@ public class KnapSurfaceBlockEntity extends BlockEntity {
         tag.putLong("Chips", chips);
         tag.putLong("PatternMask", patternMask);
         tag.putString("Display", BuiltInRegistries.BLOCK.getKey(display).toString());
-        tag.putString("Medium", medium.id());
     }
 
     @Override
