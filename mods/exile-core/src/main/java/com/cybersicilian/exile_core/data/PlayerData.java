@@ -11,7 +11,6 @@ import com.cybersicilian.exile.rules.Progress;
 import com.cybersicilian.exile_core.skills.ProgressNbt;
 import com.cybersicilian.exile.rules.XpMultiplier;
 import java.util.ArrayList;
-import java.util.LinkedHashMap;
 import java.util.List;
 import java.util.Map;
 import net.minecraft.core.HolderLookup;
@@ -20,16 +19,15 @@ import net.minecraft.nbt.ListTag;
 import net.minecraft.nbt.Tag;
 import net.neoforged.neoforge.common.util.INBTSerializable;
 
-/** Everything Exile Core keeps on a player: skills and character progress, calories, the stomach and scanned rooms. */
+/** Everything Exile Core keeps on a player: skills and character progress, calories, the stomach and the home score. */
 public final class PlayerData implements INBTSerializable<CompoundTag> {
     public static final RulesConfig CFG = RulesConfig.DEFAULTS;
-    private static final int MAX_ROOMS = 8;
 
     private Progress progress = new Progress();
     private CalorieReserve calories = new CalorieReserve(CFG.maxCalories(), CFG.maxCalories() / 2.0);
     private Stomach stomach = new Stomach(CFG);
-    /** Scanned room scores keyed by the room's start position (BlockPos.asLong). */
-    private final Map<Long, Double> rooms = new LinkedHashMap<>();
+    /** The score of the player's home (house.Houses keeps the house itself; this copy feeds the multiplier). */
+    private double houseScore;
     private int frameTier;
     /** Open main-inventory rows (exile-rules Inventory): 1 at Act 0; storage's InventoryLock reads it. */
     private int inventoryRows = com.cybersicilian.exile.rules.Inventory.START_ROWS;
@@ -48,13 +46,10 @@ public final class PlayerData implements INBTSerializable<CompoundTag> {
 
     public Stomach stomach() { return stomach; }
 
-    public void recordRoom(long key, double score) {
-        rooms.remove(key);
-        rooms.put(key, score);
-        while (rooms.size() > MAX_ROOMS) rooms.remove(rooms.keySet().iterator().next());
-    }
+    /** Set by house.Houses whenever the player's home is scanned. */
+    public void setHouseScore(double score) { houseScore = Math.max(0, score); }
 
-    public double homeScore() { return HomeScore.homeScore(new ArrayList<>(rooms.values())); }
+    public double homeScore() { return houseScore; }
 
     public double homeMultiplier() { return HomeScore.homeMultiplier(homeScore(), CFG); }
 
@@ -93,14 +88,7 @@ public final class PlayerData implements INBTSerializable<CompoundTag> {
             meals.add(m);
         }
         tag.put("stomach", meals);
-        ListTag roomList = new ListTag();
-        rooms.forEach((k, v) -> {
-            CompoundTag r = new CompoundTag();
-            r.putLong("at", k);
-            r.putDouble("score", v);
-            roomList.add(r);
-        });
-        tag.put("rooms", roomList);
+        tag.putDouble("house_score", houseScore);
         tag.putInt("frame", frameTier);
         tag.putInt("inv_rows", inventoryRows);
         return tag;
@@ -118,12 +106,7 @@ public final class PlayerData implements INBTSerializable<CompoundTag> {
                     new Nutrients(m.getDouble("c"), m.getDouble("p"), m.getDouble("f"), m.getDouble("v")),
                     FoodTier.byId(m.getString("t")).orElse(FoodTier.RAW)));
         }
-        rooms.clear();
-        ListTag roomList = tag.getList("rooms", Tag.TAG_COMPOUND);
-        for (int i = 0; i < roomList.size(); i++) {
-            CompoundTag r = roomList.getCompound(i);
-            rooms.put(r.getLong("at"), r.getDouble("score"));
-        }
+        houseScore = tag.getDouble("house_score"); // the old per-room "rooms" list is dropped: homes are claimed at a bed now
         frameTier = tag.getInt("frame");
         inventoryRows = tag.contains("inv_rows") ? com.cybersicilian.exile.rules.Inventory.clampRows(tag.getInt("inv_rows"))
                 : com.cybersicilian.exile.rules.Inventory.START_ROWS;

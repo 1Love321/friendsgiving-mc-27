@@ -39,7 +39,6 @@ public final class ExileCommand {
                     double score = HomeScore.roomScore(room, 0);
                     RoomSummary summary = RoomSummaries.of(player.level(), room);
                     PlayerData data = ExileXp.of(player);
-                    if (score > 0) data.recordRoom(at.asLong(), score);
                     java.util.List<String> problems = HomeScore.problems(room);
                     String verdict = score > 0 ? String.format("Room scores %.1f", score)
                             : problems.isEmpty() ? "Not a home room yet: it needs a bed or a seat"

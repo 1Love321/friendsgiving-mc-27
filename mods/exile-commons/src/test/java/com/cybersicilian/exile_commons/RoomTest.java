@@ -92,6 +92,27 @@ class RoomTest {
     }
 
     @Test
+    void aDisputeReachesTheJudgeEvenForAClearRoomAndSaysSo() {
+        AtomicInteger calls = new AtomicInteger();
+        java.util.List<String> asked = new java.util.ArrayList<>();
+        JudgeService judge = (q, s, schema) -> {
+            calls.incrementAndGet();
+            asked.add(s);
+            return CompletableFuture.completedFuture(Optional.of(Map.of("type", "clinic")));
+        };
+        RoomJudge rj = new RoomJudge(judge, () -> 1_000_000L, Integer.MAX_VALUE);
+        RoomSummary bedroom = room(Map.of("bed", 1, "storage", 1), Set.of());
+        assertEquals(RoomJudge.Source.RULES, rj.type(bedroom, 0).source());
+        assertEquals(0, calls.get(), "a clear room never asks");
+        assertTrue(rj.contest(bedroom));
+        assertTrue(asked.get(0).contains("\"disputed\":true"), "a dispute is a different question, so no cached reply");
+        RoomJudge.Typed after = rj.type(bedroom, 0);
+        assertEquals(RoomJudge.Source.JUDGE, after.source());
+        assertEquals(RoomType.CLINIC, after.type());
+        assertFalse(rj.contest(bedroom), "once per room change");
+    }
+
+    @Test
     void junkAnswersAndBudgetFallBackToRules() {
         AtomicInteger calls = new AtomicInteger();
         JudgeService junk = (q, s, schema) -> {

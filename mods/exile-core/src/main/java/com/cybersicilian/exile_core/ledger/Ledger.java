@@ -57,7 +57,7 @@ public final class Ledger {
     }
 
     /** The choices the book can make. */
-    public enum Action { PERK, ATTRIBUTE, FEAT, BACKGROUND, LEGENDARY, FLAW }
+    public enum Action { PERK, ATTRIBUTE, FEAT, BACKGROUND, LEGENDARY, FLAW, CONTEST_ROOM }
 
     /** Client to server: a choice made in the book. */
     public record Act(Action action, String arg) implements CustomPacketPayload {
@@ -232,13 +232,19 @@ public final class Ledger {
                 said = Component.translatable(ok ? "exile_core.cmd.legendary" : "exile_core.cmd.not_legendary",
                         Component.translatable("exile_core.skill." + arg));
             }
+            case CONTEST_ROOM -> {
+                int i;
+                try { i = Integer.parseInt(arg); } catch (NumberFormatException ex) { i = -1; }
+                ok = com.cybersicilian.exile_core.house.Houses.contest(player, i);
+                said = Component.empty(); // the page answers: the room's name fades to "being weighed"
+            }
             case FLAW -> {
                 ok = p.buyOffFlaw();
                 said = Component.translatable(ok ? "exile_core.cmd.flaw_off" : "exile_core.cmd.flaw_kept");
             }
             default -> said = Component.empty();
         }
-        player.displayClientMessage(said, true);
+        if (!said.getString().isEmpty()) player.displayClientMessage(said, true);
         if (ok) {
             player.level().playSound(null, player.blockPosition(), SoundEvents.BOOK_PAGE_TURN, SoundSource.PLAYERS, 0.8f, 1.2f);
             syncHud(player, true);
