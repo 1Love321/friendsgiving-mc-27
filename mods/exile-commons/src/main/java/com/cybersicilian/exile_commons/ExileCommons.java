@@ -1,6 +1,8 @@
 package com.cybersicilian.exile_commons;
 
 import com.cybersicilian.exile_commons.registry.CommonsRegistries;
+import com.cybersicilian.exile_commons.economy.EconomyData;
+import net.neoforged.neoforge.event.AddReloadListenerEvent;
 import com.cybersicilian.exile_commons.world.CoinDrops;
 import com.cybersicilian.exile_commons.world.CommonsCommands;
 import com.cybersicilian.exile_commons.world.DailyTick;
@@ -29,8 +31,10 @@ public final class ExileCommons {
         CommonsRegistries.register(modBus);
         modBus.addListener(Keeping::registerController);
         modBus.addListener(CommonsRegistries::creativeTab);
+        modBus.addListener(CommonsRegistries::capabilities);
         modBus.addListener(RoomViewNetwork::register);
 
+        NeoForge.EVENT_BUS.addListener((AddReloadListenerEvent event) -> event.addListener(EconomyData.INSTANCE));
         NeoForge.EVENT_BUS.register(DailyTick.class);
         NeoForge.EVENT_BUS.register(CoinDrops.class);
         NeoForge.EVENT_BUS.addListener(CommonsCommands::register);

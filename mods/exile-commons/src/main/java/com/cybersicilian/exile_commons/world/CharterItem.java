@@ -1,0 +1,41 @@
+package com.cybersicilian.exile_commons.world;
+
+import net.minecraft.core.component.DataComponents;
+import net.minecraft.network.chat.Component;
+import net.minecraft.server.level.ServerLevel;
+import net.minecraft.world.InteractionResult;
+import net.minecraft.world.item.BlockItem;
+import net.minecraft.world.item.context.BlockPlaceContext;
+import net.minecraft.world.level.block.Block;
+
+/** Placing a charter establishes a town; renaming the item first names it. */
+public final class CharterItem extends BlockItem {
+    public CharterItem(Block block, Properties properties) {
+        super(block, properties);
+    }
+
+    @Override
+    public InteractionResult place(BlockPlaceContext context) {
+        if (context.getLevel() instanceof ServerLevel level) {
+            SettlementData data = SettlementData.get(level.getServer());
+            if (data.nearest(level, context.getClickedPos(), SettlementData.TOWN_RADIUS * 2.0).isPresent()) {
+                if (context.getPlayer() != null) {
+                    context.getPlayer().displayClientMessage(Component.translatable("command.exile_commons.already_town"), true);
+                }
+                return InteractionResult.FAIL;
+            }
+            Component customName = context.getItemInHand().get(DataComponents.CUSTOM_NAME);
+            InteractionResult result = super.place(context);
+            if (result.consumesAction()) {
+                String name = customName != null ? customName.getString()
+                        : context.getPlayer() != null ? context.getPlayer().getName().getString() + "'s Town" : "Town";
+                data.found(level, context.getClickedPos(), name);
+                if (context.getPlayer() != null) {
+                    context.getPlayer().displayClientMessage(Component.translatable("command.exile_commons.founded", name), false);
+                }
+            }
+            return result;
+        }
+        return super.place(context);
+    }
+}

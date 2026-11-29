@@ -38,7 +38,7 @@ public final class RoomTypeRules {
         FURNITURE.put(RoomType.SHRINE, Map.of("altar", 4.0, "resonance_lamp", 3.0, "candle", 0.5));
         FURNITURE.put(RoomType.CLINIC, Map.of("basin", 3.0, "flask_shelf", 3.0, "bed", 0.75));
         FURNITURE.put(RoomType.GUARDHOUSE, Map.of("weapon_rack", 3.0, "armor_stand", 2.0, "bed", 0.5));
-        FURNITURE.put(RoomType.TOWN_HALL, Map.of("meeting_table", 3.0, "banner", 0.5));
+        FURNITURE.put(RoomType.TOWN_HALL, Map.of("meeting_table", 3.0, "banner", 0.5, "town_ledger", 10.0));
 
         WORK.put(RoomType.WORKSHOP, Map.of("smeltery", 5.0, "minecraft:crafter", 3.0, "create:mechanical_crafter", 4.0,
                 "create:", 1.5, "tconstruct:", 2.0));
@@ -71,6 +71,11 @@ public final class RoomTypeRules {
         List<Score> scores = new ArrayList<>();
         for (RoomType type : RoomType.values()) {
             if (type == RoomType.UNKNOWN) {
+                continue;
+            }
+            if (type == RoomType.TOWN_HALL && room.count("town_ledger") == 0
+                    && room.workBlocks().stream().noneMatch(b -> b.equals("exile_commons:town_ledger"))) {
+                scores.add(new Score(type, 0));
                 continue;
             }
             double s = 0;
