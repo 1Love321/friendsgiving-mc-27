@@ -22,7 +22,9 @@
     "power.PoweredBlockMixin",
     "power.SignalNeedsPowerMixin",
     "vanity.InventoryMenuVanityMixin",
-    "vanity.SlotAccessor"
+    "vanity.SlotAccessor",
+    "PortalGateMixin",
+    "TwilightPortalLitMixin"
   ],
   "client": [
     "CampfireFlamesMixin",

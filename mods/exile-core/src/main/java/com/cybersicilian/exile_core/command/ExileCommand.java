@@ -18,7 +18,7 @@ import net.minecraft.server.level.ServerPlayer;
 
 /**
  * {@code /exile stats} and {@code /exile scanroom}: the first slice's way to see the rules working before the
- * skill book and HUD exist (#5).
+ * skill book and HUD exist (#5). {@code /exile hop} (operators and portals only) lands a portal arrival on the rim.
  */
 public final class ExileCommand {
     private ExileCommand() {}
@@ -62,6 +62,7 @@ public final class ExileCommand {
                     ctx.getSource().sendSuccess(() -> Component.literal(String.format(
                             "Home x%.2f, total XP multiplier x%.2f", data.homeMultiplier(), data.multiplier())), false);
                     return 1;
-                })));
+                }))
+                .then(com.cybersicilian.exile_core.compat.portals.PortalHop.command()));
     }
 }

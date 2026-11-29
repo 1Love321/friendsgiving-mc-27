@@ -99,6 +99,11 @@ dependencies {
     // for the bullet-slot hooks in compat/guns, which are @Pseudo mixins: they apply only when the mod is there.
     compileOnly 'maven.modrinth:yOy4oSzi:ulTMIOdu'
     compileOnly 'maven.modrinth:5m2kV8xK:zd7xJnqO'
+    // Immersive Portals 6.0.7 (project zf4Szzx2, version HbBv6YVB; Apache-2.0): see-through portals (compat/portals). The
+    // pack ships the Sodium/Iris/DH compat fork of the same 6.0.7 (pack/mods/immersive-portals-sodium-iris-dh-compat-fork),
+    // whose API classes are byte-identical to this jar. Soft: only compat/portals/ImmersivePortalsBridge names its
+    // classes, behind ModList.isLoaded("immersive_portals_core"); mixin/PortalGateMixin is a @Pseudo mixin.
+    compileOnly 'maven.modrinth:zf4Szzx2:HbBv6YVB'
 }
 
 var generateModMetadata = tasks.register('generateModMetadata', ProcessResources) {

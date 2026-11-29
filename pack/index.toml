@@ -278,7 +278,7 @@ hash = "d0986145b8c48a15546fe14fb555c6fe6fc4bb26ae435c43c6f8c0d0babca8e7"
 
 [[files]]
 file = "config/immersive_portals.json"
-hash = "9049a0dbd3be4ccd197af5f954bbfee3f8d0087c9f112e19f76135187417c751"
+hash = "9048dd6c24161cdbeb032cd4614c13b8cc9dd02bc0829a8cee54c5bcf36d7b2a"
 
 [[files]]
 file = "config/irons_spellbooks-server.toml"
@@ -970,8 +970,8 @@ hash = "4601b9be31b6e131dca8a148c974d015444bcac7c82fcb66fbd8751a67933a5d"
 metafile = true
 
 [[files]]
-file = "mods/immersive-portals-neoforge.pw.toml"
-hash = "ac0f4ecde3f081c4b951981b3d2ea8c08b49e61399b13a91e23d84c59306cac1"
+file = "mods/immersive-portals-sodium-iris-dh-compat-fork.pw.toml"
+hash = "a68c466c09e6298d9473e88d89834bad62310a31c474ad8d125a3d89a83d4ba5"
 metafile = true
 
 [[files]]

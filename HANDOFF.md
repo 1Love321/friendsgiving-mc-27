@@ -57,6 +57,18 @@ Prior work and decisions also sit in Ian's Engineering Journal (Composite), jour
 
 ## Current state
 
+See-through portals everywhere (2026-11-29, branch `claude/immersive-portals-everywhere`, uncommitted at writing; [#48](https://github.com/cybersicilian/friendsgiving-mc-27/issues/48), [#425](https://github.com/cybersicilian/friendsgiving-mc-27/issues/425), [#526](https://github.com/cybersicilian/friendsgiving-mc-27/issues/526)): Ian asked that every way into another dimension be an Immersive Portals doorway.
+- The pack now runs mizunagames' Sodium/Iris/DH compat fork of Immersive Portals 6.0.7 (CurseForge 1611989). It fixes #425's Sodium crash: a full-pack client joins a world.
+- Exile Core has a general API, `compat/portals/SeeThroughPortals`: a face, a destination, an optional flip, a gate tag and commands run on arrival. `PortalGates` are checked by `mixin/PortalGateMixin` on Immersive Portals' server-side `canTeleportEntity`. `/exile hop` lands a surfacing player on the nearest rim.
+- The Foundry's Descent uses it: Frontier `foundry/DescentDrop` is PR #357's work moved onto the Core API, so that PR is superseded. Its GameTests pass 3 of 3 with `-PwithImmersivePortals`.
+- The Twilight Forest pool uses it: Core `compat/twilight/TwilightPools`. The lit pool becomes an open hole under a flipped floor portal; you dive in and surface in the matching Twilight pool. Twilight Forest's advancement lock is kept as a gate.
+- The End uses Immersive Portals' own portal: `endPortalMode: normal` in `pack/config/immersive_portals.json`. The vanilla Nether portal stays vanilla on purpose.
+- Immersive Portals' four-page first-launch notice is off (`initialScreenShown: true`).
+- exile_compat's `SABLE_PORTAL_ENTITY_GETTER` fixes a client crash where Sable's entity getter met Immersive Portals' raytrace.
+- Iron's Spellbooks' pocket dimension and Neo Vitae's dungeon are still to do (#526).
+
+Guide: `mods/exile-core/README.md` (See-through portals); tour: `mods/exile-lens/tours/portals.json`.
+
 Leads, the pack's quests (2026-11-29, `main`, merge `c17d6c43`; chapters uncommitted at writing; [#260](https://github.com/cybersicilian/friendsgiving-mc-27/issues/260), [#259](https://github.com/cybersicilian/friendsgiving-mc-27/issues/259)): the quest mod is Exile Core's Leads, written in the Ledger in the exile's voice (no second book; Ian chose our own over FTB Quests). It sat on `claude/project-thread-i33qgy` with PR #248's diegetic cues and Notes it was built on; both are now merged into `main`, and Core, Commons, Tinkers, Frontier, Legends, Command and Compat compile. Ten chapters, 43 leads: Landfall (0), Tolling Ring (1), Shards and Steam (2), First Spark (3), Foundry Keeper (4), Heat and Storm (5), The Warden (6), The Wither (7), The Ender Dragon (8), Above the Sky (9); the six new ones are Frontier's `data/exile_frontier/exile/leads/`. Acts 2 and 3 have verb leads only until their bosses exist; Acts 10 and 11 wait on content (#434). `tools/leads/check_leads.py` now checks step ids against the progression ledger and our lang files (`tools/leads/ids.py`): 0 problems, one act warning ([#470](https://github.com/cybersicilian/friendsgiving-mc-27/issues/470), the Act 1 fork takes Act 2 amethyst). Nothing seen in a client (#259). Guide: [docs/leads.md](docs/leads.md).
 
 Ammo slots (2026-11-29, `main`, most of it in sweep commit `21be136d`, the rest uncommitted at writing; [#460](https://github.com/cybersicilian/friendsgiving-mc-27/issues/460)): dedicated worn ammo slots outside the 18-slot bag, 1 to start, +1 each for the Quivers and Pouches perks, 3 at most (`libs/exile-rules` `Ammo`). Detail: [docs/handoff/pack-state.md](docs/handoff/pack-state.md).
@@ -141,7 +153,7 @@ Exile Frontier (2026-11-29; detail in [docs/handoff/frontier.md](docs/handoff/fr
 ## Triage
 
 - Agents: [#452](https://github.com/cybersicilian/friendsgiving-mc-27/issues/452) small (client): first look at townsfolk and merchants in a world with a village (conversion, day and beds, guards, merchant circuits and trades); done when every box on the issue is ticked or split off.
-- Agents: [#425](https://github.com/cybersicilian/friendsgiving-mc-27/issues/425) small: the full-manifest client crashes entering any world (Immersive Portals 6.0.7 vs Sodium 0.8.13); blocks every client check below. Done when a full-manifest client enters a singleplayer world and the roster row says which way it went.
+- Agents: [#48](https://github.com/cybersicilian/friendsgiving-mc-27/issues/48) small (client): look at the see-through portals in the full-pack client (`../../gradlew runClient -PlensPack=<full client dir> -PlensXmx=8G -PlensTour=portals` in `mods/exile-lens`, with this branch's Core and Compat jars in its `mods/`). Check the End window, the Twilight pool window, the dive and the surfacing, and the Descent. Done when each is seen working or has an issue.
 - Agents: [#443](https://github.com/cybersicilian/friendsgiving-mc-27/issues/443) medium (client): finish the 8 GB memory budget (fresh-terrain flight, an e4mc host with friends, a client on a server); done when `docs/memory-budget.md` has all three rows with 2 GB free or a lever applied.
 - Agents: [#441](https://github.com/cybersicilian/friendsgiving-mc-27/issues/441) small (client): first look at the kill cam (`../../gradlew runClient -PlensTour=killcam -PlensMods=exile-core` in `mods/exile-lens`, then real kills in the pack client with Sodium and Iris) and tune its points with Ian; done when every box on the issue is ticked.
 - Agents: [#426](https://github.com/cybersicilian/friendsgiving-mc-27/issues/426) small: what is left of the wild and hostile mods (lore lines, hunt banners, client and spawn check); the Void Worm and Wildfire calls are Ian's. Done when every box on the issue is ticked or split off.
@@ -213,7 +225,8 @@ the pack ships as a packwiz export (`cd pack && packwiz modrinth export`). Serve
 - [#407](https://github.com/cybersicilian/friendsgiving-mc-27/issues/407): cut Oritech's energy pipe now that the wires carry FE; the superconductor.
 - [#408](https://github.com/cybersicilian/friendsgiving-mc-27/issues/408): energy wire follow-ups: design document, EMI hiding of cut conduit kinds, Ender IO's built-in packs, the worn reveal.
 - [#405](https://github.com/cybersicilian/friendsgiving-mc-27/issues/405): redstone on electricity: client and pack-server checks, the switch-draw and lead-lining calls, dead structure traps, design document update.
-- [#425](https://github.com/cybersicilian/friendsgiving-mc-27/issues/425): client crash on entering a world, Immersive Portals 6.0.7's Sodium mixin vs Sodium 0.8.13.
+- [#48](https://github.com/cybersicilian/friendsgiving-mc-27/issues/48): see-through portals: the client look at the End, Twilight pool and Descent doorways.
+- [#526](https://github.com/cybersicilian/friendsgiving-mc-27/issues/526): see-through portals for Iron's Spellbooks' pocket dimension and Neo Vitae's dungeon.
 - [#443](https://github.com/cybersicilian/friendsgiving-mc-27/issues/443): memory budget, the cases not yet measured (`docs/memory-budget.md`).
 - [#366](https://github.com/cybersicilian/friendsgiving-mc-27/issues/366): swinging doors and the subtle-animation mods: check in the pack client (Sodium, Iris, two players), tune the swing, fps budget.
 - [#228](https://github.com/cybersicilian/friendsgiving-mc-27/issues/228): roped stockpiles. Compile, playtest, the listed gaps and the art requests.
@@ -294,6 +307,12 @@ the pack ships as a packwiz export (`cd pack && packwiz modrinth export`). Serve
 
 ## Known issues and gotchas
 
+- Immersive Portals and tests:
+  - It holds an entity at a portal whose far side isn't loaded (`handleOtherSideChunkNotLoaded`). A player loads the far side by looking at it, but a headless test must force-load the far chunk (see `DescentDropGameTest`).
+  - It carries ordinary entities across only from the portal's own tick, so a GameTest in a chunk that isn't ticking must tick the portal by hand.
+  - A player the server refuses at a gated portal may glimpse the far side for a moment before being sent back.
+- At writing, `main`'s Exile Core `vanity/ArmorLayerVanityMixin` (from f305c9df, being edited in another session) failed its injection in the full-pack client and stopped it at start-up. This branch's client checks used a scratch Core jar without the vanity mixins.
+
 - Exile Core `storage/StockpileService` sorts with lambdas, not `BlockPos::getY` references: since `BlockPos.getY(long)` came in with another session's work the references are ambiguous and Core would not compile. A Lens run that starts while another session rebuilds a jar it loads crashes with a `ClassNotFoundException` (seen with `Purse`); run it again. Lens shots came out as the pause menu until `pauseOnLostFocus:false` was set in `mods/exile-lens/run/options.txt` (the run folder is local); set it on a fresh checkout.
 - `tools/pack-audit/keeps_state.py` skips any path containing `.claude`, so it reports "All 0 block entities" when run from an agent worktree. Copy `mods/*/src/main/java` and the script out of the worktree to get a real result.
 - Stockpiles: only axis-aligned rectangles form. A pile added by using a block on a block flickers on the client until the server corrects it. The rope a player is holding is lost on restart (#228).
@@ -342,6 +361,14 @@ More GameTest gotchas, from #9:
 A temporary Java 25 runtime at `/private/tmp/friendsgiving-jdk25/Contents/Home` was used for the build; this is not a durable installation. A Minecraft launcher installation has not been found. The development client created the Minecraft assets cache but failed before rendering because SDL reported no available video device. Composite CLI access was hanging; Modlab does not list a Minecraft-specific template. Do not claim the project has been registered or launched without checking.
 
 ## Decisions
+
+- 2026-11-29 (portals). Ian: "Portals to other dimensions should really use immersive portals as well". He chose the compat fork, and "dive in, surface in TF" for the Twilight pool.
+  - One Core API (`SeeThroughPortals`) for every doorway, so a new dimension adds an adapter, not a portal system.
+  - The Twilight pool stays a pool rather than a vertical frame: you look down into it and see the Twilight sky through the far pool, dive, and come up out of the water on the other side.
+  - Another mod's rule on its own portal (Twilight Forest's advancement lock) becomes a `PortalGates` gate on the server's crossing check, not a copy of the rule.
+  - Adapters reach the other mod through `@Pseudo` mixins and reflection, so Core keeps no compile dependency on Twilight Forest.
+  - The vanilla Nether portal stays vanilla because the Descent is the way into the Nether.
+  - The fork replaced the original Immersive Portals, which crashes with Sodium 0.8 (#425).
 
 - 2026-11-29 (settlements, Ian: "primitive, almost-post-apocalyptic settlement patterns; though I'd like a few larger than others to act as naturally growing hubs"; hubs grow "both" ways): equal villages per ring became steadings, hamlets and one hub per inner ring, sited for water, a crossing and a ruin. Growth uses Commons' existing rules (a free bedroom grows a town; unhappy people move to happier towns with beds), so only the builder's bedroom-making is new (#469): repair derelicts first, then build on plots. Only hubs have a builder and plots, so holdouts stay small without the player, and city tier stays the player's.
 - 2026-11-29 (townsfolk, Ian: "absorb all the vanilla villager types too into this system", "soldiers / guards"): vanilla villagers are converted on join, not run beside townsfolk, so there is one kind of villager and one economy; guards are a duty outside the job market (a job needs a product), drafted by town size and guardhouses. Looks are layers chosen by UUID, not saved, so a mod adds outfits by data. Merchants are lasting people on `Traveler` legs, a stay being a leg that starts and ends at the square, so the walker machinery needed no second path; they replace the wandering trader rather than compete with it.

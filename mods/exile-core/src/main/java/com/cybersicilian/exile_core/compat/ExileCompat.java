@@ -23,6 +23,8 @@ public final class ExileCompat {
     public static final String ENDERIO = "enderio";
     /** Curios: the accessory slots, and the ammo slots (compat/curios, gear/AmmoSlots). */
     public static final String CURIOS = "curios";
+    /** Twilight Forest: its pool becomes a see-through portal when a portal mod is present (compat/twilight). */
+    public static final String TWILIGHT = "twilightforest";
 
     private ExileCompat() {}
 
@@ -41,6 +43,9 @@ public final class ExileCompat {
         if (mods.isLoaded(APOTHEOSIS)) ApotheosisCompat.init(game);
         if (mods.isLoaded(TINKERS)) TinkersCompat.init(game);
         if (mods.isLoaded(CURIOS)) com.cybersicilian.exile_core.compat.curios.CuriosAmmo.init();
+        if (mods.isLoaded(TWILIGHT) && com.cybersicilian.exile_core.compat.portals.SeeThroughPortals.get().isPresent()) {
+            com.cybersicilian.exile_core.compat.twilight.TwilightPools.init();
+        }
         if (mods.isLoaded(ENDERIO)) com.cybersicilian.exile_core.compat.enderio.EnergyWires.init(modBus);
         ExileCore.LOGGER.info("Exile Core compat: machine namespaces {}", MachineBuilding.watched());
     }

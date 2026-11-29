@@ -7,7 +7,8 @@
   "mixins": [
     "SableCollidePortalMixin",
     "SableTrackingPortalMixin",
-    "SableIdlePhysicsMixin"
+    "SableIdlePhysicsMixin",
+    "SableEntityGetterPortalMixin"
   ],
   "client": [
     "SableStandupPortalMixin"
