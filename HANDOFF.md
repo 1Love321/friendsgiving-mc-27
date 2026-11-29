@@ -46,7 +46,7 @@ Prior work and decisions also sit in Ian's Engineering Journal (Composite), jour
 - `mods/exile-wilderness/`: redwoods (wood set, 1x1 to 7x7 saplings, grove biome via TerraBlender, hollow elders), #71.
 - `mods/exile-lens/`: dev-only client mod that makes a world, flies a camera tour and saves screenshots (not in the pack).
 - Remote: https://github.com/cybersicilian/friendsgiving-mc-27 (private). Working branch `user/Ian`; `main` still holds the old Forge 26.3 starter.
-- `tools/wiki/`: the Starfall Wiki, a Terraria-wiki-style site generated from the repo (mods, data packs, Exile data, recipes, tags, loot), the design document's tables (via `tools/encyclopedia/src`), the progression ledger (`docs/progression/ledger`) and the pack manifest. Published at https://claude.ai/artifact/1sJisFTpNyRpw1MKppP9h4 and, once Pages and DNS are set up, at https://starfall.iancaltabiano.com (`.github/workflows/wiki.yml` rebuilds and deploys on each push to user/Ian). `python3 tools/wiki/build.py`; see its README.
+- `tools/wiki/`: the Starfall Wiki, a Terraria-wiki-style site generated from the repo (mods, data packs, Exile data, recipes, tags, loot), the design document's tables (via `tools/encyclopedia/src`), the progression ledger (`docs/progression/ledger`) and the pack manifest. Published at https://claude.ai/artifact/1sJisFTpNyRpw1MKppP9h4 and, once Pages is turned on, at https://cybersicilian.github.io/friendsgiving-mc-27/ (custom domain optional via the `WIKI_DOMAIN` repo variable) (`.github/workflows/wiki.yml` rebuilds and deploys on each push to user/Ian). `python3 tools/wiki/build.py`; see its README.
 - `tools/encyclopedia/`: the Artificer's Compendium, the design document bound as a book-style encyclopaedia (published at https://claude.ai/artifact/FesyNqMGPSZNGhyqssWj8m). `python3 tools/encyclopedia/build.py`; to regenerate, see its README.
 - Ian's local checkout: `~/Documents/Projects/friendsgiving-mc-27`. Modlab workspace: `~/Documents/Projects/modlab`.
 
@@ -112,7 +112,7 @@ Agents:
 - #9-#15: Exile Frontier work, claimed by the Terraria-track thread.
 
 Human (Ian):
-- small: turn on the wiki website: DNS CNAME `starfall` → `cybersicilian.github.io`; repo Settings → Pages → Source GitHub Actions, custom domain `starfall.iancaltabiano.com`; Settings → Environments → github-pages, allow branch `user/Ian`. Done when the Starfall Wiki workflow deploys green and the domain serves it.
+- small: turn on the wiki website: repo Settings → Pages → Source GitHub Actions; Settings → Environments → github-pages, allow branch `user/Ian`; re-run the Starfall Wiki workflow. Done when https://cybersicilian.github.io/friendsgiving-mc-27/ serves it. A custom domain is optional (`WIKI_DOMAIN` variable + DNS CNAME).
 - #80 small: approve the sickness cures (restorative flask, good-home bed, medicinal dish, town healer).
 - #84 small: approve the food draft numbers.
 - #3 small: make the Prism instance and register it in Modlab.
