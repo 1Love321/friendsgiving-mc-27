@@ -2809,6 +2809,11 @@
       "change": "keep"
     },
     {
+      "id": "exile_core:armour_rack",
+      "act": 0,
+      "change": "keep"
+    },
+    {
       "id": "exile_core:arrow_rack",
       "act": 0,
       "change": "keep"
@@ -2816,6 +2821,11 @@
     {
       "id": "exile_core:munitions_rack",
       "act": 3,
+      "change": "keep"
+    },
+    {
+      "id": "exile_core:weapon_rack",
+      "act": 0,
       "change": "keep"
     },
     {

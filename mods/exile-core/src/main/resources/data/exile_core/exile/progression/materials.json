@@ -7088,7 +7088,7 @@
     {
       "id": "tfmg:brass_bars",
       "act": 1,
-      "change": "keep",
+      "change": "hide",
       "skill": "construction",
       "level": 5
     },
@@ -7112,7 +7112,7 @@
     {
       "id": "tfmg:brass_ladder",
       "act": 1,
-      "change": "keep",
+      "change": "hide",
       "skill": "construction",
       "level": 5
     },
@@ -7540,7 +7540,7 @@
     {
       "id": "tfmg:copper_bars",
       "act": 0,
-      "change": "keep",
+      "change": "hide",
       "skill": "construction",
       "level": 1
     },
@@ -7574,7 +7574,7 @@
     {
       "id": "tfmg:copper_ladder",
       "act": 0,
-      "change": "keep",
+      "change": "hide",
       "skill": "construction",
       "level": 1
     },
@@ -10480,7 +10480,7 @@
     {
       "id": "tfmg:zinc_bars",
       "act": 1,
-      "change": "keep",
+      "change": "hide",
       "skill": "construction",
       "level": 5
     },
@@ -10509,7 +10509,7 @@
     {
       "id": "tfmg:zinc_ladder",
       "act": 1,
-      "change": "keep",
+      "change": "hide",
       "skill": "construction",
       "level": 5
     },

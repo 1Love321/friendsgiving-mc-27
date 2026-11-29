@@ -3100,7 +3100,7 @@
     {
       "id": "dynamictreesplus:chorus_seed",
       "act": 8,
-      "change": "keep"
+      "change": "hide"
     },
     {
       "id": "dynamictreesplus:mushroom_branch",

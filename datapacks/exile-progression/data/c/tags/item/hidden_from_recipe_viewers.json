@@ -1186,6 +1186,10 @@
       "required": false
     },
     {
+      "id": "apotheosis:ancient_material",
+      "required": false
+    },
+    {
       "id": "apotheosis:ascent_spawner_upgrade_rune",
       "required": false
     },
@@ -1718,23 +1722,7 @@
       "required": false
     },
     {
-      "id": "ars_nouveau:glyph_cold_snap",
-      "required": false
-    },
-    {
       "id": "ars_nouveau:glyph_craft",
-      "required": false
-    },
-    {
-      "id": "ars_nouveau:glyph_crush",
-      "required": false
-    },
-    {
-      "id": "ars_nouveau:glyph_explosion",
-      "required": false
-    },
-    {
-      "id": "ars_nouveau:glyph_fangs",
       "required": false
     },
     {
@@ -1742,19 +1730,7 @@
       "required": false
     },
     {
-      "id": "ars_nouveau:glyph_flare",
-      "required": false
-    },
-    {
-      "id": "ars_nouveau:glyph_harm",
-      "required": false
-    },
-    {
       "id": "ars_nouveau:glyph_heal",
-      "required": false
-    },
-    {
-      "id": "ars_nouveau:glyph_hex",
       "required": false
     },
     {
@@ -1763,10 +1739,6 @@
     },
     {
       "id": "ars_nouveau:glyph_invisibility",
-      "required": false
-    },
-    {
-      "id": "ars_nouveau:glyph_lightning",
       "required": false
     },
     {
@@ -1787,14 +1759,6 @@
     },
     {
       "id": "ars_nouveau:glyph_summon_wolves",
-      "required": false
-    },
-    {
-      "id": "ars_nouveau:glyph_wind_shear",
-      "required": false
-    },
-    {
-      "id": "ars_nouveau:glyph_wither",
       "required": false
     },
     {
@@ -4035,6 +3999,242 @@
     },
     {
       "id": "celestech:wrench",
+      "required": false
+    },
+    {
+      "id": "cgs:auto_fire",
+      "required": false
+    },
+    {
+      "id": "cgs:axe",
+      "required": false
+    },
+    {
+      "id": "cgs:axe_diamond",
+      "required": false
+    },
+    {
+      "id": "cgs:axe_iron",
+      "required": false
+    },
+    {
+      "id": "cgs:axe_netherite",
+      "required": false
+    },
+    {
+      "id": "cgs:axe_stone",
+      "required": false
+    },
+    {
+      "id": "cgs:bayonet",
+      "required": false
+    },
+    {
+      "id": "cgs:blunderbuss_barrel",
+      "required": false
+    },
+    {
+      "id": "cgs:blunderbuss_barrel_long",
+      "required": false
+    },
+    {
+      "id": "cgs:charcoal_dust",
+      "required": false
+    },
+    {
+      "id": "cgs:deepslate_lead_ore",
+      "required": false
+    },
+    {
+      "id": "cgs:flintlock",
+      "required": false
+    },
+    {
+      "id": "cgs:flintlock_axe",
+      "required": false
+    },
+    {
+      "id": "cgs:flintlock_chambers",
+      "required": false
+    },
+    {
+      "id": "cgs:flintlock_long_barrel",
+      "required": false
+    },
+    {
+      "id": "cgs:flintlock_mortar_barrel",
+      "required": false
+    },
+    {
+      "id": "cgs:guano",
+      "required": false
+    },
+    {
+      "id": "cgs:hammer",
+      "required": false
+    },
+    {
+      "id": "cgs:hammer_chamber",
+      "required": false
+    },
+    {
+      "id": "cgs:hammer_diamond",
+      "required": false
+    },
+    {
+      "id": "cgs:hammer_iron",
+      "required": false
+    },
+    {
+      "id": "cgs:hammer_netherite",
+      "required": false
+    },
+    {
+      "id": "cgs:hammer_stone",
+      "required": false
+    },
+    {
+      "id": "cgs:lead_balls",
+      "required": false
+    },
+    {
+      "id": "cgs:lead_block",
+      "required": false
+    },
+    {
+      "id": "cgs:lead_ingot",
+      "required": false
+    },
+    {
+      "id": "cgs:lead_nugget",
+      "required": false
+    },
+    {
+      "id": "cgs:lead_ore",
+      "required": false
+    },
+    {
+      "id": "cgs:long_barrel",
+      "required": false
+    },
+    {
+      "id": "cgs:niter",
+      "required": false
+    },
+    {
+      "id": "cgs:paper_cartridge",
+      "required": false
+    },
+    {
+      "id": "cgs:paper_shot",
+      "required": false
+    },
+    {
+      "id": "cgs:press_form_revolver",
+      "required": false
+    },
+    {
+      "id": "cgs:press_form_shotgun",
+      "required": false
+    },
+    {
+      "id": "cgs:raw_lead",
+      "required": false
+    },
+    {
+      "id": "cgs:raw_lead_block",
+      "required": false
+    },
+    {
+      "id": "cgs:revolver",
+      "required": false
+    },
+    {
+      "id": "cgs:round_belt",
+      "required": false
+    },
+    {
+      "id": "cgs:round_revolver",
+      "required": false
+    },
+    {
+      "id": "cgs:round_revolver_blank",
+      "required": false
+    },
+    {
+      "id": "cgs:round_revolver_piercing",
+      "required": false
+    },
+    {
+      "id": "cgs:round_shotgun",
+      "required": false
+    },
+    {
+      "id": "cgs:round_shotgun_blank",
+      "required": false
+    },
+    {
+      "id": "cgs:round_shotgun_flechette",
+      "required": false
+    },
+    {
+      "id": "cgs:round_shotgun_flechette_steel",
+      "required": false
+    },
+    {
+      "id": "cgs:round_shotgun_incendiary",
+      "required": false
+    },
+    {
+      "id": "cgs:shell_revolver",
+      "required": false
+    },
+    {
+      "id": "cgs:shell_shotgun",
+      "required": false
+    },
+    {
+      "id": "cgs:shotgun",
+      "required": false
+    },
+    {
+      "id": "cgs:shotgun_drum",
+      "required": false
+    },
+    {
+      "id": "cgs:shotgun_long_barrel",
+      "required": false
+    },
+    {
+      "id": "cgs:shotgun_pump",
+      "required": false
+    },
+    {
+      "id": "cgs:shotgun_spread_barrel",
+      "required": false
+    },
+    {
+      "id": "cgs:steel_block",
+      "required": false
+    },
+    {
+      "id": "cgs:steel_ingot",
+      "required": false
+    },
+    {
+      "id": "cgs:steel_nugget",
+      "required": false
+    },
+    {
+      "id": "cgs:steel_sheet",
+      "required": false
+    },
+    {
+      "id": "cgs:sulfur",
+      "required": false
+    },
+    {
+      "id": "cgs:sulfur_ore",
       "required": false
     },
     {
@@ -7686,6 +7886,10 @@
       "required": false
     },
     {
+      "id": "computercraft:computer_command",
+      "required": false
+    },
+    {
       "id": "copycats:copycat_base",
       "required": false
     },
@@ -9383,6 +9587,14 @@
     },
     {
       "id": "create_enchantment_industry:super_experience_nugget",
+      "required": false
+    },
+    {
+      "id": "create_integrated_farming:lava_fishing_net",
+      "required": false
+    },
+    {
+      "id": "create_integrated_farming:vacuum_harvester",
       "required": false
     },
     {
@@ -11718,6 +11930,10 @@
       "required": false
     },
     {
+      "id": "create_things_and_misc:obsidian_sand_paper",
+      "required": false
+    },
+    {
       "id": "create_things_and_misc:ramboutan_sail",
       "required": false
     },
@@ -11863,10 +12079,6 @@
     },
     {
       "id": "createaddition:diamond_grit_sandpaper",
-      "required": false
-    },
-    {
-      "id": "computercraft:computer_command",
       "required": false
     },
     {
@@ -19202,6 +19414,10 @@
       "required": false
     },
     {
+      "id": "dynamictreesplus:chorus_seed",
+      "required": false
+    },
+    {
       "id": "dynamictreesplus:mushroom_branch",
       "required": false
     },
@@ -23866,6 +24082,18 @@
       "required": false
     },
     {
+      "id": "irons_artifice:blackpowder",
+      "required": false
+    },
+    {
+      "id": "irons_artifice:cowboy_hat",
+      "required": false
+    },
+    {
+      "id": "irons_artifice:tricorne",
+      "required": false
+    },
+    {
       "id": "irons_lib:player_statue",
       "required": false
     },
@@ -23922,11 +24150,27 @@
       "required": false
     },
     {
+      "id": "irons_spellbooks:alchemical_trade_route",
+      "required": false
+    },
+    {
       "id": "irons_spellbooks:alchemist_cauldron",
       "required": false
     },
     {
       "id": "irons_spellbooks:amethyst_rapier",
+      "required": false
+    },
+    {
+      "id": "irons_spellbooks:ancient_battleground_map",
+      "required": false
+    },
+    {
+      "id": "irons_spellbooks:antiquated_compass",
+      "required": false
+    },
+    {
+      "id": "irons_spellbooks:antiquated_compass_desc",
       "required": false
     },
     {
@@ -23954,6 +24198,10 @@
       "required": false
     },
     {
+      "id": "irons_spellbooks:arcane_salvage_desc",
+      "required": false
+    },
+    {
       "id": "irons_spellbooks:archevoker_boots",
       "required": false
     },
@@ -23967,6 +24215,10 @@
     },
     {
       "id": "irons_spellbooks:archevoker_leggings",
+      "required": false
+    },
+    {
+      "id": "irons_spellbooks:archevoker_log",
       "required": false
     },
     {
@@ -24075,6 +24327,10 @@
     },
     {
       "id": "irons_spellbooks:cinderous_vault",
+      "required": false
+    },
+    {
+      "id": "irons_spellbooks:citadel_map",
       "required": false
     },
     {
@@ -24262,6 +24518,10 @@
       "required": false
     },
     {
+      "id": "irons_spellbooks:crypt_skull",
+      "required": false
+    },
+    {
       "id": "irons_spellbooks:cultist_boots",
       "required": false
     },
@@ -24322,6 +24582,10 @@
       "required": false
     },
     {
+      "id": "irons_spellbooks:eldritch_manuscript_desc",
+      "required": false
+    },
+    {
       "id": "irons_spellbooks:electromancer_boots",
       "required": false
     },
@@ -24339,6 +24603,10 @@
     },
     {
       "id": "irons_spellbooks:emerald_stoneplate_ring",
+      "required": false
+    },
+    {
+      "id": "irons_spellbooks:enchanted_ward_amulet_desc",
       "required": false
     },
     {
@@ -24362,6 +24630,10 @@
       "required": false
     },
     {
+      "id": "irons_spellbooks:evoker_fort_battle_plans",
+      "required": false
+    },
+    {
       "id": "irons_spellbooks:evoker_spell_book",
       "required": false
     },
@@ -24371,6 +24643,10 @@
     },
     {
       "id": "irons_spellbooks:example_regular_scroll",
+      "required": false
+    },
+    {
+      "id": "irons_spellbooks:failed_arctic_voyage_map",
       "required": false
     },
     {
@@ -24430,6 +24706,10 @@
       "required": false
     },
     {
+      "id": "irons_spellbooks:handwritten_invoice",
+      "required": false
+    },
+    {
       "id": "irons_spellbooks:heavy_chain_necklace",
       "required": false
     },
@@ -24462,6 +24742,10 @@
       "required": false
     },
     {
+      "id": "irons_spellbooks:ice_spider_den_map",
+      "required": false
+    },
+    {
       "id": "irons_spellbooks:ice_spider_spawn_egg",
       "required": false
     },
@@ -24479,6 +24763,10 @@
     },
     {
       "id": "irons_spellbooks:icy_fang",
+      "required": false
+    },
+    {
+      "id": "irons_spellbooks:illusioner_spell_book",
       "required": false
     },
     {
@@ -24746,6 +25034,10 @@
       "required": false
     },
     {
+      "id": "irons_spellbooks:scroll_pouch",
+      "required": false
+    },
+    {
       "id": "irons_spellbooks:shadowwalker_boots",
       "required": false
     },
@@ -24766,6 +25058,10 @@
       "required": false
     },
     {
+      "id": "irons_spellbooks:shriving_stone_desc",
+      "required": false
+    },
+    {
       "id": "irons_spellbooks:silver_ring",
       "required": false
     },
@@ -24775,6 +25071,10 @@
     },
     {
       "id": "irons_spellbooks:spell_book",
+      "required": false
+    },
+    {
+      "id": "irons_spellbooks:spell_slot_upgrade_desc",
       "required": false
     },
     {
@@ -24811,6 +25111,10 @@
     },
     {
       "id": "irons_spellbooks:timeless_slurry",
+      "required": false
+    },
+    {
+      "id": "irons_spellbooks:translated_archevoker_log",
       "required": false
     },
     {
@@ -24855,6 +25159,10 @@
     },
     {
       "id": "irons_spellbooks:wandering_magician_leggings",
+      "required": false
+    },
+    {
+      "id": "irons_spellbooks:wayward_compass_desc",
       "required": false
     },
     {
@@ -31826,6 +32134,198 @@
       "required": false
     },
     {
+      "id": "ntgl:classic10mm",
+      "required": false
+    },
+    {
+      "id": "ntgl:deathclaw_gauntlet",
+      "required": false
+    },
+    {
+      "id": "ntgl:fatman",
+      "required": false
+    },
+    {
+      "id": "ntgl:flamer",
+      "required": false
+    },
+    {
+      "id": "ntgl:fuel",
+      "required": false
+    },
+    {
+      "id": "ntgl:gatling",
+      "required": false
+    },
+    {
+      "id": "ntgl:grenade",
+      "required": false
+    },
+    {
+      "id": "ntgl:hammer",
+      "required": false
+    },
+    {
+      "id": "ntgl:light_grip",
+      "required": false
+    },
+    {
+      "id": "ntgl:light_stock",
+      "required": false
+    },
+    {
+      "id": "ntgl:long_scope",
+      "required": false
+    },
+    {
+      "id": "ntgl:medium_scope",
+      "required": false
+    },
+    {
+      "id": "ntgl:mini_nuke",
+      "required": false
+    },
+    {
+      "id": "ntgl:minigun",
+      "required": false
+    },
+    {
+      "id": "ntgl:missile",
+      "required": false
+    },
+    {
+      "id": "ntgl:pipepistol",
+      "required": false
+    },
+    {
+      "id": "ntgl:piperevolver",
+      "required": false
+    },
+    {
+      "id": "ntgl:pistol10mm",
+      "required": false
+    },
+    {
+      "id": "ntgl:powdergun",
+      "required": false
+    },
+    {
+      "id": "ntgl:revolver",
+      "required": false
+    },
+    {
+      "id": "ntgl:round10mm",
+      "required": false
+    },
+    {
+      "id": "ntgl:round127",
+      "required": false
+    },
+    {
+      "id": "ntgl:round22",
+      "required": false
+    },
+    {
+      "id": "ntgl:round38",
+      "required": false
+    },
+    {
+      "id": "ntgl:round380",
+      "required": false
+    },
+    {
+      "id": "ntgl:round44",
+      "required": false
+    },
+    {
+      "id": "ntgl:round45",
+      "required": false
+    },
+    {
+      "id": "ntgl:round50",
+      "required": false
+    },
+    {
+      "id": "ntgl:round556",
+      "required": false
+    },
+    {
+      "id": "ntgl:round5mm",
+      "required": false
+    },
+    {
+      "id": "ntgl:scout10mm",
+      "required": false
+    },
+    {
+      "id": "ntgl:shell",
+      "required": false
+    },
+    {
+      "id": "ntgl:short_scope",
+      "required": false
+    },
+    {
+      "id": "ntgl:shotgun",
+      "required": false
+    },
+    {
+      "id": "ntgl:shotshell",
+      "required": false
+    },
+    {
+      "id": "ntgl:silencer",
+      "required": false
+    },
+    {
+      "id": "ntgl:specialised_grip",
+      "required": false
+    },
+    {
+      "id": "ntgl:steel_ball",
+      "required": false
+    },
+    {
+      "id": "ntgl:stun_grenade",
+      "required": false
+    },
+    {
+      "id": "ntgl:t45_body",
+      "required": false
+    },
+    {
+      "id": "ntgl:t45_helmet",
+      "required": false
+    },
+    {
+      "id": "ntgl:t45_left_arm",
+      "required": false
+    },
+    {
+      "id": "ntgl:t45_left_leg",
+      "required": false
+    },
+    {
+      "id": "ntgl:t45_right_arm",
+      "required": false
+    },
+    {
+      "id": "ntgl:t45_right_leg",
+      "required": false
+    },
+    {
+      "id": "ntgl:tactical_stock",
+      "required": false
+    },
+    {
+      "id": "ntgl:weighted_stock",
+      "required": false
+    },
+    {
+      "id": "ntgl:workbench",
+      "required": false
+    },
+    {
       "id": "numismatics:bevel",
       "required": false
     },
@@ -32326,6 +32826,10 @@
       "required": false
     },
     {
+      "id": "oritech:still_molten_fluxite",
+      "required": false
+    },
+    {
       "id": "oritech:still_molten_fluxite_block",
       "required": false
     },
@@ -32339,6 +32843,10 @@
     },
     {
       "id": "oritech:still_silicon_wash_bucket",
+      "required": false
+    },
+    {
+      "id": "oritech:strange_matter",
       "required": false
     },
     {
@@ -33975,6 +34483,10 @@
     },
     {
       "id": "quark:warped_chest",
+      "required": false
+    },
+    {
+      "id": "quark:weather_sensor",
       "required": false
     },
     {
@@ -36894,6 +37406,10 @@
       "required": false
     },
     {
+      "id": "supplementaries:candelabra",
+      "required": false
+    },
+    {
       "id": "supplementaries:cannon",
       "required": false
     },
@@ -37043,6 +37559,10 @@
     },
     {
       "id": "supplementaries:music_disc_heave_ho",
+      "required": false
+    },
+    {
+      "id": "supplementaries:ominous_flag",
       "required": false
     },
     {
@@ -37247,6 +37767,10 @@
     },
     {
       "id": "supplementaries:wrench",
+      "required": false
+    },
+    {
+      "id": "tconstruct:budding_blood_slime_crystal",
       "required": false
     },
     {
@@ -37482,6 +38006,10 @@
       "required": false
     },
     {
+      "id": "tconstruct:molten_steeleaf",
+      "required": false
+    },
+    {
       "id": "tconstruct:molten_tungsten_bucket",
       "required": false
     },
@@ -37543,6 +38071,10 @@
     },
     {
       "id": "tconstruct:puny_smelting",
+      "required": false
+    },
+    {
+      "id": "tconstruct:skull",
       "required": false
     },
     {
@@ -37774,11 +38306,19 @@
       "required": false
     },
     {
+      "id": "tfmg:brass_bars",
+      "required": false
+    },
+    {
       "id": "tfmg:brass_cable_hub",
       "required": false
     },
     {
       "id": "tfmg:brass_fluid_valve",
+      "required": false
+    },
+    {
+      "id": "tfmg:brass_ladder",
       "required": false
     },
     {
@@ -37942,6 +38482,10 @@
       "required": false
     },
     {
+      "id": "tfmg:copper_bars",
+      "required": false
+    },
+    {
       "id": "tfmg:copper_cable_hub",
       "required": false
     },
@@ -37955,6 +38499,10 @@
     },
     {
       "id": "tfmg:copper_grenade",
+      "required": false
+    },
+    {
+      "id": "tfmg:copper_ladder",
       "required": false
     },
     {
@@ -39374,6 +39922,10 @@
       "required": false
     },
     {
+      "id": "tfmg:zinc_bars",
+      "required": false
+    },
+    {
       "id": "tfmg:zinc_electrode",
       "required": false
     },
@@ -39383,6 +39935,10 @@
     },
     {
       "id": "tfmg:zinc_grenade",
+      "required": false
+    },
+    {
+      "id": "tfmg:zinc_ladder",
       "required": false
     },
     {
@@ -40151,6 +40707,10 @@
     },
     {
       "id": "twilightforest:boar_spawn_egg",
+      "required": false
+    },
+    {
+      "id": "twilightforest:boarkchop",
       "required": false
     },
     {
