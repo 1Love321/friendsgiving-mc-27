@@ -92,7 +92,9 @@ dependencies {
     // Iron's development-runtime companions, also pinned to the pack.
     localRuntime 'maven.modrinth:8BmcQJ2H:fTQxFFMT' // GeckoLib
     localRuntime 'maven.modrinth:gedNE4y2:HJZB6bmA' // playerAnimator
-    localRuntime 'maven.modrinth:vvuO3ImH:8lywiRts' // Curios
+    // Curios 9.6.1: the inventory screen shows accessory slots (ui/client compat names its API, behind its loaded-mod guard).
+    compileOnly 'maven.modrinth:vvuO3ImH:8lywiRts'
+    localRuntime 'maven.modrinth:vvuO3ImH:8lywiRts'
 }
 
 var generateModMetadata = tasks.register('generateModMetadata', ProcessResources) {

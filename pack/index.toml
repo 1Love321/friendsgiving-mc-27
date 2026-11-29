@@ -105,6 +105,10 @@ file = "config/createcobblestone-common.toml"
 hash = "4577540adf17d95d8f76fe7ae7d4b004efba591fc91822ee30f77dc1283014ae"
 
 [[files]]
+file = "config/curios-client.toml"
+hash = "4a49e66ec81f57820e9aec6d654ea6e4b2850d2456ed8200300da650addce0e4"
+
+[[files]]
 file = "config/dynamictrees-common.toml"
 hash = "476cf01bddc074534d273113c372c5106f249780c6812d2d65e1d471c192dae2"
 

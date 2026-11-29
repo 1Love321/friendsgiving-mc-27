@@ -3,9 +3,9 @@ package com.cybersicilian.exile_core.crafting.client;
 import com.cybersicilian.exile_core.crafting.CraftingEvents;
 import com.cybersicilian.exile_core.crafting.CraftingRegistry;
 import com.cybersicilian.exile_core.crafting.RackPayloads;
+import com.cybersicilian.exile_core.ui.client.InventoryViews;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.GuiGraphics;
-import net.minecraft.client.gui.screens.inventory.InventoryScreen;
 import net.minecraft.world.inventory.Slot;
 import net.neoforged.bus.api.IEventBus;
 import net.neoforged.neoforge.client.event.ContainerScreenEvent;
@@ -22,8 +22,10 @@ public final class CraftingClient {
         modBus.addListener((EntityRenderersEvent.RegisterRenderers e) ->
                 e.registerBlockEntityRenderer(CraftingRegistry.STUMP_BE.get(), StumpRenderer::new));
         NeoForge.EVENT_BUS.addListener((ContainerScreenEvent.Render.Foreground e) -> {
-            if (!(e.getContainerScreen() instanceof InventoryScreen screen)) return;
-            for (Slot slot : screen.getMenu().slots) if (slot instanceof CraftingEvents.LockedSlot) inlay(e.getGuiGraphics(), slot.x, slot.y);
+            if (InventoryViews.of(e.getContainerScreen()) == null) return;
+            for (Slot slot : e.getContainerScreen().getMenu().slots) {
+                if (slot instanceof CraftingEvents.LockedSlot) inlay(e.getGuiGraphics(), slot.x, slot.y);
+            }
         });
     }
 

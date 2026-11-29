@@ -437,6 +437,7 @@
   "exile_core.stockpile.marked": "Stockpile marked: %s x %s, %s high, room for %s blocks.",
   "exile_core.stockpile.tally": "%s of %s blocks stored, %s kinds.",
   "exile_core.inventory.rows": "Inventory: %s of %s rows open (%s slots).",
+  "exile_core.inventory.pack_rows": "Your backpack carries the rest. Wear one in the back slot.",
   "block.exile_core.oak_crafting_stump": "Oak Crafting Stump",
   "block.exile_core.spruce_crafting_stump": "Spruce Crafting Stump",
   "block.exile_core.birch_crafting_stump": "Birch Crafting Stump",

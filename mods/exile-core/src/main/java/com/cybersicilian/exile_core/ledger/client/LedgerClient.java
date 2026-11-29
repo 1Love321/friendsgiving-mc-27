@@ -3,11 +3,12 @@ package com.cybersicilian.exile_core.ledger.client;
 import com.cybersicilian.exile_core.ledger.Ledger;
 import com.cybersicilian.exile_core.ledger.LedgerView;
 import com.cybersicilian.exile_core.storage.nearby.client.NearbyPanel;
+import com.cybersicilian.exile_core.ui.client.InventoryViews;
 import com.mojang.blaze3d.platform.InputConstants;
 import net.minecraft.client.KeyMapping;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.GuiGraphics;
-import net.minecraft.client.gui.screens.inventory.InventoryScreen;
+import net.minecraft.client.gui.screens.inventory.AbstractContainerScreen;
 import net.minecraft.network.chat.Component;
 import net.neoforged.bus.api.IEventBus;
 import net.neoforged.neoforge.client.event.ClientTickEvent;
@@ -60,12 +61,13 @@ public final class LedgerClient {
 
     static final int RIBBON_W = 18, RIBBON_H = 16;
 
-    static int[] ribbonAt(InventoryScreen s) {
+    static int[] ribbonAt(AbstractContainerScreen<?> s) {
         return new int[] {s.getGuiLeft() + s.getXSize() - RIBBON_W - 8, s.getGuiTop() - RIBBON_H + 3};
     }
 
     static void ribbon(ScreenEvent.Render.Post e) {
-        if (!(e.getScreen() instanceof InventoryScreen s)) return;
+        AbstractContainerScreen<?> s = InventoryViews.of(e.getScreen());
+        if (s == null) return;
         GuiGraphics g = e.getGuiGraphics();
         int[] at = ribbonAt(s);
         int x = at[0], y = at[1];
@@ -91,7 +93,8 @@ public final class LedgerClient {
     }
 
     static void ribbonClick(ScreenEvent.MouseButtonPressed.Pre e) {
-        if (!(e.getScreen() instanceof InventoryScreen s) || e.getButton() != 0) return;
+        AbstractContainerScreen<?> s = InventoryViews.of(e.getScreen());
+        if (s == null || e.getButton() != 0) return;
         int[] at = ribbonAt(s);
         if (e.getMouseX() >= at[0] && e.getMouseX() < at[0] + RIBBON_W && e.getMouseY() >= at[1] - 2 && e.getMouseY() < at[1] + RIBBON_H) {
             e.setCanceled(true);

@@ -29,6 +29,9 @@ public final class ExileClient {
         if (net.neoforged.fml.ModList.get().isLoaded("irons_spellbooks")) {
             com.cybersicilian.exile_core.compat.client.IronsSpellbooksCompat.init();
         }
+        if (net.neoforged.fml.ModList.get().isLoaded("curios")) {
+            com.cybersicilian.exile_core.compat.client.CuriosCompat.init();
+        }
     }
 
     static void applyFirstLaunchDefaults() {
