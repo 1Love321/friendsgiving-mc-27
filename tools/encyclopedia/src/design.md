@@ -18,7 +18,7 @@ Who owns what: the boss and biome roster, the four Reaches and town folk belong 
 
 The pack should feel like one mod (Ian, 28 Nov 2026). Aesthetics, cohesion and no redundancy come first, before features. This rule is checked, not hoped for:
 
-1. **One system per job.** If two mods do the same job, one goes, or they merge behind one face. Players should never see two ways to do the same thing at the same act.
+1. **One system per job.** If two mods do the same job, one goes, or they merge behind one face (rule 7: their content reworked into one system). Players should never see two ways to do the same thing at the same act.
 2. **One look and one voice.** Every screen, texture, name, tooltip and sound follows the style guide. Third-party content is retextured, renamed and re-skinned until it doesn't stand out.
 3. **Everything has a place.** Every item, block, machine and mob has an act, an input and an output. Orphans are cut.
 
@@ -28,7 +28,9 @@ The pack should feel like one mod (Ian, 28 Nov 2026). Aesthetics, cohesion and n
 
 **6. Decor is welcome** (Ian, 28 Nov 2026). Decorative variety is a feature, not clutter. Each material gets a full decorative family (cut, polished, bricks, tiles, pillars, chiseled, mossy and cracked where they fit), because decor feeds room scoring and towns. The redundancy rule is about systems and jobs, not about looks: many ways to make a wall look different is good, two machines that do the same job is not.
 
-**Before any mod enters the pack**, it passes a cohesion check: it has an act; it doesn't overlap a row of the audit table below (or it replaces that row's choice); there's a plan to retexture and rename it; and its screens fit the UI kit. Pack tests enforce the parts a machine can check: no item without an act, no recipe without a station, no two items sharing a unified tag, no mob without a bestiary entry, no furniture without a value row, no screen left on vanilla's default look, and no variant missing a member of its family.
+**7. Many mods, one system** (Ian, 29 Nov 2026). Overlapping mods are allowed, as long as their systems aren't replicated. Where two mods' content overlaps, that content is reworked into one cohesive system. We are free to use the content of many mods, reworked into one standard system. Rule 1 forbids two systems for one job, not two mods feeding one: a mod that overlaps a row of the audit table can enter when its content is folded into that row's system instead of running beside it.
+
+**Before any mod enters the pack**, it passes a cohesion check: it has an act; it doesn't overlap a row of the audit table below (or it replaces that row's choice, or its content is reworked into that row's system under rule 7); there's a plan to retexture and rename it; and its screens fit the UI kit. Pack tests enforce the parts a machine can check: no item without an act, no recipe without a station, no two items sharing a unified tag, no mob without a bestiary entry, no furniture without a value row, no screen left on vanilla's default look, and no variant missing a member of its family.
 
 ### Redundancy audit
 
@@ -60,7 +62,7 @@ The pack today, one job per row, with the single choice that stays:
 | Signals | Redstone, Create links, logic mods | Terraria-style wiring on a redstone carrier; Create links as wireless wiring | Redstone dust and its parts are removed |
 | Vehicles | Create contraptions and trains, vehicle mods | One vehicle family (below) | No second vehicle mod |
 
-The audit is redone whenever a mod is added. If a new mod overlaps a row, it either replaces that row's choice or stays out.
+The audit is redone whenever a mod is added. If a new mod overlaps a row, it replaces that row's choice, has its content reworked into that row's system (rule 7), or stays out.
 
 ### Logical completion: the families
 
