@@ -154,10 +154,13 @@ No KubeJS (ROSTER.md: data packs instead). In order of preference:
 
 ## Content index
 
-`/home/user/content-index/<jar>.json` (regenerate with `tools/progression/index_jars.py OUT JARS...` on the Mac, from
-`~/Documents/Projects/friendsgiving-mc-27-pack/pack-run/client/mods`) lists every jar's mods, items, blocks, en_us names
-(`lang`), recipes (full JSON), loot tables (full JSON), tags, worldgen and nested jars (`jarjar`). The installed default
-configs are in `/home/user/pack-configs/server/config/`. Vanilla's data is `server-1.21.1-...-extra.json`.
+`/home/user/content-index/<jar>.json` (regenerate with `tools/progression/index_jars.py OUT --vanilla JARS...` on the
+Mac, from `~/Documents/Projects/friendsgiving-mc-27-pack/pack-run/client/mods`) lists every jar's mods, items, blocks,
+en_us names (`lang`), recipes (full JSON), loot tables (full JSON), tags, worldgen and nested jars (`jarjar`). The
+installed default configs are in `/home/user/pack-configs/server/config/`. `--vanilla` adds Minecraft's client jar and
+NeoForge's universal jar from the Gradle caches (`minecraft_1.21.1_client.json`, `neoforge-21.1.267-universal.json`), so
+vanilla's items have names and `#minecraft:`/`#c:` tags resolve to vanilla's members too; an older index has vanilla's
+data only as `server-1.21.1-...-extra.json`, with no item names and none of NeoForge's `#c:` tags.
 
 ## Decisions since the doc copy
 

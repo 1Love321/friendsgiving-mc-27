@@ -1,7 +1,12 @@
 #!/usr/bin/env python3
 """Index every mod jar's content: items, blocks, entities, names, recipes, loot tables, tags, worldgen.
-Usage: python3 index_jars.py OUT_DIR JAR_OR_DIR...   Writes OUT_DIR/<jarstem>.json and OUT_DIR/index.tsv."""
-import sys, os, io, json, zipfile, re
+Usage: python3 index_jars.py OUT_DIR [--vanilla] JAR_OR_DIR...   Writes OUT_DIR/<jarstem>.json and OUT_DIR/index.tsv.
+--vanilla also indexes Minecraft's client jar (vanilla's items, names, recipes and tags) and NeoForge's universal jar
+(the `#c:` tags it defines, such as `c:glass_blocks/colorless`), found in the Gradle caches at the versions in
+pack/pack.toml. Without them a vanilla or `#c:` tag resolves only to the mods that add to it."""
+import sys, os, io, json, zipfile, re, glob
+
+ROOT = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 
 try:
     import tomllib
@@ -78,10 +83,29 @@ def index(z, out, src):
         elif len(p) >= 4 and p[0] == "data" and p[2] in ("structure", "structures") and n.endswith(".nbt"):
             out.setdefault("structures_nbt", []).append(p[1] + ":" + "/".join(p[3:])[:-4])
 
+def vanilla_jars():
+    """Minecraft's client jar and NeoForge's universal jar at the pack's versions, from the Gradle caches."""
+    pack = open(os.path.join(ROOT, "pack/pack.toml"), encoding="utf-8").read()
+    mc, neo = (re.search(rf'^{k}\s*=\s*"([^"]+)"', pack, re.M).group(1) for k in ("minecraft", "neoforge"))
+    caches = os.path.expanduser("~/.gradle/caches")
+    found = []
+    for pattern in (f"neoformruntime/artifacts/minecraft_{mc}_client.jar",
+                    f"modules-2/files-2.1/net.neoforged/neoforge/{neo}/*/neoforge-{neo}-universal.jar"):
+        hits = sorted(glob.glob(os.path.join(caches, pattern)))
+        if not hits:
+            sys.exit(f"--vanilla: no {pattern} under {caches} (build any of our mods once to fetch it)")
+        found.append(hits[0])
+    return found
+
+
 def main():
-    outdir = sys.argv[1]; os.makedirs(outdir, exist_ok=True)
+    args = sys.argv[1:]
+    outdir = args.pop(0); os.makedirs(outdir, exist_ok=True)
     jars = []
-    for a in sys.argv[2:]:
+    if "--vanilla" in args:
+        args.remove("--vanilla")
+        jars += vanilla_jars()
+    for a in args:
         if os.path.isdir(a):
             jars += [os.path.join(a, f) for f in sorted(os.listdir(a)) if f.endswith(".jar")]
         else:
