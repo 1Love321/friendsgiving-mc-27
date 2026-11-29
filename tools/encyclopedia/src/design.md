@@ -48,6 +48,7 @@ The pack today, one job per row, with the single choice that stays:
 | Gear | Vanilla, Tinkers, Apotheosis, Oritech and Mekanism tools | Tinkers with Apotheosis | All other gear is removed |
 | Furniture | Handcrafted, Macaw's, Create: Interiors and decor addons | Handcrafted first; Macaw's and Create decor only for pieces Handcrafted lacks | Duplicate pieces are hidden; every piece left has one value row |
 | Block variety | Rechiseled, Chipped, Chisels and Bits | Rechiseled for variants, Chisels and Bits for bits | Chipped is not added |
+| Fishing | Vanilla fishing, Tide, Aquaculture 2, the Tinkers rod, Create: Integrated Farming's net | Tide (our fork) as the one engine, with Frontier's fish data; the Tinkers rod casts its hook (#349); Fishing opens waters by level (#322) | Aquaculture is not added; Tide's own rods, angling table, journal (a screen; the Ledger instead, #350) and satchel go, the rods once the Tinkers rod casts Tide's hook; the trawler net catches river fish only (#352) |
 | Food | Farmer's Delight, Create food addons, food mods | One food table; duplicates unified | Duplicate foods are merged by tag |
 | Seasons and climate | Serene Seasons, other season or temperature mods | Serene Seasons plus Exile Core's climate | No second season mod |
 | Health | First Aid, other body or health mods | First Aid New | No second health mod |
