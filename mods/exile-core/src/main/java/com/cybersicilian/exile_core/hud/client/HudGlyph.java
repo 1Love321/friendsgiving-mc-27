@@ -1,7 +1,7 @@
 package com.cybersicilian.exile_core.hud.client;
 
 /**
- * A 5 x 5 mark that names a HUD gauge without words. Each face draws it in its own ink (chalk, engraving or amber),
+ * A 5 x 5 mark that names a HUD gauge, or an inventory control ({@code ui/client/KitButton}), without words. Each face draws it in its own ink (chalk, engraving or amber),
  * so a gauge reads as part of the instrument rather than an item icon pasted on. Rows are written top to bottom,
  * {@code #} for ink and anything else for blank.
  */
@@ -16,6 +16,11 @@ public record HudGlyph(int[] rows) {
     public static final HudGlyph BUBBLE = of(".###.", "#..##", "#...#", "#...#", ".###.");
     public static final HudGlyph STAR = of("..#..", "..#..", "#####", ".#.#.", "#...#");
     public static final HudGlyph LUNGS = of(".#.#.", "##.##", "##.##", "##.##", ".#.#.");
+    // Controls on the inventory (ui/client/KitButton).
+    public static final HudGlyph SORT = of("#####", ".....", "###..", ".....", "#....");     // rows, longest first
+    public static final HudGlyph EMPTY_GRID = of("#.#.#", ".....", "#.#.#", "..#..", ".###.");   // cells, then down
+    public static final HudGlyph EYE = of(".....", ".###.", "##.##", ".###.", ".....");
+    public static final HudGlyph EYE_SHUT = of(".....", ".....", "#####", ".#.#.", ".....");
     public static final HudGlyph BLANK = of(".....", ".....", "..#..", ".....", ".....");
 
     public static HudGlyph of(String... rows) {

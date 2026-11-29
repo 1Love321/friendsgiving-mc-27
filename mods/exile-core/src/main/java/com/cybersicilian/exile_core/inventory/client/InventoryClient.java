@@ -21,7 +21,7 @@ public final class InventoryClient {
 
     public static void init(IEventBus modBus) {
         modBus.addListener((RegisterMenuScreensEvent e) -> e.register(ExileInventory.MENU.get(), ExileInventoryScreen::new));
-        InventoryViews.register(s -> s instanceof ExileInventoryScreen);
+        InventoryViews.register(s -> s instanceof ExileInventoryScreen, InventoryControls.STRIP);
         NeoForge.EVENT_BUS.addListener((ScreenEvent.Opening e) -> {
             if (e.getNewScreen() instanceof InventoryScreen && openInstead()) e.setCanceled(true);
         });

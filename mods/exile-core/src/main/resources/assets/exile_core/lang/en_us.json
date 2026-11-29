@@ -710,5 +710,8 @@
   "exile_core.inventory.hand_grid": "Your own grid grows with Construction's carpentry perks.",
   "exile_core.inventory.accessory_closed": "An accessory slot you haven't opened yet.",
   "container.exile_core.inventory": "Inventory",
-  "exile_core.inventory.own_rows": "Tailoring's pocket perks open more rows of your own."
+  "exile_core.inventory.own_rows": "Tailoring's pocket perks open more rows of your own.",
+  "exile_core.inventory.sort": "Sort your rows (locked rows and the hotbar stay as they are)",
+  "exile_core.inventory.clear_grid": "Put your grid's things back in your rows",
+  "exile_core.inventory.accessory_shown": "Show or hide this accessory on you"
 }

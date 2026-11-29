@@ -31,4 +31,12 @@ class CarryRoomTest {
         assertEquals(Accessories.POOL_MAX, Accessories.poolShown(Accessories.POOL_START));
         assertEquals(8, Accessories.poolShown(8), "more than the pool's max shows them all");
     }
+
+    @Test
+    void handCraftingTakesLongerWithMoreIngredients() {
+        assertEquals(10, CraftGrid.handTicks(1));
+        assertEquals(42, CraftGrid.handTicks(9));
+        assertEquals(CraftGrid.handTicks(1), CraftGrid.handTicks(0), "a recipe always takes at least a moment");
+        assertTrue(CraftGrid.handTicks(4) < CraftGrid.handTicks(5));
+    }
 }

@@ -55,7 +55,7 @@ public final class ExileInventoryMenu extends AbstractContainerMenu {
             if (slot != null) addSlot(slot);
         }
         addDataSlot(packSize);
-        addDataSlot(grid.ring());
+        grid.dataSlots().forEach(this::addDataSlot);
         measure();
     }
 
@@ -71,13 +71,19 @@ public final class ExileInventoryMenu extends AbstractContainerMenu {
     public int packSize() { return packSize.get(); }
 
     /** Your own grid's ring: the top-left {@code ring x ring} cells are yours, the rest show blocked. */
-    public int handRing() { return grid.ring().get(); }
+    public int handRing() { return grid.ringNow(); }
 
-    /** The server's counts: the worn pack's slots and your own grid's ring. */
+    /** How far your own grid's work on its result is, 0 to 1. */
+    public float craftProgress() { return grid.progress(); }
+
+    /** Your own grid's nine cells, top-left first. */
+    public List<Slot> handCells() { return slots.subList(CRAFT, CRAFT + CRAFT_SIZE * CRAFT_SIZE); }
+
+    /** Each server tick: the worn pack's slots, your own grid's ring and its work. */
     private void measure() {
         if (!(player instanceof ServerPlayer sp)) return;
         packSize.set(PackRows.size(sp));
-        grid.measure();
+        grid.tick();
     }
 
     @Override
@@ -112,6 +118,7 @@ public final class ExileInventoryMenu extends AbstractContainerMenu {
         ItemStack stack = slot.getItem();
         ItemStack before = stack.copy();
         if (index == RESULT) {
+            if (!slot.mayPickup(p)) return ItemStack.EMPTY;   // still being worked
             stack.getItem().onCraftedBy(stack, p.level(), p);
             if (!move(stack, true, HOTBAR, PACK, OWN, HOTBAR, PACK, ACCESSORIES)) return ItemStack.EMPTY;
             slot.onQuickCraft(stack, before);

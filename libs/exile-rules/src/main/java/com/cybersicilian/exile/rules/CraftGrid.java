@@ -13,6 +13,8 @@ public final class CraftGrid {
     public static final int MAX = 6;
     /** Your own grid (the inventory's): ring 1 at the start, and perks open whole rings up to {@link #HAND_MAX}. */
     public static final int HAND_START = 1, HAND_MAX = 3;
+    /** Crafting by hand takes time (Ian 2026-11-29): a moment to start, and a little more for each ingredient. */
+    public static final int HAND_BASE_TICKS = 6, HAND_TICKS_PER_INGREDIENT = 4;
     private long cells; // bit (row * MAX + col)
     private final int ringCap;
 
@@ -35,6 +37,11 @@ public final class CraftGrid {
     public boolean owns(int r, int c) { return r >= 0 && c >= 0 && r < MAX && c < MAX && (cells & bit(r, c)) != 0; }
 
     public int size() { return Long.bitCount(cells); }
+
+    /** How long your own grid takes to make a recipe of {@code ingredients} items, in ticks (10 for one, 42 for nine). */
+    public static int handTicks(int ingredients) {
+        return HAND_BASE_TICKS + HAND_TICKS_PER_INGREDIENT * Math.max(1, ingredients);
+    }
 
     /** The ring a cell belongs to: ring n is the cells of the n x n square that are not in the (n-1) x (n-1). */
     public static int ringOf(int r, int c) { return Math.max(r, c) + 1; }

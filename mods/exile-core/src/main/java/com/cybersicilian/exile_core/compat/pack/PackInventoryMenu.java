@@ -45,8 +45,8 @@ public final class PackInventoryMenu extends BackpackContainer {
     public PackInventoryMenu(int id, Player player, BackpackContext context, List<AccessorySlots.Place> column) {
         super(id, stash(player, column), context);
         COLUMN.remove();
-        addDataSlot(grid.ring());
-        grid.measure();
+        grid.dataSlots().forEach(this::addDataSlot);
+        grid.tick();
     }
 
     /** The client's menu: the column first, then Sophisticated's context. */
@@ -113,11 +113,17 @@ public final class PackInventoryMenu extends BackpackContainer {
 
     public int accessories() { return places.length; }
 
-    public int handRing() { return grid.ring().get(); }
+    public int handRing() { return grid.ringNow(); }
+
+    /** How far your own grid's work on its result is, 0 to 1. */
+    public float craftProgress() { return grid.progress(); }
+
+    /** Your own grid's nine cells, top-left first. */
+    public List<Slot> handCells() { return body.subList(CELLS, ARMOUR); }
 
     @Override
     public void broadcastChanges() {
-        grid.measure();
+        grid.tick();
         super.broadcastChanges();
     }
 
@@ -156,7 +162,7 @@ public final class PackInventoryMenu extends BackpackContainer {
     }
 
     private ItemStack craftOut(Player player) {
-        if (!result.hasItem()) return ItemStack.EMPTY;
+        if (!result.hasItem() || !result.mayPickup(player)) return ItemStack.EMPTY;
         ItemStack stack = result.getItem();
         ItemStack before = stack.copy();
         stack.getItem().onCraftedBy(stack, player.level(), player);

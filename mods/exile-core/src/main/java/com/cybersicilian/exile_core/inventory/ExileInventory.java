@@ -34,6 +34,15 @@ public final class ExileInventory {
         public Type<? extends CustomPacketPayload> type() { return TYPE; }
     }
 
+    /** The client asks for its own open rows sorted ({@link InventorySort}). */
+    public record Sort() implements CustomPacketPayload {
+        public static final Type<Sort> TYPE = new Type<>(ResourceLocation.fromNamespaceAndPath(ExileCore.MODID, "sort_rows"));
+        public static final StreamCodec<io.netty.buffer.ByteBuf, Sort> CODEC = StreamCodec.unit(new Sort());
+
+        @Override
+        public Type<? extends CustomPacketPayload> type() { return TYPE; }
+    }
+
     /** A worn pack that hosts the inventory in its own menu: opens it and says true, or says false. */
     @FunctionalInterface
     public interface PackHost {
@@ -54,6 +63,9 @@ public final class ExileInventory {
         modBus.addListener((RegisterPayloadHandlersEvent e) -> e.registrar("1")
                 .playToServer(Open.TYPE, Open.CODEC, (msg, ctx) -> ctx.enqueueWork(() -> {
                     if (ctx.player() instanceof ServerPlayer player) open(player);
+                }))
+                .playToServer(Sort.TYPE, Sort.CODEC, (msg, ctx) -> ctx.enqueueWork(() -> {
+                    if (ctx.player() instanceof ServerPlayer player) InventorySort.ownRows(player);
                 })));
     }
 

@@ -7,8 +7,10 @@ import com.cybersicilian.exile_core.hud.client.Bezel;
 import com.cybersicilian.exile_core.inventory.AccessorySlots;
 import com.cybersicilian.exile_core.inventory.BodySlots;
 import com.cybersicilian.exile_core.inventory.HandGrid;
+import com.cybersicilian.exile_core.inventory.client.InventoryControls;
 import com.cybersicilian.exile_core.mixin.SlotPositionAccess;
 import com.cybersicilian.exile_core.ui.client.BlockedSlot;
+import com.cybersicilian.exile_core.ui.client.KitButton;
 import java.util.List;
 import javax.annotation.Nullable;
 import net.minecraft.client.gui.GuiGraphics;
@@ -25,7 +27,8 @@ import net.p3pp3rf1y.sophisticatedcore.client.gui.utils.GuiHelper;
  * storage on top (scrolled when large), its upgrade column, tabs, sort and search as they are, with a band between the
  * storage and your rows for the body: armour, the player and your own 3x3 grid, laid out as in Exile's inventory. The
  * accessory column stands left of the upgrade column. What you don't have yet is blocked out ({@link BlockedSlot}) and
- * says how it opens when you point at it, as in Exile's own inventory.
+ * says how it opens when you point at it, as in Exile's own inventory, and the inventory's controls are the same
+ * ({@link InventoryControls}: sort right of your rows, below the settings tabs; empty the grid; the work line).
  *
  * <p>Sophisticated works out how many storage rows fit from the window's height; {@code StorageScreenBandMixin} takes
  * the band off that height first, so the screen still fits.
@@ -39,6 +42,16 @@ public final class PackInventoryScreen extends BackpackScreen {
 
     public PackInventoryScreen(PackInventoryMenu menu, Inventory inv, Component title) {
         super(menu, inv, title);
+    }
+
+    /** Sophisticated's own controls stay; the inventory's join them ({@link InventoryControls}). */
+    @Override
+    protected void init() {
+        super.init();
+        addRenderableWidget(InventoryControls.sort(leftPos + imageWidth + 2, topPos + imageHeight - 83));
+        PackInventoryMenu m = pack();
+        addRenderableWidget(InventoryControls.clearGrid(leftPos + CRAFT_X + HandGrid.SIZE * SLOT - KitButton.SIZE - 1,
+                topPos + bandY() + HandGrid.SIZE * SLOT + 1, m, m::handCells));
     }
 
     /** Called from the super constructor too, so never through a field. */
@@ -98,6 +111,8 @@ public final class PackInventoryScreen extends BackpackScreen {
         InventoryScreen.renderEntityInInventoryFollowsMouse(g, x + 26, y + band - 1, x + 75, y + band + 4 * SLOT - 1, 30,
                 0.0625F, mouseX, mouseY, minecraft.player);
         blocked((bx, by, why) -> BlockedSlot.draw(g, x + bx, y + by));
+        InventoryControls.craftLine(g, x + CRAFT_X + HandGrid.SIZE * SLOT + 1, y + band + SLOT + 16,
+                pack().getExtraSlots().get(0).hasItem(), pack().craftProgress());
     }
 
     /** What's blocked now, and why: grid cells past your ring, your locked rows, the closed accessory places. */

@@ -3,6 +3,7 @@ package com.cybersicilian.exile_core.inventory;
 import com.cybersicilian.exile.rules.CraftGrid;
 import com.cybersicilian.exile_core.crafting.StationAssignments;
 import com.cybersicilian.exile_core.skills.ExileSkills;
+import java.util.List;
 import java.util.Optional;
 import java.util.function.BooleanSupplier;
 import net.minecraft.network.protocol.game.ClientboundContainerSetSlotPacket;
@@ -26,9 +27,11 @@ import net.minecraft.world.item.crafting.RecipeType;
 /**
  * Your own crafting grid, for whichever menu hosts the inventory: 3x3 at most ({@link CraftGrid#HAND_MAX}), its
  * top-left {@code ring x ring} cells usable, the ring grown by Construction's carpentry perks ({@link #GRANT}). It
- * makes what vanilla's grids make, by the same station rule ({@link StationAssignments#forOwnGrid}). The host adds
- * {@link #ring()} as a data slot, calls {@link #measure()} on the server, {@link #update} from {@code slotsChanged}
- * and {@link #removed} when it closes.
+ * makes what vanilla's grids make, by the same station rule ({@link StationAssignments#forOwnGrid}), and takes time
+ * to: the work starts by itself once a recipe lies in the grid, and the result can be taken when it is done
+ * ({@link CraftGrid#handTicks}; a shift-click makes one, not a stack's worth at once). The host adds
+ * {@link #dataSlots()}, calls {@link #tick()} on the server each tick (from {@code broadcastChanges}), {@link #update}
+ * from {@code slotsChanged} and {@link #removed} when it closes.
  */
 public final class HandGrid {
     public static final int SIZE = 3;
@@ -40,6 +43,8 @@ public final class HandGrid {
     private final CraftingContainer craft;
     private final ResultContainer result = new ResultContainer();
     private final DataSlot ring = DataSlot.standalone();
+    /** Ticks worked on the current result, and the ticks it needs (0 when there is no result). */
+    private final DataSlot worked = DataSlot.standalone(), needed = DataSlot.standalone();
 
     public HandGrid(AbstractContainerMenu menu, Player player) {
         this.menu = menu;
@@ -48,15 +53,37 @@ public final class HandGrid {
         ring.set(CraftGrid.HAND_START);
     }
 
-    /** The ring, computed on the server and synced to the client's screen. */
-    public DataSlot ring() { return ring; }
+    /** The ring and the work, computed on the server and synced to the client's screen. */
+    public List<DataSlot> dataSlots() { return List.of(ring, worked, needed); }
 
-    public void measure() {
-        if (player instanceof ServerPlayer sp) ring.set(CraftGrid.handRing(ExileSkills.granted(sp, GRANT)));
+    public int ringNow() { return ring.get(); }
+
+    /** How far the work on the result is, 0 to 1 (1 with nothing to make). */
+    public float progress() {
+        return needed.get() <= 0 ? 1 : Math.min(1, worked.get() / (float) needed.get());
     }
 
+    public boolean ready() { return worked.get() >= needed.get(); }
+
+    /** Each server tick: the ring from the perks taken, and a tick more of work on the result. */
+    public void tick() {
+        if (!(player instanceof ServerPlayer sp)) return;
+        ring.set(CraftGrid.handRing(ExileSkills.granted(sp, GRANT)));
+        if (worked.get() < needed.get()) worked.set(worked.get() + 1);
+    }
+
+    /** The result: taken only when the work is done. */
     public ResultSlot resultSlot(int x, int y) {
-        return new ResultSlot(player, craft, result, 0, x, y);
+        return new ResultSlot(player, craft, result, 0, x, y) {
+            @Override
+            public boolean mayPickup(Player p) { return ready() && super.mayPickup(p); }
+
+            @Override
+            public void onTake(Player p, ItemStack stack) {
+                super.onTake(p, stack);
+                worked.set(0);   // the next one is worked from the start, even when it is the same thing
+            }
+        };
     }
 
     /** Cell (r, c), usable inside the ring and while {@code shut} is false. */
@@ -85,6 +112,10 @@ public final class HandGrid {
         if (found.isPresent() && result.setRecipeUsed(level, sp, found.get())) {
             ItemStack made = found.get().value().assemble(input, level.registryAccess());
             if (made.isItemEnabled(level.enabledFeatures())) out = made;
+        }
+        if (!ItemStack.matches(out, result.getItem(0))) {   // new work: start over
+            worked.set(0);
+            needed.set(out.isEmpty() ? 0 : CraftGrid.handTicks(StationAssignments.ingredients(found.get())));
         }
         result.setItem(0, out);
         menu.setRemoteSlot(resultIndex, out);
