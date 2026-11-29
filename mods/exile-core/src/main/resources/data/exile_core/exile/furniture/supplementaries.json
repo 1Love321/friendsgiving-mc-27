@@ -39,7 +39,7 @@
     "category": "decor",
     "value": 1,
     "room": "any",
-    "act": 0
+    "act": 1
   },
   "supplementaries:clock_block": {
     "category": "decor",
@@ -87,19 +87,19 @@
     "category": "lamp",
     "value": 2,
     "room": "any",
-    "act": 0
+    "act": 4
   },
   "supplementaries:candelabra": {
     "category": "lamp",
     "value": 2,
     "room": "any",
-    "act": 0
+    "act": 2
   },
   "supplementaries:candle_holder": {
     "category": "lamp",
     "value": 2,
     "room": "any",
-    "act": 0
+    "act": 1
   },
   "supplementaries:awning_black": {
     "category": "decor",
@@ -339,7 +339,7 @@
     "category": "lamp",
     "value": 2,
     "room": "any",
-    "act": 1
+    "act": 8
   },
   "supplementaries:candle_holder_gray": {
     "category": "lamp",
@@ -405,7 +405,7 @@
     "category": "lamp",
     "value": 2,
     "room": "any",
-    "act": 1
+    "act": 4
   },
   "supplementaries:candle_holder_spectacle": {
     "category": "lamp",
