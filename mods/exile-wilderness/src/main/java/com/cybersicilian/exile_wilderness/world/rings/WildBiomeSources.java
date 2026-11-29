@@ -12,7 +12,7 @@ public final class WildBiomeSources {
     public static final DeferredRegister<MapCodec<? extends BiomeSource>> SOURCES =
             DeferredRegister.create(Registries.BIOME_SOURCE, ExileWilderness.MODID);
 
-    public static final DeferredHolder<MapCodec<? extends BiomeSource>, MapCodec<RingBiomeSource>> RINGS =
+    public static final DeferredHolder<MapCodec<? extends BiomeSource>, MapCodec<BiomeSource>> RINGS =
             SOURCES.register("rings", () -> RingBiomeSource.CODEC);
 
     private WildBiomeSources() {

@@ -272,7 +272,8 @@ final class LensClient {
         String file = "lens-" + (tourName == null ? "manual" : tourName) + "-" + String.format("%02d", shotIndex++) + "-" + stopName + ".png";
         Screenshot.grab(mc.gameDirectory, file, mc.getMainRenderTarget(), msg -> ExileLens.LOGGER.info("Exile Lens: {}", msg.getString()));
         String biome = mc.level.getBiome(mc.player.blockPosition()).unwrapKey().map(k -> k.location().toString()).orElse("?");
-        report.add(String.format("%s\t%d %d %d\t%s", file, mc.player.getBlockX(), mc.player.getBlockY(), mc.player.getBlockZ(), biome));
+        report.add(String.format("%s\t%d %d %d\t%s\trd %d", file, mc.player.getBlockX(), mc.player.getBlockY(), mc.player.getBlockZ(), biome,
+                mc.options.getEffectiveRenderDistance()));
     }
 
     private void finish(Minecraft mc) {

@@ -30,7 +30,7 @@ public final class ExileWilderness {
         WildBlocks.ITEMS.register(modBus);
         WildFeatures.FEATURES.register(modBus);
         WildBiomeSources.SOURCES.register(modBus);
-        NeoForge.EVENT_BUS.addListener(RingInstaller::onServerAboutToStart);
+        NeoForge.EVENT_BUS.addListener(RingInstaller::onLevelLoad);
         modBus.addListener(this::commonSetup);
         modBus.addListener(this::creativeTabs);
     }

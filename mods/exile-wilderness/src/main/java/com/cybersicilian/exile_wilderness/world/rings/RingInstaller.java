@@ -19,8 +19,9 @@ import net.minecraft.server.packs.resources.Resource;
 import net.minecraft.tags.TagKey;
 import net.minecraft.world.level.biome.Biome;
 import net.minecraft.world.level.chunk.ChunkGenerator;
-import net.minecraft.world.level.dimension.LevelStem;
-import net.neoforged.neoforge.event.server.ServerAboutToStartEvent;
+import net.minecraft.server.level.ServerLevel;
+import net.minecraft.world.level.Level;
+import net.neoforged.neoforge.event.level.LevelEvent;
 
 /**
  * Puts the ring layout on the overworld before its levels are made. The layout itself is data:
@@ -32,18 +33,20 @@ public final class RingInstaller {
     private RingInstaller() {
     }
 
-    public static void onServerAboutToStart(ServerAboutToStartEvent event) {
-        MinecraftServer server = event.getServer();
-        Registry<LevelStem> stems = server.registryAccess().registryOrThrow(Registries.LEVEL_STEM);
-        LevelStem overworld = stems.get(LevelStem.OVERWORLD);
-        if (overworld == null) {
+    /**
+     * Runs when the overworld level is made: after TerraBlender has put its regions (redwood grove, Verdigris Wilds)
+     * into the climate map, which it only does for a plain multi-noise source, and before any chunk generates.
+     */
+    public static void onLevelLoad(LevelEvent.Load event) {
+        if (!(event.getLevel() instanceof ServerLevel level) || level.dimension() != Level.OVERWORLD) {
             return;
         }
-        ChunkGenerator generator = overworld.generator();
+        MinecraftServer server = level.getServer();
+        ChunkGenerator generator = level.getChunkSource().getGenerator();
         long seed = server.getWorldData().worldGenOptions().seed();
         RingBiomeSource rings;
         if (generator.getBiomeSource() instanceof RingBiomeSource existing) {
-            rings = existing; // an existing world: level.dat already holds the wrapper
+            rings = existing;
         } else {
             rings = new RingBiomeSource(generator.getBiomeSource(), seed);
             generator.biomeSource = rings;

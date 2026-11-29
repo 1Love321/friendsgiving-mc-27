@@ -1,8 +1,6 @@
 package com.cybersicilian.exile_wilderness.world.rings;
 
-import com.mojang.serialization.Codec;
 import com.mojang.serialization.MapCodec;
-import com.mojang.serialization.codecs.RecordCodecBuilder;
 import java.util.List;
 import java.util.Map;
 import java.util.concurrent.ConcurrentHashMap;
@@ -33,10 +31,12 @@ import net.minecraft.world.level.biome.Climate;
  * called, which is why swaps keep to the same kind.
  */
 public final class RingBiomeSource extends BiomeSource {
-    public static final MapCodec<RingBiomeSource> CODEC = RecordCodecBuilder.mapCodec(i -> i.group(
-            BiomeSource.CODEC.fieldOf("delegate").forGetter(s -> s.delegate),
-            Codec.LONG.fieldOf("seed").forGetter(s -> s.seed)
-    ).apply(i, RingBiomeSource::new));
+    /**
+     * Saved with the climate map inside it, and loaded back as the bare climate map: TerraBlender only fills a plain
+     * multi-noise source, so the wrapper is put back on each start by RingInstaller, after TerraBlender has run.
+     */
+    public static final MapCodec<BiomeSource> CODEC = BiomeSource.CODEC.fieldOf("delegate")
+            .xmap(d -> d, s -> s instanceof RingBiomeSource r ? r.delegate : s);
 
     public enum Kind { LAND, MOUNTAIN, PASS }
 
