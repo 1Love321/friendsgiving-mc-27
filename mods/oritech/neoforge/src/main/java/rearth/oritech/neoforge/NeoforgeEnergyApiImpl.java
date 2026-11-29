@@ -108,6 +108,18 @@ public class NeoforgeEnergyApiImpl implements BlockEnergyApi, ItemEnergyApi {
             this.storage = storage;
         }
         
+        // Friendsgiving fork (#8): report what the foreign storage really supports, so cables can tell a generator
+        // (extract only) from a battery (both) and don't push into blocks that never accept energy.
+        @Override
+        public boolean supportsInsertion() {
+            return storage.canReceive();
+        }
+        
+        @Override
+        public boolean supportsExtraction() {
+            return storage.canExtract();
+        }
+        
         @Override
         public long insert(long maxAmount, boolean simulate) {
             return storage.receive(maxAmount, simulate);

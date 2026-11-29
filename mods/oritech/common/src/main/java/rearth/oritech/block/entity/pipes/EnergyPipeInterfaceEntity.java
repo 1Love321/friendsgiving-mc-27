@@ -64,7 +64,7 @@ public class EnergyPipeInterfaceEntity extends GenericPipeInterfaceEntity implem
         // shuffle em
         // insert until no more energy is available
         
-        if (world.isClientSide || energyStorage.getAmount() <= 0) return;
+        if (world.isClientSide) return;
         
         var dataSource = isSuperConductor ? SuperConductorBlock.SUPERCONDUCTOR_DATA : EnergyPipeBlock.ENERGY_PIPE_DATA;
         
@@ -81,6 +81,18 @@ public class EnergyPipeInterfaceEntity extends GenericPipeInterfaceEntity implem
                                    .collect(Collectors.toList());
             this.cacheHash = targetHash;
         }
+        
+        // Friendsgiving fork (#8): also pull from pure sources (storages that can be drained but not filled, e.g.
+        // other mods' generators that wait to be emptied), so one cable network carries any FE. Storages that take
+        // energy too (batteries) are never pulled from, so energy can't bounce between a battery and the network.
+        for (var cachedTarget : this.cachedTargets) {
+            if (energyStorage.getAmount() >= energyStorage.getCapacity()) break;
+            var sourceStorage = cachedTarget.lookup().find();
+            if (sourceStorage == null || !sourceStorage.supportsExtraction() || sourceStorage.supportsInsertion()) continue;
+            EnergyApi.transfer(sourceStorage, energyStorage, Long.MAX_VALUE, false);
+        }
+        
+        if (energyStorage.getAmount() <= 0) return;
         
         Collections.shuffle(this.cachedTargets);
         

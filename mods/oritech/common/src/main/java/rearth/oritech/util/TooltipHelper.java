@@ -7,9 +7,7 @@ import rearth.oritech.block.base.entity.MachineBlockEntity;
 import rearth.oritech.block.base.entity.UpgradableGeneratorBlockEntity;
 import rearth.oritech.block.entity.interaction.DeepDrillEntity;
 import rearth.oritech.block.entity.processing.AtomicForgeBlockEntity;
-import java.text.NumberFormat;
 import java.util.List;
-import java.util.Locale;
 import net.minecraft.ChatFormatting;
 import net.minecraft.client.gui.screens.Screen;
 import net.minecraft.client.resources.language.I18n;
@@ -20,27 +18,6 @@ import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.EntityBlock;
 
 public class TooltipHelper {
-    
-    public static String getEnergyText(long amount) {
-        if (amount < 1000) {
-            return String.valueOf(amount);
-        } else if (amount < 1_000_000) {
-            return getFormatted(amount / 1_000.0) + I18n.get("tooltip.oritech.thousand_abbrev");
-        } else if (amount < 1_000_000_000) {
-            return getFormatted(amount / 1_000_000.0) + I18n.get("tooltip.oritech.million_abbrev");
-        } else if (amount < 1_000_000_000_000L)  {
-            return getFormatted(amount / 1_000_000_000.0) + I18n.get("tooltip.oritech.billion_abbrev");
-        } else {
-            return getFormatted(amount / 1_000_000_000_000.0) + I18n.get("tooltip.oritech.trillion_abbrev");
-        }
-    }
-    
-    private static String getFormatted(double number) {
-        var formatter = NumberFormat.getNumberInstance(Locale.ROOT);
-        formatter.setMinimumFractionDigits(0);
-        formatter.setMaximumFractionDigits(2);
-        return formatter.format(number);
-    }
     
     public static void addMachineTooltip(List<Component> tooltip, Block block, EntityBlock entityProvider) {
         var showExtra = Screen.hasControlDown();
@@ -64,18 +41,18 @@ public class TooltipHelper {
             if (entity instanceof MachineBlockEntity machineEntity && machineEntity.getEnergyPerTick() > 1 && !isAtomicForge) {
                 var energyRate = machineEntity.getEnergyPerTick();
                 if (entity instanceof UpgradableGeneratorBlockEntity) {
-                    tooltip.add(Component.translatable("tooltip.oritech.generator_rate_desc").withStyle(ChatFormatting.GRAY).append(Component.translatable("tooltip.oritech.energy_transfer_rate", energyRate).withStyle(ChatFormatting.GOLD)));
+                    tooltip.add(Component.translatable("tooltip.oritech.generator_rate_desc").withStyle(ChatFormatting.GRAY).append(Component.translatable("tooltip.oritech.energy_transfer_rate", EnergyUnits.watts(energyRate)).withStyle(ChatFormatting.GOLD)));
                 } else if (entity instanceof MachineBlockEntity) {
-                    tooltip.add(Component.translatable("tooltip.oritech.machine_rate_desc").withStyle(ChatFormatting.GRAY).append(Component.translatable("tooltip.oritech.energy_transfer_rate", energyRate).withStyle(ChatFormatting.GOLD)));
+                    tooltip.add(Component.translatable("tooltip.oritech.machine_rate_desc").withStyle(ChatFormatting.GRAY).append(Component.translatable("tooltip.oritech.energy_transfer_rate", EnergyUnits.watts(energyRate)).withStyle(ChatFormatting.GOLD)));
                 }
             } else if (entity instanceof ExpandableEnergyStorageBlockEntity energyStorage) {
                 var transferRate = energyStorage.getDefaultExtractionRate();
-                tooltip.add(Component.translatable("tooltip.oritech.energy_max_transfer").withStyle(ChatFormatting.GRAY).append(Component.translatable("tooltip.oritech.energy_transfer_rate", transferRate).withStyle(ChatFormatting.GOLD)));
+                tooltip.add(Component.translatable("tooltip.oritech.energy_max_transfer").withStyle(ChatFormatting.GRAY).append(Component.translatable("tooltip.oritech.energy_transfer_rate", EnergyUnits.watts(transferRate)).withStyle(ChatFormatting.GOLD)));
             }
             
             
             if (entity instanceof EnergyApi.BlockProvider energyProvider) {
-                var maxStorage = getEnergyText(energyProvider.getEnergyStorage(null).getCapacity());
+                var maxStorage = EnergyUnits.joules(energyProvider.getEnergyStorage(null).getCapacity());
                 if (!isAtomicForge)
                     tooltip.add(Component.translatable("tooltip.oritech.machine_capacity_desc").withStyle(ChatFormatting.GRAY).append(Component.translatable("tooltip.oritech.energy_capacity", maxStorage).withStyle(ChatFormatting.GOLD)));
                 
@@ -92,10 +69,16 @@ public class TooltipHelper {
         }
     }
     
-    public static Component getFormattedEnergyChangeTooltip(long amount, String unit) {
-        var formatted = getEnergyText(amount);
-        var text = amount > 0 ? "+" + formatted : formatted;
-        return Component.literal(text).withStyle(ChatFormatting.GOLD).append(unit).withStyle(ChatFormatting.GOLD);
+    public static Component getFormattedEnergyAmountTooltip(long amount) {
+        return signed(amount, EnergyUnits.joules(amount));
+    }
+    
+    public static Component getFormattedPowerChangeTooltip(long rate) {
+        return signed(rate, EnergyUnits.watts(rate));
+    }
+    
+    private static Component signed(long value, String formatted) {
+        return Component.literal(value > 0 ? "+" + formatted : formatted).withStyle(ChatFormatting.GOLD);
     }
     
     public static Component getFormattedValueChangeTooltip(int amount) {
