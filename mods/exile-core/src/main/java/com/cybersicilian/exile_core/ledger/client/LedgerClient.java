@@ -35,6 +35,7 @@ public final class LedgerClient {
         modBus.addListener((RegisterKeyMappingsEvent e) -> e.register(OPEN));
         Ledger.onPages = p -> {
             latest = LedgerView.read(p.data());
+            com.cybersicilian.exile_core.ledger.FishingPage.latest = com.cybersicilian.exile_core.ledger.FishingPage.read(p.data().getCompound("fishing"));
             if (Minecraft.getInstance().screen instanceof LedgerScreen s) s.update(latest);
         };
         Ledger.onGain = LedgerHud::gain;

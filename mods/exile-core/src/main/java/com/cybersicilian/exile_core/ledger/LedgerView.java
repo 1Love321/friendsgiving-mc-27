@@ -258,6 +258,7 @@ public record LedgerView(Self character, List<SkillPage> skills, List<FeatLine> 
         writeLeads(player, t);
         t.put("home", writeHome(player, data));
         t.put("places", LedgerPlaces.write(player));
+        t.put(FishingPage.KEY, FishingPage.write(player));
         return t;
     }
 
