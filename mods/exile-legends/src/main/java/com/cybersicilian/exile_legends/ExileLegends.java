@@ -24,6 +24,11 @@ public final class ExileLegends {
     public static final Logger LOG = LogUtils.getLogger();
 
     public ExileLegends(IEventBus modBus, ModContainer container) {
+        com.cybersicilian.exile_legends.hooks.HooksInit.init(modBus);
+        com.cybersicilian.exile_legends.book.ChronicleBookInit.init(modBus);
+        com.cybersicilian.exile_legends.memorial.MemorialInit.init(modBus);
+        com.cybersicilian.exile_legends.storied.StoriedInit.init(modBus);
+
         IEventBus game = NeoForge.EVENT_BUS;
         game.addListener((AddReloadListenerEvent e) -> e.addListener(ChronicleTemplates.INSTANCE));
         game.addListener((RegisterCommandsEvent e) -> LegendsCommand.register(e.getDispatcher()));
