@@ -249,8 +249,8 @@ public final class DailyTick {
             if (c.outpost && o.status() != ChunkKeeping.Status.KEPT) {
                 ServerPlayer payer = server.getPlayerList().getPlayer(c.payer);
                 if (payer != null) {
-                    payer.sendSystemMessage(Component.translatable(
-                            "message.exile_commons.outpost." + o.status().name().toLowerCase(),
+                    com.cybersicilian.exile_core.cue.Words.letter(payer, "Outpost upkeep", "The keeper",
+                            Component.translatable("message.exile_commons.outpost." + o.status().name().toLowerCase(),
                             c.chunkX, c.chunkZ, Coins.format(c.dailyFee())));
                 }
             }

@@ -91,9 +91,25 @@ public final class Cue {
     public static volatile Consumer<Show> onShow = s -> {};
 
     public static void init(IEventBus modBus) {
-        modBus.addListener((RegisterPayloadHandlersEvent e) -> e.registrar("1")
-                .playToClient(Show.TYPE, Show.CODEC, (msg, ctx) -> ctx.enqueueWork(() -> onShow.accept(msg))));
+        modBus.addListener((RegisterPayloadHandlersEvent e) -> {
+            var r = e.registrar("1");
+            r.playToClient(Show.TYPE, Show.CODEC, (msg, ctx) -> ctx.enqueueWork(() -> onShow.accept(msg)));
+            Words.register(r);
+        });
     }
+
+    // ---- Words that belong to the world (see Words) ----------------------------------------------------------
+
+    /** A speaker's line, in a bubble over their head for everyone in earshot. */
+    public static void say(Entity speaker, net.minecraft.network.chat.Component line) { Words.say(speaker, line); }
+
+    /** The player reads a document: a parchment opens with these lines. */
+    public static void read(ServerPlayer player, List<? extends net.minecraft.network.chat.Component> lines) {
+        Words.read(player, lines);
+    }
+
+    /** It won't, from a creature: the knock and dust at its head rather than a block. */
+    public static void no(ServerPlayer player, Entity at) { no(player, at.getEyePosition().add(0, -0.2, 0)); }
 
     // ---- Refusals --------------------------------------------------------------------------------------------
 
