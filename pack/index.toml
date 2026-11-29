@@ -77,44 +77,16 @@ file = "config/ars_nouveau/glyph_animate_block.toml"
 hash = "3fbbcbdebbc1499b4eff5edb096273e8d391c3f3b1ff6f846978b83ec52932ed"
 
 [[files]]
-file = "config/ars_nouveau/glyph_cold_snap.toml"
-hash = "1b82a1036cbe5fbdaf46a6ac88e325e52f5483ef5fc7df1006a8b77c04ded508"
-
-[[files]]
 file = "config/ars_nouveau/glyph_craft.toml"
 hash = "caf9e15ebd0e8155f25cb9738f34b0626c7e0011ea1c72aca523e1afa9512f99"
-
-[[files]]
-file = "config/ars_nouveau/glyph_crush.toml"
-hash = "c4ca562c16803e1b20d34978b6e118c1b5f2e349c317cb187f96dba97c3e3f83"
-
-[[files]]
-file = "config/ars_nouveau/glyph_explosion.toml"
-hash = "f301a3ca880567c4a250919e02b8a4ab081be2a3f49c0c52fe02031868c5c96c"
-
-[[files]]
-file = "config/ars_nouveau/glyph_fangs.toml"
-hash = "e0f8055eae57cee70a76059cdf7be8c28caecbc8d3de52b647d59b90a0b25333"
 
 [[files]]
 file = "config/ars_nouveau/glyph_fell.toml"
 hash = "8459b638d3eb03df3eae892d7f333199be80c2a860840a4d2cb0265c48731c35"
 
 [[files]]
-file = "config/ars_nouveau/glyph_flare.toml"
-hash = "cc09bd39401efb4563c77d299a98923a74d1e02c22f2850fbfcdf50e7d3c54cd"
-
-[[files]]
-file = "config/ars_nouveau/glyph_harm.toml"
-hash = "4dd45a55ac0ec874e95d45a661f75ea5ec40ec0bc471dfb2d73c2cfb4a51e18b"
-
-[[files]]
 file = "config/ars_nouveau/glyph_heal.toml"
 hash = "9deedb4948340bbf000d520da3219b20e0825a73c8a5da5f230975933d9096a3"
-
-[[files]]
-file = "config/ars_nouveau/glyph_hex.toml"
-hash = "8714e633111070914a4dc5ba545bdf7ae69e55111df4c2f83a4f3f1d1c2fe630"
 
 [[files]]
 file = "config/ars_nouveau/glyph_infuse.toml"
@@ -123,10 +95,6 @@ hash = "5f5b4a5f80fcc291b032957a511d00ca58bc240cea00f99af63259fba5625430"
 [[files]]
 file = "config/ars_nouveau/glyph_invisibility.toml"
 hash = "db3511d4994ad7c76c68684cf3a1495e6345ac6d66850dd8ea601a8c06968e80"
-
-[[files]]
-file = "config/ars_nouveau/glyph_lightning.toml"
-hash = "d1ff40f7f6064174c9acec21c818f34a6a19149747200f96c248c14f0fdc314e"
 
 [[files]]
 file = "config/ars_nouveau/glyph_summon_decoy.toml"
@@ -147,14 +115,6 @@ hash = "4de314ad2e648a74bee0045399a29e202135db643256b00662a5409d9adeca05"
 [[files]]
 file = "config/ars_nouveau/glyph_summon_wolves.toml"
 hash = "20c24982df525ccf66ab4a99366f80b0e76b8373ef49bfc558e801768e6150ce"
-
-[[files]]
-file = "config/ars_nouveau/glyph_wind_shear.toml"
-hash = "7aacce3f4116388ba9ac1f8c4d9d14521710c79282bce6dfde6b3aa2e61ae523"
-
-[[files]]
-file = "config/ars_nouveau/glyph_wither.toml"
-hash = "b7f61955a15ce9c7388d1709eed99bfeda3658c4902476a241aa89a6f57c027a"
 
 [[files]]
 file = "config/betterdeserttemples/neoforge-1_21/armorstands.json"
