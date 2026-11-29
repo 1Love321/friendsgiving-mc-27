@@ -18,15 +18,15 @@ import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.EntityBlock;
 
 public class TooltipHelper {
-    
+
     public static void addMachineTooltip(List<Component> tooltip, Block block, EntityBlock entityProvider) {
         var showExtra = Screen.hasControlDown();
-        
+
         if (showExtra) {
             var entity = entityProvider.newBlockEntity(BlockPos.ZERO, block.defaultBlockState());
-            
+
             var isAtomicForge = entity instanceof AtomicForgeBlockEntity;
-            
+
             if (entity instanceof MultiblockMachineController multiblockController) {
                 var corePositions = multiblockController.getCorePositions();
                 tooltip.add(Component.translatable("tooltip.oritech.core_desc").withStyle(ChatFormatting.GRAY).append(Component.literal(String.valueOf(corePositions.size())).withStyle(ChatFormatting.GOLD)));
@@ -49,16 +49,16 @@ public class TooltipHelper {
                 var transferRate = energyStorage.getDefaultExtractionRate();
                 tooltip.add(Component.translatable("tooltip.oritech.energy_max_transfer").withStyle(ChatFormatting.GRAY).append(Component.translatable("tooltip.oritech.energy_transfer_rate", EnergyUnits.watts(transferRate)).withStyle(ChatFormatting.GOLD)));
             }
-            
-            
+
+
             if (entity instanceof EnergyApi.BlockProvider energyProvider) {
                 var maxStorage = EnergyUnits.joules(energyProvider.getEnergyStorage(null).getCapacity());
                 if (!isAtomicForge)
                     tooltip.add(Component.translatable("tooltip.oritech.machine_capacity_desc").withStyle(ChatFormatting.GRAY).append(Component.translatable("tooltip.oritech.energy_capacity", maxStorage).withStyle(ChatFormatting.GOLD)));
-                
+
                 if (isAtomicForge || energyProvider instanceof DeepDrillEntity)
                     tooltip.add(Component.translatable("tooltip.oritech.needs_laser_power").withStyle(ChatFormatting.BOLD));
-                
+
                 var id = BuiltInRegistries.BLOCK.getKey(block);
                 if (I18n.exists("tooltip.oritech." + id.getPath() + ".extra")) {
                     tooltip.add(Component.translatable("tooltip.oritech." + id.getPath() + ".extra").withStyle(ChatFormatting.GRAY));
@@ -68,23 +68,23 @@ public class TooltipHelper {
             tooltip.add(Component.translatable("tooltip.oritech.item_extra_info").withStyle(ChatFormatting.GRAY).withStyle(ChatFormatting.ITALIC));
         }
     }
-    
+
     public static Component getFormattedEnergyAmountTooltip(long amount) {
         return signed(amount, EnergyUnits.joules(amount));
     }
-    
+
     public static Component getFormattedPowerChangeTooltip(long rate) {
         return signed(rate, EnergyUnits.watts(rate));
     }
-    
+
     private static Component signed(long value, String formatted) {
         return Component.literal(value > 0 ? "+" + formatted : formatted).withStyle(ChatFormatting.GOLD);
     }
-    
+
     public static Component getFormattedValueChangeTooltip(int amount) {
         var text = amount > 0 ? "+" + amount : String.valueOf(amount);
         var color = amount > 0 ? ChatFormatting.GREEN : ChatFormatting.RED;
         return Component.literal(text).withStyle(color).append("%").withStyle(color);
     }
-    
+
 }
