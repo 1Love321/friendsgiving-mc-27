@@ -48,6 +48,9 @@ import java.util.UUID;
  * setup commands, then stops; each stop runs its commands, waits for chunks to load and render, and takes a
  * screenshot with the HUD hidden. A "survey" block expands into stops on rings around (0, 0).
  *
+ * A tour may set "hud": true to keep the HUD; a stop may set "settle": false to shoot right after its last wait.
+ * "@key <mapping name>" presses a key binding; "@close" closes any open screen.
+ *
  * Tours run in spectator mode (set it in setup) so the camera never falls or stands in grass. A command
  * "@biome <id>" flies to the nearest biome of that id. A stop may give "phases" instead of "commands".
  *
@@ -72,8 +75,14 @@ final class LensClient {
     /** One step of a stop: commands, then a wait (0 = the tour's default). */
     record Phase(List<String> commands, int waitTicks) {}
 
-    /** A stop: its phases run in order, then a screenshot named after it (no name = no shot). */
-    record Stop(String name, List<Phase> phases) {
+    /**
+     * A stop: its phases run in order, then a screenshot named after it (no name = no shot). {@code settle} false
+     * shoots as soon as the last wait ends instead of waiting for the terrain to hold still (for short-lived
+     * effects such as a cue that is gone in two seconds).
+     */
+    record Stop(String name, List<Phase> phases, boolean settle) {
+        Stop(String name, List<Phase> phases) { this(name, phases, true); }
+
         static Stop of(String name, List<String> commands, int waitTicks) {
             return new Stop(name, List.of(new Phase(commands, waitTicks)));
         }
@@ -125,7 +134,7 @@ final class LensClient {
         if (current != null) {
             // Don't shoot a half-built horizon: wait until the rendered section count holds still for 2 seconds
             // (fresh terrain on the full stack can take far longer than a fixed wait), up to a minute.
-            if (current.name() != null && !settled(mc)) {
+            if (current.name() != null && current.settle() && !settled(mc)) {
                 return;
             }
             shoot(current.name());
@@ -218,24 +227,26 @@ final class LensClient {
             for (JsonElement e : tour.getAsJsonArray("stops")) {
                 JsonObject s = e.getAsJsonObject();
                 String stopName = s.get("name").getAsString();
+                List<Phase> phases;
                 if (s.has("phases")) {
-                    List<Phase> phases = new ArrayList<>();
+                    phases = new ArrayList<>();
                     for (JsonElement pe : s.getAsJsonArray("phases")) {
                         JsonObject po = pe.getAsJsonObject();
                         phases.add(new Phase(strings(po.getAsJsonArray("commands")),
                                 po.has("wait_ticks") ? po.get("wait_ticks").getAsInt() : 0));
                     }
-                    stops.add(new Stop(stopName, phases));
                 } else {
-                    stops.add(Stop.of(stopName, strings(s.getAsJsonArray("commands")),
+                    phases = List.of(new Phase(strings(s.getAsJsonArray("commands")),
                             s.has("wait_ticks") ? s.get("wait_ticks").getAsInt() : 0));
                 }
+                stops.add(new Stop(stopName, phases, !s.has("settle") || s.get("settle").getAsBoolean()));
             }
         }
         if (tour.has("survey")) {
             addSurvey(tour.getAsJsonObject("survey"));
         }
-        mc.options.hideGui = true;
+        // "hud": true keeps the HUD and in-world overlays (cues hide with the HUD) in the shots.
+        mc.options.hideGui = !(tour.has("hud") && tour.get("hud").getAsBoolean());
         mc.player.getAbilities().flying = true;
         mc.player.onUpdateAbilities();
         ExileLens.LOGGER.info("Exile Lens: tour {} with {} stops", name, stops.size() - 1);
@@ -305,6 +316,18 @@ final class LensClient {
         if (c.startsWith("@ground ")) {
             String[] a = c.substring("@ground ".length()).trim().split("\\s+");
             toGround(mc, Integer.parseInt(a[0]), Float.parseFloat(a[1]), Float.parseFloat(a[2]));
+            return;
+        }
+        if (c.startsWith("@key ")) {
+            // "@key <mapping>": press a key binding by its name (key.exile_core.ledger), as if its key were hit.
+            String name = c.substring("@key ".length()).trim();
+            for (net.minecraft.client.KeyMapping k : mc.options.keyMappings) {
+                if (k.getName().equals(name)) net.minecraft.client.KeyMapping.click(k.getKey());
+            }
+            return;
+        }
+        if (c.startsWith("@close")) {
+            mc.setScreen(null);
             return;
         }
         if (c.startsWith("@biome ")) {
