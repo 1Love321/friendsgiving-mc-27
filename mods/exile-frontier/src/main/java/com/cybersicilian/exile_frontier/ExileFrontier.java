@@ -4,6 +4,7 @@ import com.cybersicilian.exile_frontier.bestiary.BestiaryCheck;
 import com.cybersicilian.exile_frontier.boss.FoundryKeeperEntity;
 import com.cybersicilian.exile_frontier.boss.TollingBellEntity;
 import com.cybersicilian.exile_frontier.boss.TollingRingEntity;
+import com.cybersicilian.exile_frontier.boss.Resonance;
 import com.cybersicilian.exile_frontier.foundry.CryoWake;
 import com.cybersicilian.exile_frontier.foundry.FoundryClearing;
 import com.cybersicilian.exile_frontier.foundry.FoundrySpawnTable;
@@ -49,6 +50,7 @@ public final class ExileFrontier {
         NeoForge.EVENT_BUS.register(FoundryStone.class);
         NeoForge.EVENT_BUS.register(CryoWake.class);
         NeoForge.EVENT_BUS.register(FoundryClearing.class);
+        NeoForge.EVENT_BUS.register(Resonance.class);
     }
 
     public static ResourceLocation id(String path) {
