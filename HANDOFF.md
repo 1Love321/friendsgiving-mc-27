@@ -65,7 +65,7 @@ Family audit #343 (2026-11-29): runtime checks all declared members from loaded 
 
 Crucible ([#288](https://github.com/cybersicilian/friendsgiving-mc-27/issues/288)): the pinned Neo Tinkers copper fluid has the common tag. `CrucibleGameTest` passes with `-PwithTinkers`; suite failures: two family tests, plus an arrow turret on rerun. Client check remains.
 
-Knapping clarity (2026-11-29, #289): synced hard/soft item tags classify tooltips and the first-stone hint; completed knapped and cast parts queue pickup guidance without advancing pickup leads. The unused Verdigris chert placeholder was removed until an item exists. Tag memberships must stay aligned with stone rows when datapacks change them. Static data checks passed; build and in-game checks are pending.
+Knapping clarity (2026-11-29, #289): synced hard/soft item tags classify tooltips and the first-stone hint; completed knapped and cast parts queue pickup guidance without advancing pickup leads. The unused Verdigris chert placeholder was removed until an item exists. Tag memberships must stay aligned with stone rows when datapacks change them. Static data checks passed; build and in-game checks are pending. Build reached Core compileJava but stalled; see handoff h-e2c5dc for retry and runtime checks.
 
 Weather, disasters and relief (2026-11-29, `main` via `claude/weather` and `claude/weather-relief`; #480, #510, #511): Weather, Storms & Tornadoes drives Core's `world/weather/Sky`; vanilla's per-block rain asks it (#481). Fire, flood and funnels hurt towns, post relief asks, and relief raises regard (#482, Legends `relief/`). Nothing seen in a client. Detail: [docs/weather.md](docs/weather.md).
 
@@ -316,7 +316,6 @@ Leads (quests): issues and detail in [docs/handoff/open-issues.md](docs/handoff/
 - Boot tests: a server dying seconds after Done is Simple Voice Chat failing to bind UDP 24454 (another server holds it); `boot-test.sh` uses `BOOT_VOICE_PORT`. Test after ModernFix's "took N seconds to load", not Done (`pack/BOOT-TEST.md` run 19).
 - Named geography's core is in Exile Wilderness (`geo/`), not `libs/exile-rules`: Wilderness doesn't depend on Core (Lens's runtime lacks it). Commons gets the namer over IMC.
 - Exile Core `storage/StockpileService` sorts with lambdas, not `BlockPos::getY` references: since `BlockPos.getY(long)` came in with another session's work the references are ambiguous and Core would not compile. A Lens run that starts while another session rebuilds a jar it loads crashes with a `ClassNotFoundException` (seen with `Purse`); run it again. Lens shots came out as the pause menu until `pauseOnLostFocus:false` was set in `mods/exile-lens/run/options.txt` (the run folder is local); set it on a fresh checkout.
-- `tools/pack-audit/keeps_state.py` skips any path containing `.claude`, so it reports "All 0 block entities" when run from an agent worktree. Copy `mods/*/src/main/java` and the script out of the worktree to get a real result.
 - Stockpiles: only axis-aligned rectangles form. A pile added by using a block on a block flickers on the client until the server corrects it. The rope a player is holding is lost on restart (#228).
 
 - A new block entity must implement `KeepsState` (listing any contents it spills in `spilledKeys`) or be `@KeepsState.Exempt`; `tools/pack-audit/keeps_state.py` fails otherwise.
