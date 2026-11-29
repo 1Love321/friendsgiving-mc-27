@@ -1,0 +1,19 @@
+{
+  "item.exile_legends.chronicle": "The Chronicle",
+  "item.exile_legends.chronicle.empty": "The pages are blank. Nothing has happened yet that anyone thought to write down.",
+  "item.exile_legends.carving_chisel": "Carving Chisel",
+  "item.exile_legends.carving_chisel.nothing": "Nothing the Chronicle remembers happened near here.",
+  "item.exile_legends.carving_chisel.choose": "Tap the stone first to choose what to carve.",
+  "item.exile_legends.carving_chisel.shown": "[%s of %s] %s (sneak to carve)",
+  "item.exile_legends.carving_chisel.carved": "Carved: %s",
+  "block.exile_legends.memorial_stone": "Memorial Stone",
+  "block.exile_legends.memorial_plaque": "Memorial Plaque",
+  "block.exile_legends.memorial.reads": "The stone reads: \"%s\" Cut by %s.",
+  "block.exile_legends.memorial.blank": "The stone is blank. A carving chisel would give it something to say.",
+  "block.exile_legends.display_case": "Display Case",
+  "block.exile_legends.display_case.holds": "The case holds %s.",
+  "tooltip.exile_legends.story.made": "Made by %s, %s.",
+  "tooltip.exile_legends.story.deed": "Brought down %s, %s.",
+  "tooltip.exile_legends.story.more": "And %s more besides.",
+  "tooltip.exile_legends.story.carried": "Carried by %s."
+}
