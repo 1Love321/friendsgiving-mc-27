@@ -101,13 +101,18 @@ physical station (a Create press, a Tinkers smeltery) is its own station: use it
 5. **Finite early.** No infinite resource before Act 7 except Create's cobblestone generator. Infinite fluids, ore
    generators, mob farms in a box, item duplicators and free power all wait for Act 7 or Hardmode, or are cut.
 6. **No vanilla gear.** All tools, weapons and armor are Tinkers with Apotheosis. Other mods' gear is cut or becomes a
-   Tinkers material or modifier (the gear family owns this for every mod).
+   Tinkers material or modifier. Each family cuts its own mods' gear (recipes and loot) and asks the gear family, in its
+   notes, for any Tinkers material or modifier that should carry the idea on; the gear family owns vanilla's gear,
+   the Tinkers material table and the Apotheosis side. Loot tables you own lose every tool, weapon and armor item.
 7. **Pack materials and units.** Recipes use `#c:` tags (Almost Unified picks the one item), never a specific item from
    another mod. One item per element (ChemLib) and per alloy. Energy in J and W, fluids in mB (`#35`); fuels come from
    the one fuel table.
 8. **No vanilla XP, no emeralds.** XP costs become Resonance; emerald trades become the four coins
    (`exile_commons:copper_coin`, `silver_coin`, `gold_coin`, `platinum_coin`).
-9. **Don't block on balance.** Use sensible defaults, record them, and put real choices in `design-calls`.
+9. **Never leave a hole.** Cut only what has a working replacement in the pack today. If the replacement is ours and
+   not built yet (stations, wiring, stockpiles, the Ledger), the row is `hook` with `replaced_by` and the issue: the
+   thing stays playable until the hook lands, and the ledger says what happens then.
+10. **Don't block on balance.** Use sensible defaults, record them, and put real choices in `design-calls`.
 
 ## How changes are made (mechanisms)
 
