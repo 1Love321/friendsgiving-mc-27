@@ -164,7 +164,7 @@ the pack ships as a packwiz export (`cd pack && packwiz modrinth export`). Serve
 
 - [#228](https://github.com/cybersicilian/friendsgiving-mc-27/issues/228): roped stockpiles. Compile, playtest, the listed gaps and the art requests.
 - [#226](https://github.com/cybersicilian/friendsgiving-mc-27/issues/226): ghost icons for third-party slots.
-- [#339](https://github.com/cybersicilian/friendsgiving-mc-27/issues/339): fauna wave 1 follow-ups (play check, bestiary lines, design rows, gear calls, second wave).
+- [#339](https://github.com/cybersicilian/friendsgiving-mc-27/issues/339): fauna wave 1 follow-ups (play check, design rows, gear calls, second wave).
 - [#362](https://github.com/cybersicilian/friendsgiving-mc-27/issues/362): bestiary pages for the pack's other animals (Bok's butterflies, the Legends rat, vanilla, Quark, Twilight). Reuse the fauna generator's pattern.
 - [#286](https://github.com/cybersicilian/friendsgiving-mc-27/issues/286): clay forming controls: no accidental form change when clay runs out, backward cycling, a whole-form view or layer count.
 - [#287](https://github.com/cybersicilian/friendsgiving-mc-27/issues/287): native copper has no source; the first_copper hint and its melting row are dead.
