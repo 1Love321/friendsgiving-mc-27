@@ -61,6 +61,8 @@ public final class ExileFrontier {
         event.put(FrontierRegistries.TOLLING_RING.get(), TollingRingEntity.createAttributes().build());
         event.put(FrontierRegistries.TOLLING_BELL.get(), TollingBellEntity.createAttributes().build());
         event.put(FrontierRegistries.FOUNDRY_KEEPER.get(), FoundryKeeperEntity.createAttributes().build());
+        event.put(FrontierRegistries.SLAG_REGENT.get(),
+                com.cybersicilian.exile_frontier.boss.SlagRegentEntity.createAttributes().build());
     }
 
     private void commonSetup(FMLCommonSetupEvent event) {

@@ -4,6 +4,9 @@ import com.cybersicilian.exile_frontier.ExileFrontier;
 import com.cybersicilian.exile_frontier.boss.CastCopyProjectile;
 import com.cybersicilian.exile_frontier.boss.CrackedTuningForkItem;
 import com.cybersicilian.exile_frontier.boss.FoundryKeeperEntity;
+import com.cybersicilian.exile_frontier.boss.KindledCrucibleItem;
+import com.cybersicilian.exile_frontier.boss.MoltenGlobProjectile;
+import com.cybersicilian.exile_frontier.boss.SlagRegentEntity;
 import com.cybersicilian.exile_frontier.boss.TollingBellEntity;
 import com.cybersicilian.exile_frontier.boss.TollingRingEntity;
 import com.cybersicilian.exile_frontier.foundry.CryopodBlockEntity;
@@ -53,6 +56,14 @@ public final class FrontierRegistries {
     public static final DeferredHolder<EntityType<?>, EntityType<CastCopyProjectile>> CAST_COPY = ENTITIES.register("cast_copy",
             () -> EntityType.Builder.<CastCopyProjectile>of(CastCopyProjectile::new, MobCategory.MISC)
                     .sized(0.4F, 0.4F).clientTrackingRange(8).updateInterval(10).build(ExileFrontier.MOD_ID + ":cast_copy"));
+
+    // The Slag Regent (rung 5, Nether side) and the molten globs it lobs.
+    public static final DeferredHolder<EntityType<?>, EntityType<SlagRegentEntity>> SLAG_REGENT = ENTITIES.register("slag_regent",
+            () -> EntityType.Builder.<SlagRegentEntity>of(SlagRegentEntity::new, MobCategory.MONSTER)
+                    .sized(1.3F, 3.6F).fireImmune().clientTrackingRange(12).build(ExileFrontier.MOD_ID + ":slag_regent"));
+    public static final DeferredHolder<EntityType<?>, EntityType<MoltenGlobProjectile>> MOLTEN_GLOB = ENTITIES.register("molten_glob",
+            () -> EntityType.Builder.<MoltenGlobProjectile>of(MoltenGlobProjectile::new, MobCategory.MISC)
+                    .sized(0.5F, 0.5F).fireImmune().clientTrackingRange(8).updateInterval(10).build(ExileFrontier.MOD_ID + ":molten_glob"));
 
     // Blocks: the Descent (Foundry floor, down to the Nether) and the Ascent (Nether landing, back up).
     private static BlockBehaviour.Properties gateProperties() {
@@ -153,6 +164,24 @@ public final class FrontierRegistries {
     public static final DeferredItem<Item> SCORCHSTEEL_INGOT = ITEMS.registerSimpleItem("scorchsteel_ingot",
             new Item.Properties().fireResistant());
 
+    // The Slag Regent: its summon item, its boss core and its metal.
+    /** Keeper's Crucible metal rekindled with magma cream. Used near the Nether landing, it calls the Slag Regent. */
+    public static final DeferredItem<Item> KINDLED_CRUCIBLE = ITEMS.registerItem("kindled_crucible",
+            KindledCrucibleItem::new, new Item.Properties().stacksTo(16).rarity(Rarity.UNCOMMON).fireResistant());
+    /**
+     * The Slag Regent's boss core. It opens Cinderite and Create's superheated tier. The gates that read it (the
+     * Exile Tinkers Cinderite material, the Foundry-stone breaker hook of #65, and the Create superheating gate)
+     * come later; for now it is a plain item.
+     */
+    public static final DeferredItem<Item> REGENTS_EMBER = ITEMS.registerSimpleItem("regents_ember",
+            new Item.Properties().rarity(Rarity.RARE).fireResistant());
+    /**
+     * Cinderite: the first Nether-side Tinkers metal, the one that cuts Foundry stone (#65). Exile Tinkers turns it
+     * into a head material and adds it to #exile_frontier:foundry_breakers later; until then it is a plain ingot.
+     */
+    public static final DeferredItem<Item> CINDERITE_INGOT = ITEMS.registerSimpleItem("cinderite_ingot",
+            new Item.Properties().fireResistant());
+
     /** Opens one Cast Lock in the Sunken Foundry. Found in Foundry chests and on its guardians. */
     public static final DeferredItem<Item> CAST_KEY = ITEMS.registerSimpleItem("cast_key",
             new Item.Properties().stacksTo(16).rarity(Rarity.UNCOMMON));
@@ -163,12 +192,18 @@ public final class FrontierRegistries {
     public static final DeferredItem<Item> FOUNDRY_KEEPER_SPAWN_EGG = ITEMS.registerItem("foundry_keeper_spawn_egg",
             p -> new net.neoforged.neoforge.common.DeferredSpawnEggItem(FOUNDRY_KEEPER, 0x2b2b30, 0xd8641e, p),
             new Item.Properties());
+    public static final DeferredItem<Item> SLAG_REGENT_SPAWN_EGG = ITEMS.registerItem("slag_regent_spawn_egg",
+            p -> new net.neoforged.neoforge.common.DeferredSpawnEggItem(SLAG_REGENT, 0x3a2a24, 0xff7a1a, p),
+            new Item.Properties());
     public static final Supplier<CreativeModeTab> TAB = TABS.register("main", () -> CreativeModeTab.builder()
             .title(Component.translatable("itemGroup.exile_frontier"))
             .icon(() -> new ItemStack(TUNED_CORE.get()))
             .displayItems((params, out) -> {
                 List.of(CRACKED_TUNING_FORK, TUNED_CORE, BELLBRONZE_INGOT,
                     BELL_SHARD, KEEPERS_CRUCIBLE, SCORCHSTEEL_INGOT, CAST_KEY, TOLLING_RING_SPAWN_EGG, FOUNDRY_KEEPER_SPAWN_EGG).forEach(i -> out.accept(i.get()));
+                // The Slag Regent's items.
+                List.of(KINDLED_CRUCIBLE, REGENTS_EMBER, CINDERITE_INGOT, SLAG_REGENT_SPAWN_EGG)
+                        .forEach(i -> out.accept(i.get()));
                 FOUNDRY_STONE_ITEMS.forEach(i -> out.accept(i.get()));
             })
             .build());
