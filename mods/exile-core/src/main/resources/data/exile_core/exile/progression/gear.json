@@ -4,7 +4,7 @@
     {
       "id": "apotheosis:ancient_material",
       "act": 10,
-      "change": "keep"
+      "change": "hide"
     },
     {
       "id": "apotheosis:arcane_sands",
@@ -2898,7 +2898,7 @@
     {
       "id": "tconstruct:budding_blood_slime_crystal",
       "act": 4,
-      "change": "keep"
+      "change": "hide"
     },
     {
       "id": "tconstruct:budding_earth_slime_crystal",
@@ -5144,7 +5144,7 @@
     {
       "id": "tconstruct:molten_steeleaf",
       "act": 4,
-      "change": "keep"
+      "change": "hide"
     },
     {
       "id": "tconstruct:molten_steeleaf_bucket",
@@ -6424,7 +6424,7 @@
     {
       "id": "tconstruct:skull",
       "act": 0,
-      "change": "keep"
+      "change": "hide"
     },
     {
       "id": "tconstruct:sky_cake",

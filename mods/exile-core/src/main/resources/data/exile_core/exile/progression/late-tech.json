@@ -5952,7 +5952,7 @@
     {
       "id": "oritech:still_molten_fluxite",
       "act": 7,
-      "change": "keep",
+      "change": "hide",
       "skill": "engineering",
       "level": 46,
       "station": "oritech:refinery_block"
@@ -6072,7 +6072,7 @@
     {
       "id": "oritech:strange_matter",
       "act": 8,
-      "change": "gate",
+      "change": "hide",
       "skill": "engineering",
       "level": 55
     },
