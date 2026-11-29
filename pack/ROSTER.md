@@ -177,6 +177,9 @@ Dependencies pulled in automatically are listed under the mod that needs them. P
 | Handcrafted | `handcrafted` | 4.0.3 | LicenseRef-Terrarium-Licence |  |
 | Macaw's Furniture | `macaws-furniture` | 3.4.1 | LicenseRef-All-Rights-Reserved | ARR; private fork allowed if needed |
 | FramedBlocks | `framedblocks` | 10.6.3 | LGPL-3.0-only |  |
+| Diagonal Fences | `diagonal-fences` | v21.1.1-1.21.1-NeoForge | MPL-2.0 | Decor (Ian, 2026-11-29, #274); fences connect diagonally |
+| Diagonal Walls | `diagonal-walls` | v21.1.2-1.21.1-NeoForge | MPL-2.0 | Decor (Ian, 2026-11-29, #274) |
+| Diagonal Windows | `diagonal-windows` | v21.1.1-1.21.1-NeoForge | MPL-2.0 | Decor (Ian, 2026-11-29, #274); panes and bars connect diagonally |
 
 ## Body, movement, combat, food
 
@@ -190,6 +193,9 @@ Dependencies pulled in automatically are listed under the mod that needs them. P
 | Farmer's Delight | `farmers-delight` | 1.21.1-1.3.4 | MIT | Comfort and Nourishment cut by config |
 | Colorful Hearts | `colorful-hearts` | 10.5.9 | MIT |  |
 | Complicated Bees | `complicated-bees` | 1.21.1-3.6.2 | MIT | Upstream for now; private fork planned (#54) |
+| Carry On | `carry-on` | 2.2.6 | LGPL-3.0-only | Blocks only (entity whitelist empty), Lootr containers forbidden; Construction gates the weight (#298) |
+| Just Mob Heads | `just-mob-heads` | 1.21.1-9.7 | ARR | Random drops off (chance 0); heads drop every 50 kills as hunt trophies that ward towns (#299) |
+| Toni's Immersive Lanterns | `immersive-lanterns` | 1.0.6 | Custom | Lanterns and the Davy lamp worn on the belt. Needs Accessories; the Accessories Compatibility Layer puts Curios items on Accessories' one screen. Loads on the server; client check open (#274) |
 
 ## Dimensions and portals
 
@@ -218,6 +224,8 @@ Dependencies pulled in automatically are listed under the mod that needs them. P
 | FerriteCore | `ferrite-core` | 7.0.3-neoforge | MIT |  |
 | Lithium | `lithium` | mc1.21.1-0.15.4-neoforge | LGPL-3.0-only |  |
 | spark | `spark` | 1.10.124-neoforge | GPL-3.0-only |  |
+| Dynamic FPS | `dynamic-fps` | 3.11.4 | MIT | Client only; less load in the background (Ian, 2026-11-29) |
+| Controlling | `controlling` | 19.0.7 | MIT | Client only; search for key bindings (Ian, 2026-11-29) |
 | Distant Horizons | `distanthorizons` | 3.3.3-1.21.1 | LGPL-3.0-only | Optional, client. Side set to client: on the server it crashed world creation through its Chunky hook (BOOT-TEST.md) |
 
 ## Libraries and dependencies
@@ -243,6 +251,14 @@ Dependencies pulled in automatically are listed under the mod that needs them. P
 | Patchouli | `patchouli` | 1.21.1-93-neoforge | CC-BY-NC-SA-3.0 | apotheosis; Pulled in by Apotheosis. Its book is a screen; keep hidden per no-menus (#38) |
 | Petrolpark's Library | `petrolpark` | 1.21.1-1.5.14 (beta) | LicenseRef-All-Rights-Reserved | petrols-parts (needs >= 1.5.13) |
 | Placebo | `placebo` | 1.21.1-9.9.4 | MIT | apothic-attributes, apothic-enchanting, apothic-spawners |
+| Puzzles Lib | `puzzles-lib` | v21.1.66 | MPL-2.0 | diagonal-fences, diagonal-walls, diagonal-windows |
+| Collective | `collective` | 8.88 | ARR | just-mob-heads |
+| Accessories | `accessories` | 1.1.0-beta.54 | MIT | immersive-lanterns |
+| Accessories Compatibility Layer | `accessories-compat-layer` | 0.1.13 | MIT | Runs Curios items on Accessories so there is one slot screen (one-mod rule). Known gaps upstream: Curios active states and `ICurioSlotExtension` |
+| oωo (owo-lib) | `owo-lib` | 0.12.15.6-beta.1 | MIT | accessories (Modrinth does not list it; boot run 15 found it) |
+| TxniLib | `txnilib` | 1.0.24 | ? | immersive-lanterns |
+| Sodium Dynamic Lights | `sodium-dynamic-lights` | 1.0.10 | ? | immersive-lanterns; client only |
+| Searchables | `searchables` | 1.0.2 | MIT | controlling; client only |
 | playerAnimator | `playeranimator` | 2.0.4+1.21.1-forge (beta) | MIT | better-combat |
 | Resourceful Lib | `resourceful-lib` | 3.0.12 | MIT | handcrafted |
 | Ritchie's Projectile Library | `rpl` | 2.1.2 | MIT | create-big-cannons |
