@@ -3,19 +3,26 @@ package com.cybersicilian.exile_command.gametest;
 import com.cybersicilian.exile_command.CommandConfig;
 import com.cybersicilian.exile_command.CommandRegistries;
 import com.cybersicilian.exile_command.ExileCommand;
+import com.cybersicilian.exile_command.order.Order;
+import com.cybersicilian.exile_command.order.OrderGoal;
 import com.cybersicilian.exile_command.order.OrderKind;
 import com.cybersicilian.exile_command.order.Orders;
 import com.cybersicilian.exile_command.post.PostRules;
 import com.cybersicilian.exile_command.post.Sessions;
 import net.minecraft.nbt.CompoundTag;
+import net.minecraft.tags.DamageTypeTags;
 import java.util.List;
 import net.minecraft.core.BlockPos;
 import net.minecraft.gametest.framework.GameTest;
 import net.minecraft.gametest.framework.GameTestHelper;
 import net.minecraft.world.entity.EntityType;
+import net.minecraft.world.entity.EquipmentSlot;
 import net.minecraft.world.entity.animal.IronGolem;
 import net.minecraft.world.entity.monster.Husk;
+import net.minecraft.world.entity.monster.Skeleton;
 import net.minecraft.world.entity.player.Player;
+import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.item.Items;
 import net.minecraft.world.level.GameType;
 import net.minecraft.world.level.block.Blocks;
 import net.neoforged.neoforge.gametest.GameTestHolder;
@@ -105,6 +112,27 @@ public final class CommandGameTest {
             return;
         }
         h.succeedWhen(() -> h.assertTrue(husk.getLastHurtByMob() == golem || husk.isDeadOrDying(), "the husk wasn't hit"));
+    }
+
+    /**
+     * A ranged unit under an attack order shoots (#467): the order goal holds MOVE and LOOK, which blocks the mob's
+     * own bow goal, so the order must loose the arrows itself. A skeleton stands in for any ranged commandable mob,
+     * given the order goal by hand since the tag lists none; its helmet keeps the sun off.
+     */
+    @GameTest(template = "field", timeoutTicks = 200)
+    public static void rangedUnitsShootUnderOrders(GameTestHelper h) {
+        floor(h);
+        Skeleton archer = h.spawn(EntityType.SKELETON, new BlockPos(2, 1, 6));
+        archer.setItemSlot(EquipmentSlot.HEAD, new ItemStack(Items.LEATHER_HELMET));
+        archer.setItemSlot(EquipmentSlot.MAINHAND, new ItemStack(Items.BOW));
+        archer.goalSelector.addGoal(0, new OrderGoal(archer));
+        Husk husk = h.spawnWithNoFreeWill(EntityType.HUSK, new BlockPos(9, 1, 6));
+        archer.setData(CommandRegistries.ORDER, Order.attack(archer.blockPosition(), husk.getUUID()));
+        // Shot, not struck: before #467 a skeleton (it has ATTACK_DAMAGE) walked up and punched.
+        h.succeedWhen(() -> {
+            var hit = husk.getLastDamageSource();
+            h.assertTrue(hit != null && hit.is(DamageTypeTags.IS_PROJECTILE) && hit.getEntity() == archer, "the husk wasn't shot");
+        });
     }
 
     /** Orders live on the unit: they outlast the commander leaving the post, and a save and reload. */

@@ -7,14 +7,18 @@ import com.cybersicilian.exile_command.net.UnitState;
 import com.cybersicilian.exile_command.order.Sight;
 import com.mojang.blaze3d.platform.InputConstants;
 import java.util.ArrayList;
+import java.util.HashMap;
 import java.util.LinkedHashSet;
 import java.util.List;
+import java.util.Map;
 import java.util.Set;
+import java.util.WeakHashMap;
 import javax.annotation.Nullable;
 import net.minecraft.Util;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.GuiGraphics;
 import net.minecraft.client.gui.screens.Screen;
+import net.minecraft.client.multiplayer.ClientLevel;
 import net.minecraft.core.BlockPos;
 import net.minecraft.network.chat.Component;
 import net.minecraft.util.FormattedCharSequence;
@@ -41,7 +45,12 @@ public final class TacticalScreen extends Screen {
     final int range;
     final List<PathfinderMob> inSight = new ArrayList<>();
     final Set<Integer> selected = new LinkedHashSet<>();
-    final ControlGroups groups = new ControlGroups();
+    /**
+     * Control groups outlive the view (#467): kept per post for as long as the client stays in one level, the span
+     * the entity ids they hold are good for. A new level (logging out, changing dimension) starts afresh.
+     */
+    private static final Map<ClientLevel, Map<BlockPos, ControlGroups>> KEPT = new WeakHashMap<>();
+    final ControlGroups groups;
     final TacticalInput input = new TacticalInput(this);
     final RosterPanel roster = new RosterPanel(this);
     private boolean fromServer;
@@ -59,6 +68,9 @@ public final class TacticalScreen extends Screen {
         super(Component.translatable("screen.exile_command.tactical"));
         this.post = post;
         this.range = range;
+        ClientLevel level = Minecraft.getInstance().level;
+        this.groups = level == null ? new ControlGroups()
+                : KEPT.computeIfAbsent(level, l -> new HashMap<>()).computeIfAbsent(post.immutable(), p -> new ControlGroups());
     }
 
     public static void open(BlockPos post, int range) {
