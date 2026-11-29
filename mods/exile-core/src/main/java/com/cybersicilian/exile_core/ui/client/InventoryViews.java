@@ -11,20 +11,26 @@ import net.minecraft.client.gui.screens.inventory.InventoryScreen;
  * Which screens are the player's own inventory: vanilla's, and any screen that stands in for it (Exile's inventory, a
  * worn backpack's). What belongs on the inventory (the Ledger's ribbon, the nearby-storage sheet, the hand grid's
  * inlay) asks here, so it follows whichever view is open. A view may keep a strip right of its panel for its own
- * controls ({@link #right}), so what pins beside it starts past that.
+ * controls ({@link #right}), so what pins beside it starts past that, and says how far left of an accessory slot its
+ * frame starts ({@link #accessoryFrame}), so what rides beside a slot (its show/hide eye) sits just outside.
  */
 public final class InventoryViews {
-    private record View(Predicate<Screen> test, int rightInset) {}
+    private record View(Predicate<Screen> test, int rightInset, int accessoryFrame) {}
 
-    private static final List<View> VIEWS = new CopyOnWriteArrayList<>(List.of(new View(s -> s instanceof InventoryScreen, 0)));
+    private static final List<View> VIEWS = new CopyOnWriteArrayList<>(List.of(new View(s -> s instanceof InventoryScreen, 0, 0)));
 
     private InventoryViews() {}
 
     /** Adds a screen that stands in for the inventory. Client side; call it during client setup. */
-    public static void register(Predicate<Screen> view) { register(view, 0); }
+    public static void register(Predicate<Screen> view) { register(view, 0, 0); }
 
-    /** The same, with {@code rightInset} pixels right of the panel taken by the view's own controls. */
-    public static void register(Predicate<Screen> view, int rightInset) { VIEWS.add(new View(view, rightInset)); }
+    /**
+     * The same, with {@code rightInset} pixels right of the panel taken by the view's own controls, and its accessory
+     * slots' frame starting {@code accessoryFrame} pixels left of each slot.
+     */
+    public static void register(Predicate<Screen> view, int rightInset, int accessoryFrame) {
+        VIEWS.add(new View(view, rightInset, accessoryFrame));
+    }
 
     /** The screen as an inventory view, or null when it isn't one. */
     public static AbstractContainerScreen<?> of(Screen screen) {
@@ -35,6 +41,12 @@ public final class InventoryViews {
     public static int right(AbstractContainerScreen<?> s) {
         View v = view(s);
         return s.getGuiLeft() + s.getXSize() + (v == null ? 0 : v.rightInset());
+    }
+
+    /** How far left of an accessory slot the view's frame around it starts. */
+    public static int accessoryFrame(AbstractContainerScreen<?> s) {
+        View v = view(s);
+        return v == null ? 0 : v.accessoryFrame();
     }
 
     private static View view(Screen screen) {

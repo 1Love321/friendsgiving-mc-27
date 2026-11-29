@@ -23,21 +23,32 @@ import net.p3pp3rf1y.sophisticatedbackpacks.client.gui.BackpackScreen;
 import net.p3pp3rf1y.sophisticatedcore.client.gui.utils.GuiHelper;
 
 /**
- * The inventory when a Sophisticated backpack is worn ({@link PackInventoryMenu}): the backpack's own screen, its
- * storage on top (scrolled when large), its upgrade column, tabs, sort and search as they are, with a band between the
- * storage and your rows for the body: armour, the player and your own 3x3 grid, laid out as in Exile's inventory. The
- * accessory column stands left of the upgrade column. What you don't have yet is blocked out ({@link BlockedSlot}) and
- * says how it opens when you point at it, as in Exile's own inventory, and the inventory's controls are the same
- * ({@link InventoryControls}: sort right of your rows, below the settings tabs; empty the grid; the work on the result).
+ * The inventory when a Sophisticated backpack is worn ({@link PackInventoryMenu}): the backpack's own screen, with the
+ * body laid out as in Exile's inventory and everything else in Sophisticated's places.
  *
- * <p>Sophisticated works out how many storage rows fit from the window's height; {@code StorageScreenBandMixin} takes
- * the band off that height first, so the screen still fits.
+ * <ul>
+ *   <li>Top: the backpack's storage, its title line (sort, search) and its settings tabs, as Sophisticated has them.
+ *   <li>A band under a brass rule: armour, the player, your own 3x3 grid, its arrow and result, the offhand. It is
+ *       centred over your rows, so a wide (12-column) backpack keeps it in line.
+ *   <li>Your rows and the hotbar. The sort control stands where Sophisticated writes "Inventory", at the head of the
+ *       rows it sorts; Sophisticated's transfer buttons stay at the line's right end.
+ *   <li>Left: one rail. Sophisticated's upgrade column, then the accessory column in the same frame directly under it
+ *       (another column further left when the panel is too short), each accessory's eye just outside the frame.
+ * </ul>
+ *
+ * <p>What you don't have yet is blocked out ({@link BlockedSlot}) and says how it opens when you point at it.
+ * Sophisticated works out how many storage rows fit from the window's height; {@code StorageScreenBandMixin} takes the
+ * band off that height first, so the screen still fits.
  */
 public final class PackInventoryScreen extends BackpackScreen {
-    /** The band's height: four armour rows and a little room. */
-    public static final int BAND = 80;
-    /** How far left of Exile's column place the column sits here, clear of Sophisticated's upgrade column. */
-    private static final int COLUMN_SHIFT = -26;
+    /** The band's height: the rule, four armour rows and a little room. */
+    public static final int BAND = 86;
+    /** How far left of a rail slot its frame starts (Sophisticated's upgrade column: frame at -21, slots at -15). */
+    public static final int RAIL_FRAME = 6;
+    /** Sophisticated's upgrade frame: its left edge and width, and its slots' x. */
+    private static final int RAIL_LEFT = -21, RAIL_W = 26, RAIL_SLOT_X = RAIL_LEFT + RAIL_FRAME;
+    /** One rail column to the next: a frame and the eyes left of it. */
+    private static final int RAIL_STEP = RAIL_W + KitButton.SMALL + 2;
     private static final ResourceLocation ARROW = ResourceLocation.withDefaultNamespace("textures/gui/container/inventory.png");
 
     public PackInventoryScreen(PackInventoryMenu menu, Inventory inv, Component title) {
@@ -48,9 +59,9 @@ public final class PackInventoryScreen extends BackpackScreen {
     @Override
     protected void init() {
         super.init();
-        addRenderableWidget(InventoryControls.sort(leftPos + imageWidth + 2, topPos + imageHeight - 83));
+        addRenderableWidget(InventoryControls.sort(leftPos + inventoryLabelX, topPos + inventoryLabelY - 2));
         PackInventoryMenu m = pack();
-        addRenderableWidget(InventoryControls.clearGrid(leftPos + CRAFT_X + HandGrid.SIZE * SLOT - KitButton.SIZE - 1,
+        addRenderableWidget(InventoryControls.clearGrid(leftPos + bandX() + CRAFT_X + HandGrid.SIZE * SLOT - KitButton.SIZE - 1,
                 topPos + bandY() + HandGrid.SIZE * SLOT + 1, m, m));
     }
 
@@ -62,27 +73,41 @@ public final class PackInventoryScreen extends BackpackScreen {
         return rows * SLOT + BAND;
     }
 
-    /** The first armour slot's y: just under the storage rows (which end 96 + BAND above the bottom). */
-    private int bandY() {
-        return imageHeight - 96 - BAND + 5;
-    }
+    /** The band's left edge: Exile's layout is 176 wide, centred over your rows like Sophisticated centres them. */
+    private int bandX() { return inventoryLabelX - 8; }
 
-    private static int columnPlaceX(int n) { return columnX(n) + COLUMN_SHIFT; }
+    /** The first armour slot's y: under the storage rows and the rule (the rows end 96 + BAND above the bottom). */
+    private int bandY() { return imageHeight - 96 - BAND + 9; }
+
+    /** The top of the accessory frame, against the bottom of Sophisticated's upgrade frame. */
+    private int railTop() { return getUpgradeHeight() - 1; }
+
+    /** Accessory places a rail column holds: as many as the panel's height allows, at most Exile's column. */
+    private int perColumn() { return Math.max(1, Math.min(COLUMN_SLOTS, (imageHeight - railTop() - 12) / SLOT)); }
+
+    /** A rail frame's height above its 6 px foot, holding {@code shown} places (as Sophisticated's upgrade frame). */
+    private static int railBody(int shown) { return 4 + shown * SLOT; }
+
+    private int railColumns() { return (pack().column().size() + perColumn() - 1) / perColumn(); }
+
+    private int railX(int n) { return RAIL_SLOT_X - (n / perColumn()) * RAIL_STEP; }
+
+    private int railY(int n) { return railTop() + 6 + (n % perColumn()) * SLOT; }
 
     @Override
     protected void updateExtraSlotsPositions() {
         PackInventoryMenu m = pack();
         List<Slot> body = m.getExtraSlots();
-        int y = bandY();
-        place(body.get(0), RESULT_X, y + SLOT);
+        int x = bandX(), y = bandY();
+        place(body.get(0), x + RESULT_X, y + SLOT);
         for (int i = 0; i < HandGrid.SIZE * HandGrid.SIZE; i++) {
-            place(body.get(PackInventoryMenu.CELLS + i), CRAFT_X + (i % HandGrid.SIZE) * SLOT, y + (i / HandGrid.SIZE) * SLOT);
+            place(body.get(PackInventoryMenu.CELLS + i), x + CRAFT_X + (i % HandGrid.SIZE) * SLOT, y + (i / HandGrid.SIZE) * SLOT);
         }
-        for (int k = 0; k < BodySlots.ARMOUR_SLOTS; k++) place(body.get(PackInventoryMenu.ARMOUR + k), ARMOR_X, y + k * SLOT);
-        place(body.get(PackInventoryMenu.OFFHAND), OFFHAND_X, y + 3 * SLOT);
+        for (int k = 0; k < BodySlots.ARMOUR_SLOTS; k++) place(body.get(PackInventoryMenu.ARMOUR + k), x + ARMOR_X, y + k * SLOT);
+        place(body.get(PackInventoryMenu.OFFHAND), x + OFFHAND_X, y + 3 * SLOT);
         for (int k = 0; k < m.accessories(); k++) {
             int n = m.placeOf(k);
-            place(body.get(PackInventoryMenu.ACCESSORIES + k), columnPlaceX(n), columnY(n));
+            place(body.get(PackInventoryMenu.ACCESSORIES + k), railX(n), railY(n));
         }
     }
 
@@ -94,24 +119,39 @@ public final class PackInventoryScreen extends BackpackScreen {
     @Override
     protected void renderBg(GuiGraphics g, float partial, int mouseX, int mouseY) {
         super.renderBg(g, partial, mouseX, mouseY);
-        int x = leftPos, y = topPos, band = bandY();
+        int x = leftPos, y = topPos, bx = x + bandX(), band = y + bandY();
         List<AccessorySlots.Place> column = pack().column();
-        if (!column.isEmpty()) {
-            int shown = Math.min(COLUMN_SLOTS, column.size()), cols = (column.size() + COLUMN_SLOTS - 1) / COLUMN_SLOTS;
-            int left = x + columnPlaceX((cols - 1) * COLUMN_SLOTS) - 5;
-            GuiHelper.renderControlBackground(g, left, y + COLUMN_Y - 5, x + columnPlaceX(0) + 22 - left, shown * SLOT + 8);
-            for (int n = 0; n < column.size(); n++) GuiHelper.renderSlotsBackground(g, x + columnPlaceX(n) - 1, y + columnY(n) - 1, 1, 1);
+        for (int c = 0; c < railColumns(); c++) {   // Sophisticated's upgrade frame, drawn again under it for the accessories
+            int fx = x + RAIL_LEFT - c * RAIL_STEP, fy = y + railTop();
+            int body = railBody(Math.min(perColumn(), column.size() - c * perColumn()));
+            g.blit(GuiHelper.GUI_CONTROLS, fx, fy, 0, 0, RAIL_W, 4, 256, 256);
+            g.blit(GuiHelper.GUI_CONTROLS, fx, fy + 4, 0, 4, RAIL_W - 1, body - 4, 256, 256);
+            g.blit(GuiHelper.GUI_CONTROLS, fx, fy + body, 0, 198, RAIL_W - 1, 6, 256, 256);
         }
-        GuiHelper.renderSlotsBackground(g, x + ARMOR_X - 1, y + band - 1, 1, BodySlots.ARMOUR_SLOTS);
-        GuiHelper.renderSlotsBackground(g, x + CRAFT_X - 1, y + band - 1, HandGrid.SIZE, HandGrid.SIZE);
-        GuiHelper.renderSlotsBackground(g, x + RESULT_X - 1, y + band + SLOT - 1, 1, 1);
-        GuiHelper.renderSlotsBackground(g, x + OFFHAND_X - 1, y + band + 3 * SLOT - 1, 1, 1);
-        g.blit(ARROW, x + CRAFT_X + HandGrid.SIZE * SLOT + 1, y + band + SLOT + 2, 135, 29, 16, 13);
-        g.fill(x + 26, y + band - 1, x + 75, y + band + 4 * SLOT - 1, Bezel.OUTLINE);   // the kit's backdrop
-        InventoryScreen.renderEntityInInventoryFollowsMouse(g, x + 26, y + band - 1, x + 75, y + band + 4 * SLOT - 1, 30,
+        g.fill(x + 7, band - 5, x + imageWidth - 7, band - 4, Bezel.BRASS_DARK);   // the rule: an engraved line
+        g.fill(x + 7, band - 4, x + imageWidth - 7, band - 3, Bezel.BRASS_HI);
+        GuiHelper.renderSlotsBackground(g, bx + ARMOR_X - 1, band - 1, 1, BodySlots.ARMOUR_SLOTS);
+        GuiHelper.renderSlotsBackground(g, bx + CRAFT_X - 1, band - 1, HandGrid.SIZE, HandGrid.SIZE);
+        GuiHelper.renderSlotsBackground(g, bx + RESULT_X - 1, band + SLOT - 1, 1, 1);
+        GuiHelper.renderSlotsBackground(g, bx + OFFHAND_X - 1, band + 3 * SLOT - 1, 1, 1);
+        g.blit(ARROW, bx + CRAFT_X + HandGrid.SIZE * SLOT + 1, band + SLOT + 2, 135, 29, 16, 13);
+        g.fill(bx + 26, band - 1, bx + 75, band + 4 * SLOT - 1, Bezel.OUTLINE);   // the kit's backdrop
+        InventoryScreen.renderEntityInInventoryFollowsMouse(g, bx + 26, band - 1, bx + 75, band + 4 * SLOT - 1, 30,
                 0.0625F, mouseX, mouseY, minecraft.player);
-        blocked((bx, by, why) -> BlockedSlot.draw(g, x + bx, y + by));
-        InventoryControls.workArrow(g, x + CRAFT_X + HandGrid.SIZE * SLOT + 1, y + band + SLOT + 2, pack());
+        blocked((px, py, why) -> BlockedSlot.draw(g, x + px, y + py));
+        InventoryControls.workArrow(g, bx + CRAFT_X + HandGrid.SIZE * SLOT + 1, band + SLOT + 2, pack());
+    }
+
+    /** Sophisticated's labels, less "Inventory": the sort control stands there. */
+    @Override
+    protected void renderLabels(GuiGraphics g, int mouseX, int mouseY) {
+        int labelY = inventoryLabelY;
+        inventoryLabelY = -10_000;
+        try {
+            super.renderLabels(g, mouseX, mouseY);
+        } finally {
+            inventoryLabelY = labelY;
+        }
     }
 
     @Override
@@ -143,7 +183,7 @@ public final class PackInventoryScreen extends BackpackScreen {
         }
         List<AccessorySlots.Place> column = m.column();
         for (int n = 0; n < column.size(); n++) {
-            if (!column.get(n).open()) each.at(columnPlaceX(n), columnY(n), "exile_core.inventory.accessory_closed");
+            if (!column.get(n).open()) each.at(railX(n), railY(n), "exile_core.inventory.accessory_closed");
         }
     }
 
@@ -168,12 +208,12 @@ public final class PackInventoryScreen extends BackpackScreen {
         return found[0] == null ? null : Component.translatable(found[0]);
     }
 
+    /** The accessory rail counts as inside the screen. */
     @Override
     protected boolean hasClickedOutside(double mouseX, double mouseY, int left, int top, int button) {
-        List<AccessorySlots.Place> column = pack().column();
-        int cols = (column.size() + COLUMN_SLOTS - 1) / COLUMN_SLOTS;
-        boolean inColumn = cols > 0 && mouseX >= left + columnPlaceX((cols - 1) * COLUMN_SLOTS) - 5 && mouseX < left
-                && mouseY >= top && mouseY < top + COLUMN_Y + Math.min(COLUMN_SLOTS, column.size()) * SLOT + 4;
-        return !inColumn && super.hasClickedOutside(mouseX, mouseY, left, top, button);
+        int cols = railColumns();
+        boolean inRail = cols > 0 && mouseX >= left + RAIL_LEFT - (cols - 1) * RAIL_STEP && mouseX < left
+                && mouseY >= top + railTop() && mouseY < top + railTop() + railBody(Math.min(perColumn(), pack().column().size())) + 6;
+        return !inRail && super.hasClickedOutside(mouseX, mouseY, left, top, button);
     }
 }

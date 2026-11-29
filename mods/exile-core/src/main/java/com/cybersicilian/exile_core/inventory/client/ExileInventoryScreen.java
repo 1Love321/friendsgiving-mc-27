@@ -31,7 +31,9 @@ public final class ExileInventoryScreen extends AbstractContainerScreen<ExileInv
     private static final ResourceLocation TEXTURE =
             ResourceLocation.fromNamespaceAndPath(ExileCore.MODID, "textures/gui/container/inventory.png");
     /** The column's pieces in the texture, right of the panel: its top, one slot's band, its bottom. */
-    private static final int COLUMN_U = 176, COLUMN_W = 32, CAP = 7, COLUMN_INSET = 8;
+    private static final int COLUMN_U = 176, COLUMN_W = 32, CAP = 7;
+    /** How far left of an accessory slot the column's frame starts. */
+    public static final int COLUMN_INSET = 8;
     /** The arrow between your grid and its result, in the texture (kit_textures.py pastes it there). */
     private static final int ARROW_X = 134, ARROW_Y = 28;
 

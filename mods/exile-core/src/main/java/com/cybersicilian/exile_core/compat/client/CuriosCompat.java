@@ -22,9 +22,6 @@ import top.theillusivec4.curios.common.network.client.CPacketToggleRender;
  * Curios.
  */
 public final class CuriosCompat {
-    /** How far left of its slot an accessory's eye sits: clear of the column's frame (8 px on Exile's, 5 on a pack's). */
-    private static final int EYE_LEFT = KitButton.SMALL + 9;
-
     private CuriosCompat() {}
 
     public static void init() {
@@ -37,9 +34,10 @@ public final class CuriosCompat {
     private static void renderToggles(ScreenEvent.Init.Post e) {
         AbstractContainerScreen<?> s = InventoryViews.of(e.getScreen());
         if (s == null) return;
+        int eyeLeft = InventoryViews.accessoryFrame(s) + KitButton.SMALL + 1;   // just outside the slot's frame
         for (Slot slot : s.getMenu().slots) {
             if (!(slot instanceof CurioSlot curio) || !curio.canToggleRender()) continue;
-            e.addListener(new KitButton(s.getGuiLeft() + slot.x - EYE_LEFT, s.getGuiTop() + slot.y + 4, KitButton.SMALL,
+            e.addListener(new KitButton(s.getGuiLeft() + slot.x - eyeLeft, s.getGuiTop() + slot.y + 4, KitButton.SMALL,
                     () -> curio.getRenderStatus() ? HudGlyph.EYE : HudGlyph.EYE_SHUT,
                     Component.translatable("exile_core.inventory.accessory_shown"),
                     () -> PacketDistributor.sendToServer(new CPacketToggleRender(curio.getIdentifier(), curio.getSlotIndex()))));

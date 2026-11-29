@@ -14,11 +14,11 @@ import net.p3pp3rf1y.sophisticatedbackpacks.common.gui.BackpackContainer;
 public final class PackClient {
     private PackClient() {}
 
-    /** Right of the panel: Sophisticated's settings tabs, then the inventory's sort control. */
+    /** Right of the panel: Sophisticated's settings tabs. */
     private static final int RIGHT_INSET = 24;
 
     public static void init(IEventBus modBus) {
-        InventoryViews.register(s -> s instanceof PackInventoryScreen, RIGHT_INSET);
+        InventoryViews.register(s -> s instanceof PackInventoryScreen, RIGHT_INSET, PackInventoryScreen.RAIL_FRAME);
         modBus.addListener((RegisterMenuScreensEvent e) -> e.<BackpackContainer, PackInventoryScreen>register(PackHosting.MENU.get(),
                 (menu, inv, title) -> new PackInventoryScreen((PackInventoryMenu) menu, inv, title)));
     }
