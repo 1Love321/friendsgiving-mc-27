@@ -31,6 +31,7 @@ public final class ExileClient {
             if (e.getName().equals(VanillaGuiLayers.EXPERIENCE_BAR) || e.getName().equals(VanillaGuiLayers.EXPERIENCE_LEVEL))
                 e.setCanceled(true);
         });
+        com.cybersicilian.exile_core.cue.client.CueRenderer.init();
     }
 
     static void applyFirstLaunchDefaults() {
