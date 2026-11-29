@@ -57,6 +57,8 @@ Prior work and decisions also sit in Ian's Engineering Journal (Composite), jour
 
 ## Current state
 
+Family audit #343 (2026-11-29): the audit skips item namespaces for unloaded mods and has a regression GameTest for a missing item in a loaded mod. Server verification remains open: the sandbox denied writes to the existing Gradle home, and a fresh temporary Gradle home stalled resolving the build. Run `cd mods/exile-core && ../../gradlew runGameTestServer` with a writable populated Gradle home; confirm all tests pass before closing #343.
+
 Weather, disasters and relief (2026-11-29, `main` via `claude/weather` and `claude/weather-relief`; #480, #510, #511): Weather, Storms & Tornadoes drives Core's `world/weather/Sky`; vanilla's per-block rain asks it (#481). Fire, flood and funnels hurt towns, post relief asks, and relief raises regard (#482, Legends `relief/`). Nothing seen in a client. Detail: [docs/weather.md](docs/weather.md).
 
 Inflation, counterfeiting, Coin Cannon (2026-11-29, Commons + Core `Purse.refuse`, uncommitted; tests 52/52, not seen in a client; #504-#507): see the design bible's economy section.

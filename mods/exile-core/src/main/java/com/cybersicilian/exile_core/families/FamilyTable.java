@@ -13,6 +13,7 @@ import net.minecraft.server.packs.resources.ResourceManager;
 import net.minecraft.server.packs.resources.SimpleJsonResourceReloadListener;
 import net.minecraft.tags.TagKey;
 import net.minecraft.util.profiling.ProfilerFiller;
+import net.neoforged.fml.ModList;
 
 /** Checks declared members against the actual loaded item registry and its resolved tags. */
 public final class FamilyTable extends SimpleJsonResourceReloadListener {
@@ -58,8 +59,9 @@ public final class FamilyTable extends SimpleJsonResourceReloadListener {
         });
     }
 
-    private void checkMember(List<String> gaps, String prefix, JsonObject member) {
+    void checkMember(List<String> gaps, String prefix, JsonObject member) {
         ResourceLocation id = ResourceLocation.parse(member.get("item").getAsString());
+        if (!ModList.get().isLoaded(id.getNamespace())) return;
         if (!BuiltInRegistries.ITEM.containsKey(id)) {
             gaps.add(prefix + ": missing item " + id);
             return;
