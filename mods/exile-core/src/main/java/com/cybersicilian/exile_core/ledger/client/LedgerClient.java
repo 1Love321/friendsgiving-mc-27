@@ -76,6 +76,7 @@ public final class LedgerClient {
         };
         Ledger.onGain = LedgerClient::gain;
         Ledger.onNoted = LedgerClient::noted;
+        Ledger.onLed = LedgerClient::led;
         Ledger.onHud = h -> {
             boolean more = h.perkFree() > hud.perkFree() || h.picksFree() > hud.picksFree() || h.featsFree() > hud.featsFree();
             if (more && h.waiting()) remindUntil = System.currentTimeMillis() + REMIND_MS;
@@ -151,11 +152,26 @@ public final class LedgerClient {
 
     static void noted() {
         noteUntil = System.currentTimeMillis() + NOTE_MS;
+        sealed = false;
         notesUnread = true;
     }
 
     /** Called when the Ledger shows its Notes page. */
     static void notesRead() { notesUnread = false; }
+
+    /** The Leads changed and the Leads page has not been opened since. */
+    static boolean leadsUnread;
+    /** The last change closed a lead: the quill mark's slip carries a red seal. */
+    static boolean sealed;
+
+    static void led(Ledger.Led l) {
+        noteUntil = System.currentTimeMillis() + NOTE_MS;
+        leadsUnread = true;
+        sealed = !l.small();
+    }
+
+    /** Called when the Ledger shows its Leads page. */
+    static void leadsRead() { leadsUnread = false; }
 
     /**
      * The HUD, with no words or numbers (one-mod rule: feedback is diegetic): each skill being trained shows as its
@@ -203,6 +219,7 @@ public final class LedgerClient {
             g.fill(qx + 1, qy + 5, qx + 7, qy + 6, a | 0x8C785A);
             g.fill(qx + 1, qy + 7, qx + 5, qy + 8, a | 0x8C785A);
             for (int i = 0; i < 5; i++) g.fill(qx + 6 + i, qy + 4 - i, qx + 7 + i, qy + 5 - i, a | 0xF4E8C8);   // the quill
+            if (sealed) g.fill(qx + 1, qy + 8, qx + 4, qy + 11, a | 0x8A2A1A);   // a lead closed: a dab of red wax
         }
     }
 
@@ -230,7 +247,7 @@ public final class LedgerClient {
         g.fill(x, y - (hover ? 2 : 0), x + RIBBON_W, y + RIBBON_H, hover ? 0xFF9A3428 : 0xFF8A2A22);
         g.fill(x + 3, y + 3 - (hover ? 2 : 0), x + RIBBON_W - 3, y + 11, 0xFFEADCB8);   // a tiny open book
         g.fill(x + RIBBON_W / 2, y + 3 - (hover ? 2 : 0), x + RIBBON_W / 2 + 1, y + 11, 0xFFB8913E);
-        if (notesUnread) {   // a new note: a pale quill dot at the ribbon's foot
+        if (notesUnread || leadsUnread) {   // a new note or lead: a pale quill dot at the ribbon's foot
             g.fill(x + 1, y + RIBBON_H - 5, x + 5, y + RIBBON_H - 1, 0xFF8C785A);
             g.fill(x + 2, y + RIBBON_H - 4, x + 4, y + RIBBON_H - 2, 0xFFF4E8C8);
         }

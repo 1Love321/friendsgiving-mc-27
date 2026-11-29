@@ -57,7 +57,7 @@ public final class Ledger {
     }
 
     /** The choices the book can make. */
-    public enum Action { PERK, ATTRIBUTE, FEAT, BACKGROUND, LEGENDARY, FLAW }
+    public enum Action { PERK, ATTRIBUTE, FEAT, BACKGROUND, LEGENDARY, FLAW, PIN }
 
     /** Client to server: a choice made in the book. */
     public record Act(Action action, String arg) implements CustomPacketPayload {
@@ -142,11 +142,25 @@ public final class Ledger {
         public Type<? extends CustomPacketPayload> type() { return TYPE; }
     }
 
+    /**
+     * Server to client: the Leads changed (a lead written in or a step ticked: {@code small}; a lead or chapter
+     * closed: not). The HUD shows the quill mark and the Leads ribbon keeps a dot until read.
+     */
+    public record Led(boolean small) implements CustomPacketPayload {
+        public static final Type<Led> TYPE = new Type<>(id("ledger_led"));
+        public static final StreamCodec<FriendlyByteBuf, Led> CODEC = StreamCodec.of(
+                (buf, l) -> buf.writeBoolean(l.small), buf -> new Led(buf.readBoolean()));
+
+        @Override
+        public Type<? extends CustomPacketPayload> type() { return TYPE; }
+    }
+
     /** Client-side handlers, set by the client init so this class never loads client code on a server. */
     public static volatile Consumer<Pages> onPages = p -> {};
     public static volatile Consumer<Gain> onGain = g -> {};
     public static volatile Consumer<Hud> onHud = h -> {};
     public static volatile Runnable onNoted = () -> {};
+    public static volatile Consumer<Led> onLed = l -> {};
 
     private static final Map<UUID, Hud> SENT = new HashMap<>();
 
@@ -161,7 +175,8 @@ public final class Ledger {
                 .playToClient(Pages.TYPE, Pages.CODEC, (msg, ctx) -> ctx.enqueueWork(() -> onPages.accept(msg)))
                 .playToClient(Gain.TYPE, Gain.CODEC, (msg, ctx) -> ctx.enqueueWork(() -> onGain.accept(msg)))
                 .playToClient(Hud.TYPE, Hud.CODEC, (msg, ctx) -> ctx.enqueueWork(() -> onHud.accept(msg)))
-                .playToClient(Noted.TYPE, Noted.CODEC, (msg, ctx) -> ctx.enqueueWork(() -> onNoted.run())));
+                .playToClient(Noted.TYPE, Noted.CODEC, (msg, ctx) -> ctx.enqueueWork(() -> onNoted.run()))
+                .playToClient(Led.TYPE, Led.CODEC, (msg, ctx) -> ctx.enqueueWork(() -> onLed.accept(msg))));
         NeoForge.EVENT_BUS.addListener((PlayerTickEvent.Post e) -> {
             if (e.getEntity() instanceof ServerPlayer p && p.tickCount % 40 == 0) syncHud(p, false);
         });
@@ -175,6 +190,12 @@ public final class Ledger {
     public static void noted(ServerPlayer player) {
         player.playNotifySound(SoundEvents.BOOK_PAGE_TURN, SoundSource.PLAYERS, 0.35f, 1.4f);
         PacketDistributor.sendToPlayer(player, new Noted());
+    }
+
+    /** The Leads changed: a quill scratch for a small change (closing has its own sound), and the HUD's quill. */
+    public static void led(ServerPlayer player, boolean small) {
+        if (small) player.playNotifySound(SoundEvents.BOOK_PAGE_TURN, SoundSource.PLAYERS, 0.3f, 1.6f);
+        PacketDistributor.sendToPlayer(player, new Led(small));
     }
 
     public static void sendPages(ServerPlayer player) {
@@ -248,6 +269,11 @@ public final class Ledger {
                 ok = s != null && SkillTable.constellation(s).map(con -> p.makeLegendary(s, con)).orElse(false);
                 said = Component.translatable(ok ? "exile_core.cmd.legendary" : "exile_core.cmd.not_legendary",
                         Component.translatable("exile_core.skill." + arg));
+            }
+            case PIN -> {
+                var lp = com.cybersicilian.exile_core.leads.ExileLeads.of(player);
+                ok = lp.pin(arg.isEmpty() || arg.equals(lp.pinned()) ? null : arg);
+                said = Component.empty();
             }
             case FLAW -> {
                 ok = p.buyOffFlaw();

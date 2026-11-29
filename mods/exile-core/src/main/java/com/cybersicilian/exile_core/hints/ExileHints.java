@@ -114,7 +114,7 @@ public final class ExileHints {
             if (!m.startsWith("#")) return HintBook.glob(m, id);
             ResourceLocation tag = ResourceLocation.tryParse(m.substring(1));
             return tag != null && stack.is(TagKey.create(Registries.ITEM, tag));
-        });
+        }, trigger.equals("pickup") || trigger.equals("craft") ? Math.max(1, stack.getCount()) : 1);
     }
 
     /** Fires a trigger for a block: matches are block ids, globs or {@code #block_tags}. */
@@ -129,6 +129,15 @@ public final class ExileHints {
 
     /** Fires a trigger; {@code matches} answers each hint's match pattern. */
     public static void fire(ServerPlayer player, String trigger, Predicate<String> matches) {
+        fire(player, trigger, matches, 1);
+    }
+
+    /**
+     * Fires a trigger that happened {@code amount} times (a stack of 4 picked up). Leads count every trigger,
+     * whether or not hints are switched on; the hint itself is one line, once.
+     */
+    public static void fire(ServerPlayer player, String trigger, Predicate<String> matches, int amount) {
+        com.cybersicilian.exile_core.leads.ExileLeads.trigger(player, trigger, matches, amount);
         if (!enabled() || player.isSpectator()) return;
         HintBook book = HintTable.INSTANCE.book();
         if (!book.listens(trigger)) return;

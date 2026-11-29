@@ -33,7 +33,7 @@ import org.lwjgl.glfw.GLFW;
  * The Ledger, held open in front of you (#51; Design tab: the Ledger holds every progression surface). A leather
  * book with parchment pages and cloth ribbons, drawn over the world (no dimming, the game keeps running). Ribbons
  * or the scroll wheel turn the spreads: the character, feats, the three skill areas (click a skill for its
- * constellation of stars), meals and home, and the body. Every number you plan with sits on one of these pages.
+ * constellation of stars), meals and home, the body, the Leads (what you mean to do next) and Notes. Every number you plan with sits on one of these pages.
  *
  * <p>Drawn with fills in the UI kit's colours until the art thread's sprites land; each surface checks for its
  * sprite first ({@code textures/gui/sprites/ledger/*.png}: cover, page_left, page_right, ribbon, star_taken,
@@ -48,7 +48,7 @@ public final class LedgerScreen extends Screen {
 
     enum Spread {
         SELF(0xFF8A2A22), FEATS(0xFF5A3A7A), SETTLE(0xFF3E6A2A), MAKE(0xFF9A6A2A), FIGHT(0xFF6A2A3A),
-        MEALS(0xFFB07A2A), BODY(0xFF2A4A6A), NOTES(0xFF5A4A3A);
+        MEALS(0xFFB07A2A), BODY(0xFF2A4A6A), LEADS(0xFF3A5A52), NOTES(0xFF5A4A3A);
 
         final int cloth;
 
@@ -90,6 +90,7 @@ public final class LedgerScreen extends Screen {
     LedgerScreen(LedgerView view) {
         super(Component.translatable("exile_core.ledger.title"));
         this.view = view;
+        LedgerSketches.clear();
     }
 
     void update(LedgerView v) { this.view = v; }
@@ -206,6 +207,7 @@ public final class LedgerScreen extends Screen {
             }
             case MEALS -> meals(g);
             case BODY -> body(g);
+            case LEADS -> leads(g);
             case NOTES -> notes(g);
         }
         footer(g);
@@ -248,7 +250,7 @@ public final class LedgerScreen extends Screen {
         for (Spread s : Spread.values()) {
             boolean on = s == spread;
             Component label = tr("tab." + s.name().toLowerCase(Locale.ROOT));
-            int w = Math.max(30, font.width(label) + 8);
+            int w = Math.max(26, font.width(label) + 6);   // nine ribbons fit the cover's width
             int y = top - (on ? 14 : 11);
             g.fill(x, y, x + w, top + 2, on ? s.cloth : darker(s.cloth));
             g.fill(x, y, x + w, y + 1, 0x30FFFFFF);
@@ -612,6 +614,185 @@ public final class LedgerScreen extends Screen {
             hot(x, y - 3, PAGE_W - 6, 16, null, List.of(lit(name), tr("tier." + meal.tier())));
             y += 17;
         }
+    }
+
+    // ---- Leads -----------------------------------------------------------------------------------------------
+
+    /** The chapter shown on the Leads spread (index into the view's chapters), and the lead open on the right page. */
+    static int leadChapter = -1;
+    static String leadOpen;
+
+    /**
+     * The Leads: what you mean to do, in your own hand, one chapter per act. Left page: the chapter's leads, open
+     * ones in ink with the pinned one ribboned, closed ones struck through. Right page: the chosen lead's entry and
+     * its steps, each a small sketch with a tick or a tally. Only leads already written in are here.
+     */
+    private void leads(GuiGraphics g) {
+        LedgerClient.leadsRead();
+        List<LedgerView.ChapterPage> chapters = view.leads();
+        int x = lp(), y = pageTop();
+        if (chapters.isEmpty()) {
+            header(g, tr("leads"), x, y);
+            wrap(g, tr("no_leads"), x, y + 20, PAGE_W - 6, FADED);
+            return;
+        }
+        if (leadChapter < 0 || leadChapter >= chapters.size()) leadChapter = defaultChapter(chapters);
+        LedgerView.ChapterPage ch = chapters.get(leadChapter);
+        header(g, Component.translatable(ch.title()), x, y);
+        if (chapters.size() > 1) {   // turn between chapters with the small arrows beside the heading
+            int ax = x + PAGE_W - 22;
+            if (leadChapter > 0) {
+                text(g, "‹", ax, y + 2, INK);
+                hot(ax - 2, y, 8, 10, () -> pickChapter(leadChapter - 1), List.of(Component.translatable(chapters.get(leadChapter - 1).title())));
+            }
+            if (leadChapter < chapters.size() - 1) {
+                text(g, "›", ax + 10, y + 2, INK);
+                hot(ax + 8, y, 8, 10, () -> pickChapter(leadChapter + 1), List.of(Component.translatable(chapters.get(leadChapter + 1).title())));
+            }
+        }
+        y += 20;
+        LedgerView.LeadPage chosen = null;
+        for (LedgerView.LeadPage l : ch.leads()) if (l.id().equals(leadOpen)) chosen = l;
+        if (chosen == null) {
+            for (LedgerView.LeadPage l : ch.leads()) if (l.id().equals(view.pinned())) chosen = l;
+        }
+        if (chosen == null) chosen = ch.leads().get(0);
+        for (LedgerView.LeadPage l : ch.leads()) {
+            if (y > pageBottom() - (ch.closed() ? 30 : 12)) break;
+            Component title = Component.translatable(l.title());
+            int colour = l.closed() ? FADED : l == chosen ? INK : 0xFF5A4630;
+            boolean pinned = l.id().equals(view.pinned());
+            if (pinned) {   // a ribbon in the margin
+                g.fill(x - 4, y - 1, x - 1, y + 8, RED_INK);
+                g.fill(x - 4, y + 8, x - 3, y + 10, RED_INK);
+            }
+            String s = font.plainSubstrByWidth(title.getString(), PAGE_W - 12);
+            text(g, s, x, y, colour);
+            if (l.closed()) g.fill(x, y + 4, x + font.width(s), y + 5, 0xA03A2A1A);   // struck through
+            else if (l == chosen) g.fill(x, y + 9, x + font.width(s), y + 10, PAPER_EDGE);
+            final LedgerView.LeadPage target = l;
+            hot(x, y - 1, PAGE_W - 6, 11, () -> {
+                leadOpen = target.id();
+                if (minecraft != null) minecraft.getSoundManager().play(SimpleSoundInstance.forUI(SoundEvents.BOOK_PAGE_TURN, 1.4f, 0.4f));
+            }, null);
+            y += 12;
+        }
+        if (ch.closed() && ch.closing() != null) {   // the chapter is done: a flourish and a closing line
+            int fy = pageBottom() - 26;
+            g.fill(x + 20, fy, x + PAGE_W - 26, fy + 1, BRASS_DARK);
+            g.fill(x + PAGE_W / 2 - 5, fy - 2, x + PAGE_W / 2 - 1, fy + 3, BRASS);
+            wrap(g, Component.translatable(ch.closing()), x, fy + 5, PAGE_W - 6, FADED);
+        }
+        lead(g, chosen);
+    }
+
+    private int defaultChapter(List<LedgerView.ChapterPage> chapters) {
+        for (int i = 0; i < chapters.size(); i++) {
+            for (LedgerView.LeadPage l : chapters.get(i).leads()) if (l.id().equals(view.pinned())) return i;
+        }
+        for (int i = chapters.size() - 1; i >= 0; i--) if (!chapters.get(i).closed()) return i;
+        return chapters.size() - 1;
+    }
+
+    private void pickChapter(int i) {
+        leadChapter = i;
+        leadOpen = null;
+        if (minecraft != null) minecraft.getSoundManager().play(SimpleSoundInstance.forUI(SoundEvents.BOOK_PAGE_TURN, 1f));
+    }
+
+    /** The right page: one lead's entry, its steps, and the ribbon to pin it. */
+    private void lead(GuiGraphics g, LedgerView.LeadPage l) {
+        int x = rp(), y = pageTop();
+        y = wrap(g, Component.translatable(l.title()), x, y, PAGE_W - 18, l.closed() ? FADED : INK);
+        g.fill(x, y + 1, x + PAGE_W - 6, y + 2, PAPER_EDGE);
+        if (!l.closed()) {   // the ribbon: pin this lead (or take the ribbon out)
+            boolean pinned = l.id().equals(view.pinned());
+            int rx = x + PAGE_W - 14, ry = pageTop() - 4;
+            g.fill(rx, ry, rx + 6, ry + 12, pinned ? RED_INK : PAPER_EDGE);
+            g.fill(rx, ry + 12, rx + 2, ry + 14, pinned ? RED_INK : PAPER_EDGE);
+            g.fill(rx + 4, ry + 12, rx + 6, ry + 14, pinned ? RED_INK : PAPER_EDGE);
+            hot(rx - 1, ry, 8, 15, () -> send(Ledger.Action.PIN, pinned ? "" : l.id()), List.of(tr(pinned ? "unpin" : "pin")));
+        }
+        y += 6;
+        if (l.body() != null) y = wrap(g, Component.translatable(l.body()), x, y, PAGE_W - 6, FADED) + 4;
+        for (LedgerView.StepLine s : l.steps()) {
+            if (y > pageBottom() - 16) break;
+            ItemStack sketch = sketch(s);
+            if (!sketch.isEmpty()) {
+                g.renderItem(sketch, x, y - 2);
+                if (s.done()) g.fill(x, y - 2, x + 16, y + 14, 0x70EADCB8);   // done: the sketch fades into the page
+            } else {
+                g.fill(x + 5, y + 3, x + 11, y + 9, s.done() ? FADED : INK);   // a plain ink dot
+            }
+            Component cap = caption(s, sketch);
+            String str = font.plainSubstrByWidth(cap.getString(), PAGE_W - 48);
+            text(g, str, x + 19, y + 2, s.done() ? FADED : INK);
+            if (s.done()) {
+                g.fill(x + 19, y + 6, x + 19 + font.width(str), y + 7, 0x903A2A1A);
+                tick(g, x + PAGE_W - 16, y + 1);
+            } else if (s.need() > 1) {
+                right(g, s.have() + "/" + s.need(), x + PAGE_W - 8, y + 2, FADED);
+            }
+            hot(x, y - 2, PAGE_W - 6, 16, null, List.of(cap));
+            y += 17;
+        }
+        if (l.closed() && l.closing() != null && y < pageBottom() - 10) {
+            wrap(g, Component.translatable(l.closing()), x, y + 2, PAGE_W - 6, RED_INK);
+        }
+    }
+
+    /** An ink tick. */
+    private static void tick(GuiGraphics g, int x, int y) {
+        line(g, x, y + 4, x + 2, y + 7, INK);
+        line(g, x + 2, y + 7, x + 8, y, INK);
+    }
+
+    /** The item drawn beside a step: its sketch, a tag's members in turn, the first item a glob names, an egg. */
+    private static ItemStack sketch(LedgerView.StepLine s) {
+        String id = s.sketch();
+        if (id == null && s.match() != null) {
+            String m = s.match().split("\\|")[0].trim();
+            if (s.kind().equals("kill")) {
+                ResourceLocation rl = ResourceLocation.tryParse(m);
+                if (rl != null) id = rl.getNamespace() + ":" + rl.getPath() + "_spawn_egg";
+            } else if (!s.kind().equals("biome") && !s.kind().equals("dimension") && !s.kind().equals("advancement")) {
+                return LedgerSketches.of(m);
+            }
+        }
+        if (id == null) return ItemStack.EMPTY;
+        ResourceLocation rl = ResourceLocation.tryParse(id);
+        Item item = rl == null ? Items.AIR : BuiltInRegistries.ITEM.get(rl);
+        return item == Items.AIR ? ItemStack.EMPTY : new ItemStack(item);
+    }
+
+    /** The step's caption: its own line if the data gives one, else worded from its kind and subject. */
+    private static Component caption(LedgerView.StepLine s, ItemStack sketch) {
+        if (s.text() != null) return Component.translatable(s.text(), s.need());
+        Component what = sketch.isEmpty() ? Component.literal(s.match() == null ? "" : s.match()) : sketch.getHoverName();
+        return switch (s.kind()) {
+            case "have" -> tr("step.have", what, s.need());
+            case "kill" -> {
+                ResourceLocation rl = s.match() == null ? null : ResourceLocation.tryParse(s.match().split("\\|")[0].trim());
+                Component name = rl == null ? what : BuiltInRegistries.ENTITY_TYPE.getOptional(rl)
+                        .map(t -> (Component) t.getDescription()).orElse(what);
+                yield tr("step.kill", name);
+            }
+            case "skill" -> tr("step.skill", Component.translatable("exile_core.skill." + s.trigger()), s.need());
+            case "biome" -> {
+                ResourceLocation rl = s.match() == null ? null : ResourceLocation.tryParse(s.match().split("\\|")[0].trim());
+                yield tr("step.biome", rl == null ? what : Component.translatable("biome." + rl.getNamespace() + "." + rl.getPath()));
+            }
+            case "dimension" -> tr("step.dimension", what);
+            case "trigger" -> {
+                String t = s.trigger() == null ? "" : s.trigger();
+                String key = switch (t) {
+                    case "pickup", "place", "craft", "eat", "stockpile", "night", "hungry", "respawn" -> "step." + t;
+                    default -> "step.trigger." + t.replace(':', '.');
+                };
+                yield tr(key, what, s.need());
+            }
+            default -> tr("step.other", what);
+        };
     }
 
     // ---- Notes -----------------------------------------------------------------------------------------------

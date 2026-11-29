@@ -275,6 +275,8 @@ public final class CraftingStumpBlockEntity extends BlockEntity implements Keeps
                 else give(player, back);
             }
             out.onCraftedBy(level, player, out.getCount());
+            // the stump is a crafting grid too: hints and Leads hear what was made here
+            com.cybersicilian.exile_core.hints.ExileHints.fire(player, "craft", out.copy());
             double xp = used * station.xpPerIngredient();
             String key = "make:" + BuiltInRegistries.ITEM.getKey(out.getItem());
             if (shown.isEmpty()) shown = out.copy();

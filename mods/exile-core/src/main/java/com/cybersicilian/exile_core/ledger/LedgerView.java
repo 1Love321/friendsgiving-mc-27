@@ -29,7 +29,18 @@ import net.minecraft.server.level.ServerPlayer;
  */
 public record LedgerView(Self character, List<SkillPage> skills, List<FeatLine> feats,
                          List<BackgroundLine> backgrounds, Meals meals, List<String> notes,
-                         List<TableLine> table) {
+                         List<TableLine> table, List<ChapterPage> leads, String pinned) {
+
+    /** One step of a lead as the page draws it: a sketch, a tally ({@code have} of {@code need}), a caption. */
+    public record StepLine(String kind, String sketch, String match, String trigger, int have, int need, String text) {
+        public boolean done() { return have >= need; }
+    }
+
+    /** One written-in lead. */
+    public record LeadPage(String id, String title, String body, String closing, boolean closed, List<StepLine> steps) {}
+
+    /** A chapter of the Leads, with only the leads the player knows: open first, then struck through. */
+    public record ChapterPage(String id, String title, String closing, boolean closed, List<LeadPage> leads) {}
 
     public record Self(int level, double xp, double from, double to, int perkFree, int picksFree, int featsFree,
                             int featsEarned, int[] attributes, int limbBonus, int stamina, int carry, int mana,
@@ -230,8 +241,83 @@ public record LedgerView(Self character, List<SkillPage> skills, List<FeatLine> 
             table.add(te);
         });
         t.put("table", table);
+        writeLeads(player, t);
         return t;
     }
+
+    /** The Leads the player knows (never the ones not yet written in), chapter by chapter in act order. */
+    private static void writeLeads(ServerPlayer player, CompoundTag t) {
+        var book = com.cybersicilian.exile_core.leads.ExileLeads.book();
+        var lp = com.cybersicilian.exile_core.leads.ExileLeads.of(player);
+        ListTag chapters = new ListTag();
+        for (var ch : book.chapters()) {
+            ListTag open = new ListTag(), closed = new ListTag();
+            for (var l : book.leads(ch.id())) {
+                if (!lp.isOpen(l.id()) && !lp.isClosed(l.id())) continue;
+                CompoundTag lt = new CompoundTag();
+                lt.putString("id", l.id());
+                lt.putString("title", l.title());
+                if (l.body() != null) lt.putString("body", l.body());
+                if (l.closing() != null) lt.putString("closing", l.closing());
+                boolean isClosed = lp.isClosed(l.id());
+                lt.putBoolean("closed", isClosed);
+                ListTag steps = new ListTag();
+                for (int i = 0; i < l.steps().size(); i++) {
+                    var s = l.steps().get(i);
+                    CompoundTag st = new CompoundTag();
+                    st.putString("kind", s.kind().name().toLowerCase(Locale.ROOT));
+                    if (s.sketch() != null) st.putString("sketch", s.sketch());
+                    if (s.match() != null) st.putString("match", s.match());
+                    if (s.trigger() != null) st.putString("trigger", s.trigger());
+                    st.putInt("have", isClosed ? s.count() : lp.count(l.id(), i));
+                    st.putInt("need", s.count());
+                    if (s.text() != null) st.putString("text", s.text());
+                    steps.add(st);
+                }
+                lt.put("steps", steps);
+                (isClosed ? closed : open).add(lt);
+            }
+            if (open.isEmpty() && closed.isEmpty()) continue;
+            CompoundTag ct = new CompoundTag();
+            ct.putString("id", ch.id());
+            ct.putString("title", ch.title());
+            if (ch.closing() != null) ct.putString("closing", ch.closing());
+            ct.putBoolean("closed", lp.chaptersClosed().contains(ch.id()));
+            ListTag all = new ListTag();
+            all.addAll(open);
+            all.addAll(closed);
+            ct.put("leads", all);
+            chapters.add(ct);
+        }
+        t.put("leads", chapters);
+        if (lp.pinned() != null) t.putString("pinned", lp.pinned());
+    }
+
+    private static List<ChapterPage> readLeads(CompoundTag t) {
+        List<ChapterPage> out = new ArrayList<>();
+        ListTag cl = t.getList("leads", Tag.TAG_COMPOUND);
+        for (int i = 0; i < cl.size(); i++) {
+            CompoundTag c = cl.getCompound(i);
+            List<LeadPage> leads = new ArrayList<>();
+            ListTag ll = c.getList("leads", Tag.TAG_COMPOUND);
+            for (int j = 0; j < ll.size(); j++) {
+                CompoundTag l = ll.getCompound(j);
+                List<StepLine> steps = new ArrayList<>();
+                ListTag sl = l.getList("steps", Tag.TAG_COMPOUND);
+                for (int k = 0; k < sl.size(); k++) {
+                    CompoundTag s = sl.getCompound(k);
+                    steps.add(new StepLine(s.getString("kind"), opt(s, "sketch"), opt(s, "match"), opt(s, "trigger"),
+                            s.getInt("have"), s.getInt("need"), opt(s, "text")));
+                }
+                leads.add(new LeadPage(l.getString("id"), l.getString("title"), opt(l, "body"), opt(l, "closing"),
+                        l.getBoolean("closed"), steps));
+            }
+            out.add(new ChapterPage(c.getString("id"), c.getString("title"), opt(c, "closing"), c.getBoolean("closed"), leads));
+        }
+        return out;
+    }
+
+    private static String opt(CompoundTag t, String key) { return t.contains(key) ? t.getString(key) : null; }
 
     // ---- Client: read ---------------------------------------------------------------------------------------
 
@@ -305,7 +391,7 @@ public record LedgerView(Self character, List<SkillPage> skills, List<FeatLine> 
         List<TableLine> table = new ArrayList<>();
         ListTag tl = t.getList("table", Tag.TAG_COMPOUND);
         for (int i = 0; i < tl.size(); i++) table.add(new TableLine(tl.getCompound(i).getString("effect"), tl.getCompound(i).getInt("min")));
-        return new LedgerView(ch, skills, feats, bgs, meals, notes, table);
+        return new LedgerView(ch, skills, feats, bgs, meals, notes, table, readLeads(t), opt(t, "pinned"));
     }
 
     public SkillPage skill(Skill s) {
