@@ -22,8 +22,8 @@ import net.neoforged.neoforge.event.entity.player.PlayerInteractEvent;
 /**
  * Feeding a campfire: use anything that burns on it (not sneaking; sneak to place a log beside it) and its energy goes
  * into the store ({@link CampfireFuel}). Food that cooks on the campfire still goes on the grill. An empty hand reads
- * how long the fire has left. Both sides decide from synced data (burn times, tags), so the client doesn't place
- * the log; the server does the work.
+ * the fire's stage ({@link CampfireStage}) and how long it has left. Both sides decide from synced data (burn times,
+ * tags), so the client doesn't place the log; the server does the work.
  */
 public final class CampfireFuelEvents {
     @SubscribeEvent
@@ -54,10 +54,11 @@ public final class CampfireFuelEvents {
         FuelTable.consume(sp, held);
         level.playSound(null, pos, SoundEvents.WOOD_PLACE, SoundSource.BLOCKS, 0.6f, 0.9f);
         CampfireFuel.sync(level, pos, state);
+        if (state.getValue(CampfireBlock.LIT)) state = CampfireStage.set(level, pos, state, FireRules.litStage(f.exile$fuel()));
         status(sp, state, campfire);
     }
 
-    /** "Fuel: about N min left" (lit) or "laid" (cold). */
+    /** The stage, then the fuel: "Low embers: about 40 s left. Feed it" (lit) or "Doused: about 2 min of fuel laid" (cold). */
     private static void status(ServerPlayer player, BlockState state, CampfireBlockEntity campfire) {
         int fuel = CampfireFuel.of(campfire).exile$fuel();
         boolean lit = state.getValue(CampfireBlock.LIT);
@@ -74,6 +75,8 @@ public final class CampfireFuelEvents {
             key = lit ? "exile_core.campfire.fuel_minutes" : "exile_core.campfire.laid_minutes";
             amount = Math.round(seconds / 60f);
         }
-        player.displayClientMessage(Component.translatable(key, amount), true);
+        Component stage = CampfireStage.name(CampfireStage.current(state, fuel));
+        player.displayClientMessage(Component.translatable("exile_core.campfire.status", stage,
+                Component.translatable(key, amount)), true);
     }
 }

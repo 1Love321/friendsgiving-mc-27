@@ -16,29 +16,35 @@ import org.spongepowered.asm.mixin.injection.callback.CallbackInfoReturnable;
 
 /**
  * Campfires burn down (Design tab, By hand: Fire): a fuel store on vanilla's campfire block entity, saved with it,
- * sent in its update tag for the flames, spent on the lit server tick and reset on the unlit one. The rules are in
+ * sent in its update tag for the flames, spent on the lit server tick and reset on the unlit one. It also keeps when
+ * the fire was doused (for the steam) and moves a fire put out some other way to its out or doused stage. The rules are in
  * {@link CampfireFuel}.
  */
 @Mixin(CampfireBlockEntity.class)
 abstract class CampfireFuelMixin implements CampfireFuel {
     @Unique private int exile$fuel;
     @Unique private boolean exile$burning;
+    @Unique private long exile$dousedAt;
 
     @Override public int exile$fuel() { return exile$fuel; }
     @Override public void exile$setFuel(int fuel) { exile$fuel = Math.max(0, fuel); }
     @Override public boolean exile$burning() { return exile$burning; }
     @Override public void exile$setBurning(boolean burning) { exile$burning = burning; }
+    @Override public long exile$dousedAt() { return exile$dousedAt; }
+    @Override public void exile$setDousedAt(long gameTime) { exile$dousedAt = gameTime; }
 
     @Inject(method = "saveAdditional", at = @At("TAIL"))
     private void exile$save(CompoundTag tag, HolderLookup.Provider registries, CallbackInfo ci) {
         tag.putInt("exile_fuel", exile$fuel);
         tag.putBoolean("exile_burning", exile$burning);
+        tag.putLong("exile_doused_at", exile$dousedAt);
     }
 
     @Inject(method = "loadAdditional", at = @At("TAIL"))
     private void exile$load(CompoundTag tag, HolderLookup.Provider registries, CallbackInfo ci) {
         exile$fuel = Math.max(0, tag.getInt("exile_fuel"));
         exile$burning = tag.getBoolean("exile_burning");
+        exile$dousedAt = tag.getLong("exile_doused_at");
     }
 
     @Inject(method = "getUpdateTag", at = @At("RETURN"))
@@ -47,6 +53,7 @@ abstract class CampfireFuelMixin implements CampfireFuel {
         if (tag != null) {
             tag.putInt("exile_fuel", exile$fuel);
             tag.putBoolean("exile_burning", exile$burning);
+            tag.putLong("exile_doused_at", exile$dousedAt);
         }
     }
 
@@ -63,5 +70,6 @@ abstract class CampfireFuelMixin implements CampfireFuel {
             f.exile$setBurning(false);
             campfire.setChanged();
         }
+        if (!level.isClientSide()) CampfireFuel.coldTick(level, pos, state, campfire);
     }
 }

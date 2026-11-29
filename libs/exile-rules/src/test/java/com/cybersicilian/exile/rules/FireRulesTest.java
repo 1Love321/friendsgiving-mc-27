@@ -66,4 +66,34 @@ class FireRulesTest {
         assertEquals(2, FireRules.campfireBand(1200));
         assertEquals(3, FireRules.campfireBand(FireRules.CAMPFIRE_MAX_ENERGY));
     }
+
+    @Test
+    void campfireStages() {
+        assertEquals(FireRules.STAGE_ROARING, FireRules.litStage(FireRules.CAMPFIRE_LIGHT_ENERGY), "a fresh light roars");
+        assertEquals(FireRules.STAGE_ROARING, FireRules.litStage(FireRules.CAMPFIRE_MAX_ENERGY));
+        assertEquals(FireRules.STAGE_STEADY, FireRules.litStage(300), "75 s left");
+        assertEquals(FireRules.STAGE_LOW, FireRules.litStage(160), "40 s left");
+        assertEquals(FireRules.STAGE_DYING, FireRules.litStage(40));
+        assertEquals(FireRules.STAGE_DYING, FireRules.litStage(0));
+    }
+
+    @Test
+    void unlitStagesFollowHowItWentOut() {
+        assertEquals(FireRules.STAGE_OUT, FireRules.unlitStage(FireRules.STAGE_STEADY, false), "a shovel");
+        assertEquals(FireRules.STAGE_DOUSED, FireRules.unlitStage(FireRules.STAGE_ROARING, true), "water");
+        assertEquals(FireRules.STAGE_DOUSED, FireRules.unlitStage(FireRules.STAGE_DOUSED, false), "stays wet");
+        assertEquals(FireRules.STAGE_LAID, FireRules.unlitStage(FireRules.STAGE_LAID, true));
+        assertEquals(FireRules.STAGE_OUT, FireRules.unlitStage(FireRules.STAGE_OUT, false));
+    }
+
+    @Test
+    void stageLight() {
+        assertEquals(15, FireRules.stageLight(FireRules.STAGE_ROARING));
+        assertEquals(13, FireRules.stageLight(FireRules.STAGE_STEADY));
+        assertEquals(10, FireRules.stageLight(FireRules.STAGE_LOW));
+        assertEquals(6, FireRules.stageLight(FireRules.STAGE_DYING));
+        assertEquals(0, FireRules.stageLight(FireRules.STAGE_OUT));
+        assertEquals(0, FireRules.stageLight(FireRules.STAGE_DOUSED));
+        assertEquals(0, FireRules.stageLight(FireRules.STAGE_LAID));
+    }
 }
