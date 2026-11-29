@@ -18,6 +18,7 @@ TerraFirmaCraft, Valheim, RimWorld, Stardew Valley, Satisfactory and Factorio. T
 ## Status (2026-11-29)
 
 - **In the pack**, on branch `claude/inspiration-mods` (worktree `.claude/worktrees/inspiration-mods`): Carry On, Diagonal Fences, Walls and Windows, Just Mob Heads, Toni's Immersive Lanterns, Dynamic FPS and Controlling, with their libraries. The libraries are Puzzles Lib, Collective, Accessories, the Accessories Compatibility Layer, owo-lib, TxniLib, Sodium Dynamic Lights and Searchables. The rows are in `pack/ROSTER.md` and boot runs 14 to 17 are in `pack/BOOT-TEST.md`.
+- **Roofing and stone pass (#320)**, on branch `claude/roofing-stone-pass-9ee407`: Macaw's Roofs and Stoneworks are in, with Quark's thatch (on by default) as the one thatch. Ledger, Chipped groups, the stone family and the one-block-per-job settlement are in `docs/progression/families/decor.md`. In-game checks: #355.
 - **Configs shipped:**
   - Just Mob Heads' random drop chance is 0, because #299 drops heads by kill count instead.
   - Carry On picks up no entities (its entity whitelist is empty) and can't lift Lootr containers. The Construction gate is #298.

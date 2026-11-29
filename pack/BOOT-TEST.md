@@ -32,6 +32,8 @@ with everything except Immersive Portals, and run 9 showed Immersive Portals boo
 | 15 | as 14, plus owo-lib | every mod constructs; then `Failed to load datapacks`: Create `SequencedRecipe.initFromSequencedAssembly` IndexOutOfBounds (#308) |
 | 16 | control: as 15 with the new mods set aside (`BOOT_SKIP`) | same datapack failure, so #308 is already on `main` (395552eb) |
 | 17 | as 15, plus the Accessories Compatibility Layer | every mod constructs, no Accessories or Curios errors (833 errors vs 832 in the control); stops at #308 |
+| 18 | `claude/roofing-stone-pass-9ee407` (#320): as 17, plus Macaw's Roofs and Stoneworks; `BOOT_PORT=25604` | every mod constructs; Every Compat loads its Macaw's Roofs module (252 roofs for modded woods); stops at #308 with 833 errors |
+| 19 | control: as 18 with both mods set aside (`BOOT_SKIP="mcw-roofs Stoneworks"`) | the same #308 stop and the same 833 errors; the only differing lines are Almost Unified's in another order, so the two mods add no errors |
 
 ## Fixes made
 

@@ -180,6 +180,8 @@ Dependencies pulled in automatically are listed under the mod that needs them. P
 | Diagonal Fences | `diagonal-fences` | v21.1.1-1.21.1-NeoForge | MPL-2.0 | Decor (Ian, 2026-11-29, #274); fences connect diagonally |
 | Diagonal Walls | `diagonal-walls` | v21.1.2-1.21.1-NeoForge | MPL-2.0 | Decor (Ian, 2026-11-29, #274) |
 | Diagonal Windows | `diagonal-windows` | v21.1.1-1.21.1-NeoForge | MPL-2.0 | Decor (Ian, 2026-11-29, #274); panes and bars connect diagonally |
+| Macaw's Roofs | `macaws-roofs` | 2.3.2 | LicenseRef-All-Rights-Reserved | Roofs, gutters and awnings for every vanilla wood and many stones (#320); Every Compat adds roofs for modded woods. ARR: modpack use allowed with credit and a link to its Modrinth page. Thatch roofs take `#c:thatch` (Quark's) |
+| Stoneworks | `stoneworks` | v21.1.0-1.21.1-NeoForge | MPL-2.0 | Cobbled, bricks, tiles, pillars, shingles, pavers and plates for every vanilla stone, from the stonecutter (#320). Where a block already in the pack shares a name (Quark's bricks, Create's pillars, Bits 'n' Bobs and Supplementaries tiles), Stoneworks' copy is hidden; its blocks join each stone's Chipped group; needs Puzzles Lib |
 
 ## Body, movement, combat, food
 
@@ -251,7 +253,7 @@ Dependencies pulled in automatically are listed under the mod that needs them. P
 | Patchouli | `patchouli` | 1.21.1-93-neoforge | CC-BY-NC-SA-3.0 | apotheosis; Pulled in by Apotheosis. Its book is a screen; keep hidden per no-menus (#38) |
 | Petrolpark's Library | `petrolpark` | 1.21.1-1.5.14 (beta) | LicenseRef-All-Rights-Reserved | petrols-parts (needs >= 1.5.13) |
 | Placebo | `placebo` | 1.21.1-9.9.4 | MIT | apothic-attributes, apothic-enchanting, apothic-spawners |
-| Puzzles Lib | `puzzles-lib` | v21.1.66 | MPL-2.0 | diagonal-fences, diagonal-walls, diagonal-windows |
+| Puzzles Lib | `puzzles-lib` | v21.1.66 | MPL-2.0 | diagonal-fences, diagonal-walls, diagonal-windows, stoneworks |
 | Collective | `collective` | 8.88 | ARR | just-mob-heads |
 | Accessories | `accessories` | 1.1.0-beta.54 | MIT | immersive-lanterns |
 | Accessories Compatibility Layer | `accessories-compat-layer` | 0.1.13 | MIT | Runs Curios items on Accessories so there is one slot screen (one-mod rule). Known gaps upstream: Curios active states and `ICurioSlotExtension` |

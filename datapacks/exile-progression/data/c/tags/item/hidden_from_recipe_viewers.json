@@ -4166,6 +4166,10 @@
       "required": false
     },
     {
+      "id": "chipped:basalt_bricks",
+      "required": false
+    },
+    {
       "id": "chipped:calcite_bricks",
       "required": false
     },
@@ -4182,11 +4186,119 @@
       "required": false
     },
     {
+      "id": "chipped:cobbled_andesite",
+      "required": false
+    },
+    {
+      "id": "chipped:cobbled_basalt",
+      "required": false
+    },
+    {
+      "id": "chipped:cobbled_blackstone",
+      "required": false
+    },
+    {
+      "id": "chipped:cobbled_calcite",
+      "required": false
+    },
+    {
+      "id": "chipped:cobbled_dark_prismarine",
+      "required": false
+    },
+    {
+      "id": "chipped:cobbled_diorite",
+      "required": false
+    },
+    {
+      "id": "chipped:cobbled_end_stone",
+      "required": false
+    },
+    {
+      "id": "chipped:cobbled_granite",
+      "required": false
+    },
+    {
+      "id": "chipped:cobbled_netherrack",
+      "required": false
+    },
+    {
+      "id": "chipped:cobbled_prismarine",
+      "required": false
+    },
+    {
+      "id": "chipped:cobbled_red_sandstone",
+      "required": false
+    },
+    {
+      "id": "chipped:cobbled_sandstone",
+      "required": false
+    },
+    {
+      "id": "chipped:cobbled_tuff",
+      "required": false
+    },
+    {
       "id": "chipped:cobblestone_bricks",
       "required": false
     },
     {
+      "id": "chipped:cracked_andesite_bricks",
+      "required": false
+    },
+    {
+      "id": "chipped:cracked_basalt_bricks",
+      "required": false
+    },
+    {
+      "id": "chipped:cracked_calcite_bricks",
+      "required": false
+    },
+    {
+      "id": "chipped:cracked_dark_prismarine_bricks",
+      "required": false
+    },
+    {
+      "id": "chipped:cracked_diorite_bricks",
+      "required": false
+    },
+    {
+      "id": "chipped:cracked_end_stone_bricks",
+      "required": false
+    },
+    {
+      "id": "chipped:cracked_granite_bricks",
+      "required": false
+    },
+    {
+      "id": "chipped:cracked_netherrack_bricks",
+      "required": false
+    },
+    {
+      "id": "chipped:cracked_prismarine_bricks",
+      "required": false
+    },
+    {
+      "id": "chipped:cracked_red_sandstone_bricks",
+      "required": false
+    },
+    {
+      "id": "chipped:cracked_sandstone_bricks",
+      "required": false
+    },
+    {
+      "id": "chipped:cracked_tuff_bricks",
+      "required": false
+    },
+    {
       "id": "chipped:crying_obsidian",
+      "required": false
+    },
+    {
+      "id": "chipped:dark_prismarine_bricks",
+      "required": false
+    },
+    {
+      "id": "chipped:dark_prismarine_pillar",
       "required": false
     },
     {
@@ -4215,6 +4327,10 @@
     },
     {
       "id": "chipped:end_stone_bricks",
+      "required": false
+    },
+    {
+      "id": "chipped:end_stone_pillar",
       "required": false
     },
     {
@@ -4278,6 +4394,10 @@
       "required": false
     },
     {
+      "id": "chipped:polished_dark_prismarine",
+      "required": false
+    },
+    {
       "id": "chipped:polished_deepslate",
       "required": false
     },
@@ -4290,7 +4410,19 @@
       "required": false
     },
     {
+      "id": "chipped:polished_end_stone",
+      "required": false
+    },
+    {
       "id": "chipped:polished_granite",
+      "required": false
+    },
+    {
+      "id": "chipped:polished_netherrack",
+      "required": false
+    },
+    {
+      "id": "chipped:polished_prismarine",
       "required": false
     },
     {
@@ -4302,7 +4434,15 @@
       "required": false
     },
     {
+      "id": "chipped:prismarine_pillar",
+      "required": false
+    },
+    {
       "id": "chipped:red_sandstone_bricks",
+      "required": false
+    },
+    {
+      "id": "chipped:red_sandstone_pillar",
       "required": false
     },
     {
@@ -4311,6 +4451,10 @@
     },
     {
       "id": "chipped:sandstone_bricks",
+      "required": false
+    },
+    {
+      "id": "chipped:sandstone_pillar",
       "required": false
     },
     {
@@ -24915,6 +25059,290 @@
     },
     {
       "id": "sophisticatedcore:xp_bucket",
+      "required": false
+    },
+    {
+      "id": "stoneworks:andesite_brick_slab",
+      "required": false
+    },
+    {
+      "id": "stoneworks:andesite_brick_stairs",
+      "required": false
+    },
+    {
+      "id": "stoneworks:andesite_brick_wall",
+      "required": false
+    },
+    {
+      "id": "stoneworks:andesite_bricks",
+      "required": false
+    },
+    {
+      "id": "stoneworks:andesite_pillar",
+      "required": false
+    },
+    {
+      "id": "stoneworks:andesite_tile_slab",
+      "required": false
+    },
+    {
+      "id": "stoneworks:andesite_tile_stairs",
+      "required": false
+    },
+    {
+      "id": "stoneworks:andesite_tile_wall",
+      "required": false
+    },
+    {
+      "id": "stoneworks:andesite_tiles",
+      "required": false
+    },
+    {
+      "id": "stoneworks:blackstone_pillar",
+      "required": false
+    },
+    {
+      "id": "stoneworks:blackstone_tile_slab",
+      "required": false
+    },
+    {
+      "id": "stoneworks:blackstone_tile_stairs",
+      "required": false
+    },
+    {
+      "id": "stoneworks:blackstone_tile_wall",
+      "required": false
+    },
+    {
+      "id": "stoneworks:blackstone_tiles",
+      "required": false
+    },
+    {
+      "id": "stoneworks:calcite_brick_slab",
+      "required": false
+    },
+    {
+      "id": "stoneworks:calcite_brick_stairs",
+      "required": false
+    },
+    {
+      "id": "stoneworks:calcite_brick_wall",
+      "required": false
+    },
+    {
+      "id": "stoneworks:calcite_bricks",
+      "required": false
+    },
+    {
+      "id": "stoneworks:calcite_pillar",
+      "required": false
+    },
+    {
+      "id": "stoneworks:calcite_tile_slab",
+      "required": false
+    },
+    {
+      "id": "stoneworks:calcite_tile_stairs",
+      "required": false
+    },
+    {
+      "id": "stoneworks:calcite_tile_wall",
+      "required": false
+    },
+    {
+      "id": "stoneworks:calcite_tiles",
+      "required": false
+    },
+    {
+      "id": "stoneworks:deepslate_pillar",
+      "required": false
+    },
+    {
+      "id": "stoneworks:diorite_brick_slab",
+      "required": false
+    },
+    {
+      "id": "stoneworks:diorite_brick_stairs",
+      "required": false
+    },
+    {
+      "id": "stoneworks:diorite_brick_wall",
+      "required": false
+    },
+    {
+      "id": "stoneworks:diorite_bricks",
+      "required": false
+    },
+    {
+      "id": "stoneworks:diorite_pillar",
+      "required": false
+    },
+    {
+      "id": "stoneworks:diorite_tile_slab",
+      "required": false
+    },
+    {
+      "id": "stoneworks:diorite_tile_stairs",
+      "required": false
+    },
+    {
+      "id": "stoneworks:diorite_tile_wall",
+      "required": false
+    },
+    {
+      "id": "stoneworks:diorite_tiles",
+      "required": false
+    },
+    {
+      "id": "stoneworks:granite_brick_slab",
+      "required": false
+    },
+    {
+      "id": "stoneworks:granite_brick_stairs",
+      "required": false
+    },
+    {
+      "id": "stoneworks:granite_brick_wall",
+      "required": false
+    },
+    {
+      "id": "stoneworks:granite_bricks",
+      "required": false
+    },
+    {
+      "id": "stoneworks:granite_pillar",
+      "required": false
+    },
+    {
+      "id": "stoneworks:granite_tile_slab",
+      "required": false
+    },
+    {
+      "id": "stoneworks:granite_tile_stairs",
+      "required": false
+    },
+    {
+      "id": "stoneworks:granite_tile_wall",
+      "required": false
+    },
+    {
+      "id": "stoneworks:granite_tiles",
+      "required": false
+    },
+    {
+      "id": "stoneworks:nether_brick_pillar",
+      "required": false
+    },
+    {
+      "id": "stoneworks:netherrack_brick_slab",
+      "required": false
+    },
+    {
+      "id": "stoneworks:netherrack_brick_stairs",
+      "required": false
+    },
+    {
+      "id": "stoneworks:netherrack_brick_wall",
+      "required": false
+    },
+    {
+      "id": "stoneworks:netherrack_bricks",
+      "required": false
+    },
+    {
+      "id": "stoneworks:polished_calcite",
+      "required": false
+    },
+    {
+      "id": "stoneworks:polished_calcite_slab",
+      "required": false
+    },
+    {
+      "id": "stoneworks:polished_calcite_stairs",
+      "required": false
+    },
+    {
+      "id": "stoneworks:prismarine_brick_slab",
+      "required": false
+    },
+    {
+      "id": "stoneworks:prismarine_brick_stairs",
+      "required": false
+    },
+    {
+      "id": "stoneworks:prismarine_bricks",
+      "required": false
+    },
+    {
+      "id": "stoneworks:red_sandstone_brick_slab",
+      "required": false
+    },
+    {
+      "id": "stoneworks:red_sandstone_brick_stairs",
+      "required": false
+    },
+    {
+      "id": "stoneworks:red_sandstone_brick_wall",
+      "required": false
+    },
+    {
+      "id": "stoneworks:red_sandstone_bricks",
+      "required": false
+    },
+    {
+      "id": "stoneworks:sandstone_brick_slab",
+      "required": false
+    },
+    {
+      "id": "stoneworks:sandstone_brick_stairs",
+      "required": false
+    },
+    {
+      "id": "stoneworks:sandstone_brick_wall",
+      "required": false
+    },
+    {
+      "id": "stoneworks:sandstone_bricks",
+      "required": false
+    },
+    {
+      "id": "stoneworks:stone_pillar",
+      "required": false
+    },
+    {
+      "id": "stoneworks:stone_tile_slab",
+      "required": false
+    },
+    {
+      "id": "stoneworks:stone_tile_stairs",
+      "required": false
+    },
+    {
+      "id": "stoneworks:stone_tile_wall",
+      "required": false
+    },
+    {
+      "id": "stoneworks:stone_tiles",
+      "required": false
+    },
+    {
+      "id": "stoneworks:tuff_pillar",
+      "required": false
+    },
+    {
+      "id": "stoneworks:tuff_tile_slab",
+      "required": false
+    },
+    {
+      "id": "stoneworks:tuff_tile_stairs",
+      "required": false
+    },
+    {
+      "id": "stoneworks:tuff_tile_wall",
+      "required": false
+    },
+    {
+      "id": "stoneworks:tuff_tiles",
       "required": false
     },
     {
