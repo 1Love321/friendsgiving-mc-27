@@ -71,7 +71,7 @@ Built, waiting on a look in a client (one game at a time, `tools/game-slot`):
 - Coins: the diamond chip replaces the platinum coin (aliases for old saves), forgery, inflation, coin die, Coin Cannon; piles unseen in a world. The shop #502 (`ShopGameTest` passes).
 - Named geography and maps #485, #520 (compass bar, inked maps, the atlas); the wayside #499; world to 10,000 blocks, Wake biomes and void edge #106, #334, #476; Sedgemere pool crash #527.
 - Ammo stores and turrets #477-#479 (arrow turret test flaky, #530); room climate #436; irrigation ([docs/irrigation-and-water.md](docs/irrigation-and-water.md)); weather and relief #480, #510, #511; kill cam #441; vanity #426; redstone on electricity #405; continence #370; pack animals; subtle motion #366; contextual keys #234; heat haze (Exile Lantern, Nether look).
-- Townsfolk and merchants #452; invasions and the Command Post #422 (territory and lookouts added); family audit #343 (59 GameTests pass).
+- Townsfolk and merchants #452 (headless: `ArrivalGameTest` proves the Wayfinder, Peddler and Mender arrive from Frontier's JSON as Commons townspeople, #25/#243); invasions and the Command Post #422 (territory and lookouts added); family audit #343 (59 GameTests pass).
 - Magic: *The Resonant Art* across Iron's Spells, Ars Nouveau, Botania and Neo Vitae; pools, Source jars and the altar have Liquid Resonance faces (#384); Ars' Source costs #509; Spellcraft #528 approved by Ian 2026-11-29: Ars' ten damage glyphs are back under their schools (`9b0163a4`), rules in `libs/exile-rules` `spellcraft/`, Core side unfinished on `wip/spellcraft-528` ([docs/progression/spellcraft.md](docs/progression/spellcraft.md)); Ars 'n Spells #529.
 - Starfall Wiki is static pages (#532: the github-pages environment must allow `main` before the first deploy).
 
@@ -125,8 +125,7 @@ Human (Ian):
 Blocked: #478 medium (gun turret) waits for `claude/gunsmithing` to merge.
 
 **Agents can pick up:**
-1. [#243](https://github.com/cybersicilian/friendsgiving-mc-27/issues/243) — small — land the arrival GameTest from its patch on `user/Ian`, guard Core's `ledger_hud` login payload for mock players, and fix the stale resident docs. Done when `:exile-frontier:runGameTestServer` passes with the mock player.
-2. [#1](https://github.com/cybersicilian/friendsgiving-mc-27/issues/1) — medium — establish Java 25, locate or install Minecraft, register Modlab, build and run the client.
+1. [#1](https://github.com/cybersicilian/friendsgiving-mc-27/issues/1) — medium — establish Java 25, locate or install Minecraft, register Modlab, build and run the client.
 
 **Needs a human:**
 
@@ -270,7 +269,7 @@ Leads (quests): issues and detail in [docs/handoff/open-issues.md](docs/handoff/
 - [#14](https://github.com/cybersicilian/friendsgiving-mc-27/issues/14): Frontier art. Done on the local branch `claude/frontier-art-14`; it still needs a push, a PR into `user/Ian` and one client check.
 - [#20](https://github.com/cybersicilian/friendsgiving-mc-27/issues/20): continue the crafting overhaul on the NeoForge integration baseline; verify the revised grid design and station recipe coverage in a dev world.
 - [#1](https://github.com/cybersicilian/friendsgiving-mc-27/issues/1): complete and verify setup.
-- [#243](https://github.com/cybersicilian/friendsgiving-mc-27/issues/243): land the townsfolk arrival GameTest, fix the mock-player login payload, tidy the resident docs (follow-up to #11).
+- [#559](https://github.com/cybersicilian/friendsgiving-mc-27/issues/559): specialist `needs` weights, designed in #25 but never read by `ResidentDefinition`.
 - [#236](https://github.com/cybersicilian/friendsgiving-mc-27/issues/236): bestiary pages for the Legends shade, peddler and wayfarer.
 - [#17](https://github.com/cybersicilian/friendsgiving-mc-27/issues/17): keep future registries, value tables and Ledger objectives data-driven; later implement and validate drop-in generated content against the design bible.
 
