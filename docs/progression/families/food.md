@@ -99,7 +99,8 @@ skip on empty tags), Cafe blood orange, mana berries, black coffee, FD debug pie
      effect; `pack/defaultconfigs/createcafe-server.toml` effectDuration can then go back to default or caffeine becomes a stamina verb.
 2. RightClickHarvest pays Farming XP and draws soil (#101)
    - What: listen to RCH's post-harvest event, pay the crop's `skill_xp` and deplete soil as a break-and-replant would.
-   - Why: a right-click harvest is not a block break, so Core's break XP never fires.
+   - Why: soil depletion must match a break. (XP is done: RCH 4.7.2 on NeoForge posts `BlockEvent.BreakEvent` before
+     each harvest, which Core's `WorkEvents` already pays at lowest priority; the soil draw should hook the same event.)
    - Where: Core farming listener (`exile/skill_xp`, soil model).
    - Done when: right-click harvesting a ripe wheat, FD, Garnished or Cafe crop pays the same XP and soil cost as breaking it.
 3. Read `variety` in the food table
