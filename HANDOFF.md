@@ -78,6 +78,8 @@ Agents:
 - #269 small — client mirror for pile placement and a held rope that survives a restart.
 - #284 medium — a player Resonance pool shown on the Ledger (sources and sinks may need Ian's design).
 - #26 large, #28 medium — Commons: the market counter and Ledger integration; Charter and town hall playtest.
+- #373 small — makeups for the last ~145 wiki item pages (`tools/wiki/makeup.json` rules); done when the build reports one for every item page.
+- #374 small — ore tooltips and ore pages show the mineral and its formula.
 
 Human (Ian):
 - #209 small — whether the single-handle heavy tools take 2 tool handles (the merge is checked by `OneHandleGameTest`).
@@ -87,12 +89,15 @@ Human (Ian):
 - #3 small — make the Prism instance and register it in Modlab.
 - #89, #58, #63 small — review the Magic, flora/fauna/food and Alchemy tabs.
 - #273 small — whether stockpiles should allow non-rectangular cordons (deferred by default).
+- #376 small — copy the star-chart and every-item-makeup rules (`tools/encyclopedia/src/design.md`, Chemistry and alchemy) into the design doc, which agents can't open.
+- #371 small — isolation acts for the elements only makeups hold (magnesium, neon, argon, technetium).
 
 Blocked (the one client slot; never while Ian is playing):
 - #272 small — roped stockpiles look check (ropes, slate and floor by day and night, piles, the view, old stakes).
 - #309 small — Act 0 fire look check (campfire stages, flames by fuel, rain steam, hammerstone bar) and the crucible-fuel call.
 - #215 small — the Act 0 animations, with two clients.
 - #164 medium — Act 0 by hand in a dev world, loose stone to copper pick.
+- #372 small — Exile Core's makeup tooltip in a dev client ("Elements: Fe C", Shift for names).
 - #179 small, #178 medium, #150 small — Immersive Portals and Sable client checks (owned by the Foundry Descent thread).
 
 ## Set up/run/test/deploy
@@ -251,6 +256,7 @@ the pack ships as a packwiz export (`cd pack && packwiz modrinth export`). Serve
 
 Settled decisions are in [docs/decisions.md](docs/decisions.md). Recent ones:
 
+- **The Chemist's Chart is a star chart, and every item has a makeup (Ian, 2026-11-29).** Acts are rings around the fallen star, families are sectors, and every item lists its elements on the wiki and in its tooltip. Minecraft's fantasy substances fold into the six Starfall elements by job (redstone Fulgurium, blaze Pyrrhium, soul and sculk Resonium, slime Tensium, glow and prismarine Prismium, the End Nullium), so no seventh element; new squares are real elements only.
 - **GameTests stand in for client playtests wherever a rule can be checked headlessly** (2026-11-29, issue sweep). A survival `FakePlayer` drives the real `ServerPlayerGameMode.useItemOn` and `destroyBlock` paths, so the event handlers and block code run as they do for a player. Only the look (models, particles, light, HUD) waits for the client slot. Each test was checked with a negative control.
 - **Stockpiles stay axis-aligned rectangles** (#273, deferred). The box volume keeps every consumer simple. If L-shaped yards are wanted, the first step is collinear mid-side posts.
 - **The Ledger reads the purse's synced client state** (#217), not a second copy in `LedgerView`, so it is live while the book is open.
