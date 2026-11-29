@@ -57,6 +57,24 @@ for k in V:
 # A husk is a desert zombie: its rare drops follow the zombie's (copper, not iron), though it spawns in Act 3 (#438).
 ACT["entities/husk"] = MOB_ACT["zombie"]
 
+
+def _drop(item, lo, hi):
+    """One pool: lo-hi of item, one more per Looting level (vanilla's leather and pork shape)."""
+    return {"bonus_rolls": 0.0, "rolls": 1.0, "entries": [{"type": "minecraft:item", "name": item, "functions": [
+        {"function": "minecraft:set_count", "add": False,
+         "count": {"type": "minecraft:uniform", "min": float(lo), "max": float(hi)}},
+        {"function": "minecraft:enchanted_count_increase", "enchantment": "minecraft:looting",
+         "count": {"type": "minecraft:uniform", "min": 0.0, "max": 1.0}}]}]}
+
+
+# Pack jobs the bestiary pages promise (#439): Naturalist's fat is the one lard and blubber, its fur the one fur
+# lining. Manure is not a drop: fed livestock leave night soil (Exile Core body/continence/LivestockNightSoil).
+JOBS = {
+    "entities/pig": [_drop("naturalist:fat", 0, 1)],
+    "entities/polar_bear": [_drop("naturalist:fat", 1, 2), _drop("naturalist:fur", 0, 2)],
+    "entities/wolf": [_drop("naturalist:fur", 0, 1)],
+}
+
 GEAR_RE = re.compile(r"minecraft:(.*_(sword|pickaxe|axe|shovel|hoe|helmet|chestplate|leggings|boots)|bow|crossbow|"
                      r"shield|trident|mace|elytra|fishing_rod|shears|flint_and_steel)$")
 CAST = [("_sword", "small_blade"), ("_pickaxe", "pick_head"), ("_axe", "small_axe_head"), ("_shovel", "adze_head"),
@@ -300,6 +318,8 @@ def main():
         act = ACT[path]
         base = LTAB.get(key, table)  # keep Create: Let The Adventure Begin's additions
         new = fix_table(base, act)
+        if path in JOBS:
+            new["pools"] = new.get("pools", []) + copy.deepcopy(JOBS[path])
         if path.startswith("equipment/"):
             new = {"type": "minecraft:equipment", "pools": []}
         if path.startswith("chests/") and "dispenser" not in path and "intersection_barrel" not in path and "supply" not in path:
