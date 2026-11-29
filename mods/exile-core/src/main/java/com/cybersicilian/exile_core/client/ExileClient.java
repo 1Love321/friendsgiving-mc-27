@@ -13,9 +13,9 @@ import net.neoforged.fml.loading.FMLPaths;
 
 /**
  * Client-only setup. The pack's screens are drawn for GUI scale 3 (design bible: UI kit), so the first launch sets
- * it once. A marker file means a player's own later choice is never overwritten. The pack has no vanilla XP
- * ({@code event/VanillaXpRemoval}), so the XP bar and level number are never drawn. Vanilla's tutorial is always off.
- * The HUD is {@code hud/client/HudPlate}, which also hides the vanilla bars it replaces.
+ * it once. A marker file means a player's own later choice is never overwritten. Vanilla's tutorial is always off.
+ * The HUD is {@code hud/client/HudPlate}, which also hides the vanilla bars it replaces, the XP bar and level number
+ * among them (the pack has no vanilla XP, {@code event/VanillaXpRemoval}).
  */
 public final class ExileClient {
     public static final int DEFAULT_GUI_SCALE = 3;
@@ -29,10 +29,6 @@ public final class ExileClient {
         }));
         com.cybersicilian.exile_core.ui.client.GhostIcons.init();
         com.cybersicilian.exile_core.client.keys.KeyContexts.init(modBus);
-        NeoForge.EVENT_BUS.addListener((RenderGuiLayerEvent.Pre e) -> {
-            if (e.getName().equals(VanillaGuiLayers.EXPERIENCE_BAR) || e.getName().equals(VanillaGuiLayers.EXPERIENCE_LEVEL))
-                e.setCanceled(true);
-        });
         com.cybersicilian.exile_core.cue.client.CueRenderer.init();
         com.cybersicilian.exile_core.cue.client.SpeechRenderer.init();
         com.cybersicilian.exile_core.chemistry.client.MakeupTooltips.init(modBus);
