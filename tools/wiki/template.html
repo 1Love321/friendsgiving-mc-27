@@ -540,6 +540,7 @@ function viewPage(p) {
   h += recipeTable(p.ru, "Used in");
   if (p.usedby && p.usedby.length) h += `<h2>Used in brews</h2>${cards(p.usedby.map(s => BYSLUG.get(s)).filter(Boolean), pageSub)}`;
   if (p.path) h += pathDiagram(p.path);
+  if (p.var && p.var.length) h += `<h2>Variants</h2><p class="meta">${p.var.length} variants share this page; recipes and drops below cover all of them.</p><div class="tw"><table class="wt"><thead><tr><th>Variant</th><th>ID</th><th>Act</th></tr></thead><tbody>${p.var.map(([id, t, a]) => { const i = itemInfo(id); return `<tr><td><span class="il">${slotHTML(i.sp, t, "item")}<span>${esc(t)}</span></span></td><td><code>${esc(id)}</code></td><td class="num">${a ?? ""}</td></tr>`; }).join("")}</tbody></table></div>`;
   if (p.mem && p.mem.length) h += `<h2>Members</h2><p class="meta">${p.memn} entr${p.memn === 1 ? "y" : "ies"} match <code>${esc(p.pat || "")}</code> and share this row of the ledger${p.memn > p.mem.length ? `; the first ${p.mem.length} are shown` : ""}.</p><div class="cards">${p.mem.map(id => { const i = itemInfo(id); return `<${i.s ? `a href="#${i.s}"` : "span"} class="card">${slotHTML(i.sp, i.t, i.k)}<span>${esc(i.t)}<small>${esc(id)}</small></span></${i.s ? "a" : "span"}>`; }).join("")}</div>`;
   h += `</div>`;
   h += navsFor(p);
@@ -657,7 +658,7 @@ function viewMain() {
 let SIDX;
 function search(q, lim = 12) {
   q = q.trim().toLowerCase().replace(/^the\s+/, ""); if (!q) return [];
-  if (!SIDX) SIDX = PAGES.map(p => [p, p.t.toLowerCase(), (p.id || "").toLowerCase()]);
+  if (!SIDX) SIDX = PAGES.map(p => [p, p.t.toLowerCase(), ((p.id || "") + " " + (p.var || []).map(v => v[0] + " " + v[1]).join(" ")).toLowerCase()]);
   const words = q.split(/\s+/);
   const out = [];
   for (const [p, t, id] of SIDX) {
