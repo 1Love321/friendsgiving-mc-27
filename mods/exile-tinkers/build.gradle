@@ -39,6 +39,8 @@ neoForge {
         server {
             server()
             programArgument '--nogui'
+            // A free port: Ian's own client/server may hold 25565 and 25599.
+            programArguments.addAll '--port', '25583'
             systemProperty 'neoforge.enabledGameTestNamespaces', project.mod_id
         }
         gameTestServer {
@@ -65,8 +67,43 @@ configurations {
     runtimeClasspath.extendsFrom localRuntime
 }
 
+repositories {
+    // Modrinth's maven, for Apotheosis and its libraries (Placebo, Apothic Attributes, Apothic Enchanting).
+    exclusiveContent {
+        forRepository { maven { name = 'Modrinth'; url = 'https://api.modrinth.com/maven' } }
+        filter { includeGroup 'maven.modrinth' }
+    }
+    // CurseMaven, for Neo Tinkers' and Neo Mantle, which are CurseForge-only (pack/mods/neotinkers.pw.toml).
+    exclusiveContent {
+        forRepository { maven { name = 'CurseMaven'; url = 'https://cursemaven.com' } }
+        filter { includeGroup 'curse.maven' }
+    }
+}
+
 dependencies {
-    // Other pack mods this one integrates with go here, e.g. compileOnly for an API, localRuntime to test with it.
+    // Neo Tinkers' 3.12.1-v1.33-dev (CurseForge project 1809650, file 9674115) and Neo Mantle 1.21.0-v1.28
+    // (1809664, 9645601): the same files pack/mods pins. Required at runtime.
+    compileOnly "curse.maven:neotinkers-1809650:${neotinkers_file}"
+    localRuntime "curse.maven:neotinkers-1809650:${neotinkers_file}"
+    compileOnly "curse.maven:neomantle-1809664:${neomantle_file}"
+    localRuntime "curse.maven:neomantle-1809664:${neomantle_file}"
+
+    // Apotheosis 8.9.0 with Placebo 9.9.4 and Apothic Attributes 2.11.0 (Modrinth version ids from pack/mods).
+    // Apothic Enchanting 1.6.4 is runtime-only: the bridge names its enchantments in data, never in code.
+    compileOnly "maven.modrinth:rqFWfVlz:${apotheosis_version}"
+    localRuntime "maven.modrinth:rqFWfVlz:${apotheosis_version}"
+    compileOnly "maven.modrinth:tCkE8p2N:${placebo_version}"
+    localRuntime "maven.modrinth:tCkE8p2N:${placebo_version}"
+    compileOnly "maven.modrinth:DGaH8Rh0:${apothic_attributes_version}"
+    localRuntime "maven.modrinth:DGaH8Rh0:${apothic_attributes_version}"
+    localRuntime "maven.modrinth:pL8MtgqY:${apothic_enchanting_version}"
+
+    // Exile Frontier's Foundry stone breaker hook (FoundryStone.registerBreaker). Optional at runtime: only
+    // compat/FrontierCompat names its classes, behind ModList.isLoaded("exile_frontier"). Resolved from the
+    // composite build; Frontier needs Exile Core at runtime.
+    compileOnly "com.cybersicilian.exile_frontier:exile_frontier:0.1.0"
+    localRuntime "com.cybersicilian.exile_frontier:exile_frontier:0.1.0"
+    localRuntime "com.cybersicilian.exile_core:exile_core:0.1.0"
 }
 
 var generateModMetadata = tasks.register('generateModMetadata', ProcessResources) {
