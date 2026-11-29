@@ -67,7 +67,6 @@ Knapping clarity (2026-11-29, #289): synced hard/soft item tags classify tooltip
 
 Weather, disasters and relief (2026-11-29, `main` via `claude/weather` and `claude/weather-relief`; #480, #510, #511): Weather, Storms & Tornadoes drives Core's `world/weather/Sky`; vanilla's per-block rain asks it (#481). Fire, flood and funnels hurt towns, post relief asks, and relief raises regard (#482, Legends `relief/`). Nothing seen in a client. Detail: [docs/weather.md](docs/weather.md).
 
-
 The shop (2026-11-29, `main`, partly uncommitted; [#502](https://github.com/cybersicilian/friendsgiving-mc-27/issues/502)): Terraria-style tile-grid trade screens with a sell/barter counter; Commons' `MarketBuyer` sells market goods at the better of town price and a 0.6 traveller cut. `ShopGameTest` passes; not played by hand. Detail: `mods/exile-core/README.md`, "Shop".
 
 Guns, gunsmithing and brewing (2026-11-29, local branches `claude/gunsmithing` in `../fg-gunsmithing`, stacked on #400, and `claude/brewing-fluids` in `../fg-guns-brewing`, off `63cafa9b`; not pushed): Iron's Arms and Create: Gunsmithing guns built from Tinkers parts on the assembly bench and modified at a gunsmith's vise; Brewin' and Chewin's keg; beverages as fluids. Gun GameTests 15/15, Core builds, boot copy reached Done; nothing seen in a client. Detail: [docs/guns-and-brewing.md](docs/guns-and-brewing.md). Follow-ups #489 to #498.
@@ -76,9 +75,7 @@ The wayside (2026-11-29, `main`, most of it rode in the sweeps 700a8fc0 and a99d
 
 Named geography (2026-11-29, uncommitted; [#485](https://github.com/cybersicilian/friendsgiving-mc-27/issues/485)): regions, rivers, lakes and peaks named from the seed; villages and landmarks named from their site; titles on walking in; `/exile_wilderness places`. 16 JUnit tests pass, Wilderness compiles; not yet seen in a world. Detail: [docs/worldgen.md](docs/worldgen.md), "Named geography".
 
-
 Leads, the pack's quests (2026-11-29, `main`): Core's quests in the Ledger, 43 leads in 10 chapters (Acts 2-3 lack bosses, 10-11 content). Detail and gaps: [docs/leads.md](docs/leads.md); open #259, #260, #470.
-
 
 Ammo stores and turrets (2026-11-29, `main`, uncommitted at writing; #477, #478, #479): arrow rack, ammo crate and munitions rack (tag-filtered storage boxes; opening one refills the ammo slots), the arrow turret (Act 1) and CBC fire control (Act 3) in Core's `defense/`. Detail: [docs/ammo-and-turrets.md](docs/ammo-and-turrets.md).
 
@@ -375,7 +372,6 @@ More GameTest gotchas, from #9:
 ## Deltas
 
 <!-- composite:deltas · newest first; Composite rewrites this block on every merge (ej handoff merge / merge_handoff) -->
-- _Older hand-offs, a line each; `ej handoff log` has them whole:_
 - **2026-11-29 13:26 MST** · me (after codex-mcp-client) · `h-4f73f5` — Forging feedback uses world cues and workpiece progress and frontier marks. **Next:** Client playtest #392: verify cues, quench and readability of markings.
 - **2026-11-29 13:09 MST** · me (after codex-mcp-client) · `h-e5e838` — Completed loaded-mod family audit and verified family GameTests; full server suite blocked by turret test failure **Next:** Resolve #530 and rerun all GameTests before closing #343 **Issues:** opened #530.
 - **2026-11-29 12:56 MST** · local-agent-mode-eng-journal · `h-7825cd` — Create: Numismatics 1.1.0 back for its machines via Exile Compat's NUMISMATICS patch: spur = 1 copper, purse payments/payouts, takings to the owner's account, accounts on the Town Ledger, its coins never made; fixes its payout check. **Next:** #525: client look at the price screens and Bank Terminal, lang override order, a real train toll, full-pack boot test; regenerate progression data with the content index. **Issues:** opened #525; closed #507.
