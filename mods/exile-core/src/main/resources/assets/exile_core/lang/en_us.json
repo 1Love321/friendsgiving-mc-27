@@ -1355,5 +1355,6 @@
   "exile_core.vanity.slot.chest": "Vanity: chest (shown over your chestplate, gives nothing)",
   "exile_core.vanity.slot.legs": "Vanity: legs (shown over your leggings, gives nothing)",
   "exile_core.vanity.slot.feet": "Vanity: feet (shown over your boots, gives nothing)",
-  "exile_core.vanity.slot.cape": "Cape: a cloak made from a banner and cordage"
+  "exile_core.vanity.slot.cape": "Cape: a cloak made from a banner and cordage",
+  "exile_core.carry.too_heavy": "Too heavy: %s %s"
 }

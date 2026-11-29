@@ -24,6 +24,7 @@ public final class ExileCompat {
     /** Curios: the accessory slots, and the ammo slots (compat/curios, gear/AmmoSlots). */
     public static final String CURIOS = "curios";
     public static final String SOPHISTICATED_BACKPACKS = "sophisticatedbackpacks";
+    public static final String CARRY_ON = "carryon";
 
     private ExileCompat() {}
 
@@ -49,6 +50,7 @@ public final class ExileCompat {
             modBus.addListener((net.neoforged.neoforge.event.RegisterGameTestsEvent e) -> e.register(CuriosAccessoryGameTest.class));
         }
         if (mods.isLoaded(SOPHISTICATED_BACKPACKS)) SophisticatedPacks.init(modBus);
+        if (mods.isLoaded(CARRY_ON)) CarryOnCompat.init(game);
         ExileCore.LOGGER.info("Exile Core compat: machine namespaces {}", MachineBuilding.watched());
     }
 }
