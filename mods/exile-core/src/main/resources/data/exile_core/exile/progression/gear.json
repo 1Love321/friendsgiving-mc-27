@@ -7789,34 +7789,22 @@
     {
       "id": "tconstruct:tough_handle",
       "act": 1,
-      "change": "keep",
-      "skill": "smithing",
-      "level": 5,
-      "station": "tconstruct:smeltery_controller"
+      "change": "merge"
     },
     {
       "id": "tconstruct:tough_handle_cast",
       "act": 2,
-      "change": "gate",
-      "skill": "smithing",
-      "level": 10,
-      "station": "tconstruct:smeltery_controller"
+      "change": "merge"
     },
     {
       "id": "tconstruct:tough_handle_red_sand_cast",
       "act": 1,
-      "change": "keep",
-      "skill": "smithing",
-      "level": 5,
-      "station": "tconstruct:smeltery_controller"
+      "change": "merge"
     },
     {
       "id": "tconstruct:tough_handle_sand_cast",
       "act": 1,
-      "change": "keep",
-      "skill": "smithing",
-      "level": 5,
-      "station": "tconstruct:smeltery_controller"
+      "change": "merge"
     },
     {
       "id": "tconstruct:travelers_boots",

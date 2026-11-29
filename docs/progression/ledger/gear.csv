@@ -92,7 +92,10 @@ tconstruct,tconstruct:hammer_head,Hammer Head,item,1,"Part builder from a Tinker
 tconstruct,tconstruct:broad_blade,Broad Blade,item,1,"Part builder from a Tinkers material of the act (stone, flint, wood at Act 0), or cast in the smeltery from Act 1; heavy part",tconstruct:smeltery_controller,smithing,5,keep,,,
 tconstruct,tconstruct:broad_axe_head,Broad Axe Head,item,1,"Part builder from a Tinkers material of the act (stone, flint, wood at Act 0), or cast in the smeltery from Act 1; heavy part",tconstruct:smeltery_controller,smithing,5,keep,,,
 tconstruct,tconstruct:large_plate,Large Plate,item,1,"Part builder from a Tinkers material of the act (stone, flint, wood at Act 0), or cast in the smeltery from Act 1; heavy part",tconstruct:smeltery_controller,smithing,5,keep,,,
-tconstruct,tconstruct:tough_handle,Tough Handle,item,1,"Part builder from a Tinkers material of the act (stone, flint, wood at Act 0), or cast in the smeltery from Act 1; heavy part",tconstruct:smeltery_controller,smithing,5,keep,,,
+tconstruct,tconstruct:tough_handle,Tough Handle,item,1,Not offered: see replaced_by,,,,merge,datapack,tconstruct:tool_handle,"One handle part (Ian, 29 Nov 2026): every tool that took a tough handle takes a tool handle in that slot; heavy tools take 2 handles. Recipes off, out of piglin bartering (exile-tinkers tools/gen_one_handle.py)"
+tconstruct,tconstruct:tough_handle_cast,Tough Handle Gold Cast,item,2,Not offered: see replaced_by,,,,merge,datapack,tconstruct:tool_handle_cast,cast creation off with the tough handle
+tconstruct,tconstruct:tough_handle_sand_cast,Tough Handle Sand Cast,item,1,Not offered: see replaced_by,,,,merge,datapack,tconstruct:tool_handle_sand_cast,cast creation off with the tough handle
+tconstruct,tconstruct:tough_handle_red_sand_cast,Tough Handle Red Sand Cast,item,1,Not offered: see replaced_by,,,,merge,datapack,tconstruct:tool_handle_red_sand_cast,cast creation off with the tough handle
 tconstruct,tconstruct:tough_binding,Tough Binding,item,1,"Part builder from a Tinkers material of the act (stone, flint, wood at Act 0), or cast in the smeltery from Act 1; heavy part",tconstruct:smeltery_controller,smithing,5,keep,,,
 tconstruct,tconstruct:helmet_plating,Helmet Plating,item,1,"Part builder from a Tinkers material of the act (stone, flint, wood at Act 0), or cast in the smeltery from Act 1; cast metal",tconstruct:smeltery_controller,smithing,5,keep,,,
 tconstruct,tconstruct:chestplate_plating,Chestplate Plating,item,1,"Part builder from a Tinkers material of the act (stone, flint, wood at Act 0), or cast in the smeltery from Act 1; cast metal",tconstruct:smeltery_controller,smithing,5,keep,,,
@@ -118,11 +121,11 @@ tconstruct,tconstruct:shuriken,Shuriken,item,0,Flint throwing star,tconstruct:ti
 tconstruct,tconstruct:arrow,Arrow,item,0,Tinkers arrows replace vanilla arrows,tconstruct:tinker_station,smithing,1,keep,,,
 tconstruct,tconstruct:longbow,Longbow,item,1,Bow limbs and string; Archery,tconstruct:tinker_station,smithing,5,keep,,,
 tconstruct,tconstruct:crossbow,Crossbow,item,2,Bow parts and a tough binding; Archery,tconstruct:tinker_station,smithing,10,keep,,,
-tconstruct,tconstruct:sledge_hammer,Sledge Hammer,item,1,"Hammer head, tough handle; Blunt; interim mace until Exile Tinkers' hammer (#6)",tconstruct:tinker_station,smithing,5,keep,,,
-tconstruct,tconstruct:excavator,Excavator,item,1,Large plate; 3x3 digging,tconstruct:tinker_station,smithing,5,keep,,,
+tconstruct,tconstruct:sledge_hammer,Sledge Hammer,item,1,"Hammer head, tool handle; Blunt; interim mace until Exile Tinkers' hammer (#6)",tconstruct:tinker_station,smithing,5,keep,,,
+tconstruct,tconstruct:excavator,Excavator,item,1,Large plate; takes 2 tool handles; 3x3 digging,tconstruct:tinker_station,smithing,5,keep,,,
 tconstruct,tconstruct:broad_axe,Broad Axe,item,1,Broad axe head; Blades,tconstruct:tinker_station,smithing,5,keep,,,
-tconstruct,tconstruct:scythe,Scythe,item,1,Tough parts; Farming,tconstruct:tinker_station,smithing,5,keep,,,
-tconstruct,tconstruct:cleaver,Cleaver,item,1,Broad blade; Blades,tconstruct:tinker_station,smithing,5,keep,,,
+tconstruct,tconstruct:scythe,Scythe,item,1,Broad blade and tough binding; takes 2 tool handles; Farming,tconstruct:tinker_station,smithing,5,keep,,,
+tconstruct,tconstruct:cleaver,Cleaver,item,1,Broad blade; takes 2 tool handles; Blades,tconstruct:tinker_station,smithing,5,keep,,,
 tconstruct,tconstruct:battlesign,Battlesign,item,1,Large plate; Blunt,tconstruct:tinker_station,smithing,5,keep,,,
 tconstruct,tconstruct:throwing_axe,Throwing Axe,item,1,Small axe head; Polearms (thrown),tconstruct:tinker_station,smithing,5,keep,,,
 tconstruct,tconstruct:war_pick,War Pick,item,3,Pick and crossbow; Archery,tconstruct:tinker_station,smithing,15,keep,,,
