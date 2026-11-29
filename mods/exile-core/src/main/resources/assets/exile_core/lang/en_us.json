@@ -700,5 +700,7 @@
   "exile_core.stockpile.view.hint": "Click: take one. Shift: a stack.",
   "exile_core.stockpile.view.count": "%s here",
   "exile_core.stockpile.view.on_top": "On top: click to take",
-  "exile_core.stockpile.view.buried": "Buried under other blocks"
+  "exile_core.stockpile.view.buried": "Buried under other blocks",
+  "exile_core.wield.too_heavy": "%1$s needs %2$s %3$s (you have %4$s): it swings slower and its enchantments do nothing",
+  "exile_core.wield.strained": "%1$s needs %2$s %3$s (you have %4$s): it swings slower"
 }
