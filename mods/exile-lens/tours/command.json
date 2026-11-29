@@ -1,5 +1,5 @@
 {
-  "_comment": "Exile Command's Command Post (docs/invasions-and-command.md): a town on a sky platform, a glass post room 13 blocks up a stone tower, five townspeople with roles (builder mender, farmer hauler, smith guard, scribe medic, hurt cook civilian), a barrel of stores, loose wheat and a TNT hole for the menders. Shots: the tower, the room, the bird's-eye view opened from the post (fog over what it can't see), a box select, the roster (Tab), the next idle unit (period), then the town from the tower after leaving (Escape). Needs Core, Commons and Command: run `jar` in each, then ../../gradlew runClient -PlensTour=command -PlensMods=exile-core,exile-commons,exile-command.",
+  "_comment": "Exile Command's Command Post (docs/invasions-and-command.md): a town on a sky platform, a glass post room 13 blocks up a stone tower, five townspeople with roles (builder mender, farmer hauler, smith guard, scribe medic, hurt cook civilian), a barrel of stores, loose wheat and a TNT hole for the menders. Shots: the tower, the room, the bird's-eye view opened from the post (fog over what it can't see), a box select, the roster (Tab), the next idle unit (period), then the town from the tower after walking off the post (which ends the view). Needs Core, Commons and Command: run `jar` in each, then ../../gradlew runClient -PlensTour=command -PlensMods=exile-core,exile-commons,exile-command.",
   "render_distance": 6,
   "wait_ticks": 20,
   "setup": [
@@ -91,11 +91,10 @@
     {
       "name": "town",
       "commands": [
-        "@key escape",
         "gamemode spectator",
-        "tp @s -4.5 212 4.5 150 28"
+        "tp @s -4.5 209 6.5 150 30"
       ],
-      "wait_ticks": 20
+      "wait_ticks": 30
     }
   ]
 }

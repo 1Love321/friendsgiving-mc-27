@@ -35,8 +35,13 @@ import org.joml.Matrix4f;
 @EventBusSubscriber(modid = ExileCommand.MODID, value = Dist.CLIENT)
 public final class FogOfWar {
     static final int CELL = 2, BUDGET = 600, REBUILD_TICKS = 10;
-    /** Cells this close to the post count as seen: the commander's own room. */
-    static final int NEAR = 4;
+    /** Cells this close to the post count as seen: the post itself. */
+    static final int NEAR = 2;
+    /**
+     * Within this many blocks, a column rising above the commander's eye is the post's own building (the tower, the
+     * room's roof): unseen from inside, but hiding nothing, so it isn't covered.
+     */
+    static final int OWN = 8;
     /** The cover's colour: nearly opaque slate, so the shape of the land barely shows through. */
     static final int COLOR = 0xEE14181E;
     private static final float LIP = 0.02F;
@@ -98,7 +103,8 @@ public final class FogOfWar {
 
     private static boolean seen(Level level, SightGrid g, int i, Vec3 eye) {
         double dx = g.centreX(i) - (post.getX() + 0.5), dz = g.centreZ(i) - (post.getZ() + 0.5);
-        if (dx * dx + dz * dz <= NEAR * NEAR) return true;
+        double d2 = dx * dx + dz * dz;
+        if (d2 <= NEAR * NEAR || d2 <= OWN * OWN && g.top(i) > eye.y - 1) return true;
         return Sight.clear(level, eye, new Vec3(g.centreX(i), g.top(i) + 0.5, g.centreZ(i)));
     }
 

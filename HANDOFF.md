@@ -1,6 +1,6 @@
 # Handoff
 
-**Last updated:** 2026-11-29 11:29 MST, by local-agent-mode-eng-journal: Aeronautics, Sable, Simulated, Offroad and Cosmonautics wired back in: matrix entries for all five, six weave hand-offs (incl. Earlier hand-offs are under Deltas and in `ej handoff log`.
+**Last updated:** 2026-11-29 11:46 MST, by local-agent-mode-eng-journal: Exile Commons: server-wide inflation (price level from coin census vs demand, scales town prices, traveller cut and upkeep; /commons economy), counterfeiting (Coin Die on an anvil, Smithing 30/50/70, forged-quality comp… Earlier hand-offs are under Deltas and in `ej handoff log`.
 
 ## Handoff policy
 
@@ -57,6 +57,10 @@ Prior work and decisions also sit in Ian's Engineering Journal (Composite), jour
 
 ## Current state
 
+Inflation, counterfeiting, Coin Cannon (2026-11-29, Commons + Core `Purse.refuse`, uncommitted; tests 52/52, not seen in a client; #504-#507): see the design bible's economy section.
+
+The shop (2026-11-29, `main`, partly uncommitted; [#502](https://github.com/cybersicilian/friendsgiving-mc-27/issues/502)): Terraria-style tile-grid trade screens with a sell/barter counter; Commons' `MarketBuyer` sells market goods at the better of town price and a 0.6 traveller cut. `ShopGameTest` passes; not played by hand. Detail: `mods/exile-core/README.md`, "Shop".
+
 Weather and natural disasters (2026-11-29, `main`, merged from `claude/weather`; #480, #481, #482): Weather, Storms & Tornadoes is the engine behind Core's `world/weather/Sky`; Core adds wildfire, flash floods, blizzard and sandstorm exposure, ring-capped funnels and a forecast. Tests pass; nothing seen in a client. Detail: [docs/weather.md](docs/weather.md).
 
 Guns, gunsmithing and brewing (2026-11-29, local branches `claude/gunsmithing` in `../fg-gunsmithing`, stacked on #400, and `claude/brewing-fluids` in `../fg-guns-brewing`, off `63cafa9b`; not pushed): Iron's Arms and Create: Gunsmithing guns built from Tinkers parts on the assembly bench and modified at a gunsmith's vise; Brewin' and Chewin's keg; beverages as fluids. Gun GameTests 15/15, Core builds, boot copy reached Done; nothing seen in a client. Detail: [docs/guns-and-brewing.md](docs/guns-and-brewing.md). Follow-ups #489 to #498.
@@ -67,7 +71,7 @@ Named geography (2026-11-29, uncommitted; [#485](https://github.com/cybersicilia
 
 Tanning on the drying rack (2026-11-29, uncommitted; #164, #484): raw hides, barked on the stump, dry to leather; racks in the free 2x2. Detail: [docs/handoff/pack-state.md](docs/handoff/pack-state.md).
 
-Leads, the pack's quests (2026-11-29, `main`): Exile Core's quests in the Ledger (Ian chose them over FTB Quests), merged with PR #248's cues at `c17d6c43`; 43 leads in 10 chapters, Acts 0 to 9, which the game loads. Acts 2 and 3 lack their bosses, 10 and 11 their content. Detail, checks and gaps: [docs/leads.md](docs/leads.md); open: #259, #260, #470.
+Leads, the pack's quests (2026-11-29, `main`): Core's quests in the Ledger, 43 leads in 10 chapters (Acts 2-3 lack bosses, 10-11 content). Detail and gaps: [docs/leads.md](docs/leads.md); open #259, #260, #470.
 
 Ammo and bullet slots (2026-11-29, `main`, swept in over several in-flight commits, the last pieces uncommitted at writing; [#460](https://github.com/cybersicilian/friendsgiving-mc-27/issues/460)): two rows of dedicated worn slots outside the 18-slot bag, `Ammo.Kind` ARROWS (Curios `ammo`: arrows, rockets) and BULLETS (Curios `bullets`: Iron's Arms bullets and boxes, Create: Gunsmithing rounds), 1 of each to start, +1 each for the Quivers and Pouches perks, 3 at most (`libs/exile-rules` `Ammo`). Bows draw from a hand, then the slots, then the bag; Iron's Arms and NTGL reload from the bullet slots first through `@Pseudo` mixins (`mixin/guns/`, `compat/guns/`), which apply only once `claude/gunsmithing` brings the gun mods in. Pickups top up a slot already holding that ammo. `AmmoTest` (7) and `AmmoSlotGameTest` (4) pass; Core's other GameTest failures (redwood family gaps, four shop trade tests, the flaky air-smash kill shot, and the turrets session's in-flight `defense` test) are not from this. Not yet seen in a client. Ammo storage blocks and turrets are a separate session's work. Detail: `mods/exile-core/README.md`, "Ammo slots".
 
@@ -77,13 +81,13 @@ Townsfolk, villages and travelling merchants (2026-11-29, `main`; most of the Co
 
 Room climate (2026-11-29, `main`, uncommitted; [#436](https://github.com/cybersicilian/friendsgiving-mc-27/issues/436), which has the detail and checks): rooms read a temperature and humidity band from the room scan (`libs/exile-rules` `RoomClimate`, Core `world/RoomClimates`); crocks and jars take their spoilage rate from it. Tests pass; not yet seen in a world.
 
-World to 10,000 blocks and biome candidates (2026-11-29, `main`, uncommitted at writing except `RingLayout`, which the in-flight sweep e58ca3b3 took; [#106](https://github.com/cybersicilian/friendsgiving-mc-27/issues/106), [#334](https://github.com/cybersicilian/friendsgiving-mc-27/issues/334)): detail moved to [docs/handoff/pack-state.md](docs/handoff/pack-state.md).
+World to 10,000 blocks, Wake biomes, void edge (2026-11-29, `main`, partly in sweep commits, the rest uncommitted at writing; [#106](https://github.com/cybersicilian/friendsgiving-mc-27/issues/106), [#334](https://github.com/cybersicilian/friendsgiving-mc-27/issues/334)): rings to a 10,000-block square border, void beyond it, and the Wake ring's Sedgemere, Chalk Downs and Hazel Coppice built and boot-tested; client look in [#476](https://github.com/cybersicilian/friendsgiving-mc-27/issues/476), microbiomes drafted in [#503](https://github.com/cybersicilian/friendsgiving-mc-27/issues/503). Detail: [docs/handoff/pack-state.md](docs/handoff/pack-state.md).
 
 Kill cam (2026-11-29, `main`, uncommitted at writing; [#441](https://github.com/cybersicilian/friendsgiving-mc-27/issues/441)): every so often a particularly spectacular kill cuts the view to a slow orbit around the victim, the player's body in shot, with letterbox bars and the shot's name ("Long shot · 62 m", "Triple kill", "The Wither falls"). Detail: [docs/handoff/pack-state.md](docs/handoff/pack-state.md).
 
 Compatibility matrix (2026-11-29): 125 content mods, 288 subsystems in `docs/progression/matrix/`, checked by `tools/progression/check_matrix.py` (0 problems). Aeronautics, Sable, Simulated, Offroad and Cosmonautics are back, with the `SABLE_IDLE_PHYSICS` patch (#203). Detail: [docs/handoff/matrix.md](docs/handoff/matrix.md).
 
-Invasions and the Command Post (2026-11-29, `main`, [docs/invasions-and-command.md](docs/invasions-and-command.md)): Legends invasions and the Exile Command post; 18 GameTests pass, nothing seen in a client (#421, #422; Ian's calls #423). Detail: [docs/handoff/pack-state.md](docs/handoff/pack-state.md).
+Invasions and the Command Post (2026-11-29, `main`, [docs/invasions-and-command.md](docs/invasions-and-command.md)): Legends invasions and the Exile Command post, whose view is now bird's-eye with fog over everything the post can't see; roles and RTS controls. 19 GameTests pass. The view, fog, roster and roles were seen in a dev client through the Exile Lens tour `mods/exile-lens/tours/command.json` (Lens gained `@use` on blocks, `@key` and `@drag`); live input, Sodium and Iris are unchecked (#422; gaps #466-#468; invasions #421; Ian's calls #423). Detail: [docs/handoff/pack-state.md](docs/handoff/pack-state.md).
 
 Memory budget (2026-11-29, `main`, uncommitted at writing; [#443](https://github.com/cybersicilian/friendsgiving-mc-27/issues/443)): the pack must run with 8 GB given to Minecraft, the e4mc host included. Detail: [docs/handoff/pack-state.md](docs/handoff/pack-state.md).
 
@@ -108,7 +112,7 @@ Contextual keys (2026-11-29, #205, #234): a key means one thing at a time, chose
 
 Industry weave (2026-11-29, `main`, uncommitted at writing): detail moved to [docs/handoff/pack-state.md](docs/handoff/pack-state.md).
 
-Magic (2026-11-29, `main`, uncommitted at writing): the pack's magic is now *The Resonant Art*, one system across Iron's Spells, Ars Nouveau 5.13.5, Botania (1.21.1-457-SNAPSHOT, upstream's beta port) and Neo Vitae 1.1.54 (Blood Magic's 1.21.1 rewrite). Mana pools have a Liquid Resonance face for Create pipes (2026-11-29, [#384](https://github.com/cybersicilian/friendsgiving-mc-27/issues/384); Source jar and altar faces still open there). Detail: [docs/handoff/pack-state.md](docs/handoff/pack-state.md).
+Magic (2026-11-29, `main`, uncommitted at writing): the pack's magic is now *The Resonant Art*, one system across Iron's Spells, Ars Nouveau 5.13.5, Botania (1.21.1-457-SNAPSHOT, upstream's beta port) and Neo Vitae 1.1.54 (Blood Magic's 1.21.1 rewrite). Mana pools, Source jars and the altar have Liquid Resonance faces for Create pipes (2026-11-29, #384 closed); Ars' Source costs return in [#509](https://github.com/cybersicilian/friendsgiving-mc-27/issues/509). Detail: [docs/handoff/pack-state.md](docs/handoff/pack-state.md).
 
 
 Exile Core world systems (#16, 2026-11-29): Detail: [docs/handoff/pack-state.md](docs/handoff/pack-state.md).
@@ -145,6 +149,8 @@ Exile Frontier (2026-11-29; detail in [docs/handoff/frontier.md](docs/handoff/fr
 
 - Agents: #490 medium: Create: Gunsmithing at runtime, then PRs for `claude/gunsmithing` and `claude/brewing-fluids` (Ian pushes); done when a nailgun plan builds and NTGL damage scales by barrel.
 - Agents: [#499](https://github.com/cybersicilian/friendsgiving-mc-27/issues/499) small (dev client, then Ian): look pass on the `wayside` tour, tune spacing and loot; done when the shots pass and docs/worldgen.md records the tuning.
+- Agents: [#476](https://github.com/cybersicilian/friendsgiving-mc-27/issues/476) small (dev client): first look at the Wake biomes (`-PlensTour=wake`) and the void beyond the border; done when the issue's boxes are ticked.
+- Human (Ian): [#503](https://github.com/cybersicilian/friendsgiving-mc-27/issues/503) small: pick which of the twelve drafted microbiomes to build (docs/biomes.md); then it is an agents' medium.
 - Agents: [#485](https://github.com/cybersicilian/friendsgiving-mc-27/issues/485) small (dev client): first look at named geography; done when every box on the issue is ticked.
 - Agents: [#452](https://github.com/cybersicilian/friendsgiving-mc-27/issues/452) small (client): first look at townsfolk and merchants in a world with a village (conversion, day and beds, guards, merchant circuits and trades); done when every box on the issue is ticked or split off.
 - Agents: [#425](https://github.com/cybersicilian/friendsgiving-mc-27/issues/425) small: the full-manifest client crashes entering any world (Immersive Portals 6.0.7 vs Sodium 0.8.13); blocks every client check below. Done when a full-manifest client enters a singleplayer world and the roster row says which way it went.
@@ -152,8 +158,9 @@ Exile Frontier (2026-11-29; detail in [docs/handoff/frontier.md](docs/handoff/fr
 - Agents: [#441](https://github.com/cybersicilian/friendsgiving-mc-27/issues/441) small (client): first look at the kill cam (`../../gradlew runClient -PlensTour=killcam -PlensMods=exile-core` in `mods/exile-lens`, then real kills in the pack client with Sodium and Iris) and tune its points with Ian; done when every box on the issue is ticked.
 - Agents: [#426](https://github.com/cybersicilian/friendsgiving-mc-27/issues/426) small: what is left of the wild and hostile mods (lore lines, hunt banners, client and spawn check, including a first look at the new vanity slots and banner cloaks). Done when every box on the issue is ticked or split off.
 - Agents: [#421](https://github.com/cybersicilian/friendsgiving-mc-27/issues/421) small (client): play the Hollowed Muster in a dev client (herald, bar, sides, breachers, townspeople targeted) and tune chance and wave sizes; done when every box on the issue is ticked or has a fix.
-- Agents: [#422](https://github.com/cybersicilian/friendsgiving-mc-27/issues/422) medium (client): first look at the Command Post view, roster, RTS keys and roles in a dev client; done when every box on the issue is ticked or has a fix.
+- Agents: [#422](https://github.com/cybersicilian/friendsgiving-mc-27/issues/422) medium (client): by hand in a dev client: live pan, turn, zoom and orders in the bird's-eye view, Sodium and Iris with the fog; done when every box on the issue is ticked or has a fix.
 - Agents: #477 small (pack run): fire control on a real CBC mount; done when it kills a hostile for every facing.
+- Human (Ian): [#502](https://github.com/cybersicilian/friendsgiving-mc-27/issues/502) small: trade at a wandering trader with the shop's counter (sell, barter, ctrl-click, market goods in gold) and call the controls and the 0.6 traveller's cut; done when his changes are in.
 - Human (Ian): #479 small: ammo store and turret art; done when approved.
 - Human (Ian): [#451](https://github.com/cybersicilian/friendsgiving-mc-27/issues/451) small: verdicts on the late-game holes wave (29 mods, Acts 4-9) and its four calls; done when every row has a verdict.
 - Human (Ian): [#473](https://github.com/cybersicilian/friendsgiving-mc-27/issues/473) small: verdicts on the SevTech wave (4 staging ideas, 6 mods); decide the shared act first (#262). Done when every row has a verdict.
@@ -191,7 +198,7 @@ Blocked: #478 medium (gun turret) waits for `claude/gunsmithing` to merge.
 ## Set up/run/test/deploy
 
 Java 21. `./gradlew buildMods` from the root, or `./gradlew :exile_core:build`. A dev client: `cd mods/exile-core && ../../gradlew runClient`.
-Rules tests: `cd libs/exile-rules && ../../gradlew test` (plain Java, runs anywhere). Core GameTests with Botania, Create and CEI (the Resonance faces, #384): `./gradlew :exile-core:runGameTestServer -PwithBotania` (the congruency audit then fails on Botania's planks by design; run it in a copy of the tree when other sessions are building, since a shared `build/` can vanish mid-run). Data packs: `python3 datapacks/tools/check_datapacks.py`. World look: `(cd mods/exile-wilderness && ../../gradlew build)`, then `cd mods/exile-lens && ../../gradlew runClient -PlensTour=survey` (or `redwoods`) (graphical session; shots in `run/screenshots/`). In game: `/exile stats`, `/exile scanroom`. Deploy: install jars into a launcher instance with Modlab (Install links `dist/<modid>.jar` into `mods/`);
+Rules tests: `cd libs/exile-rules && ../../gradlew test` (plain Java, runs anywhere). Core GameTests with Botania, Ars Nouveau, Neo Vitae, Create and CEI (the Resonance faces, #384): `./gradlew :exile-core:runGameTestServer -PwithMagic` (the congruency audit then fails on the magic mods' blocks by design; run it in a copy of the tree when other sessions are building, since a shared `build/` can vanish mid-run). Until [#508](https://github.com/cybersicilian/friendsgiving-mc-27/issues/508) lands, Core's GameTest server crashes at start without Weather 2. Data packs: `python3 datapacks/tools/check_datapacks.py`. World look: `(cd mods/exile-wilderness && ../../gradlew build)`, then `cd mods/exile-lens && ../../gradlew runClient -PlensTour=survey` (or `redwoods`) (graphical session; shots in `run/screenshots/`). In game: `/exile stats`, `/exile scanroom`. Deploy: install jars into a launcher instance with Modlab (Install links `dist/<modid>.jar` into `mods/`);
 the pack ships as a packwiz export (`cd pack && packwiz modrinth export`). Server boot test: `pack/tools/boot-test.sh` (Mac; needs packwiz and network). Client: import the `.mrpack` from `packwiz modrinth export` into Prism Launcher, or point a Prism instance's pre-launch command at packwiz-installer-bootstrap with `pack/pack.toml`. Server hosting is not chosen.
 
 ## Open work
@@ -201,10 +208,10 @@ the pack ships as a packwiz export (`cd pack && packwiz modrinth export`). Serve
 - [#485](https://github.com/cybersicilian/friendsgiving-mc-27/issues/485) Named geography: in-game check, Tectonic trace cost, map drawing, one naming table, fords for #131.
 - [#452](https://github.com/cybersicilian/friendsgiving-mc-27/issues/452): townsfolk and merchants, first look in a client. [#453](https://github.com/cybersicilian/friendsgiving-mc-27/issues/453): village biome accents on outfits. [#454](https://github.com/cybersicilian/friendsgiving-mc-27/issues/454): specialists' personal names.
 - [#131](https://github.com/cybersicilian/friendsgiving-mc-27/issues/131): settlements rework (steadings, hamlets, hubs; siting, paths to hubs). [#469](https://github.com/cybersicilian/friendsgiving-mc-27/issues/469): hubs grow on their own (repair derelicts, then build on plots).
-- Leads (quests): [#259](https://github.com/cybersicilian/friendsgiving-mc-27/issues/259) client playtest; [#260](https://github.com/cybersicilian/friendsgiving-mc-27/issues/260) boss leads for Acts 2, 3 and 9's Starfall, chapters for 10 and 11; [#261](https://github.com/cybersicilian/friendsgiving-mc-27/issues/261) learned flags as gates; [#262](https://github.com/cybersicilian/friendsgiving-mc-27/issues/262) shared town leads; [#263](https://github.com/cybersicilian/friendsgiving-mc-27/issues/263) pinned lead outside the book; [#470](https://github.com/cybersicilian/friendsgiving-mc-27/issues/470) amethyst in Act 1's fork.
+- Leads (quests): issues and detail in [docs/handoff/open-issues.md](docs/handoff/open-issues.md).
 - [#451](https://github.com/cybersicilian/friendsgiving-mc-27/issues/451): Ian's verdicts on the late-game holes wave (docs/inspiration/2026-11-29-late-game-holes.md).
 
-- [#447](https://github.com/cybersicilian/friendsgiving-mc-27/issues/447) Industrial weave: GregTech-style shells as the spine of industry and automation (not GregTech itself). Children: [#448](https://github.com/cybersicilian/friendsgiving-mc-27/issues/448) Pyrrhium coils, [#449](https://github.com/cybersicilian/friendsgiving-mc-27/issues/449) ports with a role, [#450](https://github.com/cybersicilian/friendsgiving-mc-27/issues/450) clean room. The mega multiblocks are Act 10's Reach gates (also under [#434](https://github.com/cybersicilian/friendsgiving-mc-27/issues/434)): [#461](https://github.com/cybersicilian/friendsgiving-mc-27/issues/461) Great Flywheel, [#462](https://github.com/cybersicilian/friendsgiving-mc-27/issues/462) Mega Foundry, [#463](https://github.com/cybersicilian/friendsgiving-mc-27/issues/463) Discharge Tower, [#464](https://github.com/cybersicilian/friendsgiving-mc-27/issues/464) Prism Array.
+- [#447](https://github.com/cybersicilian/friendsgiving-mc-27/issues/447) Industrial weave (detail in [docs/handoff/open-issues.md](docs/handoff/open-issues.md)).
 - Ammo stores and turrets: #477 fire control on a real CBC mount; #478 gun turret; #479 art review.
 - [#436](https://github.com/cybersicilian/friendsgiving-mc-27/issues/436) Room climate: in-world check of the bands, then camp stations, greenhouses, critters, thaw and the Ledger line read it; Serene Seasons.
 - [#475](https://github.com/cybersicilian/friendsgiving-mc-27/issues/475) Irrigation and water capture (`docs/irrigation-and-water.md`): step 1, dry fields, built (Core `world/FieldWater`, uncommitted at writing; client check pending); next cistern, dew cairn, wells on a shared region aquifer, then ditch, olla, bronze drip line.
@@ -212,7 +219,6 @@ the pack ships as a packwiz export (`cd pack && packwiz modrinth export`). Serve
 - Compatibility matrix gaps (`docs/progression/matrix.md`): #427, #428, #429, #430; rule 1 overlaps #432 (Ian); vanilla jar index #433; Acts 10-11 empty #434; Sable idle lag in the client #203.
 - [#337](https://github.com/cybersicilian/friendsgiving-mc-27/issues/337) Horseman, whistle gated by Herder's Training.
 - [#338](https://github.com/cybersicilian/friendsgiving-mc-27/issues/338) Create Horse Power and its JEI dependency.
-- [#397](https://github.com/cybersicilian/friendsgiving-mc-27/issues/397) Cosmonautics and Aeronautics in the industry weave.
 - [#421](https://github.com/cybersicilian/friendsgiving-mc-27/issues/421) Invasions: first client playtest and tuning.
 - [#422](https://github.com/cybersicilian/friendsgiving-mc-27/issues/422) Command Post: first client check and gaps.
 - [#423](https://github.com/cybersicilian/friendsgiving-mc-27/issues/423) Invasions and the Command Post: Ian's calls.
@@ -226,8 +232,6 @@ the pack ships as a packwiz export (`cd pack && packwiz modrinth export`). Serve
 - [#425](https://github.com/cybersicilian/friendsgiving-mc-27/issues/425): client crash on entering a world, Immersive Portals 6.0.7's Sodium mixin vs Sodium 0.8.13.
 - [#443](https://github.com/cybersicilian/friendsgiving-mc-27/issues/443): memory budget, the cases not yet measured (`docs/memory-budget.md`).
 - [#366](https://github.com/cybersicilian/friendsgiving-mc-27/issues/366): swinging doors and the subtle-animation mods: check in the pack client (Sodium, Iris, two players), tune the swing, fps budget.
-- [#228](https://github.com/cybersicilian/friendsgiving-mc-27/issues/228): roped stockpiles. Compile, playtest, the listed gaps and the art requests.
-- [#226](https://github.com/cybersicilian/friendsgiving-mc-27/issues/226): ghost icons for third-party slots.
 - [#286](https://github.com/cybersicilian/friendsgiving-mc-27/issues/286): clay forming controls: no accidental form change when clay runs out, backward cycling, a whole-form view or layer count.
 - [#287](https://github.com/cybersicilian/friendsgiving-mc-27/issues/287): native copper has no source; the first_copper hint and its melting row are dead.
 - [#288](https://github.com/cybersicilian/friendsgiving-mc-27/issues/288): verify crucible pours: casting matches `#c:molten_copper`, the crucible makes `tconstruct:molten_copper`.
@@ -235,7 +239,7 @@ the pack ships as a packwiz export (`cd pack && packwiz modrinth export`). Serve
 - [#274](https://github.com/cybersicilian/friendsgiving-mc-27/issues/274): Ian's verdicts on the inspiration wave in `docs/inspiration/`.
 - [#298](https://github.com/cybersicilian/friendsgiving-mc-27/issues/298): Carry On gated by Construction. [#299](https://github.com/cybersicilian/friendsgiving-mc-27/issues/299): hunt trophies that ward settlements.
 - [#314](https://github.com/cybersicilian/friendsgiving-mc-27/issues/314): bug collecting (Bok's Butterflies, critter jars). [#315](https://github.com/cybersicilian/friendsgiving-mc-27/issues/315): rockhounding specimens. [#316](https://github.com/cybersicilian/friendsgiving-mc-27/issues/316): husbandry on the shared genome, Naturalist for wild species.
-- Inspiration waves: the approved games-and-mods rows are #320 to #334 (list in [docs/handoff/pack-state.md](docs/handoff/pack-state.md)); waiting on Ian: [#274](https://github.com/cybersicilian/friendsgiving-mc-27/issues/274), [#451](https://github.com/cybersicilian/friendsgiving-mc-27/issues/451), [#473](https://github.com/cybersicilian/friendsgiving-mc-27/issues/473) (SevTech).
+- Inspiration waves #320-#334: detail in [docs/handoff/open-issues.md](docs/handoff/open-issues.md).
 
 - #51: the Ledger. First slice landed (Self, Feats, Settle/Make/Fight with perk constellations, Meals and home, Body); Housing, Library, Bestiary and the in-hand first-person form remain.
 - #217: purse and Resonance on the Ledger. #218: Ledger and nearby-storage sprites (art). #219: nearby storage playtest and reach growth.
@@ -353,10 +357,9 @@ More GameTest gotchas, from #9:
 - The GameTest keeps only its own chunks entity-ticking, so a mob that moves away freezes. Force-load the arena's chunks.
 - On a dev server, `/test` results go only to players' chat; failures also reach the log through `LogTestReporter`, so to read results over RCON, grep the log for `failed at`.
 
-A temporary Java 25 runtime at `/private/tmp/friendsgiving-jdk25/Contents/Home` was used for the build; this is not a durable installation. A Minecraft launcher installation has not been found. The development client created the Minecraft assets cache but failed before rendering because SDL reported no available video device. Composite CLI access was hanging; Modlab does not list a Minecraft-specific template. Do not claim the project has been registered or launched without checking.
-
 ## Decisions
 
+- 2026-11-29 (world edge, Ian: "it should just be void beyond that radius"): chunks wholly outside the 10,000-block border generate empty, by two Wilderness mixins asking the ring source (`void_beyond_border`), rather than a density function, because a density function can't see x and z and Tectonic owns the noise settings. Microbiomes (Ian: "volcanoes, calderas, basins") are features inside biomes, not biomes, so they need no climate slot or ring change (#503).
 - 2026-11-29 (weather, Ian chose WS&T as the engine and all four disasters): WS&T owns what the weather is, Core what it does; everything asks `Sky`, never `level.isRaining()`. Full: [docs/decisions.md](docs/decisions.md).
 - 2026-11-29 (named geography, #485): regions are clumps of ring cells, so they end where biomes change and never cross a ring; rivers are traced to their whole run so one river has one name; all from the seed, nothing saved; villages are named at their structure start so title and town agree.
 - 2026-11-29 (ammo stores and turrets): stores are tag-filtered storage boxes; turrets are one Core core with a launcher per ammo kind, and fire control only lays and fires a CBC mount (by reflection), so CBC stays the one mounted-gun family. Why: [docs/ammo-and-turrets.md](docs/ammo-and-turrets.md).
@@ -372,7 +375,7 @@ A temporary Java 25 runtime at `/private/tmp/friendsgiving-jdk25/Contents/Home` 
 
 <!-- composite:deltas · newest first; Composite rewrites this block on every merge (ej handoff merge / merge_handoff) -->
 - _Older hand-offs, a line each; `ej handoff log` has them whole:_
-- **2026-11-29 11:29 MST** · local-agent-mode-eng-journal · `h-bf596d` — Aeronautics, Sable, Simulated, Offroad and Cosmonautics wired back in: matrix entries for all five, six weave hand-offs (incl. **Next:** #203 client check of the idle-physics fix (world loaded, ship assembled then disassembled); #381 Offroad earthworks and client lag; #426 Void Worm and Wildfire calls; verify the two datapack override… **Issues:** closed #149, #397, #431.
+- **2026-11-29 11:46 MST** · local-agent-mode-eng-journal · `h-31ebfe` — Exile Commons: server-wide inflation (price level from coin census vs demand, scales town prices, traveller cut and upkeep; /commons economy), counterfeiting (Coin Die on an anvil, Smithing 30/50/70, forged-quality component, purse refuses via new Core Purse.… **Next:** #504 calibrate inflation defaults in a playtest; #506 close the merchant payment-slot gap for forged coins; #505 coin turret once Core's turret core lands (fork h-51b12c); #507 Numismatics machines o… **Issues:** opened #504, #505, #506, #507.
 <!-- /composite:deltas -->
 
 Earlier plain-text deltas: [docs/handoff/deltas-archive.md](docs/handoff/deltas-archive.md).
