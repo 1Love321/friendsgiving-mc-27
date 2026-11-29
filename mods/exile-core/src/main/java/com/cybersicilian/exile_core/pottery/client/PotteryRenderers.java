@@ -39,15 +39,21 @@ final class PotteryRenderers {
 
     static final class Kiln implements BlockEntityRenderer<PitKilnBlockEntity> {
         private static final float[][] SPOTS = {{0.28f, 0.28f}, {0.72f, 0.28f}, {0.28f, 0.72f}, {0.72f, 0.72f}};
+        /** Filling and lighting effects (drop-in tween, particles): see {@link KilnEffects}. */
+        private final KilnEffects effects = new KilnEffects();
+
+        static float[] spot(int i) { return SPOTS[i % SPOTS.length]; }
 
         @Override
         public void render(PitKilnBlockEntity be, float partialTick, PoseStack pose, MultiBufferSource buffers, int light, int overlay) {
             int stage = be.getBlockState().getValue(PitKilnBlock.STAGE);
+            float now = be.getLevel() == null ? 0f : be.getLevel().getGameTime() + partialTick;
+            effects.update(be, now);
             if (stage == PitKilnBlock.BURNING || stage == PitKilnBlock.FUELLED) return; // under the fuel
             for (int i = 0; i < PitKilnBlockEntity.SLOTS; i++) {
                 ItemStack s = be.pieces().get(i);
                 if (s.isEmpty()) continue;
-                float y = stage == PitKilnBlock.FIRED ? 0.2f : 0.08f;
+                float y = (stage == PitKilnBlock.FIRED ? 0.2f : 0.08f) + effects.drop(be, i, now);
                 flatItem(s, pose, buffers, light, SPOTS[i][0], y, SPOTS[i][1], 0.45f, i, be.getLevel());
             }
         }
