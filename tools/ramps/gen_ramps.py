@@ -4,11 +4,14 @@
 The table is mods/exile-core/src/main/resources/exile_core/ramps.json; RampRegistry registers one <id>_ramp block per
 row from the same file. This writes:
 
-- the three wedge meshes (steep, low, high) as OBJ files with one material library, and a parent model per slope
-  (NeoForge's OBJ loader; true sloped faces, sides drawn with the block's own texture, pixel-aligned with neighbours);
-- per ramp: a child model per slope (its side and top textures), the blockstate, the item model, the loot table and
-  the recipe (one base block makes one ramp);
+- the wedge meshes, one per ramp piece plus a full-height one for the item icon, as OBJ files with one material
+  library, and a parent model each (NeoForge's OBJ loader; true sloped faces, sides drawn with the block's own
+  texture, pixel-aligned with neighbours);
+- per ramp: a child model per piece (its side and top textures), the blockstate, the item model, the loot table (only
+  the top piece drops the ramp) and the recipe (one base block makes one ramp);
 - the ramps' entries in the mineable tags and en_us.json (other entries in those files are kept as they are).
+
+Old ramp models and meshes the table no longer plans are deleted.
 
 Usage: python3 tools/ramps/gen_ramps.py [--check]   (--check fails if any file is stale, and writes nothing)
 """
@@ -25,8 +28,11 @@ ASSETS = CORE / "assets/exile_core"
 DATA = CORE / "data/exile_core"
 NS = "exile_core"
 
-# Slope name -> (downhill height, uphill height) in blocks. Must match building/RampSlope.java.
-SLOPES = {"steep": (0.0, 1.0), "low": (0.0, 0.5), "high": (0.5, 1.0)}
+# Blocks of run for one block of rise. Must match RampBlock.LENGTH.
+LENGTH = 4
+# Model name -> (downhill height, uphill height) in blocks: piece_1 at the foot, piece_<LENGTH> against the step.
+PIECES = {f"piece_{p}": ((p - 1) / LENGTH, p / LENGTH) for p in range(1, LENGTH + 1)}
+ICON = ("icon", (0.0, 1.0))
 # Blockstate y rotation for each uphill direction; the meshes climb toward north.
 FACINGS = {"north": 0, "east": 90, "south": 180, "west": 270}
 
@@ -98,12 +104,12 @@ def planned() -> dict[Path, str]:
     files: dict[Path, str] = {}
     models = ASSETS / "models"
     files[models / "block/ramp/ramp.mtl"] = MTL
-    for slope, (h0, h1) in SLOPES.items():
-        files[models / f"block/ramp/{slope}.obj"] = wedge_obj(h0, h1)
-        files[models / f"block/ramp/{slope}.json"] = dumps({
+    for shape, (h0, h1) in [*PIECES.items(), ICON]:
+        files[models / f"block/ramp/{shape}.obj"] = wedge_obj(h0, h1)
+        files[models / f"block/ramp/{shape}.json"] = dumps({
             "parent": "minecraft:block/block",
             "loader": "neoforge:obj",
-            "model": f"{NS}:models/block/ramp/{slope}.obj",
+            "model": f"{NS}:models/block/ramp/{shape}.obj",
             "flip_v": False,
             "emissive_ambient": False,
             "textures": {"particle": "#side"},
@@ -113,26 +119,30 @@ def planned() -> dict[Path, str]:
         name = f"{row['id']}_ramp"
         side = row["side"]
         top = row.get("top", side)
-        for slope in SLOPES:
-            files[models / f"block/{name}_{slope}.json"] = dumps({
-                "parent": f"{NS}:block/ramp/{slope}",
+        for shape in [*PIECES, ICON[0]]:
+            files[models / f"block/{name}_{shape}.json"] = dumps({
+                "parent": f"{NS}:block/ramp/{shape}",
                 "textures": {"side": side, "top": top, "particle": side},
             })
-        files[models / f"item/{name}.json"] = dumps({"parent": f"{NS}:block/{name}_steep"})
+        files[models / f"item/{name}.json"] = dumps({"parent": f"{NS}:block/{name}_{ICON[0]}"})
         variants = {}
         for facing, y in FACINGS.items():
-            for slope in SLOPES:
-                variant = {"model": f"{NS}:block/{name}_{slope}"}
+            for p in range(1, LENGTH + 1):
+                variant = {"model": f"{NS}:block/{name}_piece_{p}"}
                 if y:
                     variant["y"] = y
-                variants[f"facing={facing},slope={slope}"] = variant
+                variants[f"facing={facing},piece={p}"] = variant
         files[ASSETS / f"blockstates/{name}.json"] = dumps({"variants": variants})
         files[DATA / f"loot_table/blocks/{name}.json"] = dumps({
             "type": "minecraft:block",
             "pools": [{
                 "rolls": 1,
                 "entries": [{"type": "minecraft:item", "name": f"{NS}:{name}"}],
-                "conditions": [{"condition": "minecraft:survives_explosion"}],
+                "conditions": [
+                    {"condition": "minecraft:block_state_property", "block": f"{NS}:{name}",
+                     "properties": {"piece": str(LENGTH)}},
+                    {"condition": "minecraft:survives_explosion"},
+                ],
             }],
             "random_sequence": f"{NS}:blocks/{name}",
         })
@@ -161,10 +171,22 @@ def planned() -> dict[Path, str]:
     return files
 
 
+def leftovers(plan: dict[Path, str]) -> list[Path]:
+    """Ramp models and meshes on disk that the plan no longer writes."""
+    models = ASSETS / "models/block"
+    found = [*(models / "ramp").glob("*"), *models.glob("*_ramp_*.json")]
+    return [p for p in found if p not in plan]
+
+
 def main() -> int:
     check = "--check" in sys.argv[1:]
+    plan = planned()
     stale = []
-    for path, text in planned().items():
+    for path in leftovers(plan):
+        stale.append(path.relative_to(ROOT))
+        if not check:
+            path.unlink()
+    for path, text in plan.items():
         if path.exists() and path.read_text() == text:
             continue
         stale.append(path.relative_to(ROOT))

@@ -1,8 +1,0 @@
-{
-  "parent": "exile_core:block/ramp/high",
-  "textures": {
-    "side": "minecraft:block/cobblestone",
-    "top": "minecraft:block/cobblestone",
-    "particle": "minecraft:block/cobblestone"
-  }
-}

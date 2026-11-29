@@ -1,8 +1,0 @@
-{
-  "parent": "exile_core:block/ramp/high",
-  "textures": {
-    "side": "minecraft:block/dirt",
-    "top": "minecraft:block/dirt_path_top",
-    "particle": "minecraft:block/dirt"
-  }
-}

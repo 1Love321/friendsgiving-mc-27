@@ -1,0 +1,8 @@
+{
+  "parent": "exile_core:block/ramp/piece_1",
+  "textures": {
+    "side": "minecraft:block/stone_bricks",
+    "top": "minecraft:block/stone_bricks",
+    "particle": "minecraft:block/stone_bricks"
+  }
+}

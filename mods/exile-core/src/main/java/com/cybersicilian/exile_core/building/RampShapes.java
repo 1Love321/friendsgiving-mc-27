@@ -7,67 +7,77 @@ import net.minecraft.world.phys.shapes.Shapes;
 import net.minecraft.world.phys.shapes.VoxelShape;
 
 /**
- * A ramp's shapes. Minecraft collides with boxes only, so the slope is a staircase of risers one sixteenth of a block
- * high: anything that can step up a sixteenth (every mob, mount and player, and any vehicle entity with a step height)
- * rides up it without a jolt, where a bare block needs a full jump. Each riser sits half a tread early, so the stepped
- * surface stays within a thirty-second of the drawn slope.
+ * The shapes of one ramp piece. A ramp is {@link RampBlock#LENGTH} pieces that climb one block between them, so piece
+ * {@code p} (1 at the foot, {@code LENGTH} against the step) runs from {@code (p - 1) / LENGTH} to {@code p / LENGTH}
+ * of a block high.
  *
- * <p>The outline and selection shape uses four steps, so the highlight reads as a wedge instead of sixteen lines. The
- * occlusion shape (face culling, light) stays wholly under the drawn slope, so a ramp beside a wall never hides a
- * sliver of the wall it doesn't cover.
+ * <p>Minecraft collides with boxes only, so each piece's slope is a staircase of risers one sixteenth of a block high:
+ * anything that can step up a sixteenth (every mob, mount and player, and any vehicle entity with a step height) rides
+ * up without a jolt. Each riser sits half a tread early, so the stepped surface stays within a thirty-second of the
+ * drawn slope. The outline uses half as many risers, and the occlusion shape (face culling, light) stays wholly under
+ * the drawn slope, so a ramp beside a wall never hides a sliver of the wall it doesn't cover.
  */
 public final class RampShapes {
     private RampShapes() {}
 
-    private static final int COLLISION_STEPS_PER_BLOCK = 16;
-    private static final int OUTLINE_STEPS_PER_BLOCK = 4;
+    private static final int SIXTEENTHS = 16;
 
-    private static final Map<RampSlope, Map<Direction, VoxelShape>> COLLISION = build(COLLISION_STEPS_PER_BLOCK, 0.5, 1);
-    private static final Map<RampSlope, Map<Direction, VoxelShape>> OUTLINE = build(OUTLINE_STEPS_PER_BLOCK, 0.5, 1);
+    private static final VoxelShape[][] COLLISION = build(1, 0.5, 1);
+    private static final VoxelShape[][] OUTLINE = build(2, 0.5, 1);
     /** Riser i starts at t = i / steps at the height the slope has there, so it never pokes above the slope. */
-    private static final Map<RampSlope, Map<Direction, VoxelShape>> OCCLUSION = build(COLLISION_STEPS_PER_BLOCK, 0, 0);
+    private static final VoxelShape[][] OCCLUSION = build(1, 0, 0);
 
     /** The fine stepped shape entities collide with. {@code uphill} is the direction the ramp climbs toward. */
-    public static VoxelShape collision(RampSlope slope, Direction uphill) {
-        return COLLISION.get(slope).get(uphill);
+    public static VoxelShape collision(int piece, Direction uphill) {
+        return COLLISION[piece - 1][uphill.get2DDataValue()];
     }
 
-    /** The coarse shape for the outline and clicks. */
-    public static VoxelShape outline(RampSlope slope, Direction uphill) {
-        return OUTLINE.get(slope).get(uphill);
+    /** The coarser shape for the outline and clicks. */
+    public static VoxelShape outline(int piece, Direction uphill) {
+        return OUTLINE[piece - 1][uphill.get2DDataValue()];
     }
 
     /** The shape that hides neighbours' faces and blocks light: never more than the drawn wedge. */
-    public static VoxelShape occlusion(RampSlope slope, Direction uphill) {
-        return OCCLUSION.get(slope).get(uphill);
+    public static VoxelShape occlusion(int piece, Direction uphill) {
+        return OCCLUSION[piece - 1][uphill.get2DDataValue()];
     }
 
-    /** Height of the drawn slope at {@code t} (0 at the downhill edge, 1 at the uphill edge), in blocks. */
-    public static double surface(RampSlope slope, double t) {
-        return (slope.low + slope.rise() * t) / 16.0;
+    /** Height of piece {@code piece}'s downhill edge, in sixteenths of a block. */
+    public static int low(int piece) {
+        return (piece - 1) * SIXTEENTHS / RampBlock.LENGTH;
     }
 
-    private static Map<RampSlope, Map<Direction, VoxelShape>> build(int stepsPerBlock, double start, int reach) {
-        Map<RampSlope, Map<Direction, VoxelShape>> all = new EnumMap<>(RampSlope.class);
-        for (RampSlope slope : RampSlope.values()) {
-            Map<Direction, VoxelShape> byFacing = new EnumMap<>(Direction.class);
-            for (Direction uphill : Direction.Plane.HORIZONTAL) byFacing.put(uphill, stepped(slope, uphill, stepsPerBlock, start, reach));
-            all.put(slope, byFacing);
+    /** Height of the drawn slope across piece {@code piece} at {@code t} (0 downhill, 1 uphill), in blocks. */
+    public static double surface(int piece, double t) {
+        return (low(piece) + rise() * t) / SIXTEENTHS;
+    }
+
+    private static int rise() {
+        return SIXTEENTHS / RampBlock.LENGTH;
+    }
+
+    private static VoxelShape[][] build(int sixteenthsPerRiser, double start, int reach) {
+        VoxelShape[][] all = new VoxelShape[RampBlock.LENGTH][4];
+        for (int piece = 1; piece <= RampBlock.LENGTH; piece++) {
+            for (Direction uphill : Direction.Plane.HORIZONTAL) {
+                all[piece - 1][uphill.get2DDataValue()] = stepped(piece, uphill, sixteenthsPerRiser, start, reach);
+            }
         }
         return all;
     }
 
     /**
      * Base slab at the downhill height, then one box per riser running from where the riser starts to the uphill
-     * edge. {@code steps} risers split the rise evenly; riser {@code i} starts at {@code t = (i + start) / steps} and
-     * tops out at the slope's height at {@code t = (i + reach) / steps}.
+     * edge. Riser {@code i} of {@code steps} starts at {@code t = (i + start) / steps} and tops out at the slope's
+     * height at {@code t = (i + reach) / steps}.
      */
-    private static VoxelShape stepped(RampSlope slope, Direction uphill, int stepsPerBlock, double start, int reach) {
-        int steps = Math.max(1, slope.rise() * stepsPerBlock / 16);
-        VoxelShape shape = slope.low > 0 ? box(uphill, 0, 1, 0, slope.low / 16.0) : Shapes.empty();
+    private static VoxelShape stepped(int piece, Direction uphill, int sixteenthsPerRiser, double start, int reach) {
+        int steps = Math.max(1, rise() / sixteenthsPerRiser);
+        int low = low(piece);
+        VoxelShape shape = low > 0 ? box(uphill, 0, 1, 0, low / (double) SIXTEENTHS) : Shapes.empty();
         for (int i = 0; i < steps; i++) {
             double from = (i + start) / steps;
-            double top = surface(slope, (i + reach) / (double) steps);
+            double top = surface(piece, (i + reach) / (double) steps);
             if (from < 1 && top > 0) shape = Shapes.or(shape, box(uphill, from, 1, 0, top));
         }
         return shape.optimize();
