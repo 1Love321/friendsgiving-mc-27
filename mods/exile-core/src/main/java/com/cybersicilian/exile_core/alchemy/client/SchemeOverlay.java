@@ -24,7 +24,7 @@ import net.minecraft.world.phys.HitResult;
  * only how you read it, so it never takes the mouse or pauses the game. North on the scheme is north in the world.
  *
  * <p>Art, all under {@code textures/alchemy/}: {@code chart_paper.png} (128 px), an optional {@code chart_wash_<base>.png},
- * {@code frame_<kind>.png} per brew kind, an optional {@code effect/<id>.png} per effect (else the kind's frame),
+ * {@code frame_<kind>.png} per brew kind and {@code frame_unknown.png} for a node still in fog, an optional {@code effect/<id>.png} per effect (else the kind's frame),
  * {@code curdle.png}, {@code nib.png} at the head of the queued path, {@code seal.png} on brewed effects and
  * {@code marker_draught.png}/{@code marker_coating.png} for the bottle.
  */
@@ -35,7 +35,8 @@ public final class SchemeOverlay {
     private static final ResourceLocation BLOT = id(DIR + "curdle.png");
     private static final ResourceLocation NIB = id(DIR + "nib.png");
     private static final ResourceLocation SEAL = id(DIR + "seal.png");
-    private static final String[] KINDS = {"flask", "draught", "coating"};
+    /** Brew kinds in ordinal order, then the blank mark for a node still in fog. */
+    private static final String[] KINDS = {"flask", "draught", "coating", "unknown"};
 
     /** The chart is 128 px, like a filled map; the map's outer radius fills it inside a 4 px border. */
     private static final int SIZE = 128;
@@ -59,8 +60,12 @@ public final class SchemeOverlay {
         CauldronView v = be.view();
         if (!v.liquid()) return;
 
-        int x0 = g.guiWidth() - SIZE - 8;
-        int y0 = Math.max(8, (g.guiHeight() - SIZE) / 2 - 10);
+        // held up in the top-right corner, clear of the hand and the hotbar, about half the screen's height
+        float zoom = Mth.clamp(g.guiHeight() * 0.5f / SIZE, 1f, 2.5f);
+        g.pose().pushPose();
+        g.pose().translate(g.guiWidth() - SIZE * zoom - 6, 6, 0);
+        g.pose().scale(zoom, zoom, 1);
+        int x0 = 0, y0 = 0;
         RenderSystem.enableBlend();
         g.blit(PAPER, x0, y0, 0f, 0f, SIZE, SIZE, SIZE, SIZE);
         ResourceLocation wash = optional(DIR + "chart_wash_" + v.base() + ".png");
@@ -75,7 +80,7 @@ public final class SchemeOverlay {
         circle(g, cx, cy, r, INK, 1);
         if (v.clear() < v.inner() - 0.01f) circle(g, cx, cy, v.clear() * scale, INK_FAINT, 4);
         if (v.outer() > v.inner() + 0.01f) circle(g, cx, cy, v.inner() * scale, INK_FAINT, 3);
-        tick(g, cx, cy - r - 6, "N", mc.font);
+        tick(g, cx, y0 + MARGIN + 5, "N", mc.font);
 
         if (v.sludge()) {
             g.drawCenteredString(mc.font, Component.translatable("exile_core.alchemy.scheme.sludge"), (int) cx, (int) cy - 4, 0xFF6A3A1A);
@@ -97,7 +102,7 @@ public final class SchemeOverlay {
                 blitCentred(g, iconFor(effect, n[i + 3]), nx, ny, ICON);
                 if (state == 1) blitCentred(g, SEAL, nx + 4, ny + 4, 7);
                 float d = Mth.square(n[i] / 100f - v.markerX()) + Mth.square(n[i + 1] / 100f - v.markerY());
-                if (d < best) { best = d; nearest = effect; }
+                if (!effect.isEmpty() && d < best) { best = d; nearest = effect; }
             }
             // the queued path, from the marker, as a solid ink line
             int[] p = v.path();
@@ -109,23 +114,23 @@ public final class SchemeOverlay {
                 py = qy;
             }
             if (p.length >= 2) blitCentred(g, NIB, px, py, 7);
-            if (nearest != null && !nearest.isEmpty() && best < 4f) {
-                g.drawCenteredString(mc.font, Component.translatable("exile_core.alchemy.effect." + nearest),
-                        (int) cx, y0 + SIZE - 11, 0xFF3B2414);
+            if (nearest != null && best < 9f) {
+                Component name = Component.translatable("exile_core.alchemy.effect." + nearest);
+                g.drawString(mc.font, name, Math.round(cx - mc.font.width(name) / 2f), y0 + SIZE - 16, INK, false);
             }
         }
         float bob = Mth.sin((t + delta.getGameTimeDeltaPartialTick(false)) * 0.15f) * 0.8f;
         blitCentred(g, marker(v.base()), cx + v.markerX() * scale, cy - v.markerY() * scale + bob, 11);
 
-        // bellows progress under the scheme: one pip per pump
+        // bellows progress in the top-left corner of the sheet: one pip per pump
         if (v.heat() > 0) {
             int pumps = Math.max(1, v.pumps());
-            int px0 = (int) cx - pumps * 4;
             for (int i = 0; i < pumps; i++) {
-                g.fill(px0 + i * 8, y0 + SIZE + 2, px0 + i * 8 + 6, y0 + SIZE + 6, i < v.heat() ? 0xFFE07020 : 0x80301808);
+                g.fill(x0 + 8 + i * 6, y0 + 8, x0 + 12 + i * 6, y0 + 12, i < v.heat() ? 0xFFE07020 : 0x60301808);
             }
         }
         RenderSystem.disableBlend();
+        g.pose().popPose();
     }
 
     /** An effect's own composited icon if the art has one, otherwise its kind's frame. */

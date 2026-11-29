@@ -392,12 +392,18 @@ public class AlchemistCauldronBlockEntity extends BlockEntity {
         List<Integer> nodes = new ArrayList<>();
         ListTag nodeIds = new ListTag();
         for (AlchemyMap.Node n : map.nodes()) {
-            if (!AlchemyFog.visible(map, n.pos(), viewerLevel, viewerElements)) continue;
-            nodeIds.add(StringTag.valueOf(n.id()));
+            // Every node of the inner map is on the scheme, as in Potion Craft; fog only hides what it is, until your
+            // level clears its ring, the marker comes within reach of it, or it has been brewed here. Far regions
+            // stay blank until you've used their reagent.
+            boolean brewed = c.brewed(n.id());
+            boolean known = brewed || AlchemyFog.visible(map, n.pos(), viewerLevel, viewerElements)
+                    || n.pos().distance(c.marker()) <= REVEAL_RADIUS;
+            if (!known && AlchemyFog.ringOf(map, n.pos()) == 0) continue;
+            nodeIds.add(StringTag.valueOf(known ? n.id() : ""));
             nodes.add(c100(n.pos().x()));
             nodes.add(c100(n.pos().y()));
             nodes.add(c100(n.catchRadius() * c.brewer().catchMultiplier()));
-            nodes.add(n.kind().ordinal());
+            nodes.add(known ? n.kind().ordinal() : UNKNOWN_KIND);
             nodes.add(c.brewed(n.id()) ? 1 : n.id().equals(c.heatingNode()) ? 2 : 0);
         }
         v.put("nodes", new IntArrayTag(nodes));
@@ -431,4 +437,9 @@ public class AlchemistCauldronBlockEntity extends BlockEntity {
     }
 
     private static int c100(double v) { return (int) Math.round(v * 100); }
+
+    /** Map units around the marker within which a fogged node shows what it is. */
+    private static final double REVEAL_RADIUS = 2.5;
+    /** The kind sent for a node still in fog: the scheme draws a blank, unlabelled mark. */
+    public static final int UNKNOWN_KIND = 3;
 }

@@ -138,7 +138,7 @@ public class AlchemistCauldronBlock extends BaseEntityBlock {
             if (salt == null && ing == null) return ItemInteractionResult.PASS_TO_DEFAULT_BLOCK_INTERACTION;
             msg = salt != null ? be.salt(sp, salt) : be.addIngredient(sp, ing, MortarItem.grind(stack));
             if (msg == null) {
-                msg = added(stack);
+                msg = added(stack, ing);
                 if (!player.getAbilities().instabuild) stack.shrink(1);
                 level.playSound(null, pos, SoundEvents.GENERIC_SPLASH, SoundSource.BLOCKS, 0.4f, 1.4f);
             }
@@ -180,7 +180,7 @@ public class AlchemistCauldronBlock extends BaseEntityBlock {
         if (!be.takeDrop(level.getGameTime())) return;
         Component msg = salt != null ? be.salt(player, salt) : be.addIngredient(player, ing, MortarItem.grind(stack));
         if (msg == null) {
-            player.displayClientMessage(added(stack), true);
+            player.displayClientMessage(added(stack, ing), true);
             stack.shrink(1);
             item.setItem(stack);
             level.playSound(null, pos, SoundEvents.GENERIC_SPLASH, SoundSource.BLOCKS, 0.4f, 1.4f);
@@ -199,11 +199,15 @@ public class AlchemistCauldronBlock extends BaseEntityBlock {
     }
 
     /** What the action bar says when an ingredient or salt goes in: its name, and how fine it was ground. */
-    private static Component added(ItemStack stack) {
+    private static Component added(ItemStack stack, AlchemyTables.Ingredient ing) {
+        // an ingredient goes by its alchemical name (a dandelion is sunwort); a salt by its item name
+        Component name = ing != null
+                ? Component.translatable("exile_core.alchemy.ingredient." + ing.rules().id())
+                : stack.getHoverName();
         float grind = MortarItem.grind(stack);
         return grind > 0
-                ? Component.translatable("exile_core.alchemy.added_ground", stack.getHoverName(), Math.round(grind * 100))
-                : Component.translatable("exile_core.alchemy.added", stack.getHoverName());
+                ? Component.translatable("exile_core.alchemy.added_ground", name, Math.round(grind * 100))
+                : Component.translatable("exile_core.alchemy.added", name);
     }
 
     private static void give(Player player, ItemStack stack) {
