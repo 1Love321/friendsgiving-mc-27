@@ -1,0 +1,232 @@
+{
+  "commodities": {
+    "grain": {
+      "base_value": 2,
+      "daily_use": 0.5,
+      "food": true,
+      "min_tier": "hamlet",
+      "tag": "exile_commons:commodities/grain"
+    },
+    "produce": {
+      "base_value": 3,
+      "daily_use": 0.3,
+      "food": true,
+      "min_tier": "hamlet",
+      "tag": "exile_commons:commodities/produce"
+    },
+    "meat": {
+      "base_value": 6,
+      "daily_use": 0.2,
+      "food": true,
+      "min_tier": "hamlet",
+      "tag": "exile_commons:commodities/meat"
+    },
+    "fish": {
+      "base_value": 5,
+      "daily_use": 0.2,
+      "food": true,
+      "min_tier": "hamlet",
+      "tag": "exile_commons:commodities/fish"
+    },
+    "meals": {
+      "base_value": 15,
+      "daily_use": 0.5,
+      "food": true,
+      "min_tier": "village",
+      "tag": "exile_commons:commodities/meals"
+    },
+    "wool": {
+      "base_value": 4,
+      "daily_use": 0.05,
+      "food": false,
+      "min_tier": "hamlet",
+      "tag": "exile_commons:commodities/wool"
+    },
+    "timber": {
+      "base_value": 3,
+      "daily_use": 0.3,
+      "food": false,
+      "min_tier": "hamlet",
+      "tag": "exile_commons:commodities/timber"
+    },
+    "stone": {
+      "base_value": 2,
+      "daily_use": 0.3,
+      "food": false,
+      "min_tier": "hamlet",
+      "tag": "exile_commons:commodities/stone"
+    },
+    "ore": {
+      "base_value": 8,
+      "daily_use": 0.1,
+      "food": false,
+      "min_tier": "village",
+      "tag": "exile_commons:commodities/ore"
+    },
+    "ingots": {
+      "base_value": 25,
+      "daily_use": 0.1,
+      "food": false,
+      "min_tier": "village",
+      "tag": "exile_commons:commodities/ingots"
+    },
+    "cloth": {
+      "base_value": 12,
+      "daily_use": 0.05,
+      "food": false,
+      "min_tier": "village",
+      "tag": "exile_commons:commodities/cloth"
+    },
+    "glass": {
+      "base_value": 6,
+      "daily_use": 0.05,
+      "food": false,
+      "min_tier": "village",
+      "tag": "exile_commons:commodities/glass"
+    },
+    "fuel": {
+      "base_value": 4,
+      "daily_use": 0.2,
+      "food": false,
+      "min_tier": "hamlet",
+      "tag": "exile_commons:commodities/fuel"
+    },
+    "tools": {
+      "base_value": 60,
+      "daily_use": 0.02,
+      "food": false,
+      "min_tier": "hamlet",
+      "tag": "exile_commons:commodities/tools"
+    },
+    "furniture": {
+      "base_value": 80,
+      "daily_use": 0.01,
+      "food": false,
+      "min_tier": "village",
+      "tag": "exile_commons:commodities/furniture"
+    },
+    "create_parts": {
+      "base_value": 120,
+      "daily_use": 0.02,
+      "food": false,
+      "min_tier": "town",
+      "tag": "exile_commons:commodities/create_parts"
+    },
+    "tinkers_parts": {
+      "base_value": 150,
+      "daily_use": 0.02,
+      "food": false,
+      "min_tier": "town",
+      "tag": "exile_commons:commodities/tinkers_parts"
+    },
+    "flasks": {
+      "base_value": 200,
+      "daily_use": 0.01,
+      "food": false,
+      "min_tier": "town",
+      "tag": "exile_commons:commodities/flasks"
+    },
+    "paper": {
+      "base_value": 5,
+      "daily_use": 0.02,
+      "food": false,
+      "min_tier": "village",
+      "tag": "exile_commons:commodities/paper"
+    },
+    "deeds": {
+      "base_value": 2000,
+      "daily_use": 0,
+      "food": false,
+      "min_tier": "village",
+      "tag": "exile_commons:commodities/deeds"
+    },
+    "resonance_goods": {
+      "base_value": 1000,
+      "daily_use": 0.01,
+      "food": false,
+      "min_tier": "city",
+      "tag": "exile_commons:commodities/resonance_goods"
+    }
+  },
+  "professions": {
+    "farmer": {
+      "work_room": "farmhouse",
+      "product": "grain",
+      "output": 3,
+      "inputs": {},
+      "skill": "farming"
+    },
+    "herder": {
+      "work_room": "farmhouse",
+      "product": "meat",
+      "output": 1.5,
+      "inputs": {
+        "grain": 0.5
+      },
+      "skill": "farming"
+    },
+    "fisher": {
+      "work_room": "farmhouse",
+      "product": "fish",
+      "output": 1.5,
+      "inputs": {},
+      "skill": "farming"
+    },
+    "cook": {
+      "work_room": "kitchen",
+      "product": "meals",
+      "output": 3,
+      "inputs": {
+        "grain": 0.5,
+        "meat": 0.25
+      },
+      "skill": "cooking"
+    },
+    "miner": {
+      "work_room": "workshop",
+      "product": "ore",
+      "output": 2,
+      "inputs": {
+        "tools": 0.01
+      },
+      "skill": "mining"
+    },
+    "smith": {
+      "work_room": "workshop",
+      "product": "ingots",
+      "output": 1,
+      "inputs": {
+        "ore": 1,
+        "fuel": 0.5
+      },
+      "skill": "smithing"
+    },
+    "mechanic": {
+      "work_room": "workshop",
+      "product": "create_parts",
+      "output": 0.5,
+      "inputs": {
+        "ingots": 1
+      },
+      "skill": "engineering"
+    },
+    "builder": {
+      "work_room": "workshop",
+      "product": "furniture",
+      "output": 0.5,
+      "inputs": {
+        "timber": 4
+      },
+      "skill": "construction"
+    },
+    "scribe": {
+      "work_room": "study",
+      "product": "paper",
+      "output": 2,
+      "inputs": {
+        "timber": 0.5
+      },
+      "skill": "arcana"
+    }
+  }
+}

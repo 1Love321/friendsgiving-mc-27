@@ -27,7 +27,7 @@ import net.neoforged.neoforge.event.tick.ServerTickEvent;
  */
 public final class DailyTick {
     public static final int MAX_CATCH_UP_DAYS = 7;
-    // Replaced from data packs in a later slice; the defaults match the plan.
+    // Bootstrap values until the server reloads the datapack tables.
     public static CommodityRegistry goods = CommodityRegistry.defaults();
     public static Map<String, Profession> professions = Profession.defaults();
     public static int serverCap = ChunkKeeping.DEFAULT_SERVER_CAP;
