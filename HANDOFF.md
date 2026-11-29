@@ -1,6 +1,6 @@
 # Handoff
 
-**Last updated:** 2026-11-29 13:26 MST, by me: Forging feedback uses world cues and workpiece progress and frontier marks. Earlier hand-offs are under Deltas and in `ej handoff log`.
+**Last updated:** 2026-11-29 13:37 MST, by me: Audited prior #518 replacements and listed intentional grep matches; corrected place discovery documentation. Earlier hand-offs are under Deltas and in `ej handoff log`.
 
 ## Handoff policy
 
@@ -56,6 +56,8 @@ Prior work and decisions also sit in Ian's Engineering Journal (Composite), jour
 - Ian's local checkout: `~/Documents/Projects/friendsgiving-mc-27`. Modlab workspace: `~/Documents/Projects/modlab`.
 
 ## Current state
+
+Action-bar audit ([#518](https://github.com/cybersicilian/friendsgiving-mc-27/issues/518)): the earlier replacements cover the merged Exile mods, including trophy drops and place arrivals; the two intentional grep matches are listed in `docs/feedback.md`. Compilation and in-client cue checks remain to verify. Third-party messages remain under #245.
 
 Forging feedback ([#392](https://github.com/cybersicilian/friendsgiving-mc-27/issues/392)): forging interactions use world cues for heat, work, refusals and missing ingots; quality and temper remain on item tooltips. The pixel-drawing workpiece shows the metal, chalk outline, drawable frontier marks and a work progress bar; in-client readability still needs checking (#392).
 
@@ -156,10 +158,7 @@ Exile Frontier (2026-11-29; detail in [docs/handoff/frontier.md](docs/handoff/fr
 - Agents: [#452](https://github.com/cybersicilian/friendsgiving-mc-27/issues/452) small (client): first look at townsfolk and merchants in a world with a village (conversion, day and beds, guards, merchant circuits and trades); done when every box on the issue is ticked or split off.
 - Agents: [#425](https://github.com/cybersicilian/friendsgiving-mc-27/issues/425) small: the full-manifest client crashes entering any world (Immersive Portals 6.0.7 vs Sodium 0.8.13); blocks every client check below. Done when a full-manifest client enters a singleplayer world and the roster row says which way it went.
 - Agents: [#443](https://github.com/cybersicilian/friendsgiving-mc-27/issues/443) medium (client): finish the 8 GB memory budget (fresh-terrain flight, an e4mc host with friends, a client on a server); done when `docs/memory-budget.md` has all three rows with 2 GB free or a lever applied.
-- Agents: [#441](https://github.com/cybersicilian/friendsgiving-mc-27/issues/441) small (client): first look at the kill cam (`../../gradlew runClient -PlensTour=killcam -PlensMods=exile-core` in `mods/exile-lens`, then real kills in the pack client with Sodium and Iris) and tune its points with Ian; done when every box on the issue is ticked.
 - Agents: [#426](https://github.com/cybersicilian/friendsgiving-mc-27/issues/426) small: what is left of the wild and hostile mods (lore lines, hunt banners, client and spawn check, including a first look at the new vanity slots and banner cloaks). Done when every box on the issue is ticked or split off.
-- Agents: [#421](https://github.com/cybersicilian/friendsgiving-mc-27/issues/421) small (client): play the Hollowed Muster in a dev client (herald, bar, sides, breachers, townspeople targeted) and tune chance and wave sizes; done when every box on the issue is ticked or has a fix.
-- Agents: [#422](https://github.com/cybersicilian/friendsgiving-mc-27/issues/422) medium (client): by hand in a dev client: live pan, turn, zoom and orders in the bird's-eye view, Sodium and Iris with the fog; done when every box on the issue is ticked or has a fix.
 - Agents: #477 small (pack run): fire control on a real CBC mount; done when it kills a hostile for every facing.
 - Human (Ian): [#502](https://github.com/cybersicilian/friendsgiving-mc-27/issues/502) small: trade at a wandering trader with the shop's counter (sell, barter, ctrl-click, market goods in gold) and call the controls and the 0.6 traveller's cut; done when his changes are in.
 - Human (Ian): #479 small: ammo store and turret art; done when approved.
@@ -376,9 +375,10 @@ More GameTest gotchas, from #9:
 ## Deltas
 
 <!-- composite:deltas · newest first; Composite rewrites this block on every merge (ej handoff merge / merge_handoff) -->
+- _Older hand-offs, a line each; `ej handoff log` has them whole:_
+- **2026-11-29 13:37 MST** · me · `h-9e84bc` — Audited prior #518 replacements and listed intentional grep matches; corrected place discovery documentation. **Next:** Verify compilation and playtest cues under #518; third-party messages remain #245.
 - **2026-11-29 13:26 MST** · me (after codex-mcp-client) · `h-4f73f5` — Forging feedback uses world cues and workpiece progress and frontier marks. **Next:** Client playtest #392: verify cues, quench and readability of markings.
 - **2026-11-29 13:09 MST** · me (after codex-mcp-client) · `h-e5e838` — Completed loaded-mod family audit and verified family GameTests; full server suite blocked by turret test failure **Next:** Resolve #530 and rerun all GameTests before closing #343 **Issues:** opened #530.
-- **2026-11-29 12:56 MST** · local-agent-mode-eng-journal · `h-7825cd` — Create: Numismatics 1.1.0 back for its machines via Exile Compat's NUMISMATICS patch: spur = 1 copper, purse payments/payouts, takings to the owner's account, accounts on the Town Ledger, its coins never made; fixes its payout check. **Next:** #525: client look at the price screens and Bank Terminal, lang override order, a real train toll, full-pack boot test; regenerate progression data with the content index. **Issues:** opened #525; closed #507.
 <!-- /composite:deltas -->
 
 Earlier plain-text deltas: [docs/handoff/deltas-archive.md](docs/handoff/deltas-archive.md).

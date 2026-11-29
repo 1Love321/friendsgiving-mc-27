@@ -22,10 +22,9 @@ import net.neoforged.neoforge.event.entity.player.PlayerEvent;
 import net.neoforged.neoforge.event.tick.PlayerTickEvent;
 
 /**
- * Names as you walk: stepping into a region or onto a river or lake you haven't seen shows its name as a title and
- * records it on the player ("exile_wilderness:places": key -> {name, kind, x, y, z, day}, the same shape as the
- * landmark record, for the map and the survey). Returning rings the same arrival bell; names remain available on the map and in the Ledger. Walking into
- * a village shows its name, from the place it stands, and records it with the landmarks, so the map marks villages too.
+ * Stepping into a region, river or lake rings an arrival bell and records its name on the player
+ * ("exile_wilderness:places": key -> {name, kind, x, y, z, day}) for the map and Ledger. Returning rings the same
+ * bell. A village is named from the place it stands and recorded with the landmarks, so the map marks villages too.
  */
 public final class PlaceDiscovery {
     public static final String KEY = "exile_wilderness:places";
