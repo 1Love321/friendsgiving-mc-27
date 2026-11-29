@@ -1,5 +1,7 @@
 #!/usr/bin/env python3
-"""Redwood sign textures for Exile Wilderness.
+"""Redwood sign textures for Exile Wilderness. SUPERSEDED (2026-11-29, PR #251): redwood now has its own sign art, so
+do not run this; it would overwrite the redwood boards with mangrove copies. Kept for the record.
+
 
 Redwood wood borrows mangrove's art everywhere: the planks, door and sign items all point at mangrove textures. A
 sign's board, though, is drawn from a texture path named after its wood type, and that path has to exist as a real
