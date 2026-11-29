@@ -1,0 +1,14 @@
+{
+  "type": "garnished:lime_dye_blowing",
+  "ingredients": [
+    {
+      "tag": "simulated:dyeable_handles"
+    }
+  ],
+  "results": [
+    {
+      "id": "simulated:lime_handle",
+      "count": 1
+    }
+  ]
+}

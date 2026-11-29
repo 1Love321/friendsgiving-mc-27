@@ -22,9 +22,8 @@ Frontier biomes, Town folk and housing, Accessories, Fishing, Frontier build pla
 | Foundry spawns: guardians top up around players inside it, harder below the Keeper | `foundry/FoundrySpawns` | Vanilla stand-ins until the roster (#56) |
 | Foundry Keeper: summoned by talking to the bound Archivist at night; melee, telegraphed molten pours, phase 2 throws hot casts of your held item; 30-block hall leash; `boss/foundry_keeper` flag | `boss/FoundryKeeperEntity`, `boss/CastCopyProjectile` | Placeholder look (#14) |
 | Captives: Archivist (freed when the Keeper falls) and Mechanist (talk to her after; `rescued/mechanist`) then move to town | `foundry/BoundCaptives`, `residents/archivist.json`, `residents/mechanist.json` | |
+| Bestiary pages for every Frontier mob and boss (Town Folk, Tolling Ring, Loose Bell, Foundry Keeper) in Core's format, checked on every data reload | `data/exile_frontier/exile/bestiary/`, `bestiary/BestiaryCheck`, format in `docs/bestiary.md` | Core's book reads them later (#19); sketches wait on #14 |
 | The Descent: gate sealed until the Keeper falls, then down to a blackstone landing in the Nether with an Ascent gate back up | `foundry/DescentGateBlock` | Only way into the Nether (#12) |
-
-Not yet compiled against Minecraft: the cloud session that wrote it can't reach the NeoForge maven (#9).
 
 ## Build and test
 
@@ -38,3 +37,4 @@ Running Gradle from inside `mods/exile-frontier` builds outside the composite an
   (`always`, `player_has_item` with `items`, or `flag` with `flag`), optional `work_block`, `trades`, `lines`.
   Each item slot lists ids in preference order, so a pack item can name a fallback.
 - Boss loot: `data/exile_frontier/loot_table/entities/<boss>.json`.
+- A bestiary page: `data/<namespace>/exile/bestiary/<entity path>.json` (format in `docs/bestiary.md`); every living Frontier entity type must have one (`BestiaryCheck.LIVING`).

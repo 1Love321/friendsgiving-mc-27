@@ -32,3 +32,6 @@ ${mod_name}, made in Modlab.
     versionRange="[1.3,)"
     ordering="NONE"
     side="BOTH"
+
+[[mixins]]
+    config="exile_core.mixins.json"

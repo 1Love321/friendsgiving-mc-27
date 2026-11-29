@@ -1,0 +1,14 @@
+{
+  "type": "garnished:green_dye_blowing",
+  "ingredients": [
+    {
+      "tag": "simulated:dyeable_handles"
+    }
+  ],
+  "results": [
+    {
+      "id": "simulated:green_handle",
+      "count": 1
+    }
+  ]
+}
