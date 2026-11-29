@@ -511,5 +511,6 @@
   "exile_core.pottery.storage.no_blocks": "Blocks go in a stockpile, not a pot",
   "exile_core.pottery.storage.full": "It's full",
   "exile_core.pottery.storage.empty": "It's empty",
-  "exile_core.pottery.storage.holds": "Holds %s items in %s of %s places"
+  "exile_core.pottery.storage.holds": "Holds %s items in %s of %s places",
+  "item.exile_core.unfired_bricks": "Unfired Bricks"
 }
