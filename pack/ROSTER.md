@@ -150,6 +150,14 @@ Dependencies pulled in automatically are listed under the mod that needs them. P
 | Create Stuff 'N Additions | `create-stuff-additions` | 2.1.4.b | LicenseRef-All-Rights-Reserved | Its tools become Tinkers modifiers (gear rule) |
 | Create Goggles | `create-goggles` | 6.1.1 (beta) | MIT | Goggles become a Tinkers helmet modifier |
 
+## Guns (put together on the Tinkers assembly bench; docs/guns-and-brewing.md)
+
+| Mod | Slug | Version | License | Notes |
+|---|---|---|---|---|
+| Iron's Arms 'n Artifice | `irons-artifice` | 1.21.1-1.2.0 | LicenseRef-All-Rights-Reserved | Hand guns, black powder to clockwork (Acts 1-5). Guns come from the bench (Exile Tinkers gun plans), modifiers are seated at the gunsmith's vise; its G menu is refused server-side; hats cut (gear rule). Needs Geckolib and Iron's Lib |
+| Create: Gunsmithing | `cgs` | 1.4.9 | GPL-2.0-or-later | Create-driven heavy guns: nailgun, gatling, blazegun, launcher (Acts 3-5); flintlock, revolver, shotgun and hammer cut; ores and worldgen off, materials merged; attachments at the vise (every gun's attachment screen off) |
+| NTGL | `ntgl` | 1.21.1-3.2.0 | LGPL-2.1-or-later | Create: Gunsmithing's gun runtime; its workbench and example guns cut |
+
 ## Create addons: building, decor and food
 
 | Mod | Slug | Version | License | Notes |
