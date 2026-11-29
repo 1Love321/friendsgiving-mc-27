@@ -1,4 +1,4 @@
-# Acts 5 to 11: a content plot, our own and other mods' (2026-11-29)
+# Acts 5 to 10: a content plot, our own and other mods' (2026-11-29)
 
 For Ian's verdicts (issue linked at the foot). Nothing here is in the pack until it has one. Ian asked for "a mix of
 original content and new content to flesh it out", and to look at Terraria for ways to fill the holes and shape the
@@ -11,12 +11,13 @@ name, and we take Terraria's shapes, never its names, bosses or art.
 mod wave in [2026-11-29-late-game-holes.md](2026-11-29-late-game-holes.md) (#451, 29 mods for Acts 4 to 9), the Reach
 gates (#461 to #464), the rung 5 bosses (#181) and Afterlight (#182). This plot places those and fills what's left.
 
-Two companion docs go with it: [the story through Acts 0 to 11](2026-11-29-story-acts-0-11.md) and [how Acts 5 to 11
+Two companion docs go with it: [the story through Acts 0 to 10](2026-11-29-story-acts-0-10.md) and [how Acts 5 to 10
 play](2026-11-29-acts-5-onward-mechanics.md) (fights, world systems, hazards, the Reaches as places, the finale).
 
 **Where the holes are.** The matrix ("Where everything sits") has no Survive, Settle or Store at Act 5, almost nothing
 at Act 6, no Survive, Settle, Move, Magic or Fight at Act 7, no Survive, Settle, Build or Magic at Acts 8 and 9, and
-nothing at all at Acts 10 and 11 (#434).
+nothing at all at Act 10 (#434). Acts 10 and 11 are now one final act, Act 10 (Ian, 29 Nov 2026), and Acts 5 to 9
+are where the work is: [Acts 5 to 9 in full](2026-11-29-acts-5-9-in-full.md) gives each one a full kit.
 
 **How to read the tables.** *Source*: **Ours** (a new piece in one of our mods), **Pinned** (a mod already in the pack,
 used in a new place), **#451** (a row of the late-game wave; its verdict decides), **Port** (no 1.21.1 build yet),
@@ -59,6 +60,7 @@ Each is one small thing per act, on a system that already exists, so a hole is f
 ## Act 5: Overworld bosses ("Heat and Storm")
 
 Spine: the Slag Regent (Nether) and the Gale Orrery (storm peaks), Mowzie's bosses, Twilight Forest beside them.
+Every act from 5 to 9 also has a full kit in [Acts 5 to 9 in full](2026-11-29-acts-5-9-in-full.md).
 Cobalt, Nether alloys, netherite, manyullyn, hepatizon, Cinderite. Gold coin. Ring: Hardlands.
 
 | Pillar | Source | What | Plugs into | Size |
@@ -132,7 +134,7 @@ tier, orbit and the Moon; the Stellar Cannon's frame.
 
 | Pillar | Source | What | Plugs into | Size |
 | --- | --- | --- | --- | --- |
-| Fight | Ours | **The Siege Loom**: weaves wire walls across its arena that you cut with shears or fire. **The Cannon Walker**: shells the arena from range, and Create Big Cannons can counter-fire it. **The Drill Abbot**: bores through its arena, so the fight moves down its tunnels. Each summon takes Resonant motes and its own core part | Frontier, CBC | L (needs an issue) |
+| Fight | Ours | The Siege Loom, the Cannon Walker and the Drill Abbot: fights planned in `docs/bosses/13` to `15`. Each summon takes Resonant motes and its own core part | Frontier, CBC | L |
 | Explore | Ours | Three **hangars**, one per engine, buried in the Outlands (Stonewood Barrens, Stormglass Erg's edge, deep under the Tusk Steppe), sealed until a hangar key is cast | Frontier structures, Cast Locks | M |
 | Fight | Ours | **Hangar musters**: woken engine crews raid the nearest town once per hangar opened | Invasions | S |
 | Settle | Ours | **Sealed rooms**: the room scanner learns "sealed" (an airlock door counts as a door), so homes and greenhouses score on the Moon | Core room scanner, Rocketnautics vacuum | M |
@@ -141,7 +143,7 @@ tier, orbit and the Moon; the Stellar Cannon's frame.
 | Build | Ours | Regolith: one Moon stone family drawn by vanilla rules, a Chipped group | decor | S |
 | Settle | Ours | Resident: the **Pilot**, found in a hangar; repairs rockets and sells fuel | Commons | S |
 
-## Act 10: The four Reaches
+## Act 10, the final act: the four Reaches
 
 Spine (designed): four dimensions at Nether or End scale, any order, each behind its own tech gate (#461 to #464),
 each with three or four biomes, about eight mobs, three structures including a citadel, a mid-boss, a boss and key,
@@ -160,6 +162,8 @@ one signature verb per Reach. Mods already in the pack carry much of the work, s
 | Exotic and its verb | Tensium: stores motion in springs and flywheels | Pyrrhium: heat without fuel | Fulgurium: lossless power and signal | Prismium: light into power; the Cannon's lens |
 | Resident | The Horologist | The Glassblower | The Lineman | The Lens-grinder |
 
+The mid-boss and boss fights are planned in `docs/bosses/16` to `19`, which own them; the rows above are the places.
+
 Terraria's pillar rule ties the card together: the citadel's shield drops only when the mid-boss falls and enough of
 the Reach's mobs are killed near it, so each Reach plays as a short act, not one fight.
 
@@ -167,7 +171,7 @@ the Reach's mobs are killed near it, so each Reach plays as a short act, not one
 wires and the Grounding band already exist, so it needs the least new code), then the Kiln (Tinkers fluids), the Prism,
 and the Gearward last (moving islands are the performance risk). Each Reach gets its own issue under #434.
 
-## Act 11: The Dark Realm
+## Act 10, the end: the Dark Realm
 
 Spine (designed): the four keys fired from the Stellar Cannon; a starless void of drifting rubble; the approach and
 the arena only; the Hollow Star; the Ledger ends.

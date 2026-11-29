@@ -1650,7 +1650,7 @@ def read_ledger():
       * a glob or tag row becomes a set page listing its members (from Core's expanded per-id JSON);
       * mob:, structure: and mechanic: rows become mob, structure and mechanic pages;
       * recipe:, loot: and config rows are listed as changes on their mod's page.
-    act is 0-11, or "-" for a cut row.
+    act is 0-10, or "-" for a cut row.
     """
     rows = []
     for rel in CONF.get("ledger", []):

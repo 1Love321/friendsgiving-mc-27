@@ -1,82 +1,16 @@
-# Acts 5 to 11: how it plays (2026-11-29)
+# Acts 5 to 10: how it plays (2026-11-29)
 
-The mechanics behind the [content plot](2026-11-29-acts-5-onward.md) and the [story](2026-11-29-story-acts-0-11.md),
+The mechanics behind the [content plot](2026-11-29-acts-5-onward.md) and the [story](2026-11-29-story-acts-0-10.md),
 for Ian's verdicts. Ian asked to "flesh out mechanics, especially in that portion", so this goes further than the
 plot. Each mechanic still rides a system that exists, and each says where it lives. Numbers are starting values for the
 first playtest (four players), not tuning.
 
-## Rules every fight follows
+## Fights
 
-These are already the design document's rules for bosses; the fights below keep them.
-
-- A boss bar, two phases, an arena rule (it can't be cheesed from a hole), and a core drop.
-- **Dissonant** adds a third phase with new attacks; **Hollow** seals the arena and gives the boss one counter per
-  fight (the Resonance modes).
-- New here: **each fight tests the verb its act just gave you.** The Orrery tests lightning and flight, the Warden
-  silence, the Cannon Walker artillery, the Crucible Wyrm fishing. If a fight can be won without that verb, it is
-  redesigned.
-
-## Bosses, Acts 5 to 9
-
-**The Gale Orrery** (5, #181). Called with a Storm Lens on a lightning rod, on a peak in a thunderstorm.
-- Phase 1: it circles on brass arms out of melee reach. Lightning strikes the tallest conductor near it; a strike on a
-  rod within 6 blocks of an arm stuns that arm for 5 s, and a stunned arm takes full damage. *Tests: lightning rods
-  (Crafts and Additions).*
-- Phase 2: the arms break off and it pulls the wind. Gusts push players toward the edge every 8 s, telegraphed by
-  dust. Heavy Tinkers armour halves the push.
-- Dissonant: the arms reassemble as one ring that sweeps the peak, with a single gap to jump through.
-- Drops the Orrery Gimbal (Exile Tinkers' first wings).
-
-**The Warden, reworked** (6). Called by ringing the Sculk Tuning Bell in the Ancient City's great hall.
-- Arena rule: the hall's doors seal; four echo-crystal pillars stand in it.
-- Phase 1: it is blind and hunts vibration (vanilla). Sneaking and wool floors hide you; a thrown echo relay (the
-  Act 6 material) makes a sound where it lands. Lure it into charging a pillar: it stuns for 6 s and its heart opens,
-  the only place it takes full damage. *Tests: silence, and echo's verb, relay.*
-- Phase 2: it shrieks in lines, and the muffling hazard peaks, so you can't hear it coming. Sculk in the floor pulses
-  light where it steps: you fight by sight.
-- Dissonant: silent crawlers rise from the sculk and follow sound too. Hollow: it stops falling for the same decoy
-  spot twice.
-- Drops the Echo Heart (opens the Otherside).
-
-**The Wither, reworked** (7). On the fortress altar; Wither: Reincarnated (#451) supplies the fight's moves if it
-is accepted, and this is the frame round it.
-- Arena rule: the altar plateau is ringed with Foundry-stone pillars, the only cover its skulls can't break.
-- Phase 1: skull barrages break everything else. *Tests: building with what it can't break, and moving between it.*
-- Phase 2: below half health it binds itself to three soul-sand anchors round the plateau; break all three to make
-  it vulnerable again. Its touch withers gear: Verdigris regrowth and Tinkers repair matter.
-- Dissonant: the anchors regrow once.
-- Drops the Nether Star: the bound star, freed.
-
-**The Ender Dragon, reworked** (8). In the End.
-- Phase 1: the crystals on the pillars (vanilla), but each crystal is a piece of the seal: when one breaks, a crack
-  opens in the End's sky. *Tests: ranged fire and turrets (#477), Create Big Cannons on a build you bring.*
-- Phase 2: it perches and breathes, then flies a strafing line marked by falling seal shards.
-- Dissonant: crystals relight after 60 s unless their pillar top is capped.
-- Drops the Seal Shard; the sky breaks; the Second Starfall starts.
-
-**The three war engines** (9). Each summoned at its hangar with its core part and Resonant motes; any order.
-- **The Siege Loom.** Weaves walls of loomwire across the hangar floor that close in over time; shears, fire or a
-  Tinkers scythe cut them. Phase 2 nets one player in place, and only a teammate can cut them free. *Tests: cutting,
-  and the group.*
-- **The Cannon Walker.** Shells the crater range from 60 blocks with telegraphed rings. Its four legs are separate
-  targets; break two and it kneels. Players who bring Create Big Cannons can counter-fire. Phase 2 it closes in and
-  stomps. *Tests: artillery and turrets.*
-- **The Drill Abbot.** Bores straight down when hurt, and the fight follows it through three layers it collapses
-  behind it; you dig or fall after it. Phase 2 is at the bottom, in its own lava. *Tests: mining speed, Agility,
-  falling well.*
-
-## Mid-bosses and Reach bosses, Act 10
-
-Each Reach's mid-boss guards its citadel; its key boss waits inside.
-
-| Reach | Mid-boss: how you win | Boss: phase 1 | Boss: phase 2 | The verb it tests |
-| --- | --- | --- | --- | --- |
-| Gearward | **The Governor** spins faster as it's hurt and deflects hits above a speed; hit its brake shoes to slow it, then strike | **The Escapement** stops time in pulses: every 12 s the world freezes for 4 s, and only a player carrying stored motion (Tensium springs in gear) can act | The arena's giant gears start turning; ride them up to its escapement wheel | Riding gears, storing motion |
-| Kiln | **The Annealer** hardens when cool; burn it with Pyrrhium fire, then quench with water to crack its shell | **The Crucible Wyrm** swims the glass sea and breaches to strike the floating forges; hook it with a Pyrrhium rod and reel to drag it ashore | It heats the sea and the forges start to sink; pour water to cool glass rafts | Fishing molten glass |
-| Stormwire | **The Capacitor** charges up; lure it next to a grounded spire to discharge it | **The Arc Tyrant** jumps between spires on lightning; route strikes with rods and Fulgurium wire so it lands on a grounded spire and stuns | It charges the air: wet or bare-metal players arc to each other; Grounding bands and spacing | Routing lightning |
-| Prism | **The Occultor** eclipses the light; it can only be hurt while a mirror beam is on it | **The Prism Choir** (a crystal echo of the Tolling Ring) rings in bells of crystal; turn mirrors to send the beam through its shards | It splits into coloured shards, each hurt only by a beam through a lens of its colour | Turning mirrors |
-
-## The Hollow Star and the Archon, Act 11 and after
+Every fight from rung 1 to the Archon now has its own plan in `docs/bosses/` (one file per boss, with a cross-boss
+review in its README), written after this draft. Those plans own the fights: their signature verbs, phases, arenas and
+Resonance modes. The boss sections this draft first carried are withdrawn so there is one source. Two rules from here
+were taken into the Hollow Star's plan and stay here as the record:
 
 **The Stellar Cannon fires only when the whole factory runs at once.** Each Reach gate (#461 to #464) becomes a
 charger once its key sits in it: the Great Flywheel spins the shell, the Mega Foundry heats it, the Discharge Tower
@@ -87,20 +21,9 @@ shot opens a rift above it for one night, and the group goes in together.
 5 s, so you cross by wings, gliders, jumps and grapples, never by bridging. Hollow motes drift between the rubble and
 drain Resonance from anyone they touch (mana, spell charge, enchantment glow for a few seconds).
 
-**The Hollow Star.** It drinks Resonance: in its arena, mana regenerates at a quarter and Resonance-powered gear works at
-half. Current, heat and motion are unaffected, so the tech you built since Act 3 is what carries the fight. This is
-the story's payoff: the first power the Star couldn't take is the one that beats it.
-- Phases 1 to 4 are the four forces, in an order it chooses: **Motion** (a gravity well pulls players to its centre;
-  Tensium and anchor boots hold), **Heat** (radiance across the arena; Pyrrhium lining), **Current** (arcs between
-  players; Grounding bands), **Light** (glare and eclipse in turns; tinted lenses).
-- Nobody can wear all four answers: accessory slots hold two. The group splits the answers between them, and the
-  fight is won as a team.
-- Phase 5, **Hollow**: the shell opens and the hoard spills. Nullium unmakes the arena's edge inward; strike the core
-  as the freed stars' light passes through it.
-
-**Afterlight and the Archon** stay as #182 has them. One addition from the story: the Archon fights with the order's
-own tools. He rings stars down onto the arena (meteor strikes) and pulls players back to where they stood 5 s ago,
-the pods' trick turned on you.
+One suggestion for `docs/bosses/20-hollow-star.md`, not taken yet: in its arena the Hollow Star drinks Resonance (mana
+and Resonance-powered gear work at a fraction), so the current, heat and motion built since Act 3 carry the finale,
+which is the story's payoff.
 
 ## World systems
 
@@ -182,10 +105,9 @@ Each hazard uses Core's existing dose, sickness and climate rules, and each has 
 
 | Piece | Lives in | Issue |
 | --- | --- | --- |
-| Gale Orrery, Warden, Wither and Dragon frames | Exile Frontier `boss/` | #181; a new one for the vanilla reworks |
-| The three war engines and hangars | Exile Frontier | new |
-| Mid-bosses, Reach bosses, Reach places | Exile Frontier, one per Reach | new, under #434 |
-| Stellar Cannon firing, the approach, the Hollow Star | Exile Frontier, the Oritech fork | new, under #434; #461 to #464 |
+| Every fight | Exile Frontier `boss/`, planned in `docs/bosses/` | #181, #182; the rest from `docs/bosses/README.md` |
+| Hangars, Reach places | Exile Frontier | new; one per Reach under #434 |
+| Stellar Cannon firing, the approach | Exile Frontier, the Oritech fork | under #434; #461 to #464 |
 | Starwake, meteor seeding, motes, Cast Lock keys | Exile Frontier (crater event, Dissonance code) | new |
 | Events and invasions per rung | Exile Command (invasions) | #422, #423 |
 | Hazards | Exile Core | new (one for all five) |
