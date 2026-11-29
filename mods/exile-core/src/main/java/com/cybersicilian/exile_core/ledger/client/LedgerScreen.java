@@ -168,7 +168,7 @@ public final class LedgerScreen extends Screen {
 
     private static Component tr(String key, Object... args) { return Component.translatable("exile_core.ledger." + key, args); }
 
-    private static Component lit(String s) { return Component.literal(s); }
+    private static MutableComponent lit(String s) { return Component.literal(s); }
 
     private static String num(double v) { return String.format(Locale.ROOT, "%,.0f", v); }
 
