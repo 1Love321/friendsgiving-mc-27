@@ -203,6 +203,13 @@
       "level": 10
     },
     {
+      "id": "minecraft:amethyst_bud",
+      "act": 2,
+      "change": "keep",
+      "skill": "mining",
+      "level": 10
+    },
+    {
       "id": "minecraft:amethyst_cluster",
       "act": 1,
       "change": "keep",
@@ -925,6 +932,14 @@
       "station": "exile:masonry_table"
     },
     {
+      "id": "minecraft:black_wall_banner",
+      "act": 0,
+      "change": "keep",
+      "skill": "tailoring",
+      "level": 1,
+      "station": "exile:loom"
+    },
+    {
       "id": "minecraft:black_wool",
       "act": 0,
       "change": "keep",
@@ -1115,6 +1130,14 @@
       "skill": "construction",
       "level": 1,
       "station": "exile:masonry_table"
+    },
+    {
+      "id": "minecraft:blue_wall_banner",
+      "act": 0,
+      "change": "keep",
+      "skill": "tailoring",
+      "level": 1,
+      "station": "exile:loom"
     },
     {
       "id": "minecraft:blue_wool",
@@ -1387,6 +1410,14 @@
       "skill": "construction",
       "level": 1,
       "station": "exile:masonry_table"
+    },
+    {
+      "id": "minecraft:brown_wall_banner",
+      "act": 0,
+      "change": "keep",
+      "skill": "tailoring",
+      "level": 1,
+      "station": "exile:loom"
     },
     {
       "id": "minecraft:brown_wool",
@@ -2186,11 +2217,8 @@
     },
     {
       "id": "minecraft:copper_bulb",
-      "act": 0,
-      "change": "keep",
-      "skill": "smithing",
-      "level": 1,
-      "station": "exile:forge"
+      "act": -1,
+      "change": "cut"
     },
     {
       "id": "minecraft:copper_door",
@@ -2629,6 +2657,14 @@
       "skill": "construction",
       "level": 1,
       "station": "exile:masonry_table"
+    },
+    {
+      "id": "minecraft:cyan_wall_banner",
+      "act": 0,
+      "change": "keep",
+      "skill": "tailoring",
+      "level": 1,
+      "station": "exile:loom"
     },
     {
       "id": "minecraft:cyan_wool",
@@ -3222,11 +3258,8 @@
     },
     {
       "id": "minecraft:dispenser",
-      "act": 1,
-      "change": "recipe",
-      "skill": "engineering",
-      "level": 5,
-      "station": "exile:engineering_bench"
+      "act": -1,
+      "change": "cut"
     },
     {
       "id": "minecraft:dolphin_spawn_egg",
@@ -3284,11 +3317,8 @@
     },
     {
       "id": "minecraft:dropper",
-      "act": 1,
-      "change": "keep",
-      "skill": "engineering",
-      "level": 5,
-      "station": "exile:engineering_bench"
+      "act": -1,
+      "change": "cut"
     },
     {
       "id": "minecraft:drowned_spawn_egg",
@@ -3492,11 +3522,8 @@
     },
     {
       "id": "minecraft:exposed_copper_bulb",
-      "act": 0,
-      "change": "keep",
-      "skill": "smithing",
-      "level": 1,
-      "station": "exile:forge"
+      "act": -1,
+      "change": "cut"
     },
     {
       "id": "minecraft:exposed_copper_door",
@@ -4067,6 +4094,14 @@
       "station": "exile:masonry_table"
     },
     {
+      "id": "minecraft:gray_wall_banner",
+      "act": 0,
+      "change": "keep",
+      "skill": "tailoring",
+      "level": 1,
+      "station": "exile:loom"
+    },
+    {
       "id": "minecraft:gray_wool",
       "act": 0,
       "change": "keep",
@@ -4172,6 +4207,14 @@
       "skill": "construction",
       "level": 1,
       "station": "exile:masonry_table"
+    },
+    {
+      "id": "minecraft:green_wall_banner",
+      "act": 0,
+      "change": "keep",
+      "skill": "tailoring",
+      "level": 1,
+      "station": "exile:loom"
     },
     {
       "id": "minecraft:green_wool",
@@ -4782,7 +4825,10 @@
     {
       "id": "minecraft:leather",
       "act": 0,
-      "change": "keep"
+      "change": "recipe",
+      "skill": "tailoring",
+      "level": 1,
+      "station": "twilightforest:oak_drying_rack"
     },
     {
       "id": "minecraft:lectern",
@@ -4910,6 +4956,14 @@
       "station": "exile:masonry_table"
     },
     {
+      "id": "minecraft:light_blue_wall_banner",
+      "act": 0,
+      "change": "keep",
+      "skill": "tailoring",
+      "level": 1,
+      "station": "exile:loom"
+    },
+    {
       "id": "minecraft:light_blue_wool",
       "act": 0,
       "change": "keep",
@@ -5015,6 +5069,14 @@
       "skill": "construction",
       "level": 1,
       "station": "exile:masonry_table"
+    },
+    {
+      "id": "minecraft:light_gray_wall_banner",
+      "act": 0,
+      "change": "keep",
+      "skill": "tailoring",
+      "level": 1,
+      "station": "exile:loom"
     },
     {
       "id": "minecraft:light_gray_wool",
@@ -5161,6 +5223,14 @@
       "station": "exile:masonry_table"
     },
     {
+      "id": "minecraft:lime_wall_banner",
+      "act": 0,
+      "change": "keep",
+      "skill": "tailoring",
+      "level": 1,
+      "station": "exile:loom"
+    },
+    {
       "id": "minecraft:lime_wool",
       "act": 0,
       "change": "keep",
@@ -5300,6 +5370,14 @@
       "skill": "construction",
       "level": 1,
       "station": "exile:masonry_table"
+    },
+    {
+      "id": "minecraft:magenta_wall_banner",
+      "act": 0,
+      "change": "keep",
+      "skill": "tailoring",
+      "level": 1,
+      "station": "exile:loom"
     },
     {
       "id": "minecraft:magenta_wool",
@@ -5662,8 +5740,8 @@
     },
     {
       "id": "minecraft:moving_piston",
-      "act": 1,
-      "change": "keep"
+      "act": -1,
+      "change": "cut"
     },
     {
       "id": "minecraft:mud",
@@ -6149,11 +6227,8 @@
     },
     {
       "id": "minecraft:observer",
-      "act": 1,
-      "change": "hook",
-      "skill": "engineering",
-      "level": 5,
-      "station": "exile:engineering_bench"
+      "act": -1,
+      "change": "cut"
     },
     {
       "id": "minecraft:obsidian",
@@ -6294,6 +6369,14 @@
       "level": 1
     },
     {
+      "id": "minecraft:orange_wall_banner",
+      "act": 0,
+      "change": "keep",
+      "skill": "tailoring",
+      "level": 1,
+      "station": "exile:loom"
+    },
+    {
       "id": "minecraft:orange_wool",
       "act": 0,
       "change": "keep",
@@ -6326,11 +6409,8 @@
     },
     {
       "id": "minecraft:oxidized_copper_bulb",
-      "act": 0,
-      "change": "keep",
-      "skill": "smithing",
-      "level": 1,
-      "station": "exile:forge"
+      "act": -1,
+      "change": "cut"
     },
     {
       "id": "minecraft:oxidized_copper_door",
@@ -6600,6 +6680,14 @@
       "level": 1
     },
     {
+      "id": "minecraft:pink_wall_banner",
+      "act": 0,
+      "change": "keep",
+      "skill": "tailoring",
+      "level": 1,
+      "station": "exile:loom"
+    },
+    {
       "id": "minecraft:pink_wool",
       "act": 0,
       "change": "keep",
@@ -6609,16 +6697,13 @@
     },
     {
       "id": "minecraft:piston",
-      "act": 1,
-      "change": "keep",
-      "skill": "engineering",
-      "level": 5,
-      "station": "exile:engineering_bench"
+      "act": -1,
+      "change": "cut"
     },
     {
       "id": "minecraft:piston_head",
-      "act": 1,
-      "change": "keep"
+      "act": -1,
+      "change": "cut"
     },
     {
       "id": "minecraft:pitcher_crop",
@@ -7413,6 +7498,14 @@
       "station": "exile:masonry_table"
     },
     {
+      "id": "minecraft:purple_wall_banner",
+      "act": 0,
+      "change": "keep",
+      "skill": "tailoring",
+      "level": 1,
+      "station": "exile:loom"
+    },
+    {
       "id": "minecraft:purple_wool",
       "act": 0,
       "change": "keep",
@@ -7792,6 +7885,14 @@
       "level": 1
     },
     {
+      "id": "minecraft:red_wall_banner",
+      "act": 0,
+      "change": "keep",
+      "skill": "tailoring",
+      "level": 1,
+      "station": "exile:loom"
+    },
+    {
       "id": "minecraft:red_wool",
       "act": 0,
       "change": "keep",
@@ -7800,28 +7901,17 @@
       "station": "exile:loom"
     },
     {
-      "id": "minecraft:redstone",
-      "act": 1,
-      "change": "hook",
-      "skill": "engineering",
-      "level": 5,
-      "station": "exile:engineering_bench"
-    },
-    {
       "id": "minecraft:redstone_block",
       "act": 1,
-      "change": "keep",
+      "change": "hook",
       "skill": "smithing",
       "level": 5,
       "station": "exile:forge"
     },
     {
       "id": "minecraft:redstone_lamp",
-      "act": 1,
-      "change": "keep",
-      "skill": "engineering",
-      "level": 5,
-      "station": "exile:engineering_bench"
+      "act": -1,
+      "change": "cut"
     },
     {
       "id": "minecraft:redstone_ore",
@@ -8615,11 +8705,8 @@
     },
     {
       "id": "minecraft:sticky_piston",
-      "act": 1,
-      "change": "keep",
-      "skill": "engineering",
-      "level": 5,
-      "station": "exile:engineering_bench"
+      "act": -1,
+      "change": "cut"
     },
     {
       "id": "minecraft:stone",
@@ -8977,6 +9064,35 @@
       "skill": "engineering",
       "level": 5,
       "station": "exile:workbench"
+    },
+    {
+      "id": "minecraft:template_banner",
+      "act": 0,
+      "change": "keep",
+      "skill": "tailoring",
+      "level": 1,
+      "station": "exile:loom"
+    },
+    {
+      "id": "minecraft:template_bed",
+      "act": 0,
+      "change": "keep",
+      "skill": "tailoring",
+      "level": 1,
+      "station": "exile:loom"
+    },
+    {
+      "id": "minecraft:template_shulker_box",
+      "act": 8,
+      "change": "keep",
+      "skill": "construction",
+      "level": 55,
+      "station": "exile:workbench"
+    },
+    {
+      "id": "minecraft:template_spawn_egg",
+      "act": 0,
+      "change": "hide"
     },
     {
       "id": "minecraft:terracotta",
@@ -9471,11 +9587,8 @@
     },
     {
       "id": "minecraft:waxed_copper_bulb",
-      "act": 0,
-      "change": "keep",
-      "skill": "smithing",
-      "level": 1,
-      "station": "exile:forge"
+      "act": -1,
+      "change": "cut"
     },
     {
       "id": "minecraft:waxed_copper_door",
@@ -9543,11 +9656,8 @@
     },
     {
       "id": "minecraft:waxed_exposed_copper_bulb",
-      "act": 0,
-      "change": "keep",
-      "skill": "smithing",
-      "level": 1,
-      "station": "exile:forge"
+      "act": -1,
+      "change": "cut"
     },
     {
       "id": "minecraft:waxed_exposed_copper_door",
@@ -9615,11 +9725,8 @@
     },
     {
       "id": "minecraft:waxed_oxidized_copper_bulb",
-      "act": 0,
-      "change": "keep",
-      "skill": "smithing",
-      "level": 1,
-      "station": "exile:forge"
+      "act": -1,
+      "change": "cut"
     },
     {
       "id": "minecraft:waxed_oxidized_copper_door",
@@ -9687,11 +9794,8 @@
     },
     {
       "id": "minecraft:waxed_weathered_copper_bulb",
-      "act": 0,
-      "change": "keep",
-      "skill": "smithing",
-      "level": 1,
-      "station": "exile:forge"
+      "act": -1,
+      "change": "cut"
     },
     {
       "id": "minecraft:waxed_weathered_copper_door",
@@ -9764,11 +9868,8 @@
     },
     {
       "id": "minecraft:weathered_copper_bulb",
-      "act": 0,
-      "change": "keep",
-      "skill": "smithing",
-      "level": 1,
-      "station": "exile:forge"
+      "act": -1,
+      "change": "cut"
     },
     {
       "id": "minecraft:weathered_copper_door",
@@ -9960,6 +10061,14 @@
       "level": 1
     },
     {
+      "id": "minecraft:white_wall_banner",
+      "act": 0,
+      "change": "keep",
+      "skill": "tailoring",
+      "level": 1,
+      "station": "exile:loom"
+    },
+    {
       "id": "minecraft:white_wool",
       "act": 0,
       "change": "keep",
@@ -10133,6 +10242,14 @@
       "skill": "construction",
       "level": 1,
       "station": "exile:masonry_table"
+    },
+    {
+      "id": "minecraft:yellow_wall_banner",
+      "act": 0,
+      "change": "keep",
+      "skill": "tailoring",
+      "level": 1,
+      "station": "exile:loom"
     },
     {
       "id": "minecraft:yellow_wool",
