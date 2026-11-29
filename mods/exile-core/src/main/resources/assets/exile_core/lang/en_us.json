@@ -393,8 +393,8 @@
   "exile_core.alchemy.scheme.sludge": "Spoiled: tip it out and start again",
   "exile_core.gear.broken": "Broken — repair at a suitable station",
   "exile_core.hint.first_log": "A log. Put it in the one square of your own grid and work it into a crafting stump.",
-  "exile_core.hint.first_stump": "A stump to work on. Sticks stacked make a handle, two string or vines a binding, planks and sticks crossed a pattern.",
-  "exile_core.hint.first_stockpile": "Stakes mark a stockpile. Stack blocks inside it, where you can see them.",
+  "exile_core.hint.first_stump": "A stump to work on. Two sticks stacked make a handle. Two sticks and cordage make stockpile stakes. Sticks and cordage crossed make a basket.",
+  "exile_core.hint.first_stockpile": "A stake marks one corner of a stockpile. Drive a second at the far corner, on the same level. Blocks you set down inside are stored and counted.",
   "exile_core.hint.first_campfire": "A fire. Meat roasted over it feeds you more than raw. Rain will put it out.",
   "exile_core.hint.first_meal": "Eat a different dish next time. The body counts variety, and pays it back.",
   "exile_core.hint.first_night": "Dark comes on. Keep a fire or a torch close; things walk at night.",
@@ -402,7 +402,7 @@
   "exile_core.hint.first_death": "You fell, and something brought you back. It won't say what.",
   "exile_core.hint.first_knap_stone": "Hard stone. Sneak-use it on top of a block to lay a knapping stone, sneak-use again to pick a head, then strike the chips outside the outline with another stone.",
   "exile_core.hint.first_tool": "Your first tool. Mend it when it wears; don't throw it out.",
-  "exile_core.hint.first_clay": "Clay. Shape it on the ground into pots, a crucible or a mould, then fire it in a pit kiln.",
+  "exile_core.hint.first_clay": "Clay. Sneak-use it on flat ground and shape it into a crock, jar, crucible or mould. Fire the pieces in a pit kiln: a lined pit packed with dry grass, sticks and fuel.",
   "exile_core.hint.first_copper": "Native copper. Melt it in a fired crucible and pour it into a clay mould.",
   "block.exile_core.stockpile_stake": "Stockpile Stake",
   "block.exile_core.basket": "Basket",
@@ -522,5 +522,10 @@
   "block.exile_core.crafting_stump.cells": "Inlaid: %s of %s cells",
   "block.exile_core.crafting_stump.tip": "Lay items on the top. Use a side to craft once; sneak-use a side to work a whole batch from everything in reach (on a bare grid, the last recipe again).",
   "exile_core.hint.first_tool_head": "A head wants a handle (two sticks stacked) and a binding (two string or vines). Two patterns over two planks make a Tinker Station; join the three there.",
-  "exile_core.keeps_state.tip": "Keeps what was worked into it."
+  "exile_core.keeps_state.tip": "Keeps what was worked into it.",
+  "block.exile_core.hide_sack": "Hide Sack",
+  "tag.item.exile_core.cordage": "Cordage",
+  "tag.item.exile_core.hides": "Hides",
+  "exile_core.hint.first_container": "This holds loose things only. Anything you can place goes in a stockpile.",
+  "exile_core.hint.first_hide": "A hide. Three of them and some cordage make a Hide Sack, which you can pick up with everything still inside."
 }

@@ -24,20 +24,30 @@ import net.minecraft.world.phys.shapes.VoxelShape;
 /**
  * Act 0 item storage (design bible: Storage): the woven basket (one row, 9 slots) and the wooden crate (two rows,
  * 18 slots; one per wood). Both hold only items you can't place. They open the plain chest screen for now; the
- * in-world tray the bible asks for comes with the surfaces framework.
+ * in-world tray the bible asks for comes with the surfaces framework. The hide sack (one row) is picked up with its
+ * contents inside: the first container you can move full.
  */
 public final class StorageBoxBlock extends BaseEntityBlock {
     public static final MapCodec<StorageBoxBlock> CODEC = RecordCodecBuilder.mapCodec(i -> i.group(
             Codec.intRange(1, 6).fieldOf("rows").forGetter(StorageBoxBlock::rows),
+            Codec.BOOL.optionalFieldOf("carried", false).forGetter(StorageBoxBlock::carried),
             propertiesCodec()).apply(i, StorageBoxBlock::new));
     private static final VoxelShape BASKET = box(2, 0, 2, 14, 9, 14);
 
     private final int rows;
+    private final boolean carried;
 
-    public StorageBoxBlock(int rows, Properties props) {
+    public StorageBoxBlock(int rows, Properties props) { this(rows, false, props); }
+
+    /** {@code carried}: picked up with its contents inside (the hide sack) instead of spilling them. */
+    public StorageBoxBlock(int rows, boolean carried, Properties props) {
         super(props);
         this.rows = rows;
+        this.carried = carried;
     }
+
+    /** Whether breaking it keeps the contents inside the item. */
+    public boolean carried() { return carried; }
 
     /** Rows of nine slots. */
     public int rows() { return rows; }
@@ -70,7 +80,7 @@ public final class StorageBoxBlock extends BaseEntityBlock {
     protected void onRemove(BlockState state, Level level, BlockPos pos, BlockState newState, boolean moved) {
         if (!state.is(newState.getBlock())) {
             if (level.getBlockEntity(pos) instanceof StorageBoxBlockEntity box) {
-                Containers.dropContents(level, pos, box);
+                if (!carried) Containers.dropContents(level, pos, box);
                 level.updateNeighbourForOutputSignal(pos, this);
             }
         }

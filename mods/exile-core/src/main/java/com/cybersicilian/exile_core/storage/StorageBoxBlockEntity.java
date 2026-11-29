@@ -22,7 +22,9 @@ import net.minecraft.world.level.block.state.BlockState;
 /** A basket's or crate's contents: {@code rows x 9} slots, items only (see {@link StorageRules}). */
 public final class StorageBoxBlockEntity extends BlockEntity implements KeepsState, Container, MenuProvider, ItemsOnly {
     @Override
-    public java.util.Set<String> spilledKeys() { return java.util.Set.of("Items"); }
+    public java.util.Set<String> spilledKeys() {
+        return getBlockState().getBlock() instanceof StorageBoxBlock b && b.carried() ? java.util.Set.of() : java.util.Set.of("Items");
+    }
 
     private final int rows;
     private final NonNullList<ItemStack> items;
