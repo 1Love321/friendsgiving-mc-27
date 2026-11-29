@@ -9,6 +9,7 @@ import com.cybersicilian.exile_core.ExileCore;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.core.registries.Registries;
+import net.minecraft.resources.ResourceKey;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.tags.FluidTags;
 import net.minecraft.tags.TagKey;
@@ -20,6 +21,9 @@ import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.block.state.properties.BlockStateProperties;
 import net.minecraft.world.level.levelgen.Heightmap;
 import net.neoforged.neoforge.common.Tags;
+
+import java.util.LinkedHashMap;
+import java.util.Map;
 
 /**
  * A real room's climate (#436): the scanner's tally of what warms, chills, dampens and shelters a room, and the
@@ -43,6 +47,36 @@ public final class RoomClimates {
     /** The climate of the room around {@code pos} (or outdoors when it is not in a closed room). */
     public static RoomClimate.Reading at(Level level, BlockPos pos, double sun) {
         return RoomClimate.read(effectsAt(level, pos), outdoor(level, pos), sun);
+    }
+
+    /** Ticks a station's room scan is reused ({@link #nearby}): rooms change slowly, stations ask every second. */
+    public static final long REFRESH_TICKS = 1200L;
+    private static final int CACHE_SPOTS = 512;
+    private record Spot(ResourceKey<Level> dim, long pos) {}
+    private record Scanned(RoomClimate.Effects effects, long at) {}
+    private static final Map<Spot, Scanned> SCANNED = new LinkedHashMap<>(64, 0.75f, true) {
+        @Override
+        protected boolean removeEldestEntry(Map.Entry<Spot, Scanned> eldest) { return size() > CACHE_SPOTS; }
+    };
+
+    /**
+     * The climate around a station at {@code pos} now: outdoors when {@code open} (under open sky), else its room,
+     * scanned at most once per {@link #REFRESH_TICKS} per spot. For blocks that ask often (racks, pans); server only.
+     */
+    public static RoomClimate.Reading nearby(Level level, BlockPos pos, boolean open) {
+        RoomClimate.Effects fx = open ? RoomClimate.Effects.NONE : cachedEffects(level, pos);
+        return RoomClimate.read(fx, outdoor(level, pos), sunNow(level));
+    }
+
+    private static synchronized RoomClimate.Effects cachedEffects(Level level, BlockPos pos) {
+        Spot spot = new Spot(level.dimension(), pos.asLong());
+        long now = level.getGameTime();
+        Scanned s = SCANNED.get(spot);
+        if (s == null || now - s.at() >= REFRESH_TICKS || now < s.at()) {
+            s = new Scanned(effectsAt(level, pos), now);
+            SCANNED.put(spot, s);
+        }
+        return s.effects();
     }
 
     /** The climate effects of the room around {@code pos}: the cell itself, or the first open cell beside it. */
