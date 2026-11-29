@@ -109,6 +109,8 @@ compiles and generates groves; the boat enum extension loads but is untested in 
 Engineering Journal page "Friendsgiving 2027 design log" (a copy is in `docs/journal/`).
 The design document is also bound as the Artificer's Compendium (`tools/encyclopedia/`, published 2026-11-28 from that day's six tabs). It must be regenerated after the skill-tree rework and cryopod intro land (#68). The Starfall Wiki (`tools/wiki/`, first published 2026-11-29) reads the same exports plus the repo's data: about 1,700 pages and 820 recipes. Vanilla sprites (#109), the ledger (#110, not merged yet) and boss portraits (#111) are still to come.
 
+Homes (2026-11-29, PR [#256](https://github.com/cybersicilian/friendsgiving-mc-27/pull/256), draft): a home is the house around the bed a player set their spawn at, meaning the bed's room plus every enclosed room joined to it by doors. The rules are `HouseScan` and `HomeScore.houseScore` in exile-rules. A house scores by its best room of each kind, and with no bed it scores nothing. Core's `house/Houses` claims homes, rescans them after block changes, and answers with sounds and particles only, never text. The Ledger has a Home spread with a floor plan, hearth marks, and a click to dispute a room's kind. Rooms are named through one `RoomTyper`, which Commons installs, and it uses one judge budget. PlayerData's home score now comes from the house, and the old per-room list is gone. The spec is `docs/houses.md`. The rules tests are green; see the PR for the Mac build. It has not been played: [#257](https://github.com/cybersicilian/friendsgiving-mc-27/issues/257).
+
 ## Triage
 
 - Agents: #228 medium — compile and playtest roped stockpiles (posts, rope cost, piles of 8, live height, slate/floor, the view, old stakes converting); done when it passes or each gap has an issue.
@@ -129,6 +131,7 @@ The design document is also bound as the Artificer's Compendium (`tools/encyclop
 - Agents: [#28](https://github.com/cybersicilian/friendsgiving-mc-27/issues/28) medium — playtest Charter, town hall and datapack reload; replace placeholder assets/recipes and verify the item act/input/output requirements.
 
 Agents:
+- #257 medium: playtest homes (claim at a bed, rescans, feedback, Ledger Home spread); done when its seven checks pass in a dev world.
 - #153 then #175-#177, #171-#173 medium: Exile Legends: compile the whole mod on the Mac, play each feature once in a dev client (the commands are in its README), then work the follow-ups; done when #153's boxes are ticked.
 - #114-#128 and #139 (progression hooks, one per family): the code each ledger `hook` row waits on; most fold into the Core, Tinkers and wiring issues they name. Start with #122 (register Resonium, Starglass and Shardglass and remove the stand-ins) and #119 (Exile Tinkers bridge). Done when each box is ticked and its row is no longer `hook`.
 - #37 large: complete broken-gear system: data-driven skill-gated stations and materials, Curios and custom damage/effect paths, armor/interaction coverage, crack overlay and repair-bypass prevention; verify a shield and Curios accessory in a client. The current anvil path is a partial prototype.
