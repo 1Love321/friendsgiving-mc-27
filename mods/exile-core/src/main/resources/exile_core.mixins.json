@@ -22,7 +22,18 @@
     "power.PoweredBlockMixin",
     "power.SignalNeedsPowerMixin",
     "vanity.InventoryMenuVanityMixin",
-    "vanity.SlotAccessor"
+    "vanity.SlotAccessor",
+    "stack.ItemStackCountMixin",
+    "stack.StackComponentCodecMixin",
+    "stack.ContainerStackMixin",
+    "stack.ItemEntityStackMixin",
+    "stack.ItemHandlerStackMixin",
+    "StaminaSprintMixin",
+    "elytra.LivingEntityBackFlightMixin",
+    "elytra.PlayerBackFlightMixin",
+    "elytra.ArmorSlotElytraMixin",
+    "elytra.ElytraItemBackWearMixin",
+    "SlotPositionAccess"
   ],
   "client": [
     "ActionBarMixin",
@@ -33,7 +44,8 @@
     "vanity.ArmorLayerVanityMixin",
     "vanity.HeadLayerVanityMixin",
     "vanity.CapeLayerCloakMixin",
-    "vanity.CreativeVanityMixin"
+    "vanity.CreativeVanityMixin",
+    "elytra.LocalPlayerBackFlightMixin"
   ],
   "injectors": {
     "defaultRequire": 1

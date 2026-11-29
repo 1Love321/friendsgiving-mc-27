@@ -10,14 +10,12 @@ import net.minecraft.client.tutorial.TutorialSteps;
 import net.neoforged.bus.api.IEventBus;
 import net.neoforged.fml.event.lifecycle.FMLClientSetupEvent;
 import net.neoforged.fml.loading.FMLPaths;
-import net.neoforged.neoforge.client.event.RenderGuiLayerEvent;
-import net.neoforged.neoforge.client.gui.VanillaGuiLayers;
-import net.neoforged.neoforge.common.NeoForge;
 
 /**
  * Client-only setup. The pack's screens are drawn for GUI scale 3 (design bible: UI kit), so the first launch sets
  * it once. A marker file means a player's own later choice is never overwritten. The pack has no vanilla XP
  * ({@code event/VanillaXpRemoval}), so the XP bar and level number are never drawn. Vanilla's tutorial is always off.
+ * The HUD is {@code hud/client/HudPlate}, which also hides the vanilla bars it replaces.
  */
 public final class ExileClient {
     public static final int DEFAULT_GUI_SCALE = 3;
@@ -38,6 +36,20 @@ public final class ExileClient {
         com.cybersicilian.exile_core.cue.client.CueRenderer.init();
         com.cybersicilian.exile_core.cue.client.SpeechRenderer.init();
         com.cybersicilian.exile_core.chemistry.client.MakeupTooltips.init(modBus);
+        com.cybersicilian.exile_core.hud.client.HudPlate.init(modBus);
+        com.cybersicilian.exile_core.stamina.client.StaminaClient.init();
+        com.cybersicilian.exile_core.inventory.client.InventoryClient.init(modBus);
+        if (net.neoforged.fml.ModList.get().isLoaded("irons_spellbooks")) {
+            com.cybersicilian.exile_core.compat.client.IronsSpellbooksCompat.init();
+        }
+        if (net.neoforged.fml.ModList.get().isLoaded("curios")) {
+            com.cybersicilian.exile_core.compat.client.CuriosCompat.init();
+            modBus.addListener((FMLClientSetupEvent e) -> e.enqueueWork(
+                    com.cybersicilian.exile_core.elytra.client.ElytraBackRenderer::register));
+        }
+        if (net.neoforged.fml.ModList.get().isLoaded("sophisticatedbackpacks")) {
+            com.cybersicilian.exile_core.compat.pack.client.PackClient.init(modBus);
+        }
     }
 
     /**
