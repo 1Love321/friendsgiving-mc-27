@@ -49,7 +49,9 @@ Prior work and decisions also sit in Ian's Engineering Journal (Composite), jour
 - `tools/encyclopedia/`: the Artificer's Compendium, the design document bound as a book-style encyclopaedia (published at https://claude.ai/artifact/FesyNqMGPSZNGhyqssWj8m). `python3 tools/encyclopedia/build.py`; to regenerate, see its README.
 - Ian's local checkout: `~/Documents/Projects/friendsgiving-mc-27`. Modlab workspace: `~/Documents/Projects/modlab`.
 
-## Current state — 2026-11-28
+**Last updated:** 2026-11-28 18:07 MST, by codex-mcp-client: Partial #26/#28: Charter, town hall fixture, reloadable economy tables, Trade Post item capability, refusal persistence; Commons build passes offline. Earlier hand-offs are under Deltas and in `ej handoff log`.
+
+On `claude/commons-market`, #26/#28 are partial: Charter placement, a town hall fixture, reloadable economy tables and a Trade Post item capability are implemented; Commons builds offline with the copied Gradle cache. Player counter trading and refusal pages remain unimplemented because this branch has neither the townsperson entity being developed separately (#24/#25) nor Core's player Ledger (#51). The Trade Post uses abstract commodity stock, not Core stockpiles, and has not been exercised in a running world. Keep both issues open pending integration and playtest.
 
 The repo was restructured on `user/Ian` from the old Forge 26.3 starter into the layout above. The rules library
 (`libs/exile-rules`) is written and its 28 tests pass. Exile Core's first slice (#5) compiles and a dev server reaches Done on Ian's Mac (3694b4f). It has not been played in a client yet: player data as an attachment, vanilla XP removed,
@@ -80,6 +82,9 @@ The design document is also bound as the Artificer's Compendium (`tools/encyclop
 
 ## Triage
 
+- Agents: [#26](https://github.com/cybersicilian/friendsgiving-mc-27/issues/26) large — integrate the other branch's townsperson with a physical market counter, coin/change, service gates and the single Ledger's refusal objectives; test player trades and factory automation in a world.
+- Agents: [#28](https://github.com/cybersicilian/friendsgiving-mc-27/issues/28) medium — playtest Charter, town hall and datapack reload; replace placeholder assets/recipes and verify the item act/input/output requirements.
+
 Agents:
 - #77 then #78, #82, #83, #85, #87 (review and merge, Ian): the Exile Core slices; done when merged and a dev client plays each system once.
 - #57 medium: compile the third-draft skills rework (branch claude/project-thread-t54dpi) on the Mac, then write the hooks it leaves open: table-effect gameplay (steady_hands, green_thumb, taut_line, warm_belly, sure_foot, keen_nose), flask combat verbs (fury, steadfast, fletch, heft), perk verbs, feat verbs, and XP sources for Channeling, Summoning and Tailoring; done when it compiles and each hook has an issue or lands.
@@ -108,10 +113,7 @@ Agents:
 - #9-#15: Exile Frontier work, claimed by the Terraria-track thread.
 
 Human (Ian):
-- #80 small: approve the sickness cures (restorative flask, good-home bed, medicinal dish, town healer).
-- #84 small: approve the food draft numbers.
 - #3 small: make the Prism instance and register it in Modlab.
-- #57 small: review the third skills draft (21 skills in three areas of seven, verb perks, feats; Skills and perks tab); PR #77 encodes it.
 - #89 small: review the Magic tab (one magic system on Iron's Spells, foci, constructs, accessories).
 - #58 small: review the flora, fauna and food draft.
 - #63 small: review the Alchemy tab (roster, cauldron map, Alchemy as its own skill; flask and draught properties now verbs).
@@ -125,6 +127,9 @@ Rules tests: `cd libs/exile-rules && ../../gradlew test` (plain Java, runs anywh
 the pack ships as a packwiz export (`cd pack && packwiz modrinth export`). Server boot test: `pack/tools/boot-test.sh` (Mac; needs packwiz and network). Client: import the `.mrpack` from `packwiz modrinth export` into Prism Launcher, or point a Prism instance's pre-launch command at packwiz-installer-bootstrap with `pack/pack.toml`. Server hosting is not chosen.
 
 ## Open work
+
+- [#26](https://github.com/cybersicilian/friendsgiving-mc-27/issues/26): counter and Ledger integration, physical stockpile/automation and live verification remain.
+- [#28](https://github.com/cybersicilian/friendsgiving-mc-27/issues/28): native verification and final assets/recipes remain.
 
 - #3 Create the dev instance and register it in Modlab
 - #4 Pack manifest: first wave of third-party mods (roster pinned in PR #64; done when the exported .mrpack launches)
@@ -220,6 +225,10 @@ the pack ships as a packwiz export (`cd pack && packwiz modrinth export`). Serve
 - Detailed design decisions are in the plan doc's "Open questions and decisions".
 
 ## Deltas
+
+<!-- composite:deltas · newest first; Composite rewrites this block on every merge (ej handoff merge / merge_handoff) -->
+- **2026-11-28 18:07 MST** · codex-mcp-client · `claude/commons-market` at `96d6cb3`, no commits · `h-8accd9` — Partial #26/#28: Charter, town hall fixture, reloadable economy tables, Trade Post item capability, refusal persistence; Commons build passes offline. **Next:** Integrate physical counter with townsperson branch and Core's single Ledger, finish stockpile and package integration, verify datapacks and gameplay in a world; issues #26 and #28 remain open. **Decided:** Use item tags for commodities and a physical automation buffer; retain abstract market stock pending Core integration. Require the town ledger in room typing.
+<!-- /composite:deltas -->
 
 - 2026-11-28: tools/encyclopedia (the Artificer's Compendium generator) added and published; #68 and #69 opened.
 - 2026-11-28: libs/exile-rules (tested) and Exile Core first slice code (uncompiled, #2, #5).
