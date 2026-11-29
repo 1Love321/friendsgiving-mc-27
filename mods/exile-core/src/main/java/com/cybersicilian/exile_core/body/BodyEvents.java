@@ -1,5 +1,6 @@
 package com.cybersicilian.exile_core.body;
 
+import com.cybersicilian.exile_core.net.ToClient;
 import static com.cybersicilian.exile_core.body.ExileBody.CFG;
 
 import com.cybersicilian.exile.rules.body.BodyHealth;
@@ -29,7 +30,6 @@ import net.neoforged.neoforge.event.entity.living.LivingDamageEvent;
 import net.neoforged.neoforge.event.entity.player.PlayerEvent;
 import net.neoforged.neoforge.event.level.SleepFinishedTimeEvent;
 import net.neoforged.neoforge.event.tick.PlayerTickEvent;
-import net.neoforged.neoforge.network.PacketDistributor;
 
 /**
  * The body's once-a-second update (Design tab: The body; Sickness): Vitality sets part maxima, hits spoil bandages,
@@ -163,6 +163,6 @@ public final class BodyEvents {
         BodySync msg = new BodySync(body != null, f, bandaged, splinted, sick, (float) p.visionBlur(), !p.sprint(), p.nausea());
         if (msg.sameAs(d.last)) return;
         d.last = msg;
-        PacketDistributor.sendToPlayer(player, msg);
+        ToClient.send(player, msg);
     }
 }
