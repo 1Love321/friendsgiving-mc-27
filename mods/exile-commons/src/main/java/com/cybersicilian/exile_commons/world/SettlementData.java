@@ -295,6 +295,7 @@ public final class SettlementData extends SavedData {
             pt.putDouble("work", p.needs.work);
             pt.putDouble("safety", p.needs.safety);
             pt.putDouble("community", p.needs.community);
+            pt.putDouble("modifier", p.needs.modifier);
             CompoundTag xp = new CompoundTag();
             p.skillXp.forEach(xp::putLong);
             pt.put("xp", xp);
@@ -351,6 +352,7 @@ public final class SettlementData extends SavedData {
             p.needs.work = pt.getDouble("work");
             p.needs.safety = pt.getDouble("safety");
             p.needs.community = pt.getDouble("community");
+            p.needs.modifier = pt.getDouble("modifier"); // other mods' mood offsets, so a load doesn't zero them until dawn
             CompoundTag xp = pt.getCompound("xp");
             for (String k : xp.getAllKeys()) p.skillXp.put(k, xp.getLong(k));
             CompoundTag rel = pt.getCompound("rel");
