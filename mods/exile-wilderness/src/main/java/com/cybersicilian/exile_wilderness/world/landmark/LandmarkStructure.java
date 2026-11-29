@@ -12,7 +12,8 @@ import net.minecraft.world.level.levelgen.structure.StructureType;
 
 /**
  * One landmark: a named, hand-shaped ruin built in code by its kind's builder. The start looks around its chunk for
- * the highest dry ground (a ruin on a hill reads from far off), and gives up rather than build in water.
+ * the highest dry ground (a ruin on a hill reads from far off), and gives up rather than build in water, unless
+ * its kind stands in shallow water (the hedge hut on its stilts).
  */
 public final class LandmarkStructure extends Structure {
     public static final MapCodec<LandmarkStructure> CODEC = RecordCodecBuilder.mapCodec(i -> i.group(
@@ -42,12 +43,15 @@ public final class LandmarkStructure extends Structure {
                 int z = chunk.getMiddleBlockZ() + dz * 12;
                 int y = ctx.chunkGenerator().getFirstOccupiedHeight(x, z, Heightmap.Types.OCEAN_FLOOR_WG, ctx.heightAccessor(), ctx.randomState());
                 int surface = ctx.chunkGenerator().getFirstOccupiedHeight(x, z, Heightmap.Types.WORLD_SURFACE_WG, ctx.heightAccessor(), ctx.randomState());
-                if (surface > y) {
-                    continue; // water above the ground here
+                if (surface - y > k.wetDepth) {
+                    continue; // deeper water above the ground here than this kind stands in
                 }
-                if (y > bestY) {
-                    bestY = y;
-                    best = new BlockPos(x, y + 1, z);
+                // A kind that stands in water is built on the water's surface (its stilts reach down); prefer the
+                // shallowest spot for it, and the highest for the rest.
+                int score = k.wetDepth > 0 ? -(surface - y) * 64 + y : y;
+                if (score > bestY) {
+                    bestY = score;
+                    best = new BlockPos(x, surface + 1, z);
                 }
             }
         }

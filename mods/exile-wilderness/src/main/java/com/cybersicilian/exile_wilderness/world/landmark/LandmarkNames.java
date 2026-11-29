@@ -9,10 +9,12 @@ import net.minecraft.util.RandomSource;
  * <li>ARTIFICER: the old order who built the Foundry and tuned the world's Resonance. Clipped, brassy, Latinate.</li>
  * <li>STARWATCH: the astronomers and pilgrims who followed the Starfall. Long vowels, light consonants.</li>
  * <li>SETTLER: the survivors who came after. Plain, earthy compounds.</li>
+ * <li>HOLLOWED: the raiders (vanilla's illagers) who serve the Hollow Star, the pack's last enemy. Hard stops, doubled
+ * consonants, names that sound carved.</li>
  * </ul>
  */
 public final class LandmarkNames {
-    public enum Culture { ARTIFICER, STARWATCH, SETTLER }
+    public enum Culture { ARTIFICER, STARWATCH, SETTLER, HOLLOWED }
 
     private static final List<String> ART_START = List.of("Aur", "Vel", "Cass", "Tor", "Brax", "Hel", "Ostr", "Var", "Quel", "Desm", "Cor", "Ith");
     private static final List<String> ART_MID = List.of("a", "e", "i", "o", "an", "er", "is", "ul", "or");
@@ -25,6 +27,10 @@ public final class LandmarkNames {
     private static final List<String> SET_START = List.of("Ash", "Cold", "Brack", "Fen", "Holl", "Stone", "Thorn", "Wether", "Grey", "Mill", "Rook", "Elder");
     private static final List<String> SET_END = List.of("ford", "holm", "wick", "stead", "mere", "by", "ridge", "fall", "hollow", "watch", "cote", "ley");
 
+    private static final List<String> HOL_START = List.of("Gh", "Vrak", "Mor", "Skarr", "Ul", "Dread", "Khor", "Nax", "Grim", "Vex", "Thur", "Zul");
+    private static final List<String> HOL_MID = List.of("a", "o", "u", "ag", "ok", "ur");
+    private static final List<String> HOL_END = List.of("gath", "mok", "rak", "doth", "kul", "gorr", "nath", "zir", "vek", "thar");
+
     private LandmarkNames() {
     }
 
@@ -33,7 +39,12 @@ public final class LandmarkNames {
             case ARTIFICER -> word(rnd, ART_START, ART_MID, ART_END, 0.55f);
             case STARWATCH -> word(rnd, STAR_START, STAR_MID, STAR_END, 0.45f);
             case SETTLER -> pick(rnd, SET_START) + pick(rnd, SET_END);
+            case HOLLOWED -> word(rnd, HOL_START, HOL_MID, HOL_END, 0.5f);
         };
+    }
+
+    public static Culture culture(String name) {
+        return Culture.valueOf(name.toUpperCase(java.util.Locale.ROOT));
     }
 
     /** A person's name in the same culture: a founder, an astronomer, the last keeper. */
@@ -42,7 +53,11 @@ public final class LandmarkNames {
             case ARTIFICER -> word(rnd, ART_START, ART_MID, List.of("a", "o", "us", "en", "ix"), 0.3f);
             case STARWATCH -> word(rnd, STAR_START, STAR_MID, List.of("a", "e", "wen", "is", "iel"), 0.3f);
             case SETTLER -> pick(rnd, List.of("Ada", "Bram", "Cole", "Edda", "Hale", "Ivo", "Maud", "Odo", "Rhea", "Tam", "Wren", "Yara"));
+            case HOLLOWED -> word(rnd, HOL_START, HOL_MID, List.of("a", "ok", "us", "eth"), 0.3f);
         };
+        if (culture == Culture.HOLLOWED) {
+            return given + " the " + pick(rnd, List.of("Unlit", "Starless", "Hollowed", "Ninth", "Mute", "Ashen", "Sworn"));
+        }
         return given + " " + (culture == Culture.SETTLER ? pick(rnd, SET_START) + pick(rnd, SET_END) : name(culture, rnd));
     }
 

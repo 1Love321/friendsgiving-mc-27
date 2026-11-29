@@ -112,11 +112,46 @@ deep diamond seen early is only a promise.
 
 ## Structures
 
-Three kinds, each with one look.
+Three kinds, one look: the rebuilt vanilla structures, our own ruins and landmarks, and other mods' structures brought in line.
 
-**Rebuilt vanilla structures** (YUNG's set): dungeons, mineshafts, strongholds, temples, monuments, witch huts,
-fortresses, the End island. They stay vanilla-plus. Their loot goes through Exile Core's loot rules when those exist
-(no vanilla gear: Tinkers parts and materials instead, #16).
+**Vanilla structures, rebuilt** (Ian, 2026-11-29; #157). Vanilla structure generation goes off, and every vanilla
+structure comes back as one of our landmarks: our look, one of our cultures' names, a lore book, a discovery title,
+the map record (#130) and ring placement. Each rebuild switches off its vanilla structure set, and the YUNG's set
+that replaced it, in the same commit (Exile Wilderness data sets the set's `frequency` to 0). Nothing goes off before
+its rebuild exists. Loot keeps the vanilla table, which the progression data pack already remaps per act, so a
+structure's content stays where the ledger put it.
+
+| Vanilla | Rebuilt as | Culture | Ring (Act) | What's there | State |
+|---|---|---|---|---|---|
+| Swamp hut | **Hedge House**: a hedge alchemist's stilt house in the shallows | Settler | Settling (1) | A witch; cauldron, herbs, notes on the cauldron map | Built |
+| Ruined portals (7) | **Failed Gate**: an Artificer ring of Foundry obsidian that took the note and failed | Artificer | Wake to Settling (1) | Ruined-portal chest; the report says the way below opens only at the Foundry | Built |
+| Pillager outpost | **Hollowed Watch**: a blackened tower with tents and an empty cage | Hollowed | Settling to Frontier (1 to 2) | Pillagers; outpost chest; the creed of the Hollow Star | Built |
+| Desert pyramid | **Reliquary**: an Artificer tomb half drowned in sand | Artificer | Frontier (3) | Brushable sand, a sealed vault, four chests, the plate | Built |
+| Igloo | **Trapper's Lodge**: a sunk log cabin with a cold cellar | Settler | Hardlands (5) | Igloo chest in the cellar; the trapper's journal | Built |
+| Jungle temple | Overgrown Reliquary | Artificer | Frontier (3) | Traps and puzzles | Planned |
+| Woodland mansion | Hollowed Hall | Hollowed | Settling to Frontier (2) | Evokers and vindicators | Planned |
+| Trail ruins | Ash-Buried Village | Settler | Frontier (3) | Archaeology | Planned (buried siting) |
+| Shipwrecks | Foundered barge | Settler | Settling (1) | Supply and map chests | Planned (ocean siting) |
+| Ocean ruins | Drowned Quarter | Artificer | Settling (1) | Archaeology, drowned | Planned (ocean siting) |
+| Buried treasure | Smuggler's Cache | Settler | Settling (2) | Heart of the sea | Planned (buried siting) |
+| Monument | Drowned Resonator | Artificer | Hardlands deep ocean (5) | Guardians, elder guardians | Planned |
+| Trial chambers | Proving Halls | Artificer | Frontier (3; ominous 5) | Trial spawners and vaults | Planned (underground siting) |
+| Stronghold | Sealed Gate | Artificer | Hardlands (portal at 8) | The End portal | Planned |
+| Ancient city | Hushed City | Artificer | Hardlands (6) | The Warden's arena | Planned (underground siting) |
+| Mineshafts | Old Workings | Artificer | under every ring (1) | Rails, cave spiders | Planned; YUNG's mineshafts until then |
+| Villages | Settlements | Settler | by ring | Commons towns | #131 |
+| Fortress, bastion, end city | Nether and End kinds | | Acts 4 to 8 | Wither altar, netherite, elytra | When the Nether rework settles; YUNG's fortresses and End island until then |
+
+**Cultures.** Artificer (the old order who built the Foundry), Starwatch (the astronomers), Settler (the survivors)
+and **Hollowed**, the raiders. Vanilla's illagers are the Hollowed, who serve the Hollow Star, the pack's last enemy.
+Their watchtowers, halls and forts all carry that one thread.
+
+**Other mods' structures** keep their buildings and join ours (#158). Boss lairs and ruins from Cataclysm, Mowzie's,
+Iron's Spellbooks, Apotheosis, Incendium and Create: LTAB, plus the vanilla and YUNG's structures not yet rebuilt, are
+on `data/exile_wilderness/landmarks/adopted.json`. Each gets a generated name in a culture, the same discovery title and
+the same map record. The tour then checks every one against the palette. One that clashes gets a processor list
+(block swaps) or is cut, and each one moves into its act's ring. The YUNG's jars leave the roster as their rebuilds
+pass the tour. Twilight Forest keeps its own names, because it is its own world.
 
 **Artificer ruins** (ours, Acts 0 to 3): the old order's works, weathered to verdigris. They tell the story and
 point the way to the centre. One family, several sizes:
