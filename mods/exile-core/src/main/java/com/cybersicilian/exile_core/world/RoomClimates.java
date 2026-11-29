@@ -14,7 +14,6 @@ import net.minecraft.resources.ResourceLocation;
 import net.minecraft.tags.FluidTags;
 import net.minecraft.tags.TagKey;
 import net.minecraft.world.level.Level;
-import net.minecraft.world.level.biome.Biome;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.block.state.BlockState;
@@ -28,7 +27,8 @@ import java.util.Map;
 /**
  * A real room's climate (#436): the scanner's tally of what warms, chills, dampens and shelters a room, and the
  * outdoor climate where it stands. The model itself is {@link RoomClimate}, pure and tested. Outdoors reads the
- * vanilla biome (altitude included); when Core's climate (#21) lands, only {@link #outdoor} changes.
+ * vanilla biome, the season ({@link #installOutdoor}) and altitude; when Core's climate (#21) lands, only
+ * {@link #outdoor} changes.
  */
 public final class RoomClimates {
     /** Lit blocks that warm a room: the alchemy heat sources, furnaces, blaze burners. */
@@ -99,13 +99,27 @@ public final class RoomClimates {
         return null;
     }
 
-    /** The climate outside at {@code pos}: the biome's temperature (cooled by altitude) and rainfall, wetter in rain. */
+    /** The outdoor temperature at a spot, °C. A seasons mod replaces the vanilla reading ({@link #installOutdoor}). */
+    @FunctionalInterface
+    public interface Thermometer { double celsius(Level level, BlockPos pos); }
+
+    /** Vanilla: the biome's temperature, cooled by altitude. */
+    public static final Thermometer VANILLA = (level, pos) -> RoomClimate.celsiusAt(
+            level.getBiome(pos).value().getModifiedClimateSettings().temperature(), pos.getY());
+
+    private static volatile Thermometer thermometer = VANILLA;
+
+    /** Called by the seasons compat (Serene Seasons) when its mod is loaded. */
+    public static void installOutdoor(Thermometer t) { thermometer = t; }
+
+    /**
+     * The climate outside at {@code pos}: the biome's temperature (with the season, when a seasons mod is loaded, and
+     * cooled by altitude) and its rainfall, wetter in rain.
+     */
     public static RoomClimate.Outdoor outdoor(Level level, BlockPos pos) {
-        Biome biome = level.getBiome(pos).value();
-        Biome.ClimateSettings climate = biome.getModifiedClimateSettings();
-        double humidity = climate.downfall();
+        double humidity = level.getBiome(pos).value().getModifiedClimateSettings().downfall();
         if (Sky.precipitating(level, pos)) humidity += 0.2;
-        return new RoomClimate.Outdoor(RoomClimate.celsiusAt(climate.temperature(), pos.getY()), Math.min(1.0, humidity));
+        return new RoomClimate.Outdoor(thermometer.celsius(level, pos), Math.min(1.0, humidity));
     }
 
     /** Sun on a glass roof now: 1 by day, 0 by night. */
