@@ -1,6 +1,6 @@
 # Handoff
 
-**Last updated:** 2026-11-29 13:37 MST, by me: Audited prior #518 replacements and listed intentional grep matches; corrected place discovery documentation. Earlier hand-offs are under Deltas and in `ej handoff log`.
+**Last updated:** 2026-11-29 14:08 MST, by me: Verified existing first-slice wiring and added a rules regression for scanned home and meal multiplied Mining XP Earlier hand-offs are under Deltas and in `ej handoff log`.
 
 ## Handoff policy
 
@@ -56,6 +56,8 @@ Prior work and decisions also sit in Ian's Engineering Journal (Composite), jour
 - Ian's local checkout: `~/Documents/Projects/friendsgiving-mc-27`. Modlab workspace: `~/Documents/Projects/modlab`.
 
 ## Current state
+
+Exile Core first slice ([#5](https://github.com/cybersicilian/friendsgiving-mc-27/issues/5)): skills, meals, house scanning and multiplied XP already exist; a pure-rules regression now checks the scanned-room, meals and Mining XP calculation. The required dev-world acceptance remains open, as does verification that actual Chisels & Bits wall blocks count toward decoration. The scanner currently treats furniture-table blocks as open, and only `chiselsandbits:chiseled_block` is listed; check real registered block IDs and room enclosure before changing it.
 
 Action-bar audit ([#518](https://github.com/cybersicilian/friendsgiving-mc-27/issues/518)): the earlier replacements cover the merged Exile mods, including trophy drops and place arrivals; the two intentional grep matches are listed in `docs/feedback.md`. Compilation and in-client cue checks remain to verify. Third-party messages remain under #245.
 
@@ -375,9 +377,8 @@ More GameTest gotchas, from #9:
 ## Deltas
 
 <!-- composite:deltas · newest first; Composite rewrites this block on every merge (ej handoff merge / merge_handoff) -->
-- **2026-11-29 13:37 MST** · me · `h-9e84bc` — Audited prior #518 replacements and listed intentional grep matches; corrected place discovery documentation. **Next:** Verify compilation and playtest cues under #518; third-party messages remain #245.
-- **2026-11-29 13:26 MST** · me (after codex-mcp-client) · `h-4f73f5` — Forging feedback uses world cues and workpiece progress and frontier marks. **Next:** Client playtest #392: verify cues, quench and readability of markings.
-- **2026-11-29 13:09 MST** · me (after codex-mcp-client) · `h-e5e838` — Completed loaded-mod family audit and verified family GameTests; full server suite blocked by turret test failure **Next:** Resolve #530 and rerun all GameTests before closing #343 **Issues:** opened #530.
+- _Older hand-offs, a line each; `ej handoff log` has them whole:_
+- **2026-11-29 14:08 MST** · me · `h-690368` — Verified existing first-slice wiring and added a rules regression for scanned home and meal multiplied Mining XP **Next:** Issue #5: verify XP in a dev world and actual Chisels & Bits decoration and enclosure behavior
 <!-- /composite:deltas -->
 
 Earlier plain-text deltas: [docs/handoff/deltas-archive.md](docs/handoff/deltas-archive.md).
