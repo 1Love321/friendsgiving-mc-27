@@ -36,13 +36,16 @@ PORT="${BOOT_PORT:-25599}"
 touch server.properties
 if grep -q '^server-port=' server.properties; then sed -i.bak "s/^server-port=.*/server-port=$PORT/" server.properties; rm -f server.properties.bak
 else echo "server-port=$PORT" >> server.properties; fi
+# Simple Voice Chat's UDP port too (BOOT_VOICE_PORT, default 24599): when another server holds 24454 the bind fails
+# and this JVM exits seconds after Done with no crash report, so BOOT_HOLD never held (found 29 Nov 2026).
+VOICE=config/voicechat/voicechat-server.properties
+[ -f "$VOICE" ] && sed -i.bak "s/^port=.*/port=${BOOT_VOICE_PORT:-24599}/" "$VOICE" && rm -f "$VOICE.bak"
 # Boot inside the pack's memory budget (docs/memory-budget.md): BOOT_XMX, default 8G. Without a cap the JVM takes a
 # quarter of the machine (32 GB on a 128 GB Mac), which hides a pack that no longer fits. GC log in logs/gc.log.
 printf -- '-Xmx%s\n-Xlog:gc*:file=logs/gc.log:time,uptime\n' "${BOOT_XMX:-8G}" > user_jvm_args.txt
 rm -f boot.log
 mkfifo -m 600 console.fifo 2>/dev/null || true
-# Hold the console open for the whole run: when the last writer closes, the server reads end of input and its JVM
-# exits within seconds of Done, so BOOT_HOLD never held (found 29 Nov 2026). Every stop goes through fd 3.
+# Hold the console open for the whole run so no writer closing it ends the server's input; every stop goes through fd 3.
 exec 3<>console.fifo
 ( sleep 900; echo stop >&3 ) &
 TIMER=$!

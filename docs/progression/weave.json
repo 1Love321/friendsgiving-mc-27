@@ -36,6 +36,7 @@
     {"kind": "part", "from": "simulated:gyroscopic_mechanism", "to": "aeronautics:gyroscopic_propeller_bearing", "why": "The Act 5 autopilot is Simulated's gyroscope inside an Aeronautics bearing."},
     {"kind": "part", "from": "create:copper_casing", "to": "rocketnautics:titanium_casing", "why": "The rocket's resilient casing is Create copper casing clad in titanium alloy."},
     {"kind": "part", "from": "create:electron_tube", "to": "rocketnautics:magnetic_stabilizer", "why": "Rocket guidance grows from Create's valve electronics."},
+    {"kind": "part", "from": "celestech:titanium_ingot", "to": "rocketnautics:titanium_alloy", "why": "The rocket hull alloy is CelesTech's arc-furnace titanium: the Act 8 space tier feeds the Act 9 rockets (#397)."},
     {"kind": "flow", "carrier": "rotation", "from": "create", "to": "createaddition", "how": "A Create shaft turns a Crafts & Additions alternator (Act 3, 88% efficient).", "issue": "#120"},
     {"kind": "flow", "carrier": "FE", "from": "createaddition", "to": "oritech", "how": "Oritech's cables pull from Crafts & Additions accumulators and alternators (fork change), so the Act 3 grid powers the Act 7 machines.", "issue": "#120"},
     {"kind": "flow", "carrier": "FE", "from": "oritech", "to": "ae2", "how": "AE2's energy acceptor takes FE from the Oritech cable network.", "issue": "#120"},
