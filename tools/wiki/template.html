@@ -282,10 +282,19 @@ async function spriteURL(sp) {
   const job = (async () => {
     if (sp.i) { const im = SP[sp.i] && await loadImg(SP[sp.i]); if (!im) return null; return frame(im); }
     if (sp.b) {
-      const [ti, si] = await Promise.all(sp.b.map(t => SP[t] ? loadImg(SP[t]) : null));
+      const [ti, si, ri] = await Promise.all(sp.b.map(t => SP[t] ? loadImg(SP[t]) : null));
       if (!ti && !si) return null;
-      return cube(ti || si, si || ti);
+      return cube(ti || si, si || ti, ri || si || ti);
     }
+    if (sp.l) { // layered flat item
+      const ims = await Promise.all(sp.l.map(k => SP[k] ? loadImg(SP[k]) : null));
+      const ok = ims.filter(Boolean); if (!ok.length) return null;
+      const w = ok[0].width, c = document.createElement("canvas"); c.width = c.height = w;
+      const g = c.getContext("2d"); g.imageSmoothingEnabled = false;
+      for (const im of ok) g.drawImage(im, 0, 0, im.width, im.width, 0, 0, w, w);
+      return c.toDataURL();
+    }
+    if (sp.q) return model3d(SP["q:" + sp.q]);
     if (sp.f) { const im = SP[sp.f] && await loadImg(SP[sp.f]); if (!im) return null; return face(im); }
     if (sp.e) {
       const im = SP[sp.e] && await loadImg(SP[sp.e]);
@@ -303,6 +312,28 @@ async function spriteURL(sp) {
   })();
   spriteCache.set(key, job); return job;
 }
+async function model3d(quads) { // a rendered 3D model: textured quads from build.py's models.py
+  if (!quads || !quads.length) return null;
+  const ims = new Map();
+  await Promise.all([...new Set(quads.map(q => q[0]))].map(async k => ims.set(k, SP[k] ? await loadImg(SP[k]) : null)));
+  const S = 128, k = S / 64, c = document.createElement("canvas"); c.width = c.height = S;
+  const g = c.getContext("2d"); g.imageSmoothingEnabled = false;
+  for (const [t, u0, v0, u1, v1, ax, ay, bx, by, cx, cy, shade] of quads) {
+    const im = ims.get(t); if (!im) continue;
+    const W = im.width, H = Math.min(im.height, im.width) || W; // first frame of animated strips
+    const sx = u0 * W, sy = v0 * H, sw = Math.max((u1 - u0) * W, .01), sh = Math.max((v1 - v0) * H, .01);
+    g.save();
+    g.setTransform((bx - ax) * k / sw, (by - ay) * k / sw, (cx - ax) * k / sh, (cy - ay) * k / sh, ax * k, ay * k);
+    // pad the source a hair so neighbouring faces meet without seams
+    g.drawImage(im, sx, sy, sw, sh, -0.02 * sw, -0.02 * sh, sw * 1.04, sh * 1.04);
+    if (shade) {
+      g.globalCompositeOperation = "source-atop";
+      g.fillStyle = `rgba(0,0,0,${shade})`; g.fillRect(-0.02 * sw, -0.02 * sh, sw * 1.04, sh * 1.04);
+    }
+    g.restore();
+  }
+  return c.toDataURL();
+}
 function frame(im) { // first frame of an animated strip
   if (im.height <= im.width) return im.src;
   const c = document.createElement("canvas"); c.width = c.height = im.width;
@@ -316,7 +347,7 @@ function face(im) { // the front of a 64x64 skin's head
   x.drawImage(im, 40 * s, 8 * s, 8 * s, 8 * s, 0, 0, 8 * s, 8 * s);
   return c.toDataURL();
 }
-function cube(top, side) { // an isometric block from its top and side textures
+function cube(top, side, right) { // an isometric block from its top and side textures
   const S = 64, c = document.createElement("canvas"); c.width = c.height = S;
   const x = c.getContext("2d"); x.imageSmoothingEnabled = false;
   const tw = top.width, sw = side.width;
@@ -327,7 +358,7 @@ function cube(top, side) { // an isometric block from its top and side textures
   };
   face(top, tw, S / 2, -S / 4, S / 2, S / 4, 0, S / 4, 0);
   face(side, sw, S / 2, S / 4, 0, S / 2, 0, S / 4, .18);
-  face(side, sw, S / 2, -S / 4, 0, S / 2, S / 2, S / 2, .36);
+  face(right, right.width, S / 2, -S / 4, 0, S / 2, S / 2, S / 2, .36);
   x.setTransform(1, 0, 0, 1, 0, 0);
   return c.toDataURL();
 }
@@ -793,13 +824,15 @@ async function boot() {
   try {
     if (window.__WIKI__) { W = window.__WIKI__; SP = window.__SPRITES__ || {}; }
     else {
-      const [a, b] = await Promise.all([fetch("data/wiki.json").then(r => r.json()), fetch("data/sprites.json").then(r => r.json())]);
-      W = a; SP = b;
+      const [a, b, m] = await Promise.all([fetch("data/wiki.json").then(r => r.json()), fetch("data/sprites.json").then(r => r.json()),
+        fetch("data/models.json").then(r => r.ok ? r.json() : {}).catch(() => ({}))]);
+      W = a; SP = Object.assign(b, m);
     }
   } catch (e) {
     $("#view").innerHTML = `<div class="loading">The wiki's data didn't load. Reload the page; if it keeps failing, the build is missing data/wiki.json.</div>`;
     return;
   }
+  window.__spriteURL = spriteURL; // for icon checks from tests
   index(); setupSearch();
   window.addEventListener("hashchange", route);
   route();
