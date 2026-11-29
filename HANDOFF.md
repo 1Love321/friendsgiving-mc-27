@@ -1,5 +1,7 @@
 # Handoff
 
+**Last updated:** 2026-11-29 03:18 MST, by claude-code: Checked #18 on user/Ian at 6155ce8. Earlier hand-offs are under Deltas and in `ej handoff log`.
+
 ## Handoff policy
 
 Any repository you work in must stay in a state where another agent (Claude, Codex, Gemini, Antigravity, or a human) can pick up the work cold, with no access to this conversation. Two things make that true, and you maintain both:
@@ -21,11 +23,15 @@ Friendsgiving 2027 is a Minecraft Java Forge mod and compatibility project inten
 ## Where things live
 `src/` contains the initial mod, `build.gradle` pins Forge; the private repository is https://github.com/cybersicilian/friendsgiving-mc-27. The local project is `~/Documents/Projects/friendsgiving-mc-27`.
 
+**The Exile pack (NeoForge 1.21.1: `mods/exile-*`, `libs/exile-rules`, `docs/`) is not on `main`.** It lives on the integration branch `origin/user/Ian`, which PRs target. `main` holds only this Forge starter. Before you conclude that a system is missing, check `user/Ian` (for example `git ls-tree -r --name-only origin/user/Ian`). The bestiary format is `libs/exile-rules/.../bestiary/BestiaryEntry.java` (spec in `docs/bestiary.md`). Pages go in `data/<ns>/exile/bestiary/<entity>.json`, and Frontier's per-mob checklist is `BestiaryCheck.LIVING` in `mods/exile-frontier/.../bestiary/`.
+
 ## Current state
 **Last updated:** 2026-11-28 13:17 MST, by codex-mcp-client: Reviewed #17 against the starter; documented its data-driven constraint and deferred acceptance in HANDOFF.md. Earlier hand-offs are under Deltas and in `ej handoff log`.
 A minimal starter was adapted from the Forge MDK for Minecraft 26.3 and Forge 66.1.9. The starter built successfully with a temporary Temurin Java 25 runtime using `./gradlew build`; no tests were present. The development client downloaded assets and identified the Friendsgiving mod, but crashed before opening a window: SDL reported `No available video device`. See `run/crash-reports/crash-2026-11-28_12.42.02-client.txt` locally; retry in an interactive graphical session. Modlab registration and an installed Minecraft launcher were not verified.
 
-The starter has no gameplay registries, furniture/material/price tables, Ledger objectives, or content-bundle validator yet. [#17](https://github.com/cybersicilian/friendsgiving-mc-27/issues/17) remains open: the AI hook is explicitly deferred, and its drop-in bundle acceptance has not been met.
+The starter on `main` has no gameplay registries, furniture/material/price tables, Ledger objectives, or content-bundle validator yet. The Exile pack code on `user/Ian` has them (see Where things live).
+
+Bestiary (2026-11-29): [#18](https://github.com/cybersicilian/friendsgiving-mc-27/issues/18) is closed. All six living Exile Frontier types on `user/Ian` at 6155ce8 have a page that parses and validates against `BestiaryEntry`: tolling_ring, tolling_bell, foundry_keeper, slag_regent, gale_orrery and orrery_planet. This was checked by compiling `libs/exile-rules` and running `parse().problems()` over every page; it was not re-checked by booting the game. The Legends mobs (shade, peddler, wayfarer) have no pages yet; that is [#236](https://github.com/cybersicilian/friendsgiving-mc-27/issues/236). [#17](https://github.com/cybersicilian/friendsgiving-mc-27/issues/17) remains open: the AI hook is explicitly deferred, and its drop-in bundle acceptance has not been met.
 
 ## Triage
 - Agents, medium: [#1](https://github.com/cybersicilian/friendsgiving-mc-27/issues/1) — establish Java 25, locate or install Minecraft, register Modlab, build and run the client.
@@ -35,6 +41,7 @@ Install Java 25; use `./gradlew build` and `./gradlew runClient`. No publishing 
 
 ## Open work
 - [#1](https://github.com/cybersicilian/friendsgiving-mc-27/issues/1): complete and verify setup.
+- [#236](https://github.com/cybersicilian/friendsgiving-mc-27/issues/236): bestiary pages for the Legends shade, peddler and wayfarer.
 - [#17](https://github.com/cybersicilian/friendsgiving-mc-27/issues/17): keep future registries, value tables and Ledger objectives data-driven; later implement and validate drop-in generated content against the design bible.
 
 ## Known issues and gotchas
@@ -48,6 +55,8 @@ Do not build the AI content hook yet. As gameplay systems are introduced, define
 ## Deltas
 
 <!-- composite:deltas · newest first; Composite rewrites this block on every merge (ej handoff merge / merge_handoff) -->
+- **2026-11-29 03:18 MST** · claude-code · `ej/20261129-024006-931338` at `2126791`, no commits · `h-74a8cf` — Checked #18 on user/Ian at 6155ce8. All 6 living Exile Frontier entity types have bestiary pages that validate against BestiaryEntry (lib compiled, parse().problems() run over every page). Closed #18 with the evidence. Opened #236 for the Legends mobs that have no pages. HANDOFF.md now records that the Exile pack code lives on user/Ian, not main. **Next:** #236: Legends bestiary pages. New Frontier mobs (#13, #53, #55, #56, #182) each need a page plus a BestiaryCheck.LIVING entry. Re-confirm with a server boot ("0 Frontier mobs without one"). **Decided:** Closed #18 on data validation alone, without an in-game boot. PR #137 already logged a clean boot for the first 4 pages, and the rung 5 pages use the same format and check. Projectiles (MISC) need no page. **Issues:** opened #236; closed #18.
+- **2026-11-28 16:02 MST** · local-agent-mode-eng-journal · `main` at `2126791`, no commits · `h-4dc5e5` — Exile Core implementation in six draft PRs into user/Ian, all compiled and server-started on the Mac: skills/character level/perks/attributes (#77, base for the rest), Jev client (#78, closes #62), body on First Aid New (#82), roster wiring (#83), food tiers/spoilage/Cook's Table (#85), alchemy cauldron map (#87). Build fix for copyToDist under the configuration cache. **Next:** Ian reviews and merges #77 first, then the rest; play each system once in a dev client. Then the follow-up issues: #81 (first-run mixins, Resonance bridge, placed-block XP), #84, #86, #80 (First Aid pack config), #79 (Jev live check). **Decided:** Skill progress lives in exile-rules Progress; all boosts and firsts live there (food and alchemy delegate, no second store). ExileXp.award is the only XP door; fake players train nothing. Body uses First Aid New as a soft dependency (no second health mod). Felling pays per tree, sqrt-capped at 400 logs (giant redwoods). Perks spent by typing until the Ledger's star pages exist. **Issues:** opened #79, #80, #81, #84, #86.
 - **2026-11-28 13:17 MST** · codex-mcp-client · `ej/20261128-131654-d2342d` at `06a50a0`, no commits · `h-90d219` — Reviewed #17 against the starter; documented its data-driven constraint and deferred acceptance in HANDOFF.md. No gameplay registries or content validator exist yet. **Next:** When gameplay systems are built, use data packs/JSON for registries, value tables and Ledger objectives; later implement and verify generated-bundle validation against the design bible. **Decided:** Respect the explicit not-now scope for AI hooks; do not invent schemas ahead of the gameplay systems.
 <!-- /composite:deltas -->
 Initial project scaffolding.
