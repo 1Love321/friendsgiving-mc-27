@@ -527,7 +527,9 @@ Most vanilla redstone content goes, and a Terraria-style wiring system replaces 
 - **Removed:** redstone dust, repeaters, comparators and observers, plus hoppers in favour of Create's funnels and chutes. Redstone ore stays as an ore, and the dust is a crafting material for wire and electronics.
 - **On the map:** the wrench, red wire and switches at Act 1; all four colours, timers and actuators at Act 3; logic gates and Create's redstone links as wireless wiring at Act 4; and compact circuit boards later, with [Create: Circuit Board](https://github.com/cubypig/Create-Circuit-Board) (NeoForge 1.21.1) as a candidate.
 
-No 1.21.1 mod does Terraria's in-block wiring, so Exile Core builds it. Power stays separate: FE runs on cables from its own mods, and rotation runs on Create's shafts.
+No 1.21.1 mod does Terraria's in-block wiring, so Exile Core builds it. Power stays separate: FE runs on the energy wires, and rotation runs on Create's shafts.
+
+**Energy wires.** FE has one carrier: energy wires on Ender IO's conduits, in the same four colours (red, blue, green and yellow). All four share one block and never join, so four power networks can run through one wall, hidden behind facades and shown by the wrench like signal wires. They arrive at Act 3 with Crafts & Additions' first electricity, carry 10,000 FE/t each, and replace Oritech's and CelesTech's cables; the rest of Ender IO (its machines and its item, fluid and redstone conduits) is cut. Signal wiring stays Exile Core's own, above.
 
 ### Vehicles
 

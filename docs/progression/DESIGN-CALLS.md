@@ -54,7 +54,9 @@ Rulings R1-R12 that settled cross-family conflicts are in `WAVE2.md`.
    still works alone, without fuses, pylons and lamps.)
 2. **Wires after Act 7.** Options: CA overhead wire and the Oritech fork's cables are two carriers on one FE network
    (wire spans between buildings, cables inside them); or CA connectors stop being craftable once Oritech arrives.
-   Recommend the first. Default applied: both stay, one network.
+   Recommend the first. Default applied: both stay, one network. Since #407 the cables inside buildings are the energy wires (Ender IO
+   conduits, Act 3, `docs/wiring-conduits.md`), not Oritech's energy pipe, which is cut: CA overhead wire between
+   buildings, energy wires inside them, one FE network.
 3. **One combustion engine.** Options: Diesel Generators' engines (small, then modular) or TFMG's engine line. Recommend
    Diesel's (scales by building it longer, Create-native, burns any fuel by tag). Default applied: Diesel's kept at Act
    7; TFMG's cut by materials.
@@ -145,6 +147,11 @@ Rulings R1-R12 that settled cross-family conflicts are in `WAVE2.md`.
    Oritech's reactor at Act 8, and its uranium and particle accelerator hang on it. Options: (a) both, two fuels at Act
    8 (thorium heats boilers, uranium makes FE); (b) New Age only, cut Oritech's reactor and uranium; (c) Oritech's at
    Act 9. **Applied: (a), left as is**, so nothing is cut before the coordinator rules.
+9. **Oritech's superconductor** (#407, open). With the energy pipe cut, the FE cables are the energy wires (Act 3,
+   10,000 FE/t) and Oritech's superconductor (Act 8, 4,194,304 FE/t), which the accelerator ring, core 7, the particle
+   collector and motor, the shrinker and the overcharged crystal also take as a part. Options: (a) keep it as Oritech's
+   late cable; (b) make it a faster energy wire tier (a second conduit JSON per colour); (c) keep it only as a crafting
+   part and give the late cable a new verb (rule 2 asks for a verb, not a number). **Applied: (a), left as is.**
 
 ## magic
 

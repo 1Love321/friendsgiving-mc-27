@@ -132,6 +132,25 @@ watering a field costs water. Only crops on farmland count; cactus, cane and sap
 - `FieldWaterGameTest` (batch `field_water`) paints its plot desert or plains with `FillBiomeCommand.fill` and paints
   the old biome back before it ends.
 
+## Clean room ([#450](https://github.com/cybersicilian/friendsgiving-mc-27/issues/450), part of #447)
+
+`world/CleanRooms`, rule `libs/exile-rules` `CleanRoom` (`CleanRoomTest`). Precision parts
+(`#exile_core:clean_room_products`: AE2's logic, calculation and engineering processors; CelesTech's implants) are
+made only in a room the one room scanner judges clean. Three tests, in build order, named by `/exile scanroom`:
+
+- **Sealed:** enclosed, with at most 2 doors (an airlock).
+- **Filtered:** one air filter per 64 open blocks, at least one. A filter is Create's encased fan built into the
+  shell, or furniture with the `cleanroom` room hint inside (none yet). A fan is not a furniture row because the
+  scanner walks through furniture, so a fan in a wall would open the room.
+- **Surfaces:** no crops, and 80% of the shell (filters aside) concrete, glass, plastic, sheet metal or iron and
+  steel blocks (block path globs).
+
+Numbers, materials and the ghost each failed test shows are data: `exile/clean_room/clean_room.json`. AE2's inscriber
+(`mixin/compat/ae2/InscriberCleanRoomMixin`, by class name, applied only with AE2) gets no task for a product outside
+a clean room; the players within 8 blocks get `Cue.want` with the ghost of what the room lacks (an iron door, a fan,
+white concrete), at most once per 100 ticks, the verdict's cache life. An inscriber that went idle wakes on its next
+inventory change. CelesTech's implant table is not hooked yet. No judge call: the tests are exact.
+
 ## Vanity (2026-11-29)
 
 Cosmetic slots in the survival inventory. Four vanity places (head, chest, legs, feet) mirror the armour column to

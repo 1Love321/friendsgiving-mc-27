@@ -108,6 +108,7 @@ public final class ExileCore {
             e.addListener(SkillXpTable.INSTANCE);
             e.addListener(FoodTable.INSTANCE);
             e.addListener(FurnitureTable.INSTANCE);
+            e.addListener(com.cybersicilian.exile_core.world.CleanRooms.INSTANCE);
             e.addListener(SkillTable.SKILLS);
             e.addListener(SkillTable.BACKGROUNDS);
             e.addListener(SkillTable.FEATS);

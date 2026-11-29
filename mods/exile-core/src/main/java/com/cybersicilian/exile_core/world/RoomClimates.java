@@ -1,13 +1,11 @@
 package com.cybersicilian.exile_core.world;
 
 import com.cybersicilian.exile_core.world.weather.Sky;
-import com.cybersicilian.exile.rules.BlockGrid;
-import com.cybersicilian.exile.rules.Pos;
 import com.cybersicilian.exile.rules.RoomClimate;
 import com.cybersicilian.exile.rules.RoomScan;
+import com.cybersicilian.exile.rules.RoomSummary;
 import com.cybersicilian.exile_core.ExileCore;
 import net.minecraft.core.BlockPos;
-import net.minecraft.core.Direction;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.resources.ResourceKey;
 import net.minecraft.resources.ResourceLocation;
@@ -81,22 +79,8 @@ public final class RoomClimates {
 
     /** The climate effects of the room around {@code pos}: the cell itself, or the first open cell beside it. */
     public static RoomClimate.Effects effectsAt(Level level, BlockPos pos) {
-        LevelBlockGrid grid = new LevelBlockGrid(level);
-        BlockPos start = openCellAt(grid, pos);
-        if (start == null) return RoomClimate.Effects.NONE;
-        RoomScan.Room room = RoomScan.scan(grid, new Pos(start.getX(), start.getY(), start.getZ()),
-                RoomScan.DEFAULT_MAX_VOLUME);
-        return RoomSummaries.of(level, room).climate();
-    }
-
-    private static BlockPos openCellAt(LevelBlockGrid grid, BlockPos pos) {
-        if (grid.kind(pos.getX(), pos.getY(), pos.getZ()) == BlockGrid.Kind.OPEN) return pos;
-        Direction[] order = {Direction.UP, Direction.NORTH, Direction.SOUTH, Direction.EAST, Direction.WEST, Direction.DOWN};
-        for (Direction d : order) {
-            BlockPos n = pos.relative(d);
-            if (grid.kind(n.getX(), n.getY(), n.getZ()) == BlockGrid.Kind.OPEN) return n;
-        }
-        return null;
+        RoomSummary room = RoomSummaries.around(level, pos);
+        return room == null ? RoomClimate.Effects.NONE : room.climate();
     }
 
     /** The outdoor temperature at a spot, °C. A seasons mod replaces the vanilla reading ({@link #installOutdoor}). */
