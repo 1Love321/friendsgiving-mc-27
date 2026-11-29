@@ -11,7 +11,6 @@ import java.util.List;
 import java.util.Locale;
 import java.util.Map;
 import java.util.Set;
-import javax.annotation.Nullable;
 import net.minecraft.client.DeltaTracker;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.GuiGraphics;
@@ -36,19 +35,21 @@ import net.neoforged.neoforge.common.NeoForge;
  *
  * <pre>
  *   ┌───────────────────────────┐
- *   │ ┌──┐ •  ✶ ┄┄┄┄┄┄┄┄┄       │  secondary readings, thin, only while they matter
- *   │ │fig│   ✶ ┄┄┄┄┄┄┄┄┄       │
- *   │ │   │   ◍ ||||/ |||        │  the primary reading: calories, big
- *   │ └──┘                      │
+ *   │        ✶ ┄┄┄┄┄┄┄┄┄        │  secondary readings, thin, only while they matter
+ *   │ ┌──┐ • ♥ ████████████     │  health
+ *   │ │fig│  ϟ ██████████       │  stamina
+ *   │ │   │  ◆ ███████          │  mana
+ *   │ └──┘   ◍ ██████████████   │  calories
  *   │━━━━━━━━━━━━━━━━━━━━━━━━━━━│  a brass rule
  *   │ ▣ ──┴──▼────┴──────       │  the skill you're training, small
  *   └───────────────────────────┘
  * </pre>
  *
- * <b>Hierarchy:</b> the limbs (which replace the hearts) and calories are the big pieces; secondary readings
- * (adrenaline, air, and other mods' through {@link #gauge}) are thin rows that appear above calories only while they
- * matter; the skill is a small scale under the rule. <b>Cohesion:</b> the brass bezel ({@link Bezel}), the layout
- * and the slot each reading sits in never change. <b>Diegesis:</b> what fills the bezel is the instrument you carry
+ * <b>Hierarchy:</b> the limbs (where you're hurt) and the four vital bars beside them (how much you have: health,
+ * stamina, mana, calories, through {@link #vital}) are the big pieces; secondary readings (adrenaline, air, and other
+ * mods' through {@link #gauge}) are thin rows that appear above the vitals only while they matter; the skill is a
+ * small scale under the rule. <b>Cohesion:</b> the brass bezel ({@link Bezel}), the layout and the slot each reading
+ * sits in never change: a vital with nothing to show is an empty well, not a gap. <b>Diegesis:</b> what fills the bezel is the instrument you carry
  * ({@link HudFace}): chalk on slate by default, dial glass while you carry an item tagged
  * {@code exile_core:hud_face/gauge}, an amber screen for {@code exile_core:hud_face/lamp}. Readings ease toward
  * their values, so needles swing and tallies fill. No words or numbers: exact values are the Ledger's.
@@ -67,14 +68,18 @@ public final class HudPlate {
     public static final TagKey<Item> GAUGE_FACE = ItemTags.create(id("hud_face/gauge"));
     public static final TagKey<Item> LAMP_FACE = ItemTags.create(id("hud_face/lamp"));
 
-    /** Secondary row order, bottom (nearest calories) first. Gaps leave room for other mods' gauges. */
-    public static final int ORDER_STAMINA = 10, ORDER_MANA = 20, ORDER_ADRENALINE = 30, ORDER_AIR = 40;
+    /** Vital bar order, top first: these four slots never move. */
+    public static final int ORDER_HEALTH = 0, ORDER_STAMINA = 10, ORDER_MANA = 20, ORDER_CALORIES = 30;
+    /** Secondary row order, bottom (nearest the vitals) first. Gaps leave room for other mods' gauges. */
+    public static final int ORDER_ADRENALINE = 30, ORDER_AIR = 40;
 
     static final int MARGIN = 3, FIG_W = 16, FIG_H = 27, DROP_W = 5, ICON = 8;
     static final int COL_X = FIG_W + 2 + DROP_W + 2;
-    static final int INNER_W = COL_X + HudFace.PRIMARY_W;
+    static final int INNER_W = COL_X + HudFace.COLUMN_W;
     static final int W = INNER_W + Bezel.INSET * 2;
-    static final int AIR_COLOUR = 0xFF6FA8D8;
+    static final int AIR_COLOUR = 0xFF6FA8D8, HEALTH_COLOUR = 0xFFB8352B;
+    /** What an empty vital slot shows: a dry well with a dot for its mark. */
+    static final HudGauge.Reading EMPTY = HudGauge.Reading.of(0f, 0xFF808080, HudGlyph.BLANK);
     /** How fast a shown value catches up with its reading, per second. */
     static final float EASE = 8f;
 
@@ -82,8 +87,7 @@ public final class HudPlate {
 
     record Row(ResourceLocation id, HudGauge.Reading reading) {}
 
-    static final List<Entry> GAUGES = new ArrayList<>();
-    @Nullable static Entry primary;
+    static final List<Entry> GAUGES = new ArrayList<>(), VITALS = new ArrayList<>();
     static final Map<ResourceLocation, Float> SHOWN = new HashMap<>();
     static final ResourceLocation TAPE = id("tape");
     static long lastFrame;
@@ -101,22 +105,36 @@ public final class HudPlate {
         NeoForge.EVENT_BUS.addListener((RenderGuiLayerEvent.Pre e) -> {
             if (HIDDEN.contains(e.getName())) e.setCanceled(true);
         });
+        vital(id("health"), ORDER_HEALTH, HudPlate::health);
         gauge(id("air"), ORDER_AIR, HudPlate::air);
     }
 
-    /** Sets the plate's one primary reading, its biggest after the limbs (Exile Core's calories). */
-    public static synchronized void primary(ResourceLocation id, HudGauge gauge) {
-        primary = new Entry(id, 0, gauge);
+    /**
+     * Adds (or replaces, by id) a vital bar: health, stamina, mana or calories, the big readings beside the limbs.
+     * Each has a fixed slot by {@code order} (the {@code ORDER_} constants); a reading of null leaves its slot an
+     * empty well, so the bars never shift. Client side only; call it during client setup.
+     */
+    public static synchronized void vital(ResourceLocation id, int order, HudGauge gauge) {
+        VITALS.removeIf(e -> e.id.equals(id));
+        VITALS.add(new Entry(id, order, gauge));
+        VITALS.sort(Comparator.comparingInt(Entry::order));
     }
 
     /**
-     * Adds (or replaces, by id) a secondary reading. Rows stack upward from the primary in {@code order}; see the
+     * Adds (or replaces, by id) a secondary reading. Rows stack upward from the vitals in {@code order}; see the
      * {@code ORDER_} constants. Client side only; call it during client setup.
      */
     public static synchronized void gauge(ResourceLocation id, int order, HudGauge gauge) {
         GAUGES.removeIf(e -> e.id.equals(id));
         GAUGES.add(new Entry(id, order, gauge));
         GAUGES.sort(Comparator.comparingInt(Entry::order));
+    }
+
+    /** Overall health (the limbs show where); shudders for a moment when you're hit. */
+    static HudGauge.Reading health(LocalPlayer p, long now) {
+        float f = p.getHealth() / Math.max(1f, p.getMaxHealth());
+        HudGauge.Signal s = p.hurtTime > 0 ? HudGauge.Signal.SHUDDER : f < 0.25f ? HudGauge.Signal.LOW : HudGauge.Signal.NONE;
+        return new HudGauge.Reading(f, HEALTH_COLOUR, HudGlyph.HEART, s);
     }
 
     /** Air, while it's short: under water, or still refilling after. */
@@ -127,6 +145,7 @@ public final class HudPlate {
         return new HudGauge.Reading(f, AIR_COLOUR, HudGlyph.BUBBLE, f < 0.2f ? HudGauge.Signal.LOW : HudGauge.Signal.NONE);
     }
 
+    /** The secondary rows that have something to show. */
     static synchronized List<Row> rows(LocalPlayer p, long now) {
         List<Row> rows = new ArrayList<>(GAUGES.size());
         for (Entry e : GAUGES) {
@@ -136,11 +155,14 @@ public final class HudPlate {
         return rows;
     }
 
-    @Nullable
-    static synchronized Row primaryRow(LocalPlayer p, long now) {
-        if (primary == null) return null;
-        HudGauge.Reading r = primary.gauge.read(p, now);
-        return r == null ? null : new Row(primary.id, r);
+    /** Every vital, in slot order; one with nothing to show reads {@link #EMPTY}. */
+    static synchronized List<Row> vitals(LocalPlayer p, long now) {
+        List<Row> rows = new ArrayList<>(VITALS.size());
+        for (Entry e : VITALS) {
+            HudGauge.Reading r = e.gauge.read(p, now);
+            rows.add(new Row(e.id, r == null ? EMPTY : r));
+        }
+        return rows;
     }
 
     /** The instrument you carry decides the face; checked once a tick. */
@@ -188,9 +210,9 @@ public final class HudPlate {
         float dt = lastFrame == 0 ? 1f : Math.min(1f, (now - lastFrame) / 1000f);
         lastFrame = now;
         HudFace f = face(p);
-        Row main = primaryRow(p, now);
-        List<Row> rows = rows(p, now);
-        int bodyH = Math.max(FIG_H, HudFace.PRIMARY_H + (rows.isEmpty() ? 0 : rows.size() * HudFace.SECONDARY_H + 1));
+        List<Row> vitals = vitals(p, now), rows = rows(p, now);
+        int vitalsH = vitals.isEmpty() ? 0 : vitals.size() * (HudFace.VITAL_H + HudFace.VITAL_GAP) - HudFace.VITAL_GAP;
+        int bodyH = Math.max(FIG_H, vitalsH + (rows.isEmpty() ? 0 : rows.size() * HudFace.SECONDARY_H + 1));
         int innerH = bodyH + 3 + HudFace.TAPE_H;
         int h = innerH + Bezel.INSET * 2;
         int x = g.guiWidth() - MARGIN - W;
@@ -203,11 +225,12 @@ public final class HudPlate {
         f.figure(g, ix, iy + bodyH - FIG_H, BodyClient.readout(p), now);
         BodyClient.sickness(g, ix + FIG_W + 2, iy, now);
         int cx = ix + COL_X;
-        if (main != null) {
-            f.primary(g, cx + shake(main.reading, now), iy + bodyH - HudFace.PRIMARY_H, main.reading,
-                    ease(main.id, main.reading.fraction(), dt), now);
+        int vy = iy + bodyH - vitalsH;
+        for (Row r : vitals) {
+            f.vital(g, cx + shake(r.reading, now), vy, r.reading, ease(r.id, r.reading.fraction(), dt), now);
+            vy += HudFace.VITAL_H + HudFace.VITAL_GAP;
         }
-        int ry = iy + bodyH - HudFace.PRIMARY_H - HudFace.SECONDARY_H;
+        int ry = iy + bodyH - vitalsH - 1 - HudFace.SECONDARY_H;
         for (Row r : rows) {
             f.secondary(g, cx + shake(r.reading, now), ry, r.reading, ease(r.id, r.reading.fraction(), dt), now);
             ry -= HudFace.SECONDARY_H;

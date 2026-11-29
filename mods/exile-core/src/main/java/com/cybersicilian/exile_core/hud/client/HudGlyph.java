@@ -9,6 +9,9 @@ public record HudGlyph(int[] rows) {
     public static final int SIZE = 5;
 
     public static final HudGlyph CALORIES = of(".###.", "#####", "#.#.#", "#####", ".###.");   // a scored loaf
+    public static final HudGlyph HEART = of(".#.#.", "#####", "#####", ".###.", "..#..");
+    public static final HudGlyph STAMINA = of("...##", "..##.", ".####", ".##..", "##...");      // a spark
+    public static final HudGlyph MANA = of("..#..", ".###.", "##.##", ".###.", "..#..");       // a cut crystal
     public static final HudGlyph FLAME = of("..#..", ".##..", ".###.", "#####", ".###.");
     public static final HudGlyph BUBBLE = of(".###.", "#..##", "#...#", "#...#", ".###.");
     public static final HudGlyph STAR = of("..#..", "..#..", "#####", ".#.#.", "#...#");

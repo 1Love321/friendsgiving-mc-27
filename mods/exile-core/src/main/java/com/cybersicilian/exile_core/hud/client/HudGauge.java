@@ -6,9 +6,9 @@ import net.minecraft.util.Mth;
 
 /**
  * One reading on the HUD plate, with no words or numbers (one-mod rule: feedback is diegetic). Any mod adds one
- * with {@link HudPlate#gauge}, so stamina (the parkour fork), mana (an Iron's Spells compat class) or a vehicle's
- * fuel join the same instrument instead of drawing their own bar somewhere else. The plate's one primary slot is
- * calories ({@link HudPlate#primary}).
+ * with {@link HudPlate#vital} (the four big bars: health, stamina, mana, calories) or {@link HudPlate#gauge} (thin
+ * rows, such as air, adrenaline or a vehicle's fuel), so every reading joins the same instrument instead of drawing
+ * its own bar somewhere else.
  *
  * <p>{@link #read} runs every frame. Return null to leave the row out, so a gauge shows only while it means
  * something (air while under water, adrenaline while it builds). The plate eases the shown value toward the

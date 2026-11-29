@@ -71,7 +71,7 @@ configurations {
 }
 
 repositories {
-    // Modrinth's maven, for First Aid New (the pack's one health mod; Exile Core's body reads its damage model).
+    // Modrinth's maven, for the pack-pinned optional integrations.
     exclusiveContent {
         forRepository { maven { name = 'Modrinth'; url = 'https://api.modrinth.com/maven' } }
         filter { includeGroup 'maven.modrinth' }
@@ -84,6 +84,15 @@ dependencies {
     // A soft dependency: only body/compat names its classes, behind ModList.isLoaded("firstaid").
     compileOnly 'maven.modrinth:yNbhkSj2:WLe7DUE0'
     localRuntime 'maven.modrinth:yNbhkSj2:WLe7DUE0'
+    // Iron's Spells 3.16.4 and Iron's Lib 2.4.0, matching pack/mods/*.pw.toml.
+    // Only compat/client/IronsSpellbooksCompat names Iron's API, behind its loaded-mod guard.
+    compileOnly 'maven.modrinth:s4OWxYQQ:Gzh2DpBL'
+    localRuntime 'maven.modrinth:s4OWxYQQ:Gzh2DpBL'
+    localRuntime 'maven.modrinth:9nfaJPtX:26w23ufT'
+    // Iron's development-runtime companions, also pinned to the pack.
+    localRuntime 'maven.modrinth:8BmcQJ2H:fTQxFFMT' // GeckoLib
+    localRuntime 'maven.modrinth:gedNE4y2:HJZB6bmA' // playerAnimator
+    localRuntime 'maven.modrinth:vvuO3ImH:8lywiRts' // Curios
 }
 
 var generateModMetadata = tasks.register('generateModMetadata', ProcessResources) {

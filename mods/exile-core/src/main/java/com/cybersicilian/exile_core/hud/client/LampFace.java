@@ -5,13 +5,13 @@ import net.minecraft.client.gui.GuiGraphics;
 
 /**
  * A lit amber screen (design bible, the look of a surface: "lit amber screens with scan lines"). One phosphor colour:
- * the limbs are an amber wireframe that dims as parts are hurt and blinks red when broken; calories are eight lit
- * segments with a soft glow; secondary readings are rows of small segments. Scan lines cross the whole screen.
+ * the limbs are an amber wireframe that dims as parts are hurt and blinks red when broken; the vitals are rows of ten
+ * lit segments with a soft glow; secondary readings are rows of small segments. Scan lines cross the whole screen.
  */
 final class LampFace extends HudFace {
     static final int GROUND = 0xFF120A05, HI = 0xFFFFB347, MID = 0xFFB8741F, DIM = 0xFF3A220C, OFF = 0xFF201206;
     static final int ALERT = 0xFFFF5030, SCAN = 0x46000000;
-    static final int SEGMENTS = 8, SMALL = 16;
+    static final int SEGMENTS = 10, SMALL = 16;
 
     @Override
     int ground() { return GROUND; }
@@ -50,14 +50,15 @@ final class LampFace extends HudFace {
     }
 
     @Override
-    void primary(GuiGraphics g, int x, int y, HudGauge.Reading r, float shown, long now) {
+    void vital(GuiGraphics g, int x, int y, HudGauge.Reading r, float shown, long now) {
         int c = lit(r, now);
-        glyph(g, x, y + 6, r.glyph(), c);
+        glyph(g, x, y, r.glyph(), c);
         int n = Math.round(shown * SEGMENTS);
+        boolean ready = r.signal() == HudGauge.Signal.READY;
         for (int k = 0; k < SEGMENTS; k++) {
-            int sx = x + 8 + k * 4;
-            if (k < n) g.fill(sx - 1, y + 2, sx + 4, y + 15, Bezel.fade(HI, 45));   // the glow
-            g.fill(sx, y + 3, sx + 3, y + 14, k < n ? c : OFF);
+            int sx = x + BAR_X + k * 3;
+            if (k < n) g.fill(sx - 1, y - 1, sx + 3, y + VITAL_H + 1, Bezel.fade(HI, 30));   // the glow
+            g.fill(sx, y, sx + 2, y + VITAL_H, k < n ? (ready && k == n - 1 && blink(now) ? 0xFFFFE8C0 : c) : OFF);
         }
     }
 

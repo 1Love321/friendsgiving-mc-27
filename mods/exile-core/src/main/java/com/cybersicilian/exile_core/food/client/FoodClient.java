@@ -21,7 +21,7 @@ import net.neoforged.neoforge.event.entity.player.ItemTooltipEvent;
 
 /**
  * The food system on the client: the spoilage stage and quality grade in food tooltips (Design tab: stages, not
- * timers), and calories, the HUD plate's primary reading, in place of the vanilla hunger bar (Design tab: HUD; the plate hides
+ * timers), and calories, a vital bar on the HUD plate, in place of the vanilla hunger bar (Design tab: HUD; the plate hides
  * vanilla's). The row reads the vanilla food level, which the server keeps as a 1..20 calorie gauge.
  */
 public final class FoodClient {
@@ -30,7 +30,7 @@ public final class FoodClient {
     private FoodClient() {}
 
     public static void init(IEventBus modBus) {
-        HudPlate.primary(CALORIES, FoodClient::calories);
+        HudPlate.vital(CALORIES, HudPlate.ORDER_CALORIES, FoodClient::calories);
         NeoForge.EVENT_BUS.addListener(ItemTooltipEvent.class, FoodClient::onTooltip);
     }
 
@@ -53,7 +53,7 @@ public final class FoodClient {
     }
 
     /**
-     * Calories, the plate's primary reading (tallies, a dial or lit segments, by face). Too tired for that (a cue), the bar shudders; empty (no
+     * Calories, the plate's bottom vital bar. Too tired for that (a cue), the bar shudders; empty (no
      * calories, so no XP), its track pulses red. This replaces the old "No calories, no XP" line: the bar says it.
      */
     static HudGauge.Reading calories(LocalPlayer player, long now) {

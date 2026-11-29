@@ -1,8 +1,10 @@
-# Pixel mock of the three HUD faces (slate, gauge, lamp) sharing one brass bezel and one layout.
+# Pixel mock of the three HUD faces (slate, gauge, lamp) sharing one brass bezel and one layout:
+# the limbs and four vital bars (health, stamina, mana, calories), thin secondary rows, the skill tape.
 import sys, math
 from PIL import Image, ImageDraw
 OUT=sys.argv[1]
 def rgba(c, a=None):
+    if isinstance(c,tuple): return c
     r,g,b=(c>>16)&255,(c>>8)&255,c&255
     al=(c>>24)&255 if a is None else a
     return (r,g,b,al if al else 255)
@@ -25,9 +27,12 @@ class Canvas:
             s.px(round(x0+(x1-x0)*i/n),round(y0+(y1-y0)*i/n),c)
 OUTLINE=0xFF1E120A; BRASS=0xFFB8913E; BRASS_DARK=0xFF7A5A22; BRASS_HI=0xFFE8CC80
 INSET=4; FIG_W=16; FIG_H=27; DROP_W=5; COL_X=FIG_W+2+DROP_W+2; COL_W=39; INNER_W=COL_X+COL_W
-PRI_H=16; SEC_H=6; TAPE_H=8; W=INNER_W+INSET*2
+VIT_H=6; VIT_GAP=1; SEC_H=6; TAPE_H=8; BAR_X=7; BAR_W=COL_W-BAR_X; W=INNER_W+INSET*2
 BOXES=[(5,0,6,6),(5,7,6,9),(1,7,3,9),(12,7,3,9),(5,17,3,10),(8,17,3,10)]
-GLYPH={'cal':[".###.","#####","#.#.#","#####",".###."],  # a loaf, scored
+GLYPH={'heart':[".#.#.","#####","#####",".###.","..#.."],
+       'stam':["...##","..##.",".####",".##..","##..."],
+       'mana':["..#..",".###.","##.##",".###.","..#.."],
+       'cal':[".###.","#####","#.#.#","#####",".###."],  # a loaf, scored
        'fire':["..#..",".##..",".###.","#####",".###."],
        'air':[".###.","#..##","#...#","#...#",".###."]}
 def glyph(c,x,y,g,col):
@@ -58,20 +63,16 @@ class Slate:
             if f<=0.001: c.line(px,py,px+w-1,py+h-1,s.OCHRE); c.line(px+w-1,py,px,py+h-1,s.OCHRE)
             if k in band: c.fill(px,py+h//2-1,px+w,py+h//2+1,s.CHALK)
             if k in splint: c.fill(px+w//2,py-1,px+w//2+1,py+h+1,s.WOOD)
-    def primary(s,c,x,y,f,sig):
-        ink=s.OCHRE if sig=='LOW' else s.CHALK
-        glyph(c,x,y+6,'cal',ink)
-        n=f*10
-        for k in range(10):
-            grp,i=divmod(k,5); ox=x+8+grp*15
-            lit=k<int(n); part=(k==int(n)) and n%1>0.05
-            col=ink if lit else s.FAINT
-            if i<4:
-                top=y+3
-                if part: c.fill(ox+i*3,y+3+round(11*(1-n%1)),ox+i*3+1,y+15,ink); c.fill(ox+i*3,top,ox+i*3+1,y+3+round(11*(1-n%1)),s.FAINT)
-                else: c.fill(ox+i*3,top,ox+i*3+1,y+15,col)
-            else:
-                c.line(ox-2,y+12,ox+11,y+5,col if not part else ink)
+    def vital(s,c,x,y,f,colour,sig,g):
+        ink=s.OCHRE if sig=='LOW' else s.CHALK; tint=ink if sig=='LOW' else mix(s.CHALK,colour,0.55)
+        glyph(c,x,y,g,ink)
+        bx=x+BAR_X; n=round((BAR_W-2)*f)
+        c.fill(bx,y,bx+BAR_W,y+1,s.FAINT); c.fill(bx,y+VIT_H-1,bx+BAR_W,y+VIT_H,s.FAINT)
+        c.fill(bx,y+1,bx+1,y+VIT_H-1,s.FAINT); c.fill(bx+BAR_W-1,y+1,bx+BAR_W,y+VIT_H-1,s.FAINT)
+        for i in range(n):
+            for j in range(1,VIT_H-1):
+                if (i+j)%3: c.px(bx+1+i,y+j,tint)
+        if n: c.fill(bx+n,y+1,bx+n+1,y+VIT_H-1,ink)
     def secondary(s,c,x,y,f,colour,sig,g):
         ink=s.OCHRE if sig=='LOW' else s.CHALK
         glyph(c,x,y,g,ink)
@@ -100,30 +101,19 @@ class Gauge:
             c.fill(px,py,px+w,py+h,col)
             if k in band: c.fill(px,py+h//2-1,px+w,py+h//2+1,0xFFF0F0E8)
             if k in splint: c.fill(px+w//2,py,px+w//2+1,py+h,0xFF8B5A2B)
-    def primary(s,c,x,y,f,sig):
-        glyph(c,x,y+9,'cal',s.RED if sig=='LOW' else s.INK)
-        cx,cy,r=x+23,y+15,14
-        for j in range(cy-r-1,cy+1):
-            for i in range(cx-r-1,cx+r+2):
-                d=math.hypot(i-cx,j-cy)
-                if d<=r+0.4:
-                    a=math.atan2(cy-j,i-cx); fr=1-a/math.pi
-                    if d>r-1.1: c.px(i,j,s.INK)
-                    elif d>r-3.2 and fr<0.2: c.px(i,j,s.RED)
-        for t in range(11):
-            a=math.pi*(1-t/10)
-            for rr in (r-2,r-3) if t%5 else (r-2,r-3,r-4):
-                c.px(round(cx+rr*math.cos(a)),round(cy-rr*math.sin(a)),s.INK)
-        a=math.pi*(1-f); c.line(cx,cy,round(cx+(r-2)*math.cos(a)),round(cy-(r-2)*math.sin(a)),s.RED if sig=='LOW' else s.INK)
-        c.fill(cx-1,cy-1,cx+2,cy+1,BRASS); c.px(cx-1,cy-1,BRASS_HI)
+    def glass(s,c,bx,y,h,f,colour,sig):
+        c.fill(bx,y,bx+BAR_W,y+h,s.INK); c.fill(bx+1,y+1,bx+BAR_W-1,y+h-1,s.GLASS)
+        n=round((BAR_W-2)*f); liq=mix(colour,s.RED,0.5) if sig=='LOW' else colour
+        if n: c.fill(bx+1,y+1,bx+1+n,y+h-1,liq); c.fill(bx+1,y+1,bx+1+n,y+2,mix(liq,0xFFFFFFFF,0.35))
+        c.fill(bx-1,y,bx+1,y+h,BRASS); c.fill(bx+BAR_W-1,y,bx+BAR_W+1,y+h,BRASS)
+        if sig=='READY': c.fill(bx+12,y+1,bx+15,y+2,(255,255,255,200))
+    def vital(s,c,x,y,f,colour,sig,g):
+        glyph(c,x,y,g,s.RED if sig=='LOW' else s.INK)
+        s.glass(c,x+BAR_X,y,VIT_H,f,colour,sig)
+        for t in (1,2,3): c.px(x+BAR_X+1+round((BAR_W-3)*t/4),y+1,s.INK)
     def secondary(s,c,x,y,f,colour,sig,g):
         glyph(c,x,y,g,s.RED if sig=='LOW' else s.INK)
-        bx=x+7
-        c.fill(bx,y,bx+32,y+5,s.INK); c.fill(bx+1,y+1,bx+31,y+4,s.GLASS)
-        n=round(30*f); c.fill(bx+1,y+1,bx+1+n,y+4,colour)
-        if n: c.fill(bx+1,y+1,bx+1+n,y+2,mix(colour,0xFFFFFFFF,0.35))
-        c.fill(bx-1,y,bx+1,y+5,BRASS); c.fill(bx+31,y,bx+33,y+5,BRASS)
-        if sig=='READY': c.fill(bx+12,y+1,bx+15,y+2,(255,255,255,200))
+        s.glass(c,x+BAR_X,y,5,f,colour,sig)
     def tape(s,c,x,y,w,f,lev):
         c.fill(x,y+5,x+w,y+6,s.INK)
         for t in range(11): c.fill(x+round((w-1)*t/10),y+4 if t%5 else y+3,x+round((w-1)*t/10)+1,y+5,s.INK)
@@ -144,13 +134,13 @@ class Lamp:
                 for (ax,ay) in ((px-1,py-1),(px+w,py-1),(px-1,py+h),(px+w,py+h)): c.px(ax,ay,s.HI)
             if k in band: c.fill(px,py+h//2,px+w,py+h//2+1,s.HI)
             if k in splint: c.fill(px+w//2,py,px+w//2+1,py+h,s.HI)
-    def primary(s,c,x,y,f,sig):
-        glyph(c,x,y+6,'cal',s.HI)
-        n=round(f*8)
-        for k in range(8):
-            sx=x+8+k*4; lit=k<n
-            if lit: c.fill(sx-1,y+2,sx+4,y+15,(255,179,71,45))
-            c.fill(sx,y+3,sx+3,y+14,s.HI if lit else s.OFF)
+    def vital(s,c,x,y,f,colour,sig,g):
+        glyph(c,x,y,g,s.HI)
+        n=round(f*10)
+        for k in range(10):
+            sx=x+BAR_X+k*3; lit=k<n
+            if lit: c.fill(sx-1,y-1,sx+3,y+VIT_H+1,(255,179,71,30))
+            c.fill(sx,y,sx+2,y+VIT_H,s.HI if lit else s.OFF)
     def secondary(s,c,x,y,f,colour,sig,g):
         glyph(c,x,y,g,s.HI)
         n=round(16*f)
@@ -164,8 +154,9 @@ class Lamp:
 def pointer(c,x,y,col):
     c.fill(x-2,y,x+3,y+1,col); c.fill(x-1,y+1,x+2,y+2,col); c.fill(x,y+2,x+1,y+4,col); c.px(x-2,y,BRASS_DARK)
 def plate(c,face,x0,y0,st):
-    rows=st['rows']; n=len(rows)
-    bodyH=max(FIG_H,PRI_H+(n*SEC_H+1 if n else 0))
+    rows=st['rows']; n=len(rows); vit=st['vitals']
+    vitH=len(vit)*(VIT_H+VIT_GAP)-VIT_GAP
+    bodyH=max(FIG_H,vitH+(n*SEC_H+1 if n else 0))
     h=bodyH+3+TAPE_H+INSET*2
     x=x0-W; y=y0-h
     c.fill(x,y,x+W,y+h,OUTLINE); c.fill(x+1,y+1,x+W-1,y+h-1,BRASS_DARK)
@@ -181,8 +172,10 @@ def plate(c,face,x0,y0,st):
         cc=rgba(0xFF000000|col)
         c.fill(ix+FIG_W+2+1,dy,ix+FIG_W+2+4,dy+1,cc); c.fill(ix+FIG_W+2,dy+1,ix+FIG_W+2+5,dy+5,cc); c.fill(ix+FIG_W+3,dy+5,ix+FIG_W+6,dy+6,cc); c.px(ix+FIG_W+3,dy+2,0xFFFFFFFF); dy+=7
     cx=ix+COL_X
-    face.primary(c,cx,iy+bodyH-PRI_H,st['cal'],st.get('calsig'))
-    ry=iy+bodyH-PRI_H-SEC_H
+    vy=iy+bodyH-vitH
+    for (f,col,sig,g) in vit:
+        face.vital(c,cx,vy,f,col,sig,g); vy+=VIT_H+VIT_GAP
+    ry=iy+bodyH-vitH-1-SEC_H
     for (f,col,sig,g) in rows:
         face.secondary(c,cx,ry,f,col,sig,g); ry-=SEC_H
     # brass rule, then the tape
@@ -196,8 +189,10 @@ def plate(c,face,x0,y0,st):
         bx=x+W-12; top=y
         c.fill(bx,top-7,bx+6,top+2,0xFF8A2A22); c.fill(bx,top-9,bx+2,top-7,0xFF8A2A22); c.fill(bx+4,top-9,bx+6,top-7,0xFF8A2A22); c.fill(bx+2,top-5,bx+4,top-3,0xFFFFD27A)
     return h
-calm=dict(rows=[],cal=0.7,parts=[1]*6,armour=[False]*6,skill=0.45,skillcol=(0x9A,0xA0,0xA8,255))
-busy=dict(rows=[(1.0,0xFFE0902A,'READY','fire'),(0.35,0xFF6FA8D8,None,'air')],cal=0.15,calsig='LOW',
+HEALTH,STAM,MANA,CAL=0xFFB8352B,0xFF7FA84A,0xFF8FC8FF,0xFFD9B44A
+calm=dict(rows=[],vitals=[(1.0,HEALTH,None,'heart'),(1.0,STAM,'READY','stam'),(0.8,MANA,None,'mana'),(0.7,CAL,None,'cal')],parts=[1]*6,armour=[False]*6,skill=0.45,skillcol=(0x9A,0xA0,0xA8,255))
+busy=dict(rows=[(1.0,0xFFE0902A,'READY','fire'),(0.35,0xFF6FA8D8,None,'air')],
+          vitals=[(0.45,HEALTH,None,'heart'),(0.12,STAM,'LOW','stam'),(0.6,MANA,None,'mana'),(0.15,0xFFD08A2E,'LOW','cal')],
           parts=[1,0.55,0.9,0.0,0.25,1],armour=[True,True,True,True,False,False],band=(1,),splint=(3,),
           sick=(0x7AA040,0xB04030),skill=0.8,lev=True,skillcol=(0x9A,0xA0,0xA8,255),bookmark=True)
 faces=[('Default: chalk on slate',Slate()),('Carrying a hud_face/gauge item: dial glass',Gauge()),('Carrying a hud_face/lamp item: amber screen',Lamp())]

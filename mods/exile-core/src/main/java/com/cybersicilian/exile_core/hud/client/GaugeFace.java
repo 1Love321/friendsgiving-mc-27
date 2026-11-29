@@ -1,46 +1,16 @@
 package com.cybersicilian.exile_core.hud.client;
 
 import com.cybersicilian.exile_core.body.client.BodyClient;
-import java.util.ArrayList;
-import java.util.List;
 import net.minecraft.client.gui.GuiGraphics;
 
 /**
  * Dial glass (design bible, the look of a surface: "dials, gauges, sight glasses"). A cream dial face under glass:
- * the limbs are an enamel plaque tinted by health, calories a half-moon dial whose needle falls toward a red zone,
- * and secondary readings are sight glasses showing their liquid. Armour is a steel rim on the plaque.
+ * the limbs are an enamel plaque tinted by health, and every reading is a sight glass showing its liquid (the
+ * vitals with quarter marks, the secondary readings thinner). Armour is a steel rim on the plaque.
  */
 final class GaugeFace extends HudFace {
     static final int GROUND = 0xFFE2D9BF, EDGE = 0xFFCFC3A2, INK = 0xFF2A2018, RED = 0xFFB0281E, GLASS = 0xFFF1ECDD;
     static final int STEEL = 0xFF9AA2AA, BROKEN = 0xFF401010, BANDAGE = 0xFFF0F0E8, WOOD = 0xFF8B5A2B;
-    /** The dial: centre (relative to the primary's x, y) and radius; the red zone is the lowest fifth. */
-    static final int CX = 23, CY = 15, R = 14;
-    static final float RED_ZONE = 0.2f;
-    /** Dial pixels worked out once: the rim, and the red zone just inside it, as {dx, dy} from the centre. */
-    static final int[][] RIM, REDS, TICKS;
-
-    static {
-        List<int[]> rim = new ArrayList<>(), reds = new ArrayList<>(), ticks = new ArrayList<>();
-        for (int dy = -R - 1; dy <= 0; dy++) {
-            for (int dx = -R - 1; dx <= R + 1; dx++) {
-                double d = Math.hypot(dx, dy);
-                if (d > R + 0.4) continue;
-                double share = 1 - Math.atan2(-dy, dx) / Math.PI;   // 0 at the left end, 1 at the right
-                if (d > R - 1.1) rim.add(new int[] {dx, dy});
-                else if (d > R - 3.2 && share < RED_ZONE) reds.add(new int[] {dx, dy});
-            }
-        }
-        for (int t = 0; t <= 10; t++) {
-            double a = Math.PI * (1 - t / 10.0);
-            for (int rr = R - 2; rr >= (t % 5 == 0 ? R - 4 : R - 3); rr--) {
-                ticks.add(new int[] {(int) Math.round(rr * Math.cos(a)), (int) -Math.round(rr * Math.sin(a))});
-            }
-        }
-        RIM = rim.toArray(int[][]::new);
-        REDS = reds.toArray(int[][]::new);
-        TICKS = ticks.toArray(int[][]::new);
-    }
-
     @Override
     int ground() { return GROUND; }
 
@@ -63,36 +33,34 @@ final class GaugeFace extends HudFace {
     }
 
     @Override
-    void primary(GuiGraphics g, int x, int y, HudGauge.Reading r, float shown, long now) {
-        int cx = x + CX, cy = y + CY;
-        glyph(g, x, y + 9, r.glyph(), r.low() ? RED : INK);
-        for (int[] p : REDS) px(g, cx + p[0], cy + p[1], RED);
-        for (int[] p : RIM) px(g, cx + p[0], cy + p[1], INK);
-        for (int[] p : TICKS) px(g, cx + p[0], cy + p[1], INK);
-        double a = Math.PI * (1 - shown);
-        int nx = cx + (int) Math.round((R - 2) * Math.cos(a)), ny = cy - (int) Math.round((R - 2) * Math.sin(a));
-        line(g, cx, cy, nx, ny, shown < RED_ZONE ? RED : INK);
-        g.fill(cx - 1, cy - 1, cx + 2, cy + 1, Bezel.BRASS);   // the pivot
-        px(g, cx - 1, cy - 1, r.signal() == HudGauge.Signal.READY ? 0xFFFFFFFF : Bezel.BRASS_HI);
+    void vital(GuiGraphics g, int x, int y, HudGauge.Reading r, float shown, long now) {
+        glyph(g, x, y, r.glyph(), r.low() ? RED : INK);
+        glass(g, x + BAR_X, y, VITAL_H, r, shown, now);
+        for (int t = 1; t < 4; t++) px(g, x + BAR_X + 1 + Math.round((BAR_W - 3) * t / 4f), y + 1, INK);   // quarter marks
     }
 
     @Override
     void secondary(GuiGraphics g, int x, int y, HudGauge.Reading r, float shown, long now) {
         glyph(g, x, y, r.glyph(), r.low() ? RED : INK);
-        int bx = x + 7;
-        g.fill(bx, y, bx + 32, y + 5, INK);
-        g.fill(bx + 1, y + 1, bx + 31, y + 4, GLASS);
-        int n = Math.round(30 * shown);
+        glass(g, x + BAR_X, y, 5, r, shown, now);
+    }
+
+    /** A sight glass {@code h} tall with brass end caps, showing the reading's liquid up to {@code shown}. */
+    static void glass(GuiGraphics g, int bx, int y, int h, HudGauge.Reading r, float shown, long now) {
+        int w = BAR_W, inner = w - 2;
+        g.fill(bx, y, bx + w, y + h, INK);
+        g.fill(bx + 1, y + 1, bx + w - 1, y + h - 1, GLASS);
+        int n = Math.round(inner * shown);
         if (n > 0) {
             int liquid = r.low() ? Bezel.mix(r.colour(), RED, pulse(now, 900)) : r.colour();
-            g.fill(bx + 1, y + 1, bx + 1 + n, y + 4, liquid);
+            g.fill(bx + 1, y + 1, bx + 1 + n, y + h - 1, liquid);
             g.fill(bx + 1, y + 1, bx + 1 + n, y + 2, Bezel.mix(liquid, 0xFFFFFF, 0.35f));
         }
-        g.fill(bx - 1, y, bx + 1, y + 5, Bezel.BRASS);           // the glass's brass end caps
-        g.fill(bx + 31, y, bx + 33, y + 5, Bezel.BRASS);
-        if (r.signal() == HudGauge.Signal.READY) {               // light runs along the full glass
-            int at = (int) ((now / 20) % 40) - 5;
-            if (at >= 0 && at < 28) g.fill(bx + 1 + at, y + 1, bx + 4 + at, y + 2, 0xC8FFFFFF);
+        g.fill(bx - 1, y, bx + 1, y + h, Bezel.BRASS);            // the glass's brass end caps
+        g.fill(bx + w - 1, y, bx + w + 1, y + h, Bezel.BRASS);
+        if (r.signal() == HudGauge.Signal.READY) {                // light runs along the full glass
+            int at = (int) ((now / 20) % (inner + 10)) - 5;
+            if (at >= 0 && at < inner - 2) g.fill(bx + 1 + at, y + 1, bx + 4 + at, y + 2, 0xC8FFFFFF);
         }
     }
 

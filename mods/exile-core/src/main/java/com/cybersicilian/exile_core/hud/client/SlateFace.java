@@ -6,13 +6,12 @@ import net.minecraft.client.gui.GuiGraphics;
 /**
  * Chalk on slate (design bible, the look of a surface: "chalk on slate, carved tallies, brass pointers"). Everything is
  * chalk, rubbed red ochre where it's bad: the limbs are chalk outlines filled with ochre as they're hurt and crossed
- * out when broken; calories are two groups of five tally strokes, eaten ones rubbed faint; secondary readings are
+ * out when broken; the vitals are bars hatched in coloured chalk inside a faint chalk box; secondary readings are
  * chalk lines. Armour is a brass rim, a splint a strip of wood.
  */
 final class SlateFace extends HudFace {
     static final int GROUND = 0xFF2C3134, SPECK = 0xFF353B3E, CHALK = 0xFFE8E4D8, FAINT = 0x46E8E4D8;
     static final int OCHRE = 0xFFD06A40, WOOD = 0xFF8B5A2B;
-    static final int STROKES = 10;
 
     @Override
     int ground() { return GROUND; }
@@ -48,24 +47,17 @@ final class SlateFace extends HudFace {
     }
 
     @Override
-    void primary(GuiGraphics g, int x, int y, HudGauge.Reading r, float shown, long now) {
-        int ink = ink(r, now);
-        glyph(g, x, y + 6, r.glyph(), ink);
-        float n = shown * STROKES;
-        int whole = (int) n;
-        float part = n - whole;
-        for (int k = 0; k < STROKES; k++) {
-            int group = k / 5, i = k % 5, ox = x + 8 + group * 15;
-            boolean lit = k < whole, partial = k == whole && part > 0.05f;
-            if (i < 4) {   // an upright stroke, drawn up from the bottom as it fills
-                int sx = ox + i * 3;
-                int top = partial ? y + 3 + Math.round(11 * (1 - part)) : y + 3;
-                if (!lit) g.fill(sx, y + 3, sx + 1, partial ? top : y + 15, FAINT);
-                if (lit || partial) g.fill(sx, top, sx + 1, y + 15, ink);
-            } else {       // the fifth strikes through the four
-                line(g, ox - 2, y + 12, ox + 11, y + 5, lit || partial ? ink : FAINT);
-            }
+    void vital(GuiGraphics g, int x, int y, HudGauge.Reading r, float shown, long now) {
+        int ink = ink(r, now), tint = r.low() ? ink : Bezel.mix(CHALK, r.colour(), 0.55f);   // coloured chalk
+        glyph(g, x, y, r.glyph(), ink);
+        int bx = x + BAR_X, n = Math.round((BAR_W - 2) * shown);
+        outline(g, bx, y, BAR_W, VITAL_H, FAINT);
+        for (int i = 0; i < n; i++) {   // hatched in strokes that lean, as chalk does
+            int sx = bx + 1 + i;
+            for (int j = 1; j < VITAL_H - 1; j++) if ((i + j) % 3 != 0) px(g, sx, y + j, tint);
         }
+        if (n > 0) g.fill(bx + n, y + 1, bx + n + 1, y + VITAL_H - 1, ink);   // the hard edge where it stops
+        if (r.signal() == HudGauge.Signal.READY) px(g, bx + BAR_W - 2, y + 1, Bezel.fade(0xFFFFFFFF, Math.round(255 * pulse(now, 700))));
     }
 
     @Override

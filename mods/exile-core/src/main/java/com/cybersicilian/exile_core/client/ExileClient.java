@@ -25,6 +25,10 @@ public final class ExileClient {
         com.cybersicilian.exile_core.ui.client.GhostIcons.init();
         com.cybersicilian.exile_core.cue.client.CueRenderer.init();
         com.cybersicilian.exile_core.hud.client.HudPlate.init(modBus);
+        com.cybersicilian.exile_core.stamina.client.StaminaClient.init();
+        if (net.neoforged.fml.ModList.get().isLoaded("irons_spellbooks")) {
+            com.cybersicilian.exile_core.compat.client.IronsSpellbooksCompat.init();
+        }
     }
 
     static void applyFirstLaunchDefaults() {
