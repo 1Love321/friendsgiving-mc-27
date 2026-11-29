@@ -1,0 +1,13 @@
+name = "Create: Advanced Electricity / Technology Addon"
+filename = "create_advanced_electricity-neoforge-1.21.1_1.0.10.jar"
+side = "both"
+
+[download]
+hash-format = "sha1"
+hash = "f070e37243957340f058b9a8d48232c63422ee9c"
+mode = "metadata:curseforge"
+
+[update]
+[update.curseforge]
+file-id = 9482843
+project-id = 1743391
