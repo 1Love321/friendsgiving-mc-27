@@ -55,7 +55,9 @@ option.LIGHT_SHAFTS=Sunbeams
 option.LIGHT_SHAFTS.comment=Beams through redwood canopies and cave mouths.
 option.LIGHT_SHAFT_SAMPLES=Sunbeam Quality
 option.HEAT_HAZE=Heat Haze
-option.HEAT_HAZE.comment=Air shimmers in the Nether, the Kiln and the Foundry's deep halls.
+option.HEAT_HAZE.comment=Air shimmers now and then over lava and fire in the Nether, the Kiln and the Foundry's deep halls.
+option.HEAT_HAZE_STRENGTH=Heat Haze Strength
+option.HEAT_HAZE_STRENGTH.comment=How far the shimmer bends the view. It only comes in gusts, near heat.
 
 option.STARFIELD=The Broken Starfield
 option.STARFIELD.comment=Sparse stars with dark gaps where they fell.

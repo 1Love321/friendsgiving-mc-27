@@ -38,6 +38,7 @@
 #define MAT_METAL     10052
 #define MAT_WORN_METAL 10053
 
+// colortex1: r material code (* 255), g sky light, b heat (surfaceHeat, read by the heat haze).
 // colortex1 material codes (r channel * 255).
 #define CODE_NONE   0.0
 #define CODE_WATER  1.0
@@ -143,6 +144,16 @@ vec3 octDecode(vec2 e) {
     float t = max(-n.z, 0.0);
     n.xy += vec2(n.x >= 0.0 ? -t : t, n.y >= 0.0 ? -t : t);
     return normalize(n);
+}
+
+// How hot a surface reads for the heat haze (stored in colortex1.b): lava fully, flames and Foundry
+// mortar a little, anything else only when it sits right against a light-15 source (lava, fire, glowstone).
+float surfaceHeat(int m, float blockLight) {
+    if (m == MAT_LAVA) return 1.0;
+    float h = smoothstep(0.88, 0.97, blockLight) * 0.3;
+    if (m == MAT_FLAME) h = max(h, 0.45);
+    if (m == MAT_FOUNDRY) h = max(h, 0.3);
+    return h;
 }
 
 // The Resonance breath: one slow cycle (about 11 s), shared by every Resonance glow so they pulse together.

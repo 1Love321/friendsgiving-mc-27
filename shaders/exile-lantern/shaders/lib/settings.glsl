@@ -29,6 +29,7 @@ const bool shadowHardwareFiltering = true;
 //#define LIGHT_SHAFTS              // Sunbeams through redwood canopies and cave mouths. Hearth and up.
 #define LIGHT_SHAFT_SAMPLES 16      // [8 12 16 24 32]
 #define HEAT_HAZE                   // Air shimmers over lava and in the Nether.
+#define HEAT_HAZE_STRENGTH 1.0      // [0.25 0.5 0.75 1.0 1.5 2.0] How far hot air bends the view when a gust of heat comes through.
 #define LAMP_FLICKER                // Torches, lanterns and campfires breathe.
 
 // ---- Sky ----

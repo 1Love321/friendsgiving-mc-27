@@ -94,6 +94,53 @@ float sunbeams(vec2 coord, float dither, out vec2 sunUV) {
 }
 #endif
 
+#ifdef HEAT_HAZE
+// Heat haze: a fine shimmer over hot things, never a steady warp of the whole view.
+// Where: the Nether, the Kiln and the Foundry's deep halls (or with your eyes in lava).
+// What: pixels on or just above hot surfaces (colortex1.b, from surfaceHeat), plus a faint floor.
+// When: in gusts. A slow noise on time and on world position lets it swell for a few seconds, then calm.
+vec2 heatHaze(vec2 uv) {
+  #if DIMENSION == DIM_NETHER || DIMENSION == DIM_KILN
+    float region = 1.0;
+  #else
+    float region = foundryWeight();
+  #endif
+    float inLava = isEyeInWater == 2 ? 1.0 : 0.0;
+    if (region + inLava <= 0.0) return uv;
+
+    // Heat rises: gather from this pixel and a short column below it on screen.
+    float heat = texture(colortex1, uv).b;
+    const vec2 taps[5] = vec2[](vec2(0.0, -1.0), vec2(0.0, -2.0), vec2(-0.8, -1.5), vec2(0.8, -1.5), vec2(0.0, -3.2));
+    for (int i = 0; i < 5; i++) {
+        vec2 q = uv + taps[i] * vec2(0.012, 0.022);
+        heat = max(heat, texture(colortex1, q).b * (1.0 - 0.15 * abs(taps[i].y)));
+    }
+    float weight = max(region * (0.08 + 0.92 * heat), inLava);
+    if (weight < 0.02) return uv;
+
+    float dh = texture(depthtex1, uv).r;
+    vec3 view = screenToView(vec3(uv, dh));
+    float dist = length(view);
+    vec3 world = viewToWorld(view) + cameraPosition;
+
+    // Gusts: half the timing is shared by the whole view, half drifts across the world, so calm stretches
+    // come for everyone and a gust walks over a lava lake rather than switching on at once.
+    float t = frameTimeCounter;
+    float global = valueNoise(vec2(t * 0.06, 7.3));
+    float local = valueNoise3(vec3(world.xz * 0.035, t * 0.11));
+    float gust = smoothstep(0.52, 0.80, global * 0.55 + local * 0.45);
+    gust = max(gust, inLava);
+    if (gust <= 0.0) return uv;
+
+    // Fine, rising ripples; small enough to read as shimmer. No warp on what is right in front of you.
+    float near = smoothstep(2.0, 10.0, dist);
+    float amt = HEAT_HAZE_STRENGTH * 0.0011 * weight * gust * near;
+    vec2 w = vec2(valueNoise(uv * vec2(54.0, 30.0) - vec2(0.0, t * 0.9)),
+                  valueNoise(uv * vec2(30.0, 54.0) - vec2(t * 0.35, t * 0.7))) - 0.5;
+    return uv + w * amt * 2.0;
+}
+#endif
+
 void main() {
     DayState ds = dayState();
     Place pl = currentPlace();
@@ -101,20 +148,7 @@ void main() {
     float dither = hash12(gl_FragCoord.xy + float(frameCounter % 64) * 17.0);
 
 #ifdef HEAT_HAZE
-    // Shimmer: everywhere in the Nether and the Kiln, and over the Foundry's deep halls.
-  #if DIMENSION == DIM_NETHER || DIMENSION == DIM_KILN
-    float haze = 1.0;
-  #else
-    float haze = foundryWeight() * 0.6 + (isEyeInWater == 2 ? 1.0 : 0.0);
-  #endif
-    if (haze > 0.0) {
-        float dh = texture(depthtex1, uv).r;
-        float distH = length(screenToView(vec3(uv, dh)));
-        float amt = haze * smoothstep(6.0, 40.0, distH) * 0.0016;
-        vec2 w = vec2(valueNoise(uv * vec2(18.0, 9.0) + vec2(0.0, frameTimeCounter * 1.4)),
-                      valueNoise(uv * vec2(9.0, 18.0) - vec2(frameTimeCounter * 1.1, 0.0))) - 0.5;
-        coord = uv + w * amt * 2.0;
-    }
+    coord = heatHaze(uv);
 #endif
 
     float d0 = texture(depthtex0, coord).r;

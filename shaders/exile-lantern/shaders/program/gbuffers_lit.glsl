@@ -149,7 +149,7 @@ void main() {
 #ifdef PROGRAM_HAND
     outData = vec4(CODE_HAND / 255.0, s.lm.y, 0.0, 1.0);
 #else
-    outData = vec4(CODE_NONE, s.lm.y, wet, 1.0);
+    outData = vec4(CODE_NONE, s.lm.y, surfaceHeat(m, s.lm.x), 1.0);
 #endif
 }
 #endif
