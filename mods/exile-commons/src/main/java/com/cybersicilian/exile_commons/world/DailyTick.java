@@ -92,6 +92,7 @@ public final class DailyTick {
             }
             ensureTownClaim(server, data, town, day);
         }
+        data.stepLinks();
         upkeep(server, data);
         data.setDirty();
     }
@@ -187,6 +188,7 @@ public final class DailyTick {
         }
         Migration.destination(place(from), places, Set.of()).flatMap(p -> data.town(p.id())).ifPresent(to -> {
             from.settlement.remove(id).ifPresent(person -> {
+                com.cybersicilian.exile_commons.town.TownEvents.left(from.settlement, person, "migrated");
                 to.settlement.people.add(person);
                 to.settlement.freeBedrooms--;
                 entity.setHome(to.center);

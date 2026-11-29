@@ -68,6 +68,7 @@
   "exile_legends.folk.gift_thanks": "Oh, %s? You remembered. Thank you.",
   "exile_legends.folk.gift_enough": "You've been more than kind today. Keep it.",
   "exile_legends.folk.nobody": "Nobody lives in this town.",
+  "exile_legends.folk.titled": "%s, the %s",
   "exile_legends.folk.died": "%s is dead.",
   "exile_legends.coffin.empty": "An empty coffin.",
   "exile_legends.coffin.rests": "Here rests %s.",

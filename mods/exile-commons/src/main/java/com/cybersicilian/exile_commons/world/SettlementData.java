@@ -64,6 +64,8 @@ public final class SettlementData extends SavedData {
     /** Claim id to the dimension its chunks are in. */
     private final Map<UUID, String> claimDimensions = new HashMap<>();
     private long lastDay = -1;
+    /** Links between towns, by {@link TownLinks#key} (#171). */
+    private final Map<String, com.cybersicilian.exile_commons.town.Transport.Link> links = new LinkedHashMap<>();
 
     public static SettlementData get(MinecraftServer server) {
         return server.overworld().getDataStorage().computeIfAbsent(
@@ -162,6 +164,17 @@ public final class SettlementData extends SavedData {
         return false;
     }
 
+    /** Every link between towns, built or still a trail; {@code inRange()} says whether it carries anything yet. */
+    public java.util.Collection<com.cybersicilian.exile_commons.town.Transport.Link> links() {
+        return java.util.Collections.unmodifiableCollection(links.values());
+    }
+
+    /** The daily link step (open, plan, build), from {@link DailyTick}. */
+    void stepLinks() {
+        TownLinks.step(this, links);
+        setDirty();
+    }
+
     public long lastDay() {
         return lastDay;
     }
@@ -208,6 +221,7 @@ public final class SettlementData extends SavedData {
             cl.add(ct);
         }
         tag.put("claims", cl);
+        tag.put("links", TownLinks.write(links));
         tag.putLong("lastDay", lastDay);
         return tag;
     }
@@ -234,6 +248,7 @@ public final class SettlementData extends SavedData {
             d.claims.add(c);
             d.claimDimensions.put(c.id, ct.getString("dim"));
         }
+        TownLinks.read(tag.getList("links", Tag.TAG_COMPOUND), d.links);
         d.lastDay = tag.getLong("lastDay");
         return d;
     }
@@ -280,6 +295,7 @@ public final class SettlementData extends SavedData {
             pt.putDouble("work", p.needs.work);
             pt.putDouble("safety", p.needs.safety);
             pt.putDouble("community", p.needs.community);
+            pt.putDouble("modifier", p.needs.modifier);
             CompoundTag xp = new CompoundTag();
             p.skillXp.forEach(xp::putLong);
             pt.put("xp", xp);
@@ -336,6 +352,7 @@ public final class SettlementData extends SavedData {
             p.needs.work = pt.getDouble("work");
             p.needs.safety = pt.getDouble("safety");
             p.needs.community = pt.getDouble("community");
+            p.needs.modifier = pt.getDouble("modifier"); // other mods' mood offsets, so a load doesn't zero them until dawn
             CompoundTag xp = pt.getCompound("xp");
             for (String k : xp.getAllKeys()) p.skillXp.put(k, xp.getLong(k));
             CompoundTag rel = pt.getCompound("rel");

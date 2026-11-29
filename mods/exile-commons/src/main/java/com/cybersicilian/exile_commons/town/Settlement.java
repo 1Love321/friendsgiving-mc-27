@@ -119,7 +119,7 @@ public final class Settlement {
         Map<String, Double> made = new HashMap<>();
         Map<String, Integer> seats = new HashMap<>();
         for (Townsperson p : people) {
-            if (p.profession == null) {
+            if (p.profession == null || Absences.away(this, p)) {
                 continue;
             }
             Profession job = professions.get(p.profession);
