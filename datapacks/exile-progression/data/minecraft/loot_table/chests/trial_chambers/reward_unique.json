@@ -25,7 +25,7 @@
           "weight": 2
         },
         {
-          "name": "tconstruct:tough_handle_cast",
+          "name": "tconstruct:tool_handle_cast",
           "type": "minecraft:item"
         }
       ],
