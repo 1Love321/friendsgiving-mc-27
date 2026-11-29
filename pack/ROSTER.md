@@ -201,6 +201,9 @@ Added 2026-11-29 from the hostile-mobs wave (`docs/inspiration/2026-11-29-hostil
 | Handcrafted | `handcrafted` | 4.0.3 | LicenseRef-Terrarium-Licence |  |
 | Macaw's Furniture | `macaws-furniture` | 3.4.1 | LicenseRef-All-Rights-Reserved | ARR; private fork allowed if needed |
 | FramedBlocks | `framedblocks` | 10.6.3 | LGPL-3.0-only |  |
+| Diagonal Fences | `diagonal-fences` | v21.1.1-1.21.1-NeoForge | MPL-2.0 | Decor (Ian, 2026-11-29, #274); fences connect diagonally |
+| Diagonal Walls | `diagonal-walls` | v21.1.2-1.21.1-NeoForge | MPL-2.0 | Decor (Ian, 2026-11-29, #274) |
+| Diagonal Windows | `diagonal-windows` | v21.1.1-1.21.1-NeoForge | MPL-2.0 | Decor (Ian, 2026-11-29, #274); panes and bars connect diagonally |
 
 ## Body, movement, combat, food
 
@@ -215,6 +218,9 @@ Added 2026-11-29 from the hostile-mobs wave (`docs/inspiration/2026-11-29-hostil
 | Colorful Hearts | `colorful-hearts` | 10.5.9 | MIT |  |
 | Complicated Bees | `complicated-bees` | 1.21.1-3.6.2 | MIT | Upstream for now; private fork planned (#54) |
 | Bok's Banging Butterflies | `boks-butterflies` | 7.10.12 | MIT on Modrinth; its jar's mods.toml says All Rights Reserved | Bug collecting (#314): net, bottled critters as decor 2, jar_catchable for Supplementaries jars; peacemaker lair loose of gear and XP (nature ledger) |
+| Carry On | `carry-on` | 2.2.6 | LGPL-3.0-only | Blocks only (entity whitelist empty), Lootr containers forbidden; Construction gates the weight (#298) |
+| Just Mob Heads | `just-mob-heads` | 1.21.1-9.7 | ARR | Random drops off (chance 0); heads drop every 50 kills as hunt trophies that ward towns (#299) |
+| Toni's Immersive Lanterns | `immersive-lanterns` | 1.0.6 | Custom | Lanterns and the Davy lamp worn on the belt. Needs Accessories; the Accessories Compatibility Layer puts Curios items on Accessories' one screen. Loads on the server; client check open (#274) |
 
 ## Dimensions and portals
 
@@ -256,7 +262,31 @@ The shader pack is our own, Exile Lantern (`shaders/`, shipped as `pack/shaderpa
 | FerriteCore | `ferrite-core` | 7.0.3-neoforge | MIT |  |
 | Lithium | `lithium` | mc1.21.1-0.15.4-neoforge | LGPL-3.0-only |  |
 | spark | `spark` | 1.10.124-neoforge | GPL-3.0-only |  |
+| Dynamic FPS | `dynamic-fps` | 3.11.4 | MIT | Client only; less load in the background (Ian, 2026-11-29) |
+| Controlling | `controlling` | 19.0.7 | MIT | Client only; search for key bindings (Ian, 2026-11-29) |
 | Distant Horizons | `distanthorizons` | 3.3.3-1.21.1 | LGPL-3.0-only | Optional, client. Side set to client: on the server it crashed world creation through its Chunky hook (BOOT-TEST.md) |
+| More Culling | `moreculling` | 1.0.11 | GPL-3.0-only | Client only. Culls hidden block faces: leaves (a forested pack's main cost), item frames, paintings, beacon beams. Entity Culling keeps entities and block entities, so the two do different jobs (#324) |
+| Sodium Extra | `sodium-extra` | 0.9.5 | LGPL-3.0-only | Client only. More of Sodium's switches (animations, particles, fog, weather). Pinned to 0.9.5: 0.9.6 betas need Sodium 0.8.14 betas exactly, the pack keeps Sodium's 0.8.13 release (#324) |
+| Reese's Sodium Options | `reeses-sodium-options` | 2.2.6 | MIT | Client only. The one video-settings screen, with search. Pinned to 2.2.6 for Sodium 0.8.13, as above (#324) |
+| FastSuite | `fastsuite` | 1.21.1-6.0.7 | ARR | Both sides. Cached recipe lookups for crafters, furnaces and Create; pays off on the server's MSPT (#324). Needs Placebo, already in |
+| Noisium | `noisium` | 2.3.0+mc1.21-1.21.1 | LGPL-3.0-only | **On trial.** Both sides (singleplayer generates terrain too). Faster noise generation for Chunky pre-generation. Its seed check against Tectonic, Lithostitched and Distant Horizons is #345; no real world is pre-generated until it passes (#324) |
+| Better Beds | `better-beds` | 1.4.0 | MIT | **On trial.** Client only. Beds draw as baked models, not block entities, which helps towns full of homes. Bedspreads draws on the bed block entity, so check the two together if Bedspreads comes in (#324) |
+
+## Look, sound and feel (client only)
+
+The look pass (#323). None of these adds a system; each is held to the fps budget (#36), with its expected cost in
+`BOOT-TEST.md` under "Fps budget: look pass and performance suite".
+
+| Mod | Slug | Version | License | Notes |
+|---|---|---|---|---|
+| FancyMenu | `fancymenu` | 3.11.0 | DSMSL v3.1 | Title screen in the UI kit: `config/fancymenu/customization/exile_title_screen.txt`, art in `config/fancymenu/assets/` (drawn by `tools/ui-kit-screens.py`). License read 2026-11-29: modpacks may reference it from Keksuccino's Modrinth or CurseForge pages but must never bundle the jar, so it stays a packwiz download and never goes in an export's overrides |
+| Drippy Loading Screen | `drippy-loading-screen` | 3.1.5 | DSMSL v3 | Loading screens in the UI kit: `config/drippyloadingscreen/options.txt` (early window) and the `drippy_loading_overlay` layout. Same license terms as FancyMenu |
+| Sound Physics Remastered | `sound-physics-remastered` | neoforge-1.21.1-1.5.2 (beta) | GPL-3.0-only | Reverb and muffling: caves, halls and the Foundry sound like what they are. Reverb rays cut from 32 x 4 to 24 x 3 for the budget (`config/sound_physics_remastered/`). Hooks Simple Voice Chat |
+| AmbientSounds | `ambientsounds` | 6.3.11 | LGPL-3.0-only | Background sound by biome and time of day. Frontier's biomes are covered by their tags (Verdigris Wilds is `#is_jungle`, Redwood Grove `#is_taiga`), so no engine override is needed; the Reaches get entries when their dimensions exist |
+| Presence Footsteps (NeoForge port) | `presence-footsteps-forge` | 1.1.0 | MIT | Footsteps by the material underfoot. An unofficial port: watch its cost with many mobs |
+| Particle Rain | `particle-rain` | 4.0.4 | MIT | Rain, snow, sand and fog particles. Capped at 1000 particles (default 1500) for the budget (`config/particlerain/config.json`) |
+| ItemPhysic Lite | `itemphysic-lite` | 1.6.13 | LGPL-2.1-only | Dropped items lie flat |
+| 3D Skin Layers | `3dskinlayers` | 1.11.4 | tr7zw Protective License | Friends' skins in 3D. Same author and terms as Entity Culling: fine as a download reference |
 
 ## Libraries and dependencies
 
@@ -282,7 +312,17 @@ The shader pack is our own, Exile Lantern (`shaders/`, shipped as `pack/shaderpa
 | Patchouli | `patchouli` | 1.21.1-93-neoforge | CC-BY-NC-SA-3.0 | apotheosis; Pulled in by Apotheosis. Its book is a screen; keep hidden per no-menus (#38) |
 | Petrolpark's Library | `petrolpark` | 1.21.1-1.5.14 (beta) | LicenseRef-All-Rights-Reserved | petrols-parts (needs >= 1.5.13) |
 | Placebo | `placebo` | 1.21.1-9.9.4 | MIT | apothic-attributes, apothic-enchanting, apothic-spawners |
-| Puzzles Lib | `puzzles-lib` | v21.1.66-mc1.21.1+neoforge | MPL-2.0 | better-animations-collection |
+| Puzzles Lib | `puzzles-lib` | v21.1.66-mc1.21.1+neoforge | MPL-2.0 | better-animations-collection, diagonal-fences, diagonal-walls, diagonal-windows |
+| Collective | `collective` | 8.88 | ARR | just-mob-heads |
+| Accessories | `accessories` | 1.1.0-beta.54 | MIT | immersive-lanterns |
+| Accessories Compatibility Layer | `accessories-compat-layer` | 0.1.13 | MIT | Runs Curios items on Accessories so there is one slot screen (one-mod rule). Known gaps upstream: Curios active states and `ICurioSlotExtension` |
+| oωo (owo-lib) | `owo-lib` | 0.12.15.6-beta.1 | MIT | accessories (Modrinth does not list it; boot run 15 found it) |
+| TxniLib | `txnilib` | 1.0.24 | ? | immersive-lanterns |
+| Sodium Dynamic Lights | `sodium-dynamic-lights` | 1.0.10 | ? | immersive-lanterns; client only |
+| Searchables | `searchables` | 1.0.2 | MIT | controlling; client only |
+| CreativeCore | `creativecore` | 2.13.56 | LGPL-3.0-only | ambientsounds, itemphysic-lite; client only (its network channels are registered optional, so the server needn't carry it) |
+| Konkrete | `konkrete` | 1.9.9 | Apache-2.0 | fancymenu, drippy-loading-screen; client only |
+| Melody | `melody` | 1.0.10 | MIT | fancymenu; client only |
 | playerAnimator | `playeranimator` | 2.0.4+1.21.1-forge (beta) | MIT | better-combat |
 | Resourceful Lib | `resourceful-lib` | 3.0.12 | MIT | handcrafted, variants-and-ventures, friends-and-foes-forge, creeper-overhaul, enderman-overhaul |
 | Resourceful Config | `resourceful-config` | 3.0.11 | MIT | creeper-overhaul, enderman-overhaul |

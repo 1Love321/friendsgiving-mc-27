@@ -57,6 +57,12 @@ The pack today, one job per row, with the single choice that stays:
 | Money | Emeralds, Numismatics | Four coins | Others are cut |
 | Signals | Redstone, Create links, logic mods | Terraria-style wiring on a redstone carrier; Create links as wireless wiring | Redstone dust and its parts are removed |
 | Vehicles | Create contraptions and trains, vehicle mods | One vehicle family (below) | No second vehicle mod |
+| Client rendering and its settings | Sodium, Embeddium, Rubidium, OptiFine; Sodium Extra, Embeddium Extra; Reese's Sodium Options, Sodium Options API; More Culling, Entity Culling | Sodium with Sodium Extra's switches on Reese's one settings screen; More Culling for block faces (leaves, frames), Entity Culling for entities and block entities (#324) | Embeddium, Rubidium, OptiFine and Sodium Options API are not added |
+| Dynamic light | LambDynamicLights, Sodium Dynamic Lights | Sodium Dynamic Lights (pulled in by Immersive Lanterns) | LambDynamicLights is not added |
+| Server-side speed-ups | Lithium, FastSuite, Noisium, C2ME | Lithium for ticking, FastSuite for recipe lookups, Noisium (on trial) for terrain noise: three different jobs (#324) | C2ME stays out (threaded world generation with the ore data pack) |
+| Sound | AmbientSounds, Ambient Environment, Dynamic Surroundings; Sound Physics Remastered; Presence Footsteps | AmbientSounds for background by biome, Sound Physics Remastered for acoustics, Presence Footsteps for steps: one mod per layer (#323) | Ambient Environment and Dynamic Surroundings are not added |
+| Title and loading screens | FancyMenu with Drippy Loading Screen, Custom Main Menu, YUNG's Menu Tweaks | FancyMenu and Drippy, laid out in the UI kit (#323) | YUNG's Menu Tweaks only if it adds world-screen tidying FancyMenu can't, and then without its own look |
+| Weather visuals | Particle Rain, Sodium Extra's weather switches, cloud mods | Particle Rain for rain, snow, sand and fog; Sodium Extra's switches are its off switches, not a second system (#323) | Better Clouds is held as the one cloud mod, untested |
 
 The audit is redone whenever a mod is added. If a new mod overlaps a row, it either replaces that row's choice or stays out.
 
