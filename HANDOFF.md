@@ -56,6 +56,8 @@ Prior work and decisions also sit in Ian's Engineering Journal (Composite), jour
 
 ## Current state
 
+Look pass and performance suite (2026-11-29, branch `claude/look-and-perf-pass-02933b`, stacked on `claude/inspiration-mods`; #323, #324): 14 mods and 3 libraries in the manifest, rows in `pack/ROSTER.md` and the redundancy audit (six new rows: client rendering, dynamic light, server speed-ups, sound, title and loading screens, weather visuals). Client only: FancyMenu and Drippy Loading Screen (title and loading screens in the UI kit, art drawn by `pack/tools/ui-kit-screens.py` into `pack/config/fancymenu/assets/`), Sound Physics Remastered, AmbientSounds, Presence Footsteps (NeoForge port), Particle Rain, ItemPhysic Lite, 3D Skin Layers, More Culling, Sodium Extra and Reese's Sodium Options (pinned to the builds for Sodium 0.8.13), Better Beds (trial); with CreativeCore, Konkrete and Melody. Both sides: FastSuite, Noisium (trial; seed check #345 before any real pre-generation). Expected fps cost per mod is in `pack/BOOT-TEST.md`; nothing was measured in a client. Client checks (fps before and after, the screens at GUI scale 3, which layout keys parsed) are #344. A dedicated server boots no worse than its control (`pack/BOOT-TEST.md` runs 18 and 19: 833 errors each, both stopping at #308), so no world has been created with them yet.
+
 Pack animals (2026-11-29, `main`, uncommitted at writing): a tamed donkey, mule or llama wearing chests within reach is nearby storage. Exile Core's `storage/PackAnimals` adds its chest slots (never the saddle slot) to `StockpileService`'s containers, the stump's `RecipeRack.sources` and the nearby panel's search, so the panel, Take, stack to nearby and craft-from-nearby all read it. Packs are not items-only: they carry blocks, which makes them the Act 0 way to haul stone and logs. `PackAnimalGameTest` passes (read, take, put back, untamed ignored); the Core run's one failure, `everyvarianthasitsmembersandtags`, is the existing redwood gap (Wilderness isn't in Core's dev run). Not yet seen in a client (comment on #219). Mount follow-ups wait on Ian's verdicts in #319 (saddle recipe, AstikorCarts Redux, Horseman, Create Horse Power).
 
 Starting kit (2026-11-29, `main`, uncommitted at writing): the Survivalist's Guide replaces the CelesTech Holotablet as what a player starts with. Exile Core's `kit/StarterKits` hands out every kit in `data/<ns>/exile/starter_kits/*.json` once per player (vanilla item stacks with components; received ids saved on the player, kept through death; a kit added later reaches existing players on next login). The guide is a vanilla written book with 16 translatable pages covering Act 0 (stump, cordage, knapping, tools, fire, clay forming, pit kiln, crucible and moulds, stockpiles), generated with its lang lines by `tools/guides/gen_survivalist_guide.py` (`--check` for staleness). `StarterKitGameTest` passes (one guide on the first login, none on a second). Not yet opened in a client. All 15 of the pack's server configs moved from `pack/defaultconfigs/` to `pack/config/`: NeoForge 21.1 reads server configs from `config/`, and `defaultconfigs/` only seeds a missing file, so none of them (CelesTech's `tabletaAlEntrar = false` included) had reached Ian's instance. The clay hint and kiln messages now name plant fibre, not the nonexistent dry grass. Act 0 audit follow-ups: #286 (clay controls), #287 (native copper), #288 (crucible pour tag), #289 (knapping clarity).
@@ -110,6 +112,7 @@ Exile Frontier (2026-11-29; detail in [docs/handoff/frontier.md](docs/handoff/fr
 - Agents: #228 medium — compile and playtest roped stockpiles (posts, rope cost, piles of 8, live height, slate/floor, the view, old stakes converting); done when it passes or each gap has an issue.
 - Agents: #226 medium — ghost icons for third-party filtered slots (Tinkers' stations; Oritech after #8) through `GhostIcons.register`.
 
+- Human (Ian): [#344](https://github.com/cybersicilian/friendsgiving-mc-27/issues/344) medium: client check of the look pass and performance suite (fps before and after in the #36 benchmark, title and loading screens at GUI scale 3, Better Beds, More Culling on Dynamic Trees leaves); done when each check has a line in BOOT-TEST.md and the numbers are on #36.
 - Human (Ian): [#319](https://github.com/cybersicilian/friendsgiving-mc-27/issues/319) small: verdicts on four mount rows (a plain saddle recipe for anyone or only the Saddler perk; AstikorCarts Redux as the Act 1 cart; Horseman; Create Horse Power); done when each row is decided and accepted rows have issues.
 - Human (Ian): [#274](https://github.com/cybersicilian/friendsgiving-mc-27/issues/274) small: give a verdict on each row of the inspiration wave (shortlist first); done when the accepted rows are in the design document and each has an issue.
 - Human (Ian): #219 small — play the Ledger (J, or the red ribbon on the inventory), the HUD gain ticker and the nearby-storage sheet once; done when each works or has a fix issue.
@@ -144,7 +147,8 @@ Human (Ian):
 - #58 small: review the flora, fauna and food draft.
 - #63 small: review the Alchemy tab (roster, cauldron map, Alchemy as its own skill; flask and draught properties now verbs).
 
-Blocked: none.
+Blocked:
+- [#345](https://github.com/cybersicilian/friendsgiving-mc-27/issues/345) small, blocked by #308: Noisium's seed check (Chunky pre-generation with and without it, seams, Distant Horizons LODs); done when Noisium stays or leaves.
 
 **Agents can pick up:**
 1. [#243](https://github.com/cybersicilian/friendsgiving-mc-27/issues/243) — small — land the arrival GameTest from its patch on `user/Ian`, guard Core's `ledger_hud` login payload for mock players, and fix the stale resident docs. Done when `:exile-frontier:runGameTestServer` passes with the mock player.
@@ -167,6 +171,8 @@ the pack ships as a packwiz export (`cd pack && packwiz modrinth export`). Serve
 - [#288](https://github.com/cybersicilian/friendsgiving-mc-27/issues/288): verify crucible pours: casting matches `#c:molten_copper`, the crucible makes `tconstruct:molten_copper`.
 - [#289](https://github.com/cybersicilian/friendsgiving-mc-27/issues/289): knapping clarity: soft-stone tooltip on servers, hint matches, empty chert tag, head hints.
 - [#274](https://github.com/cybersicilian/friendsgiving-mc-27/issues/274): Ian's verdicts on the inspiration wave in `docs/inspiration/`.
+- [#344](https://github.com/cybersicilian/friendsgiving-mc-27/issues/344): client check of the look pass and performance suite (#323, #324): fps before and after, the FancyMenu and Drippy screens at GUI scale 3.
+- [#345](https://github.com/cybersicilian/friendsgiving-mc-27/issues/345): Noisium's seed check, blocked by #308.
 
 - #51: the Ledger. First slice landed (Self, Feats, Settle/Make/Fight with perk constellations, Meals and home, Body); Housing, Library, Bestiary and the in-hand first-person form remain.
 - #217: purse and Resonance on the Ledger. #218: Ledger and nearby-storage sprites (art). #219: nearby storage playtest and reach growth.

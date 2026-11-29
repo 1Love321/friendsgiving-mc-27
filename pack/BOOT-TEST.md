@@ -32,6 +32,8 @@ with everything except Immersive Portals, and run 9 showed Immersive Portals boo
 | 15 | as 14, plus owo-lib | every mod constructs; then `Failed to load datapacks`: Create `SequencedRecipe.initFromSequencedAssembly` IndexOutOfBounds (#308) |
 | 16 | control: as 15 with the new mods set aside (`BOOT_SKIP`) | same datapack failure, so #308 is already on `main` (395552eb) |
 | 17 | as 15, plus the Accessories Compatibility Layer | every mod constructs, no Accessories or Curios errors (833 errors vs 832 in the control); stops at #308 |
+| 18 | `claude/look-and-perf-pass` (2026-11-29, port 25606): the look pass and performance suite (#323, #324); on the server that is FastSuite and Noisium, plus CreativeCore before it was made client-only | every mod constructs (238 mod files); FastSuite, Noisium and CreativeCore load with no mixin or other errors; 833 errors, as in run 17; stops at #308 |
+| 19 | control: as 18 with CreativeCore client-only and FastSuite and Noisium set aside (`BOOT_SKIP`) | 833 errors, the same #308 stop, so the new mods add none. The server's mods folder holds none of the 14 client-only mods. The client mods folder got all 17 new jars |
 
 ## Fixes made
 
@@ -143,6 +145,30 @@ with everything except Immersive Portals, and run 9 showed Immersive Portals boo
    (`libasyncProfiler.so`, `ThreadFilter::accept`, from `WallClock::threadEntry`) about 70 s after Done. The pack now
    ships `config/spark/config.json` with `"backgroundProfilerEngine": "java"`; run 12 ran 9+ minutes with it. The
    client runs the same background profiler, so the instance needs that file too.
+
+## Fps budget: look pass and performance suite (#323, #324)
+
+The budget (#36): 60 fps with shaders and 90 without, at 12 chunks on a mid-range laptop in a busy Act 6 base. These
+are **expected** costs, from what each mod does and the defaults we changed. Nothing here was measured: there is no
+client in this test. The measurements are #344. None was expected to break the budget alone, so all went in. Particle
+Rain and Sound Physics Remastered are the two to watch.
+
+| Mod | Side | Expected cost | What keeps it in budget |
+|---|---|---|---|
+| More Culling | client | a gain, most in forests (hidden leaf faces), museums and shops (item frames) | defaults |
+| Sodium Extra | client | none at defaults; a gain if a player turns animations or particles off | defaults |
+| Reese's Sodium Options | client | none (a settings screen) | |
+| Better Beds (trial) | client | a small gain in towns: beds become baked models, not block entities | |
+| FastSuite | both | none on the client; lower server MSPT on recipe lookups (crafters, Create, AE2) | |
+| Noisium (trial) | both | none at runtime; faster chunk generation | seed check first (#345) |
+| Sound Physics Remastered | client | CPU on every sound played: a few percent of frame time in a loud Create base | reverb rays 24 x 3 instead of 32 x 4 (about 44% less tracing) |
+| AmbientSounds | client | about 1%: 100 block-scan steps a tick, an environment check every 2 s | defaults |
+| Presence Footsteps | client | under 1%, rising with the number of walking mobs in range | defaults; recheck near mob farms |
+| Particle Rain | client | 1 to 5% in a storm, more with shaders (particles draw in the translucent pass) | 1000 particles, down from 1500 |
+| ItemPhysic Lite | client | none to speak of | |
+| 3D Skin Layers | client | under 1% with up to eight friends in view | |
+| FancyMenu, Drippy Loading Screen | client | none in a world; a second or two of launch and some memory | |
+| CreativeCore, Konkrete, Melody | client | libraries | |
 
 ## Every Compat coverage (#88)
 
