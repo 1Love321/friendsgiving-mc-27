@@ -69,7 +69,7 @@ Exile Frontier: slice 1 (PR #15) and slice 2, the Sunken Foundry, Foundry Keeper
 - The Foundry's guardian roster is data (`exile/foundry_spawns/{upper,deep}.json`), still vanilla stand-ins until #56's own mobs land. The see-through Descent doorway (#48) waits on the Immersive Portals jar and a Mac test.
 
 The flat four-level maze is gone. New Frontier content is paused until things look good. Per the redundancy audit (#49) Frontier is moving onto Core's room rule and Commons' townsperson.
-Pack manifest (PR #64): the whole roster is pinned, about 166 Modrinth mods with dependencies resolved, plus Storage Drawers, Every Compat, Chipped (Rechiseled removed), Sophisticated Backpacks and RightClickHarvest added on Ian's calls. CurseForge-only mods (Neo Tinkers', Twilight Forest, ChemLib, ExtendedAE, FTB Ultimine, CelesTech, Chisels & Bits) are added on the Mac. A server boot test runs on the Mac; its first real conflict is Immersive Portals vs Sable (Create Aeronautics). No client boot yet.
+Pack manifest (PR #64): the whole roster is pinned, about 166 Modrinth mods with dependencies resolved, plus Storage Drawers, Every Compat, Chipped (Rechiseled removed), Sophisticated Backpacks and RightClickHarvest added on Ian's calls. CurseForge-only mods (Neo Tinkers', Twilight Forest, ChemLib, ExtendedAE, FTB Ultimine, CelesTech, Chisels & Bits) are added on the Mac. The server boot test reaches Done on the Mac with every mod except Immersive Portals, which clashes with Sable (Create Aeronautics, #107); see `pack/BOOT-TEST.md` and #108 for the leftovers. No client boot yet.
 
 World generation (merged from PR #46): the worldgen stack is pinned in `pack/mods/` (19 mods), the ore
 data pack places eight ores from one table and passes `datapacks/tools/check_datapacks.py`, `exile-world` makes water
@@ -134,6 +134,8 @@ the pack ships as a packwiz export (`cd pack && packwiz modrinth export`). Serve
 - #91 Chipped: variants for our woods and stones
 - #95 Sophisticated Backpacks: accessory slot, act-gated tiers, upgrade rulings
 - #101 RightClickHarvest: works with every crop, Farming XP, soil
+- #107 Immersive Portals vs Sable: server won't boot with both (compat mixin)
+- #108 Boot-test leftovers: Broken Bad duplicate (Ian's call), Advanced Electricity manual download, broken recipes and loot tables
 - #5 Exile Core: first slice (stats, skills, room scanner)
 - #6 Exile Tinkers: first slice (bridge, spear, hammer, wings, rod)
 - #7 The one ore data pack
