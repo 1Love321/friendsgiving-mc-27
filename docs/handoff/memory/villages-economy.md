@@ -19,7 +19,7 @@ Design in plan doc section "Villages and the economy":
 DECIDED by Ian 2026-11-28 (supersedes above where they differ):
 - Stockpiles take physical space like Eco: chests/barrels/shulkers/backpacks can't hold placeable blocks; blocks go in stockpile areas or storehouse blocks; chests hold non-placeables.
 - Villagers fully unified with town NPCs (one "townsperson" entity; named specialists are data with arrival rules). Per-player relationships; townspeople refuse service until objectives are met. AGREED with boss thread 2026-11-28: Exile Commons hosts townsperson entity, ledger, relationships, refusals, coins (ids exile_commons:copper_coin|silver_coin|gold_coin|platinum_coin); Frontier keeps bosses, biomes, specialist JSON + arrival rules, depends on Commons. Owed to Frontier: specialist JSON schema.
-- Currency = Terraria-style copper/silver/gold/platinum coins, 100:1, replacing Create: Numismatics.
+- Currency = Terraria-style copper/silver/gold/platinum coins, 100:1, replacing Create: Numismatics' coins. Its machines are back on the four coins (2026-11-29, #507): spur = 1 copper, purse payments, accounts on the Town Ledger.
 
 Mod survey: donors Villager Potential (Apache), Villager Comfort Continued (MIT); mceco designs not read yet.
 

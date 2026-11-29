@@ -381,6 +381,10 @@ file = "config/mysticalagriculture-common.toml"
 hash = "6db7df035e9de47f5fbdd48608fee0dd08b507604954c2893241c6701524c0cc"
 
 [[files]]
+file = "config/numismatics-common.toml"
+hash = "fd368949efd15a8aa8c73439ace1c498d84a83a4dbb8393714b3e67cb09f8a65"
+
+[[files]]
 file = "config/oritech-common.toml"
 hash = "9987168d6d7ffc8964d41d1d7ae92e5724c331f799680dfe3b67de13c2220a72"
 
@@ -1426,6 +1430,11 @@ metafile = true
 [[files]]
 file = "mods/nullscape.pw.toml"
 hash = "dcfbfa39abeaba554c2c5323f9b9a3ec58dfc386aca2d237f73948abdbdc7125"
+metafile = true
+
+[[files]]
+file = "mods/numismatics.pw.toml"
+hash = "840eb517a83c586b9f543ab9781d4c8529b6fedf2d679f411577c7a583e50fe5"
 metafile = true
 
 [[files]]

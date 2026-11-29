@@ -201,6 +201,7 @@ Added 2026-11-29 from Part 8 of `docs/inspiration/2026-11-29-games-and-mods.md` 
 | Create: Copycats+ | `copycats` | 3.0.11+mc.1.21.1-neoforge | LicenseRef-All-Rights-Reserved |  |
 | Create: Bits 'n' Bobs | `create-bits-n-bobs` | 2.3.5 | MIT |  |
 | Create: Integrated Farming | `create-integrated-farming` | 1.4.4 | LGPL-3.0-only | The Fishing tab's trawler (#352, Act 3): keep the fishing net and the roosts, hide the lava net and vacuum harvester (rows in `docs/progression/ledger/fishing.csv`); the net should catch only river fish (no `exile_core:fishing/<water>` tag). A machine, so it trains nothing. Needs Create and Create: Dragons Plus |
+| Create: Numismatics | `numismatics` | 1.1.0+neoforge-mc1.21.1 | LGPL-3.0 | Back 2026-11-29 for its machines on the four coins (#507): Exile Compat's bridge; its own coins hidden |
 | Create: Interiors | `interiors` | 0.6.1 | GPL-3.0-or-later |  |
 | Create: Wooden Sails | `create-wooden-sails` | 1.21.1-1.0 | MIT |  |
 | Create: Harmonics | `create-harmonics` | 1.1.8 | MIT |  |
@@ -407,7 +408,7 @@ These have no NeoForge 1.21.1 build on Modrinth. `tools/add-curseforge.sh` adds 
 
 ## Not added on purpose
 
-Mekanism and Thermal (Oritech instead), Aquaculture 2 (Tide is the one fishing engine, #322), Cooking for Blockheads (our own kitchen), Create: Numismatics (our coins),
+Mekanism and Thermal (Oritech instead), Aquaculture 2 (Tide is the one fishing engine, #322), Cooking for Blockheads (our own kitchen),
 Advent of Ascension, Trash Cans, AdvancedAE, Applied Flux, ME Requester, Applied Mekanistics, Waystones, Xaero's,
 Tough As Nails, Cold Sweat, Railways Untold (freezes the server 40-140 s per route and breaks Dynamic Trees), Rechiseled (Chipped instead, #91), MineColonies, When Dungeons Arise, KubeJS (data packs instead).
 - Brought back 2026-11-29 (Ian): Ars Nouveau, Botania and Modonomicon (with Neo Vitae), rooted in the one magic (docs/progression/magic-roots.md, #382).
