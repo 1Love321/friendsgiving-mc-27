@@ -75,7 +75,7 @@ public record LedgerView(Self character, List<SkillPage> skills, List<FeatLine> 
         c.putInt("level", level);
         c.putDouble("xp", p.characterXp());
         c.putDouble("from", CharacterLevel.xpForLevel(level));
-        c.putDouble("to", CharacterLevel.xpForLevel(Math.min(CharacterLevel.MAX_LEVEL, level + 1)));
+        c.putDouble("to", CharacterLevel.xpForLevel(level + 1));
         c.putInt("perk_free", p.perkPointsFree());
         c.putInt("picks_free", p.attributePicksFree());
         c.putInt("feats_free", p.featsFree());
