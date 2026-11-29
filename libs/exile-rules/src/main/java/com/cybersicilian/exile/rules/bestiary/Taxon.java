@@ -14,7 +14,7 @@ import java.util.regex.Pattern;
  * @param subspecies the subspecific epithet, lower case, or empty
  */
 public record Taxon(String genus, String species, String subspecies) {
-    private static final Pattern NAME = Pattern.compile("([A-Z][a-z]+) ([a-z]+)(?: ([a-z]+))?");
+    private static final Pattern NAME = Pattern.compile("([A-Z][a-z]+) ([a-z]+(?:-[a-z]+)?)(?: ([a-z]+(?:-[a-z]+)?))?");
 
     /** Reads "Genus species" or "Genus species subspecies"; empty when the text is not one. */
     public static Optional<Taxon> parse(String text) {

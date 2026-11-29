@@ -1,9 +1,11 @@
 package com.cybersicilian.exile_command.compat;
 
 import com.cybersicilian.exile_core.api.ExileServices;
+import java.util.Map;
 import java.util.function.Predicate;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.registries.BuiltInRegistries;
+import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.Level;
@@ -22,9 +24,13 @@ public final class CoreStores {
     }
 
     public static int count(Level level, BlockPos near, int radius, Item item) {
-        if (!present()) return 0;
-        Long n = ExileServices.stockpiles().contentsNear(level, near, radius).get(BuiltInRegistries.ITEM.getKey(item));
+        Long n = contents(level, near, radius).get(BuiltInRegistries.ITEM.getKey(item));
         return n == null ? 0 : (int) Math.min(Integer.MAX_VALUE, n);
+    }
+
+    /** Everything the stores within {@code radius} hold, by item id, in one scan; empty without Core. */
+    public static Map<ResourceLocation, Long> contents(Level level, BlockPos near, int radius) {
+        return present() ? ExileServices.stockpiles().contentsNear(level, near, radius) : Map.of();
     }
 
     /** Takes up to {@code amount} matching items from the stores within {@code radius}; empty if none. */

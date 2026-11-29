@@ -1,12 +1,14 @@
 #!/usr/bin/env python3
-"""Generate the bestiary's Systema (every mob's scientific name) from two tables.
+"""Generate the Systema (every mob's and plant's scientific name) from three tables.
 
-  genera.csv   genus,kingdom,class,order,family
+  genera.csv   genus,kingdom,class,order,family     (animals, plants and fungi share one tree)
   species.csv  entity,taxon,forms   (forms: suffixes of entities that share the taxon, e.g. a butterfly's
                                      "_caterpillar _chrysalis _egg")
+  flora.csv    ids,name,taxon,found (the herbarium: every item or block of one plant, its common name and
+                                     where it grows)
 
-Writes Exile Core's data/exile_core/exile/taxonomy/genera.json and species/<namespace>.json, which
-libs/exile-rules' Systema reads (its tests check the shipped tree). Usage:
+Writes Exile Core's data/exile_core/exile/taxonomy/genera.json, species/<namespace>.json and
+flora/<namespace>.json, which libs/exile-rules' Systema reads (its tests check the shipped tree). Usage:
 
   python3 tools/bestiary/gen_systema.py              write the JSON
   python3 tools/bestiary/gen_systema.py --check      exit 1 if the JSON is stale
@@ -25,7 +27,7 @@ from pathlib import Path
 HERE = Path(__file__).resolve().parent
 ROOT = HERE.parents[1]
 OUT = ROOT / "mods/exile-core/src/main/resources/data/exile_core/exile/taxonomy"
-NAME = re.compile(r"[A-Z][a-z]+ [a-z]+( [a-z]+)?")
+NAME = re.compile(r"[A-Z][a-z]+ [a-z]+(-[a-z]+)?( [a-z]+(-[a-z]+)?)?")
 # Entities with a spawn egg that are not creatures, so the coverage check skips them.
 NOT_MOBS = {
     "create_addon:sit": "a seat",
@@ -52,10 +54,30 @@ def load():
     return genera, species, problems
 
 
-def render(genera, species):
+def load_flora(genera):
+    """Item or block id -> taxon, by namespace, from flora.csv."""
+    flora, problems = defaultdict(dict), []
+    with open(HERE / "flora.csv", newline="") as f:
+        for r in csv.DictReader(f):
+            taxon = r["taxon"].strip()
+            if not NAME.fullmatch(taxon):
+                problems.append(f"{r['name']}: '{taxon}' is not 'Genus species [subspecies]'")
+            elif taxon.split()[0] not in genera:
+                problems.append(f"{r['name']}: genus {taxon.split()[0]} is not in genera.csv")
+            for ident in r["ids"].split():
+                ns, _, path = ident.partition(":")
+                if path in flora[ns]:
+                    problems.append(f"{ident} is named twice in flora.csv")
+                flora[ns][path] = taxon
+    return flora, problems
+
+
+def render(genera, species, flora=None):
     files = {OUT / "genera.json": dict(sorted(genera.items()))}
     for ns, names in species.items():
         files[OUT / "species" / f"{ns}.json"] = dict(sorted(names.items()))
+    for ns, names in (flora or {}).items():
+        files[OUT / "flora" / f"{ns}.json"] = dict(sorted(names.items()))
     return {p: json.dumps(v, indent=2, ensure_ascii=False) + "\n" for p, v in files.items()}
 
 
@@ -87,9 +109,11 @@ def mobs_in(paths):
 
 def main(argv):
     genera, species, problems = load()
+    flora, flora_problems = load_flora(genera)
+    problems += flora_problems
     for p in problems:
         print("problem:", p)
-    files = render(genera, species)
+    files = render(genera, species, flora)
     if "--coverage" in argv:
         mobs, _ = mobs_in(argv[argv.index("--coverage") + 1:])
         named = {f"{ns}:{p}" for ns, names in species.items() for p in names}
@@ -100,19 +124,21 @@ def main(argv):
         return 1 if unnamed or problems else 0
     if "--check" in argv:
         stale = [p for p, text in files.items() if not p.exists() or p.read_text() != text]
-        extra = [p for p in (OUT / "species").glob("*.json") if p not in files] if (OUT / "species").exists() else []
+        extra = [p for d in ("species", "flora") if (OUT / d).exists() for p in (OUT / d).glob("*.json") if p not in files]
         for p in stale + extra:
             print("stale:", p.relative_to(ROOT))
         return 1 if stale or extra or problems else 0
     if problems:
         return 1
-    (OUT / "species").mkdir(parents=True, exist_ok=True)
-    for p in (OUT / "species").glob("*.json"):
-        if p not in files:
-            p.unlink()
+    for d in ("species", "flora"):
+        (OUT / d).mkdir(parents=True, exist_ok=True)
+        for p in (OUT / d).glob("*.json"):
+            if p not in files:
+                p.unlink()
     for p, text in files.items():
         p.write_text(text)
-    print(f"wrote {len(genera)} genera and {sum(map(len, species.values()))} names in {len(species)} namespaces")
+    print(f"wrote {len(genera)} genera, {sum(map(len, species.values()))} creature names in {len(species)} namespaces"
+          f" and {sum(map(len, flora.values()))} plant ids in {len(flora)} namespaces")
     return 0
 
 

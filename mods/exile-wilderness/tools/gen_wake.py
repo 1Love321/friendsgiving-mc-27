@@ -328,10 +328,10 @@ feature("sedgemere_pool", {"type": "minecraft:lake", "config": {
         {"weight": 2, "data": {"Name": "minecraft:mud"}}, {"weight": 1, "data": {"Name": "minecraft:clay"}}]}}},
     surface({"type": "minecraft:rarity_filter", "chance": 2}))
 feature("rush_waterside", {"type": "minecraft:random_patch", "config": {"tries": 96, "xz_spread": 6, "y_spread": 2,
-        **simple(block_state(i("rush")), {"type": "minecraft:all_of", "predicates": [AIR, RUSH_OK, NEAR_WATER]})}},
+        "feature": simple(block_state(i("rush")), {"type": "minecraft:all_of", "predicates": [AIR, RUSH_OK, NEAR_WATER]})}},
     surface({"type": "minecraft:count", "count": 8}))
 feature("rush_scattered", {"type": "minecraft:random_patch", "config": {"tries": 24, "xz_spread": 4, "y_spread": 1,
-        **simple(block_state(i("rush")), {"type": "minecraft:all_of", "predicates": [AIR, RUSH_OK]})}},
+        "feature": simple(block_state(i("rush")), {"type": "minecraft:all_of", "predicates": [AIR, RUSH_OK]})}},
     surface({"type": "minecraft:count", "count": 2}))
 
 # Chalk Downs: chalk replaces the upper stone, flint nodules in it, bare chalk where the turf breaks.
@@ -360,7 +360,7 @@ feature("chalk_scar", {"type": "minecraft:disk", "config": {
 
 # Hazel Coppice: stools under a few tall oaks, cornflower blue in the clearings.
 feature("coppice_stools", {"type": "minecraft:random_patch", "config": {"tries": 24, "xz_spread": 6, "y_spread": 1,
-        **simple({"type": "minecraft:randomized_int_state_provider", "property": "age",
+        "feature": simple({"type": "minecraft:randomized_int_state_provider", "property": "age",
                   "values": {"type": "minecraft:uniform", "min_inclusive": 0, "max_inclusive": 3},
                   "source": block_state(i("coppice_stool"), {"age": "0"})},
                  {"type": "minecraft:all_of", "predicates": [AIR, {"type": "minecraft:matching_blocks",
@@ -374,7 +374,7 @@ w(f"data/{NS}/worldgen/placed_feature/coppice_oaks.json", {"feature": "minecraft
         "type": "minecraft:would_survive", "state": {"Name": "minecraft:oak_sapling", "Properties": {"stage": "0"}}}},
     {"type": "minecraft:biome"}]})
 feature("coppice_bluebells", {"type": "minecraft:random_patch", "config": {"tries": 48, "xz_spread": 6, "y_spread": 2,
-        **simple(block_state("minecraft:cornflower"), AIR)}},
+        "feature": simple(block_state("minecraft:cornflower"), AIR)}},
     surface({"type": "minecraft:count", "count": 2}))
 
 # ---- Biomes --------------------------------------------------------------------------------------------------

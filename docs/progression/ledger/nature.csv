@@ -206,3 +206,14 @@ weather2,weather2:anemometer,Anemometer,decor,-,Not in the pack,,,,cut,datapack,
 weather2,weather2:sand_layer,Sand layer,block,-,Not in the pack,,,,cut,datapack,minecraft:sand,Sand buildup is off in config
 weather2,weather2:weather_machine,Weather machine,machine,3,Creative only (no recipe),,,,hide,none,,A creative toy that spawns storms at will
 coroutil,mechanic:library,CoroUtil (library),mechanic,0,A library; nothing to unlock,,,,keep,none,,Weather2's library; no content
+exile_wilderness,biome:exile_wilderness:sedgemere,Sedgemere,biome,0,"Wake ring (guaranteed); TerraBlender swamp slot",,,,keep,none,,"River flats: pools with mud and clay banks, rush beds (docs/biomes.md, #334)"
+exile_wilderness,biome:exile_wilderness:chalk_downs,Chalk Downs,biome,0,"Wake ring (guaranteed); TerraBlender sunflower plains slot",,,,keep,none,,"Chalk hills with flint nodules and bare chalk scars (docs/biomes.md, #334)"
+exile_wilderness,biome:exile_wilderness:hazel_coppice,Hazel Coppice,biome,0,"Wake ring (guaranteed); TerraBlender dark forest slot",,,,keep,none,,"Coppice stools under a few tall oaks, cornflowers (docs/biomes.md, #334)"
+exile_wilderness,exile_wilderness:rush,Rush,block,0,"Sedgemere, thick by water",,,,keep,none,,"Cut for rush: two twist into cordage on the stump, four lay as Quark thatch"
+exile_wilderness,exile_wilderness:flinty_chalk,Flinty Chalk,block,0,Chalk Downs (worldgen),,,,keep,none,,"Breaks into 1-2 flint (fortune adds); silk touch keeps the block. The Act 0 knapper's flint"
+exile_wilderness,exile_wilderness:chalk,Chalk,block,0,Chalk Downs (worldgen),,,,keep,none,,Soft white stone; the family's base
+exile_wilderness,exile_wilderness:chalk_*,"Chalk family (stairs, slab, wall, bricks)",block,0,Chalk,exile:masonry_table,construction,1,hook,core-hook,,Logical completion: each form has stairs; slab and wall
+exile_wilderness,exile_wilderness:polished_chalk*,Polished chalk family,block,0,Chalk,exile:masonry_table,construction,1,hook,core-hook,,
+exile_wilderness,exile_wilderness:coppice_stool,Coppice Stool,block,0,"Hazel Coppice (worldgen); an axe keeps it",,,,keep,none,,"Regrows withies over about two in-game days; empty-hand use cuts 2-3"
+exile_wilderness,exile_wilderness:withy,Withy,item,0,Coppice stools,,,,keep,none,,"Four weave a basket without cordage; with sticks, wattle fences and gates"
+exile_wilderness,exile_wilderness:wattle_fence*,Wattle fence and gate,block,0,Withies and sticks,exile:workbench,construction,1,hook,core-hook,,Act 0 pens and hurdles

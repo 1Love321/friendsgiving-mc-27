@@ -89,7 +89,8 @@ public final class LandmarkDiscovery {
         announce(player, lp.name(), Component.translatable("landmark.exile_wilderness." + lp.kind().id()));
     }
 
-    private static void record(ServerPlayer player, CompoundTag all, String key, String name, String kind, BlockPos at) {
+    /** Records a place on the player under all's key (the map's record): name, kind, position, day. */
+    public static void record(ServerPlayer player, CompoundTag all, String key, String name, String kind, BlockPos at) {
         CompoundTag entry = new CompoundTag();
         entry.putString("name", name);
         entry.putString("kind", kind);
@@ -101,7 +102,8 @@ public final class LandmarkDiscovery {
         player.getPersistentData().put(KEY, all);
     }
 
-    private static void announce(ServerPlayer player, String name, Component kind) {
+    /** The discovery title: the name in gold, what it is underneath. */
+    public static void announce(ServerPlayer player, String name, Component kind) {
         player.connection.send(new ClientboundSetTitlesAnimationPacket(10, 70, 25));
         player.connection.send(new ClientboundSetSubtitleTextPacket(kind.copy().withStyle(ChatFormatting.GRAY, ChatFormatting.ITALIC)));
         player.connection.send(new ClientboundSetTitleTextPacket(Component.literal(name).withStyle(ChatFormatting.GOLD)));

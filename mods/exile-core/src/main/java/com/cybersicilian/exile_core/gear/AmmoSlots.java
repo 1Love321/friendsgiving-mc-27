@@ -4,6 +4,7 @@ import com.cybersicilian.exile.rules.Ammo;
 import com.cybersicilian.exile_core.skills.ExileSkills;
 import java.util.List;
 import java.util.function.Predicate;
+import java.util.function.ToIntBiFunction;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.ItemStack;
@@ -14,22 +15,26 @@ import net.neoforged.neoforge.event.entity.living.LivingGetProjectileEvent;
 import net.neoforged.neoforge.event.tick.PlayerTickEvent;
 
 /**
- * Dedicated ammo slots (exile-rules {@link Ammo}): worn slots that hold ammunition outside the bag. Launchers draw from
- * them after ammo held in a hand and before the bag (vanilla bows and crossbows, and Tinkers' launchers, which all go
- * through {@code getProjectile}); picked-up ammo tops up a slot already holding it ({@code mixin/AmmoPickupMixin}); the
- * slot count follows the growth perks.
+ * Dedicated ammo slots (exile-rules {@link Ammo}): worn slots that hold ammunition outside the bag, one row per
+ * {@link Ammo.Kind}. Bows and crossbows (vanilla and Tinkers', all through {@code getProjectile}) draw arrows from the
+ * {@link Ammo.Kind#ARROWS} row after a hand and before the bag; guns draw from the {@link Ammo.Kind#BULLETS} row through
+ * their own adapters ({@code compat/guns}). Picked-up ammo tops up a slot of any kind already holding it
+ * ({@code mixin/AmmoPickupMixin}); the slot count follows the growth perks.
  *
- * <p>Where the slots live is a {@link Store}: the pack's is Curios' {@code ammo} slot type ({@code compat/curios}).
- * With no store installed, nothing here does anything.
+ * <p>Where the slots live is a {@link Store}: the pack's is Curios' slot types ({@code compat/curios}). With no store
+ * installed, nothing here does anything.
  */
 public final class AmmoSlots {
     /** Where a player's ammo slots live. */
     public interface Store {
-        /** The ammo slots' stacks in order, live: shrinking or growing one changes the slot. Either side. */
-        List<ItemStack> stacks(Player player);
+        /** The kind's slots' stacks in order, live: shrinking or growing one changes the slot. Either side. */
+        List<ItemStack> stacks(Player player, Ammo.Kind kind);
 
-        /** Gives the player {@code slots} ammo slots. Server only; called once a second, so cheap when unchanged. */
-        void resize(ServerPlayer player, int slots);
+        /** Gives the player {@code slots} slots of the kind. Server only; called once a second, so cheap when unchanged. */
+        void resize(ServerPlayer player, Ammo.Kind kind, int slots);
+
+        /** Puts {@code stack} in the kind's slot {@code index} (an empty one: a refill's pick). Server only. */
+        default boolean put(Player player, Ammo.Kind kind, int index, ItemStack stack) { return false; }
     }
 
     private static Store store;
@@ -45,36 +50,63 @@ public final class AmmoSlots {
 
     public static boolean installed() { return store != null; }
 
-    /** The ammo slots' stacks, or none without a store. */
-    public static List<ItemStack> stacks(Player player) {
-        return store == null ? List.of() : store.stacks(player);
+    /** The kind's slots' stacks, or none without a store. */
+    public static List<ItemStack> stacks(Player player, Ammo.Kind kind) {
+        return store == null ? List.of() : store.stacks(player, kind);
     }
 
-    /** The first ammo slot stack {@code accepts} takes, or empty. */
-    public static ItemStack find(Player player, Predicate<ItemStack> accepts) {
-        for (ItemStack s : stacks(player)) if (!s.isEmpty() && accepts.test(s)) return s;
+    /** Puts {@code stack} in the kind's empty slot {@code index}; false without a store or when the store can't. */
+    public static boolean put(Player player, Ammo.Kind kind, int index, ItemStack stack) {
+        return store != null && store.put(player, kind, index, stack);
+    }
+
+    /** The first slot stack of the kind that {@code accepts} takes, or empty. */
+    public static ItemStack find(Player player, Ammo.Kind kind, Predicate<ItemStack> accepts) {
+        for (ItemStack s : stacks(player, kind)) if (!s.isEmpty() && accepts.test(s)) return s;
         return ItemStack.EMPTY;
     }
 
+    /** Rounds the kind's slots hold, counting each stack {@code accepts} takes by {@code rounds} (its count, or a box's). */
+    public static int count(Player player, Ammo.Kind kind, Predicate<ItemStack> accepts) {
+        int n = 0;
+        for (ItemStack s : stacks(player, kind)) if (!s.isEmpty() && accepts.test(s)) n += s.getCount();
+        return n;
+    }
+
     /**
-     * Moves as much of {@code incoming} as fits into ammo slots already holding the same item; shrinks it by that much.
-     * Returns how many moved. Server only: the slots sync from there.
+     * Spends up to {@code wanted} rounds from the kind's slots, in order; {@code drain} takes up to n from one stack and
+     * says how many it took. Returns how many were spent; the caller asks the bag for the rest.
+     */
+    public static int spend(Player player, Ammo.Kind kind, int wanted, ToIntBiFunction<ItemStack, Integer> drain) {
+        int spent = 0;
+        for (ItemStack s : stacks(player, kind)) {
+            if (spent >= wanted) break;
+            if (!s.isEmpty()) spent += drain.applyAsInt(s, wanted - spent);
+        }
+        return spent;
+    }
+
+    /**
+     * Moves as much of {@code incoming} as fits into slots of any kind already holding the same item; shrinks it by that
+     * much. Returns how many moved. Server only: the slots sync from there.
      */
     public static int topUp(Player player, ItemStack incoming) {
         if (incoming.isEmpty() || player.level().isClientSide) return 0;
         int moved = 0;
-        for (ItemStack held : stacks(player)) {
-            if (incoming.isEmpty()) break;
-            if (!ItemStack.isSameItemSameComponents(held, incoming)) continue;
-            int n = Ammo.room(held.getCount(), held.getMaxStackSize(), incoming.getCount());
-            held.grow(n);
-            incoming.shrink(n);
-            moved += n;
+        for (Ammo.Kind kind : Ammo.Kind.values()) {
+            for (ItemStack held : stacks(player, kind)) {
+                if (incoming.isEmpty()) return moved;
+                if (!ItemStack.isSameItemSameComponents(held, incoming)) continue;
+                int n = Ammo.room(held.getCount(), held.getMaxStackSize(), incoming.getCount());
+                held.grow(n);
+                incoming.shrink(n);
+                moved += n;
+            }
         }
         return moved;
     }
 
-    /** Ammo slots this player should have, from their perks. */
+    /** Slots of each kind this player should have, from their perks. */
     public static int slotsFor(ServerPlayer player) {
         return Ammo.slots(perk -> ExileSkills.has(player, perk));
     }
@@ -89,13 +121,16 @@ public final class AmmoSlots {
             ItemStack weapon = event.getProjectileWeaponItemStack();
             if (!(weapon.getItem() instanceof ProjectileWeaponItem launcher)) return;
             // The slots are a deliberate pick like a hand, so they take what a hand may hold (a crossbow's rockets too).
-            ItemStack ammo = find(p, launcher.getSupportedHeldProjectiles(weapon).or(launcher.getAllSupportedProjectiles(weapon)));
+            ItemStack ammo = find(p, Ammo.Kind.ARROWS,
+                    launcher.getSupportedHeldProjectiles(weapon).or(launcher.getAllSupportedProjectiles(weapon)));
             if (!ammo.isEmpty()) event.setProjectileItemStack(ammo);
         }
 
         @SubscribeEvent
         public void onTick(PlayerTickEvent.Post event) {
-            if (event.getEntity() instanceof ServerPlayer p && p.tickCount % 20 == 0) store.resize(p, slotsFor(p));
+            if (!(event.getEntity() instanceof ServerPlayer p) || p.tickCount % 20 != 0) return;
+            int slots = slotsFor(p);
+            for (Ammo.Kind kind : Ammo.Kind.values()) store.resize(p, kind, slots);
         }
     }
 }

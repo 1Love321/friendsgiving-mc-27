@@ -37,7 +37,7 @@ simulated,simulated:redstone_inductor,Redstone Inductor,block,4,Engineering 30 (
 simulated,simulated:plunger_launcher*,Plunger Launcher,item,4,Engineering 22; precision mechanism and slime,create:mechanical_crafter,engineering,22,keep,none,,"A tethered hook for hauling loads and vehicles; utility, not a weapon (gear family: confirm)"
 simulated,simulated:*gyroscopic_mechanism,Gyroscopic Mechanism,item,5,Engineering 30; sequenced assembly with brass,create:sequenced_assembly,engineering,30,keep,none,,Self-levelling: the autopilot verb for gimbals and smart propellers
 simulated,simulated:gimbal_sensor,Gimbal Sensor,block,5,Engineering 30,exile:engineering_bench,engineering,30,keep,none,,
-simulated,simulated:*docking_connector,Docking Connector,block,5,Engineering 30; mechanical crafting with brass,create:mechanical_crafter,engineering,30,keep,none,,"Couples vehicles; passes FE (config 10000), harmless before Act 7"
+simulated,simulated:*docking_connector,Docking Connector,block,5,Engineering 30; mechanical crafting with brass,create:mechanical_crafter,engineering,30,recipe,datapack,,"Couples vehicles; passes FE (config 10000), harmless before Act 7. Its two vanilla pistons are Create mechanical pistons (the piston is cut)"
 simulated,simulated:creative_physics_staff*,Creative Physics Staff,item,-,Creative only,,,,cut,none,creative mode only: no survival job,No survival recipe
 aeronautics,aeronautics:*,Create Aeronautics parts,block,4,Engineering 22,exile:engineering_bench,engineering,22,keep,none,,Fallback; specific rows below
 aeronautics,aeronautics:wooden_propeller,Wooden Propeller,block,3,Engineering 15,exile:engineering_bench,engineering,15,keep,none,,"Boats, airboats and ground thrust (issue #30: a boat at its act)"

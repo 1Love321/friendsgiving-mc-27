@@ -103,9 +103,12 @@ public final class DamageLedger extends SavedData {
         Map<Item, Integer> need = new HashMap<>();
         for (Damage d : within(near, radius)) if (d.cost() != Items.AIR) need.merge(d.cost(), 1, Integer::sum);
         Map<ResourceLocation, Integer> out = new LinkedHashMap<>();
+        if (need.isEmpty()) return out;
+        Map<ResourceLocation, Long> stores = CoreStores.contents(level, near, radius);
         need.forEach((item, n) -> {
-            int have = CoreStores.count(level, near, radius, item);
-            if (have < n) out.put(BuiltInRegistries.ITEM.getKey(item), n - have);
+            ResourceLocation id = BuiltInRegistries.ITEM.getKey(item);
+            long have = stores.getOrDefault(id, 0L);
+            if (have < n) out.put(id, (int) (n - have));
         });
         return out;
     }

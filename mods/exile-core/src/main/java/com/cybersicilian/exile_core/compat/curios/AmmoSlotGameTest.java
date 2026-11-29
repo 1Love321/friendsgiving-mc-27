@@ -9,8 +9,8 @@ import net.neoforged.neoforge.gametest.GameTestHolder;
 import net.neoforged.neoforge.gametest.PrefixGameTestTemplate;
 
 /**
- * Dedicated ammo slots: one to start, three at most; a bow draws from them before the bag and after the hands; pickups
- * top up a slot already holding the same ammo. Without Curios these pass as skipped, and the bodies
+ * Dedicated ammo slots (arrows and bullets): one of each to start, three at most; a bow draws from them before the
+ * bag and after the hands; pickups top up a slot already holding the same ammo; guns' adapters count and spend bullets. Without Curios these pass as skipped, and the bodies
  * ({@link AmmoSlotChecks}, which name Curios' classes) are never loaded.
  */
 @GameTestHolder(ExileCore.MODID)
@@ -37,5 +37,10 @@ public final class AmmoSlotGameTest {
     @GameTest(template = "empty")
     public static void pickupsTopUpTheAmmoSlot(GameTestHelper helper) {
         if (!skipped(helper)) AmmoSlotChecks.pickupsTopUpTheAmmoSlot(helper);
+    }
+
+    @GameTest(template = "empty")
+    public static void bulletSlotIsCountedSpentAndToppedUp(GameTestHelper helper) {
+        if (!skipped(helper)) AmmoSlotChecks.bulletSlotIsCountedSpentAndToppedUp(helper);
     }
 }

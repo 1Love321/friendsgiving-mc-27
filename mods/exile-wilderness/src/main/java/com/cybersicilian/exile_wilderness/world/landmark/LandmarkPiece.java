@@ -74,6 +74,12 @@ public final class LandmarkPiece extends StructurePiece {
         kind.builder.build(this, new Placer(level, generator, chunkBox, origin, facing), RandomSource.create(seed ^ 0x5EEDL));
     }
 
+    /** Builds the whole landmark at once in a live world, on the ground that is really there (the build command). */
+    void buildLive(WorldGenLevel level, ChunkGenerator generator) {
+        BoundingBox box = getBoundingBox();
+        kind.builder.build(this, new Placer(level, generator, Placer.Ground.live(level), box, origin, facing), RandomSource.create(seed ^ 0x5EEDL));
+    }
+
     public String name() {
         return name;
     }
