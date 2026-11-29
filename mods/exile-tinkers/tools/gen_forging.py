@@ -27,7 +27,8 @@ METALS = {
 }
 
 # The part wheel: result, ingots in, the root (sprite pixel [x, y] where the lump is laid and drawn out from: a
-# head's eye, a blade's tang), wheel order. The pattern is the part's own sprite, read from Tinkers' jar (#409).
+# head's eye, a blade's tang), wheel order. The pattern is the part's own sprite, read from Tinkers' jar (#409);
+# a namespaced part (the gun parts) reads its sprite through Exile Tinkers' own item model.
 PARTS = [
     ("pick_head", 2, [9, 3], 10),
     ("small_axe_head", 2, [7, 5], 20),
@@ -38,6 +39,8 @@ PARTS = [
     ("broad_axe_head", 4, [5, 5], 70),
     ("broad_blade", 4, [4, 12], 80),
     ("large_plate", 4, [8, 8], 90),
+    ("exile_tinkers:gun_barrel", 3, [6, 12], 100),   # drawn from the breech
+    ("exile_tinkers:gun_lock", 1, [4, 6], 110),
 ]
 # Keys of the work bar this replaced, dropped from the lang file.
 DROPPED = ["exile_tinkers.forging.too_cold"] + [f"exile_tinkers.forging.move.{m}"
@@ -173,7 +176,8 @@ def main() -> None:
             pattern = rows(z, name)
             if pattern[root[1]][root[0]] != "#":
                 raise SystemExit(f"{name}: root {root} is not on the sprite")
-            write(FORGING / "parts" / f"{name}.json", {"result": f"tconstruct:{name}", "ingots": ingots,
+            result = name if ":" in name else f"tconstruct:{name}"
+            write(FORGING / "parts" / f"{result.split(':')[1]}.json", {"result": result, "ingots": ingots,
                                                        "root": root, "order": order, "pattern": pattern})
     write(FORGING / "heat_sources.json", {"sources": HEAT_SOURCES})
     write(FORGING / "anvils.json", {"anvils": ANVILS})

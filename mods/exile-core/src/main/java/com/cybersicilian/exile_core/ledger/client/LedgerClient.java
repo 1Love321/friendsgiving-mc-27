@@ -1,5 +1,6 @@
 package com.cybersicilian.exile_core.ledger.client;
 
+import com.cybersicilian.exile_core.bestiary.BestiaryInit;
 import com.cybersicilian.exile_core.ledger.Ledger;
 import com.cybersicilian.exile_core.ledger.LedgerView;
 import com.cybersicilian.exile_core.storage.nearby.client.NearbyPanel;
@@ -38,6 +39,7 @@ public final class LedgerClient {
             com.cybersicilian.exile_core.ledger.FishingPage.latest = com.cybersicilian.exile_core.ledger.FishingPage.read(p.data().getCompound("fishing"));
             if (Minecraft.getInstance().screen instanceof LedgerScreen s) s.update(latest);
         };
+        BestiaryInit.openBook = LedgerClient::openBestiary;
         Ledger.onGain = LedgerHud::gain;
         Ledger.onNoted = LedgerHud::noted;
         Ledger.onHud = LedgerHud::hud;
@@ -58,6 +60,12 @@ public final class LedgerClient {
 
     /** Called when the Ledger shows its Notes page. */
     static void notesRead() { LedgerHud.notesRead(); }
+
+    /** The Artificer's Bestiary in hand: the Ledger, opened on its Bestiary spread. */
+    public static void openBestiary() {
+        LedgerScreen.lastSpread = LedgerScreen.Spread.BESTIARY;
+        open();
+    }
 
     /** Called when the Ledger shows its Leads page. */
     static void leadsRead() { LedgerHud.leadsRead(); }

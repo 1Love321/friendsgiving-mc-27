@@ -107,6 +107,20 @@ dependencies {
     compileOnly 'maven.modrinth:fRiHVvU7:5sIPA1To'
     localRuntime 'maven.modrinth:fRiHVvU7:5sIPA1To'
 
+    // Guns (docs/guns-and-brewing.md): Iron's Arms 'n Artifice 1.2.0 (Modrinth yOy4oSzi, version ulTMIOdu) and NTGL
+    // 3.2.0 (5m2kV8xK, zd7xJnqO), the files pack/mods pins. Optional: only compat/irons and compat/ntgl name their
+    // classes, behind ModList checks. -PwithGuns puts Iron's Arms with Iron's Lib 2.4.0 and Geckolib 4.9.5 on the dev
+    // runtime, for the gun GameTests (they skip themselves without it).
+    // -P does not reach an included build from the root composite: ORG_GRADLE_PROJECT_withGuns=true ./gradlew ...
+    compileOnly 'maven.modrinth:yOy4oSzi:ulTMIOdu'
+    compileOnly 'maven.modrinth:5m2kV8xK:zd7xJnqO'
+    compileOnly 'maven.modrinth:8BmcQJ2H:fTQxFFMT'
+    if (project.findProperty('withGuns')) {
+        localRuntime 'maven.modrinth:yOy4oSzi:ulTMIOdu'
+        localRuntime 'maven.modrinth:9nfaJPtX:26w23ufT'
+        localRuntime 'maven.modrinth:8BmcQJ2H:fTQxFFMT'
+    }
+
     // Exile Frontier's Foundry stone breaker hook (FoundryStone.registerBreaker). Optional at runtime: only
     // compat/FrontierCompat names its classes, behind ModList.isLoaded("exile_frontier"). Resolved from the
     // composite build; Frontier needs Exile Core and Exile Commons at runtime.

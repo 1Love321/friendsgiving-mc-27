@@ -174,6 +174,14 @@ Added 2026-11-29 from the hostile-mobs wave (`docs/inspiration/2026-11-29-hostil
 | Create Stuff 'N Additions | `create-stuff-additions` | 2.1.4.b | LicenseRef-All-Rights-Reserved | Its tools become Tinkers modifiers (gear rule) |
 | Create Goggles | `create-goggles` | 6.1.1 (beta) | MIT | Goggles become a Tinkers helmet modifier |
 
+## Guns (put together on the Tinkers assembly bench; docs/guns-and-brewing.md)
+
+| Mod | Slug | Version | License | Notes |
+|---|---|---|---|---|
+| Iron's Arms 'n Artifice | `irons-artifice` | 1.21.1-1.2.0 | LicenseRef-All-Rights-Reserved | Hand guns, black powder to clockwork (Acts 1-5). Guns come from the bench (Exile Tinkers gun plans), modifiers are seated at the gunsmith's vise; its G menu is refused server-side; hats cut (gear rule). Needs Geckolib and Iron's Lib |
+| Create: Gunsmithing | `cgs` | 1.4.9 | GPL-2.0-or-later | Create-driven heavy guns: nailgun, gatling, blazegun, launcher (Acts 3-5); flintlock, revolver, shotgun and hammer cut; ores and worldgen off, materials merged; attachments at the vise (every gun's attachment screen off) |
+| NTGL | `ntgl` | 1.21.1-3.2.0 | LGPL-2.1-or-later | Create: Gunsmithing's gun runtime; its workbench and example guns cut |
+
 ## Create addons: building, decor and food
 
 | Mod | Slug | Version | License | Notes |
@@ -220,6 +228,7 @@ Added 2026-11-29 from the hostile-mobs wave (`docs/inspiration/2026-11-29-hostil
 | RightClickHarvest | `rightclickharvest` | 4.7.2+1.21.1 | MIT | Right-click harvest and replant; Farming XP and soil rules; Quark's Simple Harvest off (#101) |
 | Tide (our fork) | — (built from `mods/tide`) | 2.1.1 (upstream 876b95f) | MPL-2.0 | The one fishing engine (#322): catch tables by biome, depth, weather, time and moon, lava and void fishing, the minigame. Fork adds catch gates (Fishing opens waters by level, Exile Core) and crate catches; journal off by config (Ledger page #350); needs Cloth Config. Ledger `fishing.csv` |
 | Farmer's Delight | `farmers-delight` | 1.21.1-1.3.4 | MIT | Comfort and Nourishment cut by config |
+| Brewin' And Chewin' | `brewin-and-chewin` | 4.5.0+1.21.1-neoforge | LicenseRef-All-Rights-Reserved | The keg: fermenting drinks, cheese and preserves (needs Farmer's Delight; jar-in-jar Greenhouse Config). Ledger family `brewing`; drinks are fluids through Exile Core's beverage table |
 | Colorful Hearts | `colorful-hearts` | 10.5.9 | MIT |  |
 | Complicated Bees | `complicated-bees` | 1.21.1-3.6.2 | MIT | Upstream for now; private fork planned (#54) |
 | Mystical Agriculture | `mystical-agriculture` | 8.0.29 | MIT | Resource crops from Act 7 (#332): star grit from a Nether Star is the way in; grades of grist on Acts 7-8; gear, souls, mob crops, ores and stat-tier machines cut; retextured and renamed by Exile Core |

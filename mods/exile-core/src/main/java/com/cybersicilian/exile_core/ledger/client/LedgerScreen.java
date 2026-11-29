@@ -4,6 +4,7 @@ import com.cybersicilian.exile.rules.Attribute;
 import com.cybersicilian.exile.rules.Skill;
 import com.cybersicilian.exile.rules.body.BodyPart;
 import com.cybersicilian.exile.rules.body.Sickness;
+import com.cybersicilian.exile_core.bestiary.client.BestiaryPage;
 import com.cybersicilian.exile_core.body.BodyClientState;
 import com.cybersicilian.exile_core.body.BodySync;
 import com.cybersicilian.exile_core.body.client.BodyClient;
@@ -45,14 +46,15 @@ import org.lwjgl.glfw.GLFW;
 public final class LedgerScreen extends Screen {
     // The UI kit: leather, brass, parchment, ink, and Resonance blue for what grows.
     static final int LEATHER = 0xFF4A2E1C, LEATHER_HI = 0xFF6B4A2E, BRASS = 0xFFB8913E, BRASS_DARK = 0xFF7A5A22;
-    static final int PAPER = 0xFFEADCB8, PAPER_SHADE = 0xFFD9C79E, PAPER_EDGE = 0xFFC8B488;
-    static final int INK = 0xFF3A2A1A, FADED = 0xFF8C785A, RED_INK = 0xFF8A2A1A, GOLD = 0xFFA8781A, RESONANT = 0xFF3F7FB8;
-    static final int BW = 320, BH = 200, PAGE_W = 142;
+    public static final int PAPER = 0xFFEADCB8, PAPER_SHADE = 0xFFD9C79E, PAPER_EDGE = 0xFFC8B488;
+    public static final int INK = 0xFF3A2A1A, FADED = 0xFF8C785A, RED_INK = 0xFF8A2A1A, GOLD = 0xFFA8781A, RESONANT = 0xFF3F7FB8;
+    static final int BW = 320, BH = 200;
+    public static final int PAGE_W = 142;
 
     enum Spread {
         SELF(0xFF8A2A22), FEATS(0xFF5A3A7A), SETTLE(0xFF3E6A2A), MAKE(0xFF9A6A2A), FIGHT(0xFF6A2A3A),
         MEALS(0xFFB07A2A), HOME(0xFF7A4A2A), BODY(0xFF2A4A6A), LEADS(0xFF3A5A52), PLACES(0xFF4A5A3A), NOTES(0xFF5A4A3A),
-        FISHING(0xFF2A5A7A);
+        FISHING(0xFF2A5A7A), BESTIARY(0xFF2A6A5A);
 
         final int cloth;
 
@@ -88,6 +90,7 @@ public final class LedgerScreen extends Screen {
     private Skill open;
     /** The skill shown on an area's right page (hovered, or the last one hovered). */
     private Skill focus;
+    private final BestiaryPage bestiaryPage = new BestiaryPage();
     private int left, top;
     private final List<Hotspot> hotspots = new ArrayList<>();
 
@@ -216,6 +219,7 @@ public final class LedgerScreen extends Screen {
             case PLACES -> places(g);
             case NOTES -> notes(g);
             case FISHING -> fishing(g);
+            case BESTIARY -> bestiaryPage.draw(g, font, view.bestiary(), mouseX, mouseY, lp(), rp(), pageTop(), pageBottom(), this::hot);
         }
         footer(g);
         for (Hotspot h : hotspots) {

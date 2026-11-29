@@ -35,8 +35,8 @@ import net.neoforged.neoforge.network.event.RegisterPayloadHandlersEvent;
 /**
  * The Ledger (#51): Exile Core's one book, where every progression surface lives (Design tab: the Ledger holds
  * skills, meals, home score, talents; numbers you plan with are one key away). This first slice is the character,
- * the skills and their constellations, feats, meals and home, and the body; Housing, Library and Bestiary pages
- * come later in the same book. Choices made in it (perks, attribute picks, feats, a background, Legendary, buying
+ * the skills and their constellations, feats, meals and home, the body and the Artificer's Bestiary; Housing and
+ * Library pages come later in the same book. Choices made in it (perks, attribute picks, feats, a background, Legendary, buying
  * off the flaw) are checked here on the server, the same rules {@code /exile perk} and friends use.
  *
  * <p>The HUD is fed from here too: a {@link Gain} for every XP award (the ticker over the hotbar) and a small
