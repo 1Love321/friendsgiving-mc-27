@@ -1,8 +1,0 @@
-{
-  "parent": "exile_core:block/ramp/icon",
-  "textures": {
-    "side": "minecraft:block/mangrove_planks",
-    "top": "minecraft:block/mangrove_planks",
-    "particle": "minecraft:block/mangrove_planks"
-  }
-}

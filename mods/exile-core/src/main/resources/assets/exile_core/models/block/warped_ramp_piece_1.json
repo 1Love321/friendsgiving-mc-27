@@ -1,8 +1,0 @@
-{
-  "parent": "exile_core:block/ramp/piece_1",
-  "textures": {
-    "side": "minecraft:block/warped_planks",
-    "top": "minecraft:block/warped_planks",
-    "particle": "minecraft:block/warped_planks"
-  }
-}

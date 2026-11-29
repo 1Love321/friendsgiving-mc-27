@@ -5,6 +5,8 @@
   "flip_v": false,
   "emissive_ambient": false,
   "textures": {
-    "particle": "#side"
+    "side": "minecraft:block/oak_planks",
+    "top": "minecraft:block/oak_planks",
+    "particle": "minecraft:block/oak_planks"
   }
 }

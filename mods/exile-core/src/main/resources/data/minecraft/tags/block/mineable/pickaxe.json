@@ -10,8 +10,6 @@
     "exile_core:pick_head_mould",
     "exile_core:axe_head_mould",
     "exile_core:blade_mould",
-    "exile_core:ingot_mould",
-    "exile_core:cobblestone_ramp",
-    "exile_core:stone_brick_ramp"
+    "exile_core:ingot_mould"
   ]
 }

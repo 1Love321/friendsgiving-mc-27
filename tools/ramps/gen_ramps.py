@@ -1,17 +1,16 @@
 #!/usr/bin/env python3
-"""Write every ramp's assets and data from Exile Core's ramp table.
+"""Write the ramp's assets and data for Exile Core.
 
-The table is mods/exile-core/src/main/resources/exile_core/ramps.json; RampRegistry registers one <id>_ramp block per
-row from the same file. This writes:
+There is one ramp block, exile_core:ramp, made of any stairs (building/RampMaterial); its client model re-skins the
+wedge with the material's textures (building/client/RampModels). This writes:
 
-- the wedge meshes, one per ramp piece plus a full-height one for the item icon, as OBJ files with one material
-  library, and a parent model each (NeoForge's OBJ loader; true sloped faces, sides drawn with the block's own
-  texture, pixel-aligned with neighbours);
-- per ramp: a child model per piece (its side and top textures), the blockstate, the item model, the loot table (only
-  the top piece drops the ramp) and the recipe (one base block makes one ramp);
-- the ramps' entries in the mineable tags and en_us.json (other entries in those files are kept as they are).
-
-Old ramp models and meshes the table no longer plans are deleted.
+- the cell meshes: a straight wedge, a hip (outer corner) and a valley (inner corner) for each level, plus a
+  full-height wedge for the item icon, as OBJ files with one material library, and a model each (NeoForge's OBJ loader; true sloped faces, oak placeholder textures that the client
+  swaps for the material's, sides pixel-aligned with neighbours);
+- the blockstate, the item model, the loot table (any cell drops one ramp, keeping its material; the rest of the ramp or corner goes without
+  drops, building/RampBlock.onRemove) and the
+  ramp recipe (two matching stairs, building/RampRecipe);
+- the ramp's names in en_us.json, and removes the older per-material ramps' names, tags and files.
 
 Usage: python3 tools/ramps/gen_ramps.py [--check]   (--check fails if any file is stale, and writes nothing)
 """
@@ -23,61 +22,82 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[2]
 CORE = ROOT / "mods/exile-core/src/main/resources"
-TABLE = CORE / "exile_core/ramps.json"
+PLACEHOLDER = "minecraft:block/oak_planks"
+NAMES = {
+    "block.exile_core.ramp": "Ramp",
+    "block.exile_core.ramp.of": "%s Ramp",
+    "itemGroup.exile_core.ramps": "Ramps",
+}
 ASSETS = CORE / "assets/exile_core"
 DATA = CORE / "data/exile_core"
 NS = "exile_core"
 
 # Blocks of run for one block of rise. Must match RampBlock.LENGTH.
 LENGTH = 4
-# Model name -> (downhill height, uphill height) in blocks: piece_1 at the foot, piece_<LENGTH> against the step.
-PIECES = {f"piece_{p}": ((p - 1) / LENGTH, p / LENGTH) for p in range(1, LENGTH + 1)}
-ICON = ("icon", (0.0, 1.0))
-# Blockstate y rotation for each uphill direction; the meshes climb toward north.
+# Model name -> top corner heights (NW, NE, SE, SW) in blocks, for a cell whose high side is north. Straight
+# pieces climb north; a corner's other high side is west (the corner is "left": counter-clockwise of north). An outer
+# corner (hip) is high only at the north-west corner, an inner one (valley) everywhere but the south-east.
+CELLS: dict[str, tuple[float, float, float, float]] = {}
+for _p in range(1, LENGTH + 1):
+    _lo, _hi = (_p - 1) / LENGTH, _p / LENGTH
+    CELLS[f"piece_{_p}"] = (_hi, _hi, _lo, _lo)
+    CELLS[f"outer_{_p}"] = (_hi, _lo, _lo, _lo)
+    CELLS[f"inner_{_p}"] = (_hi, _hi, _lo, _hi)
+CELLS["icon"] = (1.0, 1.0, 0.0, 0.0)
+# Blockstate y rotation for each direction a model's north side is turned to.
 FACINGS = {"north": 0, "east": 90, "south": 180, "west": 270}
+CLOCKWISE = {"north": "east", "east": "south", "south": "west", "west": "north"}
+SHAPES = ("straight", "outer_left", "outer_right", "inner_left", "inner_right")
 
 
-def wedge_obj(h0: float, h1: float) -> str:
-    """A wedge one block wide and deep, climbing from h0 at the south edge to h1 at the north edge.
+def cell_obj(nw: float, ne: float, se: float, sw: float) -> str:
+    """A cell one block wide and deep: a flat bottom, and a top through the four corner heights (x east, z south).
 
-    Faces are counter-clockwise from outside. UVs keep the texture upright on the sides (v = 1 - y, so a high piece
-    shows the top half of the texture, lining up with the blocks beside it) and lay it along the slope on top.
+    The top is one quad if the corners are coplanar, else two triangles split from NW to SE. Faces are
+    counter-clockwise from outside; sides whose top corners are both on the ground are left out. UVs keep the texture
+    upright on the sides (v = 1 - y, so a high piece shows the top part of the texture, lining up with the blocks
+    beside it) and lay it flat on top (u = x, v = z).
     """
-    v = [
-        (0, 0, 0), (1, 0, 0), (1, 0, 1), (0, 0, 1),  # 1-4 bottom corners
-        (0, h1, 0), (1, h1, 0),                       # 5-6 top of the uphill (north) edge
-        (1, h0, 1), (0, h0, 1),                       # 7-8 top of the downhill (south) edge
-    ]
-    out = ["# Generated by tools/ramps/gen_ramps.py. Do not edit.", "mtllib ramp.mtl"]
-    out += [f"v {x:g} {y:g} {z:g}" for x, y, z in v]
+    verts: list[tuple[float, float, float]] = []
     uvs: list[tuple[float, float]] = []
     normals: list[tuple[float, float, float]] = []
-
-    def face(material: str, normal: tuple[float, float, float], corners: list[tuple[int, tuple[float, float]]]) -> list[str]:
-        normals.append(normal)
-        n = len(normals)
-        refs = []
-        for vi, uv in corners:
-            uvs.append(uv)
-            refs.append(f"{vi}/{len(uvs)}/{n}")
-        return [f"usemtl {material}", "f " + " ".join(refs)]
-
-    def side_uv(i: int, u: float) -> tuple[int, tuple[float, float]]:
-        return i, (u, 1 - v[i - 1][1])
-
-    rise, run = h1 - h0, 1.0
-    length = (rise * rise + run * run) ** 0.5
     faces: list[str] = []
-    faces += face("side", (0, -1, 0), [(1, (0, 0)), (2, (1, 0)), (3, (1, 1)), (4, (0, 1))])
-    faces += face("side", (0, 0, -1), [side_uv(1, 1), side_uv(5, 1), side_uv(6, 0), side_uv(2, 0)])
-    if h0 > 0:
-        faces += face("side", (0, 0, 1), [side_uv(4, 0), side_uv(3, 1), side_uv(7, 1), side_uv(8, 0)])
-    faces += face("top", (0, run / length, rise / length), [(5, (0, 0)), (8, (0, 1)), (7, (1, 1)), (6, (1, 0))])
-    west = [side_uv(1, 0), side_uv(4, 1)] + ([side_uv(8, 1)] if h0 > 0 else []) + [side_uv(5, 0)]
-    east = [side_uv(2, 1), side_uv(6, 1)] + ([side_uv(7, 0)] if h0 > 0 else []) + [side_uv(3, 0)]
-    faces += face("side", (-1, 0, 0), west)
-    faces += face("side", (1, 0, 0), east)
 
+    def face(material: str, points: list[tuple[float, float, float]], uv) -> None:
+        pts = [p for i, p in enumerate(points) if p != points[i - 1]]
+        if len(pts) < 3:
+            return
+        n = [0.0, 0.0, 0.0]   # Newell's normal
+        for i, (x, y, z) in enumerate(pts):
+            x2, y2, z2 = pts[(i + 1) % len(pts)]
+            n[0] += (y - y2) * (z + z2)
+            n[1] += (z - z2) * (x + x2)
+            n[2] += (x - x2) * (y + y2)
+        size = sum(c * c for c in n) ** 0.5
+        normals.append(tuple(c / size for c in n))
+        refs = []
+        for p in pts:
+            if p not in verts:
+                verts.append(p)
+            uvs.append(uv(*p))
+            refs.append(f"{verts.index(p) + 1}/{len(uvs)}/{len(normals)}")
+        faces.extend([f"usemtl {material}", "f " + " ".join(refs)])
+
+    NW, NE, SE, SW = (0, nw, 0), (1, ne, 0), (1, se, 1), (0, sw, 1)
+    face("side", [(0, 0, 0), (1, 0, 0), (1, 0, 1), (0, 0, 1)], lambda x, y, z: (x, z))
+    face("side", [(0, 0, 0), NW, NE, (1, 0, 0)], lambda x, y, z: (1 - x, 1 - y))
+    face("side", [(0, 0, 1), (1, 0, 1), SE, SW], lambda x, y, z: (x, 1 - y))
+    face("side", [(0, 0, 0), (0, 0, 1), SW, NW], lambda x, y, z: (z, 1 - y))
+    face("side", [(1, 0, 0), NE, SE, (1, 0, 1)], lambda x, y, z: (1 - z, 1 - y))
+    flat = lambda x, y, z: (x, z)
+    if abs(nw + se - ne - sw) < 1e-9:
+        face("top", [NW, SW, SE, NE], flat)
+    else:
+        face("top", [NW, SW, SE], flat)
+        face("top", [NW, SE, NE], flat)
+
+    out = ["# Generated by tools/ramps/gen_ramps.py. Do not edit.", "mtllib ramp.mtl"]
+    out += [f"v {x:g} {y:g} {z:g}" for x, y, z in verts]
     out += [f"vt {u:g} {w:g}" for u, w in uvs]
     out += [f"vn {x:.6g} {y:.6g} {z:.6g}" for x, y, z in normals]
     return "\n".join(out + faces) + "\n"
@@ -100,81 +120,71 @@ def dumps(obj: object) -> str:
 
 
 def planned() -> dict[Path, str]:
-    rows = json.loads(TABLE.read_text())["ramps"]
     files: dict[Path, str] = {}
     models = ASSETS / "models"
     files[models / "block/ramp/ramp.mtl"] = MTL
-    for shape, (h0, h1) in [*PIECES.items(), ICON]:
-        files[models / f"block/ramp/{shape}.obj"] = wedge_obj(h0, h1)
+    for shape, heights in CELLS.items():
+        files[models / f"block/ramp/{shape}.obj"] = cell_obj(*heights)
         files[models / f"block/ramp/{shape}.json"] = dumps({
             "parent": "minecraft:block/block",
             "loader": "neoforge:obj",
             "model": f"{NS}:models/block/ramp/{shape}.obj",
             "flip_v": False,
             "emissive_ambient": False,
-            "textures": {"particle": "#side"},
+            "textures": {"side": PLACEHOLDER, "top": PLACEHOLDER, "particle": PLACEHOLDER},
         })
-
-    for row in rows:
-        name = f"{row['id']}_ramp"
-        side = row["side"]
-        top = row.get("top", side)
-        for shape in [*PIECES, ICON[0]]:
-            files[models / f"block/{name}_{shape}.json"] = dumps({
-                "parent": f"{NS}:block/ramp/{shape}",
-                "textures": {"side": side, "top": top, "particle": side},
-            })
-        files[models / f"item/{name}.json"] = dumps({"parent": f"{NS}:block/{name}_{ICON[0]}"})
-        variants = {}
-        for facing, y in FACINGS.items():
-            for p in range(1, LENGTH + 1):
-                variant = {"model": f"{NS}:block/{name}_piece_{p}"}
-                if y:
-                    variant["y"] = y
-                variants[f"facing={facing},piece={p}"] = variant
-        files[ASSETS / f"blockstates/{name}.json"] = dumps({"variants": variants})
-        files[DATA / f"loot_table/blocks/{name}.json"] = dumps({
-            "type": "minecraft:block",
-            "pools": [{
-                "rolls": 1,
-                "entries": [{"type": "minecraft:item", "name": f"{NS}:{name}"}],
-                "conditions": [
-                    {"condition": "minecraft:block_state_property", "block": f"{NS}:{name}",
-                     "properties": {"piece": str(LENGTH)}},
-                    {"condition": "minecraft:survives_explosion"},
-                ],
+    files[models / "item/ramp.json"] = dumps({"parent": f"{NS}:block/ramp/icon"})
+    variants = {}
+    for facing in FACINGS:
+        for p in range(1, LENGTH + 1):
+            for shape in SHAPES:
+                # A right corner is the left one turned a quarter clockwise (RampShapes.high).
+                turned = CLOCKWISE[facing] if shape.endswith("right") else facing
+                model = "piece" if shape == "straight" else shape.split("_")[0]
+                variant = {"model": f"{NS}:block/ramp/{model}_{p}"}
+                if FACINGS[turned]:
+                    variant["y"] = FACINGS[turned]
+                variants[f"facing={facing},piece={p},shape={shape}"] = variant
+    files[ASSETS / "blockstates/ramp.json"] = dumps({"variants": variants})
+    files[DATA / "loot_table/blocks/ramp.json"] = dumps({
+        "type": "minecraft:block",
+        "pools": [{
+            "rolls": 1,
+            "entries": [{
+                "type": "minecraft:item",
+                "name": f"{NS}:ramp",
+                "functions": [{
+                    "function": "minecraft:copy_components",
+                    "source": "block_entity",
+                    "include": [f"{NS}:ramp_material"],
+                }],
             }],
-            "random_sequence": f"{NS}:blocks/{name}",
-        })
-        files[DATA / f"recipe/{name}.json"] = dumps({
-            "type": "minecraft:crafting_shapeless",
-            "category": "building",
-            "group": "exile_core:ramp",
-            "ingredients": [{"item": row["base"]}],
-            "result": {"id": f"{NS}:{name}", "count": 1},
-        })
+            "conditions": [{"condition": "minecraft:survives_explosion"}],
+        }],
+        "random_sequence": f"{NS}:blocks/ramp",
+    })
+    files[DATA / "recipe/ramp.json"] = dumps({"type": f"{NS}:ramp", "category": "building"})
 
+    # The older per-material ramps (<material>_ramp) are gone: drop them from the mineable tags.
     for tool in ("axe", "pickaxe", "shovel"):
         path = CORE / f"data/minecraft/tags/block/mineable/{tool}.json"
-        tag = json.loads(path.read_text()) if path.exists() else {"values": []}
-        mine = [f"{NS}:{r['id']}_ramp" for r in rows if r["tool"] == tool]
-        kept = [v for v in tag["values"] if not (isinstance(v, str) and v.startswith(f"{NS}:") and v.endswith("_ramp"))]
-        tag["values"] = kept + mine
+        tag = json.loads(path.read_text())
+        tag["values"] = [v for v in tag["values"] if not (isinstance(v, str) and v.startswith(f"{NS}:") and v.endswith("_ramp"))]
         files[path] = dumps(tag)
 
     lang_path = ASSETS / "lang/en_us.json"
     lang = json.loads(lang_path.read_text())
     lang = {k: v for k, v in lang.items() if not (k.startswith(f"block.{NS}.") and k.endswith("_ramp"))}
-    for row in rows:
-        lang[f"block.{NS}.{row['id']}_ramp"] = f"{row['name']} Ramp"
+    lang.update(NAMES)
     files[lang_path] = dumps(lang)
     return files
 
 
 def leftovers(plan: dict[Path, str]) -> list[Path]:
     """Ramp models and meshes on disk that the plan no longer writes."""
-    models = ASSETS / "models/block"
-    found = [*(models / "ramp").glob("*"), *models.glob("*_ramp_*.json")]
+    found = [*(ASSETS / "models/block/ramp").glob("*"), *(ASSETS / "models/block").glob("*_ramp_*.json"),
+             *(ASSETS / "models/item").glob("*_ramp.json"), *(ASSETS / "blockstates").glob("*_ramp.json"),
+             *(DATA / "loot_table/blocks").glob("*_ramp.json"), *(DATA / "recipe").glob("*_ramp.json")]
     return [p for p in found if p not in plan]
 
 
