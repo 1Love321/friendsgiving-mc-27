@@ -241,6 +241,8 @@ the pack ships as a packwiz export (`cd pack && packwiz modrinth export`). Serve
 
 ## Known issues and gotchas
 
+- A new block entity must implement `KeepsState` (listing any contents it spills in `spilledKeys`) or be `@KeepsState.Exempt`; `tools/pack-audit/keeps_state.py` fails otherwise.
+
 - Distant Horizons: the pack ships `config/DistantHorizons.toml` with `chunkGeneratorMode = PRE_EXISTING_ONLY`, 4 threads and a 0.5 run-time ratio. DH's defaults generate full Tectonic/Terralith terrain on the integrated server and singleplayer falls behind every ~20 s. DH also warns about G1; ZGC (`-XX:+UseZGC -XX:+ZGenerational`) is the recommended JVM flag, set in the launcher, since packwiz can't carry JVM args.
 - Progression: specific ledger rows must come after globs, because later rows win in both `build.py` and `check_holes.py`. Reindex jars on the Mac VM with `tools/progression/index_jars.py` in the foreground; device_bash background jobs die when the call ends. Data pack stand-ins: `c:dusts/resonium` uses amethyst, `c:gems/starglass` glass, `c:gems/shardglass` tinted glass, and tin comes from milling sand, all until #122.
 - The toolchain builds on Ian's Mac (#2 closed). The cloud cannot reach maven.neoforged.net, so compile through the Mac session. The template's versions come from the official MDK-1.21.1-ModDevGradle; Gradle wrapper is 9.2.1.
@@ -259,6 +261,8 @@ the pack ships as a packwiz export (`cd pack && packwiz modrinth export`). Serve
 - Add later decisions to the journal page "Friendsgiving 2027 design log" (the journal is sometimes unreachable from cloud sessions; then append to `docs/journal/`).
 
 ## Decisions
+
+- **Blocks keep their state (Ian, 2026-11-29).** Every block entity in our mods implements Exile Core's `keep/KeepsState`: breaking drops the block's item carrying its saved state (survival through the `exile_core:keep_state` global loot modifier, creative through the break event), contents still spill (`spilledKeys`), and placing restores it via vanilla block_entity_data. Worksites and fixtures are `@KeepsState.Exempt("reason")`. Audited by `python3 tools/pack-audit/keeps_state.py`; third-party blocks are #207.
 
 - 2026-11-29: Create Aeronautics, Sable and Create Cosmonautics are out of the manifest for now (Ian). Sable's physics step dominated the Server thread in the first-look client and made block break/place lag. Cleanup, titanium source and the vehicles route are #203. Feature order cycle in redwood_grove is #199.
 

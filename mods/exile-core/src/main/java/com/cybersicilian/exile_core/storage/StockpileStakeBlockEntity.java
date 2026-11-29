@@ -1,5 +1,6 @@
 package com.cybersicilian.exile_core.storage;
 
+import com.cybersicilian.exile_core.keep.KeepsState;
 import javax.annotation.Nullable;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.HolderLookup;
@@ -16,6 +17,7 @@ import net.minecraft.world.phys.AABB;
  * A stake's copy of its stockpile for the client: the partner stake and the height. The level's
  * {@link StockpileData} is the record; this only lets the outline be drawn without another packet.
  */
+@KeepsState.Exempt("Only a client mirror of the level's stockpile record (StockpileData); the stake itself holds nothing.")
 public final class StockpileStakeBlockEntity extends BlockEntity {
     @Nullable private BlockPos partner;
     private int height;

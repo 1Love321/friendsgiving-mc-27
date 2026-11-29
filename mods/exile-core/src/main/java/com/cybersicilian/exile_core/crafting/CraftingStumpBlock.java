@@ -8,6 +8,7 @@ import java.util.List;
 import net.minecraft.ChatFormatting;
 import net.minecraft.network.chat.Component;
 import net.minecraft.world.Containers;
+import com.cybersicilian.exile.rules.CraftGrid;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.TooltipFlag;
@@ -101,6 +102,12 @@ public final class CraftingStumpBlock extends BaseEntityBlock {
     @Override
     public void appendHoverText(ItemStack stack, Item.TooltipContext context, List<Component> lines, TooltipFlag flag) {
         super.appendHoverText(stack, context, lines, flag);
+        Long cells = stack.get(CraftingRegistry.CELLS.get());
+        if (cells != null) {
+            int owned = new CraftGrid(CraftingStumpBlockEntity.SIZE, cells).size();
+            int total = CraftingStumpBlockEntity.SIZE * CraftingStumpBlockEntity.SIZE;
+            lines.add(Component.translatable("block.exile_core.crafting_stump.cells", owned, total).withStyle(ChatFormatting.GOLD));
+        }
         lines.add(Component.translatable("block.exile_core.crafting_stump.tip").withStyle(ChatFormatting.GRAY));
     }
 }

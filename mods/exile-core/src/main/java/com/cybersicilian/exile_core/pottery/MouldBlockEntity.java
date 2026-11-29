@@ -1,5 +1,6 @@
 package com.cybersicilian.exile_core.pottery;
 
+import com.cybersicilian.exile_core.keep.KeepsState;
 import javax.annotation.Nullable;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.HolderLookup;
@@ -23,6 +24,7 @@ import net.minecraft.world.level.block.state.BlockState;
  * A clay mould on the ground: empty, full of cooling metal, or holding a cold casting. The casting (a Tinkers part,
  * or an ingot) is fixed when the metal goes in, so a reload can't change it. Freeing the casting breaks the mould.
  */
+@KeepsState.Exempt("A one-use mould; breaking it returns the empty mould or the cooled cast.")
 public class MouldBlockEntity extends BlockEntity {
     @Nullable private ResourceLocation fluid;
     private ItemStack cast = ItemStack.EMPTY;
