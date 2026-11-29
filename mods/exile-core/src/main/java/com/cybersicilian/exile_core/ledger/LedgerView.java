@@ -29,7 +29,7 @@ import net.minecraft.server.level.ServerPlayer;
  */
 public record LedgerView(Self character, List<SkillPage> skills, List<FeatLine> feats,
                          List<BackgroundLine> backgrounds, Meals meals, List<String> notes,
-                         List<TableLine> table, List<ChapterPage> leads, String pinned) {
+                         List<TableLine> table, List<ChapterPage> leads, String pinned, Home home) {
 
     /** One step of a lead as the page draws it: a sketch, a tally ({@code have} of {@code need}), a caption. */
     public record StepLine(String kind, String sketch, String match, String trigger, int have, int need, String text) {
@@ -73,6 +73,19 @@ public record LedgerView(Self character, List<SkillPage> skills, List<FeatLine> 
 
     public record Meals(double calories, int max, double[] nutrients, double density, double balance, double variety,
                         double meals, double home, double homeScore, double total, List<MealLine> recent) {}
+
+    /** One room of the home, as the Home spread draws it. plan: floor columns packed x << 16 | z from the house corner. */
+    public record HomeRoom(String type, String source, double score, int tier, List<String> problems, boolean bed,
+                           int[] plan) {}
+
+    /**
+     * The player's home. present is false before a bed is claimed; found is false when the claimed bed's room
+     * isn't enclosed. bed and frontDoors are packed like plan.
+     */
+    public record Home(boolean present, boolean found, int width, int depth, int bed, int[] frontDoors,
+                       List<HomeRoom> rooms, double score, double multiplier) {
+        static final Home NONE = new Home(false, false, 0, 0, -1, new int[0], List.of(), 0, 1);
+    }
 
     // ---- Server: build --------------------------------------------------------------------------------------
 
@@ -242,6 +255,7 @@ public record LedgerView(Self character, List<SkillPage> skills, List<FeatLine> 
         });
         t.put("table", table);
         writeLeads(player, t);
+        t.put("home", writeHome(player, data));
         return t;
     }
 
@@ -319,6 +333,38 @@ public record LedgerView(Self character, List<SkillPage> skills, List<FeatLine> 
 
     private static String opt(CompoundTag t, String key) { return t.contains(key) ? t.getString(key) : null; }
 
+    static CompoundTag writeHome(ServerPlayer player, PlayerData data) {
+        CompoundTag h = new CompoundTag();
+        com.cybersicilian.exile_core.house.HouseData.House house =
+                com.cybersicilian.exile_core.house.HouseData.get(player.server).of(player.getUUID());
+        h.putBoolean("present", house != null);
+        h.putDouble("score", data.homeScore());
+        h.putDouble("mult", data.homeMultiplier());
+        if (house == null) return h;
+        h.putBoolean("found", house.found());
+        int[] b = house.bounds;
+        if (b.length == 6) {
+            h.putInt("w", b[3] - b[0] + 1);
+            h.putInt("d", b[5] - b[2] + 1);
+            h.putInt("bed", ((house.bed.getX() - b[0]) << 16) | ((house.bed.getZ() - b[2]) & 0xffff));
+        }
+        h.putIntArray("front", house.frontDoors);
+        ListTag rooms = new ListTag();
+        for (com.cybersicilian.exile_core.house.HouseData.Room r : house.rooms) {
+            CompoundTag rt = new CompoundTag();
+            rt.putString("type", r.type());
+            rt.putString("source", r.source());
+            rt.putDouble("score", r.score());
+            rt.putInt("tier", com.cybersicilian.exile.rules.HomeScore.tier(r.score()));
+            rt.putString("problems", String.join(",", r.problems()));
+            rt.putBoolean("bed", r.bed());
+            rt.putIntArray("plan", r.plan());
+            rooms.add(rt);
+        }
+        h.put("rooms", rooms);
+        return h;
+    }
+
     // ---- Client: read ---------------------------------------------------------------------------------------
 
     public static LedgerView read(CompoundTag t) {
@@ -391,7 +437,25 @@ public record LedgerView(Self character, List<SkillPage> skills, List<FeatLine> 
         List<TableLine> table = new ArrayList<>();
         ListTag tl = t.getList("table", Tag.TAG_COMPOUND);
         for (int i = 0; i < tl.size(); i++) table.add(new TableLine(tl.getCompound(i).getString("effect"), tl.getCompound(i).getInt("min")));
-        return new LedgerView(ch, skills, feats, bgs, meals, notes, table, readLeads(t), opt(t, "pinned"));
+        return new LedgerView(ch, skills, feats, bgs, meals, notes, table, readLeads(t), opt(t, "pinned"),
+                readHome(t.getCompound("home")));
+    }
+
+    static Home readHome(CompoundTag h) {
+        if (!h.getBoolean("present")) {
+            return new Home(false, false, 0, 0, -1, new int[0], List.of(), h.getDouble("score"),
+                    h.contains("mult") ? h.getDouble("mult") : 1);
+        }
+        List<HomeRoom> rooms = new ArrayList<>();
+        ListTag rl = h.getList("rooms", Tag.TAG_COMPOUND);
+        for (int i = 0; i < rl.size(); i++) {
+            CompoundTag r = rl.getCompound(i);
+            String p = r.getString("problems");
+            rooms.add(new HomeRoom(r.getString("type"), r.getString("source"), r.getDouble("score"), r.getInt("tier"),
+                    p.isEmpty() ? List.of() : List.of(p.split(",")), r.getBoolean("bed"), r.getIntArray("plan")));
+        }
+        return new Home(true, h.getBoolean("found"), h.getInt("w"), h.getInt("d"), h.contains("bed") ? h.getInt("bed") : -1,
+                h.getIntArray("front"), rooms, h.getDouble("score"), h.getDouble("mult"));
     }
 
     public SkillPage skill(Skill s) {

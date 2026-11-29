@@ -4,7 +4,14 @@
   "act": 1,
   "level": 10,
   "habitat": [
-    "#c:is_jungle"
+    "#c:is_jungle",
+    "minecraft:bamboo_jungle",
+    "minecraft:jungle",
+    "minecraft:mangrove_swamp",
+    "minecraft:sparse_jungle",
+    "minecraft:swamp"
   ],
-  "drops": "naturalist:entities/capybara"
+  "drops": "naturalist:entities/capybara",
+  "lore": "exile_core.bestiary.naturalist.capybara.lore",
+  "behaviour": "exile_core.bestiary.naturalist.capybara.behaviour"
 }

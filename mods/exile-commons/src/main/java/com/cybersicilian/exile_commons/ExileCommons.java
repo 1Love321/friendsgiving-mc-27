@@ -37,6 +37,7 @@ public final class ExileCommons {
         modBus.addListener(CommonsRegistries::creativeTab);
         modBus.addListener(CommonsRegistries::capabilities);
         modBus.addListener(RoomViewNetwork::register);
+        com.cybersicilian.exile_commons.room.CommonsRoomTyper.install();   // Core names every room through Commons (#27)
         modBus.addListener(com.cybersicilian.exile_commons.town.PlaceNamer::onImc); // town names from the world's geography
         modBus.addListener((net.neoforged.neoforge.event.entity.EntityAttributeCreationEvent event) ->
                 event.put(CommonsRegistries.TOWNSPERSON.get(), TownspersonEntity.createAttributes().build()));
@@ -48,6 +49,9 @@ public final class ExileCommons {
         NeoForge.EVENT_BUS.addListener(VillagerConversion::onJoin);
         NeoForge.EVENT_BUS.addListener(VillagerConversion::onServerTick);
         NeoForge.EVENT_BUS.register(DailyTick.class);
+        com.cybersicilian.exile_commons.world.TrophyWard.init();
+        modBus.addListener((net.neoforged.neoforge.event.RegisterGameTestsEvent e) ->
+                e.register(com.cybersicilian.exile_commons.world.TrophyWardGameTest.class));
         NeoForge.EVENT_BUS.register(CoinDrops.class);
         NeoForge.EVENT_BUS.addListener(CommonsCommands::register);
         com.cybersicilian.exile_core.shop.ShopValues.register(new com.cybersicilian.exile_commons.economy.MarketBuyer()); // market goods sell at any merchant

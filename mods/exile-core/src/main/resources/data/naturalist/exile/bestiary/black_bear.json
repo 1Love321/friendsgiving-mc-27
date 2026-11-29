@@ -4,7 +4,11 @@
   "act": 1,
   "level": 10,
   "habitat": [
-    "#minecraft:is_forest"
+    "#minecraft:is_forest",
+    "#minecraft:is_taiga",
+    "minecraft:grove"
   ],
-  "drops": "naturalist:entities/black_bear"
+  "drops": "naturalist:entities/black_bear",
+  "lore": "exile_core.bestiary.naturalist.black_bear.lore",
+  "behaviour": "exile_core.bestiary.naturalist.black_bear.behaviour"
 }

@@ -4,7 +4,10 @@
   "act": 3,
   "level": 30,
   "habitat": [
-    "#c:is_ocean"
+    "#c:is_ocean",
+    "#minecraft:is_ocean"
   ],
-  "drops": "naturalist:entities/jellyfish"
+  "drops": "naturalist:entities/jellyfish",
+  "lore": "exile_core.bestiary.naturalist.jellyfish.lore",
+  "behaviour": "exile_core.bestiary.naturalist.jellyfish.behaviour"
 }

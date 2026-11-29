@@ -7,8 +7,12 @@ the Ledger (key J) and in tooltips. Remove text, don't restyle it.
 ## Never
 
 - `player.displayClientMessage(..., true)` (the action bar) in any Exile mod.
-- `sendSystemMessage` (chat) for game information. Commands are the exception. Remaining chat uses are #244.
+- `sendSystemMessage` (chat) for game information. Commands (and Exile Lens, a dev capture tool) are the exception.
 - Words or numbers on the HUD.
+- Vanilla's tutorial toasts: Exile Core sets the tutorial step to none on every start (`client/ExileClient.noTutorial`).
+- Title cards (`ClientboundSetTitleTextPacket`): the cryopod wake is its fade, hiss and frost, and a landmark rings a low bell; names go to the Ledger (#247, #348).
+- Action-bar text from any mod: Exile Core's client drops every overlay message (`mixin/ActionBarMixin`) and logs each distinct key once as `Dropped action-bar text: <key>` in `logs/latest.log`. Read that after a playthrough to find third-party messages that deserve a cue (#245).
+- The Oritech fork reports through `rearth.oritech.util.Cues`, which calls this kit by reflection when Exile Core is loaded.
 
 ## Use the cue kit (`exile_core/cue/Cue.java`)
 
@@ -25,6 +29,17 @@ the Ledger (key J) and in tooltips. Remove text, don't restyle it.
 | `Cue.of(tag)` | a ghost of "anything in this tag" | up to eight tag members, cycling |
 
 Refusals and glances go only to the acting player; successes are heard by all nearby.
+
+## Words that belong to the world (`exile_core/cue/Words.java`, also `Cue.say` / `Cue.read`)
+
+| Call | When | What the player sees |
+|---|---|---|
+| `Cue.say(speaker, line)` | someone speaks (townsfolk, captives, pilgrims, a relic read aloud) | a parchment bubble over the speaker's head for everyone within 16 blocks, a murmur; it follows them and fades |
+| `Cue.read(player, lines)` | the player reads a document (Town Ledger, reeve's board, census, a calling's list) | a parchment page opens (vanilla book view), laid out into pages |
+| `Words.letter(player, title, from, body)` | news from elsewhere (an outpost's upkeep) | a sealed letter in the pack, with a rustle |
+| `Cue.no(player, entity)` | a creature won't (turns away, refuses service) | the knock and dust at its head |
+
+Bubbles are dialogue only, never figures or instructions; lists and figures go on a page.
 
 ## Other homes for information
 

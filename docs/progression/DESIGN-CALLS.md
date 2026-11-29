@@ -277,8 +277,10 @@ the defaults applied, are in its notes:
    design's inventory steps. Default: four (Act 1, 4, 7, 9) with 9/18/27/36 slots and 1/2/4/6 upgrade slots, so the
    player's 18 plus the backpack hits the design's 27/36/45/54. Stack upgrades cut as numbers only.
 4. **One accessory pool.** Options: Curios' per-type slots from each mod (ring, necklace, spellbook...), or one generic
-   pool of 3 growing to 6 plus the back slot. Default applied: the generic pool and back slot are set; other mods' slot
-   types are untouched until gear, magic and Frontier retag their curios into `#curios:curio`.
+   pool of 3 growing to 6 plus the back slot. **Decided (Ian, 29 Nov 2026): the generic pool.** Every mod's accessory
+   goes in the pool with no retagging (Exile Core's `exile_core:pool` validator), the per-kind slots are taken off the
+   player by data (`tools/accessories/gen_slots.py`), packs and wings keep the back slot, Iron's spellbook keeps its
+   own, and armour slots take armour only. See docs/accessories.md.
 5. **ExtendedAE's bigger machines.** Options: cut them as stat tiers, or keep them as the Hardmode faster tier (the
    audit allows a second machine that runs the same recipe faster). Default: keep at Act 8, except the extended drive
    (density beats floor space) and the extended assembler (the Assembler Matrix is the one faster assembler).
@@ -352,3 +354,15 @@ have been loaded in a game yet.
 5. **Artillery from Act 3, not Act 1.** Cast iron is an Act 1 metal, but every cannon now needs a bronze mount or
    carriage, so artillery opens with base defense and pollution raids at Act 3. Option: Act 1 log and cast-iron
    cannons for early defense. Applied: Act 3.
+
+## depths
+
+1. **The Heart of the Deep is the Echo Heart.** Deeper and Darker adds the Heart of the Deep to the Warden's drops, and it
+   lights the Otherside portal. Options: (a) it *is* rung 6's core, renamed in the style pass; (b) a separate Echo Heart
+   core beside it. Recommend and applied: (a), so one item is both the core and the key.
+2. **Captain Cornelia is an Act 5 Overworld boss, not a rung.** Act 5's rung is "the Overworld bosses", so she sits
+   beside Frostmaw and the Dead King and is not on the Recurrence ladder. Option: give the oceans a rung of their own.
+   Applied: not a rung.
+3. **Aquamirae's names (licence).** The Obscuria Modding License forbids presenting the mod under another name. The
+   pack's rename rule therefore applies to in-game item and mob names in our resource pack only, and the mod list and
+   credits keep "Aquamirae". Applied: no rename yet; the style pass does it this way.

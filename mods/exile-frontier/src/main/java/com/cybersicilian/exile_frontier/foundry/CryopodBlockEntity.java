@@ -9,13 +9,9 @@ import net.minecraft.core.Direction;
 import net.minecraft.core.HolderLookup;
 import net.minecraft.core.particles.ParticleTypes;
 import net.minecraft.nbt.CompoundTag;
-import net.minecraft.network.chat.Component;
 import net.minecraft.network.protocol.Packet;
 import net.minecraft.network.protocol.game.ClientGamePacketListener;
 import net.minecraft.network.protocol.game.ClientboundBlockEntityDataPacket;
-import net.minecraft.network.protocol.game.ClientboundSetSubtitleTextPacket;
-import net.minecraft.network.protocol.game.ClientboundSetTitleTextPacket;
-import net.minecraft.network.protocol.game.ClientboundSetTitlesAnimationPacket;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.sounds.SoundSource;
@@ -86,11 +82,7 @@ public class CryopodBlockEntity extends BlockEntity {
         player.setDeltaMovement(0, 0, 0);
         player.addEffect(new MobEffectInstance(MobEffects.BLINDNESS, UNSEAL, 0, false, false));
         player.addEffect(new MobEffectInstance(MobEffects.MOVEMENT_SLOWDOWN, DONE + 40, 2, false, false));
-        player.connection.send(new ClientboundSetTitlesAnimationPacket(10, 70, 30));
-        player.connection.send(new ClientboundSetSubtitleTextPacket(Component.translatable(
-                "exile_frontier.cryo.subtitle." + Math.floorMod(iteration - 1, 4))));
-        player.connection.send(new ClientboundSetTitleTextPacket(
-                Component.translatable("exile_frontier.cryo.iteration", iteration)));
+        // No title card (#247): the dark, the hiss and the frost are the wake; the Iteration is on the panel.
         setChanged();
         level.sendBlockUpdated(worldPosition, getBlockState(), getBlockState(), 3);
     }

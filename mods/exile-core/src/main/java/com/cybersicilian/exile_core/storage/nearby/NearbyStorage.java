@@ -170,7 +170,7 @@ public final class NearbyStorage {
     }
 
     static void take(ServerPlayer p, Take t) {
-        int want = Math.max(1, Math.min(64, t.count()));
+        int want = Math.max(1, Math.min(com.cybersicilian.exile.rules.stack.StackSizes.MAX, t.count()));
         ItemStack got = ExileServices.stockpiles().takeNear(p.level(), p.blockPosition(), REACH,
                 s -> BuiltInRegistries.ITEM.getKey(s.getItem()).equals(t.item()), want, false);
         if (!got.isEmpty()) {

@@ -25,7 +25,7 @@ skeuomorphic tech ladder (Create first), all gear from Tinkers plus Apotheosis (
 magic rooted in tech, Eco-style meals and homes multiplying RuneScape-style skill XP, and a boss ladder (with the
 Warden, Wither and Ender Dragon as rungs, then four pillar dimensions) ending at an original final boss, the Hollow Star.
 
-The design source of truth is one Claude Doc, the design document: https://claude.ai/artifact/Ujt8iJHEGp1DKJyh1uttep. Its Design tab (formerly the design bible) holds order, numbers, rules and style; its What's in the pack tab (formerly the pack plan, https://claude.ai/artifact/7JJigxn1maUtEEhHH4Jtmo, now frozen) holds contents. Concept art: the Art Gallery, https://claude.ai/artifact/AeDEpHVCRMw4ndtsvEsoJ7.
+The design source of truth is one Claude Doc, the design document: https://claude.ai/artifact/JQE1ytuzYsVpaN5YUYSwCm (rebuilt 2026-11-29 in the new claude.ai account from the archive in `docs/handoff/design-doc/`; the old account's artifact is not carried over). Its Design tab (formerly the design bible) holds order, numbers, rules and style; its What's in the pack tab (formerly the pack plan, https://claude.ai/artifact/7JJigxn1maUtEEhHH4Jtmo, now frozen) holds contents. Concept art: the Art Gallery, https://claude.ai/artifact/AeDEpHVCRMw4ndtsvEsoJ7.
 Prior work and decisions also sit in Ian's Engineering Journal (Composite), journal project `friendsgiving-mc-27`.
 
 **Moving to another Claude account?** [`docs/HANDOFF-REBUILD.md`](docs/HANDOFF-REBUILD.md) (2026-11-29) has the setup steps, all links, every rule and decision, the thread states, paste-ready project instructions and memory, and a starter prompt per workstream. The design document's 9 tabs and the project memory are archived in [`docs/handoff/`](docs/handoff/), since claude.ai artifacts don't move between accounts.
@@ -58,6 +58,8 @@ Prior work and decisions also sit in Ian's Engineering Journal (Composite), jour
 ## Current state
 
 Crucible copper verification ([#288](https://github.com/cybersicilian/friendsgiving-mc-27/issues/288)): the pinned Neo Tinkers jar includes `tconstruct:molten_copper` in `#c:molten_copper` via its nested tag. `CrucibleGameTest` exercises melting two raw copper, pouring and opening a copper pick head with `-PwithTinkers`; two integration runs passed this test with Tinkers loaded; the overall suite failed two existing family-validation tests, plus an arrow-turret test on the rerun. A hands-on client check remains in #288.
+
+Knapping clarity (2026-11-29, #289): synced hard/soft item tags classify tooltips and the first-stone hint; completed knapped and cast parts queue pickup guidance without advancing pickup leads. The unused Verdigris chert placeholder was removed until an item exists. Tag memberships must stay aligned with stone rows when datapacks change them. Static data checks passed; build and in-game checks are pending.
 
 Weather, disasters and relief (2026-11-29, `main` via `claude/weather` and `claude/weather-relief`; #480, #510, #511): Weather, Storms & Tornadoes drives Core's `world/weather/Sky`; vanilla's per-block rain asks it (#481). Fire, flood and funnels hurt towns, post relief asks, and relief raises regard (#482, Legends `relief/`). Nothing seen in a client. Detail: [docs/weather.md](docs/weather.md).
 
@@ -373,6 +375,8 @@ More GameTest gotchas, from #9:
 
 <!-- composite:deltas · newest first; Composite rewrites this block on every merge (ej handoff merge / merge_handoff) -->
 - **2026-11-29 12:49 MST** · codex-mcp-client · `h-9b2092` — Verified pinned Neo Tinkers tags include molten copper and added an opt-in crucible-to-pick-head GameTest. **Next:** #288: exercise the interaction by hand in a Tinkers-loaded dev client; integration suite has unrelated family validation failures.
+
+- **2026-11-29 12:42 MST** · codex-mcp-client · `h-3167e9` — Fixed #289 with synchronized hard/soft stone tags, accurate first-stone hint and direct-acquisition head hints; removed unavailable Verdigris chert placeholder. **Next:** Verify compilation and test knapping and mould hints and tooltips on a dedicated server/client; #289 remains open until verified.
 <!-- /composite:deltas -->
 
 Earlier plain-text deltas: [docs/handoff/deltas-archive.md](docs/handoff/deltas-archive.md).

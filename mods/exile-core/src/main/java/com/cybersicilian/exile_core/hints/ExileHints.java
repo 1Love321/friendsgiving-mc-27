@@ -109,12 +109,22 @@ public final class ExileHints {
 
     /** Fires a trigger for an item: matches are item ids, globs or {@code #item_tags}. */
     public static void fire(ServerPlayer player, String trigger, ItemStack stack) {
+        fire(player, trigger, itemMatcher(stack),
+                trigger.equals("pickup") || trigger.equals("craft") ? Math.max(1, stack.getCount()) : 1);
+    }
+
+    /** Show pickup guidance for an item received directly, without recording a ground-pickup lead. */
+    public static void acquiredHint(ServerPlayer player, ItemStack stack) {
+        offerHints(player, "pickup", itemMatcher(stack));
+    }
+
+    private static Predicate<String> itemMatcher(ItemStack stack) {
         String id = BuiltInRegistries.ITEM.getKey(stack.getItem()).toString();
-        fire(player, trigger, m -> {
+        return m -> {
             if (!m.startsWith("#")) return HintBook.glob(m, id);
             ResourceLocation tag = ResourceLocation.tryParse(m.substring(1));
             return tag != null && stack.is(TagKey.create(Registries.ITEM, tag));
-        }, trigger.equals("pickup") || trigger.equals("craft") ? Math.max(1, stack.getCount()) : 1);
+        };
     }
 
     /** Fires a trigger for a block: matches are block ids, globs or {@code #block_tags}. */
@@ -138,6 +148,10 @@ public final class ExileHints {
      */
     public static void fire(ServerPlayer player, String trigger, Predicate<String> matches, int amount) {
         com.cybersicilian.exile_core.leads.ExileLeads.trigger(player, trigger, matches, amount);
+        offerHints(player, trigger, matches);
+    }
+
+    private static void offerHints(ServerPlayer player, String trigger, Predicate<String> matches) {
         if (!enabled() || player.isSpectator()) return;
         HintBook book = HintTable.INSTANCE.book();
         if (!book.listens(trigger)) return;

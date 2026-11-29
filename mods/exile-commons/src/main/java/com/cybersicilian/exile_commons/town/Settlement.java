@@ -1,5 +1,6 @@
 package com.cybersicilian.exile_commons.town;
 
+import com.cybersicilian.exile.rules.hunt.Ward;
 import com.cybersicilian.exile_commons.economy.Commodity;
 import com.cybersicilian.exile_commons.economy.CommodityRegistry;
 import com.cybersicilian.exile_commons.economy.Market;
@@ -45,6 +46,8 @@ public final class Settlement {
     public double community = 50;
     public Tier tier = Tier.HAMLET;
     public long day;
+    /** Hunt trophies mounted in town and the species they keep from spawning here (#299). */
+    public final Ward ward = new Ward();
 
     public Settlement(UUID id, String name, long treasury) {
         this.id = id;
