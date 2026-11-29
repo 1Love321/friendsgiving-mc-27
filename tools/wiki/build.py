@@ -1223,7 +1223,7 @@ def read_alchemy():
             p["a"] = min(acts)
         ings = list(dict.fromkeys(i for _, v in tiers for i in v.get("ingredients", [])))
         W.add_ib(p, "Kind", esc(pretty(kind)))
-        W.add_ib(p, "Brewed at", W.link("exile_core:alchemist_cauldron", "Alchemist Cauldron"))
+        W.add_ib(p, "Brewed at", W.link("exile_core:cauldron", "Cauldron"))
         if ings:
             W.add_ib(p, "Ingredients", ", ".join(W.link(f"ingredient:{i}", pretty(i)) for i in ings))
             for i in ings:

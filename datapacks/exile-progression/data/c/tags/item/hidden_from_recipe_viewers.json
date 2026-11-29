@@ -15966,6 +15966,10 @@
       "required": false
     },
     {
+      "id": "irons_spellbooks:alchemist_cauldron",
+      "required": false
+    },
+    {
       "id": "irons_spellbooks:amethyst_rapier",
       "required": false
     },
@@ -19551,6 +19555,10 @@
     },
     {
       "id": "minecraft:cat_spawn_egg",
+      "required": false
+    },
+    {
+      "id": "minecraft:cauldron",
       "required": false
     },
     {

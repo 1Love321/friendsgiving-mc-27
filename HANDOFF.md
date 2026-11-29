@@ -174,6 +174,7 @@ the pack ships as a packwiz export (`cd pack && packwiz modrinth export`). Serve
 
 - #51: the Ledger. First slice landed (Self, Feats, Settle/Make/Fight with perk constellations, Meals and home, Body); Housing, Library, Bestiary and the in-hand first-person form remain.
 - #217: purse and Resonance on the Ledger. #218: Ledger and nearby-storage sprites (art). #219: nearby storage playtest and reach growth.
+- [#216](https://github.com/cybersicilian/friendsgiving-mc-27/issues/216): scroll recycling has no home since Iron's alchemist cauldron is hidden.
 - [#26](https://github.com/cybersicilian/friendsgiving-mc-27/issues/26): counter and Ledger integration, physical stockpile/automation and live verification remain.
 - [#28](https://github.com/cybersicilian/friendsgiving-mc-27/issues/28): native verification and final assets/recipes remain.
 
@@ -270,6 +271,13 @@ the pack ships as a packwiz export (`cd pack && packwiz modrinth export`). Serve
 
 - **The Ledger is the skills menu (2026-11-29, thread "Build skills menu and Eco-style HUD").** One book, Exile Core `ledger/`: key J (rebindable; K is Iris's shader toggle) or the ribbon on the inventory opens it, drawn as a leather book over the live world (no dimming, no pause), ribbons and the scroll wheel turn spreads. Every choice made in it goes through `Ledger.Act` and the same `Progress` checks as `/exile perk|attribute|feat|background|legendary|flaw`. Pages are built server-side (`LedgerView.write`) and sent when the book opens. The HUD stays minimal and contextual: a gain ticker right of the hotbar (skill, level, +XP, the meals x home multiplier it was earned at), a short reminder when a pick becomes free, "No calories, no XP" when empty, and the body figure now only while hurt, treated or sick.
 - **Nearby storage (Ian, 2026-11-29).** A parchment sheet on the player inventory (`storage/nearby/`) lists stockpiles and items-only containers within 4 blocks via `ExileServices.stockpiles()`; click takes a stack, search outlines the holders in the world, "Stack to nearby" puts loose main-inventory items into storage that already holds them. Storage rules hold because everything goes through `StockpileService`.
+- **One cauldron family (Ian, 2026-11-29).** "Why is there both a cauldron and an alchemist's cauldron? ... just rework the existing cauldron." The pack has one cauldron, in two tiers on one block class and block entity (`alchemy/AlchemistCauldronBlock.Vessel`):
+  - `exile_core:clay_cauldron` (Act 0) is formed on the clay table and fired in the pit kiln. It sits over a lit campfire, holds water only, and reaches 6.5 of the water map's radius 10, which covers the eight basic draughts (`AlchemyMap.within`).
+  - `exile_core:cauldron`, the "Cauldron", is the iron tier. It was `alchemist_cauldron`, and a registry alias keeps old worlds working. It uses vanilla's recipe shape.
+  - The vanilla cauldron is merged into it. Its recipe is off and `cauldron_from_vanilla` converts the item. Vanilla cauldrons that get placed or used convert, keeping their water.
+  - Plain water keeps the vanilla uses: bottles, buckets, and washing dye off leather, banners and shulker boxes. Lava, powder snow, rain and drip fill are left out, because the pack has no infinite fluids.
+  - Iron's Spellbooks alchemist cauldron is hidden. Its scroll recycling is #216.
+
 - **Blocks keep their state (Ian, 2026-11-29).** Every block entity in our mods implements Exile Core's `keep/KeepsState`: breaking drops the block's item carrying its saved state (survival through the `exile_core:keep_state` global loot modifier, creative through the break event), contents still spill (`spilledKeys`), and placing restores it via vanilla block_entity_data. Worksites and fixtures are `@KeepsState.Exempt("reason")`. Audited by `python3 tools/pack-audit/keeps_state.py`; third-party blocks are #207.
 
 - Tough Handle merged into Tool Handle (Ian, 29 Nov 2026); heavy tools take 2 handles. One handle part in the pack: Tinkers' tools that took tough handles take tool handles in the same slots (cleaver, excavator, scythe: 2), every tough handle recipe and cast is off and it is hidden via the ledger (`mods/exile-tinkers/tools/gen_one_handle.py`, branch `claude/one-handle`). In-game check and whether single-handle heavy tools should take 2: #209.

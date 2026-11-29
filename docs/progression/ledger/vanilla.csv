@@ -391,11 +391,11 @@ minecraft,minecraft:smithing_table,Smithing Table,block,1,Iron and planks; trims
 minecraft,minecraft:grindstone,Grindstone,block,0,"Sticks, a slab and planks; pays no XP (orbs never spawn)",exile:workbench,smithing,1,keep,none,,
 minecraft,minecraft:stonecutter,Stonecutter,block,0,Iron and stone,exile:masonry_table,construction,1,hook,core-hook,exile:masonry_table (#20),The stonecutting recipes become the masonry table's
 minecraft,minecraft:composter,Composter,block,0,Slabs; compost feeds soil nitrogen (#21),exile:carpentry_bench,farming,1,keep,none,,
-minecraft,minecraft:cauldron,Cauldron,block,1,Iron; the alchemy bench's cauldron,exile:forge,alchemy,5,keep,none,,
-minecraft,minecraft:water_cauldron,Water Cauldron,block,1,technical block: a filled cauldron,,,,keep,none,,
-minecraft,minecraft:lava_cauldron,Lava Cauldron,block,1,technical block: a filled cauldron,,,,keep,none,,
-minecraft,minecraft:powder_snow_cauldron,Powder Snow Cauldron,block,1,technical block: a filled cauldron,,,,keep,none,,
-minecraft,minecraft:brewing_stand,Brewing Stand,block,-,Recipe already disabled in Exile Core's data,,,,cut,datapack,exile_core:alchemy_bench and the alchemist cauldron (flasks),mods/exile-core/.../data/minecraft/recipe/brewing_stand.json; not duplicated here
+minecraft,minecraft:cauldron,Cauldron,block,1,"Iron at the Forge, made as exile_core:cauldron (the pack's only cauldron)",exile:forge,alchemy,5,merge,datapack,exile_core:cauldron,"Vanilla recipe off (Exile Core data/minecraft/recipe/cauldron.json); cauldron_from_vanilla converts the item; placed or used ones become exile_core:cauldron, keeping their water"
+minecraft,minecraft:water_cauldron,Water Cauldron,block,1,technical block: a filled cauldron,,,,hide,core-hook,exile_core:cauldron,Becomes exile_core:cauldron when used (water kept; lava and snow dropped: no infinite fluids)
+minecraft,minecraft:lava_cauldron,Lava Cauldron,block,1,technical block: a filled cauldron,,,,hide,core-hook,exile_core:cauldron,Becomes exile_core:cauldron when used (water kept; lava and snow dropped: no infinite fluids)
+minecraft,minecraft:powder_snow_cauldron,Powder Snow Cauldron,block,1,technical block: a filled cauldron,,,,hide,core-hook,exile_core:cauldron,Becomes exile_core:cauldron when used (water kept; lava and snow dropped: no infinite fluids)
+minecraft,minecraft:brewing_stand,Brewing Stand,block,-,Recipe already disabled in Exile Core's data,,,,cut,datapack,exile_core:alchemy_bench and the cauldron (flasks),mods/exile-core/.../data/minecraft/recipe/brewing_stand.json; not duplicated here
 minecraft,minecraft:enchanting_table,Enchanting Table,block,6,"Obsidian, diamonds and a book (Act 6); its screen becomes the Apothic-Tinkers bridge",exile:arcana_bench,arcana,38,hook,core-hook,"Apothic Enchanting through Exile Tinkers' bridge, paid in Resonance (#6)",The gear family owns Apothic Enchanting and may move its act
 minecraft,minecraft:anvil,Anvil,block,1,"Iron blocks; XP costs become Resonance, repair is Tinkers repair",exile:forge,smithing,5,hook,core-hook,"Resonance costs through XpBridge; Tinkers repair (#6, #37)",
 minecraft,minecraft:chipped_anvil,Chipped Anvil,block,1,A worn anvil,exile:forge,smithing,5,keep,none,,

@@ -4,13 +4,10 @@
   "ingredients": [
     {
       "item": "minecraft:cauldron"
-    },
-    {
-      "item": "minecraft:glass_bottle"
     }
   ],
   "result": {
-    "id": "exile_core:alchemist_cauldron",
+    "id": "exile_core:cauldron",
     "count": 1
   }
 }
