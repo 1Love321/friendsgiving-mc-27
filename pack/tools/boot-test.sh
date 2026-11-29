@@ -36,6 +36,15 @@ PORT="${BOOT_PORT:-25599}"
 touch server.properties
 if grep -q '^server-port=' server.properties; then sed -i.bak "s/^server-port=.*/server-port=$PORT/" server.properties; rm -f server.properties.bak
 else echo "server-port=$PORT" >> server.properties; fi
+# Our data packs (datapacks/*/pack.mcmeta) go into the world the server loads, mirrored from the repo on every boot.
+# A copy left from an earlier run goes stale (#308: an old exile-progression without its mod_loaded conditions kept
+# Create Aeronautics' engine recipe after the mod was set aside, and Create's parser threw at datapack load).
+LEVEL="$(sed -n 's/^level-name=//p' server.properties)"; LEVEL="${LEVEL:-world}"
+mkdir -p "$LEVEL/datapacks"
+for dp in "$ROOT"/datapacks/*/pack.mcmeta; do
+  name="$(basename "$(dirname "$dp")")"
+  rsync -a --delete "$(dirname "$dp")/" "$LEVEL/datapacks/$name/" && echo "Data pack $name -> $LEVEL/datapacks"
+done
 rm -f boot.log
 mkfifo -m 600 console.fifo 2>/dev/null || true
 ( sleep 900; echo stop ) > console.fifo &
