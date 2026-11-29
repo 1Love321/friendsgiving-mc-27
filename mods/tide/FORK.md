@@ -52,6 +52,11 @@ Every pack change is marked `Friendsgiving fork (FORK.md, change N)` in the sour
 2. **Crates are catches.** Pulling up a loot crate posts NeoForge's `ItemFishedEvent` with the crate block as its one
    item, as a fish catch does, so skill mods train on it (Fishing XP for crates).
 
+3. **Other mods' fish data wins.** Tide merges files at one id by pack and ranks its own lowest, but it knew its pack
+   only as `tide` (Fabric); NeoForge names it `mod/tide`, so Tide's own file could beat another mod's.
+   `LayeredDataLoader` now ranks `mod/tide` lowest too, so Exile Frontier's per-biome copies of Tide's fish
+   (`data/tide/fishing/fish/`, #351) always replace Tide's.
+
 Configuration instead of code: `pack/config/tide/tide_server.json` turns off the fishing journal (`giveJournal=false`;
 a screen, against the no-menus rule; the Ledger gets a Fishing page instead, #350). Recipe cuts (journal, fishy notes,
 satchel, Starlight Bow, Dragonfin Boots, the fish-to-ore conversions) are in the progression data pack
@@ -63,6 +68,6 @@ treasure loot is overridden there too (`data/tide/loot_table/`, from `tools/fish
 - #349: the Tinkers rod casts Tide's hook; hooks, lines and bait become Tinkers rod parts; then Tide's rods and the
   angling table are cut and `overrideVanillaRod` goes off.
 - #350: the Ledger's Fishing page.
-- #351: Frontier's per-biome fish data and renames.
+- #351: Frontier's per-biome fish data is in (`tools/fishing/gen_frontier_fish.py`); the renames wait for Ian.
 - #352: Create: Integrated Farming's net as the trawler (river fish only).
 - #353: the rest of the Fishing skill on Tide (bait from mixers, size and release, bonuses, perk nodes).
