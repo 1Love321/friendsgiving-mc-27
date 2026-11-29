@@ -304,3 +304,4 @@ Requests (wave 3):
   - 18 come from the 10 entity-melting files: entity-type tags such as `#c:frogs` read as item tags, and the fluid id
     `create:potion` and potion id `tconstruct:_levitation` read as items.
   - The other 4 are the lines explained in Wave 3.
+- Integration (wave 3b): the entity-melting overrides that poured create:potion are removed, so Tinkers' originals (tag c:potion with Tinkers' potion data) are back. The override kept Tinkers' 'nbt' field on a Create fluid, which would have given empty or broken potions. Revisit when the potion merge is tested in game. Remove them from wave3b.py.
