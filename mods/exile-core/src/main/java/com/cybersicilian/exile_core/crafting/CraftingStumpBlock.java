@@ -4,7 +4,13 @@ import com.mojang.serialization.MapCodec;
 import javax.annotation.Nullable;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
+import java.util.List;
+import net.minecraft.ChatFormatting;
+import net.minecraft.network.chat.Component;
 import net.minecraft.world.Containers;
+import net.minecraft.world.item.Item;
+import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.item.TooltipFlag;
 import net.minecraft.world.item.context.BlockPlaceContext;
 import net.minecraft.world.level.BlockGetter;
 import net.minecraft.world.level.Level;
@@ -90,5 +96,11 @@ public final class CraftingStumpBlock extends BaseEntityBlock {
         float across = -HALF_GRID + (col + 0.5f) * CELL;
         float toward = -HALF_GRID + (row + 0.5f) * CELL;
         return new float[]{across * right.getStepX() + toward * front.getStepX(), across * right.getStepZ() + toward * front.getStepZ()};
+    }
+
+    @Override
+    public void appendHoverText(ItemStack stack, Item.TooltipContext context, List<Component> lines, TooltipFlag flag) {
+        super.appendHoverText(stack, context, lines, flag);
+        lines.add(Component.translatable("block.exile_core.crafting_stump.tip").withStyle(ChatFormatting.GRAY));
     }
 }
