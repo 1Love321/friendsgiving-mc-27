@@ -53,6 +53,18 @@ class RoomTest {
     }
 
     @Test
+    void decoratedBoundaryScoresOnceAndStillEncloses() {
+        Box box = room(List.of(BED));
+        Pos wall = new Pos(0, 2, 3);
+        box.furniture.put(wall, new FurnitureSpec("carving", "carving", 3, "any", 1));
+        RoomScan.Room room = RoomScan.scan(box, new Pos(1, 1, 3), 4096);
+        assertTrue(room.enclosed());
+        assertEquals(1, room.furniture().stream().filter(p -> p.pos().equals(wall)).count());
+        assertTrue(HomeScore.houseRoomScore(room, 0) > HomeScore.houseRoomScore(
+                RoomScan.scan(room(List.of(BED)), new Pos(1, 1, 3), 4096), 0));
+    }
+
+    @Test
     void roomOpenToTheSkyIsNotEnclosed() {
         Box box = new Box(4, 3, 4);
         box.openRoof = true;
