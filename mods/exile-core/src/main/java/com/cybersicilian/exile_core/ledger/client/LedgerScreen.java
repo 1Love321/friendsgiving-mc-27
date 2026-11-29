@@ -50,7 +50,8 @@ public final class LedgerScreen extends Screen {
 
     enum Spread {
         SELF(0xFF8A2A22), FEATS(0xFF5A3A7A), SETTLE(0xFF3E6A2A), MAKE(0xFF9A6A2A), FIGHT(0xFF6A2A3A),
-        MEALS(0xFFB07A2A), HOME(0xFF7A4A2A), BODY(0xFF2A4A6A), LEADS(0xFF3A5A52), NOTES(0xFF5A4A3A);
+        MEALS(0xFFB07A2A), HOME(0xFF7A4A2A), BODY(0xFF2A4A6A), LEADS(0xFF3A5A52), NOTES(0xFF5A4A3A),
+        FISHING(0xFF2A5A7A);
 
         final int cloth;
 
@@ -212,6 +213,7 @@ public final class LedgerScreen extends Screen {
             case BODY -> body(g);
             case LEADS -> leads(g);
             case NOTES -> notes(g);
+            case FISHING -> fishing(g);
         }
         footer(g);
         for (Hotspot h : hotspots) {
@@ -847,6 +849,46 @@ public final class LedgerScreen extends Screen {
             y = wrap(g, line, x, y, PAGE_W - 6, first ? INK : FADED) + 3;
             first = false;
         }
+    }
+
+    // ---- Fishing (#350): catches on the left, waters on the right; Tide's journal stays out of play -----------
+
+    private void fishing(GuiGraphics g) {
+        com.cybersicilian.exile_core.ledger.FishingPage page = com.cybersicilian.exile_core.ledger.FishingPage.latest;
+        int x = lp(), y = pageTop();
+        header(g, tr("fishing.caught", page.caught().size()), x, y);
+        y += 20;
+        if (page.caught().isEmpty()) wrap(g, tr("fishing.none"), x, y, PAGE_W - 6, FADED);
+        boolean right = false;
+        for (com.cybersicilian.exile_core.ledger.FishingPage.Caught c : page.caught()) {
+            if (y + 10 > pageBottom()) {
+                if (right) break;
+                right = true;
+                x = rp();
+                y = pageTop() + 4;
+            }
+            Component name = net.minecraft.core.registries.BuiltInRegistries.ITEM.get(net.minecraft.resources.ResourceLocation.parse(c.item())).getDescription();
+            Component water = tr("fishing.water." + c.water());
+            text(g, Component.literal("· ").append(name), x, y, INK);
+            List<Component> tip = new ArrayList<>(List.of(name, water.copy().withStyle(ChatFormatting.GRAY)));
+            if (!c.hours().isEmpty()) tip.add(tr("fishing.hours", c.hours()));
+            if (!c.weather().isEmpty()) tip.add(tr("fishing.weather", c.weather().replace(",", ", ")));
+            if (!c.moon().isEmpty()) tip.add(tr("fishing.moon", c.moon().replace(",", ", ")));
+            hot(x, y - 1, PAGE_W - 6, 10, null, tip);
+            y += 10;
+        }
+        if (right) return;
+        x = rp();
+        y = pageTop();
+        header(g, tr("fishing.waters"), x, y);
+        y += 20;
+        for (com.cybersicilian.exile_core.ledger.FishingPage.WaterLine w : page.waters()) {
+            text(g, tr("fishing.water." + w.water()), x, y, w.open() ? INK : FADED);
+            right(g, w.open() ? tr("fishing.open").getString() : w.perk().isEmpty() ? tr("fishing.at", w.level()).getString()
+                    : tr("fishing.at_node", w.level()).getString(), x + PAGE_W - 6, y, w.open() ? RESONANT : FADED);
+            y += 11;
+        }
+        if (page.reader()) wrap(g, tr("fishing.reader"), x, y + 6, PAGE_W - 6, FADED);
     }
 
     private void factor(GuiGraphics g, int x, int y, String key, double v, boolean isMult) {
