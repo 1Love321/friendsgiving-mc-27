@@ -105,6 +105,8 @@ The design document is also bound as the Artificer's Compendium (`tools/encyclop
 
 ## Triage
 
+- Human (Ian): #219 small — play the Ledger (K, or the red ribbon on the inventory), the HUD gain ticker and the nearby-storage sheet once; done when each works or has a fix issue.
+- Agents: #217 small — purse and Resonance on the Ledger's Self page, once #206 merges and a Resonance pool exists.
 - Agents: #209 small — check the one-handle merge in a dev client (slots, EMI, smeltery); Ian decides whether broad axe, sledge hammer, warhammer and spear take 2 handles.
 - Agents: #164 medium — playtest Act 0 by hand in a dev world (runtime mixins, the full loose-stone-to-copper-pick path, sounds); done when each check passes or has a fix issue.
 - Agents: #165 medium — ledger rows and station data for the ~80 new Act 0 ids, drop part builder references in Core's gear data, the station-coverage test.
@@ -170,6 +172,8 @@ the pack ships as a packwiz export (`cd pack && packwiz modrinth export`). Serve
 
 ## Open work
 
+- #51: the Ledger. First slice landed (Self, Feats, Settle/Make/Fight with perk constellations, Meals and home, Body); Housing, Library, Bestiary and the in-hand first-person form remain.
+- #217: purse and Resonance on the Ledger. #218: Ledger and nearby-storage sprites (art). #219: nearby storage playtest and reach growth.
 - [#26](https://github.com/cybersicilian/friendsgiving-mc-27/issues/26): counter and Ledger integration, physical stockpile/automation and live verification remain.
 - [#28](https://github.com/cybersicilian/friendsgiving-mc-27/issues/28): native verification and final assets/recipes remain.
 
@@ -264,6 +268,8 @@ the pack ships as a packwiz export (`cd pack && packwiz modrinth export`). Serve
 
 ## Decisions
 
+- **The Ledger is the skills menu (2026-11-29, thread "Build skills menu and Eco-style HUD").** One book, Exile Core `ledger/`: key K (rebindable) or the ribbon on the inventory opens it, drawn as a leather book over the live world (no dimming, no pause), ribbons and the scroll wheel turn spreads. Every choice made in it goes through `Ledger.Act` and the same `Progress` checks as `/exile perk|attribute|feat|background|legendary|flaw`. Pages are built server-side (`LedgerView.write`) and sent when the book opens. The HUD stays minimal and contextual: a gain ticker right of the hotbar (skill, level, +XP, the meals x home multiplier it was earned at), a short reminder when a pick becomes free, "No calories, no XP" when empty, and the body figure now only while hurt, treated or sick.
+- **Nearby storage (Ian, 2026-11-29).** A parchment sheet on the player inventory (`storage/nearby/`) lists stockpiles and items-only containers within 4 blocks via `ExileServices.stockpiles()`; click takes a stack, search outlines the holders in the world, "Stack to nearby" puts loose main-inventory items into storage that already holds them. Storage rules hold because everything goes through `StockpileService`.
 - **Blocks keep their state (Ian, 2026-11-29).** Every block entity in our mods implements Exile Core's `keep/KeepsState`: breaking drops the block's item carrying its saved state (survival through the `exile_core:keep_state` global loot modifier, creative through the break event), contents still spill (`spilledKeys`), and placing restores it via vanilla block_entity_data. Worksites and fixtures are `@KeepsState.Exempt("reason")`. Audited by `python3 tools/pack-audit/keeps_state.py`; third-party blocks are #207.
 
 - Tough Handle merged into Tool Handle (Ian, 29 Nov 2026); heavy tools take 2 handles. One handle part in the pack: Tinkers' tools that took tough handles take tool handles in the same slots (cleaver, excavator, scythe: 2), every tough handle recipe and cast is off and it is hidden via the ledger (`mods/exile-tinkers/tools/gen_one_handle.py`, branch `claude/one-handle`). In-game check and whether single-handle heavy tools should take 2: #209.
