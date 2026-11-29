@@ -39,7 +39,7 @@ public final class ExileCompat {
         if (mods.isLoaded(APOTHEOSIS)) ApotheosisCompat.init(game);
         if (mods.isLoaded(TINKERS)) TinkersCompat.init(game);
         if (mods.isLoaded(CURIOS)) CuriosAccessories.init();
-        if (mods.isLoaded(SOPHISTICATED_BACKPACKS)) SophisticatedPacks.init();
+        if (mods.isLoaded(SOPHISTICATED_BACKPACKS)) SophisticatedPacks.init(modBus);
         ExileCore.LOGGER.info("Exile Core compat: machine namespaces {}", MachineBuilding.watched());
     }
 }

@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Recolour vanilla's and Curios' container screens and slot icons into the UI kit (design bible, The UI kit: "dark
+"""Recolour vanilla's, Curios' and Sophisticated's container screens and slot icons into the UI kit (design bible, The UI kit: "dark
 parchment with brass trim and rivets; the same slot, button, tab and scrollbar art everywhere").
 
 Vanilla and Curios draw their panels in pure greys, so one ramp maps any grey to the kit: the panel becomes aged
@@ -12,7 +12,7 @@ plate are one material; the parchment grain is the same function as storage/clie
 Also writes Exile Core's own inventory in the same style: the six-row panel with the accessory column's pieces, and
 the blocked-slot sprite (ui/client/BlockedSlot.java).
 
-Usage: python3 tools/gui/kit_textures.py [client.jar [curios.jar]]
+Usage: python3 tools/gui/kit_textures.py [client.jar [curios.jar [sophisticatedcore.jar]]]
 (defaults: the jars NeoForge's Gradle cache keeps). Writes under mods/exile-core/src/main/resources/assets/, which
 overrides the originals (a mod's resources sit above vanilla's and the other mods'). Re-run after an update.
 """
@@ -28,6 +28,7 @@ OUT = ROOT / "mods/exile-core/src/main/resources"
 CACHE = Path.home() / ".gradle/caches"
 CLIENT_JAR = CACHE / "neoformruntime/artifacts/minecraft_1.21.1_client.jar"
 CURIOS_GLOB = "modules-2/files-2.1/maven.modrinth/vvuO3ImH/8lywiRts/*/*.jar"   # Curios 9.6.1, the pack's pin
+SOPHISTICATED_GLOB = "modules-2/files-2.1/maven.modrinth/nmoqTijg/h272jVeM/*/*.jar"   # Sophisticated Core 1.5.43
 
 # Bezel.java
 OUTLINE, BRASS, BRASS_DARK, BRASS_HI = 0x1E120A, 0xB8913E, 0x7A5A22, 0xE8CC80
@@ -58,6 +59,13 @@ CURIOS = [
     ("assets/curios/textures/gui/curios/inventory.png", "panel"),
     ("assets/curios/textures/gui/curios/", "sprite"),
     ("assets/curios/textures/slot/", "icon"),
+]
+# Sophisticated's storage screens (a worn backpack hosts the inventory): the panel, its slot wells, and its controls
+# atlas (upgrade column, tabs, buttons), whose coloured icons the ramp leaves alone.
+SOPHISTICATED = [
+    ("assets/sophisticatedcore/textures/gui/storage_background_", "panel"),
+    ("assets/sophisticatedcore/textures/gui/slots_background.png", "sprite"),
+    ("assets/sophisticatedcore/textures/gui/gui_controls.png", "sprite"),
 ]
 # Atlases whose panels touch their buttons: only these rectangles (x0, y0, x1, y1) get the brass band.
 PANEL_RECTS = {"assets/curios/textures/gui/curios/inventory.png": [(0, 0, 32, 256), (92, 0, 124, 256)]}
@@ -292,15 +300,17 @@ def inventory(client):
     return 2
 
 
-def main(client=CLIENT_JAR, curios=None):
+def main(client=CLIENT_JAR, curios=None, sophisticated=None):
     curios = curios or next(iter(sorted(CACHE.glob(CURIOS_GLOB))), None)
+    sophisticated = sophisticated or next(iter(sorted(CACHE.glob(SOPHISTICATED_GLOB))), None)
     count = recolour(client, VANILLA) + inventory(client)
-    if curios:
-        count += recolour(curios, CURIOS)
-    else:
-        print("Curios jar not found (run a Gradle build first); its screen and icons were skipped")
+    for jar, rules, name in ((curios, CURIOS, "Curios"), (sophisticated, SOPHISTICATED, "Sophisticated Core")):
+        if jar:
+            count += recolour(jar, rules)
+        else:
+            print(f"{name} jar not found (run a Gradle build first); its screens were skipped")
     print(f"wrote {count} textures under {OUT.relative_to(ROOT)}/assets")
 
 
 if __name__ == "__main__":
-    main(*[Path(a) for a in sys.argv[1:3]])
+    main(*[Path(a) for a in sys.argv[1:4]])

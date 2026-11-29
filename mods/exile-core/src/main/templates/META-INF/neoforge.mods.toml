@@ -36,3 +36,6 @@ ${mod_name}, made in Modlab.
 
 [[mixins]]
     config="exile_core.mixins.json"
+
+[[mixins]]
+    config="exile_core.compat.mixins.json"

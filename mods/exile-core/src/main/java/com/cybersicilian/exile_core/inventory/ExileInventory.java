@@ -34,7 +34,20 @@ public final class ExileInventory {
         public Type<? extends CustomPacketPayload> type() { return TYPE; }
     }
 
+    /** A worn pack that hosts the inventory in its own menu: opens it and says true, or says false. */
+    @FunctionalInterface
+    public interface PackHost {
+        boolean open(ServerPlayer player, List<AccessorySlots.Place> column);
+    }
+
+    private static PackHost host = (player, column) -> false;
+
     private ExileInventory() {}
+
+    /** Set by the backpack mod's adapter. */
+    public static void host(PackHost packHost) {
+        host = packHost;
+    }
 
     public static void init(IEventBus modBus) {
         MENUS.register(modBus);
@@ -48,6 +61,7 @@ public final class ExileInventory {
     public static void open(ServerPlayer player) {
         if (player.isCreative() || player.isSpectator()) return;
         List<AccessorySlots.Place> column = AccessorySlots.column(player);
+        if (host.open(player, column)) return;
         player.openMenu(new SimpleMenuProvider((id, inv, p) -> new ExileInventoryMenu(id, inv, column),
                 Component.translatable("container.crafting")), buf -> AccessorySlots.Place.LIST.encode(buf, column));
     }

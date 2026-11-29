@@ -27,7 +27,8 @@
     "storage.BarrelItemsOnlyMixin",
     "storage.ShulkerBoxItemsOnlyMixin",
     "CraftingMenuStationMixin",
-    "MerchantPurseMixin"
+    "MerchantPurseMixin",
+    "SlotPositionAccess"
   ],
   "client": [
     "elytra.LocalPlayerBackFlightMixin",
