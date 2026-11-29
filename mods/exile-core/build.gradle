@@ -84,6 +84,12 @@ dependencies {
     // A soft dependency: only body/compat names its classes, behind ModList.isLoaded("firstaid").
     compileOnly 'maven.modrinth:yNbhkSj2:WLe7DUE0'
     localRuntime 'maven.modrinth:yNbhkSj2:WLe7DUE0'
+    // Ender IO 8.2.14-beta (project 49ZofO4f, version dwJgjnxp; Unlicense): the energy conduits, as four wire colours.
+    // Soft: only compat/enderio names its classes, behind ModList.isLoaded("enderio"). Same version as pack/mods/enderio.pw.toml.
+    compileOnly 'maven.modrinth:49ZofO4f:dwJgjnxp'
+    // In the dev run only with -PwithEnderIO (runs EnergyWireGameTest): without the pack's data pack, all of Ender IO's
+    // machines and recipes are live there and skew the congruency audit the other GameTests check.
+    if (project.hasProperty('withEnderIO')) localRuntime 'maven.modrinth:49ZofO4f:dwJgjnxp'
 }
 
 var generateModMetadata = tasks.register('generateModMetadata', ProcessResources) {

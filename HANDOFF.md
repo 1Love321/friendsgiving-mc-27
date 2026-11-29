@@ -1,6 +1,6 @@
 # Handoff
 
-**Last updated:** 2026-11-29 07:59 MST, by local-agent-mode-eng-journal: Contextual keybinds. Earlier hand-offs are under Deltas and in `ej handoff log`.
+**Last updated:** 2026-11-29 09:27 MST, by local-agent-mode-eng-journal: Energy wires (uncommitted on main): Ender IO 8.2.14-beta pinned as the pack's energy conduit. Earlier hand-offs are under Deltas and in `ej handoff log`.
 
 ## Handoff policy
 
@@ -55,6 +55,8 @@ Prior work and decisions also sit in Ian's Engineering Journal (Composite), jour
 - Ian's local checkout: `~/Documents/Projects/friendsgiving-mc-27`. Modlab workspace: `~/Documents/Projects/modlab`.
 
 ## Current state
+
+Energy wires (2026-11-29, `main`, uncommitted at writing; [#406](https://github.com/cybersicilian/friendsgiving-mc-27/issues/406)): Ender IO 8.2.14-beta is the pack's energy conduit. Red, blue, green and yellow energy wires are four Exile Core conduit types (`compat/enderio/`, loaded only with Ender IO), so all four share one block and never join; 10,000 FE/t (20 MW) each, Act 3, Engineering 15. Facades take a block's look at the bench (`exile_core:paint_facade`); Create's wrench configures wires and reveals them behind facades. The rest of Ender IO is cut by the new `wiring` ledger family (`tools/progression/generators/wiring/wiring_gen.py`: 1,240 recipes, 36 Oritech compat recipes, loot modifiers, charm slots). Items, fluids and gases stay on Create; signal wiring stays #22. `WiringRulesTest` and `EnergyWireGameTest` (`-PwithEnderIO`) pass, and a clone of the boot server reached Done with no Ender IO, Exile Core or Oritech parse errors. Nothing seen in a client. Detail: [docs/wiring-conduits.md](docs/wiring-conduits.md). Follow-ups: #407 (Oritech's energy pipe overlaps), #408.
 
 Pack animals (2026-11-29, `main`, uncommitted at writing): a tamed donkey, mule or llama wearing chests within reach is nearby storage. Exile Core's `storage/PackAnimals` adds its chest slots (never the saddle slot) to `StockpileService`'s containers, the stump's `RecipeRack.sources` and the nearby panel's search, so the panel, Take, stack to nearby and craft-from-nearby all read it. Packs are not items-only: they carry blocks, which makes them the Act 0 way to haul stone and logs. `PackAnimalGameTest` passes (read, take, put back, untamed ignored); the Core run's one failure, `everyvarianthasitsmembersandtags`, is the existing redwood gap (Wilderness isn't in Core's dev run). Not yet seen in a client (comment on #219). Ian said yes to all four mount rows in #319. The plain saddle is craftable by anyone (`exile_core/recipe/saddle.json`: 3 leather, 2 cordage, a copper nugget; it loads, but nobody has crafted one in a client yet); the three mods are #335, #337 and #338.
 
@@ -115,6 +117,7 @@ Exile Frontier (2026-11-29; detail in [docs/handoff/frontier.md](docs/handoff/fr
 
 ## Triage
 
+- Agents: #406 small (client): energy wire checks; done when each passes.
 - Agents: [#234](https://github.com/cybersicilian/friendsgiving-mc-27/issues/234) small (needs the client slot free): launch the pack client once, run `keybinds.py --report <instance>/logs/exile-keys.tsv`, fix any CLASH, and try the checks on #234 (R with and without a chisel, falling, a Create seat); done when the report shows no pair outside the shared keys and each check passes.
 - Agents: #297 medium — check the new Foundry, forge and redwood art in a client beside vanilla (and Chipped bench conversion), then draw the remaining blocks (Act 0, coin piles, #250) with `tools/textures/designs.py`; done when every block texture is a design and passes in game.
 - Agents: #228 medium — compile and playtest roped stockpiles (posts, rope cost, piles of 8, live height, slate/floor, the view, old stakes converting); done when it passes or each gap has an issue.
@@ -168,6 +171,9 @@ the pack ships as a packwiz export (`cd pack && packwiz modrinth export`). Serve
 
 ## Open work
 
+- [#406](https://github.com/cybersicilian/friendsgiving-mc-27/issues/406): energy wires (Ender IO, four colours): client check.
+- [#407](https://github.com/cybersicilian/friendsgiving-mc-27/issues/407): cut Oritech's energy pipe now that the wires carry FE; the superconductor.
+- [#408](https://github.com/cybersicilian/friendsgiving-mc-27/issues/408): energy wire follow-ups: design document, EMI hiding of cut conduit kinds, Ender IO's built-in packs, the worn reveal.
 - [#366](https://github.com/cybersicilian/friendsgiving-mc-27/issues/366): swinging doors and the subtle-animation mods: check in the pack client (Sodium, Iris, two players), tune the swing, fps budget.
 - [#228](https://github.com/cybersicilian/friendsgiving-mc-27/issues/228): roped stockpiles. Compile, playtest, the listed gaps and the art requests.
 - [#226](https://github.com/cybersicilian/friendsgiving-mc-27/issues/226): ghost icons for third-party slots.
@@ -296,12 +302,14 @@ A temporary Java 25 runtime at `/private/tmp/friendsgiving-jdk25/Contents/Home` 
 
 - 2026-11-29 (starting kit): the Survivalist's Guide is a vanilla written book, not a Patchouli book (Patchouli stays hidden under the no-menus rule, #38) and not a Ledger page (Ian asked for an item in the inventory). Its pages are translation keys, so text fixes reach books already handed out. Server configs live in `pack/config/`, never `pack/defaultconfigs/`.
 - 2026-11-29 (keys, Ian: "keybinds need to be parsed out and used contextually and smartly"): context before relocation. A shared key is fine when a situation decides who gets it (holding a tool, riding, falling, a screen); only two always-live bindings on one key get a new default. Specific beats general: riding beats holding, one named item beats a mod's tool family, a rule beats no rule. Rules never take walking, chat, inventory or the hotbar. The rules are client resources read by Exile Core, not a separate mod, so they ship with the pack and stay rebindable in Controls.
+- 2026-11-29 (wiring, Ian: "EnderIO should be used specifically for energy conduit" and "support the 4 different wire colors ... per tile"): Ender IO carries energy only. Each colour is its own conduit type, because a bundle holds one conduit per type. Items, fluids and gases go through Create; signal wiring stays Exile Core's (#22). One wire speed, not Ender IO's three tiers (rule 2). Create's wrench, not the Yeta wrench. A bench recipe paints facades in place of the Painting Machine. Core's dev run loads Ender IO only with `-PwithEnderIO`, because without the pack's data pack its machines skew the congruency audit.
 - Earlier and settled decisions: [docs/decisions.md](docs/decisions.md).
 
 ## Deltas
 
 <!-- composite:deltas · newest first; Composite rewrites this block on every merge (ej handoff merge / merge_handoff) -->
 - _Older hand-offs, a line each; `ej handoff log` has them whole:_
+- **2026-11-29 09:27 MST** · local-agent-mode-eng-journal · `h-670c86` — Energy wires (uncommitted on main): Ender IO 8.2.14-beta pinned as the pack's energy conduit. **Next:** #406: client check (four colours in one block, power on one colour only, Create wrench, painted facade, textures, tooltip, EMI). **Issues:** opened #406, #407, #408.
 - **2026-11-29 07:59 MST** · local-agent-mode-eng-journal · `h-c13e1f` — Contextual keybinds. **Next:** #234: launch the pack client once, run keybinds.py --report on logs/exile-keys.tsv, fix any CLASH, and run the seven checks on the #234 comment.
 - **2026-11-29 07:58 MST** · local-agent-mode-eng-journal · `h-180fd7` — Mystical Agriculture 8.0.29 + Cucumber in from Act 7 (PR #377): star grit from a Nether Star is the only way in; five grist grades each with a verb (Acts 7-8, Farming 46-60); 656 recipes cut, 13 rewritten; 391 ledger rows by a rerunnable generator; Farming XP… **Next:** #361 client check of names, item text, GUI contrast and MA's code-tinted grist; #360 move bolted and pure grist to Acts 9-10 when those materials exist. **Issues:** opened #360, #361; closed #332.
 - **2026-11-29 07:54 MST** · local-agent-mode-eng-journal · `h-f5796e` — Eco-style ramps in Exile Core building/ on branch claude/eco-ramps (089dc4ee, not pushed): 14 <material>_ramp blocks, OBJ wedge over a 1/16-riser collision staircase, self-picking slopes (steep, gentle pair, half ramp on a slab, sneak for steep), one table ra… **Next:** Ride a horse and (after #335) an AstikorCarts cart up a steep ramp and a gentle pair in a client; check item icons (#375). **Issues:** opened #375.

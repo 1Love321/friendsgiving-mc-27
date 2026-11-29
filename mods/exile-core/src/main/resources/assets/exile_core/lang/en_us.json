@@ -819,5 +819,11 @@
   "block.exile_core.toilet": "Clay Toilet",
   "item.exile_core.unfired_toilet": "Unfired Toilet",
   "exile_core.continence.relieved_toilet": "That's better.",
-  "exile_core.continence.toilet_overflow": "That's better, but the toilet is full. Sneak-use it to scoop it out."
+  "exile_core.continence.toilet_overflow": "That's better, but the toilet is full. Sneak-use it to scoop it out.",
+  "conduit.exile_core.red_wire": "Red Energy Wire",
+  "conduit.exile_core.blue_wire": "Blue Energy Wire",
+  "conduit.exile_core.green_wire": "Green Energy Wire",
+  "conduit.exile_core.yellow_wire": "Yellow Energy Wire",
+  "tooltip.exile_core.energy_wire.rate": "Carries up to %s",
+  "tooltip.exile_core.energy_wire.colour": "Joins only wires of its own colour; four colours share a block"
 }

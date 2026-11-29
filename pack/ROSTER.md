@@ -70,6 +70,7 @@ Dependencies pulled in automatically are listed under the mod that needs them. P
 |---|---|---|---|---|
 | Oritech | `oritech` | 1.2.14 | CC-BY-4.0 | Upstream 1.2.15 for compat; our fork in mods/oritech replaces it (#8) |
 | Creating Space | `creating-space` | 1.7.23 | MIT | Overlaps CelesTech; a route into the one space spine |
+| Ender IO | `enderio` | 8.2.14-beta | Unlicense | Energy conduits only: Exile Core's four wire colours share a tile (docs/wiring-conduits.md, #22). Everything else is cut by the ledger (`wiring` family) |
 
 ## Create
 

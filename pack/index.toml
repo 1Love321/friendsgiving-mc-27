@@ -721,6 +721,11 @@ hash = "67bb77eae0b644960be3b1074178ceb5d54facbb42f326981b9d94625238a54a"
 metafile = true
 
 [[files]]
+file = "mods/enderio.pw.toml"
+hash = "b4ffc2453548edcc9078d9eea9b54353a9634042f5c4b2ba4f1a7689abf9603a"
+metafile = true
+
+[[files]]
 file = "mods/entityculling.pw.toml"
 hash = "2245e143a7f25789d22a1807aeb0b240aba3bf542fe280d5759de9c49c48c564"
 metafile = true

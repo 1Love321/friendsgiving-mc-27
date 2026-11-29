@@ -19,6 +19,8 @@ public final class ExileCompat {
     public static final String DYNAMIC_TREES = "dynamictrees";
     public static final String APOTHEOSIS = "apotheosis";
     public static final String TINKERS = "tconstruct";
+    /** Ender IO: the energy conduits, as four wire colours (compat/enderio). */
+    public static final String ENDERIO = "enderio";
 
     private ExileCompat() {}
 
@@ -36,6 +38,7 @@ public final class ExileCompat {
         if (mods.isLoaded(DYNAMIC_TREES)) DynamicTreesCompat.init(game);
         if (mods.isLoaded(APOTHEOSIS)) ApotheosisCompat.init(game);
         if (mods.isLoaded(TINKERS)) TinkersCompat.init(game);
+        if (mods.isLoaded(ENDERIO)) com.cybersicilian.exile_core.compat.enderio.EnergyWires.init(modBus);
         ExileCore.LOGGER.info("Exile Core compat: machine namespaces {}", MachineBuilding.watched());
     }
 }
