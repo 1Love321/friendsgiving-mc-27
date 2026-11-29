@@ -310,6 +310,10 @@ public final class FolkHooks implements TownEvents.Listener {
             if (player instanceof ServerPlayer sp) Cue.no(sp, pos);
             return;
         }
-        if (player instanceof ServerPlayer sp) Cue.read(sp, census(level.getServer(), town.get()));
+        if (player instanceof ServerPlayer sp) {
+            List<Component> lines = new ArrayList<>(census(level.getServer(), town.get()));
+            lines.addAll(CensusWaiting.lines(level, town.get()));
+            Cue.read(sp, lines);
+        }
     }
 }

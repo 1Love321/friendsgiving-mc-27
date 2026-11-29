@@ -12,11 +12,10 @@ import com.cybersicilian.exile_commons.town.Migration;
 import com.cybersicilian.exile_commons.registry.CommonsRegistries;
 import com.cybersicilian.exile_commons.resident.ResidentDefinition;
 import com.cybersicilian.exile_commons.resident.ResidentDefinitions;
+import com.cybersicilian.exile_commons.resident.SpecialistArrivals;
 import java.util.Optional;
 import java.util.Set;
 import java.util.function.BiPredicate;
-import net.minecraft.core.BlockPos;
-import net.minecraft.core.registries.BuiltInRegistries;
 import net.neoforged.neoforge.event.entity.living.LivingDeathEvent;
 import com.cybersicilian.exile_commons.town.Settlement;
 import java.util.ArrayList;
@@ -44,11 +43,9 @@ public final class DailyTick {
     public static CommodityRegistry goods = CommodityRegistry.defaults();
     public static Map<String, Profession> professions = Profession.defaults();
     public static int serverCap = ChunkKeeping.DEFAULT_SERVER_CAP;
-    private static BiPredicate<ServerLevel, String> arrivalFlag = (level, flag) -> false;
-
     /** Allows a content mod to supply its own progression flags without Commons depending on it. */
     public static void setArrivalFlagPredicate(BiPredicate<ServerLevel, String> predicate) {
-        arrivalFlag = java.util.Objects.requireNonNull(predicate);
+        SpecialistArrivals.setFlagPredicate(predicate);
     }
 
     private DailyTick() {
@@ -84,7 +81,7 @@ public final class DailyTick {
             Optional<ServerLevel> world = level(server, town.dimension);
             world.ifPresent(l -> town.settlement.guards = guards(l, town));
             Settlement.DayReport report = town.settlement.step(goods, professions, UUID::randomUUID,
-                    () -> world.flatMap(l -> specialistArrival(l, town)));
+                    () -> world.flatMap(l -> SpecialistArrivals.next(l, town)));
             world.ifPresent(l -> {
                 spawnPending(l, data, town);
                 report.migrant().ifPresent(id -> migrate(l, data, town, id));
@@ -107,50 +104,6 @@ public final class DailyTick {
                 new net.minecraft.world.phys.AABB(town.center).inflate(SettlementData.TOWN_RADIUS),
                 m -> town.contains(level, m.blockPosition()) && Automata.powered(m)
                         && Automata.duty(m).orElse(null) == Automaton.Duty.GUARD).size();
-    }
-
-    private static Optional<String> specialistArrival(ServerLevel level, SettlementData.Town town) {
-        if (!level.hasChunkAt(town.center)) return Optional.empty();
-        for (var entry : ResidentDefinitions.inArrivalOrder()) {
-            String id = entry.getKey().toString();
-            ResidentDefinition def = entry.getValue();
-            if (town.settlement.people.stream().anyMatch(p -> id.equals(p.specialist))
-                    || town.specialistReturnDay.getOrDefault(id, 0L) > town.settlement.day
-                    || !arrivalCondition(level, town, def.arrival()) || !hasWorkBlock(level, town.center, def)
-                    || !hasRoom(town, def)) continue;
-            return Optional.of(id);
-        }
-        return Optional.empty();
-    }
-
-    private static boolean hasRoom(SettlementData.Town town, ResidentDefinition def) {
-        if (def.room().equals("bedroom")) return true;
-        var room = com.cybersicilian.exile_commons.room.RoomType.byId(def.room());
-        return room != null && town.settlement.rooms.getOrDefault(room, 0) > 0;
-    }
-
-    private static boolean arrivalCondition(ServerLevel level, SettlementData.Town town, ResidentDefinition.Arrival arrival) {
-        return switch (arrival.type()) {
-            case "always" -> true;
-            case "flag" -> arrival.flag().map(flag -> arrivalFlag.test(level, flag)).orElse(false);
-            case "player_has_item", "holding" -> level.getServer().getPlayerList().getPlayers().stream().anyMatch(player ->
-                    player.serverLevel() == level && town.contains(level, player.blockPosition())
-                            && player.getInventory().hasAnyMatching(stack -> arrival.items().contains(
-                            BuiltInRegistries.ITEM.getKey(stack.getItem()))));
-            default -> false;
-        };
-    }
-
-    // The current ledger stores a count of bedrooms, not their positions. Check only loaded nearby blocks.
-    private static boolean hasWorkBlock(ServerLevel level, BlockPos center, ResidentDefinition def) {
-        if (def.workBlock().isEmpty()) return true;
-        ResourceLocation wanted = def.workBlock().get();
-        for (BlockPos pos : BlockPos.betweenClosed(center.offset(-8, -4, -8), center.offset(8, 4, 8))) {
-            if (level.hasChunkAt(pos) && BuiltInRegistries.BLOCK.getKey(level.getBlockState(pos).getBlock()).equals(wanted)) {
-                return true;
-            }
-        }
-        return false;
     }
 
     private static void spawnPending(ServerLevel level, SettlementData data, SettlementData.Town town) {

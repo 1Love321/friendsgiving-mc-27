@@ -356,5 +356,16 @@
   "exile_frontier.lead.spatial.body": "The network already holds items as thought. With enough of it, it could hold a whole room.",
   "exile_frontier.lead.spatial.closing": "I can fold a room into a cell and carry it.",
   "exile_frontier.lead.spatial.step0": "Make a spatial storage cell",
-  "exile_frontier.lead.spatial.step1": "Set a spatial IO port"
+  "exile_frontier.lead.spatial.step1": "Set a spatial IO port",
+  "exile_commons.arrival.flag.boss.foundry_keeper": "the Foundry Keeper put down",
+  "exile_commons.arrival.flag.rescued.mechanist": "the Mechanist freed from the Foundry",
+  "exile_frontier.builder.greet.1": "Every room tells you who lives in it. Show me yours.",
+  "exile_frontier.builder.greet.2": "Bring me a picture of good work and I'll pay for it.",
+  "exile_frontier.builder.greet.3": "A camera's honest. It doesn't care how long you spent on the roof.",
+  "exile_frontier.commission.warm_kitchen": "A warm kitchen",
+  "exile_frontier.commission.reading_study": "A study to read in",
+  "exile_frontier.commission.town_tavern": "A tavern for the whole town",
+  "exile_frontier.commission.bright_workshop": "A bright workshop",
+  "exile_frontier.commission.bedroom_with_a_view": "A bedroom with a view",
+  "exile_frontier.commission.collectors_room": "A collector's room"
 }
