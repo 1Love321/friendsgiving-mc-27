@@ -113,8 +113,12 @@ The design document is also bound as the Artificer's Compendium (`tools/encyclop
 
 Own textures for the Foundry and redwood (2026-11-29, branch `claude/project-thread-fv1hee`): until now the Foundry, forge, cryopod and Descent Gate models and the whole redwood set pointed at vanilla stand-ins (deepslate bricks, mangrove). Exile Frontier and Exile Wilderness now ship their own 16x16 textures plus LabPBR 1.3 `_n`/`_s` maps beside each block texture (normal DirectX, AO, height; smoothness, F0, porosity, emission), agreed with the shader thread. Redwood leaves stay greyscale for the existing tint. The repo's `render_type` keys were kept. Not yet seen in game. The remaining Frontier placeholders and the Keeper skin are #250; the source art lives in the art workspace on the Mac (`fg27-art/out`).
 
+Leads, the pack's quest system (2026-11-29, branch `claude/project-thread-i33qgy`, builds on PR #248's Notes): quests are written in the Ledger's new Leads spread, one chapter per act, in the player's voice. Nothing is shown on screen: a quill scratch, the HUD quill mark and a red wax dab when a lead closes. Rewards are verbs, not numbers: closing a lead opens what follows, writes its notes into Notes, sets learned flags (`ExileLeads.knows`), and rarely gives an item. Steps reuse the hint triggers plus have, kill (shared within 48 blocks), skill, biome, dimension and advancement. They are counted even before a lead is written in, so running ahead never sticks. The rules live in `libs/exile-rules` `leads/` (13 tests pass in the cloud); the game side is in `exile_core/leads/`. Content so far is Landfall (Act 0, 12 leads), the Tolling Ring (1), the Foundry Keeper (4) and Heat and Storm (5). Guide: `docs/leads.md`; data check: `tools/leads/check_leads.py`. Playtest is #259 and the other acts' chapters are #260.
+
 ## Triage
 
+- Agents: #259 medium — compile and playtest Leads (the Ledger's quest spread) after #248; done when each check on the issue passes or has a fix.
+- Human (Ian): #261 small — should closing a lead gate verbs (learned flags)? Default is no gates.
 - Agents: #246 medium — compile `claude/project-thread-vllzhc` on the Mac and playtest the diegetic cues (ghosts, glance dial, Notes, carved text, HUD); done when each check passes or has a fix.
 - Human (Ian): #247 small — keep or replace the cryopod and landmark title cards.
 - Agents: #228 medium — compile and playtest roped stockpiles (posts, rope cost, piles of 8, live height, slate/floor, the view, old stakes converting); done when it passes or each gap has an issue.
@@ -189,6 +193,8 @@ Rules tests: `cd libs/exile-rules && ../../gradlew test` (plain Java, runs anywh
 the pack ships as a packwiz export (`cd pack && packwiz modrinth export`). Server boot test: `pack/tools/boot-test.sh` (Mac; needs packwiz and network). Client: import the `.mrpack` from `packwiz modrinth export` into Prism Launcher, or point a Prism instance's pre-launch command at packwiz-installer-bootstrap with `pack/pack.toml`. Server hosting is not chosen.
 
 ## Open work
+
+- Leads (quests in the Ledger, `docs/leads.md`): [#259](https://github.com/cybersicilian/friendsgiving-mc-27/issues/259) playtest, [#260](https://github.com/cybersicilian/friendsgiving-mc-27/issues/260) chapters for Acts 2, 3 and 6 to 11, [#261](https://github.com/cybersicilian/friendsgiving-mc-27/issues/261) learned flags as gates (Ian), [#262](https://github.com/cybersicilian/friendsgiving-mc-27/issues/262) leads shared by a group or town, [#263](https://github.com/cybersicilian/friendsgiving-mc-27/issues/263) the pinned lead's next step outside the book.
 
 - [#228](https://github.com/cybersicilian/friendsgiving-mc-27/issues/228): roped stockpiles. Compile, playtest, the listed gaps and the art requests.
 - [#226](https://github.com/cybersicilian/friendsgiving-mc-27/issues/226): ghost icons for third-party slots.
@@ -297,6 +303,8 @@ the pack ships as a packwiz export (`cd pack && packwiz modrinth export`). Serve
 
 ## Decisions
 
+- 2026-11-29 (Ian asked for a robust quest system): quests are **Leads**, a spread in the Ledger, not a separate quest book (the redundancy audit allows no second one) and not a tracker on screen. There is one chapter per act. A lead is written in only once the player could know of it, and there are no `???` rows. Steps are sticky and counted early. Rewards are notes, learned flags and rare items, never XP or coins. Kills are shared within 48 blocks, and everything else is per player for now (#262).
+
 - 2026-11-29: redwood signs use mangrove's sign art, like the rest of redwood's textures. The sign board, hanging sign and hanging-sign GUI must be real files under `exile_wilderness/textures` (the sign renderer and Amendments read them by wood-type name). `tools/textures/redwood_signs.py` writes them from the 1.21.1 client jar. Check `logs/latest.log` for `Missing textures in model exile_` after a launch.
 - 2026-11-29 (Ian): no expository on-screen text; feedback is diegetic. Action-bar messages are removed (not restyled) and replaced by Exile Core's cue kit; hints go to the Ledger's Notes; the HUD carries no words or numbers. Guide: `docs/feedback.md`.
 
@@ -377,6 +385,8 @@ the pack ships as a packwiz export (`cd pack && packwiz modrinth export`). Serve
 - Detailed design decisions are in the plan doc's "Open questions and decisions".
 
 ## Deltas
+
+- 2026-11-29: Leads, quests in the Ledger (branch `claude/project-thread-i33qgy`, merged with PR #248's branch): rules plus 13 tests, Core loader, triggers, saved progress, the Leads spread, `/exile leads`, and chapters for Acts 0, 1, 4 and 5. The stump now fires the `craft` trigger. Opens #259 to #263. (Written by hand: the eng-journal merge tool works on the Mac's checkout, not this cloud one.)
 
 - 2026-11-29: roped stockpiles on `claude/stockpile-view` (uncompiled): stick posts and cordage replace stakes, live height, piles of 8, rope cordon, floor and tally slate, corner-post view, old stakes convert; pack-wide ghost-icon helper. Opens #226, #228. (Written by hand: the eng-journal merge_handoff tool was not reachable from this session.)
 - 2026-11-29: Act 0 by hand: crafting stump and 1x1 grid, stockpiles and items-only storage, inventory rows, campfire tier and bow drill, knapping, clay forming, pit kiln, charcoal pit, crucible and moulds, first-hour hints, wake log, cryopod sounds. Closes #156; opens #164-#170.

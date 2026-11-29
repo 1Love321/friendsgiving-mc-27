@@ -28,6 +28,8 @@ Refusals and glances go only to the acting player; successes are heard by all ne
 
 ## Other homes for information
 
+- **Quests are Leads** in the Ledger's Leads spread (`docs/leads.md`): a quill scratch and the HUD quill mark when
+  one changes, a red wax dab when one closes, never a toast or tracker text.
 - **First-steps hints** are written into the Ledger's **Notes** spread (`hints/ExileHints`, data in `exile/hints/*.json`).
   The HUD shows only a quill mark. Story lines (sealed doors, Recall learned) are hint data too.
 - **The HUD** (`ledger/client/LedgerClient`): skill ticker is icon plus bar; a red bookmark flutters when picks wait;
