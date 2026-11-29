@@ -57,7 +57,7 @@ public final class Ledger {
     }
 
     /** The choices the book can make. */
-    public enum Action { PERK, ATTRIBUTE, FEAT, BACKGROUND, LEGENDARY, FLAW, PIN }
+    public enum Action { PERK, ATTRIBUTE, FEAT, BACKGROUND, LEGENDARY, FLAW, PIN, CONTEST_ROOM }
 
     /** Client to server: a choice made in the book. */
     public record Act(Action action, String arg) implements CustomPacketPayload {
@@ -274,6 +274,12 @@ public final class Ledger {
                 var lp = com.cybersicilian.exile_core.leads.ExileLeads.of(player);
                 ok = lp.pin(arg.isEmpty() || arg.equals(lp.pinned()) ? null : arg);
                 said = Component.empty();
+            }
+            case CONTEST_ROOM -> {
+                int i;
+                try { i = Integer.parseInt(arg); } catch (NumberFormatException ex) { i = -1; }
+                ok = com.cybersicilian.exile_core.house.Houses.contest(player, i);
+                said = Component.empty(); // the page answers: the room's name fades to "being weighed"
             }
             case FLAW -> {
                 ok = p.buyOffFlaw();

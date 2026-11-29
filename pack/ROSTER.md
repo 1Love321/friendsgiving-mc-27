@@ -13,9 +13,11 @@ Dependencies pulled in automatically are listed under the mod that needs them. P
 | Applied Energistics 2 | `ae2` | 19.2.20 | LicenseRef-Multiple | Storage network; AE2 screens are an allowed menu (#38) |
 | Applied Energistics 2 Wireless Terminals | `applied-energistics-2-wireless-terminals` | 19.5.1 | MIT |  |
 | MEGA Cells | `mega` | 4.11.0 | LGPL-3.0-only | Late tier, Acts 8-9 |
-| Curios API | `curios` | 9.6.1+1.21.1 | LGPL-3.0-or-later |  |
+| Curios API | `curios` | 9.6.1+1.21.1 | LGPL-3.0-or-later | One generic accessory pool (3 to 6) and the back slot; every other mod's per-kind slots taken off the player (docs/accessories.md) |
+| Artifacts | `artifacts` | 13.2.5 | MIT | About 45 Terraria-style accessories found in loot, worn in the pool; combinations join them (docs/accessories.md) |
 | Almost Unified | `almostunified` | 1.21.1-1.4.2+neoforge | LicenseRef-All-Rights-Reserved |  |
 | EMI | `emi` | 1.1.24+1.21.1+neoforge | MIT |  |
+| JEI | `jei` | 19.76.1.484 | MIT | Never seen: EMI hides its UI and reads its plugins, so Create, its addons, Apotheosis, Iron's Spells, Chipped and ~30 more JEI-only mods show in EMI |
 | Jade 🔍 | `jade` | 15.10.6+neoforge | CC-BY-NC-SA-4.0 |  |
 | Storage Drawers | `storagedrawers` | 1.21.1-13.11.4 | MIT | Bulk storage for blocks and items; counts as a stockpile. Compacting drawers and the conversion and void upgrades stay; recipes need resonance crystals or another magical element; AE2 disks take over at higher tiers (Ian, 2026-11-28; #76) |
 | Sophisticated Backpacks | `sophisticated-backpacks` | 1.21.1-3.26.23.2263 | ARR | Worn in a Curios slot; tiers and upgrades on the act ladder (#95) |
@@ -48,6 +50,7 @@ Dependencies pulled in automatically are listed under the mod that needs them. P
 | YUNG's Better End Island | `yungs-better-end-island` | 1.21.1-NeoForge-3.1.2 | LGPL-3.0-only |  |
 | YUNG's Bridges | `yungs-bridges` | 1.21.1-NeoForge-5.1.1 | LGPL-3.0-only |  |
 | YUNG's Extras | `yungs-extras` | 1.21.1-NeoForge-5.1.1 | LGPL-3.0-only |  |
+| Aquamirae | `aquamirae` | 7.2.13 | LicenseRef-Obscuria-Modding-License (OML 1.3: modpacks, configs and data packs allowed; no re-hosting, no rebranding of the mod itself) | The oceans at Acts 3-5 (#327): the Ice Maze, Maze Mother (Act 4 mini), Captain Cornelia (Act 5, the Shell Horn); all its gear cut, materials kept for Tinkers (#347). Ledger: depths family |
 | Lootr | `lootr` | 1.21.1-1.11.38.127 | LicenseRef-All-Rights-Reserved |  |
 | Create: Let The Adventure Begin | `create-let-the-adventure-begin` | 4.1.1 | GPL-3.0-only |  |
 
@@ -199,6 +202,11 @@ Added 2026-11-29 from the hostile-mobs wave (`docs/inspiration/2026-11-29-hostil
 | Handcrafted | `handcrafted` | 4.0.3 | LicenseRef-Terrarium-Licence |  |
 | Macaw's Furniture | `macaws-furniture` | 3.4.1 | LicenseRef-All-Rights-Reserved | ARR; private fork allowed if needed |
 | FramedBlocks | `framedblocks` | 10.6.3 | LGPL-3.0-only |  |
+| Diagonal Fences | `diagonal-fences` | v21.1.1-1.21.1-NeoForge | MPL-2.0 | Decor (Ian, 2026-11-29, #274); fences connect diagonally |
+| Diagonal Walls | `diagonal-walls` | v21.1.2-1.21.1-NeoForge | MPL-2.0 | Decor (Ian, 2026-11-29, #274) |
+| Diagonal Windows | `diagonal-windows` | v21.1.1-1.21.1-NeoForge | MPL-2.0 | Decor (Ian, 2026-11-29, #274); panes and bars connect diagonally |
+| Macaw's Roofs | `macaws-roofs` | 2.3.2 | LicenseRef-All-Rights-Reserved | Roofs, gutters and awnings for every vanilla wood and many stones (#320); Every Compat adds roofs for modded woods. ARR: modpack use allowed with credit and a link to its Modrinth page. Thatch roofs take `#c:thatch` (Quark's) |
+| Stoneworks | `stoneworks` | v21.1.0-1.21.1-NeoForge | MPL-2.0 | Cobbled, bricks, tiles, pillars, shingles, pavers and plates for every vanilla stone, from the stonecutter (#320). Where a block already in the pack shares a name (Quark's bricks, Create's pillars, Bits 'n' Bobs and Supplementaries tiles), Stoneworks' copy is hidden; its blocks join each stone's Chipped group; needs Puzzles Lib |
 
 ## Body, movement, combat, food
 
@@ -209,16 +217,22 @@ Added 2026-11-29 from the hostile-mobs wave (`docs/inspiration/2026-11-29-hostil
 | Better Combat | `better-combat` | 2.4.0+1.21.1-neoforge | LicenseRef-All-Rights-Reserved | Try first with Tinkers tools |
 | GraveStone Mod | `gravestone-mod` | neoforge-1.21.1-1.0.40 | LicenseRef-All-Rights-Reserved | Try first |
 | RightClickHarvest | `rightclickharvest` | 4.7.2+1.21.1 | MIT | Right-click harvest and replant; Farming XP and soil rules; Quark's Simple Harvest off (#101) |
+| Tide (our fork) | — (built from `mods/tide`) | 2.1.1 (upstream 876b95f) | MPL-2.0 | The one fishing engine (#322): catch tables by biome, depth, weather, time and moon, lava and void fishing, the minigame. Fork adds catch gates (Fishing opens waters by level, Exile Core) and crate catches; journal off by config (Ledger page #350); needs Cloth Config. Ledger `fishing.csv` |
 | Farmer's Delight | `farmers-delight` | 1.21.1-1.3.4 | MIT | Comfort and Nourishment cut by config |
 | Colorful Hearts | `colorful-hearts` | 10.5.9 | MIT |  |
 | Complicated Bees | `complicated-bees` | 1.21.1-3.6.2 | MIT | Upstream for now; private fork planned (#54) |
+| Mystical Agriculture | `mystical-agriculture` | 8.0.29 | MIT | Resource crops from Act 7 (#332): star grit from a Nether Star is the way in; grades of grist on Acts 7-8; gear, souls, mob crops, ores and stat-tier machines cut; retextured and renamed by Exile Core |
 | Bok's Banging Butterflies | `boks-butterflies` | 7.10.12 | MIT on Modrinth; its jar's mods.toml says All Rights Reserved | Bug collecting (#314): net, bottled critters as decor 2, jar_catchable for Supplementaries jars; peacemaker lair loose of gear and XP (nature ledger) |
+| Carry On | `carry-on` | 2.2.6 | LGPL-3.0-only | Blocks only (entity whitelist empty), Lootr containers forbidden; Construction gates the weight (#298) |
+| Just Mob Heads | `just-mob-heads` | 1.21.1-9.7 | ARR | Random drops off (chance 0); heads drop every 50 kills as hunt trophies that ward towns (#299) |
+| Toni's Immersive Lanterns | `immersive-lanterns` | 1.0.6 | Custom | Lanterns and the Davy lamp worn on the belt. Needs Accessories; the Accessories Compatibility Layer puts Curios items on Accessories' one screen. Loads on the server; client check open (#274) |
 
 ## Dimensions and portals
 
 | Mod | Slug | Version | License | Notes |
 |---|---|---|---|---|
 | Immersive Portals for (Neo)Forge | `immersive-portals-neoforge` | 6.0.7 | Apache-2.0 | Needs our `exile_compat` alongside Sable (#107); boots with Create; in-play checks #150 |
+| Deeper and Darker | `deeperdarker` | 1.4.1-neoforge-1.21.1 | AGPL-3.0-only | The Otherside, the Warden's realm at Act 6 (#328): its Ancient City portal opens with the Heart of the Deep, the Warden's drop (rung 6's Echo Heart). Resonarium and Warden gear, Sonorous Staff and Soul Elytra cut; sculk transmitters cut for Create's redstone link. Ledger: depths family |
 
 ## Multiplayer and server
 
@@ -240,32 +254,77 @@ Subtle motion, added 2026-11-29 (Ian: "Door animations please and other subtle a
 
 ## Performance and shaders
 
+The shader pack is our own, Exile Lantern (`shaders/`, shipped as `pack/shaderpacks/ExileLantern.zip`).
+
 | Mod | Slug | Version | License | Notes |
 |---|---|---|---|---|
 | Sodium | `sodium` | mc1.21.1-0.8.13-neoforge | LicenseRef-Polyform-Shield-1.0.0 |  |
 | Iris Shaders | `iris` | 1.8.14-beta.1+1.21.1-neoforge | LGPL-3.0-only |  |
 | Iris & Oculus Flywheel Compat | `iris-flw-compat` | 1.21.1+2.4.0-release | CC0-1.0 |  |
+| Default Options | `default-options` | 21.1.8+neoforge-1.21.1 | LicenseRef-All-Rights-Reserved | Ships the pack's key defaults and first-launch Iris settings (#205); client only |
 | Entity Culling | `entityculling` | 1.12.2 | LicenseRef-tr7zw-Protective-License |  |
 | ImmediatelyFast | `immediatelyfast` | 1.6.15+1.21.1-neoforge | LGPL-3.0-or-later |  |
 | ModernFix | `modernfix` | 5.28.0+mc1.21.1 | LGPL-3.0-only |  |
 | FerriteCore | `ferrite-core` | 7.0.3-neoforge | MIT |  |
 | Lithium | `lithium` | mc1.21.1-0.15.4-neoforge | LGPL-3.0-only |  |
 | spark | `spark` | 1.10.124-neoforge | GPL-3.0-only |  |
+| Dynamic FPS | `dynamic-fps` | 3.11.4 | MIT | Client only; less load in the background (Ian, 2026-11-29) |
+| Controlling | `controlling` | 19.0.7 | MIT | Client only; search for key bindings (Ian, 2026-11-29) |
 | Distant Horizons | `distanthorizons` | 3.3.3-1.21.1 | LGPL-3.0-only | Optional, client. Side set to client: on the server it crashed world creation through its Chunky hook (BOOT-TEST.md) |
+| More Culling | `moreculling` | 1.0.11 | GPL-3.0-only | Client only. Culls hidden block faces: leaves (a forested pack's main cost), item frames, paintings, beacon beams. Entity Culling keeps entities and block entities, so the two do different jobs (#324) |
+| Sodium Extra | `sodium-extra` | 0.9.5 | LGPL-3.0-only | Client only. More of Sodium's switches (animations, particles, fog, weather). Pinned to 0.9.5: 0.9.6 betas need Sodium 0.8.14 betas exactly, the pack keeps Sodium's 0.8.13 release (#324) |
+| Reese's Sodium Options | `reeses-sodium-options` | 2.2.6 | MIT | Client only. The one video-settings screen, with search. Pinned to 2.2.6 for Sodium 0.8.13, as above (#324) |
+| FastSuite | `fastsuite` | 1.21.1-6.0.7 | ARR | Both sides. Cached recipe lookups for crafters, furnaces and Create; pays off on the server's MSPT (#324). Needs Placebo, already in |
+| Noisium | `noisium` | 2.3.0+mc1.21-1.21.1 | LGPL-3.0-only | **On trial.** Both sides (singleplayer generates terrain too). Faster noise generation for Chunky pre-generation. Its seed check against Tectonic, Lithostitched and Distant Horizons is #345; no real world is pre-generated until it passes (#324) |
+| Better Beds | `better-beds` | 1.4.0 | MIT | **On trial.** Client only. Beds draw as baked models, not block entities, which helps towns full of homes. Bedspreads draws on the bed block entity, so check the two together if Bedspreads comes in (#324) |
+
+## Look, sound and feel (client only)
+
+The look pass (#323). None of these adds a system; each is held to the fps budget (#36), with its expected cost in
+`BOOT-TEST.md` under "Fps budget: look pass and performance suite".
+
+| Mod | Slug | Version | License | Notes |
+|---|---|---|---|---|
+| FancyMenu | `fancymenu` | 3.11.0 | DSMSL v3.1 | Title screen in the UI kit: `config/fancymenu/customization/exile_title_screen.txt`, art in `config/fancymenu/assets/` (drawn by `tools/ui-kit-screens.py`). License read 2026-11-29: modpacks may reference it from Keksuccino's Modrinth or CurseForge pages but must never bundle the jar, so it stays a packwiz download and never goes in an export's overrides |
+| Drippy Loading Screen | `drippy-loading-screen` | 3.1.5 | DSMSL v3 | Loading screens in the UI kit: `config/drippyloadingscreen/options.txt` (early window) and the `drippy_loading_overlay` layout. Same license terms as FancyMenu |
+| Sound Physics Remastered | `sound-physics-remastered` | neoforge-1.21.1-1.5.2 (beta) | GPL-3.0-only | Reverb and muffling: caves, halls and the Foundry sound like what they are. Reverb rays cut from 32 x 4 to 24 x 3 for the budget (`config/sound_physics_remastered/`). Hooks Simple Voice Chat |
+| AmbientSounds | `ambientsounds` | 6.3.11 | LGPL-3.0-only | Background sound by biome and time of day. Frontier's biomes are covered by their tags (Verdigris Wilds is `#is_jungle`, Redwood Grove `#is_taiga`), so no engine override is needed; the Reaches get entries when their dimensions exist |
+| Presence Footsteps (NeoForge port) | `presence-footsteps-forge` | 1.1.0 | MIT | Footsteps by the material underfoot. An unofficial port: watch its cost with many mobs |
+| Particle Rain | `particle-rain` | 4.0.4 | MIT | Rain, snow, sand and fog particles. Capped at 1000 particles (default 1500) for the budget (`config/particlerain/config.json`) |
+| ItemPhysic Lite | `itemphysic-lite` | 1.6.13 | LGPL-2.1-only | Dropped items lie flat |
+| 3D Skin Layers | `3dskinlayers` | 1.11.4 | tr7zw Protective License | Friends' skins in 3D. Same author and terms as Entity Culling: fine as a download reference |
+
+## Fauna (passive and wild animals, 2026-11-29)
+
+Ledger family `fauna` (`docs/progression/ledger/fauna.csv`, generated by `tools/progression/generators/fauna/gen.py`).
+Where two mods add the same animal one keeps it: Hybrid Birds owns duck and turkey, Critters and Companions owns the
+dragonfly, Naturalist owns the snail, Quark owns the crab; the others' copies are switched off. Naturalist's row is
+with the hostile and wild mobs above; where this wave and that fauna pass disagree, the pass's calls stand for now
+(`docs/progression/families/fauna.md`).
+
+| Mod | Slug | Version | License | Notes |
+|---|---|---|---|---|
+| Critters and Companions | `critters-and-companions` | 2.7.0 | LicenseRef-All-Rights-Reserved | Otter, ferret, koi, dragonfly, red panda, jumping spider (silk), bugs and tameable beetles. Its snail is off |
+| Hybrid Birds | `hybrid-birds` | mc1.21.1-1.3.4-neoforge | LicenseRef-All-Rights-Reserved | Poultry (duck, goose, turkey, rooster, guinea fowl) and coast and river birds (swan, puffin, seagull, pelican, albatross, peacock) |
 
 ## Libraries and dependencies
 
 | Mod | Slug | Version | License | Needed by |
 |---|---|---|---|---|
+| Balm | `balm` | 21.0.67+neoforge-1.21.1 | LicenseRef-All-Rights-Reserved | For Default Options; client only |
 | Apothic-Spawners | `apothic-spawners` | 1.21.1-1.4.0 | LicenseRef-All-Rights-Reserved | apotheosis; Pulled in by Apotheosis. Spawner module cut by config (#49) |
-| Architectury API | `architectury-api` | 13.0.12+neoforge | LGPL-3.0-only | power-grid, oritech, create-cobblestone, create-goggles |
+| Architectury API | `architectury-api` | 13.0.12+neoforge | LGPL-3.0-only | power-grid, oritech, create-cobblestone, create-goggles, critters-and-companions |
 | Athena | `athena-ctm` | 4.0.6 | MIT | oritech |
+| Cucumber Library | `cucumber` | 8.0.16 | MIT | mystical-agriculture |
 | Azimuth API | `azimuth-api` | 1.4.10 | MIT | create-bits-n-bobs |
 | Better Library | `better-library` | 1.0.113 | MIT | create-better-motors |
-| Cloth Config API | `cloth-config` | 15.0.140+neoforge | LGPL-3.0-only | immersive-portals-neoforge |
+| Cloth Config API | `cloth-config` | 15.0.140+neoforge | LGPL-3.0-only | immersive-portals-neoforge, tide |
 | Create: Dragons Plus | `create-dragons-plus` | 1.11.9 | LGPL-3.0-or-later | create-enchantment-industry |
 | DragonLib | `dragonlib` | 3.0.29+1.21.1-neoforge | GPL-3.0-or-later | create-pantographs-and-wires |
-| Geckolib | `geckolib` | 4.9.5 | MIT | mowzies-mobs, oritech, create-pantographs-and-wires |
+| Geckolib | `geckolib` | 4.9.5 | MIT | mowzies-mobs, oritech, create-pantographs-and-wires, aquamirae, critters-and-companions, hybrid-birds |
+| Fragmentum | `fragmentum` | 5.4.0+1.21.1-neoforge | LicenseRef-Obscuria-Ecosystem | aquamirae |
+| Hybrid API | `hybrid-api` | 1.2.0 | MIT | hybrid-birds |
+| YetAnotherConfigLib | `yacl` | 3.8.2+1.21.1-neoforge | LGPL-3.0-or-later | critters-and-companions |
 | GlitchCore | `glitchcore` | 2.1.0.2 (beta) | LicenseRef-All-Rights-Reserved | serene-seasons |
 | GuideME | `guideme` | 21.1.22 | LicenseRef-Multiple-OSS-Licenses | ae2 |
 | JamLib | `jamlib` | 1.3.6+1.21.1 | MIT | rightclickharvest |
@@ -276,7 +335,17 @@ Subtle motion, added 2026-11-29 (Ian: "Door animations please and other subtle a
 | Patchouli | `patchouli` | 1.21.1-93-neoforge | CC-BY-NC-SA-3.0 | apotheosis; Pulled in by Apotheosis. Its book is a screen; keep hidden per no-menus (#38) |
 | Petrolpark's Library | `petrolpark` | 1.21.1-1.5.14 (beta) | LicenseRef-All-Rights-Reserved | petrols-parts (needs >= 1.5.13) |
 | Placebo | `placebo` | 1.21.1-9.9.4 | MIT | apothic-attributes, apothic-enchanting, apothic-spawners |
-| Puzzles Lib | `puzzles-lib` | v21.1.66-mc1.21.1+neoforge | MPL-2.0 | better-animations-collection |
+| Puzzles Lib | `puzzles-lib` | v21.1.66-mc1.21.1+neoforge | MPL-2.0 | better-animations-collection, diagonal-fences, diagonal-walls, diagonal-windows, stoneworks |
+| Collective | `collective` | 8.88 | ARR | just-mob-heads |
+| Accessories | `accessories` | 1.1.0-beta.54 | MIT | immersive-lanterns |
+| Accessories Compatibility Layer | `accessories-compat-layer` | 0.1.13 | MIT | Runs Curios items on Accessories so there is one slot screen (one-mod rule). Known gaps upstream: Curios active states and `ICurioSlotExtension` |
+| oωo (owo-lib) | `owo-lib` | 0.12.15.6-beta.1 | MIT | accessories (Modrinth does not list it; boot run 15 found it) |
+| TxniLib | `txnilib` | 1.0.24 | ? | immersive-lanterns |
+| Sodium Dynamic Lights | `sodium-dynamic-lights` | 1.0.10 | ? | immersive-lanterns; client only |
+| Searchables | `searchables` | 1.0.2 | MIT | controlling; client only |
+| CreativeCore | `creativecore` | 2.13.56 | LGPL-3.0-only | ambientsounds, itemphysic-lite; client only (its network channels are registered optional, so the server needn't carry it) |
+| Konkrete | `konkrete` | 1.9.9 | Apache-2.0 | fancymenu, drippy-loading-screen; client only |
+| Melody | `melody` | 1.0.10 | MIT | fancymenu; client only |
 | playerAnimator | `playeranimator` | 2.0.4+1.21.1-forge (beta) | MIT | better-combat |
 | Resourceful Lib | `resourceful-lib` | 3.0.12 | MIT | handcrafted, variants-and-ventures, friends-and-foes-forge, creeper-overhaul, enderman-overhaul |
 | Resourceful Config | `resourceful-config` | 3.0.11 | MIT | creeper-overhaul, enderman-overhaul |
@@ -315,9 +384,9 @@ These have no NeoForge 1.21.1 build on Modrinth. `tools/add-curseforge.sh` adds 
 
 ## Not added on purpose
 
-Mekanism and Thermal (Oritech instead), Cooking for Blockheads (our own kitchen), Create: Numismatics (our coins),
+Mekanism and Thermal (Oritech instead), Aquaculture 2 (Tide is the one fishing engine, #322), Cooking for Blockheads (our own kitchen), Create: Numismatics (our coins),
 Advent of Ascension, Trash Cans, AdvancedAE, Applied Flux, ME Requester, Applied Mekanistics, Waystones, Xaero's,
-Tough As Nails, Cold Sweat, Railways Untold (freezes the server 40-140 s per route and breaks Dynamic Trees), Rechiseled (Chipped instead, #91), MineColonies, When Dungeons Arise, JEI (EMI only), KubeJS (data packs instead).
+Tough As Nails, Cold Sweat, Railways Untold (freezes the server 40-140 s per route and breaks Dynamic Trees), Rechiseled (Chipped instead, #91), MineColonies, When Dungeons Arise, KubeJS (data packs instead).
 - Brought back 2026-11-29 (Ian): Ars Nouveau, Botania and Modonomicon (with Neo Vitae), rooted in the one magic (docs/progression/magic-roots.md, #382).
 - Removed 2026-11-29 (progression ledger, materials design call 3): Create: Broken Bad (both builds) and Create: Mad Lab, because drug synthesis has no place on the acts. Their reagents are ChemLib compounds and their effects are Exile Core flasks.
 

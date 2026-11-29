@@ -30,9 +30,10 @@ public final class TownLedgerBlock extends Block {
         if (level instanceof ServerLevel serverLevel) {
             SettlementData.get(serverLevel.getServer()).townAt(serverLevel, pos).ifPresentOrElse(town -> {
                 var s = town.settlement;
-                player.displayClientMessage(Component.translatable("command.exile_commons.info.head", s.name,
+                if (player instanceof net.minecraft.server.level.ServerPlayer sp) Cue.read(sp, java.util.List.of(
+                        Component.translatable("command.exile_commons.info.head", s.name,
                         s.tier.name().toLowerCase(java.util.Locale.ROOT), s.population(), Math.round(s.averageMood()),
-                        Coins.format(s.market.treasury()), s.freeBedrooms), false);
+                        Coins.format(s.market.treasury()), s.freeBedrooms)));
             }, () -> { if (player instanceof net.minecraft.server.level.ServerPlayer sp) Cue.no(sp, pos); });
         }
         return InteractionResult.sidedSuccess(level.isClientSide);

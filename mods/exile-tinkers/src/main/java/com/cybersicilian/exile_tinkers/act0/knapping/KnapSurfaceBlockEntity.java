@@ -35,6 +35,7 @@ import org.jetbrains.annotations.Nullable;
  * A knapping surface's work: which chips are left ({@link KnapGrid}), the stone it was laid from, the Tinkers
  * material its heads are made of, and the head being worked. The chips, the display block and the chosen head's
  * mask go to the client for the renderer; the pattern table itself stays on the server.
+ * Wood and bone are cut at the pixel instead, on a carving ({@code act0/carving}).
  */
 @KeepsState.Exempt("A worksite: a stone laid down to knap; breaking it returns the stone.")
 public class KnapSurfaceBlockEntity extends BlockEntity {
@@ -89,7 +90,7 @@ public class KnapSurfaceBlockEntity extends BlockEntity {
 
     /** Sneak-use: turns to the next head this stone can still become, and shows its outline. */
     void cycle(ServerPlayer player) {
-        List<KnapTable.Pattern> patterns = KnapTable.patternsFor(material);
+        List<KnapTable.Pattern> patterns = KnapTable.patternsFor(material, Medium.STONE);
         if (patterns.isEmpty()) {
             Cue.no(player, worldPosition);
             return;
@@ -108,9 +109,9 @@ public class KnapSurfaceBlockEntity extends BlockEntity {
     /** Strikes the chip at (x, y) with a stone; true when the stone hit stone (and so wears, {@link HammerWear}). */
     boolean strike(ServerPlayer player, int x, int y) {
         ServerLevel server = (ServerLevel) level;
-        List<KnapTable.Pattern> patterns = KnapTable.patternsFor(material);
+        List<KnapTable.Pattern> patterns = KnapTable.patternsFor(material, Medium.STONE);
         KnapTable.Pattern chosen = pattern == null ? null : KnapTable.pattern(pattern);
-        if (chosen == null || !chosen.accepts(material)) {
+        if (chosen == null || !chosen.accepts(material, Medium.STONE)) {
             // The first chip struck picks the head: the first on the wheel that does not keep it.
             int i = KnapGrid.choose(chips, masks(patterns), x, y);
             if (i < 0) {
@@ -120,8 +121,8 @@ public class KnapSurfaceBlockEntity extends BlockEntity {
             chosen = patterns.get(i);
             choose(chosen);   // its outline appears on the stone
         }
-        KnapGrid.Strike strike = KnapGrid.strike(chips, chosen.mask(), x, y);
         BlockState look = display.defaultBlockState();
+        KnapGrid.Strike strike = KnapGrid.strike(chips, chosen.mask(), x, y);
         double cx = worldPosition.getX() + (x + 0.5) / KnapGrid.SIZE;
         double cz = worldPosition.getZ() + (y + 0.5) / KnapGrid.SIZE;
         double cy = worldPosition.getY() + KnapSurfaceBlock.HEIGHT;
@@ -150,6 +151,7 @@ public class KnapSurfaceBlockEntity extends BlockEntity {
                         0.25, 0.03, 0.25, 0.05);
                 server.removeBlock(worldPosition, false);
                 if (!head.isEmpty()) {
+                    com.cybersicilian.exile_core.hints.ExileHints.acquiredHint(player, head);
                     if (!player.getInventory().add(head)) {
                         player.drop(head, false);
                     }
@@ -175,7 +177,7 @@ public class KnapSurfaceBlockEntity extends BlockEntity {
         }
     }
 
-    private static void train(ServerPlayer player, KnapTable.Pattern pattern) {
+    private void train(ServerPlayer player, KnapTable.Pattern pattern) {
         if (ExileXp.of(player).progress().level(Skill.SMITHING) >= XP_LEVEL_CAP) {
             return;
         }

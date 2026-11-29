@@ -101,7 +101,6 @@ hard = {
   "basalt": {"items": [f"{NS}:loose_basalt"], "material": "tconstruct:flint#basalt", "display": "minecraft:basalt"},
   "andesite": {"items": [f"{NS}:loose_andesite"], "material": "tconstruct:rock#andesite", "display": "minecraft:andesite"},
   "granite": {"items": [f"{NS}:loose_granite"], "material": "tconstruct:rock#granite", "display": "minecraft:granite"},
-  "verdigris_chert": {"tag": f"{NS}:knapping/verdigris_chert", "material": "tconstruct:flint", "display": "minecraft:oxidized_copper"},
 }
 for fam, row in hard.items():
     w(f"data/{NS}/exile/knapping/stones/{fam}.json", dict(row, knappable=True))
@@ -109,11 +108,23 @@ for fam in ["stone","diorite","tuff","deepslate","sandstone","limestone","calcit
     w(f"data/{NS}/exile/knapping/stones/{fam}.json",
       {"items": [f"{NS}:loose_{fam}"], "knappable": False, "display": DISPLAY[fam]})
 
+# ---- whittling and carving: a stick or bone laid with a knife in the other hand, cut at the pixel (act0/carving).
+# The patterns are the parts' own sprites, written by tools/gen_carving.py; here only the stock rows and tags.
+w(f"data/{NS}/exile/knapping/stones/stick.json", {"tag": "c:rods/wooden", "medium": "wood",
+  "material": "tconstruct:wood", "display": "minecraft:stripped_oak_log", "knappable": True})
+w(f"data/{NS}/exile/knapping/stones/bone.json", {"items": ["minecraft:bone"], "medium": "bone",
+  "material": "tconstruct:bone", "display": "minecraft:bone_block", "knappable": True})
+w(f"data/{NS}/tags/item/carving_stock.json", {"values": ["#c:rods/wooden", "minecraft:bone"]})
+w(f"data/{NS}/tags/item/carving_knives.json", {"values": [f"#{NS}:fibre_cutters"]})
+
 # ---- tags
 w(f"data/{NS}/tags/item/loose_rocks.json", {"values": [f"{NS}:loose_{r}" for r in ROCKS]})
-w(f"data/{NS}/tags/item/knapping/verdigris_chert.json", {"values": []})
+w(f"data/{NS}/tags/item/hard_knapping_stones.json", {"values": ["minecraft:flint", "minecraft:obsidian",
+    *[f"{NS}:loose_{r}" for r in ["basalt", "andesite", "granite"]]]})
+w(f"data/{NS}/tags/item/soft_knapping_stones.json", {"values": [
+    f"{NS}:loose_{r}" for r in ["stone", "diorite", "tuff", "deepslate", "sandstone", "limestone", "calcite"]]})
 w(f"data/{NS}/tags/item/knapping_stones.json", {"values": [
-    "minecraft:flint", "minecraft:obsidian", f"#{NS}:loose_rocks", f"#{NS}:knapping/verdigris_chert"]})
+    f"#{NS}:hard_knapping_stones", f"#{NS}:soft_knapping_stones"]})
 w(f"data/{NS}/tags/item/hammerstones.json", {"values": [
     f"#{NS}:loose_rocks", "minecraft:flint", {"id": "#c:cobblestones", "required": False}]})
 w(f"data/{NS}/tags/block/ground_clutter.json", {"values": [f"{NS}:loose_{r}" for r in ROCKS] + [f"{NS}:fallen_sticks"]})
@@ -157,8 +168,8 @@ for b in ["forest", "taiga", "jungle"]:
 # ---- recipes: handles, bindings, shafts and fletching off the crafting grid (no part builder at Act 0)
 def part(item, material, count=1):
     return {"id": item, "count": count, "components": {"minecraft:custom_data": {"Material": material}}}
-w(f"data/{NS}/recipe/act0/tool_handle.json", {"type": "minecraft:crafting_shaped", "category": "equipment",
-  "pattern": ["s", "s"], "key": {"s": {"tag": "c:rods/wooden"}}, "result": part("tconstruct:tool_handle", "tconstruct:wood")})
+# No handle recipe: a handle is whittled from a stick or carved from a bone with a knife (exile/knapping/tool_handle.json),
+# and its grade goes into the tool's (assembly/).
 # No tough handle: it is merged into the tool handle (tools/gen_one_handle.py); heavy tools take 2 handles.
 w(f"data/{NS}/recipe/act0/tool_binding_string.json", {"type": "minecraft:crafting_shapeless", "category": "equipment",
   "ingredients": [{"tag": "c:strings"}, {"tag": "c:strings"}], "result": part("tconstruct:tool_binding", "tconstruct:string")})

@@ -18,6 +18,7 @@ TerraFirmaCraft, Valheim, RimWorld, Stardew Valley, Satisfactory and Factorio. T
 ## Status (2026-11-29)
 
 - **In the pack**, on branch `claude/inspiration-mods` (worktree `.claude/worktrees/inspiration-mods`): Carry On, Diagonal Fences, Walls and Windows, Just Mob Heads, Toni's Immersive Lanterns, Dynamic FPS and Controlling, with their libraries. The libraries are Puzzles Lib, Collective, Accessories, the Accessories Compatibility Layer, owo-lib, TxniLib, Sodium Dynamic Lights and Searchables. The rows are in `pack/ROSTER.md` and boot runs 14 to 17 are in `pack/BOOT-TEST.md`.
+- **Roofing and stone pass (#320)**, on branch `claude/roofing-stone-pass-9ee407`: Macaw's Roofs and Stoneworks are in, with Quark's thatch (on by default) as the one thatch. Ledger, Chipped groups, the stone family and the one-block-per-job settlement are in `docs/progression/families/decor.md`. In-game checks: #355.
 - **Configs shipped:**
   - Just Mob Heads' random drop chance is 0, because #299 drops heads by kill count instead.
   - Carry On picks up no entities (its entity whitelist is empty) and can't lift Lootr containers. The Construction gate is #298.
@@ -182,6 +183,7 @@ Each was checked on Modrinth on 2026-11-29 for a NeoForge 1.21.1 build.
 - **The ward.** A trophy mounted inside a settlement's bounds (Commons) stops that species spawning naturally within those bounds. Players within 16 blocks of it see that mob's bestiary weaknesses stage, even if they haven't studied it. Frontier's raids are unaffected: raiders are sent, and they don't spawn naturally.
 - **Cost on the server.** Each settlement keeps a small set of warded species, and the spawn check looks a species up in that set. Nothing ticks.
 - **Elsewhere.** A trophy is decor with a value row (room score) and counts as a museum exhibit (idea 7).
+- **As built (#299).** Kills are their own tally (Core `hunt/HuntTrophies`), because a sketch is a study but not a kill. A hunt banner is a vanilla banner: its field is the dye nearest the spawn egg's background, and it carries our hunt trophy pattern (a horned skull over crossed spears, `tools/textures/hunt_trophy_pattern.py`) in the dye nearest the egg's spots. That way it hangs on walls, flies from Banner Flags and goes on Bedspreads with no code of ours. Every trophy carries the `exile_core:trophy` component. The placed block keeps the component, so the ward never maps head textures back to mobs. The spawn check runs on `SpawnPlacementCheck` (natural and chunk-generation spawns only), as one lookup in a species index rebuilt only when a trophy goes up or comes down. Still to do: the bestiary reveal (#364, once #19's book lands), the museum (#365), and trophies on stands or hung before a town is founded (#367).
 
 ## Part 4: a further lean wave (2026-11-29)
 

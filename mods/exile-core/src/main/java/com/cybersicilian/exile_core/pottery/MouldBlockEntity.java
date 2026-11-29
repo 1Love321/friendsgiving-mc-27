@@ -103,6 +103,7 @@ public class MouldBlockEntity extends BlockEntity {
         ItemStack out = cast;
         cast = ItemStack.EMPTY;
         broken = true;
+        com.cybersicilian.exile_core.hints.ExileHints.acquiredHint(player, out);
         if (!player.getInventory().add(out)) player.drop(out, false);
         if (level != null) {
             level.playSound(null, worldPosition, SoundEvents.DECORATED_POT_SHATTER, SoundSource.BLOCKS, 0.8f, 1.1f);

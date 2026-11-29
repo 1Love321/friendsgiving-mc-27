@@ -43,6 +43,15 @@ VOICE=config/voicechat/voicechat-server.properties
 # Boot inside the pack's memory budget (docs/memory-budget.md): BOOT_XMX, default 8G. Without a cap the JVM takes a
 # quarter of the machine (32 GB on a 128 GB Mac), which hides a pack that no longer fits. GC log in logs/gc.log.
 printf -- '-Xmx%s\n-Xlog:gc*:file=logs/gc.log:time,uptime\n' "${BOOT_XMX:-8G}" > user_jvm_args.txt
+# Our data packs (datapacks/*/pack.mcmeta) go into the world the server loads, mirrored from the repo on every boot.
+# A copy left from an earlier run goes stale (#308: an old exile-progression without its mod_loaded conditions kept
+# Create Aeronautics' engine recipe after the mod was set aside, and Create's parser threw at datapack load).
+LEVEL="$(sed -n 's/^level-name=//p' server.properties)"; LEVEL="${LEVEL:-world}"
+mkdir -p "$LEVEL/datapacks"
+for dp in "$ROOT"/datapacks/*/pack.mcmeta; do
+  name="$(basename "$(dirname "$dp")")"
+  rsync -a --delete "$(dirname "$dp")/" "$LEVEL/datapacks/$name/" && echo "Data pack $name -> $LEVEL/datapacks"
+done
 rm -f boot.log
 mkfifo -m 600 console.fifo 2>/dev/null || true
 # Hold the console open for the whole run so no writer closing it ends the server's input; every stop goes through fd 3.

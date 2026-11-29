@@ -71,7 +71,11 @@ configurations {
 }
 
 repositories {
-    // Modrinth's maven, for First Aid New (the pack's one health mod; Exile Core's body reads its damage model).
+    exclusiveContent {
+        forRepository { maven { name = 'CurseMaven'; url = 'https://cursemaven.com' } }
+        filter { includeGroup 'curse.maven' }
+    }
+    // Modrinth's maven, for the pack-pinned optional integrations.
     exclusiveContent {
         forRepository { maven { name = 'Modrinth'; url = 'https://api.modrinth.com/maven' } }
         filter { includeGroup 'maven.modrinth' }
@@ -84,6 +88,11 @@ repositories {
 }
 
 dependencies {
+    // Match the pack's pinned Neo Tinkers and Neo Mantle for the crucible integration GameTest.
+    if (project.hasProperty('withTinkers')) {
+        localRuntime 'curse.maven:neotinkers-1809650:9674115'
+        localRuntime 'curse.maven:neomantle-1809664:9645601'
+    }
     // Other pack mods this one integrates with go here, e.g. compileOnly for an API, localRuntime to test with it.
     // First Aid New 1.3.6+neoforge1.21.1 (project yNbhkSj2, version WLe7DUE0; API LGPL-2.1, mod GPL-3.0).
     // A soft dependency: only body/compat names its classes, behind ModList.isLoaded("firstaid").
@@ -116,6 +125,30 @@ dependencies {
     // for the bullet-slot hooks in compat/guns, which are @Pseudo mixins: they apply only when the mod is there.
     compileOnly 'maven.modrinth:yOy4oSzi:ulTMIOdu'
     compileOnly 'maven.modrinth:5m2kV8xK:zd7xJnqO'
+
+    // EMI 1.1.24+1.21.1 (Modrinth fRiHVvU7, version 5sIPA1To: the file pack/mods/emi.pw.toml pins), the pack's recipe
+    // viewer. Optional: only compat/emi names its classes, and EMI finds the plugin by its @EmiEntrypoint.
+    compileOnly 'maven.modrinth:fRiHVvU7:5sIPA1To'
+    localRuntime 'maven.modrinth:fRiHVvU7:5sIPA1To'
+    // Iron's Spells 3.16.4 and Iron's Lib 2.4.0, matching pack/mods/*.pw.toml.
+    // Only compat/client/IronsSpellbooksCompat names Iron's API, behind its loaded-mod guard.
+    compileOnly 'maven.modrinth:s4OWxYQQ:Gzh2DpBL'
+    localRuntime 'maven.modrinth:s4OWxYQQ:Gzh2DpBL'
+    localRuntime 'maven.modrinth:9nfaJPtX:26w23ufT'
+    // Iron's development-runtime companions, also pinned to the pack.
+    localRuntime 'maven.modrinth:8BmcQJ2H:fTQxFFMT' // GeckoLib
+    localRuntime 'maven.modrinth:gedNE4y2:HJZB6bmA' // playerAnimator
+    // Curios (declared above, for the ammo slots) also lets the inventory screen show accessory slots.
+    // Sophisticated Backpacks 3.26.23 and Core 1.5.43 (the pack's pins): the worn pack's rows show in the inventory.
+    compileOnly 'maven.modrinth:TyCTlI4b:8YikAvYD'
+    compileOnly 'maven.modrinth:nmoqTijg:h272jVeM'
+    // Carry On 2.2.6.13 (project joEfVgkn, version PV8oLZ1q; LGPL-3.0). A soft dependency: only carry/ names its
+    // classes, behind ModList.isLoaded("carryon"); Construction gates what it can lift (#298).
+    compileOnly 'maven.modrinth:joEfVgkn:PV8oLZ1q'
+    // Just Mob Heads 1.21.1-9.7 (project jzTUm9hE, version B2kIPB5a; ARR, compiled against, never bundled): hunt
+    // trophies for vanilla mobs are its heads. Only hunt/MobHeadsCompat names its classes, behind
+    // ModList.isLoaded("justmobheads").
+    compileOnly 'maven.modrinth:jzTUm9hE:B2kIPB5a'
     // Botania 1.21.1-457 snapshot 20261116.071116-33 (Botania License), the same jar as pack/mods/botania.pw.toml.
     // Soft: only compat/botania names its classes, behind ModList.isLoaded("botania") and CEI (Liquid Resonance).
     compileOnly('vazkii.botania:botania-neoforge-1.21.1:457-20261116.071116-33') { transitive = false } // its POM names JEI, Curios, Patchouli: pinned here instead

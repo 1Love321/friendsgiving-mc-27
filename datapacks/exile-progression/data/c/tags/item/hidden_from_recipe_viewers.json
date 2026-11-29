@@ -6894,6 +6894,10 @@
       "required": false
     },
     {
+      "id": "chipped:basalt_bricks",
+      "required": false
+    },
+    {
       "id": "chipped:calcite_bricks",
       "required": false
     },
@@ -6910,11 +6914,119 @@
       "required": false
     },
     {
+      "id": "chipped:cobbled_andesite",
+      "required": false
+    },
+    {
+      "id": "chipped:cobbled_basalt",
+      "required": false
+    },
+    {
+      "id": "chipped:cobbled_blackstone",
+      "required": false
+    },
+    {
+      "id": "chipped:cobbled_calcite",
+      "required": false
+    },
+    {
+      "id": "chipped:cobbled_dark_prismarine",
+      "required": false
+    },
+    {
+      "id": "chipped:cobbled_diorite",
+      "required": false
+    },
+    {
+      "id": "chipped:cobbled_end_stone",
+      "required": false
+    },
+    {
+      "id": "chipped:cobbled_granite",
+      "required": false
+    },
+    {
+      "id": "chipped:cobbled_netherrack",
+      "required": false
+    },
+    {
+      "id": "chipped:cobbled_prismarine",
+      "required": false
+    },
+    {
+      "id": "chipped:cobbled_red_sandstone",
+      "required": false
+    },
+    {
+      "id": "chipped:cobbled_sandstone",
+      "required": false
+    },
+    {
+      "id": "chipped:cobbled_tuff",
+      "required": false
+    },
+    {
       "id": "chipped:cobblestone_bricks",
       "required": false
     },
     {
+      "id": "chipped:cracked_andesite_bricks",
+      "required": false
+    },
+    {
+      "id": "chipped:cracked_basalt_bricks",
+      "required": false
+    },
+    {
+      "id": "chipped:cracked_calcite_bricks",
+      "required": false
+    },
+    {
+      "id": "chipped:cracked_dark_prismarine_bricks",
+      "required": false
+    },
+    {
+      "id": "chipped:cracked_diorite_bricks",
+      "required": false
+    },
+    {
+      "id": "chipped:cracked_end_stone_bricks",
+      "required": false
+    },
+    {
+      "id": "chipped:cracked_granite_bricks",
+      "required": false
+    },
+    {
+      "id": "chipped:cracked_netherrack_bricks",
+      "required": false
+    },
+    {
+      "id": "chipped:cracked_prismarine_bricks",
+      "required": false
+    },
+    {
+      "id": "chipped:cracked_red_sandstone_bricks",
+      "required": false
+    },
+    {
+      "id": "chipped:cracked_sandstone_bricks",
+      "required": false
+    },
+    {
+      "id": "chipped:cracked_tuff_bricks",
+      "required": false
+    },
+    {
       "id": "chipped:crying_obsidian",
+      "required": false
+    },
+    {
+      "id": "chipped:dark_prismarine_bricks",
+      "required": false
+    },
+    {
+      "id": "chipped:dark_prismarine_pillar",
       "required": false
     },
     {
@@ -6943,6 +7055,10 @@
     },
     {
       "id": "chipped:end_stone_bricks",
+      "required": false
+    },
+    {
+      "id": "chipped:end_stone_pillar",
       "required": false
     },
     {
@@ -7006,6 +7122,10 @@
       "required": false
     },
     {
+      "id": "chipped:polished_dark_prismarine",
+      "required": false
+    },
+    {
       "id": "chipped:polished_deepslate",
       "required": false
     },
@@ -7018,7 +7138,19 @@
       "required": false
     },
     {
+      "id": "chipped:polished_end_stone",
+      "required": false
+    },
+    {
       "id": "chipped:polished_granite",
+      "required": false
+    },
+    {
+      "id": "chipped:polished_netherrack",
+      "required": false
+    },
+    {
+      "id": "chipped:polished_prismarine",
       "required": false
     },
     {
@@ -7030,7 +7162,15 @@
       "required": false
     },
     {
+      "id": "chipped:prismarine_pillar",
+      "required": false
+    },
+    {
       "id": "chipped:red_sandstone_bricks",
+      "required": false
+    },
+    {
+      "id": "chipped:red_sandstone_pillar",
       "required": false
     },
     {
@@ -7039,6 +7179,10 @@
     },
     {
       "id": "chipped:sandstone_bricks",
+      "required": false
+    },
+    {
+      "id": "chipped:sandstone_pillar",
       "required": false
     },
     {
@@ -26322,6 +26466,10 @@
       "required": false
     },
     {
+      "id": "minecraft:blast_furnace",
+      "required": false
+    },
+    {
       "id": "minecraft:blaze_spawn_egg",
       "required": false
     },
@@ -26519,6 +26667,14 @@
     },
     {
       "id": "minecraft:frog_spawn_egg",
+      "required": false
+    },
+    {
+      "id": "minecraft:furnace",
+      "required": false
+    },
+    {
+      "id": "minecraft:furnace_minecart",
       "required": false
     },
     {
@@ -34358,6 +34514,290 @@
       "required": false
     },
     {
+      "id": "stoneworks:andesite_brick_slab",
+      "required": false
+    },
+    {
+      "id": "stoneworks:andesite_brick_stairs",
+      "required": false
+    },
+    {
+      "id": "stoneworks:andesite_brick_wall",
+      "required": false
+    },
+    {
+      "id": "stoneworks:andesite_bricks",
+      "required": false
+    },
+    {
+      "id": "stoneworks:andesite_pillar",
+      "required": false
+    },
+    {
+      "id": "stoneworks:andesite_tile_slab",
+      "required": false
+    },
+    {
+      "id": "stoneworks:andesite_tile_stairs",
+      "required": false
+    },
+    {
+      "id": "stoneworks:andesite_tile_wall",
+      "required": false
+    },
+    {
+      "id": "stoneworks:andesite_tiles",
+      "required": false
+    },
+    {
+      "id": "stoneworks:blackstone_pillar",
+      "required": false
+    },
+    {
+      "id": "stoneworks:blackstone_tile_slab",
+      "required": false
+    },
+    {
+      "id": "stoneworks:blackstone_tile_stairs",
+      "required": false
+    },
+    {
+      "id": "stoneworks:blackstone_tile_wall",
+      "required": false
+    },
+    {
+      "id": "stoneworks:blackstone_tiles",
+      "required": false
+    },
+    {
+      "id": "stoneworks:calcite_brick_slab",
+      "required": false
+    },
+    {
+      "id": "stoneworks:calcite_brick_stairs",
+      "required": false
+    },
+    {
+      "id": "stoneworks:calcite_brick_wall",
+      "required": false
+    },
+    {
+      "id": "stoneworks:calcite_bricks",
+      "required": false
+    },
+    {
+      "id": "stoneworks:calcite_pillar",
+      "required": false
+    },
+    {
+      "id": "stoneworks:calcite_tile_slab",
+      "required": false
+    },
+    {
+      "id": "stoneworks:calcite_tile_stairs",
+      "required": false
+    },
+    {
+      "id": "stoneworks:calcite_tile_wall",
+      "required": false
+    },
+    {
+      "id": "stoneworks:calcite_tiles",
+      "required": false
+    },
+    {
+      "id": "stoneworks:deepslate_pillar",
+      "required": false
+    },
+    {
+      "id": "stoneworks:diorite_brick_slab",
+      "required": false
+    },
+    {
+      "id": "stoneworks:diorite_brick_stairs",
+      "required": false
+    },
+    {
+      "id": "stoneworks:diorite_brick_wall",
+      "required": false
+    },
+    {
+      "id": "stoneworks:diorite_bricks",
+      "required": false
+    },
+    {
+      "id": "stoneworks:diorite_pillar",
+      "required": false
+    },
+    {
+      "id": "stoneworks:diorite_tile_slab",
+      "required": false
+    },
+    {
+      "id": "stoneworks:diorite_tile_stairs",
+      "required": false
+    },
+    {
+      "id": "stoneworks:diorite_tile_wall",
+      "required": false
+    },
+    {
+      "id": "stoneworks:diorite_tiles",
+      "required": false
+    },
+    {
+      "id": "stoneworks:granite_brick_slab",
+      "required": false
+    },
+    {
+      "id": "stoneworks:granite_brick_stairs",
+      "required": false
+    },
+    {
+      "id": "stoneworks:granite_brick_wall",
+      "required": false
+    },
+    {
+      "id": "stoneworks:granite_bricks",
+      "required": false
+    },
+    {
+      "id": "stoneworks:granite_pillar",
+      "required": false
+    },
+    {
+      "id": "stoneworks:granite_tile_slab",
+      "required": false
+    },
+    {
+      "id": "stoneworks:granite_tile_stairs",
+      "required": false
+    },
+    {
+      "id": "stoneworks:granite_tile_wall",
+      "required": false
+    },
+    {
+      "id": "stoneworks:granite_tiles",
+      "required": false
+    },
+    {
+      "id": "stoneworks:nether_brick_pillar",
+      "required": false
+    },
+    {
+      "id": "stoneworks:netherrack_brick_slab",
+      "required": false
+    },
+    {
+      "id": "stoneworks:netherrack_brick_stairs",
+      "required": false
+    },
+    {
+      "id": "stoneworks:netherrack_brick_wall",
+      "required": false
+    },
+    {
+      "id": "stoneworks:netherrack_bricks",
+      "required": false
+    },
+    {
+      "id": "stoneworks:polished_calcite",
+      "required": false
+    },
+    {
+      "id": "stoneworks:polished_calcite_slab",
+      "required": false
+    },
+    {
+      "id": "stoneworks:polished_calcite_stairs",
+      "required": false
+    },
+    {
+      "id": "stoneworks:prismarine_brick_slab",
+      "required": false
+    },
+    {
+      "id": "stoneworks:prismarine_brick_stairs",
+      "required": false
+    },
+    {
+      "id": "stoneworks:prismarine_bricks",
+      "required": false
+    },
+    {
+      "id": "stoneworks:red_sandstone_brick_slab",
+      "required": false
+    },
+    {
+      "id": "stoneworks:red_sandstone_brick_stairs",
+      "required": false
+    },
+    {
+      "id": "stoneworks:red_sandstone_brick_wall",
+      "required": false
+    },
+    {
+      "id": "stoneworks:red_sandstone_bricks",
+      "required": false
+    },
+    {
+      "id": "stoneworks:sandstone_brick_slab",
+      "required": false
+    },
+    {
+      "id": "stoneworks:sandstone_brick_stairs",
+      "required": false
+    },
+    {
+      "id": "stoneworks:sandstone_brick_wall",
+      "required": false
+    },
+    {
+      "id": "stoneworks:sandstone_bricks",
+      "required": false
+    },
+    {
+      "id": "stoneworks:stone_pillar",
+      "required": false
+    },
+    {
+      "id": "stoneworks:stone_tile_slab",
+      "required": false
+    },
+    {
+      "id": "stoneworks:stone_tile_stairs",
+      "required": false
+    },
+    {
+      "id": "stoneworks:stone_tile_wall",
+      "required": false
+    },
+    {
+      "id": "stoneworks:stone_tiles",
+      "required": false
+    },
+    {
+      "id": "stoneworks:tuff_pillar",
+      "required": false
+    },
+    {
+      "id": "stoneworks:tuff_tile_slab",
+      "required": false
+    },
+    {
+      "id": "stoneworks:tuff_tile_stairs",
+      "required": false
+    },
+    {
+      "id": "stoneworks:tuff_tile_wall",
+      "required": false
+    },
+    {
+      "id": "stoneworks:tuff_tiles",
+      "required": false
+    },
+    {
       "id": "storagedrawers:creative_storage_upgrade",
       "required": false
     },
@@ -37178,6 +37618,434 @@
       "required": false
     },
     {
+      "id": "tide:abyss_angler_spawn_egg",
+      "required": false
+    },
+    {
+      "id": "tide:alpha_fish_spawn_egg",
+      "required": false
+    },
+    {
+      "id": "tide:amber_rockfish_spawn_egg",
+      "required": false
+    },
+    {
+      "id": "tide:anchovy_spawn_egg",
+      "required": false
+    },
+    {
+      "id": "tide:angelfish_spawn_egg",
+      "required": false
+    },
+    {
+      "id": "tide:anglerfish_spawn_egg",
+      "required": false
+    },
+    {
+      "id": "tide:aquathorn_spawn_egg",
+      "required": false
+    },
+    {
+      "id": "tide:arapaima_spawn_egg",
+      "required": false
+    },
+    {
+      "id": "tide:ash_perch_spawn_egg",
+      "required": false
+    },
+    {
+      "id": "tide:bedrock_bug_spawn_egg",
+      "required": false
+    },
+    {
+      "id": "tide:bedrock_tetra_spawn_egg",
+      "required": false
+    },
+    {
+      "id": "tide:black_crappie_spawn_egg",
+      "required": false
+    },
+    {
+      "id": "tide:blazing_swordfish_spawn_egg",
+      "required": false
+    },
+    {
+      "id": "tide:blossom_bass_spawn_egg",
+      "required": false
+    },
+    {
+      "id": "tide:blue_neonfish_spawn_egg",
+      "required": false
+    },
+    {
+      "id": "tide:bluegill_spawn_egg",
+      "required": false
+    },
+    {
+      "id": "tide:brook_trout_spawn_egg",
+      "required": false
+    },
+    {
+      "id": "tide:bull_shark_spawn_egg",
+      "required": false
+    },
+    {
+      "id": "tide:carp_spawn_egg",
+      "required": false
+    },
+    {
+      "id": "tide:catfish_spawn_egg",
+      "required": false
+    },
+    {
+      "id": "tide:cave_crawler_spawn_egg",
+      "required": false
+    },
+    {
+      "id": "tide:cave_eel_spawn_egg",
+      "required": false
+    },
+    {
+      "id": "tide:chasm_eel_spawn_egg",
+      "required": false
+    },
+    {
+      "id": "tide:chorus_cod_spawn_egg",
+      "required": false
+    },
+    {
+      "id": "tide:coelacanth_spawn_egg",
+      "required": false
+    },
+    {
+      "id": "tide:crimson_fangjaw_spawn_egg",
+      "required": false
+    },
+    {
+      "id": "tide:crystal_shrimp_spawn_egg",
+      "required": false
+    },
+    {
+      "id": "tide:crystalline_carp_spawn_egg",
+      "required": false
+    },
+    {
+      "id": "tide:darkness_eater_spawn_egg",
+      "required": false
+    },
+    {
+      "id": "tide:deep_blue_spawn_egg",
+      "required": false
+    },
+    {
+      "id": "tide:deep_grouper_spawn_egg",
+      "required": false
+    },
+    {
+      "id": "tide:devils_hole_pupfish_spawn_egg",
+      "required": false
+    },
+    {
+      "id": "tide:dragon_fish_spawn_egg",
+      "required": false
+    },
+    {
+      "id": "tide:dragonfin_boots",
+      "required": false
+    },
+    {
+      "id": "tide:dripstone_darter_spawn_egg",
+      "required": false
+    },
+    {
+      "id": "tide:dutchman_sock_spawn_egg",
+      "required": false
+    },
+    {
+      "id": "tide:echo_snapper_spawn_egg",
+      "required": false
+    },
+    {
+      "id": "tide:elytrout_spawn_egg",
+      "required": false
+    },
+    {
+      "id": "tide:ember_koi_spawn_egg",
+      "required": false
+    },
+    {
+      "id": "tide:ender_glider_spawn_egg",
+      "required": false
+    },
+    {
+      "id": "tide:enderfin_spawn_egg",
+      "required": false
+    },
+    {
+      "id": "tide:endergazer_spawn_egg",
+      "required": false
+    },
+    {
+      "id": "tide:fish_satchel",
+      "required": false
+    },
+    {
+      "id": "tide:fishing_journal",
+      "required": false
+    },
+    {
+      "id": "tide:fishy_note",
+      "required": false
+    },
+    {
+      "id": "tide:flounder_spawn_egg",
+      "required": false
+    },
+    {
+      "id": "tide:frostbite_flounder_spawn_egg",
+      "required": false
+    },
+    {
+      "id": "tide:gilded_minnow_spawn_egg",
+      "required": false
+    },
+    {
+      "id": "tide:glowfish_spawn_egg",
+      "required": false
+    },
+    {
+      "id": "tide:great_white_shark_spawn_egg",
+      "required": false
+    },
+    {
+      "id": "tide:guppy_spawn_egg",
+      "required": false
+    },
+    {
+      "id": "tide:incandescent_larva_spawn_egg",
+      "required": false
+    },
+    {
+      "id": "tide:inferno_guppy_spawn_egg",
+      "required": false
+    },
+    {
+      "id": "tide:iron_tetra_spawn_egg",
+      "required": false
+    },
+    {
+      "id": "tide:judgment_fish_spawn_egg",
+      "required": false
+    },
+    {
+      "id": "tide:lapis_lanternfish_spawn_egg",
+      "required": false
+    },
+    {
+      "id": "tide:largemouth_bass_spawn_egg",
+      "required": false
+    },
+    {
+      "id": "tide:luminescent_jellyfish_spawn_egg",
+      "required": false
+    },
+    {
+      "id": "tide:mackerel_spawn_egg",
+      "required": false
+    },
+    {
+      "id": "tide:magma_mackerel_spawn_egg",
+      "required": false
+    },
+    {
+      "id": "tide:mahi_mahi_spawn_egg",
+      "required": false
+    },
+    {
+      "id": "tide:manta_ray_spawn_egg",
+      "required": false
+    },
+    {
+      "id": "tide:mantyvern_spawn_egg",
+      "required": false
+    },
+    {
+      "id": "tide:marstilus_spawn_egg",
+      "required": false
+    },
+    {
+      "id": "tide:midas_fish_spawn_egg",
+      "required": false
+    },
+    {
+      "id": "tide:mirage_catfish_spawn_egg",
+      "required": false
+    },
+    {
+      "id": "tide:mooneye_spawn_egg",
+      "required": false
+    },
+    {
+      "id": "tide:nephrosilu_spawn_egg",
+      "required": false
+    },
+    {
+      "id": "tide:neptune_koi_spawn_egg",
+      "required": false
+    },
+    {
+      "id": "tide:obsidian_pike_spawn_egg",
+      "required": false
+    },
+    {
+      "id": "tide:ocean_perch_spawn_egg",
+      "required": false
+    },
+    {
+      "id": "tide:pale_clubfish_spawn_egg",
+      "required": false
+    },
+    {
+      "id": "tide:pentapus_spawn_egg",
+      "required": false
+    },
+    {
+      "id": "tide:pike_spawn_egg",
+      "required": false
+    },
+    {
+      "id": "tide:pluto_snail_spawn_egg",
+      "required": false
+    },
+    {
+      "id": "tide:rainbow_trout_spawn_egg",
+      "required": false
+    },
+    {
+      "id": "tide:red_40_spawn_egg",
+      "required": false
+    },
+    {
+      "id": "tide:red_snapper_spawn_egg",
+      "required": false
+    },
+    {
+      "id": "tide:sailfish_spawn_egg",
+      "required": false
+    },
+    {
+      "id": "tide:sand_tiger_shark_spawn_egg",
+      "required": false
+    },
+    {
+      "id": "tide:saturn_cuttlefish_spawn_egg",
+      "required": false
+    },
+    {
+      "id": "tide:shadow_shark_spawn_egg",
+      "required": false
+    },
+    {
+      "id": "tide:shadow_snapper_spawn_egg",
+      "required": false
+    },
+    {
+      "id": "tide:shooting_starfish_spawn_egg",
+      "required": false
+    },
+    {
+      "id": "tide:sleepy_carp_spawn_egg",
+      "required": false
+    },
+    {
+      "id": "tide:slimy_salmon_spawn_egg",
+      "required": false
+    },
+    {
+      "id": "tide:smallmouth_bass_spawn_egg",
+      "required": false
+    },
+    {
+      "id": "tide:snatcher_squid_spawn_egg",
+      "required": false
+    },
+    {
+      "id": "tide:snook_spawn_egg",
+      "required": false
+    },
+    {
+      "id": "tide:soulscale_spawn_egg",
+      "required": false
+    },
+    {
+      "id": "tide:spore_stalker_spawn_egg",
+      "required": false
+    },
+    {
+      "id": "tide:starlight_bow",
+      "required": false
+    },
+    {
+      "id": "tide:sturgeon_spawn_egg",
+      "required": false
+    },
+    {
+      "id": "tide:sun_emblem_spawn_egg",
+      "required": false
+    },
+    {
+      "id": "tide:swordfish_spawn_egg",
+      "required": false
+    },
+    {
+      "id": "tide:tuna_spawn_egg",
+      "required": false
+    },
+    {
+      "id": "tide:uranias_pisces_spawn_egg",
+      "required": false
+    },
+    {
+      "id": "tide:vengeance_spawn_egg",
+      "required": false
+    },
+    {
+      "id": "tide:violet_carp_spawn_egg",
+      "required": false
+    },
+    {
+      "id": "tide:voidseeker_spawn_egg",
+      "required": false
+    },
+    {
+      "id": "tide:volcano_tuna_spawn_egg",
+      "required": false
+    },
+    {
+      "id": "tide:walleye_spawn_egg",
+      "required": false
+    },
+    {
+      "id": "tide:warped_guppy_spawn_egg",
+      "required": false
+    },
+    {
+      "id": "tide:white_crappie_spawn_egg",
+      "required": false
+    },
+    {
+      "id": "tide:windbass_spawn_egg",
+      "required": false
+    },
+    {
+      "id": "tide:witherfin_spawn_egg",
+      "required": false
+    },
+    {
+      "id": "tide:yellow_perch_spawn_egg",
+      "required": false
+    },
+    {
       "id": "toms_storage:adv_wireless_terminal",
       "required": false
     },
@@ -39595,6 +40463,686 @@
     },
     {
       "id": "variantsandventures:verdant_spawn_egg",
+      "required": false
+    },
+    {
+      "id": "mysticalagriculture:armadillo_essence",
+      "required": false
+    },
+    {
+      "id": "mysticalagriculture:armadillo_seeds",
+      "required": false
+    },
+    {
+      "id": "mysticalagriculture:augment",
+      "required": false
+    },
+    {
+      "id": "mysticalagriculture:awakened_supremium_block",
+      "required": false
+    },
+    {
+      "id": "mysticalagriculture:awakened_supremium_essence",
+      "required": false
+    },
+    {
+      "id": "mysticalagriculture:awakened_supremium_growth_accelerator",
+      "required": false
+    },
+    {
+      "id": "mysticalagriculture:awakened_supremium_ingot",
+      "required": false
+    },
+    {
+      "id": "mysticalagriculture:awakened_supremium_sword",
+      "required": false
+    },
+    {
+      "id": "mysticalagriculture:awakened_supremium_upgrade",
+      "required": false
+    },
+    {
+      "id": "mysticalagriculture:awakened_supremium_watering_can",
+      "required": false
+    },
+    {
+      "id": "mysticalagriculture:awakening_altar",
+      "required": false
+    },
+    {
+      "id": "mysticalagriculture:awakening_pedestal",
+      "required": false
+    },
+    {
+      "id": "mysticalagriculture:basalz_essence",
+      "required": false
+    },
+    {
+      "id": "mysticalagriculture:basalz_seeds",
+      "required": false
+    },
+    {
+      "id": "mysticalagriculture:blank_record",
+      "required": false
+    },
+    {
+      "id": "mysticalagriculture:blank_skull",
+      "required": false
+    },
+    {
+      "id": "mysticalagriculture:blaze_essence",
+      "required": false
+    },
+    {
+      "id": "mysticalagriculture:blaze_seeds",
+      "required": false
+    },
+    {
+      "id": "mysticalagriculture:blitz_essence",
+      "required": false
+    },
+    {
+      "id": "mysticalagriculture:blitz_seeds",
+      "required": false
+    },
+    {
+      "id": "mysticalagriculture:blizz_essence",
+      "required": false
+    },
+    {
+      "id": "mysticalagriculture:blizz_seeds",
+      "required": false
+    },
+    {
+      "id": "mysticalagriculture:breeze_essence",
+      "required": false
+    },
+    {
+      "id": "mysticalagriculture:breeze_seeds",
+      "required": false
+    },
+    {
+      "id": "mysticalagriculture:chicken_essence",
+      "required": false
+    },
+    {
+      "id": "mysticalagriculture:chicken_seeds",
+      "required": false
+    },
+    {
+      "id": "mysticalagriculture:cognizant_dust",
+      "required": false
+    },
+    {
+      "id": "mysticalagriculture:cow_essence",
+      "required": false
+    },
+    {
+      "id": "mysticalagriculture:cow_seeds",
+      "required": false
+    },
+    {
+      "id": "mysticalagriculture:creeper_essence",
+      "required": false
+    },
+    {
+      "id": "mysticalagriculture:creeper_seeds",
+      "required": false
+    },
+    {
+      "id": "mysticalagriculture:deepslate_inferium_ore",
+      "required": false
+    },
+    {
+      "id": "mysticalagriculture:deepslate_prosperity_ore",
+      "required": false
+    },
+    {
+      "id": "mysticalagriculture:enchanter",
+      "required": false
+    },
+    {
+      "id": "mysticalagriculture:enderman_essence",
+      "required": false
+    },
+    {
+      "id": "mysticalagriculture:enderman_seeds",
+      "required": false
+    },
+    {
+      "id": "mysticalagriculture:essence_ingot",
+      "required": false
+    },
+    {
+      "id": "mysticalagriculture:essence_vessel",
+      "required": false
+    },
+    {
+      "id": "mysticalagriculture:experience_capsule",
+      "required": false
+    },
+    {
+      "id": "mysticalagriculture:experience_droplet",
+      "required": false
+    },
+    {
+      "id": "mysticalagriculture:experience_essence",
+      "required": false
+    },
+    {
+      "id": "mysticalagriculture:experience_seeds",
+      "required": false
+    },
+    {
+      "id": "mysticalagriculture:fish_essence",
+      "required": false
+    },
+    {
+      "id": "mysticalagriculture:fish_seeds",
+      "required": false
+    },
+    {
+      "id": "mysticalagriculture:furnace",
+      "required": false
+    },
+    {
+      "id": "mysticalagriculture:ghast_essence",
+      "required": false
+    },
+    {
+      "id": "mysticalagriculture:ghast_seeds",
+      "required": false
+    },
+    {
+      "id": "mysticalagriculture:imperium_growth_accelerator",
+      "required": false
+    },
+    {
+      "id": "mysticalagriculture:imperium_ingot",
+      "required": false
+    },
+    {
+      "id": "mysticalagriculture:imperium_sword",
+      "required": false
+    },
+    {
+      "id": "mysticalagriculture:imperium_upgrade",
+      "required": false
+    },
+    {
+      "id": "mysticalagriculture:imperium_watering_can",
+      "required": false
+    },
+    {
+      "id": "mysticalagriculture:inferium_ingot",
+      "required": false
+    },
+    {
+      "id": "mysticalagriculture:inferium_ore",
+      "required": false
+    },
+    {
+      "id": "mysticalagriculture:inferium_sword",
+      "required": false
+    },
+    {
+      "id": "mysticalagriculture:inferium_upgrade",
+      "required": false
+    },
+    {
+      "id": "mysticalagriculture:inferium_watering_can",
+      "required": false
+    },
+    {
+      "id": "mysticalagriculture:infusion_crystal",
+      "required": false
+    },
+    {
+      "id": "mysticalagriculture:master_infusion_crystal",
+      "required": false
+    },
+    {
+      "id": "mysticalagriculture:phantom_essence",
+      "required": false
+    },
+    {
+      "id": "mysticalagriculture:phantom_seeds",
+      "required": false
+    },
+    {
+      "id": "mysticalagriculture:pig_essence",
+      "required": false
+    },
+    {
+      "id": "mysticalagriculture:pig_seeds",
+      "required": false
+    },
+    {
+      "id": "mysticalagriculture:prosperity_ingot",
+      "required": false
+    },
+    {
+      "id": "mysticalagriculture:prosperity_ore",
+      "required": false
+    },
+    {
+      "id": "mysticalagriculture:prudentium_growth_accelerator",
+      "required": false
+    },
+    {
+      "id": "mysticalagriculture:prudentium_ingot",
+      "required": false
+    },
+    {
+      "id": "mysticalagriculture:prudentium_sword",
+      "required": false
+    },
+    {
+      "id": "mysticalagriculture:prudentium_upgrade",
+      "required": false
+    },
+    {
+      "id": "mysticalagriculture:prudentium_watering_can",
+      "required": false
+    },
+    {
+      "id": "mysticalagriculture:rabbit_essence",
+      "required": false
+    },
+    {
+      "id": "mysticalagriculture:rabbit_seeds",
+      "required": false
+    },
+    {
+      "id": "mysticalagriculture:seed_reprocessor",
+      "required": false
+    },
+    {
+      "id": "mysticalagriculture:sheep_essence",
+      "required": false
+    },
+    {
+      "id": "mysticalagriculture:sheep_seeds",
+      "required": false
+    },
+    {
+      "id": "mysticalagriculture:skeleton_essence",
+      "required": false
+    },
+    {
+      "id": "mysticalagriculture:skeleton_seeds",
+      "required": false
+    },
+    {
+      "id": "mysticalagriculture:slime_essence",
+      "required": false
+    },
+    {
+      "id": "mysticalagriculture:slime_seeds",
+      "required": false
+    },
+    {
+      "id": "mysticalagriculture:soul_dust",
+      "required": false
+    },
+    {
+      "id": "mysticalagriculture:soul_extractor",
+      "required": false
+    },
+    {
+      "id": "mysticalagriculture:soul_glass",
+      "required": false
+    },
+    {
+      "id": "mysticalagriculture:soul_jar",
+      "required": false
+    },
+    {
+      "id": "mysticalagriculture:soul_jar_1",
+      "required": false
+    },
+    {
+      "id": "mysticalagriculture:soul_jar_2",
+      "required": false
+    },
+    {
+      "id": "mysticalagriculture:soul_jar_3",
+      "required": false
+    },
+    {
+      "id": "mysticalagriculture:soul_jar_4",
+      "required": false
+    },
+    {
+      "id": "mysticalagriculture:soul_jar_5",
+      "required": false
+    },
+    {
+      "id": "mysticalagriculture:soul_jar_6",
+      "required": false
+    },
+    {
+      "id": "mysticalagriculture:soul_jar_7",
+      "required": false
+    },
+    {
+      "id": "mysticalagriculture:soul_jar_8",
+      "required": false
+    },
+    {
+      "id": "mysticalagriculture:soul_jar_9",
+      "required": false
+    },
+    {
+      "id": "mysticalagriculture:soularium_crop",
+      "required": false
+    },
+    {
+      "id": "mysticalagriculture:soulium_block",
+      "required": false
+    },
+    {
+      "id": "mysticalagriculture:soulium_crop",
+      "required": false
+    },
+    {
+      "id": "mysticalagriculture:soulium_dagger",
+      "required": false
+    },
+    {
+      "id": "mysticalagriculture:soulium_dust",
+      "required": false
+    },
+    {
+      "id": "mysticalagriculture:soulium_essence",
+      "required": false
+    },
+    {
+      "id": "mysticalagriculture:soulium_gemstone",
+      "required": false
+    },
+    {
+      "id": "mysticalagriculture:soulium_gemstone_block",
+      "required": false
+    },
+    {
+      "id": "mysticalagriculture:soulium_ingot",
+      "required": false
+    },
+    {
+      "id": "mysticalagriculture:soulium_ingot_block",
+      "required": false
+    },
+    {
+      "id": "mysticalagriculture:soulium_nugget",
+      "required": false
+    },
+    {
+      "id": "mysticalagriculture:soulium_ore",
+      "required": false
+    },
+    {
+      "id": "mysticalagriculture:soulium_seed_base",
+      "required": false
+    },
+    {
+      "id": "mysticalagriculture:soulium_seeds",
+      "required": false
+    },
+    {
+      "id": "mysticalagriculture:soulium_spawner",
+      "required": false
+    },
+    {
+      "id": "mysticalagriculture:soulstone",
+      "required": false
+    },
+    {
+      "id": "mysticalagriculture:soulstone_bricks",
+      "required": false
+    },
+    {
+      "id": "mysticalagriculture:soulstone_bricks_slab",
+      "required": false
+    },
+    {
+      "id": "mysticalagriculture:soulstone_bricks_stairs",
+      "required": false
+    },
+    {
+      "id": "mysticalagriculture:soulstone_bricks_wall",
+      "required": false
+    },
+    {
+      "id": "mysticalagriculture:soulstone_chiseled_bricks",
+      "required": false
+    },
+    {
+      "id": "mysticalagriculture:soulstone_cobble",
+      "required": false
+    },
+    {
+      "id": "mysticalagriculture:soulstone_cobble_slab",
+      "required": false
+    },
+    {
+      "id": "mysticalagriculture:soulstone_cobble_stairs",
+      "required": false
+    },
+    {
+      "id": "mysticalagriculture:soulstone_cobble_wall",
+      "required": false
+    },
+    {
+      "id": "mysticalagriculture:soulstone_cracked_bricks",
+      "required": false
+    },
+    {
+      "id": "mysticalagriculture:soulstone_slab",
+      "required": false
+    },
+    {
+      "id": "mysticalagriculture:soulstone_smooth",
+      "required": false
+    },
+    {
+      "id": "mysticalagriculture:soulstone_smooth_slab",
+      "required": false
+    },
+    {
+      "id": "mysticalagriculture:soulstone_stairs",
+      "required": false
+    },
+    {
+      "id": "mysticalagriculture:spider_essence",
+      "required": false
+    },
+    {
+      "id": "mysticalagriculture:spider_seeds",
+      "required": false
+    },
+    {
+      "id": "mysticalagriculture:squid_essence",
+      "required": false
+    },
+    {
+      "id": "mysticalagriculture:squid_seeds",
+      "required": false
+    },
+    {
+      "id": "mysticalagriculture:supremium_growth_accelerator",
+      "required": false
+    },
+    {
+      "id": "mysticalagriculture:supremium_ingot",
+      "required": false
+    },
+    {
+      "id": "mysticalagriculture:supremium_sword",
+      "required": false
+    },
+    {
+      "id": "mysticalagriculture:supremium_upgrade",
+      "required": false
+    },
+    {
+      "id": "mysticalagriculture:supremium_watering_can",
+      "required": false
+    },
+    {
+      "id": "mysticalagriculture:tertium_growth_accelerator",
+      "required": false
+    },
+    {
+      "id": "mysticalagriculture:tertium_ingot",
+      "required": false
+    },
+    {
+      "id": "mysticalagriculture:tertium_sword",
+      "required": false
+    },
+    {
+      "id": "mysticalagriculture:tertium_upgrade",
+      "required": false
+    },
+    {
+      "id": "mysticalagriculture:tertium_watering_can",
+      "required": false
+    },
+    {
+      "id": "mysticalagriculture:tinkering_table",
+      "required": false
+    },
+    {
+      "id": "mysticalagriculture:turtle_essence",
+      "required": false
+    },
+    {
+      "id": "mysticalagriculture:turtle_seeds",
+      "required": false
+    },
+    {
+      "id": "mysticalagriculture:unattuned_augment",
+      "required": false
+    },
+    {
+      "id": "mysticalagriculture:wither_skeleton_essence",
+      "required": false
+    },
+    {
+      "id": "mysticalagriculture:wither_skeleton_seeds",
+      "required": false
+    },
+    {
+      "id": "mysticalagriculture:witherproof_block",
+      "required": false
+    },
+    {
+      "id": "mysticalagriculture:witherproof_bricks",
+      "required": false
+    },
+    {
+      "id": "mysticalagriculture:witherproof_glass",
+      "required": false
+    },
+    {
+      "id": "mysticalagriculture:zombie_essence",
+      "required": false
+    },
+    {
+      "id": "mysticalagriculture:zombie_seeds",
+      "required": false
+    },
+    {
+      "id": "crittersandcompanions:dragonfly_spawn_egg",
+      "required": false
+    },
+    {
+      "id": "crittersandcompanions:dumbo_octopus_spawn_egg",
+      "required": false
+    },
+    {
+      "id": "crittersandcompanions:ferret_spawn_egg",
+      "required": false
+    },
+    {
+      "id": "crittersandcompanions:jumping_spider_spawn_egg",
+      "required": false
+    },
+    {
+      "id": "crittersandcompanions:koi_fish_spawn_egg",
+      "required": false
+    },
+    {
+      "id": "crittersandcompanions:ladybug_spawn_egg",
+      "required": false
+    },
+    {
+      "id": "crittersandcompanions:leaf_insect_spawn_egg",
+      "required": false
+    },
+    {
+      "id": "crittersandcompanions:otter_spawn_egg",
+      "required": false
+    },
+    {
+      "id": "crittersandcompanions:red_panda_spawn_egg",
+      "required": false
+    },
+    {
+      "id": "crittersandcompanions:roly_poly_spawn_egg",
+      "required": false
+    },
+    {
+      "id": "crittersandcompanions:sea_bunny_spawn_egg",
+      "required": false
+    },
+    {
+      "id": "crittersandcompanions:shima_enaga_spawn_egg",
+      "required": false
+    },
+    {
+      "id": "crittersandcompanions:snail_slime_bottle",
+      "required": false
+    },
+    {
+      "id": "crittersandcompanions:snail_spawn_egg",
+      "required": false
+    },
+    {
+      "id": "crittersandcompanions:stag_beetle_spawn_egg",
+      "required": false
+    },
+    {
+      "id": "crittersandcompanions:stick_bug_spawn_egg",
+      "required": false
+    },
+    {
+      "id": "crittersandcompanions:weevil_spawn_egg",
+      "required": false
+    },
+    {
+      "id": "naturalist:cooked_duck",
+      "required": false
+    },
+    {
+      "id": "naturalist:cooked_egg",
+      "required": false
+    },
+    {
+      "id": "naturalist:duck",
+      "required": false
+    },
+    {
+      "id": "naturalist:duck_bucket",
+      "required": false
+    },
+    {
+      "id": "naturalist:duck_egg",
+      "required": false
+    },
+    {
+      "id": "naturalist:chrysalis",
       "required": false
     }
   ]

@@ -46,3 +46,10 @@ changes what data cannot:
 5. **Removed `lang/zh_TW.json`.** Upstream tracks both `zh_TW.json` and `zh_tw.json`; on a case-insensitive disk
    (macOS) they are one file and git always shows one of them modified. Minecraft loads only lowercase names, so
    `zh_tw.json` stays and the uppercase copy is gone.
+6. **Diegetic feedback** (pack rule: no expository on-screen text, `docs/feedback.md`; issue #245). Every chat and
+   action-bar message (39 sites) goes through `rearth.oritech.util.Cues`, which calls Exile Core's cue kit by
+   reflection when it is loaded (soft dependency; the fork still builds and runs alone, falling back to a knock and
+   a puff of dust). Unassembled machines ghost a Machine Core (or a Machine Frame) over the block; refusals knock;
+   mode switches click at a pitch per mode; the spawner's souls, the solar panel's output and the reactor's cooldown
+   show the glance dial; the pump's state is a glance, a knock or a chime. The `message.oritech.*` lang keys stay so
+   upstream merges stay clean.
