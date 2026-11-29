@@ -6,7 +6,7 @@
       "entries": [
         {
           "type": "minecraft:item",
-          "name": "exile_core:stockpile_stake"
+          "name": "minecraft:stick"
         }
       ],
       "conditions": [

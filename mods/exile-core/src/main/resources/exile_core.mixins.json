@@ -8,6 +8,7 @@
     "CampfireColdMixin",
     "CampfireRainMixin",
     "CampfireFuelMixin",
+    "CampfireStageMixin",
     "DryingRackWeatherMixin",
     "storage.InventoryLockMixin",
     "storage.SlotItemsOnlyMixin",
@@ -19,7 +20,8 @@
     "MerchantPurseMixin"
   ],
   "client": [
-    "CampfireFlamesMixin"
+    "CampfireFlamesMixin",
+    "CampfireSmokeMixin"
   ],
   "injectors": {
     "defaultRequire": 1

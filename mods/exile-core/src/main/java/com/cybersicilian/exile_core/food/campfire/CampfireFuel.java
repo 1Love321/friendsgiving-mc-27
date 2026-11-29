@@ -33,6 +33,11 @@ public interface CampfireFuel {
 
     void exile$setBurning(boolean burning);
 
+    /** Game time this fire was doused (rain or water), for the steam; 0 when it never was. Saved and synced. */
+    long exile$dousedAt();
+
+    void exile$setDousedAt(long gameTime);
+
     static CampfireFuel of(CampfireBlockEntity be) { return (CampfireFuel) (Object) be; }
 
     /**
@@ -42,7 +47,6 @@ public interface CampfireFuel {
     static boolean burnTick(Level level, BlockPos pos, BlockState state, CampfireBlockEntity be) {
         CampfireFuel f = of(be);
         int fuel = f.exile$fuel();
-        int bandBefore = FireRules.campfireBand(fuel);
         if (!f.exile$burning()) {
             f.exile$setBurning(true);
             fuel = FireRules.add(fuel, FuelTable.campfireLightEnergy(), FuelTable.campfireMaxEnergy());
@@ -56,22 +60,52 @@ public interface CampfireFuel {
             goOut(level, pos, state, be);
             return true;
         }
-        if (FireRules.campfireBand(fuel) != bandBefore) sync(level, pos, state);
+        CampfireStage.set(level, pos, state, FireRules.litStage(fuel));
         return false;
     }
 
-    /** Burnt down: unlit, still a campfire, nothing left to burn. */
+    /** Burnt down: unlit, still a campfire, nothing left to burn; charred logs on ash ({@link CampfireStage}). */
     static void goOut(Level level, BlockPos pos, BlockState state, CampfireBlockEntity be) {
         CampfireFuel f = of(be);
         f.exile$setFuel(0);
         f.exile$setBurning(false);
         CampfireBlock.dowse(null, level, pos, state);
-        level.setBlock(pos, state.setValue(CampfireBlock.LIT, false), Block.UPDATE_ALL);
+        level.setBlock(pos, CampfireStage.with(state.setValue(CampfireBlock.LIT, false), FireRules.STAGE_OUT), Block.UPDATE_ALL);
+        level.getChunkSource().getLightEngine().checkBlock(pos);
         level.playSound(null, pos, SoundEvents.FIRE_EXTINGUISH, SoundSource.BLOCKS, 0.4f, 1.4f);
         be.setChanged();
     }
 
-    /** Sends the store to watching clients (for the flames). */
+    /**
+     * Doused by rain or water: unlit, the fuel left stays laid, and the logs show soaked and steaming
+     * ({@link CampfireStage}). The douse time goes in before the block changes, so the update carries it.
+     */
+    static void douse(Level level, BlockPos pos, BlockState state, CampfireBlockEntity be) {
+        CampfireFuel f = of(be);
+        f.exile$setDousedAt(level.getGameTime());
+        f.exile$setBurning(false);
+        be.setChanged();
+        CampfireBlock.dowse(null, level, pos, state);
+        level.setBlock(pos, CampfireStage.with(state.setValue(CampfireBlock.LIT, false), FireRules.STAGE_DOUSED), Block.UPDATE_ALL);
+        level.getChunkSource().getLightEngine().checkBlock(pos);
+    }
+
+    /**
+     * One server tick of an unlit campfire: a fire put out by something else (a shovel, water poured on it) still
+     * carries a lit stage, so it becomes out, or doused when it sits in water.
+     */
+    static void coldTick(Level level, BlockPos pos, BlockState state, CampfireBlockEntity be) {
+        int stored = CampfireStage.of(state);
+        if (stored < 0 || !FireRules.isLitStage(stored)) return;
+        int stage = FireRules.unlitStage(stored, CampfireStage.waterlogged(state));
+        if (stage == FireRules.STAGE_DOUSED) {
+            of(be).exile$setDousedAt(level.getGameTime());
+            be.setChanged();
+        }
+        CampfireStage.set(level, pos, state, stage);
+    }
+
+    /** Sends the store to watching clients. */
     static void sync(Level level, BlockPos pos, BlockState state) {
         BlockEntity be = level.getBlockEntity(pos);
         if (be != null) be.setChanged();

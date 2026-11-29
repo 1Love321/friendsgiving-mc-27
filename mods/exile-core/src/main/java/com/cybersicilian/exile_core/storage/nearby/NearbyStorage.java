@@ -5,6 +5,7 @@ import com.cybersicilian.exile.rules.Stockpiles;
 import com.cybersicilian.exile_core.ExileCore;
 import com.cybersicilian.exile_core.api.ExileServices;
 import com.cybersicilian.exile_core.storage.StockpileData;
+import com.cybersicilian.exile_core.storage.StockpileService;
 import com.cybersicilian.exile_core.storage.StorageRules;
 import java.util.ArrayList;
 import java.util.HashSet;
@@ -210,9 +211,9 @@ public final class NearbyStorage {
                 if (out.size() >= MAX_FOUND) return out;
                 BlockPos bp = StockpileData.block(cell);
                 if (!level.isLoaded(bp)) continue;
-                BlockState s = level.getBlockState(bp);
-                if (s.isAir() || s.hasBlockEntity()) continue;
-                if (items.contains(BuiltInRegistries.ITEM.getKey(s.getBlock().asItem())) && seen.add(bp)) out.add(bp);
+                // A plain block or a pile (StockpileService.held reads both).
+                StockpileService.Held held = StockpileService.held(level, bp, level.getBlockState(bp));
+                if (held != null && items.contains(BuiltInRegistries.ITEM.getKey(held.item())) && seen.add(bp)) out.add(bp);
             }
         }
         for (BlockPos bp : BlockPos.betweenClosed(min, max)) {

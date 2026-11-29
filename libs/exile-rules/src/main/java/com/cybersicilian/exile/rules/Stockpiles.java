@@ -44,6 +44,16 @@ public final class Stockpiles {
         return Math.abs(a.x() - b.x()) + 1 <= size.maxSide() && Math.abs(a.z() - b.z()) + 1 <= size.maxSide();
     }
 
+    /**
+     * Whether stakes at these two cells make a stockpile of this size with the stakes outside it (Ian, 29 Nov 2026):
+     * same height, and the ground strictly between them, at least one cell each way, within {@code maxSide}.
+     */
+    public static boolean fitsOutside(Pos a, Pos b, Size size) {
+        if (a.y() != b.y()) return false;
+        int dx = Math.abs(a.x() - b.x()), dz = Math.abs(a.z() - b.z());
+        return dx >= 2 && dz >= 2 && dx - 1 <= size.maxSide() && dz - 1 <= size.maxSide();
+    }
+
     /** Blocks within this many blocks of a station count for crafting from nearby storage. */
     public static int craftRadius(int act) {
         int r = CRAFT_RADIUS[0][1];
@@ -52,14 +62,67 @@ public final class Stockpiles {
     }
 
     /**
+     * How many cells of a column, from the floor up, hold stored blocks: the unbroken run of occupied cells starting
+     * at the floor. {@code column[i]} is whether the cell {@code i} above the floor holds a solid block.
+     */
+    public static int storedRun(boolean[] column) {
+        int i = 0;
+        while (i < column.length && column[i]) i++;
+        return i;
+    }
+
+    /**
+     * The clear height of one column, at most {@code cap}: up to its ceiling, the first occupied cell above an empty
+     * one. A block resting on the floor or on a stored block is stored; one with air under it is a roof.
+     */
+    public static int clearance(boolean[] column, int cap) {
+        int top = Math.min(cap, column.length);
+        for (int i = storedRun(column) + 1; i < top; i++) if (column[i]) return i;
+        return cap;
+    }
+
+    /**
+     * A stockpile's live height (Ian, 29 Nov 2026: it follows the space it is in): the clear space from the floor to
+     * the lowest ceiling over the footprint, at most {@code cap} (the marker's Construction allowance), at least 1.
+     */
+    public static int liveHeight(int cap, boolean[][] columns) {
+        int h = Math.max(1, cap);
+        for (boolean[] c : columns) h = Math.min(h, clearance(c, cap));
+        return Math.max(1, h);
+    }
+
+    /** Stored blocks left above {@code newHeight} when a stockpile drops from {@code oldHeight}; they stop counting. */
+    public static int orphaned(boolean[][] columns, int oldHeight, int newHeight) {
+        int n = 0;
+        for (boolean[] c : columns) n += Math.max(0, Math.min(storedRun(c), oldHeight) - newHeight);
+        return n;
+    }
+
+    /**
      * A stockpile's volume: the footprint between two stakes (inclusive) from the stakes' height up {@code height}
-     * blocks. The stake cells themselves hold nothing.
+     * blocks. The stake cells themselves hold nothing. Stockpiles marked from 29 Nov 2026 on have their stakes
+     * outside ({@link #inside}): the footprint is the ground strictly between them and no stake is in it.
      */
     public record Area(int minX, int minZ, int maxX, int maxZ, int y, int height, Pos stakeA, Pos stakeB) {
+        /** The old form: stakes at two corners of the footprint, inside it. */
         public static Area between(Pos a, Pos b, int height) {
             return new Area(Math.min(a.x(), b.x()), Math.min(a.z(), b.z()), Math.max(a.x(), b.x()),
                     Math.max(a.z(), b.z()), a.y(), height, a, b);
         }
+
+        /** Stakes outside, at diagonal corners of the cordon: the footprint is the ground strictly between them. */
+        public static Area inside(Pos a, Pos b, int height) {
+            return new Area(Math.min(a.x(), b.x()) + 1, Math.min(a.z(), b.z()) + 1, Math.max(a.x(), b.x()) - 1,
+                    Math.max(a.z(), b.z()) - 1, a.y(), height, a, b);
+        }
+
+        /** Whether the stakes stand outside the footprint (the current form). */
+        public boolean stakesOutside() {
+            return stakeA.x() < minX || stakeA.x() > maxX || stakeA.z() < minZ || stakeA.z() > maxZ;
+        }
+
+        /** The same stockpile at another height. */
+        public Area withHeight(int h) { return new Area(minX, minZ, maxX, maxZ, y, h, stakeA, stakeB); }
 
         public int topY() { return y + height - 1; }
 
@@ -72,9 +135,13 @@ public final class Stockpiles {
             return x >= minX && x <= maxX && z >= minZ && z <= maxZ && yy >= y && yy <= topY() && !isStake(x, yy, z);
         }
 
-        /** Storage cells: the whole volume less the two stake cells. */
+        /** Storage cells: the whole volume less any stake cells in it (two in the old form, none with stakes outside). */
         public int capacity() {
-            return (maxX - minX + 1) * (maxZ - minZ + 1) * height - 2;
+            int stakes = 0;
+            for (Pos s : new Pos[] {stakeA, stakeB}) {
+                if (s.x() >= minX && s.x() <= maxX && s.z() >= minZ && s.z() <= maxZ && s.y() >= y && s.y() <= topY()) stakes++;
+            }
+            return (maxX - minX + 1) * (maxZ - minZ + 1) * height - stakes;
         }
 
         /** Whether the volume touches the box from {@code lo} to {@code hi}, inclusive. */
