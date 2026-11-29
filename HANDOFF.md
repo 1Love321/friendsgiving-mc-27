@@ -75,7 +75,7 @@ Built, waiting on a look in a client (one game at a time, `tools/game-slot`):
 - Coins: the diamond chip replaces the platinum coin (aliases for old saves), forgery, inflation, coin die, Coin Cannon; piles unseen in a world. The shop #502 (`ShopGameTest` passes).
 - Named geography and maps #485, #520 (compass bar, inked maps, the atlas); the wayside #499; world to 10,000 blocks, Wake biomes and void edge #106, #334, #476; Sedgemere pool crash #527.
 - Ammo stores and turrets #477-#479 (arrow turret test flaky, #530); room climate #436; irrigation ([docs/irrigation-and-water.md](docs/irrigation-and-water.md)); weather and relief #480, #510, #511; kill cam #441; vanity #426; redstone on electricity #405; continence #370; pack animals; subtle motion #366; contextual keys #234; heat haze (Exile Lantern, Nether look).
-- Townsfolk and merchants #452; invasions and the Command Post #422 (territory and lookouts added); family audit #343 (59 GameTests pass).
+- Townsfolk and merchants #452 (headless: `ArrivalGameTest` proves the Wayfinder, Peddler and Mender arrive from Frontier's JSON as Commons townspeople, #25/#243); invasions and the Command Post #422 (territory and lookouts added); family audit #343 (59 GameTests pass).
 - Magic: *The Resonant Art* across Iron's Spells, Ars Nouveau, Botania and Neo Vitae; pools, Source jars and the altar have Liquid Resonance faces (#384); Ars' Source costs #509; Spellcraft #528 approved by Ian 2026-11-29: Ars' ten damage glyphs are back under their schools (`9b0163a4`), rules in `libs/exile-rules` `spellcraft/`, Core side unfinished on `wip/spellcraft-528` ([docs/progression/spellcraft.md](docs/progression/spellcraft.md)); Ars 'n Spells #529.
 - Starfall Wiki is static pages (#532: the github-pages environment must allow `main` before the first deploy).
 
@@ -130,8 +130,7 @@ Human (Ian):
 Blocked: #478 medium (gun turret) waits for `claude/gunsmithing` to merge.
 
 **Agents can pick up:**
-1. [#243](https://github.com/cybersicilian/friendsgiving-mc-27/issues/243) — small — land the arrival GameTest from its patch on `user/Ian`, guard Core's `ledger_hud` login payload for mock players, and fix the stale resident docs. Done when `:exile-frontier:runGameTestServer` passes with the mock player.
-2. [#1](https://github.com/cybersicilian/friendsgiving-mc-27/issues/1) — medium — establish Java 25, locate or install Minecraft, register Modlab, build and run the client.
+1. [#1](https://github.com/cybersicilian/friendsgiving-mc-27/issues/1) — medium — establish Java 25, locate or install Minecraft, register Modlab, build and run the client.
 
 **Needs a human:**
 
@@ -277,7 +276,7 @@ Leads (quests): issues and detail in [docs/handoff/open-issues.md](docs/handoff/
 - [#14](https://github.com/cybersicilian/friendsgiving-mc-27/issues/14): Frontier art. Done on the local branch `claude/frontier-art-14`; it still needs a push, a PR into `user/Ian` and one client check.
 - [#20](https://github.com/cybersicilian/friendsgiving-mc-27/issues/20): continue the crafting overhaul on the NeoForge integration baseline; verify the revised grid design and station recipe coverage in a dev world.
 - [#1](https://github.com/cybersicilian/friendsgiving-mc-27/issues/1): complete and verify setup.
-- [#243](https://github.com/cybersicilian/friendsgiving-mc-27/issues/243): land the townsfolk arrival GameTest, fix the mock-player login payload, tidy the resident docs (follow-up to #11).
+- [#559](https://github.com/cybersicilian/friendsgiving-mc-27/issues/559): specialist `needs` weights, designed in #25 but never read by `ResidentDefinition`.
 - [#236](https://github.com/cybersicilian/friendsgiving-mc-27/issues/236): bestiary pages for the Legends shade, peddler and wayfarer.
 - [#17](https://github.com/cybersicilian/friendsgiving-mc-27/issues/17): keep future registries, value tables and Ledger objectives data-driven; later implement and validate drop-in generated content against the design bible.
 
@@ -334,6 +333,14 @@ More GameTest gotchas, from #9:
 - **2026-11-29 14:59 MST** · local-agent-mode-eng-journal · `h-84500e` — Rough draft of every new and changed perk tree for the 30 skills: docs/progression/perk-trees-30.md (Ian: "just get rough drafts of everything and we can adjust"). **Next:** Ian adjusts perk-trees-30.md (#547); an agent then folds it into 04-skills-and-perks.md, drops the banner, and starts #548. **Late for:** `h-051cd1`.
 - **2026-11-29 14:57 MST** · local-agent-mode-eng-journal · `h-acaabc` — Rails cut reverted (b10bdc85): Ian, "We like minecarts. **Issues:** closed #538.
 - **2026-11-29 14:55 MST** · local-agent-mode-eng-journal · `h-5e7e21` — CC: Tweaked 1.122.0 is in the pack (#534) on branch claude/cc-tweaked-a86bed (de886b7e, 1727d05b, 8d224ac1, not pushed). **Next:** #553: pin mezz_config so the pack boots without BOOT_SKIP=jei. **Issues:** opened #534, #539, #544, #553.
+- **2026-11-29 14:53 MST** · local-agent-mode-eng-journal · `h-d18b28` — Design pass (docs only, uncommitted): docs/invasions-and-defense.md proposes 13 invasions (Acts 1-11), one defence verb each, on a shared RaidRole set (fighter, breacher, climber, sapper, thief, arsonist, flier, bombard) plus when/target fields; what each lea… **Next:** #554 Ian's calls (keep all 13? **Issues:** opened #554, #555, #556, #557.
+- **2026-11-29 14:48 MST** · local-agent-mode-eng-journal · `h-580880` — Ian reviewed the combat-class pass in session (#540 closed): every item kept except the Hide drum, with Mace and Quarterstaff added; all 16 boss trophy parts and the Starforge transfer kept. **Next:** #547: perk trees, unlocks and flat bonuses for the 30 skills (agents draft, Ian reviews). **Late for:** `h-051cd1`. **Issues:** opened #547, #548; closed #540.
+- **2026-11-29 14:46 MST** · local-agent-mode-eng-journal · `h-51b12c` — #530 fixed on branch claude/turret-530-54bd84 (9619a72c). **Next:** Integrator: merge claude/turret-530-54bd84. **Issues:** opened #546; closed #512, #530.
+- **2026-11-29 14:36 MST** · local-agent-mode-eng-journal (after codex-mcp-client) · `h-e2c5dc` — #289 knapping clarity seen in a dev client and closed. **Next:** Integration should take bd2b0318 (#519 re-fix) and 58684d0a (the tour) from claude/client-checks-240fab. **Issues:** closed #289.
+- **2026-11-29 14:34 MST** · local-agent-mode-eng-journal · `h-051cd1` — Combat-class design pass (docs only, uncommitted): docs/progression/combat-classes.md groups the seven Fight skills into four archetypes (Melee, Ranged, Magic, Summoning) with group roles (Guard, Trapper, Healer, Bard) and gives each something at every act 0-… **Next:** #540 Ian's verdicts; then #542 (Exile Tinkers class tool types) and #543 (trophy parts, accessories, wireless resupply, sentry acts). **Issues:** opened #540, #541, #542, #543.
+- **2026-11-29 14:32 MST** · local-agent-mode-eng-journal · `h-c62fb4` — Rails and minecarts cut (Ian's design call, 29 Nov 2026): Create trains are the only rail logistics. **Next:** #538 (in Open work, not triage: Triage is at its size limit): in-game check (no cart/rail recipes, rails break to nuggets, trains still run, Accelerate glyph crafts) and a content-index rebuild with… **Issues:** opened #538.
+- **2026-11-29 14:31 MST** · local-agent-mode-eng-journal · `h-b25c02` — Added the story through Acts 0 to 11 (docs/inspiration/2026-11-29-story-acts-0-11.md: spine, five threads, act-by-act table, the Hollowed's arc, the Pod Log) and the Act 5-11 mechanics (docs/inspiration/2026-11-29-acts-5-onward-mechanics.md: every fight tests… **Next:** #533: Ian's verdicts on plot, story and mechanics.
+- **2026-11-29 14:25 MST** · me · `h-36b60a` — Score decorated room boundaries without opening the wall **Next:** Issue 5 remains open: run a dev world to verify scanned home and meal multiplied XP and actual Chisels & Bits IDs and enclosure; partial carvings are currently treated as closed blocks.
 <!-- /composite:deltas -->
 
 Earlier plain-text deltas: [docs/handoff/deltas-archive.md](docs/handoff/deltas-archive.md).
