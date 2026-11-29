@@ -196,7 +196,7 @@ The forging steps from the What's in the pack tab, with the act each one opens a
 | --- | --- | --- | --- |
 | Hand forge | Act 0 | Hammer an ingot into a part on a stone anvil, without a cast. Quality tops out low | Copper |
 | Cast a blank | Act 1 | The smeltery casts a rough blank; the cast sets the family | Every castable metal |
-| Heat and shape | Act 1 | Draw, bend, upset, punch and fold on the anvil; sets profile and quality | Every metal but cast iron |
+| Heat and shape | Act 1 | Draw the metal out over the part's sprite on the anvil; the part sets the profile, the blows and marks set quality | Every metal but cast iron |
 | Fold | Act 2 | Mokume-gane from two soft metals (copper with silver or gold) | Non-ferrous metals |
 | Fold | Act 4 | Damascus from two steels | Steels |
 | Quench and temper | Act 4 | Water, brine, oil or Create forge oil; the wait before quenching sets the temper color | Steels only, as in real metallurgy. Other metals work-harden instead |
