@@ -1,5 +1,7 @@
 package com.li64.tide.data.fishing;
 
+import com.li64.tide.compat.CatchGates;
+
 import com.google.common.collect.ImmutableList;
 import com.li64.tide.Tide;
 import com.li64.tide.compat.seasons.Season;
@@ -206,6 +208,8 @@ public record FishData(/*? if >=1.21 {*/ Holder<Item> fish,
 
     @Override
     public boolean shouldKeep(FishingContext context) {
+        // Friendsgiving fork (FORK.md, change 1): another mod may veto this fish for the angler.
+        if (context.hook() != null && !CatchGates.allowsFish(context.hook().getPlayerOwner(), fish().value())) return false;
         return conditions().stream().allMatch(condition -> condition.test(context));
     }
 

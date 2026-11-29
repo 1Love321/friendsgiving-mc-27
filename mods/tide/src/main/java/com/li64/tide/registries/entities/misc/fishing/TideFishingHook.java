@@ -2,6 +2,7 @@ package com.li64.tide.registries.entities.misc.fishing;
 
 import com.google.common.collect.ImmutableList;
 import com.li64.tide.Tide;
+import com.li64.tide.compat.CatchGates;
 import com.li64.tide.compat.CompatHelper;
 import com.li64.tide.compat.seasons.SeasonsCompat;
 import com.li64.tide.data.TideCriteriaTriggers;
@@ -108,6 +109,9 @@ public class TideFishingHook extends Projectile {
     private int particleTimer = 0;
     private boolean wasPerfectCatch;
     private long minigameStartTime;
+    // Friendsgiving fork (FORK.md, change 1): another mod's medium gate, asked once at cast, never per tick.
+    private boolean lavaGate = true;
+    private boolean voidGate = true;
 
     private TideFishingHook(EntityType<? extends TideFishingHook> entityType, Level level, int luck, int lureSpeed, ItemStack rod) {
         super(entityType, level);
@@ -125,6 +129,8 @@ public class TideFishingHook extends Projectile {
                            int luck, int lureSpeed, float charge, ItemStack rod) {
         this(hookType, level, luck, lureSpeed, rod);
         this.setOwner(player);
+        this.lavaGate = CatchGates.allowsMedium(player, Tide.resource("lava"));
+        this.voidGate = CatchGates.allowsMedium(player, Tide.resource("void"));
 
         float f = player.getXRot();
         float f1 = player.getYRot();
@@ -712,6 +718,10 @@ public class TideFishingHook extends Projectile {
                     if (fluidState.is(TideTags.Fluids.WATER_FISHING) && fluidState.is(Fluids.WATER)) level.setBlockAndUpdate(this.blockPosition(), Blocks.WATER.defaultBlockState());
 
                     TideCriteriaTriggers.PULLED_CRATE.trigger(serverPlayer);
+                    // Friendsgiving fork (FORK.md, change 2): a crate is a catch too, so skill mods see it.
+                    //? if neoforge {
+                    /*NeoForge.EVENT_BUS.post(new ItemFishedEvent(List.of(new ItemStack(lootCrate.getBlock())), 1, player.fishing));
+                    *///?}
                     break;
 
                 case NOTHING:
@@ -874,12 +884,12 @@ public class TideFishingHook extends Projectile {
     }
 
     public boolean canFishInLava() {
-        if (getRodItem() == null) return false;
+        if (getRodItem() == null || !lavaGate) return false;
         return getRodItem().isLavaproof(rod);
     }
 
     public boolean canFishInVoid() {
-        if (getRodItem() == null) return false;
+        if (getRodItem() == null || !voidGate) return false;
         return getRodItem().isVoidproof(rod);
     }
 

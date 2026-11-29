@@ -47,6 +47,12 @@ public class NeoforgeEntrypoint {
         CONTAINER = container;
     }
 
+    // Friendsgiving fork (FORK.md, change 1): catch gates from other mods, sent over InterModComms.
+    @SubscribeEvent
+    public void processIMC(final net.neoforged.fml.event.lifecycle.InterModProcessEvent event) {
+        event.getIMCStream().forEach(msg -> com.li64.tide.compat.CatchGates.register(msg.method(), msg.messageSupplier().get()));
+    }
+
     private static Map<Registry<?>, DeferredRegister<?>> REGISTER_MAP;
     static {
         createDeferredRegister(BuiltInRegistries.ITEM);
