@@ -21354,6 +21354,54 @@
       "required": false
     },
     {
+      "id": "friendsandfoes:barnacle_spawn_egg",
+      "required": false
+    },
+    {
+      "id": "friendsandfoes:copper_golem_spawn_egg",
+      "required": false
+    },
+    {
+      "id": "friendsandfoes:crab_spawn_egg",
+      "required": false
+    },
+    {
+      "id": "friendsandfoes:glare_spawn_egg",
+      "required": false
+    },
+    {
+      "id": "friendsandfoes:iceologer_spawn_egg",
+      "required": false
+    },
+    {
+      "id": "friendsandfoes:illusioner_spawn_egg",
+      "required": false
+    },
+    {
+      "id": "friendsandfoes:mauler_spawn_egg",
+      "required": false
+    },
+    {
+      "id": "friendsandfoes:moobloom_spawn_egg",
+      "required": false
+    },
+    {
+      "id": "friendsandfoes:penguin_spawn_egg",
+      "required": false
+    },
+    {
+      "id": "friendsandfoes:rascal_spawn_egg",
+      "required": false
+    },
+    {
+      "id": "friendsandfoes:tuff_golem_spawn_egg",
+      "required": false
+    },
+    {
+      "id": "friendsandfoes:wildfire_spawn_egg",
+      "required": false
+    },
+    {
       "id": "ftblibrary:fluid_container",
       "required": false
     },

@@ -201,3 +201,4 @@ configs are in `/home/user/pack-configs/server/config/`. Vanilla's data is `serv
 | `decor` | handcrafted, mcwfurnitures, chipped, chiselsandbits, framedblocks, copycats, everycomp, createdeco, dndecor, dndesires, createframed, interiors, create_wooden_sails, createharmonics, bits_n_bobs |
 | `vanilla` | minecraft; every vanilla item, block, mob, structure, recipe and loot table |
 | `wiring` | enderio, endercore; Ender IO is kept only for its energy conduits, as Exile Core's four wire colours (`docs/wiring-conduits.md`) |
+| `automata` | friendsandfoes; Exile Core's golem automata and the Resonance cell (`docs/automata.md`). Friends&Foes' other mobs still need rows |

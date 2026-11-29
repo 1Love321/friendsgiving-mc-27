@@ -90,6 +90,17 @@ dependencies {
     // In the dev run only with -PwithEnderIO (runs EnergyWireGameTest): without the pack's data pack, all of Ender IO's
     // machines and recipes are live there and skew the congruency audit the other GameTests check.
     if (project.hasProperty('withEnderIO')) localRuntime 'maven.modrinth:49ZofO4f:dwJgjnxp'
+    // Golem automata (automata/). Friends&Foes neoforge-5.0.5 (project BOCJKD49, version SHNibBGE; CC-BY-NC-ND-4.0):
+    // its tuff and copper golems are bodies. Soft: only compat/friendsandfoes names its classes. In the dev run only with
+    // -PwithFriendsAndFoes (it needs Resourceful Lib 3.0.12, project G1hIVOrD, version x99nCLTm).
+    compileOnly 'maven.modrinth:BOCJKD49:SHNibBGE'
+    if (project.hasProperty('withFriendsAndFoes')) {
+        localRuntime 'maven.modrinth:BOCJKD49:SHNibBGE'
+        localRuntime 'maven.modrinth:G1hIVOrD:x99nCLTm'
+    }
+    // Iron's Spells 'n Spellbooks 3.16.4 (project s4OWxYQQ, version Gzh2DpBL): winding a cell draws its mana bar.
+    // Soft: only compat/irons names its classes. Same version as pack/mods/irons-spells-n-spellbooks.pw.toml.
+    compileOnly 'maven.modrinth:s4OWxYQQ:Gzh2DpBL'
 }
 
 var generateModMetadata = tasks.register('generateModMetadata', ProcessResources) {

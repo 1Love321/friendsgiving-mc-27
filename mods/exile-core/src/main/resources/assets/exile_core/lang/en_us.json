@@ -825,5 +825,13 @@
   "conduit.exile_core.green_wire": "Green Energy Wire",
   "conduit.exile_core.yellow_wire": "Yellow Energy Wire",
   "tooltip.exile_core.energy_wire.rate": "Carries up to %s",
-  "tooltip.exile_core.energy_wire.colour": "Joins only wires of its own colour; four colours share a block"
+  "tooltip.exile_core.energy_wire.colour": "Joins only wires of its own colour; four colours share a block",
+  "item.exile_core.resonance_cell": "Resonance Cell",
+  "exile_core.automata.charge": "Resonance: %s / %s R (about %s minutes of golem work)",
+  "exile_core.automata.cell_hint": "Hold use to wind it from your mana. Use it on a golem to slot it into its back; sneak-use the golem with an empty hand to take it out.",
+  "exile_core.automata.wound": "Wound %s R into the cell (%s R)",
+  "exile_core.automata.no_mana": "You have no mana to wind it with",
+  "exile_core.automata.no_mana_source": "Nothing here can wind a cell; fill it in a mana pool",
+  "exile_core.automata.slotted": "%s is working: %s R, about %s minutes",
+  "exile_core.automata.slotted_flat": "The cell in %s is flat (%s R); wind it first"
 }

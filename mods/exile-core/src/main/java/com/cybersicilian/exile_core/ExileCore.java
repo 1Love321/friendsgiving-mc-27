@@ -62,6 +62,7 @@ public final class ExileCore {
         com.cybersicilian.exile_core.hints.ExileHints.init(modBus, container);
         com.cybersicilian.exile_core.kit.StarterKits.init(modBus);
         com.cybersicilian.exile_core.power.ExilePower.init(modBus, container);
+        com.cybersicilian.exile_core.automata.Automata.init(modBus);
 
         com.cybersicilian.exile_core.congruency.CongruencyInit.init(modBus);
         com.cybersicilian.exile_core.storage.StorageRegistry.init(modBus, container);

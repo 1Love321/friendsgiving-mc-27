@@ -39,6 +39,13 @@ public final class ExileCompat {
         if (mods.isLoaded(APOTHEOSIS)) ApotheosisCompat.init(game);
         if (mods.isLoaded(TINKERS)) TinkersCompat.init(game);
         if (mods.isLoaded(ENDERIO)) com.cybersicilian.exile_core.compat.enderio.EnergyWires.init(modBus);
+        // Golem automata (automata/): Friends&Foes' tuff and copper golems as bodies; Iron's mana winds cells.
+        if (mods.isLoaded(com.cybersicilian.exile_core.compat.friendsandfoes.FriendsAndFoesGolems.MODID)) {
+            com.cybersicilian.exile_core.compat.friendsandfoes.FriendsAndFoesGolems.init(modBus);
+        }
+        if (mods.isLoaded(com.cybersicilian.exile_core.compat.irons.IronsMana.MODID)) {
+            com.cybersicilian.exile_core.compat.irons.IronsMana.init();
+        }
         ExileCore.LOGGER.info("Exile Core compat: machine namespaces {}", MachineBuilding.watched());
     }
 }
