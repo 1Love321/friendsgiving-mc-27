@@ -38,7 +38,7 @@ Changes:
   `exile_frontier:cut_from_drops` from a mob's drops. The generator fills that tag with every cut gear id of both mods.
 - **Materials kept** for Exile Tinkers (#347): fin, sharp bones, angler fang, abyssal amethyst and maelstrom vestige. Their
   weapons' verbs (Tidepiercer, Dreadwake, Greed, Storm Rune) are listed there as modifier ideas.
-- **One jar** (#314): the Golden Moth joins `supplementaries:jar_catchable`, and Aquamirae's Golden Moth Jar is merged
+- **One jar** (#314): the Golden Moth is a row in `tools/guides/critters.json`, so it joins `supplementaries:jar_catchable` and the Bug Collector's Bible, and Aquamirae's Golden Moth Jar is merged
   into the Supplementaries jar.
 - Foods in `exile_core/exile/foods/aquamirae.json`. Lamp and paintings in `exile_core/exile/furniture/aquamirae.json`.
 - Config: `pack/config/deeperdarker-common.toml` sets `snapperDropLimit = 0`, so Sculk Snappers drop no enchanted books. Aquamirae's config keeps its defaults: the Shell Horn works only in the maze, and Shipbreaker griefing is off.
