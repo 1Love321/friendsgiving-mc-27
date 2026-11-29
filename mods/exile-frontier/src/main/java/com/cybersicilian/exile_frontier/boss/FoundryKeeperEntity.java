@@ -1,8 +1,8 @@
 package com.cybersicilian.exile_frontier.boss;
 
 import com.cybersicilian.exile_frontier.foundry.BoundCaptives;
-import com.cybersicilian.exile_frontier.resident.ResidentEntity;
-import com.cybersicilian.exile_frontier.resident.TownData;
+import com.cybersicilian.exile_commons.world.TownspersonEntity;
+import com.cybersicilian.exile_frontier.foundry.FoundryData;
 import java.util.ArrayList;
 import java.util.List;
 import net.minecraft.core.BlockPos;
@@ -262,7 +262,7 @@ public class FoundryKeeperEntity extends Monster {
     public void die(DamageSource source) {
         super.die(source);
         if (level() instanceof ServerLevel server) {
-            TownData town = TownData.get(server.getServer());
+            FoundryData town = FoundryData.get(server.getServer());
             town.setFlag(FLAG);
             Resonance.bossFell(server.getServer());
             // Every Keeper's Seal in the Foundry breaks with it: the Deep level and the lower stair open.
@@ -273,7 +273,7 @@ public class FoundryKeeperEntity extends Monster {
                 }
             }
             // The Archivist's chains break with the Keeper; he'll move into town once there's a room.
-            server.getEntitiesOfClass(ResidentEntity.class, getBoundingBox().inflate(64.0),
+            server.getEntitiesOfClass(TownspersonEntity.class, getBoundingBox().inflate(64.0),
                     r -> r.isBound() && r.residentId().map(id -> id.toString().equals(BoundCaptives.ARCHIVIST)).orElse(false))
                     .forEach(r -> {
                         server.sendParticles(ParticleTypes.CLOUD, r.getX(), r.getY() + 1, r.getZ(), 20, 0.3, 0.5, 0.3, 0.02);

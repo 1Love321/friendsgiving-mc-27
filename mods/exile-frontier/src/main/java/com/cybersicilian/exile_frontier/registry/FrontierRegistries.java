@@ -9,8 +9,6 @@ import com.cybersicilian.exile_frontier.boss.TollingRingEntity;
 import com.cybersicilian.exile_frontier.foundry.CryopodBlockEntity;
 import com.cybersicilian.exile_frontier.foundry.DescentGateBlock;
 import com.cybersicilian.exile_frontier.foundry.FoundryBarrierBlock;
-import com.cybersicilian.exile_frontier.resident.HousingLedgerItem;
-import com.cybersicilian.exile_frontier.resident.ResidentEntity;
 import java.util.List;
 import java.util.function.Supplier;
 import net.minecraft.core.registries.Registries;
@@ -42,9 +40,6 @@ public final class FrontierRegistries {
             DeferredRegister.create(Registries.CREATIVE_MODE_TAB, ExileFrontier.MOD_ID);
 
     // Entities
-    public static final DeferredHolder<EntityType<?>, EntityType<ResidentEntity>> RESIDENT = ENTITIES.register("resident",
-            () -> EntityType.Builder.<ResidentEntity>of(ResidentEntity::new, MobCategory.MISC)
-                    .sized(0.6F, 1.95F).clientTrackingRange(10).build(ExileFrontier.MOD_ID + ":resident"));
     public static final DeferredHolder<EntityType<?>, EntityType<TollingRingEntity>> TOLLING_RING = ENTITIES.register("tolling_ring",
             () -> EntityType.Builder.<TollingRingEntity>of(TollingRingEntity::new, MobCategory.MONSTER)
                     .sized(4.0F, 1.5F).fireImmune().clientTrackingRange(16).build(ExileFrontier.MOD_ID + ":tolling_ring"));
@@ -141,8 +136,6 @@ public final class FrontierRegistries {
     // Items
     public static final List<DeferredItem<net.minecraft.world.item.BlockItem>> FOUNDRY_STONE_ITEMS =
             FOUNDRY_STONE.stream().map(ITEMS::registerSimpleBlockItem).toList();
-    public static final DeferredItem<Item> HOUSING_LEDGER = ITEMS.registerItem("housing_ledger",
-            HousingLedgerItem::new, new Item.Properties().stacksTo(1));
     public static final DeferredItem<Item> CRACKED_TUNING_FORK = ITEMS.registerItem("cracked_tuning_fork",
             CrackedTuningForkItem::new, new Item.Properties().stacksTo(16).rarity(Rarity.UNCOMMON));
     /** The Tolling Ring's boss core. It gates the Create brass tier and starts Starfall craters. */
@@ -170,17 +163,12 @@ public final class FrontierRegistries {
     public static final DeferredItem<Item> FOUNDRY_KEEPER_SPAWN_EGG = ITEMS.registerItem("foundry_keeper_spawn_egg",
             p -> new net.neoforged.neoforge.common.DeferredSpawnEggItem(FOUNDRY_KEEPER, 0x2b2b30, 0xd8641e, p),
             new Item.Properties());
-    public static final DeferredItem<Item> RESIDENT_SPAWN_EGG = ITEMS.registerItem("resident_spawn_egg",
-            p -> new net.neoforged.neoforge.common.DeferredSpawnEggItem(RESIDENT, 0x6b4f2e, 0x4f9e7c, p),
-            new Item.Properties());
-
     public static final Supplier<CreativeModeTab> TAB = TABS.register("main", () -> CreativeModeTab.builder()
             .title(Component.translatable("itemGroup.exile_frontier"))
             .icon(() -> new ItemStack(TUNED_CORE.get()))
             .displayItems((params, out) -> {
-                List.of(HOUSING_LEDGER, CRACKED_TUNING_FORK, TUNED_CORE, BELLBRONZE_INGOT,
-                    BELL_SHARD, KEEPERS_CRUCIBLE, SCORCHSTEEL_INGOT, CAST_KEY, TOLLING_RING_SPAWN_EGG, FOUNDRY_KEEPER_SPAWN_EGG,
-                    RESIDENT_SPAWN_EGG).forEach(i -> out.accept(i.get()));
+                List.of(CRACKED_TUNING_FORK, TUNED_CORE, BELLBRONZE_INGOT,
+                    BELL_SHARD, KEEPERS_CRUCIBLE, SCORCHSTEEL_INGOT, CAST_KEY, TOLLING_RING_SPAWN_EGG, FOUNDRY_KEEPER_SPAWN_EGG).forEach(i -> out.accept(i.get()));
                 FOUNDRY_STONE_ITEMS.forEach(i -> out.accept(i.get()));
             })
             .build());

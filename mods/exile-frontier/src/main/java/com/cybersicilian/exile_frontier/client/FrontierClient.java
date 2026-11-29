@@ -16,7 +16,6 @@ public final class FrontierClient {
 
     @SubscribeEvent
     public static void registerRenderers(EntityRenderersEvent.RegisterRenderers event) {
-        event.registerEntityRenderer(FrontierRegistries.RESIDENT.get(), ResidentRenderer::new);
         event.registerEntityRenderer(FrontierRegistries.TOLLING_RING.get(), BellRingRenderer::ring);
         event.registerEntityRenderer(FrontierRegistries.TOLLING_BELL.get(), BellRingRenderer::single);
         event.registerEntityRenderer(FrontierRegistries.FOUNDRY_KEEPER.get(), FoundryKeeperRenderer::new);
