@@ -544,6 +544,10 @@
     {
       "id": "butterflies:white-lined-sphinx_caterpillar",
       "required": false
+    },
+    {
+      "id": "aquamirae:golden_moth",
+      "required": false
     }
   ]
 }

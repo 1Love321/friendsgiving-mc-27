@@ -333,3 +333,15 @@ have been loaded in a game yet.
 5. **Artillery from Act 3, not Act 1.** Cast iron is an Act 1 metal, but every cannon now needs a bronze mount or
    carriage, so artillery opens with base defense and pollution raids at Act 3. Option: Act 1 log and cast-iron
    cannons for early defense. Applied: Act 3.
+
+## depths
+
+1. **The Heart of the Deep is the Echo Heart.** Deeper and Darker adds the Heart of the Deep to the Warden's drops, and it
+   lights the Otherside portal. Options: (a) it *is* rung 6's core, renamed in the style pass; (b) a separate Echo Heart
+   core beside it. Recommend and applied: (a), so one item is both the core and the key.
+2. **Captain Cornelia is an Act 5 Overworld boss, not a rung.** Act 5's rung is "the Overworld bosses", so she sits
+   beside Frostmaw and the Dead King and is not on the Recurrence ladder. Option: give the oceans a rung of their own.
+   Applied: not a rung.
+3. **Aquamirae's names (licence).** The Obscuria Modding License forbids presenting the mod under another name. The
+   pack's rename rule therefore applies to in-game item and mob names in our resource pack only, and the mod list and
+   credits keep "Aquamirae". Applied: no rename yet; the style pass does it this way.
