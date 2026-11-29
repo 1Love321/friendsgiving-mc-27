@@ -201,6 +201,16 @@ final class LensClient {
             int rd = tour.get("render_distance").getAsInt();
             mc.options.renderDistance().set(rd);
             mc.options.simulationDistance().set(Math.min(rd, 32));
+            // The slider clamps to what the JVM's memory allows, and the integrated server only picks up a new
+            // view distance when told, so set the server's directly (otherwise the far terrain is a cut-off square).
+            IntegratedServer server = mc.getSingleplayerServer();
+            if (server != null) {
+                server.execute(() -> {
+                    server.getPlayerList().setViewDistance(rd);
+                    server.getPlayerList().setSimulationDistance(Math.min(rd, 32));
+                });
+            }
+            ExileLens.LOGGER.info("Exile Lens: render distance {} (asked {})", mc.options.getEffectiveRenderDistance(), rd);
         }
         List<String> setup = strings(tour.getAsJsonArray("setup"));
         stops.add(Stop.of(null, setup, 40));
