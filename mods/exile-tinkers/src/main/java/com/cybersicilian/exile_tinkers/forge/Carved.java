@@ -16,7 +16,7 @@ import net.minecraft.network.codec.StreamCodec;
  */
 public record Carved(PixelMask piece, PixelMask missing, PixelMask rough) {
     public static final Codec<PixelMask> MASK = Codec.LONG.listOf(4, 4).xmap(PixelMask::of, PixelMask::words);
-    private static final StreamCodec<ByteBuf, PixelMask> MASK_STREAM =
+    public static final StreamCodec<ByteBuf, PixelMask> MASK_STREAM =
             ByteBufCodecs.VAR_LONG.apply(ByteBufCodecs.list(4)).map(PixelMask::of, PixelMask::words);
 
     public static final Codec<Carved> CODEC = RecordCodecBuilder.create(i -> i.group(

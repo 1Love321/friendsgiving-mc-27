@@ -69,6 +69,25 @@ final class PixelQuads {
         return out;
     }
 
+    /**
+     * How far a model has shifted its sprite from where an item draws it (Tinkers' part models carry an
+     * {@code offset}, so a loose part's icon sits centred), in model units: {x, y}. Read off the first front quad, whole
+     * or one pixel of a rebuilt layer; {0, 0} when there is none.
+     */
+    static float[] spriteShift(List<BakedQuad> quads) {
+        for (BakedQuad q : quads) {
+            if (q.getDirection() != Direction.SOUTH) {
+                continue;
+            }
+            TextureAtlasSprite sprite = q.getSprite();
+            int[] d = q.getVertices();
+            float fx = frac(Float.intBitsToFloat(d[4]), sprite.getU0(), sprite.getU1());
+            float fy = frac(Float.intBitsToFloat(d[5]), sprite.getV0(), sprite.getV1());
+            return new float[]{Float.intBitsToFloat(d[0]) - fx, Float.intBitsToFloat(d[1]) - (1.0F - fy)};
+        }
+        return new float[]{0.0F, 0.0F};
+    }
+
     private static List<BakedQuad> layer(Face front, @Nullable Face back, TextureAtlasSprite sprite, Marks marks) {
         int w = sprite.contents().width();
         int h = sprite.contents().height();

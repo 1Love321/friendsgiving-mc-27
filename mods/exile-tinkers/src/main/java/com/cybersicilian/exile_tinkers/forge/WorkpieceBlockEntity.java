@@ -1,15 +1,16 @@
 package com.cybersicilian.exile_tinkers.forge;
 
-import com.cybersicilian.exile.rules.forging.ForgeMove;
+import com.cybersicilian.exile.rules.forging.DrawGrid;
 import com.cybersicilian.exile.rules.forging.ForgeQuality;
 import com.cybersicilian.exile.rules.forging.Temper;
-import com.cybersicilian.exile.rules.forging.WorkBar;
+import com.cybersicilian.exile.rules.knapping.PixelMask;
 import com.cybersicilian.exile_core.keep.KeepsState;
 import com.cybersicilian.exile_tinkers.act0.TinkersParts;
 import java.util.List;
 import java.util.Optional;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.HolderLookup;
+import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.core.particles.ParticleTypes;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.network.chat.Component;
@@ -24,21 +25,25 @@ import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.entity.BlockEntity;
 import net.minecraft.world.level.block.state.BlockState;
+import org.jetbrains.annotations.Nullable;
 
 /**
- * The piece on the anvil: one stack of ingots of one metal, carrying its own {@link Heat} and, once struck, its
- * {@link Work}. All forging state lives on that stack, so lifting the piece keeps it. Strikes are server side; the
- * stack goes to the client for the renderer.
+ * The piece on the anvil: one stack of ingots of one metal, carrying its own {@link Heat} and, once a part is chosen,
+ * its {@link Work}: the metal drawn out over the part's sprite, pixel by pixel ({@link DrawGrid}). All forging state
+ * lives on that stack, so lifting the piece keeps it. Blows are server side; the stack goes to the client for the
+ * renderer.
  */
 @KeepsState.Exempt("A worksite: metal laid on an anvil; breaking it drops the metal with its work.")
 public class WorkpieceBlockEntity extends BlockEntity {
-    /** Ticks between strikes: holding use repeats every 4, so a held hammer rings every other repeat. */
+    /** Ticks between blows: holding use repeats every 4, so a held hammer rings every other repeat. */
     public static final int STRIKE_TICKS = 8;
 
     public enum Strike { NONE, STRUCK, DONE }
 
     private ItemStack piece = ItemStack.EMPTY;
     private long lastStrike = Long.MIN_VALUE / 2;
+    private ItemStack shown = ItemStack.EMPTY;
+    private @Nullable Work shownFor;
 
     public WorkpieceBlockEntity(BlockPos pos, BlockState state) {
         super(Forge.WORKPIECE_ENTITY.get(), pos, state);
@@ -105,23 +110,22 @@ public class WorkpieceBlockEntity extends BlockEntity {
                 at = i;
             }
         }
-        begin(parts.get((at + 1) % parts.size()), now);
+        begin(parts.get((at + 1) % parts.size()), metal.get(), now);
         player.displayClientMessage(status(now), true);
         level.playSound(null, worldPosition, SoundEvents.CHAIN_STEP, SoundSource.BLOCKS, 0.6F, 1.3F);
     }
 
-    /** Starts (or restarts, before the first strike) the work on a part: a fresh target for this anvil. */
-    private Work begin(ForgeTable.Part part, long now) {
-        long seed = worldPosition.asLong() * 31 + part.id().hashCode() * 17L + now;
-        int target = WorkBar.target(seed);
-        Work work = new Work(part.id(), 0, target, 0, WorkBar.minMoves(0, target, part.finish()), "");
+    /** Starts (or restarts, before the first blow) the work on a part: its outline chalked, the lump at its root. */
+    private Work begin(ForgeTable.Part part, ForgeTable.Metal metal, long now) {
+        Work work = new Work(part.id(), BuiltInRegistries.ITEM.getKey(part.result()), metal.material(),
+                DrawGrid.Work.lay(part.pattern(), part.rootX(), part.rootY()));
         piece.set(Forge.WORK.get(), work);
         sync(now);
         return work;
     }
 
-    /** One hammer strike in the zone of {@code move}. */
-    public Strike strike(ServerPlayer player, ForgeMove move, long now) {
+    /** One hammer blow on sprite pixel (x, y). */
+    public Strike blow(ServerPlayer player, int x, int y, long now) {
         Optional<ForgeTable.Metal> found = ForgeTable.metalFor(piece);
         Optional<ForgeTable.Anvil> anvil = ForgeTable.anvilAt(level.getBlockState(worldPosition.below()));
         if (found.isEmpty() || anvil.isEmpty()) {
@@ -148,38 +152,52 @@ public class WorkpieceBlockEntity extends BlockEntity {
             return Strike.NONE;
         }
         if (work == null) {
-            work = begin(part.get(), now);
+            work = begin(part.get(), metal, now);
         }
         double temp = Heat.of(piece, now);
-        int weight = 1;
-        ServerLevel server = (ServerLevel) level;
-        if (temp < metal.workTemp()) {
-            if (!metal.coldWork()) {
-                level.playSound(null, worldPosition, SoundEvents.ANVIL_LAND, SoundSource.BLOCKS, 0.3F, 1.8F);
-                player.displayClientMessage(Component.translatable("exile_tinkers.forging.too_cold",
-                        (int) temp, (int) metal.workTemp()), true);
-                lastStrike = now;
-                return Strike.NONE;
-            }
-            weight = 2;
-        }
+        DrawGrid.Temp heat = temp >= metal.workTemp() ? DrawGrid.Temp.WORKING
+                : metal.coldWork() ? DrawGrid.Temp.WORK_HARDENING : DrawGrid.Temp.TOO_COLD;
         lastStrike = now;
-        int value = WorkBar.apply(work.value(), move);
-        work = work.struck(move, value, weight);
-        level.playSound(null, worldPosition, SoundEvents.ANVIL_USE, SoundSource.BLOCKS, 0.5F,
-                0.9F + server.random.nextFloat() * 0.3F);
-        if (temp >= WorkpieceBlock.GLOW_AT) {
-            server.sendParticles(ParticleTypes.LAVA, worldPosition.getX() + 0.5, worldPosition.getY() + 0.15,
-                    worldPosition.getZ() + 0.5, 2, 0.15, 0.02, 0.15, 0.0);
-        }
-        if (WorkBar.done(value, work.target(), move, part.get().finish())) {
-            finish(player, metal, part.get(), work, anvil.get(), now);
+        DrawGrid.Blow blow = DrawGrid.blow(work.draw(), x, y, heat);
+        work = work.with(blow.work());
+        ring(blow.mark(), x, y, temp);
+        if (work.draw().done()) {
+            finish(player, metal, part.get(), work, anvil.get());
             return Strike.DONE;
         }
         piece.set(Forge.WORK.get(), work);
         sync(now);
-        player.displayClientMessage(status(now), true);
         return Strike.STRUCK;
+    }
+
+    /** What the smith hears and sees of a blow, at the pixel it landed on. */
+    private void ring(DrawGrid.Mark mark, int x, int y, double temp) {
+        ServerLevel server = (ServerLevel) level;
+        int[] c = PixelFace.toBlock(WorkpieceBlock.smithFacing(getBlockState()), x, y);
+        double px = worldPosition.getX() + (c[0] + 0.5) / PixelMask.SIZE;
+        double py = worldPosition.getY() + 0.14;
+        double pz = worldPosition.getZ() + (c[1] + 0.5) / PixelMask.SIZE;
+        float pitch = 0.9F + server.random.nextFloat() * 0.3F;
+        switch (mark) {
+            case DREW -> {
+                level.playSound(null, worldPosition, SoundEvents.ANVIL_USE, SoundSource.BLOCKS, 0.5F, pitch);
+                if (temp >= WorkpieceBlock.GLOW_AT) {
+                    server.sendParticles(ParticleTypes.LAVA, px, py, pz, 1, 0.02, 0.0, 0.02, 0.0);
+                }
+            }
+            case THINNED -> level.playSound(null, worldPosition, SoundEvents.ANVIL_USE, SoundSource.BLOCKS, 0.4F,
+                    pitch + 0.6F);   // a high, thin ring: there was nothing under it to move
+            case CRACKED -> {
+                level.playSound(null, worldPosition, SoundEvents.ITEM_BREAK, SoundSource.BLOCKS, 0.6F, 0.7F);
+                server.sendParticles(ParticleTypes.SMOKE, px, py, pz, 4, 0.02, 0.01, 0.02, 0.01);
+            }
+            case BURRED -> {
+                level.playSound(null, worldPosition, SoundEvents.ANVIL_USE, SoundSource.BLOCKS, 0.5F, 0.6F);
+                server.sendParticles(ParticleTypes.CRIT, px, py, pz, 3, 0.02, 0.01, 0.02, 0.05);
+            }
+            case MISSED -> level.playSound(null, worldPosition, SoundEvents.ANVIL_STEP, SoundSource.BLOCKS, 0.5F,
+                    1.4F);
+        }
     }
 
     private Optional<ForgeTable.Part> firstFitting(ForgeTable.Metal metal) {
@@ -187,9 +205,9 @@ public class WorkpieceBlockEntity extends BlockEntity {
     }
 
     private void finish(ServerPlayer player, ForgeTable.Metal metal, ForgeTable.Part part, Work work,
-                        ForgeTable.Anvil anvil, long now) {
-        ForgeQuality grade = ForgeQuality.grade(work.minMoves(), work.strikes(), Smith.qualityGrades(player),
-                anvil.cap(), Smith.masterworkRoll(player));
+                        ForgeTable.Anvil anvil) {
+        ForgeQuality grade = DrawGrid.grade(work.draw(), Smith.qualityGrades(player), anvil.cap(),
+                Smith.masterworkRoll(player));
         ItemStack made = TinkersParts.part(part.result(), metal.material());
         if (made.isEmpty()) {
             return;
@@ -197,6 +215,10 @@ public class WorkpieceBlockEntity extends BlockEntity {
         Optional<Temper> temper = metal.treatment() == ForgeTable.Treatment.QUENCH ? Optional.of(Temper.SOFT)
                 : Optional.empty();
         made.set(Forge.FORGED.get(), new Forged(grade, temper, player.getGameProfile().getName(), metal.id()));
+        Carved marks = work.marks();
+        if (marks.marked()) {
+            made.set(Forge.CARVED.get(), marks);
+        }
         Heat heat = piece.get(Forge.HEAT.get());
         if (heat != null) {
             made.set(Forge.HEAT.get(), heat);
@@ -221,7 +243,7 @@ public class WorkpieceBlockEntity extends BlockEntity {
         }
     }
 
-    /** The action-bar line: the part, the bar and target, the last move and the finish, the heat. */
+    /** The look line (an empty hand, or turning the wheel): the part, how much of it is drawn out, the heat. */
     public Component status(long now) {
         Work work = piece.get(Forge.WORK.get());
         int temp = (int) Heat.of(piece, now);
@@ -230,11 +252,28 @@ public class WorkpieceBlockEntity extends BlockEntity {
             return Component.translatable("exile_tinkers.forging.status_idle", piece.getCount(),
                     piece.getHoverName(), temp);
         }
-        Component last = work.lastMove().<Component>map(m -> Component.translatable("exile_tinkers.forging.move." + m.id()))
-                .orElse(Component.literal("-"));
-        return Component.translatable("exile_tinkers.forging.status", partName(part.get()), work.value(),
-                work.target(), last, Component.translatable("exile_tinkers.forging.move." + part.get().finish().id()),
-                temp);
+        return Component.translatable("exile_tinkers.forging.status", partName(part.get()),
+                work.draw().metal().count(), work.draw().piece().count(), temp);
+    }
+
+    /**
+     * Client side, for the renderer: the part as far as it is drawn out, the pixels not yet reached left out and the
+     * thinned ones darker, through the same marks the finished part carries. Empty before a part is chosen.
+     */
+    public ItemStack shown() {
+        Work work = piece.get(Forge.WORK.get());
+        if (work == null) {
+            return ItemStack.EMPTY;
+        }
+        if (!work.equals(shownFor)) {
+            ItemStack part = TinkersParts.part(work.result(), work.material());
+            if (!part.isEmpty()) {
+                part.set(Forge.CARVED.get(), work.marks());
+            }
+            shown = part;
+            shownFor = work;
+        }
+        return shown;
     }
 
     static Component partName(ForgeTable.Part part) {

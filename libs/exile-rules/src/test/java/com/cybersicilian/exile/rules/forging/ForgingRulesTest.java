@@ -8,58 +8,6 @@ import org.junit.jupiter.api.Test;
 
 class ForgingRulesTest {
     @Test
-    void everyTargetCanBeFinishedWithEveryMove() {
-        for (int target = WorkBar.TARGET_MIN; target <= WorkBar.TARGET_MAX; target++) {
-            for (ForgeMove finish : ForgeMove.values()) {
-                int min = WorkBar.minMoves(0, target, finish);
-                assertTrue(min > 0, "target " + target + " finish " + finish);
-                ForgeMove[] path = WorkBar.bestPath(0, target, finish);
-                assertEquals(min, path.length);
-                assertEquals(finish, path[path.length - 1]);
-                int value = 0;
-                for (ForgeMove move : path) {
-                    value = WorkBar.apply(value, move);
-                }
-                assertTrue(WorkBar.done(value, target, path[path.length - 1], finish));
-            }
-        }
-    }
-
-    @Test
-    void minMovesIsShortest() {
-        // 0 -> 13 (upset) -> 26 -> 39 -> 52, then punch to 54: five strikes, finishing on punch.
-        assertEquals(5, WorkBar.minMoves(0, 54, ForgeMove.PUNCH));
-        assertEquals(1, WorkBar.minMoves(41, 54, ForgeMove.UPSET));
-    }
-
-    @Test
-    void barClampsAtItsEnds() {
-        assertEquals(0, WorkBar.apply(4, ForgeMove.DRAW));
-        assertEquals(WorkBar.MAX, WorkBar.apply(WorkBar.MAX - 1, ForgeMove.UPSET));
-    }
-
-    @Test
-    void targetsStayInRangeAndDependOnSeed() {
-        int a = WorkBar.target(1L);
-        int b = WorkBar.target(2L);
-        for (long seed = -500; seed < 500; seed++) {
-            int t = WorkBar.target(seed);
-            assertTrue(t >= WorkBar.TARGET_MIN && t <= WorkBar.TARGET_MAX);
-        }
-        assertEquals(a, WorkBar.target(1L));
-        assertTrue(a != b || WorkBar.target(3L) != a);
-    }
-
-    @Test
-    void zonesRunLeftToRight() {
-        assertEquals(ForgeMove.DRAW, ForgeMove.atZone(0.0));
-        assertEquals(ForgeMove.HIT, ForgeMove.atZone(0.3));
-        assertEquals(ForgeMove.PUNCH, ForgeMove.atZone(0.5));
-        assertEquals(ForgeMove.BEND, ForgeMove.atZone(0.7));
-        assertEquals(ForgeMove.UPSET, ForgeMove.atZone(1.0));
-    }
-
-    @Test
     void qualityFollowsEfficiencySkillAndCap() {
         assertEquals(ForgeQuality.SUPERIOR, ForgeQuality.grade(6, 6, 0, ForgeQuality.MASTERWORK, false));
         assertEquals(ForgeQuality.FINE, ForgeQuality.grade(6, 8, 0, ForgeQuality.MASTERWORK, false));

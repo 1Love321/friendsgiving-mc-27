@@ -51,8 +51,8 @@ public final class ForgeClient {
             }
             Work work = stack.get(Forge.WORK.get());
             if (work != null) {
-                event.getToolTip().add(Component.translatable("exile_tinkers.forging.tooltip.work", work.value(),
-                        work.target()).withStyle(ChatFormatting.GRAY));
+                event.getToolTip().add(Component.translatable("exile_tinkers.forging.tooltip.work",
+                        work.draw().metal().count(), work.draw().piece().count()).withStyle(ChatFormatting.GRAY));
             }
             Forged forged = stack.get(Forge.FORGED.get());
             if (forged != null) {

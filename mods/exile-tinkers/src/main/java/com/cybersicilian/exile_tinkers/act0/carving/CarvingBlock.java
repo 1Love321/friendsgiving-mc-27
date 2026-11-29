@@ -1,14 +1,13 @@
 package com.cybersicilian.exile_tinkers.act0.carving;
 
-import com.cybersicilian.exile.rules.knapping.PixelMask;
 import com.cybersicilian.exile_core.cue.Cue;
 import com.cybersicilian.exile_tinkers.act0.Act0;
+import com.cybersicilian.exile_tinkers.forge.PixelFace;
 import com.cybersicilian.exile_tinkers.forge.WorkpieceBlock;
 import com.mojang.serialization.MapCodec;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.server.level.ServerPlayer;
-import net.minecraft.util.Mth;
 import net.minecraft.world.InteractionHand;
 import net.minecraft.world.InteractionResult;
 import net.minecraft.world.ItemInteractionResult;
@@ -28,7 +27,6 @@ import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.block.state.StateDefinition;
 import net.minecraft.world.level.block.state.properties.DirectionProperty;
 import net.minecraft.world.phys.BlockHitResult;
-import net.minecraft.world.phys.Vec3;
 import net.minecraft.world.phys.shapes.CollisionContext;
 import net.minecraft.world.phys.shapes.VoxelShape;
 import org.jetbrains.annotations.Nullable;
@@ -85,7 +83,7 @@ public class CarvingBlock extends BaseEntityBlock {
         }
         if (!level.isClientSide && player instanceof ServerPlayer server
                 && level.getBlockEntity(pos) instanceof CarvingBlockEntity carving) {
-            int[] px = pixel(state.getValue(FACING), pos, hit.getLocation());
+            int[] px = PixelFace.pixel(state.getValue(FACING), pos, hit.getLocation());
             if (carving.cut(server, px[0], px[1])) {
                 WorkpieceBlock.wear(server, hand, stack);
             }
@@ -100,36 +98,6 @@ public class CarvingBlock extends BaseEntityBlock {
             Cue.no(server, pos);   // it is cut with a knife in hand
         }
         return InteractionResult.sidedSuccess(level.isClientSide);
-    }
-
-    /** The sprite pixel (column, row) under a hit on the piece, for a piece laid facing {@code facing}. */
-    static int[] pixel(Direction facing, BlockPos pos, Vec3 hit) {
-        int n = PixelMask.SIZE;
-        int cx = Mth.clamp((int) Math.floor((hit.x - pos.getX()) * n), 0, n - 1);
-        int cz = Mth.clamp((int) Math.floor((hit.z - pos.getZ()) * n), 0, n - 1);
-        return toSprite(facing, cx, cz);
-    }
-
-    /** The block cell (x, z) to the sprite pixel (column, row): row 0 lies away from the carver. */
-    public static int[] toSprite(Direction facing, int cx, int cz) {
-        int m = PixelMask.SIZE - 1;
-        return switch (facing) {
-            case SOUTH -> new int[]{m - cx, m - cz};
-            case EAST -> new int[]{cz, m - cx};
-            case WEST -> new int[]{m - cz, cx};
-            default -> new int[]{cx, cz};
-        };
-    }
-
-    /** The sprite pixel (column, row) to the block cell (x, z): the inverse of {@link #toSprite}. */
-    public static int[] toBlock(Direction facing, int x, int y) {
-        int m = PixelMask.SIZE - 1;
-        return switch (facing) {
-            case SOUTH -> new int[]{m - x, m - y};
-            case EAST -> new int[]{m - y, x};
-            case WEST -> new int[]{y, m - x};
-            default -> new int[]{x, y};
-        };
     }
 
     @Override

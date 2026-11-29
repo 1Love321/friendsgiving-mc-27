@@ -5,7 +5,10 @@ and stone-anvil tags, the quality and temper modifiers, and the steel anvil's bl
 Run from anywhere: python3 mods/exile-tinkers/tools/gen_forging.py. Edit the tables below, rerun, commit the output.
 """
 import json
+import zipfile
 from pathlib import Path
+
+from tinkers_sprites import jar, rows
 
 ROOT = Path(__file__).resolve().parents[1] / "src" / "main" / "resources"
 DATA = ROOT / "data" / "exile_tinkers"
@@ -23,18 +26,22 @@ METALS = {
                   quench_in=["exile_tinkers:water", "exile_tinkers:brine", "exile_tinkers:oil"]),
 }
 
-# The part wheel: result, ingots in, the finishing move (what the smith does last), wheel order.
+# The part wheel: result, ingots in, the root (sprite pixel [x, y] where the lump is laid and drawn out from: a
+# head's eye, a blade's tang), wheel order. The pattern is the part's own sprite, read from Tinkers' jar (#409).
 PARTS = [
-    ("pick_head", 2, "punch", 10),
-    ("small_axe_head", 2, "hit", 20),
-    ("adze_head", 2, "bend", 30),
-    ("small_blade", 2, "draw", 40),
-    ("tool_binding", 1, "bend", 50),
-    ("hammer_head", 4, "upset", 60),
-    ("broad_axe_head", 4, "hit", 70),
-    ("broad_blade", 4, "draw", 80),
-    ("large_plate", 4, "hit", 90),
+    ("pick_head", 2, [9, 3], 10),
+    ("small_axe_head", 2, [7, 5], 20),
+    ("adze_head", 2, [12, 6], 30),
+    ("small_blade", 2, [4, 11], 40),
+    ("tool_binding", 1, [7, 7], 50),
+    ("hammer_head", 4, [11, 5], 60),
+    ("broad_axe_head", 4, [5, 5], 70),
+    ("broad_blade", 4, [4, 12], 80),
+    ("large_plate", 4, [8, 8], 90),
 ]
+# Keys of the work bar this replaced, dropped from the lang file.
+DROPPED = ["exile_tinkers.forging.too_cold"] + [f"exile_tinkers.forging.move.{m}"
+                                                 for m in ("draw", "hit", "punch", "bend", "upset")]
 
 HEAT_SOURCES = [
     {"block": "minecraft:campfire", "state": {"lit": "true"}, "heat": "fire"},
@@ -94,11 +101,10 @@ TEMPER = {
 LANG = {
     "block.exile_tinkers.workpiece": "Workpiece",
     "block.exile_tinkers.steel_anvil": "Steel Anvil",
-    "exile_tinkers.forging.status": "%1$s: work %2$s of %3$s · last %4$s · finish with %5$s · %6$s °C",
+    "exile_tinkers.forging.status": "%1$s: %2$s of %3$s drawn out · %4$s °C",
     "exile_tinkers.forging.status_idle": "%1$s × %2$s at %3$s °C · sneak-use to pick a part, or strike to begin",
     "exile_tinkers.forging.heating": "%1$s: %2$s °C (works from %3$s °C)",
     "exile_tinkers.forging.heat_ready": "%1$s: %2$s °C, hot enough to work",
-    "exile_tinkers.forging.too_cold": "Too cold to work: %1$s °C of %2$s °C. Lift it (sneak-use, empty hand) and reheat it",
     "exile_tinkers.forging.anvil_too_soft": "This anvil is too soft to work %1$s",
     "exile_tinkers.forging.needs_ingots": "Needs %1$s ingots for a %2$s: add more of the same metal",
     "exile_tinkers.forging.no_parts": "Nothing can be forged from this metal yet",
@@ -110,7 +116,7 @@ LANG = {
     "exile_tinkers.forging.quenched_unread": "%1$s quenched: %2$s (you can't read the colours yet; Smithing 45)",
     "exile_tinkers.forging.cracked": "%1$s cracked in the quench: %2$s, a grade down",
     "exile_tinkers.forging.tooltip.heat": "%1$s °C",
-    "exile_tinkers.forging.tooltip.work": "Work %1$s of %2$s",
+    "exile_tinkers.forging.tooltip.work": "%1$s of %2$s drawn out",
     "exile_tinkers.forging.tooltip.forged": "%1$s, forged by %2$s",
     "exile_tinkers.forging.tooltip.temper": "Temper: %1$s",
     "exile_tinkers.forging.temper.soft": "soft",
@@ -122,11 +128,6 @@ LANG = {
     "exile_tinkers.forging.quality.fine": "Fine",
     "exile_tinkers.forging.quality.superior": "Superior",
     "exile_tinkers.forging.quality.masterwork": "Masterwork",
-    "exile_tinkers.forging.move.draw": "Draw",
-    "exile_tinkers.forging.move.hit": "Hit",
-    "exile_tinkers.forging.move.punch": "Punch",
-    "exile_tinkers.forging.move.bend": "Bend",
-    "exile_tinkers.forging.move.upset": "Upset",
 }
 
 
@@ -167,9 +168,13 @@ def textures() -> None:
 def main() -> None:
     for name, row in METALS.items():
         write(FORGING / "metals" / f"{name}.json", row)
-    for name, ingots, finish, order in PARTS:
-        write(FORGING / "parts" / f"{name}.json",
-              {"result": f"tconstruct:{name}", "ingots": ingots, "finish": finish, "order": order})
+    with zipfile.ZipFile(jar()) as z:
+        for name, ingots, root, order in PARTS:
+            pattern = rows(z, name)
+            if pattern[root[1]][root[0]] != "#":
+                raise SystemExit(f"{name}: root {root} is not on the sprite")
+            write(FORGING / "parts" / f"{name}.json", {"result": f"tconstruct:{name}", "ingots": ingots,
+                                                       "root": root, "order": order, "pattern": pattern})
     write(FORGING / "heat_sources.json", {"sources": HEAT_SOURCES})
     write(FORGING / "anvils.json", {"anvils": ANVILS})
     for name, row in QUENCH.items():
@@ -221,6 +226,8 @@ def main() -> None:
     lang_path = ASSETS / "lang" / "en_us.json"
     existing = json.loads(lang_path.read_text(encoding="utf-8"))
     existing.update(lang)
+    for key in DROPPED:
+        existing.pop(key, None)
     lang_path.write_text(json.dumps(existing, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
     print(f"forging: {len(METALS)} metals, {len(PARTS)} parts, {len(QUENCH)} baths, {len(lang)} lang keys")
 

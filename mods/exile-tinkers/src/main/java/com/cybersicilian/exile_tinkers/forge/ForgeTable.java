@@ -1,11 +1,12 @@
 package com.cybersicilian.exile_tinkers.forge;
 
 import com.cybersicilian.exile.rules.HeatLevel;
-import com.cybersicilian.exile.rules.forging.ForgeMove;
 import com.cybersicilian.exile.rules.forging.ForgeQuality;
+import com.cybersicilian.exile.rules.knapping.PixelMask;
 import com.cybersicilian.exile_tinkers.ExileTinkers;
 import com.cybersicilian.exile_tinkers.act0.TinkersParts;
 import com.google.gson.Gson;
+import com.google.gson.JsonArray;
 import com.google.gson.JsonElement;
 import com.google.gson.JsonObject;
 import java.util.ArrayList;
@@ -39,7 +40,9 @@ import org.jetbrains.annotations.Nullable;
  *       ({@code work_harden}, {@code hot_work} or {@code quench}) and {@code quench_in} (the baths a quenched metal
  *       hardens in).</li>
  *   <li>{@code parts/<name>.json}: the part wheel. {@code result} (a Tinkers part), {@code ingots} (how many go in),
- *       {@code finish} (the move that must land last) and {@code order}.</li>
+ *       {@code pattern} (the part's sprite, 16 rows of {@code #} and {@code .}, drawn out on the anvil pixel for
+ *       pixel), {@code root} ({@code [x, y]}, where the lump is laid: a blade's tang, a head's eye) and
+ *       {@code order}.</li>
  *   <li>{@code heat_sources.json}: {@code sources}, each a {@code block} (id or {@code #tag}), optional {@code state}
  *       ({@code {"lit": "true"}}) and the {@code heat} rung it gives ({@link HeatLevel}).</li>
  *   <li>{@code anvils.json}: {@code anvils}, each {@code blocks} (id or {@code #tag}), its {@code tier} and the best
@@ -57,7 +60,9 @@ public final class ForgeTable extends SimpleJsonResourceReloadListener {
                         int anvil, Treatment treatment, List<ResourceLocation> quenchIn) {
     }
 
-    public record Part(ResourceLocation id, Item result, int ingots, ForgeMove finish, int order) {
+    /** A part the anvil makes: its sprite's pixels ({@code pattern}), drawn out from the lump laid at {@code root}. */
+    public record Part(ResourceLocation id, Item result, int ingots, PixelMask pattern, int rootX, int rootY,
+                       int order) {
         public boolean makes(Metal metal) {
             return TinkersParts.canMake(result, metal.material());
         }
@@ -180,10 +185,15 @@ public final class ForgeTable extends SimpleJsonResourceReloadListener {
         if (result.isEmpty()) {
             return Optional.empty();
         }
-        ForgeMove finish = ForgeMove.byId(json.get("finish").getAsString())
-                .orElseThrow(() -> new IllegalArgumentException("unknown move " + json.get("finish")));
-        return Optional.of(new Part(id, result.get(), Math.max(1, json.get("ingots").getAsInt()), finish,
-                json.has("order") ? json.get("order").getAsInt() : 100));
+        List<String> rows = new ArrayList<>();
+        json.getAsJsonArray("pattern").forEach(e -> rows.add(e.getAsString()));
+        PixelMask pattern = PixelMask.parse(rows);
+        if (pattern.isEmpty()) {
+            throw new IllegalArgumentException("part " + id + " has an empty pattern");
+        }
+        JsonArray root = json.getAsJsonArray("root");
+        return Optional.of(new Part(id, result.get(), Math.max(1, json.get("ingots").getAsInt()), pattern,
+                root.get(0).getAsInt(), root.get(1).getAsInt(), json.has("order") ? json.get("order").getAsInt() : 100));
     }
 
     private static Quench quench(ResourceLocation id, JsonObject json) {

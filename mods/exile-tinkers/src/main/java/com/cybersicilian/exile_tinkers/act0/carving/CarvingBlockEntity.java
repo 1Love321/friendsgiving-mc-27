@@ -20,6 +20,7 @@ import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
 import java.util.UUID;
+import com.cybersicilian.exile_tinkers.forge.PixelFace;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.HolderLookup;
 import net.minecraft.core.particles.BlockParticleOption;
@@ -143,7 +144,7 @@ public class CarvingBlockEntity extends BlockEntity {
         ServerLevel server = (ServerLevel) level;
         BlockState look = display.defaultBlockState();
         BlockParticleOption dust = new BlockParticleOption(ParticleTypes.BLOCK, look);
-        int[] cell = CarvingBlock.toBlock(getBlockState().getValue(CarvingBlock.FACING), x, y);
+        int[] cell = PixelFace.toBlock(getBlockState().getValue(CarvingBlock.FACING), x, y);
         double cx = worldPosition.getX() + (cell[0] + 0.5) / PixelMask.SIZE;
         double cz = worldPosition.getZ() + (cell[1] + 0.5) / PixelMask.SIZE;
         double cy = worldPosition.getY() + CarvingBlock.HEIGHT;

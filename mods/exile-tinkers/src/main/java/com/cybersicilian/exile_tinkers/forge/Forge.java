@@ -24,8 +24,8 @@ import net.neoforged.neoforge.registries.DeferredRegister;
 
 /**
  * The forging step (#141; design doc "Forging that feels like blacksmithing" and the Materials tab's Smithing table):
- * heat an ingot in any fire on the heat ladder, lay it on an anvil, work it with hammer strikes until the work bar
- * sits on the part's target, then quench steels; the wait before the quench sets the temper. The result is a Tinkers
+ * heat an ingot in any fire on the heat ladder, lay it on an anvil, draw it out over the part's own sprite blow by
+ * blow (#409), then quench steels; the wait before the quench sets the temper. The result is a Tinkers
  * part carrying a quality grade and a temper, which {@link ForgedTools} puts on the tool it is built into.
  *
  * <p>No menu anywhere: heat at a fire ({@link ForgeEvents}), strike the piece where it lies ({@link WorkpieceBlock}),
