@@ -163,6 +163,7 @@ the pack ships as a packwiz export (`cd pack && packwiz modrinth export`). Serve
 - #71 Redwoods: compile, tune, textures, per-tree Logging XP
 - #129 Landmarks: named generated ruins placed by ring (Starfall Observatory first)
 - #130 Map markers for discovered landmarks and villages
+- #131 Village rework: settlements built in code, placed by ring, named, joined by paths, marked on the map
 - #106 World in rings: Voronoi act rings around the Foundry (Exile Wilderness, data in rings/overworld.json)
 - #88 Logical completion: full block families (Every Compat for wood, our generator for stone)
 - #34 Chemistry: one periodic table under alchemy, ores, alloys, soil and pollution
