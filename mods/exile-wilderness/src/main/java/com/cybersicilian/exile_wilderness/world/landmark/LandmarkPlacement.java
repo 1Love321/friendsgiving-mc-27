@@ -33,16 +33,26 @@ import net.minecraft.world.level.levelgen.structure.placement.StructurePlacement
  * saved state. Vanilla's /locate doesn't know this placement; /exile_wilderness landmarks lists the positions.
  */
 public final class LandmarkPlacement extends StructurePlacement {
-    public static final MapCodec<LandmarkPlacement> CODEC = RecordCodecBuilder.mapCodec(i -> placementCodec(i).and(i.group(
-            Codec.INT.fieldOf("inner_radius").forGetter(p -> p.innerRadius),
-            Codec.INT.fieldOf("outer_radius").forGetter(p -> p.outerRadius),
-            Codec.INT.optionalFieldOf("count", 2).forGetter(p -> p.count),
-            Codec.INT.optionalFieldOf("guaranteed_within", 5000).forGetter(p -> p.guaranteedWithin),
-            Codec.INT.optionalFieldOf("min_spacing", 3500).forGetter(p -> p.minSpacing),
-            Codec.FLOAT.optionalFieldOf("spacing_growth", 0.2f).forGetter(p -> p.spacingGrowth),
-            RegistryCodecs.homogeneousList(Registries.BIOME).optionalFieldOf("preferred_biomes").forGetter(p -> p.preferred)
-    )).apply(i, LandmarkPlacement::new));
+    /** This placement's own fields, as one map codec: vanilla's placement codec already takes five, and DFU's
+     * products can't add seven more in one step. */
+    record Params(int innerRadius, int outerRadius, int count, int guaranteedWithin, int minSpacing, float spacingGrowth,
+                  Optional<HolderSet<Biome>> preferred) {
+        static final MapCodec<Params> CODEC = RecordCodecBuilder.mapCodec(i -> i.group(
+                Codec.INT.fieldOf("inner_radius").forGetter(Params::innerRadius),
+                Codec.INT.fieldOf("outer_radius").forGetter(Params::outerRadius),
+                Codec.INT.optionalFieldOf("count", 2).forGetter(Params::count),
+                Codec.INT.optionalFieldOf("guaranteed_within", 5000).forGetter(Params::guaranteedWithin),
+                Codec.INT.optionalFieldOf("min_spacing", 3500).forGetter(Params::minSpacing),
+                Codec.FLOAT.optionalFieldOf("spacing_growth", 0.2f).forGetter(Params::spacingGrowth),
+                RegistryCodecs.homogeneousList(Registries.BIOME).optionalFieldOf("preferred_biomes").forGetter(Params::preferred)
+        ).apply(i, Params::new));
+    }
 
+    public static final MapCodec<LandmarkPlacement> CODEC = RecordCodecBuilder.mapCodec(i -> placementCodec(i)
+            .and(Params.CODEC.forGetter(p -> p.params))
+            .apply(i, LandmarkPlacement::new));
+
+    private final Params params;
     private final int innerRadius;
     private final int outerRadius;
     private final int count;
@@ -55,16 +65,16 @@ public final class LandmarkPlacement extends StructurePlacement {
 
     @SuppressWarnings("deprecation")
     public LandmarkPlacement(Vec3i locateOffset, FrequencyReductionMethod method, float frequency, int salt,
-                             Optional<ExclusionZone> exclusion, int innerRadius, int outerRadius, int count,
-                             int guaranteedWithin, int minSpacing, float spacingGrowth, Optional<HolderSet<Biome>> preferred) {
+                             Optional<ExclusionZone> exclusion, Params params) {
         super(locateOffset, method, frequency, salt, exclusion);
-        this.innerRadius = innerRadius;
-        this.outerRadius = outerRadius;
-        this.count = count;
-        this.guaranteedWithin = guaranteedWithin;
-        this.minSpacing = minSpacing;
-        this.spacingGrowth = spacingGrowth;
-        this.preferred = preferred;
+        this.params = params;
+        this.innerRadius = params.innerRadius();
+        this.outerRadius = params.outerRadius();
+        this.count = params.count();
+        this.guaranteedWithin = params.guaranteedWithin();
+        this.minSpacing = params.minSpacing();
+        this.spacingGrowth = params.spacingGrowth();
+        this.preferred = params.preferred();
     }
 
     @Override
