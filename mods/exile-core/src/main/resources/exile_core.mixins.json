@@ -1,0 +1,8 @@
+{
+  "required": true,
+  "minVersion": "0.8",
+  "package": "com.cybersicilian.exile_core.mixin",
+  "compatibilityLevel": "JAVA_21",
+  "mixins": ["ItemStackBrokenMixin"],
+  "injectors": {"defaultRequire": 1}
+}

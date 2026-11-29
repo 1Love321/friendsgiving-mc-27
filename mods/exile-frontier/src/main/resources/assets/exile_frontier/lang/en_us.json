@@ -101,5 +101,7 @@
   "exile_frontier.wayfinder.greet.4": "Build a room with a door, a bed and a light, and others will come. People follow light.",
   "exile_frontier.archivist.greet.1": "Forty years I kept its ledgers. I can still tell you which shelf holds what.",
   "exile_frontier.archivist.greet.2": "The Foundry went down with the first Starfall. The Keeper just kept working.",
-  "exile_frontier.archivist.greet.3": "Below the last hall is the Descent. It goes to the Nether, and nothing else does any more."
+  "exile_frontier.archivist.greet.3": "Below the last hall is the Descent. It goes to the Nether, and nothing else does any more.",
+  "exile_frontier.bestiary.resident.lore": "Exiles who woke before you and chose to stay. Each keeps one trade alive and will tell you what they know, if you give them a room with a door, a bed and a light.",
+  "exile_frontier.bestiary.resident.behaviour": "Moves into the first fit room in the Ledger at dawn, keeps to it, opens doors and runs from monsters. Trades from the work block in their room. A resident who dies comes back after a few days once a room is free again."
 }

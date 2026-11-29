@@ -8,8 +8,22 @@ import net.minecraft.core.registries.Registries;
 import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.entity.MobCategory;
 import net.neoforged.neoforge.registries.DeferredHolder;
+import com.cybersicilian.exile_commons.world.CharterItem;
+import com.cybersicilian.exile_commons.world.TownLedgerBlock;
+import com.cybersicilian.exile_commons.world.TradePostBlock;
+import com.cybersicilian.exile_commons.world.TradePostBlockEntity;
+import net.minecraft.world.level.block.entity.BlockEntityType;
+import net.neoforged.neoforge.capabilities.Capabilities;
+import net.neoforged.neoforge.capabilities.RegisterCapabilitiesEvent;
+import java.util.function.Supplier;
 import com.cybersicilian.exile_commons.world.OutpostDeedItem;
+import net.minecraft.world.item.BlockItem;
 import net.minecraft.world.item.CreativeModeTabs;
+import net.minecraft.world.level.block.Block;
+import net.minecraft.world.level.block.SoundType;
+import net.minecraft.world.level.block.state.BlockBehaviour;
+import net.minecraft.world.level.material.MapColor;
+import net.neoforged.neoforge.registries.DeferredBlock;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.Rarity;
 import net.neoforged.bus.api.IEventBus;
@@ -23,6 +37,22 @@ public final class CommonsRegistries {
             () -> EntityType.Builder.<TownspersonEntity>of(TownspersonEntity::new, MobCategory.MISC)
                     .sized(0.6F, 1.95F).clientTrackingRange(10).build(ExileCommons.MOD_ID + ":townsperson"));
     public static final DeferredRegister.Items ITEMS = DeferredRegister.createItems(ExileCommons.MOD_ID);
+
+    public static final DeferredRegister<BlockEntityType<?>> BLOCK_ENTITIES = DeferredRegister.create(Registries.BLOCK_ENTITY_TYPE, ExileCommons.MOD_ID);
+    public static final DeferredRegister.Blocks BLOCKS = DeferredRegister.createBlocks(ExileCommons.MOD_ID);
+    public static final DeferredBlock<Block> CHARTER = BLOCKS.registerSimpleBlock("charter",
+            BlockBehaviour.Properties.of().mapColor(MapColor.WOOD).strength(2.5f).sound(SoundType.WOOD));
+    public static final DeferredItem<CharterItem> CHARTER_ITEM = ITEMS.register("charter",
+            () -> new CharterItem(CHARTER.get(), new Item.Properties()));
+    public static final DeferredBlock<TownLedgerBlock> TOWN_LEDGER = BLOCKS.registerBlock("town_ledger",
+            TownLedgerBlock::new, BlockBehaviour.Properties.of().mapColor(MapColor.WOOD).strength(2.5f).sound(SoundType.WOOD));
+    public static final DeferredItem<BlockItem> TOWN_LEDGER_ITEM = ITEMS.registerSimpleBlockItem(TOWN_LEDGER);
+
+    public static final DeferredBlock<TradePostBlock> TRADE_POST = BLOCKS.registerBlock("trade_post", TradePostBlock::new,
+            BlockBehaviour.Properties.of().mapColor(MapColor.WOOD).strength(2.5f).sound(SoundType.WOOD));
+    public static final DeferredItem<BlockItem> TRADE_POST_ITEM = ITEMS.registerSimpleBlockItem(TRADE_POST);
+    public static final Supplier<BlockEntityType<TradePostBlockEntity>> TRADE_POST_ENTITY = BLOCK_ENTITIES.register("trade_post",
+            () -> BlockEntityType.Builder.of(TradePostBlockEntity::new, TRADE_POST.get()).build(null));
 
     // 100 of a coin make one of the next, so a stack of 100 is the most you'd ever hold of one kind.
     public static final DeferredItem<CoinItem> COPPER_COIN = ITEMS.register("copper_coin",
@@ -41,8 +71,14 @@ public final class CommonsRegistries {
     }
 
     public static void register(IEventBus modBus) {
+        BLOCKS.register(modBus);
+        BLOCK_ENTITIES.register(modBus);
         ITEMS.register(modBus);
         ENTITIES.register(modBus);
+    }
+
+    public static void capabilities(RegisterCapabilitiesEvent event) {
+        event.registerBlockEntity(Capabilities.ItemHandler.BLOCK, TRADE_POST_ENTITY.get(), (post, side) -> post.items());
     }
 
     public static CoinItem coin(Coins.Kind kind) {
@@ -55,6 +91,11 @@ public final class CommonsRegistries {
     }
 
     public static void creativeTab(BuildCreativeModeTabContentsEvent event) {
+        if (event.getTabKey() == CreativeModeTabs.FUNCTIONAL_BLOCKS) {
+            event.accept(CHARTER_ITEM.get());
+            event.accept(TOWN_LEDGER_ITEM.get());
+            event.accept(TRADE_POST_ITEM.get());
+        }
         if (event.getTabKey() == CreativeModeTabs.INGREDIENTS) {
             event.accept(COPPER_COIN.get());
             event.accept(SILVER_COIN.get());

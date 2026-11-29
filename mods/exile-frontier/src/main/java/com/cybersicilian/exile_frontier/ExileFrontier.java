@@ -1,5 +1,6 @@
 package com.cybersicilian.exile_frontier;
 
+import com.cybersicilian.exile_frontier.bestiary.BestiaryCheck;
 import com.cybersicilian.exile_frontier.boss.FoundryKeeperEntity;
 import com.cybersicilian.exile_frontier.boss.TollingBellEntity;
 import com.cybersicilian.exile_frontier.boss.TollingRingEntity;
@@ -71,5 +72,6 @@ public final class ExileFrontier {
 
     private void reloadListeners(AddReloadListenerEvent event) {
         event.addListener(new FoundrySpawnTable());
+        event.addListener(new BestiaryCheck());
     }
 }

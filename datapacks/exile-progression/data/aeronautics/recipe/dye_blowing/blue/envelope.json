@@ -1,0 +1,14 @@
+{
+  "type": "garnished:blue_dye_blowing",
+  "ingredients": [
+    {
+      "tag": "aeronautics:shaftless_envelope"
+    }
+  ],
+  "results": [
+    {
+      "id": "aeronautics:blue_envelope",
+      "count": 1
+    }
+  ]
+}

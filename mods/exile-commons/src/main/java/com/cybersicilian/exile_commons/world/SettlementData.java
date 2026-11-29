@@ -55,6 +55,10 @@ public final class SettlementData extends SavedData {
     }
 
     private final Map<UUID, Town> towns = new LinkedHashMap<>();
+    /** Refusals are retained for the player's eventual Core Ledger page (#51). */
+    public record Refusal(UUID town, UUID person, String reason, String detail) { }
+    private static final int MAX_REFUSALS_PER_PLAYER = 64;
+    private final Map<UUID, List<Refusal>> refusals = new HashMap<>();
     private final List<ChunkKeeping.Claim> claims = new ArrayList<>();
     /** Claim id to the dimension its chunks are in. */
     private final Map<UUID, String> claimDimensions = new HashMap<>();
@@ -71,6 +75,19 @@ public final class SettlementData extends SavedData {
 
     public Optional<Town> town(UUID id) {
         return Optional.ofNullable(towns.get(id));
+    }
+
+    public List<Refusal> refusals(UUID player) {
+        return List.copyOf(refusals.getOrDefault(player, List.of()));
+    }
+
+    public void recordRefusal(UUID player, UUID town, UUID person, String reason, String detail) {
+        List<Refusal> entries = refusals.computeIfAbsent(player, ignored -> new ArrayList<>());
+        Refusal entry = new Refusal(town, person, reason, detail);
+        entries.remove(entry);
+        entries.add(entry);
+        if (entries.size() > MAX_REFUSALS_PER_PLAYER) entries.remove(0);
+        setDirty();
     }
 
     public Optional<Town> townAt(ServerLevel level, BlockPos pos) {
@@ -162,6 +179,17 @@ public final class SettlementData extends SavedData {
             list.add(writeTown(t));
         }
         tag.put("towns", list);
+        ListTag refusalList = new ListTag();
+        refusals.forEach((player, entries) -> entries.forEach(entry -> {
+            CompoundTag refusal = new CompoundTag();
+            refusal.putUUID("player", player);
+            refusal.putUUID("town", entry.town());
+            refusal.putUUID("person", entry.person());
+            refusal.putString("reason", entry.reason());
+            refusal.putString("detail", entry.detail());
+            refusalList.add(refusal);
+        }));
+        tag.put("refusals", refusalList);
         ListTag cl = new ListTag();
         for (ChunkKeeping.Claim c : claims) {
             CompoundTag ct = new CompoundTag();
@@ -185,6 +213,13 @@ public final class SettlementData extends SavedData {
 
     private static SettlementData load(CompoundTag tag, HolderLookup.Provider registries) {
         SettlementData d = new SettlementData();
+        for (Tag raw : tag.getList("refusals", Tag.TAG_COMPOUND)) {
+            CompoundTag refusal = (CompoundTag) raw;
+            if (refusal.hasUUID("player") && refusal.hasUUID("town") && refusal.hasUUID("person")) {
+                d.recordRefusal(refusal.getUUID("player"), refusal.getUUID("town"), refusal.getUUID("person"),
+                        refusal.getString("reason"), refusal.getString("detail"));
+            }
+        }
         for (Tag raw : tag.getList("towns", Tag.TAG_COMPOUND)) {
             Town t = readTown((CompoundTag) raw);
             d.towns.put(t.settlement.id, t);

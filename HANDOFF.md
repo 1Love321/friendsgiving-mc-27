@@ -43,13 +43,26 @@ Prior work and decisions also sit in Ian's Engineering Journal (Composite), jour
 - `datapacks/exile-ores/`: the one ore data pack (pack_format 48), generated from one act-keyed table by `datapacks/tools/gen_ores.py`.
 - `datapacks/exile-world/`: the world's rules and shape (finite fluids, structure spacing; later ruins and village pieces).
 - `docs/worldgen.md`: the world generation spec (stack, ores, structures, storytelling and lore books, villages).
+- `docs/progression/`: the progression ledger, which places every item, block, mob, structure and mechanic of every mod on an act and gate. It has 16 family CSVs in `ledger/` (the 16th, `frameworks`, owns fluids, gases and colour), rules in `README.md`, rulings in `WAVE2.md` and consolidation in `WAVE3.md`, per-family notes in `families/`, and `DESIGN-CALLS.md`. `cuts.md` and `coverage.md` are generated.
+- `datapacks/exile-progression/`: the data pack the ledger ships as (recipe rewrites and removals, loot, tags, worldgen). Configs live in `pack/config` and `pack/defaultconfigs`, and Core's per-mod data in `exile_core/exile/{progression,foods,skill_xp,machine_xp,furniture}`.
+- `tools/progression/`: `index_jars.py` (jar content index), `build.py` (validate and generate), `check_holes.py` (recipes that can't be made, cut items still made), `check_merges.py` (merges into missing, hidden or cut targets), `consolidate.py` (look-alikes, dead ends, single-use chains into `docs/progression/consolidate/`), `fixup_datapack.py` (run after any generator: fixes formats the game refuses), and `generators/<family>/` (the scripts that wrote each family's data).
 - `mods/exile-wilderness/`: redwoods (wood set, 1x1 to 7x7 saplings, grove biome via TerraBlender, hollow elders), #71.
+- `mods/exile-compat/`: `exile_compat`, compat patches between third-party mods, each active only when every mod it touches is loaded (`CompatPatch`). Now: Immersive Portals x Sable collision and entity tracking (#107), through MixinSquared nested in the jar. Required in any instance that has both mods. See its README.
 - `mods/exile-lens/`: dev-only client mod that makes a world, flies a camera tour and saves screenshots (not in the pack).
 - Remote: https://github.com/cybersicilian/friendsgiving-mc-27 (private). Working branch `user/Ian`; `main` still holds the old Forge 26.3 starter.
+- `tools/wiki/`: the Starfall Wiki, a Terraria-wiki-style site generated from the repo (mods, data packs, Exile data, recipes, tags, loot), the design document's tables (via `tools/encyclopedia/src`), the progression ledger (`docs/progression/ledger`) and the pack manifest. Published at https://claude.ai/artifact/1sJisFTpNyRpw1MKppP9h4 and, once Pages is turned on, at https://cybersicilian.github.io/friendsgiving-mc-27/ (custom domain optional via the `WIKI_DOMAIN` repo variable) (`.github/workflows/wiki.yml` rebuilds and deploys on each push to user/Ian). `python3 tools/wiki/build.py`; see its README.
 - `tools/encyclopedia/`: the Artificer's Compendium, the design document bound as a book-style encyclopaedia (published at https://claude.ai/artifact/FesyNqMGPSZNGhyqssWj8m). `python3 tools/encyclopedia/build.py`; to regenerate, see its README.
 - Ian's local checkout: `~/Documents/Projects/friendsgiving-mc-27`. Modlab workspace: `~/Documents/Projects/modlab`.
 
-## Current state — 2026-11-28
+## Current state — 2026-11-29
+
+Progression ledger (PR #113, 2026-11-29): 8,430 rows across 16 families cover all 27,535 item and block ids in the pack's jars, after three waves (placement, cross-family rulings, consolidation plus the shared frameworks). `build.py --check` reports 0 errors, `check_holes.py` finds no real holes (known false positives: fluid, material and modifier ids read as items), and `check_datapacks.py` passes (about 9,755 files). Consolidation took look-alikes from 549 to 137, dead ends to 8 and single-use chains from 95 to 83; the rest are listed per family in `docs/progression/consolidate/`. Boot test 2 on the Mac reached Done with the data pack on; its 47 pack errors (outside the 154 coin errors that wait on the Exile mods) are fixed by `fixup_datapack.py` and direct edits, and boot test 3 checks that. Code hooks are filed as one checklist issue per family, #114-#128. Design calls with their applied defaults are in `docs/progression/DESIGN-CALLS.md`. Fission (Ian, 2026-11-29): Oritech's uranium reactor is the one fission reactor, and New Age's thorium reactor is cut.
+
+#37 partial on `claude/broken-not-gone`: Exile Core preserves vanilla `hurtAndBreak` items, marks them broken and offers initial anvil material repair. Pure rules tests, Core build and a headless shield break/repair game test pass. This does not yet satisfy #37: see its triage item before merging.
+**Last updated:** 2026-11-28 18:09 MST, by codex-mcp-client: Partial #90/#31: family inventory and runtime registry GameTest, offline source/tag audit with focused forbidden-mod and resident checks; current audit fails on unresolved entries. Earlier hand-offs are under Deltas and in `ej handoff log`.
+Pack audit work on `claude/pack-tests`: #90/#31 remain open. An initial family inventory, local Python audit and Exile Core registry GameTest report unresolved members and selected redundancy conflicts; the inventory is incomplete and does not establish that unlisted items are absent. See `tools/pack-audit/README.md` for limitations and commands. The full pack audit is not green (1,086 source findings, mostly unlisted members). Python regression tests pass; `:exile-core:build --offline` succeeds using a writable copy of the Gradle cache. The Core-only GameTest server ran: congruency passed; the family test failed with 1,104 findings, including redwood items because Wilderness was not loaded. Full-pack runtime verification remains open.
+**Last updated:** 2026-11-28 18:07 MST, by codex-mcp-client: Partial #26/#28: Charter, town hall fixture, reloadable economy tables, Trade Post item capability, refusal persistence; Commons build passes offline. Earlier hand-offs are under Deltas and in `ej handoff log`.
+On `claude/commons-market`, #26/#28 are partial: Charter placement, a town hall fixture, reloadable economy tables and a Trade Post item capability are implemented; Commons builds offline with the copied Gradle cache. Player counter trading and refusal pages remain unimplemented because this branch has neither the townsperson entity being developed separately (#24/#25) nor Core's player Ledger (#51). The Trade Post uses abstract commodity stock, not Core stockpiles, and has not been exercised in a running world. Keep both issues open pending integration and playtest.
 
 The repo was restructured on `user/Ian` from the old Forge 26.3 starter into the layout above. The rules library
 (`libs/exile-rules`) is written and its 28 tests pass. Exile Core's first slice (#5) compiles and a dev server reaches Done on Ian's Mac (3694b4f). It has not been played in a client yet: player data as an attachment, vanilla XP removed,
@@ -69,18 +82,24 @@ Exile Frontier: slice 1 (PR #15) and slice 2, the Sunken Foundry, Foundry Keeper
 - The Foundry's guardian roster is data (`exile/foundry_spawns/{upper,deep}.json`), still vanilla stand-ins until #56's own mobs land. The see-through Descent doorway (#48) waits on the Immersive Portals jar and a Mac test.
 
 The flat four-level maze is gone. New Frontier content is paused until things look good. Per the redundancy audit (#49) Frontier is moving onto Core's room rule and Commons' townsperson.
-Pack manifest (PR #64): the whole roster is pinned, about 166 Modrinth mods with dependencies resolved, plus Storage Drawers, Every Compat, Chipped (Rechiseled removed), Sophisticated Backpacks and RightClickHarvest added on Ian's calls. CurseForge-only mods (Neo Tinkers', Twilight Forest, ChemLib, ExtendedAE, FTB Ultimine, CelesTech, Chisels & Bits) are added on the Mac. The server boot test reaches Done on the Mac with every mod except Immersive Portals, which clashes with Sable (Create Aeronautics, #107); see `pack/BOOT-TEST.md` and #108 for the leftovers. No client boot yet.
+Frontier audit (2026-11-28, branch claude/frontier-audit): #10 (rooms through Core's scanner) and #12 (Foundry, Keeper, Descent) were already done in code and are closed. The bestiary format is pinned in `libs/exile-rules` (`bestiary/BestiaryEntry`, 7 tests) and written up in `docs/bestiary.md`; Frontier ships a page for each of its four living entity types (`data/exile_frontier/exile/bestiary/`) and `BestiaryCheck` validates every namespace's pages on reload and errors on a Frontier mob without one (#18). Core's book (#19) is still to be written and should read the pages through the same record. #9 is Frontier's one client playtest issue (seven checks); #13, #14, #53, #55 stay open.
+Pack manifest (PR #64): the whole roster is pinned, about 166 Modrinth mods with dependencies resolved, plus Storage Drawers, Every Compat, Chipped (Rechiseled removed), Sophisticated Backpacks and RightClickHarvest added on Ian's calls. CurseForge-only mods (Neo Tinkers', Twilight Forest, ChemLib, ExtendedAE, FTB Ultimine, CelesTech, Chisels & Bits) are added on the Mac. The server boot test reaches Done on the Mac with every mod, Immersive Portals and Sable included, once `exile_compat.jar` is in mods (run 12 ticked 9+ minutes, #107); the pack also ships `config/spark/config.json` (Java profiler engine) because spark's async profiler segfaulted the JVM on the Mac. Create: Advanced Electricity downloads directly from the CurseForge CDN (`mediafilez.forgecdn.net/files/9482/843/...`, sha1 matches). See `pack/BOOT-TEST.md` and #108 for the leftovers. In-play checks of portals with ships are #150. No client boot yet.
 
 World generation (merged from PR #46): the worldgen stack is pinned in `pack/mods/` (19 mods), the ore
 data pack places eight ores from one table and passes `datapacks/tools/check_datapacks.py`, `exile-world` makes water
 and lava finite. Exile Lens tours run on the Mac (survey and redwoods, seed 2027). Exile Wilderness (redwoods, #71, full wood family)
 compiles and generates groves; the boat enum extension loads but is untested in use. The shots are being judged now. Every decision is recorded on the
 Engineering Journal page "Friendsgiving 2027 design log" (a copy is in `docs/journal/`).
-The design document is also bound as the Artificer's Compendium (`tools/encyclopedia/`, published 2026-11-28 from that day's six tabs). It must be regenerated after the skill-tree rework and cryopod intro land (#68).
+The design document is also bound as the Artificer's Compendium (`tools/encyclopedia/`, published 2026-11-28 from that day's six tabs). It must be regenerated after the skill-tree rework and cryopod intro land (#68). The Starfall Wiki (`tools/wiki/`, first published 2026-11-29) reads the same exports plus the repo's data: about 1,700 pages and 820 recipes. Vanilla sprites (#109), the ledger (#110, not merged yet) and boss portraits (#111) are still to come.
 
 ## Triage
 
+- Agents: [#26](https://github.com/cybersicilian/friendsgiving-mc-27/issues/26) large — integrate the other branch's townsperson with a physical market counter, coin/change, service gates and the single Ledger's refusal objectives; test player trades and factory automation in a world.
+- Agents: [#28](https://github.com/cybersicilian/friendsgiving-mc-27/issues/28) medium — playtest Charter, town hall and datapack reload; replace placeholder assets/recipes and verify the item act/input/output requirements.
+
 Agents:
+- #114-#128 and #139 (progression hooks, one per family): the code each ledger `hook` row waits on; most fold into the Core, Tinkers and wiring issues they name. Start with #122 (register Resonium, Starglass and Shardglass and remove the stand-ins) and #119 (Exile Tinkers bridge). Done when each box is ticked and its row is no longer `hook`.
+- #37 large: complete broken-gear system: data-driven skill-gated stations and materials, Curios and custom damage/effect paths, armor/interaction coverage, crack overlay and repair-bypass prevention; verify a shield and Curios accessory in a client. The current anvil path is a partial prototype.
 - #77 then #78, #82, #83, #85, #87 (review and merge, Ian): the Exile Core slices; done when merged and a dev client plays each system once.
 - #57 medium: compile the third-draft skills rework (branch claude/project-thread-t54dpi) on the Mac, then write the hooks it leaves open: table-effect gameplay (steady_hands, green_thumb, taut_line, warm_belly, sure_foot, keen_nose), flask combat verbs (fury, steadfast, fletch, heft), perk verbs, feat verbs, and XP sources for Channeling, Summoning and Tailoring; done when it compiles and each hook has an issue or lands.
 - #81 large: wiring follow-ups (Create/AE2/Oritech first-run mixins, Resonance bridge, placed-block XP); done when each item is wired or decided.
@@ -105,12 +124,18 @@ Agents:
 - #27 large: wire Commons to Core's room scanner, stockpiles and judge (after #5, #16).
 - #68 small: regenerate the Compendium once the skill-tree rework and cryopod intro are in the doc; done when the published book matches the doc.
 - #69 medium: draw the 5 embedded diagrams as Compendium plates.
+- #111 medium: boss and mob portraits for the wiki (Exile Lens renders).
 - #9-#15: Exile Frontier work, claimed by the Terraria-track thread.
+- #149 small: boot-test.sh's BOOT_HOLD stop never reaches the console; done when `BOOT_HOLD=60` stops the server by itself.
+- #13 large, #53 large, #55 large: the rest of Frontier's first wave and the two new boss pairs (Thrummother; Ooze Regent and Gleam Consort); each new mob needs a bestiary page (`docs/bestiary.md`). #14 medium: art for the Ring, Keeper and town folk, plus bestiary sketches. Sequenced after the visual pass.
 
 Human (Ian):
+- small: turn on the wiki website: repo Settings → Pages → Source GitHub Actions; Settings → Environments → github-pages, allow branch `user/Ian`; re-run the Starfall Wiki workflow. Done when https://cybersicilian.github.io/friendsgiving-mc-27/ serves it. A custom domain is optional (`WIKI_DOMAIN` variable + DNS CNAME).
 - #80 small: approve the sickness cures (restorative flask, good-home bed, medicinal dish, town healer).
 - #84 small: approve the food draft numbers.
 - #3 small: make the Prism instance and register it in Modlab.
+- #150 small: play-test Immersive Portals with Sable ships and Create contraptions in the first-look client (exile_compat, Immersive Portals and the spark config in the instance); done when each check in the issue is noted in BOOT-TEST.md.
+- #9 medium: Frontier's client playtest (seven checks listed on the issue; needs the Mac's client).
 - #57 small: review the third skills draft (21 skills in three areas of seven, verb perks, feats; Skills and perks tab); PR #77 encodes it.
 - #89 small: review the Magic tab (one magic system on Iron's Spells, foci, constructs, accessories).
 - #58 small: review the flora, fauna and food draft.
@@ -126,6 +151,9 @@ the pack ships as a packwiz export (`cd pack && packwiz modrinth export`). Serve
 
 ## Open work
 
+- [#26](https://github.com/cybersicilian/friendsgiving-mc-27/issues/26): counter and Ledger integration, physical stockpile/automation and live verification remain.
+- [#28](https://github.com/cybersicilian/friendsgiving-mc-27/issues/28): native verification and final assets/recipes remain.
+
 - #3 Create the dev instance and register it in Modlab
 - #4 Pack manifest: first wave of third-party mods (roster pinned in PR #64; done when the exported .mrpack launches)
 - #72 Create: Power Loader: gate or limit its chunk loading
@@ -134,16 +162,18 @@ the pack ships as a packwiz export (`cd pack && packwiz modrinth export`). Serve
 - #91 Chipped: variants for our woods and stones
 - #95 Sophisticated Backpacks: accessory slot, act-gated tiers, upgrade rulings
 - #101 RightClickHarvest: works with every crop, Farming XP, soil
-- #107 Immersive Portals vs Sable: server won't boot with both (compat mixin)
+- #107 Immersive Portals vs Sable: fixed server side by `mods/exile-compat` (close on merge)
+- #149 boot-test.sh BOOT_HOLD stop does not reach the console
+- #150 Play-test Immersive Portals with Sable ships and Create contraptions
 - #108 Boot-test leftovers: Broken Bad duplicate (Ian's call), Advanced Electricity manual download, broken recipes and loot tables
 - #5 Exile Core: first slice (stats, skills, room scanner)
 - #6 Exile Tinkers: first slice (bridge, spear, hammer, wings, rod)
 - #7 The one ore data pack
 - #8 Oritech: fork and fit it as the multiblock tier
-- #9-#15 Exile Frontier (first slice in PR #15, art, Sunken Foundry, town folk into Exile Commons)
+- #9, #11, #13, #14 Exile Frontier (client playtest, town folk into Exile Commons, rest of the first wave, art); #53, #55 its new bosses
 - #16 Exile Core: world systems
 - #17 Later: dynamic content hooks for AI-generated content
-- #19 Exile Core: combat skills, Agility, bestiary, map, body parts, sickness, implants
+- #19 Exile Core: combat skills, Agility, bestiary (format and Frontier's pages done, see `docs/bestiary.md`; the book itself open), map, body parts, sickness, implants
 - #20 Exile Core: crafting overhaul
 - #24-#29 Exile Commons: server playtest, townsperson entity, market screen, Core wiring, Charter and data, links between towns
 - #60 Exile Commons: room pictures for Jev (client renders on close calls; glue uncompiled; Core's Jev client must send them as images)
@@ -153,7 +183,7 @@ the pack ships as a packwiz export (`cd pack && packwiz modrinth export`). Serve
 - #49 Redundancy audit: nothing done two ways (table in the bible)
 - #38 Surfaces: in-world interfaces instead of menus
 - #39 Second wave of mods
-- #37 Broken, not gone: repairable broken items
+- #37 Broken, not gone: partial vanilla break interception and anvil prototype; complete other stations, mod integrations, UI and client acceptance
 - #40 World gen: configure Terralith, YUNG's and Let The Adventure Begin to the look and the lore
 - #41 World gen: the reworked Nether on Incendium and Amplified Nether
 - #42 World gen: keep the world centre clear for the Sunken Foundry
@@ -172,12 +202,15 @@ the pack ships as a packwiz export (`cd pack && packwiz modrinth export`). Serve
 - #63 Alchemy: flasks, draughts and coatings brewed on a cauldron map (Alchemy tab)
 - #68 Regenerate the Artificer's Compendium after the skill-tree rework and cryopod intro
 - #69 Draw the five embedded diagrams as Compendium plates
+- #111 Wiki: render boss and mob portraits
 - #89 Magic items and weapons: one magic system on Iron's Spells, Channeling and Summoning (Magic tab)
 - #90 Logical completion: family manifest, pack test and gap fill
 - #79 Jev follow-ups; #80 body follow-ups; #81 wiring follow-ups; #84 food follow-ups; #86 alchemy follow-ups
+- #114-#128 Progression hooks by family: bosses, create-core, create-power, decor, food, gear, late-tech, magic, materials, nature, quark, storage, twilight, vanilla, vehicles; #139 frameworks (fluid units, gas venting, in-place dye routes, hidden results)
 
 ## Known issues and gotchas
 
+- Progression: specific ledger rows must come after globs, because later rows win in both `build.py` and `check_holes.py`. Reindex jars on the Mac VM with `tools/progression/index_jars.py` in the foreground; device_bash background jobs die when the call ends. Data pack stand-ins: `c:dusts/resonium` uses amethyst, `c:gems/starglass` glass, `c:gems/shardglass` tinted glass, and tin comes from milling sand, all until #122.
 - The toolchain builds on Ian's Mac (#2 closed). The cloud cannot reach maven.neoforged.net, so compile through the Mac session. The template's versions come from the official MDK-1.21.1-ModDevGradle; Gradle wrapper is 9.2.1.
 - Included builds share the root Gradle and root `gradle.properties`; each mod's own `gradle.properties` sets its versions and mod metadata.
 - The cloud container and the device VM cannot reach Modrinth or CurseForge. Resolve Modrinth versions through the Mac's built-in browser (API fetch) or on the Mac; CurseForge only through packwiz on the Mac.
@@ -187,10 +220,27 @@ the pack ships as a packwiz export (`cd pack && packwiz modrinth export`). Serve
 - A mod that compiles `libs/exile-rules` in and also loads exile_core at runtime fails runServer with "Modules exile_frontier and exile_core export package com.cybersicilian.exile.rules" (dev runs load build/classes, so jar excludes don't help). Take the rules through `compileOnly` plus `localRuntime` exile_core, as Frontier does; Commons needs the same once Core is on its runtime.
 - The root gradle.properties turns the configuration cache on; build scripts must not read project properties inside task actions (copyToDist did; fixed 2026-11-28).
 - Third-draft perk ids replaced most second-draft ones. `AlchemyPlayers` still asks for `alchemy.wide_nodes`, `alchemy.deep_pot` and `alchemy.clean_seal`, which no longer exist (always false); `alchemy.steady_paddle`, `alchemy.compound_lore` and `alchemy.fourth_finish` still match. The roster's `fury` flask is still +10% damage, not the tab's "attacks can't be interrupted" (#86).
+- Immersive Portals plus Sable without `exile_compat.jar` crashes at load (collision redirect) or on the first tick (entity tracking). Our own mods are not in the packwiz manifest yet, so the jar goes in by hand or through Modlab (`mods/exile-compat/dist/exile_compat.jar`).
+- Boot tests stop at Done unless `BOOT_HOLD` is set; lazily loaded classes (entity tracking) only apply their mixins once the world ticks, so hold at least a minute when testing mixin fixes.
 - Add later decisions to the journal page "Friendsgiving 2027 design log" (the journal is sometimes unreachable from cloud sessions; then append to `docs/journal/`).
 
 ## Decisions
 
+- 2026-11-29: progression ledger (PR #113). Every mod's content sits on the twelve acts. Changes ship as the `exile-progression` data pack plus configs, with no KubeJS. Nothing is cut without a working replacement; it is a `hook` until the replacement lands. Cross-family rulings (`docs/progression/WAVE2.md`):
+  - R1: Oritech's refinery is the one oil chain, and Diesel's engine is the one combustion engine.
+  - R2: trains are Act 5, gated by cobalt.
+  - R3: the AE2 controller keeps the Nether Star; witherite becomes the Withering modifier.
+  - R4 and R5: Supplementaries' rope and Things and Misc's sails are the only ones.
+  - R6: FramedBlocks replaces Create's copycat panel and step.
+  - R7: Liquid Resonance replaces the experience nuggets.
+  - R8: the stonecutter stays until the masonry table (#20).
+  - R9: stand-in tags for Resonium, Starglass and Shardglass.
+  - R10: Liquid Resonance is `c:experience`.
+  - R11: both bread routes stay.
+  - R12: the dagger is the knife.
+  Titanium is Act 8, from Cosmonautics' Overworld ore. Wave 3 survivors (`WAVE3.md`): vanilla first, then the job owner, the fuller family, the one in more recipes. Cobalt is Tinkers', steel Alloyed's, silicon AE2's, sulfuric acid Oritech's, ethanol Diesel Generators', argon CelesTech's, ender dust Garnished's crushed pearl; Create's Mixed Casing and Extended Wrenches are cut; TF mangrove merges into vanilla; Chipped's exact copies are hidden.
+  Frameworks (Ian): every tool is a Tinkers' tool (other mods' pickaxes, axes and so on are cut or hidden); every fluid and gas moves through Create pipes and tanks in mB with `#c:<substance>` fluid tags, gases tagged `#c:gaseous`. Colour (Ian: consistent across every mod or not at all): the 16 vanilla dyes as crafted variants, made at the crafting grid, a cauldron, or fan dye blowing, and undone with soap or fan splashing; no in-world painting. Fission is Oritech's uranium reactor (Ian), so New Age's thorium reactor is cut.
+- 2026-11-28 (Frontier audit): the bestiary format is pinned in `libs/exile-rules` (`BestiaryEntry`) before Core's book exists, so Frontier's pages are Core's data from day one and no second format appears; the Frontier-side `BestiaryCheck` only validates and goes once Core loads the pages (#19). Townsfolk get pages too (kind `townsfolk`); projectiles don't. Fill speed is the Exploration flat bonus, and the 99 unlock fills a page in one study.
 - 2026-11-28: The Sunken Foundry is the pack's intro and its dungeon. Players wake from cryopods in the Wake Hall (world spawn) on top of it. The labyrinth is an irregular 3D maze under the Keeper's Hall, sealed until the Keeper falls. Its walls are Foundry stone, Terraria-dungeon-brick style: blast-proof, no vanilla spawns, and about an hour a block without a breaker tool. Ian picked the breaker tier: the first Nether-side Tinkers metal, so Scorchsteel from the Keeper doesn't count (#65). The Foundry's own spawner is the only source of its monsters.
 - 2026-11-28: NeoForge 1.21.1, not Forge 26.3 (the roster lives there). Write our own ARPG core rather than use Mine and Slash (Forge 1.20.1, ARR).
 - 2026-11-28 (Ian, pack manifest): Create Cobblestone stays; Power Loader only if needed and limited; Contraption Terminals retooled; Storage Drawers in with all upgrades but creative/vending, gated by Resonium; AE2 cells may hold blocks at higher tiers; Chipped replaces Rechiseled and its bench screens are an allowed menu; Sophisticated Backpacks in as accessories and the inventory-growth path (crafting upgrade 2x2 to 4x4, smelting on the one fuels table, feeding picks varied meals); RightClickHarvest must work with every crop.
@@ -217,10 +267,22 @@ the pack ships as a packwiz export (`cd pack && packwiz modrinth export`). Serve
 - 2026-11-28: world generation is judged by eye first (Ian: make it pretty before adding more); every worldgen change lands with an Exile Lens tour. Stack: Tectonic + Lithostitched, Terralith, TerraBlender, Incendium + Amplified Nether, Nullscape, YUNG's set, Create: Let The Adventure Begin. Out: When Dungeons Arise and village packs (second style, licences, room rules). Vanilla villages are replaced by Commons-ready pools, not reskinned. Lore books are logged in the Ledger; treatises raise a skill one level once (#45). Exile Core's jar carries the data packs as built-in, always-on packs instead of a loader mod (agreed with the plan thread, #7).
 - 2026-11-28: logical completion (Ian): a new material gets its full block family. Wood: the vanilla set in our mod, other mods' families via Every Compat (data-driven, no per-mod work). Stone: our own generator (#88); Core's congruency audit checks the families (#90).
 - 2026-11-28: congruency (Ian: every piece works with every system its siblings do, unless there is a very good reason). Exile Core audits 25 families (logs, ores, ingots, foods and others) for shared tags, recipe types, fuel, compost, food table, skill XP and furniture, using `libs/exile-rules` CongruencyAudit. A game test fails on any gap. Exceptions are globs in `data/exile_core/exile/congruency/pack.json`, each with its reason. `/exile audit [family]` and `logs/exile-congruency.txt` list the gaps.
+- 2026-11-29: the Starfall Wiki shows only progression content: with the ledger present, a third-party item, block, mob or food gets a page only if a ledger row places it (our own mods and design content always do). Variants of one thing (colours, woods, orientations, one varying material word such as budding_<ore>) share one page with a Variants table.
+- 2026-11-29: the Starfall Wiki is generated, never hand-edited: every page comes from repo data, the design document's tables, or the progression ledger, and a data page merges with a design row of the same name. Own look (the pack's UI kit), not Terraria branding.
+- 2026-11-29: Immersive Portals and Sable are reconciled in our own compat mod (`exile_compat`, MixinSquared nested) rather than a patched Immersive Portals jar or the IPSable fork: it touches one redirect and one Sable mixin, keeps both upstream jars unmodified, and applies only when both are loaded. IPSable (r2smith141/IPSable, an Immersive Portals fork for Sable 2.0.3) is the fallback if play-testing (#150) shows ships and portals need more.
 - Detailed design decisions are in the plan doc's "Open questions and decisions".
 
 ## Deltas
 
+- 2026-11-29: wiki renders 3D inventory icons (Java model elements, GeckoLib machines, Bedrock vanilla mob geometry) and adds in-game tooltips, ponder steps and advancements; ~300 pages still lack an icon (mostly Twilight Forest and Cataclysm mobs drawn by code, and our own exile_frontier items without art). sync_art.py refreshes the PixelLab art zip.
+- 2026-11-29: wiki groups every material's forms on one page; sprites from the client jar, all mod jars (CI fetches them) and the PixelLab art packs; reads the merged ledger (last row per id wins); served from GitHub Pages (custom domain optional). Closes #109, #110.
+- 2026-11-29: wiki clusters variants onto one page and drops content the ledger does not place (5,700 pages, 617 recipes).
+- 2026-11-29: wiki wired to the progression ledger (PR #113 branch; 6,900 pages, cut/hidden/merged rows on "Removed content"), shaped recipes drawn as crafting grids, GitHub Pages workflow for starfall.iancaltabiano.com.
+- 2026-11-29: tools/wiki (the Starfall Wiki generator) added and published; #109, #110, #111 opened.
+<!-- composite:deltas · newest first; Composite rewrites this block on every merge (ej handoff merge / merge_handoff) -->
+- **2026-11-28 18:09 MST** · codex-mcp-client · `claude/pack-tests` at `96d6cb3`, no commits · `h-a7fc69` — Partial #90/#31: family inventory and runtime registry GameTest, offline source/tag audit with focused forbidden-mod and resident checks; current audit fails on unresolved entries. **Next:** Complete the family inventory and data/asset gaps, add non-item adapters and exported-pack reachable item/recipe checks for all audit rows, build and exercise GameTest with the full pack; #90, #31 and #49 remain open. **Decided:** An unlisted member is unresolved, not evidence that an item is absent; keep audit red until verified. Chipped and Sophisticated Backpacks are approved later decisions.
+- **2026-11-28 18:07 MST** · codex-mcp-client · `claude/commons-market` at `96d6cb3`, no commits · `h-8accd9` — Partial #26/#28: Charter, town hall fixture, reloadable economy tables, Trade Post item capability, refusal persistence; Commons build passes offline. **Next:** Integrate physical counter with townsperson branch and Core's single Ledger, finish stockpile and package integration, verify datapacks and gameplay in a world; issues #26 and #28 remain open. **Decided:** Use item tags for commodities and a physical automation buffer; retain abstract market stock pending Core integration. Require the town ledger in room typing.
+<!-- /composite:deltas -->
 - 2026-11-28: tools/encyclopedia (the Artificer's Compendium generator) added and published; #68 and #69 opened.
 - 2026-11-28: libs/exile-rules (tested) and Exile Core first slice code (uncompiled, #2, #5).
 
