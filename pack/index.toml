@@ -245,6 +245,10 @@ file = "config/createdieselgenerators-server.toml"
 hash = "5bf145e3bcd193e2ddcb59bcb0546c39aa91589c3625d4b26778adf3a06184e7"
 
 [[files]]
+file = "config/crittersandcompanions-common.json5"
+hash = "e42497f9c23c999946e629aada530be39fe333a5eb06b168c44ec24bcea6b8ce"
+
+[[files]]
 file = "config/curios-client.toml"
 hash = "4a49e66ec81f57820e9aec6d654ea6e4b2850d2456ed8200300da650addce0e4"
 
@@ -929,6 +933,11 @@ hash = "cd4c4ec6ef26d2b61e0cb0bdd398e8d528b88ebf739fc0898bc8cb2f7a88debb"
 metafile = true
 
 [[files]]
+file = "mods/critters-and-companions.pw.toml"
+hash = "b065a8cb99a887abb2c434b84e3fa84f1e62cf500b1b9f50c86a4b48e4bdcc4f"
+metafile = true
+
+[[files]]
 file = "mods/cucumber.pw.toml"
 hash = "b2059d79bf6e41281a26b5b75a8f0cb20804079fe49a22042a26aa5ce28ba7f5"
 metafile = true
@@ -1131,6 +1140,16 @@ metafile = true
 [[files]]
 file = "mods/handcrafted.pw.toml"
 hash = "0004feab868f7b873c12db05aae0d0dac6c87b497490b48bb66480e7c8d0f340"
+metafile = true
+
+[[files]]
+file = "mods/hybrid-api.pw.toml"
+hash = "d2a5dbd90b927d700febdfb08bd2ce5ef1ab5684fa1eee5ca2dc5e1a412f6551"
+metafile = true
+
+[[files]]
+file = "mods/hybrid-birds.pw.toml"
+hash = "32dbb1ff48b8a119a03c5e229085ab62be6c4112316aad55cf072cf170d579c8"
 metafile = true
 
 [[files]]
@@ -1531,6 +1550,11 @@ metafile = true
 [[files]]
 file = "mods/variants-and-ventures.pw.toml"
 hash = "43617b75841f752c123f45701c7f3d6f99275815f13e821c4fe14dd62ce8154e"
+metafile = true
+
+[[files]]
+file = "mods/yacl.pw.toml"
+hash = "539f362e9e192cf3b2813e0dfdfc51a5e6814129c6e82a9733842529beea6242"
 metafile = true
 
 [[files]]

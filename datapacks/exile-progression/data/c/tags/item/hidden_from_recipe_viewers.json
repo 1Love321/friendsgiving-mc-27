@@ -40668,6 +40668,98 @@
     {
       "id": "mysticalagriculture:zombie_seeds",
       "required": false
+    },
+    {
+      "id": "crittersandcompanions:dragonfly_spawn_egg",
+      "required": false
+    },
+    {
+      "id": "crittersandcompanions:dumbo_octopus_spawn_egg",
+      "required": false
+    },
+    {
+      "id": "crittersandcompanions:ferret_spawn_egg",
+      "required": false
+    },
+    {
+      "id": "crittersandcompanions:jumping_spider_spawn_egg",
+      "required": false
+    },
+    {
+      "id": "crittersandcompanions:koi_fish_spawn_egg",
+      "required": false
+    },
+    {
+      "id": "crittersandcompanions:ladybug_spawn_egg",
+      "required": false
+    },
+    {
+      "id": "crittersandcompanions:leaf_insect_spawn_egg",
+      "required": false
+    },
+    {
+      "id": "crittersandcompanions:otter_spawn_egg",
+      "required": false
+    },
+    {
+      "id": "crittersandcompanions:red_panda_spawn_egg",
+      "required": false
+    },
+    {
+      "id": "crittersandcompanions:roly_poly_spawn_egg",
+      "required": false
+    },
+    {
+      "id": "crittersandcompanions:sea_bunny_spawn_egg",
+      "required": false
+    },
+    {
+      "id": "crittersandcompanions:shima_enaga_spawn_egg",
+      "required": false
+    },
+    {
+      "id": "crittersandcompanions:snail_slime_bottle",
+      "required": false
+    },
+    {
+      "id": "crittersandcompanions:snail_spawn_egg",
+      "required": false
+    },
+    {
+      "id": "crittersandcompanions:stag_beetle_spawn_egg",
+      "required": false
+    },
+    {
+      "id": "crittersandcompanions:stick_bug_spawn_egg",
+      "required": false
+    },
+    {
+      "id": "crittersandcompanions:weevil_spawn_egg",
+      "required": false
+    },
+    {
+      "id": "naturalist:cooked_duck",
+      "required": false
+    },
+    {
+      "id": "naturalist:cooked_egg",
+      "required": false
+    },
+    {
+      "id": "naturalist:duck",
+      "required": false
+    },
+    {
+      "id": "naturalist:duck_bucket",
+      "required": false
+    },
+    {
+      "id": "naturalist:duck_egg",
+      "required": false
+    },
+    {
+      "id": "naturalist:chrysalis",
+      "required": false
     }
   ]
 }

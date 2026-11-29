@@ -582,6 +582,150 @@
       "name": "Golden Moth",
       "holder": "jar",
       "where": "the Ice Maze, on frozen oceans"
+    },
+    {
+      "id": "crittersandcompanions:dragonfly",
+      "name": "Dragonfly",
+      "holder": "jar",
+      "where": "over rivers and swamps"
+    },
+    {
+      "id": "crittersandcompanions:leaf_insect",
+      "name": "Leaf Insect",
+      "holder": "jar",
+      "where": "forest and jungle leaves"
+    },
+    {
+      "id": "crittersandcompanions:stick_bug",
+      "name": "Stick Bug",
+      "holder": "jar",
+      "where": "forests and lush caves"
+    },
+    {
+      "id": "crittersandcompanions:ladybug",
+      "name": "Ladybug",
+      "holder": "jar",
+      "where": "flowers in forests"
+    },
+    {
+      "id": "crittersandcompanions:roly_poly",
+      "name": "Roly-Poly",
+      "holder": "jar",
+      "where": "damp forest floors and lush caves"
+    },
+    {
+      "id": "crittersandcompanions:weevil",
+      "name": "Acorn Weevil",
+      "holder": "jar",
+      "where": "oak woods and lush caves"
+    },
+    {
+      "id": "crittersandcompanions:jumping_spider",
+      "name": "Jumping Spider",
+      "holder": "jar",
+      "where": "forests, jungles and lush caves"
+    },
+    {
+      "id": "naturalist:desert_scorpion",
+      "name": "Desert Scorpion",
+      "holder": "cage",
+      "where": "deserts and badlands"
+    },
+    {
+      "id": "naturalist:jungle_scorpion",
+      "name": "Jungle Scorpion",
+      "holder": "cage",
+      "where": "jungles"
+    },
+    {
+      "id": "naturalist:vulture",
+      "name": "Vulture",
+      "holder": "cage",
+      "where": "savannas, deserts and badlands"
+    },
+    {
+      "id": "crittersandcompanions:ferret",
+      "name": "Ferret",
+      "holder": "cage",
+      "where": "forests and plains"
+    },
+    {
+      "id": "crittersandcompanions:otter",
+      "name": "Otter",
+      "holder": "cage",
+      "where": "rivers"
+    },
+    {
+      "id": "crittersandcompanions:red_panda",
+      "name": "Red Panda",
+      "holder": "cage",
+      "where": "jungles"
+    },
+    {
+      "id": "crittersandcompanions:stag_beetle",
+      "name": "Stag Beetle",
+      "holder": "cage",
+      "where": "forests and lush caves"
+    },
+    {
+      "id": "crittersandcompanions:shima_enaga",
+      "name": "Shima Enaga",
+      "holder": "cage",
+      "where": "snowy woods"
+    },
+    {
+      "id": "hybrid_birds:duck",
+      "name": "Duck",
+      "holder": "cage",
+      "where": "rivers and swamps"
+    },
+    {
+      "id": "hybrid_birds:goose",
+      "name": "Goose",
+      "holder": "cage",
+      "where": "rivers and taiga"
+    },
+    {
+      "id": "hybrid_birds:rooster",
+      "name": "Rooster",
+      "holder": "cage",
+      "where": "plains and forests"
+    },
+    {
+      "id": "hybrid_birds:guinea_fowl",
+      "name": "Guinea Fowl",
+      "holder": "cage",
+      "where": "savannas"
+    },
+    {
+      "id": "hybrid_birds:puffin",
+      "name": "Puffin",
+      "holder": "cage",
+      "where": "cold shores"
+    },
+    {
+      "id": "hybrid_birds:seagull",
+      "name": "Seagull",
+      "holder": "cage",
+      "where": "beaches"
+    },
+    {
+      "id": "hybrid_birds:turkey",
+      "name": "Turkey poult",
+      "holder": "cage_baby",
+      "where": "forests, taiga and plains"
+    },
+    {
+      "id": "hybrid_birds:peacock",
+      "name": "Peachick",
+      "holder": "cage_baby",
+      "where": "jungles"
+    },
+    {
+      "id": "hybrid_birds:swan",
+      "name": "Cygnet",
+      "holder": "cage_baby",
+      "where": "rivers"
     }
   ]
 }

@@ -1632,6 +1632,226 @@
       "change": "keep"
     },
     {
+      "id": "crittersandcompanions:acorn",
+      "act": 0,
+      "change": "keep"
+    },
+    {
+      "id": "crittersandcompanions:acorn_hat",
+      "act": 0,
+      "change": "keep"
+    },
+    {
+      "id": "crittersandcompanions:clam",
+      "act": 0,
+      "change": "keep"
+    },
+    {
+      "id": "crittersandcompanions:diamond_dragonfly_armor",
+      "act": 0,
+      "change": "gate"
+    },
+    {
+      "id": "crittersandcompanions:dragonfly_spawn_egg",
+      "act": 0,
+      "change": "hide"
+    },
+    {
+      "id": "crittersandcompanions:dragonfly_wing",
+      "act": 0,
+      "change": "keep"
+    },
+    {
+      "id": "crittersandcompanions:dumbo_octopus_bucket",
+      "act": 0,
+      "change": "keep"
+    },
+    {
+      "id": "crittersandcompanions:dumbo_octopus_bucket_1",
+      "act": 0,
+      "change": "keep"
+    },
+    {
+      "id": "crittersandcompanions:dumbo_octopus_bucket_2",
+      "act": 0,
+      "change": "keep"
+    },
+    {
+      "id": "crittersandcompanions:dumbo_octopus_bucket_3",
+      "act": 0,
+      "change": "keep"
+    },
+    {
+      "id": "crittersandcompanions:dumbo_octopus_spawn_egg",
+      "act": 0,
+      "change": "hide"
+    },
+    {
+      "id": "crittersandcompanions:ferret_spawn_egg",
+      "act": 0,
+      "change": "hide"
+    },
+    {
+      "id": "crittersandcompanions:gold_dragonfly_armor",
+      "act": 0,
+      "change": "gate"
+    },
+    {
+      "id": "crittersandcompanions:grappling_hook",
+      "act": 1,
+      "change": "hook"
+    },
+    {
+      "id": "crittersandcompanions:iron_dragonfly_armor",
+      "act": 0,
+      "change": "gate"
+    },
+    {
+      "id": "crittersandcompanions:jumping_spider_spawn_egg",
+      "act": 0,
+      "change": "hide"
+    },
+    {
+      "id": "crittersandcompanions:koi_fish",
+      "act": 0,
+      "change": "keep"
+    },
+    {
+      "id": "crittersandcompanions:koi_fish_bucket",
+      "act": 0,
+      "change": "keep"
+    },
+    {
+      "id": "crittersandcompanions:koi_fish_spawn_egg",
+      "act": 0,
+      "change": "hide"
+    },
+    {
+      "id": "crittersandcompanions:ladybug_spawn_egg",
+      "act": 0,
+      "change": "hide"
+    },
+    {
+      "id": "crittersandcompanions:leaf_insect_spawn_egg",
+      "act": 0,
+      "change": "hide"
+    },
+    {
+      "id": "crittersandcompanions:netherite_dragonfly_armor",
+      "act": 0,
+      "change": "gate"
+    },
+    {
+      "id": "crittersandcompanions:otter_spawn_egg",
+      "act": 0,
+      "change": "hide"
+    },
+    {
+      "id": "crittersandcompanions:pearl",
+      "act": 0,
+      "change": "keep"
+    },
+    {
+      "id": "crittersandcompanions:pearl_necklace_1",
+      "act": 1,
+      "change": "hook"
+    },
+    {
+      "id": "crittersandcompanions:pearl_necklace_2",
+      "act": 1,
+      "change": "hook"
+    },
+    {
+      "id": "crittersandcompanions:pearl_necklace_3",
+      "act": 1,
+      "change": "hook"
+    },
+    {
+      "id": "crittersandcompanions:red_panda_spawn_egg",
+      "act": 0,
+      "change": "hide"
+    },
+    {
+      "id": "crittersandcompanions:roly_poly_spawn_egg",
+      "act": 0,
+      "change": "hide"
+    },
+    {
+      "id": "crittersandcompanions:sea_bunny_bucket",
+      "act": 0,
+      "change": "keep"
+    },
+    {
+      "id": "crittersandcompanions:sea_bunny_bucket_1",
+      "act": 0,
+      "change": "keep"
+    },
+    {
+      "id": "crittersandcompanions:sea_bunny_bucket_2",
+      "act": 0,
+      "change": "keep"
+    },
+    {
+      "id": "crittersandcompanions:sea_bunny_slime_block",
+      "act": 0,
+      "change": "keep"
+    },
+    {
+      "id": "crittersandcompanions:sea_bunny_slime_bottle",
+      "act": 0,
+      "change": "keep"
+    },
+    {
+      "id": "crittersandcompanions:sea_bunny_spawn_egg",
+      "act": 0,
+      "change": "hide"
+    },
+    {
+      "id": "crittersandcompanions:shima_enaga_spawn_egg",
+      "act": 0,
+      "change": "hide"
+    },
+    {
+      "id": "crittersandcompanions:silk",
+      "act": 1,
+      "change": "keep"
+    },
+    {
+      "id": "crittersandcompanions:silk_cocoon",
+      "act": 1,
+      "change": "keep"
+    },
+    {
+      "id": "crittersandcompanions:silk_lead",
+      "act": 1,
+      "change": "keep"
+    },
+    {
+      "id": "crittersandcompanions:snail_slime_bottle",
+      "act": -1,
+      "change": "cut"
+    },
+    {
+      "id": "crittersandcompanions:snail_spawn_egg",
+      "act": 0,
+      "change": "hide"
+    },
+    {
+      "id": "crittersandcompanions:stag_beetle_spawn_egg",
+      "act": 0,
+      "change": "hide"
+    },
+    {
+      "id": "crittersandcompanions:stick_bug_spawn_egg",
+      "act": 0,
+      "change": "hide"
+    },
+    {
+      "id": "crittersandcompanions:weevil_spawn_egg",
+      "act": 0,
+      "change": "hide"
+    },
+    {
       "id": "endermanoverhaul:ancient_pearl",
       "act": -1,
       "change": "cut"
@@ -2235,6 +2455,151 @@
       "id": "friendsandfoes:wildfire_spawn_egg",
       "act": 0,
       "change": "hide"
+    },
+    {
+      "id": "hapi:creature_net",
+      "act": 0,
+      "change": "keep"
+    },
+    {
+      "id": "hybrid_birds:albatross_spawn_egg",
+      "act": 0,
+      "change": "keep"
+    },
+    {
+      "id": "hybrid_birds:cooked_duck",
+      "act": 0,
+      "change": "keep"
+    },
+    {
+      "id": "hybrid_birds:cooked_egg",
+      "act": 0,
+      "change": "keep"
+    },
+    {
+      "id": "hybrid_birds:cooked_goose",
+      "act": 0,
+      "change": "keep"
+    },
+    {
+      "id": "hybrid_birds:cooked_puffin",
+      "act": 0,
+      "change": "keep"
+    },
+    {
+      "id": "hybrid_birds:cooked_turducken",
+      "act": 0,
+      "change": "keep"
+    },
+    {
+      "id": "hybrid_birds:cooked_turkey",
+      "act": 0,
+      "change": "keep"
+    },
+    {
+      "id": "hybrid_birds:duck",
+      "act": 0,
+      "change": "keep"
+    },
+    {
+      "id": "hybrid_birds:duck_egg",
+      "act": 0,
+      "change": "keep"
+    },
+    {
+      "id": "hybrid_birds:duck_spawn_egg",
+      "act": 0,
+      "change": "keep"
+    },
+    {
+      "id": "hybrid_birds:goose",
+      "act": 0,
+      "change": "keep"
+    },
+    {
+      "id": "hybrid_birds:goose_egg",
+      "act": 0,
+      "change": "keep"
+    },
+    {
+      "id": "hybrid_birds:goose_spawn_egg",
+      "act": 0,
+      "change": "keep"
+    },
+    {
+      "id": "hybrid_birds:guinea_fowl_egg",
+      "act": 0,
+      "change": "keep"
+    },
+    {
+      "id": "hybrid_birds:guinea_fowl_spawn_egg",
+      "act": 0,
+      "change": "keep"
+    },
+    {
+      "id": "hybrid_birds:peacock_egg",
+      "act": 0,
+      "change": "keep"
+    },
+    {
+      "id": "hybrid_birds:peacock_spawn_egg",
+      "act": 0,
+      "change": "keep"
+    },
+    {
+      "id": "hybrid_birds:pelican_spawn_egg",
+      "act": 0,
+      "change": "keep"
+    },
+    {
+      "id": "hybrid_birds:puffin",
+      "act": 0,
+      "change": "keep"
+    },
+    {
+      "id": "hybrid_birds:puffin_spawn_egg",
+      "act": 0,
+      "change": "keep"
+    },
+    {
+      "id": "hybrid_birds:rooster_spawn_egg",
+      "act": 0,
+      "change": "keep"
+    },
+    {
+      "id": "hybrid_birds:seagull_spawn_egg",
+      "act": 0,
+      "change": "keep"
+    },
+    {
+      "id": "hybrid_birds:swan_egg",
+      "act": 0,
+      "change": "keep"
+    },
+    {
+      "id": "hybrid_birds:swan_spawn_egg",
+      "act": 0,
+      "change": "keep"
+    },
+    {
+      "id": "hybrid_birds:turducken",
+      "act": 0,
+      "change": "keep"
+    },
+    {
+      "id": "hybrid_birds:turkey",
+      "act": 0,
+      "change": "keep"
+    },
+    {
+      "id": "hybrid_birds:turkey_egg",
+      "act": 0,
+      "change": "keep"
+    },
+    {
+      "id": "hybrid_birds:turkey_spawn_egg",
+      "act": 0,
+      "change": "keep"
     },
     {
       "id": "naturalist:alligator_egg",
