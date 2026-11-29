@@ -40,6 +40,8 @@ with everything except Immersive Portals, and run 9 showed Immersive Portals boo
 | i17 (side branch) | as 15, plus the Accessories Compatibility Layer | every mod constructs, no Accessories or Curios errors (833 errors vs 832 in the control); stops at #308 |
 | i18 (side branch) | `claude/look-and-perf-pass` (2026-11-29, port 25606): the look pass and performance suite (#323, #324); on the server that is FastSuite and Noisium, plus CreativeCore before it was made client-only | every mod constructs (238 mod files); FastSuite, Noisium and CreativeCore load with no mixin or other errors; 833 errors, as in run 17; stops at #308 |
 | i19 (side branch) | control: as 18 with CreativeCore client-only and FastSuite and Noisium set aside (`BOOT_SKIP`) | 833 errors, the same #308 stop, so the new mods add none. The server's mods folder holds none of the 14 client-only mods. The client mods folder got all 17 new jars |
+| i18r (side branch, roofing) | `claude/roofing-stone-pass-9ee407` (#320): as 17, plus Macaw's Roofs and Stoneworks; `BOOT_PORT=25604` | every mod constructs; Every Compat loads its Macaw's Roofs module (252 roofs for modded woods); stops at #308 with 833 errors |
+| i19r (side branch, roofing) | control: as 18 with both mods set aside (`BOOT_SKIP="mcw-roofs Stoneworks"`) | the same #308 stop and the same 833 errors; the only differing lines are Almost Unified's in another order, so the two mods add no errors |
 
 ## Fixes made
 
