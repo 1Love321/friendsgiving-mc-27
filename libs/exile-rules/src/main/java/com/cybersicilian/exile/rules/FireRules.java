@@ -87,6 +87,50 @@ public final class FireRules {
         return 3;
     }
 
+    /**
+     * The campfire's look, one of seven stages (Ian, 2026-11-29: "campfires should have visual cues of burn state").
+     * Stored on the block as the {@code burn} property. Unlit: laid (fresh logs, never burned), out (charred logs on
+     * ash, burned down or kicked out), doused (soaked, steaming logs: rain or water). Lit, by energy left: dying,
+     * low embers, steady, roaring. These are display thresholds only; they don't change how fuel burns.
+     */
+    public static final int STAGE_LAID = 0, STAGE_OUT = 1, STAGE_DOUSED = 2,
+            STAGE_DYING = 3, STAGE_LOW = 4, STAGE_STEADY = 5, STAGE_ROARING = 6;
+    public static final int STAGE_MAX = STAGE_ROARING;
+    /** Lit stage thresholds, in energy: low from 15 s left, steady from 50 s, roaring from 100 s (a fresh light). */
+    public static final int STAGE_LOW_AT = 60, STAGE_STEADY_AT = 200, STAGE_ROARING_AT = 400;
+
+    /** A lit fire's stage by its store: under 15 s dying, under 50 s low embers, under 100 s steady, else roaring. */
+    public static int litStage(int energy) {
+        if (energy < STAGE_LOW_AT) return STAGE_DYING;
+        if (energy < STAGE_STEADY_AT) return STAGE_LOW;
+        if (energy < STAGE_ROARING_AT) return STAGE_STEADY;
+        return STAGE_ROARING;
+    }
+
+    public static boolean isLitStage(int stage) {
+        return stage >= STAGE_DYING && stage <= STAGE_ROARING;
+    }
+
+    /**
+     * An unlit fire's stage, from the one it had: a lit stage means the fire was just put out some other way (a
+     * shovel, water), so it is doused when it sits in water and out otherwise; unlit stages stay as they are.
+     */
+    public static int unlitStage(int current, boolean inWater) {
+        if (!isLitStage(current)) return Math.max(STAGE_LAID, Math.min(STAGE_DOUSED, current));
+        return inWater ? STAGE_DOUSED : STAGE_OUT;
+    }
+
+    /** Light by stage: roaring 15, steady 13, low 10, dying 6; unlit 0. */
+    public static int stageLight(int stage) {
+        return switch (stage) {
+            case STAGE_ROARING -> 15;
+            case STAGE_STEADY -> 13;
+            case STAGE_LOW -> 10;
+            case STAGE_DYING -> 6;
+            default -> 0;
+        };
+    }
+
     /** Whole seconds a campfire with this store keeps burning. */
     public static int secondsLeft(int energy, int ticksPerUnit) {
         if (energy <= 0) return 0;
