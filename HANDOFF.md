@@ -1,6 +1,6 @@
 # Handoff
 
-**Last updated:** 2026-11-29 15:11 MST, by local-agent-mode-eng-journal: Boss planning pass: 22 plans in docs/bosses/ (one subagent per ladder boss, Tolling Ring to the Archon), each with a box model spec, animations, per-phase attacks with tells in ticks, a set piece, difficulty and fairnes… Earlier hand-offs are under Deltas and in `ej handoff log`.
+**Last updated:** 2026-11-29 15:14 MST, by claude-code: #25 was already closed; its last unproven done-criterion (Frontier's Wayfinder, Peddler and Mender arrive as townspeople from their JSON) is now a passing GameTest. Earlier hand-offs are under Deltas and in `ej handoff log`.
 
 ## Handoff policy
 
@@ -321,6 +321,7 @@ More GameTest gotchas, from #9:
 
 <!-- composite:deltas · newest first; Composite rewrites this block on every merge (ej handoff merge / merge_handoff) -->
 - _Older hand-offs, a line each; `ej handoff log` has them whole:_
+- **2026-11-29 15:14 MST** · claude-code · `h-f52e83` — #25 was already closed; its last unproven done-criterion (Frontier's Wayfinder, Peddler and Mender arrive as townspeople from their JSON) is now a passing GameTest. **Next:** #559 (specialist needs weights, unread by the codec). **Issues:** opened #559; closed #243.
 - **2026-11-29 15:11 MST** · local-agent-mode-eng-journal · `h-d4f8b7` — Boss planning pass: 22 plans in docs/bosses/ (one subagent per ladder boss, Tolling Ring to the Archon), each with a box model spec, animations, per-phase attacks with tells in ticks, a set piece, difficulty and fairness, arena, drops and build plan; BRIEF.md… **Next:** #566 Ian's calls on the plans (ladder-wide four first); #560 boss primitives with a multipart-hitbox spike on the Tolling Ring after claude/frontier-art-14 merges; then #561 the built four to their p… **Issues:** opened #560, #561, #562, #563, #564, #565, #566.
 - **2026-11-29 15:04 MST** · local-agent-mode-eng-journal · `h-e2d3ef` — Spellcraft's remaining Core slices (#528) are built on branch claude/youthful-lamport-a9c528. **Next:** Once the game slot is free (Ian is playtesting), rerun ./gradlew :exile-core:runGameTestServer -PwithMagic. **Issues:** opened #549, #550, #551, #552.
 - **2026-11-29 15:02 MST** · local-agent-mode-eng-journal · `h-f76674` — Design pass: docs/progression/magic-industry.md, eight seams where magic and the late industry mods meet (Acts 4-10), all eight picked by Ian. **Next:** #558: build the data-only seams first: 5 (Create spout fills certus with Liquid Resonance, replacing the AE2 charger's recipe), 6 (Oritech accelerator collision to celestech:stellar_matter), 2 (Liqui… **Issues:** opened #558.
@@ -335,7 +336,6 @@ More GameTest gotchas, from #9:
 - **2026-11-29 14:32 MST** · local-agent-mode-eng-journal · `h-c62fb4` — Rails and minecarts cut (Ian's design call, 29 Nov 2026): Create trains are the only rail logistics. **Next:** #538 (in Open work, not triage: Triage is at its size limit): in-game check (no cart/rail recipes, rails break to nuggets, trains still run, Accelerate glyph crafts) and a content-index rebuild with… **Issues:** opened #538.
 - **2026-11-29 14:31 MST** · local-agent-mode-eng-journal · `h-b25c02` — Added the story through Acts 0 to 11 (docs/inspiration/2026-11-29-story-acts-0-11.md: spine, five threads, act-by-act table, the Hollowed's arc, the Pod Log) and the Act 5-11 mechanics (docs/inspiration/2026-11-29-acts-5-onward-mechanics.md: every fight tests… **Next:** #533: Ian's verdicts on plot, story and mechanics.
 - **2026-11-29 14:25 MST** · me · `h-36b60a` — Score decorated room boundaries without opening the wall **Next:** Issue 5 remains open: run a dev world to verify scanned home and meal multiplied XP and actual Chisels & Bits IDs and enclosure; partial carvings are currently treated as closed blocks.
-- **2026-11-29 14:22 MST** · local-agent-mode-eng-journal · `h-0d5113` — Plotted Acts 5 to 11: docs/inspiration/2026-11-29-acts-5-onward.md gives each act a pillar-by-pillar table mixing our own content with pinned mods, #451 rows and port candidates; borrows Terraria's late-game shapes (gate-boss world change, ore seeding, summon… **Next:** #533: Ian's verdicts. **Issues:** opened #533.
 <!-- /composite:deltas -->
 
 Earlier plain-text deltas: [docs/handoff/deltas-archive.md](docs/handoff/deltas-archive.md).
