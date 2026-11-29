@@ -1232,6 +1232,8 @@
   "conduit.exile_core.yellow_wire": "Yellow Energy Wire",
   "tooltip.exile_core.energy_wire.rate": "Carries up to %s",
   "tooltip.exile_core.energy_wire.colour": "Joins only wires of its own colour; four colours share a block",
+  "fluid_type.exile_core.melon_juice": "Melon Juice",
+  "fluid_type.exile_core.herb_tea": "Herb Tea",
   "curios.identifier.ammo": "Ammo",
   "curios.modifiers.ammo": "When in ammo slot:",
   "exile_core.guide.bug_bible.37.title": "Cage Critters",
