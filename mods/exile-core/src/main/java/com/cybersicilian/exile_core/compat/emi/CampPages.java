@@ -95,7 +95,13 @@ final class CampPages {
             this.cordage = EmiIngredient.of(StockpileRegistry.CORDAGE);
             inputs.add(sticks);
             inputs.add(cordage);
-            this.height = 48 + 10 * (1 + StockpileSizeTable.INSTANCE.sizes().size()) + 4 + textHeight(how(), TEXT) + 2;
+            int sizes = textHeight(tr("stockpile.sizes"), TEXT);
+            for (Stockpiles.Size s : StockpileSizeTable.INSTANCE.sizes()) sizes += textHeight(size(s), TEXT - 6);
+            this.height = 48 + sizes + 4 + textHeight(how(), TEXT) + 2;
+        }
+
+        private static Component size(Stockpiles.Size s) {
+            return tr("stockpile.size", s.minLevel(), s.maxSide(), s.maxHeight());
         }
 
         private static Component how() { return tr("stockpile.how", StockpileSizeTable.INSTANCE.perCell()); }
@@ -121,12 +127,11 @@ final class CampPages {
             w.addTooltipText(List.of(tr("stockpile.plan")), 28, 4, 40, 40);
             // the largest pile at each Construction level, under the plan
             int y = 48;
-            ink(w, tr("stockpile.sizes"), 4, y);
+            y = inkWrapped(w, tr("stockpile.sizes"), 4, y, TEXT, INK);
             for (Stockpiles.Size s : StockpileSizeTable.INSTANCE.sizes()) {
-                y += 10;
-                ink(w, tr("stockpile.size", s.minLevel(), s.maxSide(), s.maxHeight()), 10, y, s.minLevel() == 0 ? INK : FADED);
+                y = inkWrapped(w, size(s), 10, y, TEXT - 6, s.minLevel() == 0 ? INK : FADED);
             }
-            inkWrapped(w, how(), 4, y + 14, TEXT, FADED);
+            inkWrapped(w, how(), 4, y + 4, TEXT, FADED);
         }
     }
 }

@@ -31,8 +31,8 @@ import net.minecraft.world.level.material.Fluid;
 final class PotteryPages {
     private PotteryPages() {}
 
-    /** Text width on a 140-wide page. */
-    private static final int TEXT = 132;
+    /** Text width on a 140-wide page, and on the 150-wide metal pages (their lines carry two numbers and units). */
+    private static final int TEXT = 132, METAL_WIDTH = 150, METAL_TEXT = METAL_WIDTH - 8;
 
     /** Clay forming: every layer of the form, bottom first, drawn in clay; balls of clay in, the piece out. */
     static final class Forming extends Page {
@@ -196,7 +196,7 @@ final class PotteryPages {
         private final EmiStack output;
 
         Crucible(EmiRecipeCategory category, PotteryTables.Melting melting, int index) {
-            super(category, id("/crucible/" + index), 140, 40);
+            super(category, id("/crucible/" + index), METAL_WIDTH, 40);
             this.melting = melting;
             this.input = key(melting.input(), 1);
             Fluid fluid = BuiltInRegistries.FLUID.get(melting.fluid());
@@ -204,7 +204,7 @@ final class PotteryPages {
             inputs.add(input);
             catalysts.add(EmiStack.of(PotteryRegistry.CRUCIBLE_ITEM.get()));
             outputs.add(output);
-            this.height = Math.max(40, 27 + textHeight(line(), TEXT) + 3);
+            this.height = Math.max(40, 27 + textHeight(line(), METAL_TEXT) + 3);
         }
 
         private Component line() { return tr("crucible.line", melting.amount(), time(melting.ticks())); }
@@ -215,7 +215,7 @@ final class PotteryPages {
             w.addSlot(EmiStack.of(PotteryRegistry.CRUCIBLE_ITEM.get()), 26, 4).catalyst(true).appendTooltip(tr("crucible.over_fire"));
             w.addFillingArrow(48, 5, Math.max(1000, melting.ticks() * 50));
             w.addSlot(output, 78, 4).recipeContext(this);
-            inkWrapped(w, line(), 4, 27, TEXT, FADED);
+            inkWrapped(w, line(), 4, 27, METAL_TEXT, FADED);
         }
     }
 
@@ -226,7 +226,7 @@ final class PotteryPages {
         private final EmiStack output;
 
         Casting(EmiRecipeCategory category, PotteryTables.Casting casting, int index) {
-            super(category, id("/mould_casting/" + index), 140, 40);
+            super(category, id("/mould_casting/" + index), METAL_WIDTH, 40);
             this.casting = casting;
             this.mould = key(casting.mould().toString(), 1);
             this.metal = fluidKey(casting.fluid(), casting.amount());
@@ -235,7 +235,7 @@ final class PotteryPages {
             inputs.add(mould);
             inputs.add(metal);
             outputs.add(output);
-            this.height = Math.max(40, 27 + textHeight(line(), TEXT) + 3);
+            this.height = Math.max(40, 27 + textHeight(line(), METAL_TEXT) + 3);
         }
 
         private Component line() { return tr("casting.line", casting.amount(), time(casting.coolTicks())); }
@@ -246,7 +246,7 @@ final class PotteryPages {
             w.addSlot(mould, 24, 4).appendTooltip(tr("casting.one_use"));
             w.addFillingArrow(46, 5, Math.max(1000, casting.coolTicks() * 50));
             w.addSlot(output, 76, 4).recipeContext(this);
-            inkWrapped(w, line(), 4, 27, TEXT, FADED);
+            inkWrapped(w, line(), 4, 27, METAL_TEXT, FADED);
         }
 
         /** A fluid id or {@code #tag} as an ingredient of so many mB. */
