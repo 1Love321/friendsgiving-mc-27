@@ -268,6 +268,53 @@ source at server start (`world/rings/`), and the layout is data: `data/exile_wil
   on the progression pass.
 - **Existing worlds** keep their wrapper in level.dat. Changing the JSON changes only chunks not yet generated.
 
+## Landmarks
+
+Ian (2026-11-29): "structures like this", meaning a ruined, overgrown observatory with a verdigris dome and a brass
+telescope on a snowy hill at night, "that populate the world", each named, with flavour and lore, and marked on the map.
+
+**Placement (`LandmarkPlacement`).** Every landmark type stands at least twice inside its ring, spread round the ring
+and nudged toward its preferred biomes. Past 5,000 blocks it appears again only on widening circles. Copies of one
+type are never closer than 3,500 blocks, and the spacing grows 20% per circle, so the far world thins out instead of
+repeating. Positions come from the world seed alone. `/exile_wilderness landmarks` lists them, and
+`/exile_wilderness goto <set> [n]` flies there. Vanilla `/locate` can't see this placement.
+
+**Built in code, ruined per copy.** Each type is a builder (`LandmarkKind`) laying its blocks from the copy's own
+seed: which side fell in, which panels are missing, where the moss and vines grow, snow where it's cold. Two copies
+share a plan but never the same ruin. Each copy picks the highest dry ground near its spot, so ruins stand on hills.
+
+**Names and lore.** Each copy is named from its builders' culture: syllable sets for the Artificers (clipped,
+brassy, Latinate), the Starwatch (long vowels, light) and the Settlers (plain compounds). Titles read like
+"Aelaris Observatory" or "The Observatory at Serwen". Each copy also generates a founder and a last keeper, and its
+book is assembled from them plus lines drawn from its kind's pool. The books point toward the Foundry from wherever
+they stand. Walking in for the first time shows the name as a title and records the place on the player
+(`exile_wilderness:landmarks` in persistent data: name, kind, position, day). That record is what the map and the
+Ledger mark (#108).
+
+**The roster** (Act from the progression ledger; ring from `rings/overworld.json`):
+
+| Landmark | Ring (Act) | Prefers | Culture | Story and what you get |
+|---|---|---|---|---|
+| **Starfall Observatory** (built) | Settling (1 to 2) | Taiga hills | Starwatch | Watched the Wandering Light; the night log points to the Foundry. Instruments, maps, amethyst |
+| Relay pylon line | Wake to Settling (0 to 2) | Ridges | Artificer | Toppled pylons pointing home (#43). Scrap brass |
+| Survey post | Wake (0) | Plains, forest | Settler | First Ledger page that fills in the map (#43) |
+| Old well | Wake to Settling | Dry land | Settler | A shaft that already reaches water (finite fluids) |
+| Drowned bell tower | Settling (2) | Swamps | Settler | The Tolling Ring's lore; the bell still rings in storms |
+| Toll bridge | Settling (2) | Rivers | Settler | A broken crossing and the toll keeper's ledger |
+| Glasshouse | Frontier (3) | Jungle, lush | Artificer | A ruined conservatory of alchemy plants: rare ingredients and an alchemist's treatise |
+| Smeltery outworks | Frontier (3 to 4) | Mountains, badlands | Artificer | Where the Foundry's ore came in. Ore hints, Create parts |
+| Lighthouse | Frontier (4) | Coasts | Settler | Its lamp lens is a Resonance focus |
+| Waystation | Frontier (4) | Desert | Settler | A caravan stop on the old road. Trade maps |
+| Archive of the Artificers | Hardlands (5) | Mountains | Artificer | A library: treatises (+1 skill) and the Resonance lore |
+| Frozen airship | Hardlands (6) | Snow | Artificer | Iced into a slope. Engine parts, an early flight lore line |
+| Tuning tower | Hardlands (5 to 6) | Peaks | Artificer | A broken bell frame tuned to the Light (#43) |
+| Orrery | Outlands (7) | Craters | Starwatch | A brass orrery the size of a house in a Starfall crater |
+| Caldera forge | Outlands (8) | Volcanic | Artificer | A forge fed by the volcano. High-tier smithing |
+| Skyland anchor | Outlands (9) | Skylands | Starwatch | The chains that held a floating island down, snapped |
+
+Each new landmark is one `LandmarkKind` entry, a builder, a structure, a structure set and a loot table. Its lore
+pool lives in `LandmarkLore`. Issue #129 tracks the roster.
+
 ## How we look at it
 
 `mods/exile-lens` is a dev-only client mod (not in the pack). With the worldgen stack on its runtime classpath,
