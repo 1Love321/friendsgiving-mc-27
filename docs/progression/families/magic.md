@@ -15,6 +15,8 @@ can be re-audited the same way.
 
 ## The act ladder
 
+The act-by-act pass of design against build is [../magic-by-act.md](../magic-by-act.md) (#368).
+
 | Act | What opens |
 | --- | --- |
 | 1 | Inscription table and scroll forge (brass, Arcana 5); scrolls (pages); common ink in a Create mixer; evocation (bell shard or brass sheet) and lightning (bottle o' lightning or redstone) schools; arcane cloth (loom) |

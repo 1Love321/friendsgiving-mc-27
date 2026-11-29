@@ -163,6 +163,10 @@ Rulings R1-R12 that settled cross-family conflicts are in `WAVE2.md`.
    than adding new items. Default applied: kept as is.
 5. **Enchanted-book printing.** Off for the whole game (config is global). Option: allow from Act 7 through a hook.
    Default applied: off.
+6. **The act-by-act pass** (2026-11-29, #368): early focus crystals, the school list, the Starmoss wand moved to
+   Act 2, Ars Nouveau dropped from Act 6, a smaller completeness rule, the Hedge mage, Act 9 implants and Reach schools.
+   Each is in [magic-by-act.md](magic-by-act.md). Default applied: none. These change the design document, so they
+   wait for Ian.
 
 Unverified: `priestHouseWeight = 0` (its allowed range isn't printed in the config); the effects of the kept loot-only
 accessories (betrayer signet, wicked bone ring, lurker ring, warding amulet, resonance charm) are assumed to be verbs.
