@@ -3,7 +3,8 @@
     "exile_legends:display_case",
     "exile_legends:census_board",
     "exile_legends:notice_board",
-    "exile_legends:coffin"
+    "exile_legends:coffin",
+    "exile_legends:rat_trap"
   ],
   "replace": false
 }

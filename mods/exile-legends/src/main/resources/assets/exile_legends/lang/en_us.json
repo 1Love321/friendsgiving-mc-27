@@ -148,5 +148,12 @@
   "message.exile_legends.relic.waymark": "The relic pulls %s blocks toward this: %s",
   "message.exile_legends.relic.waymark.none": "The relic is still. Nothing near here is remembered yet.",
   "message.exile_legends.relic.remembrance": "%s remembers: %s",
-  "message.exile_legends.relic.remembrance.blank": "it shows nothing anyone remembers."
+  "message.exile_legends.relic.remembrance.blank": "it shows nothing anyone remembers.",
+  "entity.exile_legends.rat": "Rat",
+  "entity.exile_legends.wanderer": "Wanderer of the Deep",
+  "item.exile_legends.rat_spawn_egg": "Rat Spawn Egg",
+  "block.exile_legends.rat_trap": "Rat Trap",
+  "block.exile_legends.wet_stone": "Wet Stone",
+  "block.exile_legends.seep": "Seep",
+  "exile_legends.wanderer.ringing": "Your ears ring; the ground won't hold still."
 }
