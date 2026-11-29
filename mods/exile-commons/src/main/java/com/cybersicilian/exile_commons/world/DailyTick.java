@@ -92,6 +92,7 @@ public final class DailyTick {
             }
             ensureTownClaim(server, data, town, day);
         }
+        data.stepLinks();
         upkeep(server, data);
         data.setDirty();
     }
