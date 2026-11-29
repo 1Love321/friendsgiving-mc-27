@@ -20,7 +20,7 @@ A Terraria-wiki-style site for the Friendsgiving 2027 pack: a page per item, blo
 | Progression ledger, `docs/progression/ledger/*.csv` (+ Core's expanded `exile/progression/*.json`, `datapacks/exile-progression`) | Act, gate, change, station, skill and level for every id; pages for third-party items, mobs, structures and mechanics; glob rows as Set pages with their members; family notes and design calls as guides. Rows whose change is cut, hide or merge, and ids in `c:hidden_from_recipe_viewers`, get no page: they are listed on "Removed content" with their replacement |
 | `pack/mods/*.pw.toml` | A page per third-party mod in the manifest |
 | `wiki.json` → `art` | Approved concept art from the Art Gallery, shown in infoboxes |
-| `wiki.json` → `art_packs` (`tools/wiki/art/pixellab-art.zip`) | The art pipeline's finished PixelLab art (fg27-art `out/S5`, `out/S4/*/assets`, resource-pack layout). It replaces placeholder models and textures, the repo's own included. Refresh by re-zipping those folders |
+| `wiki.json` → `art_packs` (`tools/wiki/art/pixellab-art.zip`) | The art pipeline's finished PixelLab art (fg27-art `out/S5`, `out/S4/*/assets`, resource-pack layout). It replaces placeholder models and textures, the repo's own included. Refresh with `python3 tools/wiki/sync_art.py` on the Mac (reads `~/Documents/Projects/fg27-art/out`, writes the zip only when the art changed), then commit |
 | Minecraft 1.21.1 client jar and the pack's mod jars (`fetch_jars.py` → `tools/wiki/.jars`, gitignored) | Vanilla and third-party names, models and textures, so every item, block and mob shows its real sprite |
 
 With the ledger present, only progression content gets a page: a third-party item, block, mob or food needs a ledger row (Exile mods and design content always count). Variants of one thing share a page with a Variants table: ids that differ by variant words (colours, woods, orientations, states), by one material or family word across four or more siblings (`budding_<ore>`), or that share their first two words across four or more ids. Material forms (ingots, dusts, ores) keep their own pages.
@@ -63,6 +63,7 @@ The design tables come from `tools/encyclopedia/src/`. Refresh it as the Compend
 ## Gotchas
 
 - Hash links: only `#slug` works inside an artifact. Slugs come from page titles; a clash appends the mod's short name.
-- Entity models are not rendered; mobs show the head's front face from their texture when it uses the standard 64-wide layout, otherwise the whole texture (#111 tracks real portraits).
+- Icons are rendered, not screenshotted: `models.py` projects Java model elements and GeckoLib/Bedrock geometry the way the inventory draws a block (pitch 30, yaw 225) into textured quads (`dist/data/models.json`); the page draws them on a canvas. Full cubes use a cheaper three-texture cube. Vanilla mobs use Mojang's Bedrock geometry (`fetch_jars.py` fetches it); mobs with neither show their texture's face.
+- In-game text: tooltips, Create ponder steps and advancements from every lang file become "In-game description", "How it works" and "Advancements" sections.
 - Locally, `fetch_jars.py` needs Mojang, Modrinth and forgecdn; the cloud sandbox can't reach them. A zip of the jars' assets in `tools/wiki/.jars` works too (read like a jar).
 - Animated textures show their first frame.

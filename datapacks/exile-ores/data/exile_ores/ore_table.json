@@ -103,6 +103,18 @@
       "size": 8,
       "count": 3,
       "requires_mod": null
+    },
+    {
+      "name": "wet_stone",
+      "act": 0,
+      "blocks": [
+        "exile_legends:wet_stone"
+      ],
+      "min_y": 8,
+      "max_y": 56,
+      "size": 24,
+      "count": 4,
+      "requires_mod": "exile_legends"
     }
   ],
   "stones": [

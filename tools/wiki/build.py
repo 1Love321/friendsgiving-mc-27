@@ -8,7 +8,7 @@ Reads, from this repository:
   * the progression ledger (tools/wiki/ledger/*.csv|*.json), when it exists,
   * the pack manifest (pack/mods/*.pw.toml),
 and writes dist/index.html (the site shell), dist/data/wiki.json (pages and recipes) and
-dist/data/sprites.json (textures as data URIs).
+dist/data/sprites.json (textures as data URIs) and dist/data/models.json (rendered 3D model icons).
 
     python3 tools/wiki/build.py                  # build
     python3 tools/wiki/build.py --check          # build and print a report, write nothing
@@ -29,6 +29,10 @@ import json
 import re
 import subprocess
 import sys
+import zlib
+
+sys.path.insert(0, str(__import__('pathlib').Path(__file__).resolve().parent))
+import models as M  # noqa: E402
 import zipfile
 from collections import defaultdict
 from pathlib import Path
@@ -275,7 +279,11 @@ class Wiki:
         self.lang: dict[str, str] = {}
         self.models: dict[str, dict] = {}                 # "ns:item/x" -> model json
         self.blockstates: set[str] = set()
+        self.bsjson: dict[str, dict] = {}
         self.used_tex: set[str] = set()
+        self.geo: dict[str, dict] = {}
+        self.quads: dict[str, list] = {}
+        self.used_quads: set[str] = set()
         self.art: dict[str, str] = {}
 
     # -- pages
@@ -392,6 +400,7 @@ def read_assets(roots):
             if bs.is_dir():
                 for f in bs.glob("*.json"):
                     W.blockstates.add(f"{ns}:{f.stem}")
+                    W.bsjson[f"{ns}:{f.stem}"] = jload(f) or {}
             tx = nsd / "textures"
             if tx.is_dir():
                 for f in tx.rglob("*.png"):
@@ -407,12 +416,20 @@ def read_jar(p: Path, override: bool = False) -> None:
         WARN.append(f"{p.name}: {e}")
         return
     for n in z.namelist():
+        g = re.match(r"assets/([a-z0-9_.-]+)/(?:geo|geckolib/models)/(.+?)(?:\.geo)?\.json$", n)
+        if g:
+            try:
+                if override or f"{g.group(1)}:{g.group(2)}" not in W.geo:
+                    W.geo[f"{g.group(1)}:{g.group(2)}"] = json.loads(z.read(n))
+            except ValueError:
+                pass
+            continue
         m = re.match(r"assets/([a-z0-9_.-]+)/(textures|models|blockstates|lang)/(.+)\.(png|json)$", n)
         if not m:
             continue
         ns, kind, rel, ext = m.groups()
         try:
-            if kind == "textures" and ext == "png" and re.match(r"(item|block|entity|mob_effect)/", rel):
+            if kind == "textures" and ext == "png" and not re.match(r"(gui|font|painting|environment|misc|colormap|map|particle|trims|models/armor)/", rel):
                 if override or f"{ns}:{rel}" not in W.tex:
                     W.tex[f"{ns}:{rel}"] = z.read(n)
             elif kind == "models" and ext == "json" and re.match(r"(item|block)/", rel):
@@ -420,6 +437,8 @@ def read_jar(p: Path, override: bool = False) -> None:
                     W.models[f"{ns}:{rel}"] = json.loads(z.read(n))
             elif kind == "blockstates" and ext == "json":
                 W.blockstates.add(f"{ns}:{rel}")
+                if override or f"{ns}:{rel}" not in W.bsjson:
+                    W.bsjson[f"{ns}:{rel}"] = json.loads(z.read(n))
             elif kind == "lang" and rel == "en_us" and ext == "json":
                 for k, v in json.loads(z.read(n)).items():
                     if isinstance(v, str):
@@ -503,30 +522,193 @@ def resolve_ref(tx: dict, v: str, depth=0) -> str | None:
     return full(v) if isinstance(v, str) else None
 
 
+def model_elements(mid: str):
+    """The elements of a model or its nearest parent that has them."""
+    for c in [full(mid)] + parent_chain(mid):
+        m = W.models.get(c)
+        if m and isinstance(m.get("elements"), list) and m["elements"]:
+            return m["elements"]
+    return None
+
+
+def full_cube(els) -> bool:
+    return len(els) == 1 and els[0].get("from") == [0, 0, 0] and els[0].get("to") == [16, 16, 16] and not els[0].get("rotation")
+
+
+def quads_sprite(key: str, els, tx: dict):
+    """An isometric render of a model's elements (see models.py), stored once and referenced by key."""
+    if key not in W.quads:
+        W.quads[key] = M.java_quads(els, lambda v: resolve_ref(tx, v) if resolve_ref(tx, v) in W.tex else None)
+    return {"q": key} if W.quads[key] else None
+
+
+def png_size(src) -> tuple | None:
+    raw = src if isinstance(src, bytes) else Path(src).read_bytes()[:32]
+    if raw[:8] != b"\x89PNG\r\n\x1a\n":
+        return None
+    return int.from_bytes(raw[16:20], "big"), int.from_bytes(raw[20:24], "big")
+
+
+def read_bedrock(folder: Path) -> int:
+    """Vanilla mob geometry from Mojang's bedrock-samples (fetch_jars.py), so vanilla mobs get 3D portraits."""
+    n = 0
+    if not folder.is_dir():
+        return 0
+    pref = {}
+    for f in sorted(folder.glob("*.geo.json")):
+        name = re.sub(r"([._]v[\d.]+)?\.geo\.json$", "", f.name)
+        # Java 1.21.1 models: the plain file, except villagers (v2 is the 1.14 villager)
+        rank = 0 if ("_v2" in f.name and "villager" in name) else (1 if re.fullmatch(r"[a-z_]+\.geo\.json", f.name) else 2)
+        if name not in pref or rank < pref[name][0]:
+            pref[name] = (rank, f)
+    for name, (_, f) in pref.items():
+        g = M.bedrock_geometry(jload(f) or {}, name)
+        if g:
+            W.geo.setdefault(f"minecraft:bedrock/{name}", g)
+            n += 1
+    return n
+
+
+# vanilla mobs drawn with another mob's model
+MOB_ALIAS = {"wandering_trader": "villager", "illusioner": "evoker", "mule": "horse", "donkey": "horse",
+             "skeleton_horse": "horse", "zombie_horse": "horse", "trader_llama": "llama", "glow_squid": "squid",
+             "giant": "zombie", "zombified_piglin": "piglin", "piglin_brute": "piglin", "cave_spider": "spider",
+             "mooshroom": "cow", "magma_cube": "slime", "elder_guardian": "guardian", "zoglin": "hoglin"}
+
+
+def geo_sprite(ns: str, pth: str, kind: str = "block"):
+    """A GeckoLib model (code-drawn machines, mobs): the geo file named like the id, with its texture."""
+    names = {pth, re.sub(r"_block$", "", pth), pth + "_block"}
+    if ns == "minecraft" and pth in MOB_ALIAS:
+        alias = MOB_ALIAS[pth]
+        geo = f"minecraft:bedrock/{alias}"
+        tex = next((k for k in sorted(W.tex, key=len) if k.startswith("minecraft:entity/") and k.rsplit("/", 1)[-1] == pth), None)
+        if geo in W.geo and tex:
+            key = f"geo:{geo}@{pth}"
+            if key not in W.quads:
+                W.quads[key] = M.geo_quads(W.geo[geo], tex, png_size(W.tex[tex]))
+            if W.quads[key]:
+                return {"q": key}
+    geo = next((k for k in sorted(W.geo, key=len) if ns_of(k) == ns and path_of(k).rsplit("/", 1)[-1] in names), None)
+    if not geo:
+        return None
+    leaf = path_of(geo).rsplit("/", 1)[-1]
+    texs = sorted((k for k in W.tex if ns_of(k) == ns and (path_of(k).rsplit("/", 1)[-1] == leaf or f"/{leaf}/" in "/" + path_of(k))
+                   and not re.search(r"(_eyes|_glow|emissive|overlay|_e$|/shield/|/banner/|/decorated_pot/|_fur$|_wool$)", k)),
+                  key=lambda k: (kind not in k, f"/{leaf}/" not in "/" + path_of(k) + "/", path_of(k).rsplit("/", 1)[-1] != leaf, len(k)))
+    if not texs:
+        return None
+    key = f"geo:{geo}"
+    if key not in W.quads:
+        try:
+            W.quads[key] = M.geo_quads(W.geo[geo], texs[0], png_size(W.tex[texs[0]]))
+        except (TypeError, ValueError, KeyError, IndexError, ZeroDivisionError):
+            W.quads[key] = None
+    return {"q": key} if W.quads[key] else None
+
+
+def layered(tx: dict):
+    """Flat item: layer0, layer1... drawn over each other (potions, spawn eggs, tinted overlays)."""
+    ls = [resolve_ref(tx, tx[f"layer{i}"]) for i in range(8) if f"layer{i}" in tx]
+    ls = [t for t in ls if t]
+    if not ls:
+        return None
+    return {"i": ls[0]} if len(ls) == 1 else {"l": ls}
+
+
 def sprite_for(rid: str):
-    """Sprite spec for an item: {'i': tex} flat, {'b': [top, side]} a block cube, or None."""
+    """Sprite spec for an item: {'i': tex} flat, {'l': [tex...]} layered, {'b': [top, side]} a block cube,
+    {'q': key} a rendered 3D model, or None."""
     rid = full(rid)
     ns, pth = ns_of(rid), path_of(rid)
     im = f"{ns}:item/{pth}"
     if im in W.models:
-        chain = parent_chain(im)
         tx = model_textures(im)
-        block_parent = next((c for c in chain if ":block/" in c), None)
-        if "layer0" in tx and not block_parent:
-            t = resolve_ref(tx, tx["layer0"])
-            return {"i": t} if t else None
-        if block_parent:
-            return block_sprite(block_parent) or ({"i": resolve_ref(tx, tx["layer0"])} if "layer0" in tx else None)
+        m = W.models[im]
+        if m.get("loader") == "tconstruct:tool" and m.get("parts"):
+            parts = sorted(m["parts"], key=lambda p: p.get("index", 0))
+            ls = [resolve_ref(tx, tx[p["name"]]) for p in sorted(m["parts"], key=lambda p: -p.get("index", 0)) if p.get("name") in tx]
+            ls = [t for t in ls if t]
+            if ls:
+                return {"l": ls}
+        els = model_elements(im)
+        if els and not full_cube(els) and "layer0" not in tx:
+            sp = quads_sprite(im, els, tx)
+            if sp:
+                return sp
+        if "layer0" in tx:
+            return layered(tx)
+        if els:
+            chain = [im] + parent_chain(im)
+            bp = next((c for c in chain if ":block/" in c), im)
+            sp = block_sprite(bp, tx)
+            if sp:
+                return sp
     bm = f"{ns}:block/{pth}"
     if bm in W.models:
-        return block_sprite(bm)
+        sp = block_sprite(bm)
+        if sp:
+            return sp
     # conventional fallbacks
     for cand in (f"{ns}:item/{pth}", f"{ns}:block/{pth}"):
         if cand in W.tex:
             return {"i": cand} if ":item/" in cand else {"b": [cand, cand]}
     if ns == "minecraft" and f"minecraft:item/{pth}" in W.tex:
         return {"i": f"minecraft:item/{pth}"}
-    return guess_sprite(ns, pth)
+    return blockstate_sprite(rid) or geo_sprite(ns, pth) or fluid_sprite(rid) or guess_sprite(ns, pth)
+
+
+def blockstate_sprite(rid: str):
+    """A block with no item model: draw the model its blockstate uses (first variant, or every unconditional
+    multipart piece plus the first)."""
+    bs = W.bsjson.get(rid)
+    if not isinstance(bs, dict):
+        return None
+    mids = []
+    v = bs.get("variants")
+    if isinstance(v, dict) and v:
+        first = next(iter(v.values()))
+        first = first[0] if isinstance(first, list) and first else first
+        if isinstance(first, dict) and first.get("model"):
+            mids.append(first["model"])
+    for i, part in enumerate(bs.get("multipart") or []):
+        ap = part.get("apply") if isinstance(part, dict) else None
+        ap = ap[0] if isinstance(ap, list) and ap else ap
+        if isinstance(ap, dict) and ap.get("model") and (i == 0 or "when" not in part):
+            mids.append(ap["model"])
+    mids = [full(m) for m in mids if isinstance(m, str) and full(m) in W.models]
+    if not mids:
+        return None
+    if len(mids) == 1:
+        return block_sprite(mids[0])
+    els = []
+    tx_all = {}
+    for m in mids[:6]:
+        tx = model_textures(m)
+        for e in model_elements(m) or []:
+            e2 = dict(e)
+            e2["faces"] = {f: dict(spec, texture=resolve_ref(tx, spec.get("texture", "")) or "") for f, spec in (e.get("faces") or {}).items() if isinstance(spec, dict)}
+            els.append(e2)
+    return quads_sprite("bs:" + rid, els, tx_all) if els else None
+
+
+def fluid_sprite(rid: str):
+    """Fluids (fluid:<ns>:<name>, <ns>:still_<name>_block, <ns>:<name>): the bucket, else the still texture."""
+    if rid.startswith("fluid:"):
+        rid = rid[6:]
+    ns, pth = ns_of(rid), path_of(rid)
+    name = re.sub(r"^(still_|flowing_)|(_block|_still|_flowing|_fluid)$", "", pth)
+    name = re.sub(r"_block$", "", name)
+    for b in (f"{ns}:{name}_bucket", f"{ns}:bucket_{name}"):
+        if f"{ns}:item/{path_of(b)}" in W.models or f"{ns}:item/{path_of(b)}" in W.tex:
+            sp = sprite_for(b)
+            if sp:
+                return sp
+    for t in (f"{ns}:block/{name}_still", f"{ns}:block/fluid/{name}_still", f"{ns}:fluid/{name}_still", f"{ns}:block/fluids/{name}_still",
+              f"{ns}:block/{name}/still", f"{ns}:fluid/{name}/still", f"{ns}:block/fluid/{name}/still"):
+        if t in W.tex:
+            return {"i": t}
+    return None
 
 
 _BY_NS: dict[str, tuple[list, list]] = {}
@@ -557,8 +739,27 @@ def guess_sprite(ns: str, pth: str):
     return None
 
 
-def block_sprite(bm: str):
-    tx = model_textures(bm)
+def block_sprite(bm: str, over: dict | None = None):
+    tx = dict(model_textures(bm))
+    if over:
+        tx.update(over)
+    els = model_elements(bm)
+    chain = [bm] + parent_chain(bm)
+    flatm = any(re.search(r"(cross|flower_pot_cross|tinted_cross|crop|door|pane|rail|torch|carpet)", c) for c in chain)
+    if els and full_cube(els) and not flatm:
+        fs = els[0].get("faces") or {}
+        def ft(f):
+            spec = fs.get(f) or {}
+            r = resolve_ref(tx, spec.get("texture", "")) if isinstance(spec, dict) else None
+            plain = isinstance(spec, dict) and not spec.get("uv") and not spec.get("rotation")
+            return r if (r in W.tex and plain) else None
+        up, left, right = ft("up"), ft("north"), ft("west")
+        if up and left and right:
+            return {"b": [up, left] if left == right else [up, left, right]}
+    if els and not flatm:
+        sp = quads_sprite(bm if not over else f"{bm}+{zlib.crc32(json.dumps(over, sort_keys=True).encode()):x}", els, tx)
+        if sp:
+            return sp
     if not tx:
         return None
     def g(*names):
@@ -1798,6 +1999,65 @@ def cluster_variants() -> int:
     return n
 
 
+def lang_notes() -> dict[str, dict]:
+    """In-game text about an id, from every lang file: tooltips, Create's ponder scenes and advancements."""
+    out: dict[str, dict] = defaultdict(lambda: {"tip": [], "ponder": [], "adv": []})
+    def clean(v: str) -> str:
+        v = re.sub(r"§.", "", v)
+        v = re.sub(r"_([^_]+)_", r"\1", v)  # Create's _highlight_ marks
+        return v.strip()
+    for k, v in W.lang.items():
+        if not isinstance(v, str) or not v.strip():
+            continue
+        m = re.match(r"^(?:item|block)\.([a-z0-9_]+)\.([a-z0-9_/]+)\.(.*(?:tooltip|desc|lore|info|summary|condition|behaviour|description).*)$", k)
+        if m:
+            out[f"{m.group(1)}:{m.group(2)}"]["tip"].append((m.group(3), clean(v)))
+            continue
+        m = re.match(r"^tooltip\.([a-z0-9_]+)\.([a-z0-9_/]+?)(?:\.(\d+|desc|line\d*|info|[a-z_]*))?$", k)
+        if m:
+            out[f"{m.group(1)}:{m.group(2)}"]["tip"].append((m.group(3) or "", clean(v)))
+            continue
+        m = re.match(r"^([a-z0-9_]+)\.ponder\.([a-z0-9_/]+)\.(text_(\d+)|header)$", k)
+        if m:
+            out[f"{m.group(1)}:{m.group(2)}"]["ponder"].append((int(m.group(4) or 0), clean(v)))
+            continue
+        m = re.match(r"^advancements?\.([a-z0-9_]+)\.([a-z0-9_/]+)\.desc(?:ription)?$", k)
+        if m:
+            title = W.lang.get(k.rsplit(".", 1)[0], "")
+            out[f"{m.group(1)}:{m.group(2)}"]["adv"].append((clean(title), clean(v)))
+    return out
+
+
+def add_lang_sections() -> int:
+    notes = lang_notes()
+    n = 0
+    for p in W.pages.values():
+        ids = [p["id"]] if p.get("id") else []
+        ids += [v[0] for v in p.get("var", [])[:3]]
+        got = {"tip": [], "ponder": [], "adv": []}
+        for rid in ids:
+            for k in got:
+                got[k] += notes.get(rid, {}).get(k, []) if rid in notes else []
+        if not any(got.values()):
+            continue
+        n += 1
+        if got["tip"]:
+            seen, lines = set(), []
+            for _, v in sorted(got["tip"]):
+                if v not in seen and len(lines) < 8:
+                    seen.add(v)
+                    lines.append(v)
+            W.add_sec(p, "In-game description", "".join(f"<p>{md_inline(x)}</p>" for x in lines))
+        if got["ponder"]:
+            steps = [v for i, v in sorted(set(got["ponder"])) if i > 0][:12]
+            head = next((v for i, v in got["ponder"] if i == 0), "")
+            if steps:
+                W.add_sec(p, "How it works", (f"<p><b>{esc(head)}</b></p>" if head else "") + "<ol>" + "".join(f"<li>{md_inline(x)}</li>" for x in steps) + "</ol>")
+        if got["adv"]:
+            W.add_sec(p, "Advancements", "<ul>" + "".join(f"<li><b>{esc(t)}</b>: {esc(d)}</li>" for t, d in got["adv"][:4]) + "</ul>")
+    return n
+
+
 def finalize(doc: Doc, vanilla_ok: bool):
     # Recipes -> crafted-from / used-in (before filtering and clustering, so pages recipes create are filtered and clustered too).
     for i, r in enumerate(W.recipes):
@@ -1812,10 +2072,14 @@ def finalize(doc: Doc, vanilla_ok: bool):
                     W.item_page(o).setdefault("ru", []).append(i)
     drop_removed()
     cluster_variants()
+    add_lang_sections()
     # Every page gets a mod, a sprite, categories and an infobox header.
     for p in W.pages.values():
         if p.get("id") and not p.get("s") and p["k"] not in ("mob", "boss"):
             p["s"] = sprite_for(p["id"])
+        if p["k"] in ("mob", "boss") and p.get("id") and not p.get("s"):
+            ns, pth = ns_of(p["id"]), path_of(p["id"])
+            p["s"] = geo_sprite(ns, pth, "entity")
         if p["k"] in ("mob", "boss") and p.get("id") and not p.get("s"):
             ns, pth = ns_of(p["id"]), path_of(p["id"])
             for cand in (f"{ns}:entity/{pth}", f"{ns}:entity/{pth}/{pth}"):
@@ -1823,11 +2087,20 @@ def finalize(doc: Doc, vanilla_ok: bool):
                     p["s"] = {"e": cand}
                     break
             else:  # entity/axolotl/axolotl_lucy, entity/cat/tabby, entity/<mob>/<mob>_texture...
-                pre = f"{ns}:entity/"
-                hits = sorted((k for k in W.tex if k.startswith(pre) and (f"/{pth}/" in k[len(pre) - 1:] or k.rsplit("/", 1)[-1].startswith(pth))
-                               and not re.search(r"(_eyes|_glow|emissive|overlay|_saddle|_armor|_collar|_e$)", k)), key=lambda k: (len(k), k))
+                pre = f"{ns}:"
+                hits = sorted((k for k in W.tex if k.startswith(pre) and not re.match(r"[^:]+:(item|block)/", k)
+                               and (f"/{pth}/" in k or k.rsplit("/", 1)[-1].startswith(pth)
+                                    or (len(k.rsplit("/", 1)[-1]) >= 4 and k.rsplit("/", 1)[-1] in pth and "entity" in k))
+                               and not re.search(r"(_eyes|_glow|emissive|overlay|_saddle|_armor|_collar|_e$|spawn_egg|_icon)", k)), key=lambda k: ("entity/" not in k, len(k), k))
                 if hits:
                     p["s"] = {"e": hits[0]}
+        if p["k"] == "biome" and not p.get("s"):
+            n = (p.get("id") or p["t"]).lower()
+            ground = next((t for k, t in (("nether", "netherrack"), ("end", "end_stone"), ("twilight", "podzol_top"),
+                                          ("ocean", "prismarine"), ("desert", "sand"), ("snow", "snow"), ("cave", "deepslate"),
+                                          ("aether", "calcite"), ("", "grass_block_top")) if k in n), None)
+            if f"minecraft:block/{ground}" in W.tex:
+                p["s"] = {"b": [f"minecraft:block/{ground}", "minecraft:block/dirt" if ground == "grass_block_top" else f"minecraft:block/{ground}"]}
         if p.get("id") in CONF.get("art", {}):
             a = CONF["art"][p["id"]]
             img = (HERE / a["image"]).resolve()
@@ -1860,6 +2133,9 @@ def finalize(doc: Doc, vanilla_ok: bool):
 
 def sprite_texes(sp) -> list[str]:
     out = []
+    if sp and sp.get("q"):
+        W.used_quads.add(sp["q"])
+        return sorted({q[0] for q in W.quads.get(sp["q"]) or []})
     for v in (sp or {}).values():
         out += v if isinstance(v, list) else [v]
     return [t for t in out if isinstance(t, str)]
@@ -2194,6 +2470,7 @@ def main() -> int:
     read_art_packs()
     read_vanilla(a.vanilla)
     read_jars(a.jars or (str(HERE / '.jars') if (HERE / '.jars').is_dir() else None))
+    read_bedrock(Path(a.jars or HERE / '.jars') / 'bedrock')
     read_tags(ALL_ROOTS)
     doc = Doc((HERE / CONF["design_src"]).resolve())
     read_lang_entries()
@@ -2217,6 +2494,9 @@ def main() -> int:
                     "rev": git_rev(), "ledger_rows": n_ledger, "design_doc": CONF["design_doc"], "compendium": CONF["compendium"],
                     "gallery": CONF["gallery"], "vanilla": bool(a.vanilla)}
     sprites = {t: data_uri(W.tex[t]) for t in sorted(W.used_tex) if t in W.tex}
+    for k in sorted(W.used_quads):
+        if W.quads.get(k):
+            sprites["q:" + k] = W.quads[k]
     sprites.update({"art:" + k: v for k, v in W.art.items()})
     data["meta"]["sprites"] = len(sprites)
 
@@ -2234,8 +2514,11 @@ def main() -> int:
     (dist / "data").mkdir(parents=True, exist_ok=True)
     wj = json.dumps(data, separators=(",", ":"), ensure_ascii=False)
     sj = json.dumps(sprites, separators=(",", ":"))
+    # rendered models go in their own file, so neither file passes 16 MB (the artifact host's limit)
+    tex_part = {k: v for k, v in sprites.items() if not k.startswith("q:")}
     (dist / "data" / "wiki.json").write_text(wj, encoding="utf-8")
-    (dist / "data" / "sprites.json").write_text(sj, encoding="utf-8")
+    (dist / "data" / "sprites.json").write_text(json.dumps(tex_part, separators=(",", ":")), encoding="utf-8")
+    (dist / "data" / "models.json").write_text(json.dumps({k: v for k, v in sprites.items() if k.startswith("q:")}, separators=(",", ":")), encoding="utf-8")
     shell = (HERE / "template.html").read_text(encoding="utf-8")
     (dist / "index.html").write_text(shell.replace("/*__INLINE__*/", ""), encoding="utf-8")
     if a.inline:
