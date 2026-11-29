@@ -1,0 +1,30 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "key": {
+    "p": {
+      "item": "minecraft:crimson_planks"
+    },
+    "r": {
+      "tag": "exile_core:cordage"
+    },
+    "c": {
+      "tag": "c:ingots/copper"
+    },
+    "w": {
+      "item": "astikorcartsredux:wheel"
+    },
+    "s": {
+      "item": "minecraft:chest"
+    }
+  },
+  "pattern": [
+    "psp",
+    "rcr",
+    "wpw"
+  ],
+  "result": {
+    "count": 1,
+    "id": "astikorcartsredux:crimson_supply_cart"
+  }
+}

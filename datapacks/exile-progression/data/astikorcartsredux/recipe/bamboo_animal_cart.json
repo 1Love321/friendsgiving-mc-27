@@ -1,0 +1,27 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "key": {
+    "p": {
+      "item": "minecraft:bamboo_planks"
+    },
+    "r": {
+      "tag": "exile_core:cordage"
+    },
+    "c": {
+      "tag": "c:ingots/copper"
+    },
+    "w": {
+      "item": "astikorcartsredux:wheel"
+    }
+  },
+  "pattern": [
+    "prp",
+    "pcp",
+    "wpw"
+  ],
+  "result": {
+    "count": 1,
+    "id": "astikorcartsredux:bamboo_animal_cart"
+  }
+}

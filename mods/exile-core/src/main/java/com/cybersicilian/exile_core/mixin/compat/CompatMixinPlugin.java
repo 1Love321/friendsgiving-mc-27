@@ -12,10 +12,12 @@ import org.spongepowered.asm.mixin.extensibility.IMixinInfo;
  * ({@code pack} is Sophisticated Backpacks). Without this, a missing target class is a load error.
  */
 public final class CompatMixinPlugin implements IMixinConfigPlugin {
+    private static final String ASTIKOR = "com.cybersicilian.exile_core.mixin.compat.astikor.";
     private static final String PACK = "com.cybersicilian.exile_core.mixin.compat.pack.";
 
     @Override
     public boolean shouldApplyMixin(String targetClassName, String mixinClassName) {
+        if (mixinClassName.startsWith(ASTIKOR)) return loaded("astikorcartsredux");
         if (mixinClassName.startsWith(PACK)) return loaded("sophisticatedbackpacks");
         return true;
     }
