@@ -5074,6 +5074,10 @@
       "required": false
     },
     {
+      "id": "create:crafting_blueprint",
+      "required": false
+    },
+    {
       "id": "create:creative_blaze_cake",
       "required": false
     },
@@ -19606,6 +19610,10 @@
       "required": false
     },
     {
+      "id": "minecraft:crafting_table",
+      "required": false
+    },
+    {
       "id": "minecraft:creeper_spawn_egg",
       "required": false
     },
@@ -19862,6 +19870,10 @@
       "required": false
     },
     {
+      "id": "minecraft:lava_cauldron",
+      "required": false
+    },
+    {
       "id": "minecraft:leather_boots",
       "required": false
     },
@@ -19983,6 +19995,10 @@
     },
     {
       "id": "minecraft:polar_bear_spawn_egg",
+      "required": false
+    },
+    {
+      "id": "minecraft:powder_snow_cauldron",
       "required": false
     },
     {
@@ -20159,6 +20175,10 @@
     },
     {
       "id": "minecraft:warden_spawn_egg",
+      "required": false
+    },
+    {
+      "id": "minecraft:water_cauldron",
       "required": false
     },
     {
@@ -25587,6 +25607,14 @@
     },
     {
       "id": "tconstruct:cheese_ingot",
+      "required": false
+    },
+    {
+      "id": "tconstruct:coin_cast",
+      "required": false
+    },
+    {
+      "id": "tconstruct:coin_sand_cast",
       "required": false
     },
     {

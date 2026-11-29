@@ -59,6 +59,7 @@ The design tables come from `tools/encyclopedia/src/`. Refresh it as the Compend
 - A new guide: add `{slug, title, blurb, from: [[file, heading], ...]}` to `guides`. Slugs must be plain `a-z0-9-`.
 - A new Exile data folder: add a reader in `build.py` next to `read_food`/`read_frontier`.
 - A new mod namespace: add it to `wiki.json` → `mods`.
+- A hand-made group (e.g. Coins: one coin per metal plus its placed pile): add `{title, kind, ids: [globs], order: [words], about_heading, about}` to `wiki.json` → `families`.
 
 ## Gotchas
 
