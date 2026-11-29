@@ -1,6 +1,6 @@
 # Handoff
 
-**Last updated:** 2026-11-29 11:59 MST, by local-agent-mode-eng-journal: Branch claude/weather-relief, merged into main. Earlier hand-offs are under Deltas and in `ej handoff log`.
+**Last updated:** 2026-11-29 12:49 MST, by codex-mcp-client: Verified pinned Neo Tinkers tags include molten copper and added an opt-in crucible-to-pick-head GameTest. Earlier hand-offs are under Deltas and in `ej handoff log`.
 
 ## Handoff policy
 
@@ -56,6 +56,8 @@ Prior work and decisions also sit in Ian's Engineering Journal (Composite), jour
 - Ian's local checkout: `~/Documents/Projects/friendsgiving-mc-27`. Modlab workspace: `~/Documents/Projects/modlab`.
 
 ## Current state
+
+Crucible copper verification ([#288](https://github.com/cybersicilian/friendsgiving-mc-27/issues/288)): the pinned Neo Tinkers jar includes `tconstruct:molten_copper` in `#c:molten_copper` via its nested tag. `CrucibleGameTest` exercises melting two raw copper, pouring and opening a copper pick head with `-PwithTinkers`; the first integration run passed this test with Tinkers loaded; the overall suite failed two existing family-validation tests. A hands-on client check remains in #288.
 
 Weather, disasters and relief (2026-11-29, `main` via `claude/weather` and `claude/weather-relief`; #480, #510, #511): Weather, Storms & Tornadoes drives Core's `world/weather/Sky`; vanilla's per-block rain asks it (#481). Fire, flood and funnels hurt towns, post relief asks, and relief raises regard (#482, Legends `relief/`). Nothing seen in a client. Detail: [docs/weather.md](docs/weather.md).
 
@@ -374,8 +376,7 @@ More GameTest gotchas, from #9:
 
 <!-- composite:deltas · newest first; Composite rewrites this block on every merge (ej handoff merge / merge_handoff) -->
 - _Older hand-offs, a line each; `ej handoff log` has them whole:_
-- **2026-11-29 11:59 MST** · local-agent-mode-eng-journal · `h-62b375` — Branch claude/weather-relief, merged into main. **Next:** Commit claude/weather-relief and merge it into main when Ian says so (main still has the GameTestHolder crash). **Issues:** opened #510, #511; closed #481, #482.
-- **2026-11-29 11:46 MST** · local-agent-mode-eng-journal · `h-31ebfe` — Exile Commons: server-wide inflation (price level from coin census vs demand, scales town prices, traveller cut and upkeep; /commons economy), counterfeiting (Coin Die on an anvil, Smithing 30/50/70, forged-quality component, purse refuses via new Core Purse.… **Next:** #504 calibrate inflation defaults in a playtest; #506 close the merchant payment-slot gap for forged coins; #505 coin turret once Core's turret core lands (fork h-51b12c); #507 Numismatics machines o… **Issues:** opened #504, #505, #506, #507.
+- **2026-11-29 12:49 MST** · codex-mcp-client · `h-9b2092` — Verified pinned Neo Tinkers tags include molten copper and added an opt-in crucible-to-pick-head GameTest. **Next:** #288: exercise the interaction by hand in a Tinkers-loaded dev client; integration suite has unrelated family validation failures.
 <!-- /composite:deltas -->
 
 Earlier plain-text deltas: [docs/handoff/deltas-archive.md](docs/handoff/deltas-archive.md).
