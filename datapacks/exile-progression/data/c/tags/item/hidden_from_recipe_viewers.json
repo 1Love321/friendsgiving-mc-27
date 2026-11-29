@@ -3006,6 +3006,22 @@
       "required": false
     },
     {
+      "id": "brewinandchewin:beer_tankard",
+      "required": false
+    },
+    {
+      "id": "brewinandchewin:glittering_grenadine_model",
+      "required": false
+    },
+    {
+      "id": "brewinandchewin:jerky",
+      "required": false
+    },
+    {
+      "id": "brewinandchewin:kombucha",
+      "required": false
+    },
+    {
       "id": "celestech:advanced_kinetic_transducer",
       "required": false
     },
