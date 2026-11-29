@@ -21,7 +21,8 @@
   ],
   "client": [
     "CampfireFlamesMixin",
-    "CampfireSmokeMixin"
+    "CampfireSmokeMixin",
+    "SwingStartMixin"
   ],
   "injectors": {
     "defaultRequire": 1

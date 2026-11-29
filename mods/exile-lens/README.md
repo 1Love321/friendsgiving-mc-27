@@ -8,6 +8,7 @@ stack pinned in `pack/mods/` (from Modrinth's Maven) and its jar carries `datapa
 - Unattended: `../../gradlew runClient -PlensTour=survey -PlensSeed=2027`. It makes a creative, peaceful world from
   the title screen, runs `tours/survey.json`, writes `run/screenshots/lens-survey-*.png` and
   `run/screenshots/lens-survey.txt` (file, position and biome per shot), then quits. Needs a graphical session.
+- Our own mods load with `-PlensMods=exile-core[,…]` (from their last `jar` builds); `tours/doors.json` shoots Exile Core's swinging doors this way.
 - In game: `/lens tour <name>` runs any tour in `tours/`; `/lens shot` takes one screenshot.
-- A tour: `setup` commands, then `stops` (each with `commands` and optional `wait_ticks`), and an optional `survey`
+- A tour: `setup` commands, then `stops` (each with `commands`, optional `wait_ticks` and optional `"settle": false`, which shoots without waiting for the terrain to stop loading, for something caught mid-motion), and an optional `survey`
   block (`radii`, `per_ring`, `height_above`, `pitch`) that expands into stops on rings around (0, 0).

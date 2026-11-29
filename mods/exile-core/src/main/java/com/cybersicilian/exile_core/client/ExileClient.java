@@ -26,6 +26,7 @@ public final class ExileClient {
     public static void init(IEventBus modBus) {
         modBus.addListener((FMLClientSetupEvent e) -> e.enqueueWork(ExileClient::applyFirstLaunchDefaults));
         com.cybersicilian.exile_core.ui.client.GhostIcons.init();
+        com.cybersicilian.exile_core.client.keys.KeyContexts.init(modBus);
         NeoForge.EVENT_BUS.addListener((RenderGuiLayerEvent.Pre e) -> {
             if (e.getName().equals(VanillaGuiLayers.EXPERIENCE_BAR) || e.getName().equals(VanillaGuiLayers.EXPERIENCE_LEVEL))
                 e.setCanceled(true);

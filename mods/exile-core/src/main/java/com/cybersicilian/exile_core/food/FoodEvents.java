@@ -113,7 +113,7 @@ public final class FoodEvents {
     }
 
     /** Keeps one transient modifier at {@code amount}, removing it at zero. */
-    static void setModifier(AttributeInstance attr, ResourceLocation id, double amount, AttributeModifier.Operation op) {
+    public static void setModifier(AttributeInstance attr, ResourceLocation id, double amount, AttributeModifier.Operation op) {
         if (attr == null) return;
         AttributeModifier old = attr.getModifier(id);
         if (amount == 0) {
