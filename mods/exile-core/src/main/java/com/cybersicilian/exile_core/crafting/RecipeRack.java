@@ -1,6 +1,7 @@
 package com.cybersicilian.exile_core.crafting;
 
 import com.cybersicilian.exile.rules.CraftGrid;
+import com.cybersicilian.exile_core.storage.PackAnimals;
 import java.util.ArrayList;
 import java.util.HashMap;
 import java.util.HashSet;
@@ -181,7 +182,10 @@ public final class RecipeRack {
         return out;
     }
 
-    /** The player's own inventory, then every container within the station's reach (a double chest once). */
+    /**
+     * The player's own inventory, then every container within the station's reach (a double chest once), then the
+     * packs of pack animals within it.
+     */
     static List<IItemHandler> sources(ServerPlayer player, Level level, BlockPos pos) {
         int reach = StationAssignments.INSTANCE.station(StationAssignments.STUMP).reach();
         List<IItemHandler> out = new ArrayList<>();
@@ -197,6 +201,7 @@ public final class RecipeRack {
             IItemHandler h = level.getCapability(Capabilities.ItemHandler.BLOCK, at, null);
             if (h != null) out.add(h);
         }
+        out.addAll(PackAnimals.handlers(level, pos.offset(-reach, -reach, -reach), pos.offset(reach, reach, reach)));
         return out;
     }
 

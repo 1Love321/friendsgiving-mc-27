@@ -161,7 +161,10 @@ public final class StockpileService implements StockpileAccess {
 
     // --- item containers ---------------------------------------------------------------------------------------
 
-    /** Item handlers of the items-only containers in the box; a double chest is read once, from one half. */
+    /**
+     * Item handlers of the items-only containers in the box (a double chest is read once, from one half), then the
+     * packs of any pack animal standing in it ({@link PackAnimals}).
+     */
     private static List<IItemHandler> containers(Level level, BlockPos min, BlockPos max) {
         List<IItemHandler> out = new ArrayList<>();
         for (BlockPos p : BlockPos.betweenClosed(min, max)) {
@@ -172,6 +175,7 @@ public final class StockpileService implements StockpileAccess {
             IItemHandler h = level.getCapability(Capabilities.ItemHandler.BLOCK, p.immutable(), null);
             if (h != null) out.add(h);
         }
+        out.addAll(PackAnimals.handlers(level, min, max));
         return out;
     }
 
