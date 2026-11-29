@@ -48,8 +48,22 @@ with counts (Ian: icons, not letters; the two largest coins on the tile, every c
 window shrinks to the shop's offers, up to five rows, and scrolls past that.
 
 - **Click** a tile to trade once; **shift-click** to trade as many times as the purse, goods, stock and room allow
-  (at most 64). **Shift-click an item in your inventory** that the merchant buys to sell all of it; such slots are
-  tinted green. A trade that can't be made plays the villager's "no".
+  (at most 64). A trade that can't be made plays the villager's "no".
+- **The counter** (Ian, 2026-11-29: "buy and sell and use coins to fill the gaps"): nine slots under the grid.
+  **Shift-click** a stack onto it (or back off it); the header shows what the counter's goods fetch as credit, with
+  **Sell** (cash it into the purse; goods nobody buys stay) and **Return**. **Clicking a tile while the counter holds
+  goods is a barter**: goods the offer itself asks for go back to the inventory to pay as goods, the rest is sold,
+  the purse covers any gap and takes the change; nothing is sold if the deal still can't be paid. The tile tooltip
+  shows "Counter covers / Purse pays / Change". **Ctrl-click** an inventory stack sells it at once. Whatever is on
+  the counter when the window closes goes back to the inventory.
+- **What sells** (`shop/ShopValues`): coins at face value; the merchant's "will buy" offers (by vanilla's trade, so
+  stock, demand and XP apply); then registered `ShopValues.Buyer`s. Exile Commons registers `MarketBuyer`: its
+  commodities (the market goods) **always sell, at the best rate** (Ian: "especially privileged"): each unit to the
+  town's market at its price when the player stands in a town that wants it (the Trade Post's rule: stock rises,
+  the treasury pays), else at a traveller's cut (0.6 × base value). A merchant offer that pays less than the market
+  is passed over. Market goods are tinted gold in the inventory and on the counter, with a "Market good" tooltip
+  line; goods the merchant buys are green; counter goods nobody buys are red. Quotes come from the server
+  (`CounterTrade.Ask`/`Quotes`), asked again whenever the inventory or counter changes.
 - Tiles you can't afford are dimmed; sold-out tiles turn red and say "sold". The tooltip has the item's own tooltip,
   the exact price, what you have, stock left, trader XP, and the click hints. The header keeps the trader's level and
   XP bar; hovering a tile previews the XP it would add.
@@ -58,11 +72,16 @@ window shrinks to the shop's offers, up to five rows, and scrolls past that.
   A click sends `Shop.Trade`; the server selects the offer, fills the payment from the purse and inventory
   (`MerchantPurseMixin`, plus `Shop.topUp` for demand-raised prices), takes the result exactly as vanilla's result
   slot does (so stock, demand, gossip, trader XP and `TradeWithVillagerEvent` all work), puts coin results in the
-  purse, empties the payment slots, and sends back each offer's uses (`Shop.Uses`).
-- A mod's own subclass of the trade screen, or a merchant menu with extra slots, keeps its own screen.
+  purse, empties the payment slots, and sends back each offer's uses (`Shop.Uses`). The counter is a container
+  `MerchantCounterMixin` adds to every `MerchantMenu` (slots 39–47, both sides; vanilla's shift-click ranges stop
+  at 39), driven by `shop/CounterTrade` (move, settle, sell now, barter, quotes); `shop/client/CounterView` draws it.
+- A mod's own subclass of the trade screen, or a merchant menu with other extra slots, keeps its own screen.
 - `ShopGameTest`: a click trades once, a shift-click trades until the goods or the stock run out, a barter missing
-  one good takes nothing, and the payment slots are always left empty.
-- Lens tour `mods/exile-lens/tours/shop.json` shoots it with a wandering trader's spread of offers. Villagers don't reach it in the pack: Exile Commons turns them into townspeople, whose counter trading is #26/#28 (it should open this screen).
+  one good takes nothing, and the payment slots are always left empty; the counter sells what is bought and keeps
+  the rest, Return gives it back, a buy sells the counter and hands back what the offer takes, and a buy that
+  can't be made sells nothing (a test buyer stands in for Commons' market).
+- Lens tour `mods/exile-lens/tours/shop.json` shoots it with a wandering trader's spread of offers, goods dragged
+  onto the counter, and hovers over a counter slot, a barter tile and a market good. Villagers don't reach it in the pack: Exile Commons turns them into townspeople, whose counter trading is #26/#28 (it should open this screen).
 
 ## Ammo slots ([#460](https://github.com/cybersicilian/friendsgiving-mc-27/issues/460))
 
@@ -193,15 +212,28 @@ Magic's vessels expose Liquid Resonance, so Create pipes, pumps, spouts and drai
 mana = 1 Source = 1 LP, and only whole mB cross a face (a pool with 250 mana gives 2 mB; the 50 left stay for the
 spreaders), so a pump loop can never make or lose Resonance.
 
-- `compat/resonance/`: the generic part. `ResonanceStore` is a vessel in its own unit; `ResonanceFluidHandler` turns
-  any store into a one-tank `IFluidHandler`; `LiquidResonance` is the fluid, CEI's `create_enchantment_industry:experience`
-  (anything in `#c:experience` is accepted on the way in, CEI's comes out). The Ars jar and Neo Vitae altar adapters
-  still to do on #384 are one `ResonanceStore` each.
-- `compat/botania/ManaPools` (loaded only with Botania and CEI): every mana pool, diluted and fabulous included, gets the
-  face through Botania's public `ManaPool` API. The creative pool gets none: it always reads full, so it would be an
-  endless tap. A full mana pool is 10,000 mB (10 buckets); a diluted one is 100 mB.
-- Tests: exile-rules `ResonanceUnitTest`; `ResonancePoolGameTest` (a Create tank pumps 1000 mB into a pool = 100,000
-  mana and back out, whole-mB rounding, a full diluted pool refuses the rest, no face on the creative pool). Botania,
-  Patchouli, Create, Create Dragons Plus and CEI are in the dev run only with `./gradlew :exile-core:runGameTestServer
-  -PwithBotania`; without it these tests pass as skipped. The transfer uses `FluidUtil.tryFluidTransfer` between the
-  tank's and the pool's capabilities, the same capability a Create pump uses; a real pipe run is checked in the pack.
+- `compat/resonance/`: the generic part. `LiquidResonance` is the fluid, CEI's `create_enchantment_industry:experience`
+  (anything in `#c:experience` is accepted on the way in, CEI's comes out). Two ways to make a face:
+  - `ResonanceStore` + `ResonanceFluidHandler`, for a vessel that holds Resonance in its own unit and has no fluid
+    handler of its own: one tank, with the unit's rates, rounding and the store's per-transfer limits.
+  - `RelabelledFluidHandler`, for a vessel that already pipes its own fluid at 1 mB = 1 R: its own handler does the
+    work (tanks, rates), and only the fluid's name changes (Resonance in becomes its fluid; what drains is Resonance).
+- `compat/botania/ManaPools`: every mana pool, diluted and fabulous included (a store over Botania's `ManaPool` API).
+  A full pool is 10,000 mB, a diluted one 100 mB.
+- `compat/ars/SourceJars`: the Source jar (a store over Ars' `ISourceCap`), 10,000 mB. Pipes are what fills a jar
+  now that the sourcelinks are cut.
+- `compat/vitae/AltarFaces`: Neo Vitae's altar (Ara Vitae) relabelled: pipes fill its input tank with Resonance as
+  Essentia Vitae and drain its output tank as Resonance; Essentia Vitae still goes in, and comes out when asked for by
+  name. Neo Vitae registers its own fluid handler there, and NeoForge asks providers in registration order, so
+  Core's `neoforge.mods.toml` loads Core `BEFORE` Neo Vitae (an optional dependency).
+- No face on the creative pool or the creative jar: they would be endless taps. Each adapter loads only with its mod
+  and CEI (`ExileCompat`).
+- Tests: exile-rules `ResonanceUnitTest`; `compat/resonance/ResonanceFaceGameTest`, with each mod's bodies in its own
+  package (`ResonancePoolChecks`, `SourceJarChecks`, `AltarChecks`): a Create tank moves Resonance into each vessel and
+  back out at the rates (the altar after its own tick moves blood to its output tank, with nothing made or lost), the
+  pool's whole-mB rounding, full pools and jars refuse the rest, no face on either creative vessel, the altar's face is
+  Core's (the ordering works), and Essentia Vitae still goes into the altar. Run with
+  `./gradlew :exile-core:runGameTestServer -PwithMagic` (adds Botania, Ars Nouveau, Neo Vitae, Patchouli, GeckoLib,
+  Modonomicon, Create, Create Dragons Plus and CEI); without it these pass as skipped, and the congruency audit fails
+  on the magic mods' blocks by design with it. The transfers use `FluidUtil.tryFluidTransfer` between the tank's and
+  the vessel's capabilities, the capability a Create pump uses; a powered pipe run is checked in the pack.
