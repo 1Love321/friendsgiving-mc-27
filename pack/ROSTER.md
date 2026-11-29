@@ -182,6 +182,7 @@ Added 2026-11-29 from the hostile-mobs wave (`docs/inspiration/2026-11-29-hostil
 | Create: Design n' Decor | `create-design-n-decor` | 2.2b | LicenseRef-MIT-Code-AND-ARR-Art |  |
 | Create: Copycats+ | `copycats` | 3.0.11+mc.1.21.1-neoforge | LicenseRef-All-Rights-Reserved |  |
 | Create: Bits 'n' Bobs | `create-bits-n-bobs` | 2.3.5 | MIT |  |
+| Create: Integrated Farming | `create-integrated-farming` | 1.4.4 | LGPL-3.0-only | The Fishing tab's trawler (#352, Act 3): keep the fishing net and the roosts, hide the lava net and vacuum harvester (rows in `docs/progression/ledger/fishing.csv`); the net should catch only river fish (no `exile_core:fishing/<water>` tag). A machine, so it trains nothing. Needs Create and Create: Dragons Plus |
 | Create: Interiors | `interiors` | 0.6.1 | GPL-3.0-or-later |  |
 | Create: Wooden Sails | `create-wooden-sails` | 1.21.1-1.0 | MIT |  |
 | Create: Harmonics | `create-harmonics` | 1.1.8 | MIT |  |
