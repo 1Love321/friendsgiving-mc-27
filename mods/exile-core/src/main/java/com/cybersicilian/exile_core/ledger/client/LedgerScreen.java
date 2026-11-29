@@ -9,6 +9,8 @@ import com.cybersicilian.exile_core.body.BodySync;
 import com.cybersicilian.exile_core.body.client.BodyClient;
 import com.cybersicilian.exile_core.ledger.Ledger;
 import com.cybersicilian.exile_core.ledger.LedgerView;
+import com.cybersicilian.exile_core.purse.Purse;
+import com.cybersicilian.exile_core.purse.client.PurseClient;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.Locale;
@@ -356,6 +358,26 @@ public final class LedgerScreen extends Screen {
         text(g, tr("altogether"), x, y, INK);
         y += 10;
         y = wrap(g, tr("altogether_line", c.limbBonus(), c.stamina(), c.carry(), c.mana()), x + 4, y, PAGE_W - 10, FADED);
+        purse(g, x, Math.max(y + 4, pageBottom() - 18));
+    }
+
+    /** The coin purse along the foot of the Self page, in the purse strip's leather, platinum first (#217). */
+    private void purse(GuiGraphics g, int x, int y) {
+        int w = PAGE_W - 6, cell = (w - 4) / 4;
+        long[] counts = PurseClient.counts();
+        g.fill(x, y, x + w, y + 18, PurseClient.LEATHER_DARK);
+        g.fill(x + 1, y + 1, x + w - 1, y + 17, PurseClient.LEATHER);
+        for (int i = 0; i < 4; i++) {
+            int kind = 3 - i, cx = x + 2 + i * cell;
+            ItemStack coin = Purse.coin(Purse.Kind.values()[kind], 1);
+            if (coin.isEmpty()) continue;
+            boolean none = counts[kind] == 0;
+            g.renderItem(coin, cx, y + 1);
+            if (none) g.fill(cx, y + 1, cx + 16, y + 17, 0x88402A18);
+            String n = counts[kind] > 999 ? "999+" : Long.toString(counts[kind]);
+            g.drawString(font, n, cx + cell - 2 - font.width(n), y + 9, none ? 0xFF8A7560 : 0xFFFFF0D0, true);
+        }
+        hot(x, y, w, 18, null, List.of(Component.translatable("exile_core.purse.title", PurseClient.format(Purse.ClientState.copper()))));
     }
 
     private static Component skillName(String id) { return Component.translatable("exile_core.skill." + id.trim()); }
