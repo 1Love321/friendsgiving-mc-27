@@ -219,8 +219,9 @@ def recolour(jar, rules):
     return count
 
 
-# The pack's inventory (inventory/InventoryLayout.java): vanilla's top, then six slot rows (the worn pack's four, your
-# own row, the hotbar) instead of four, so 206 tall; the accessory column's pieces to its right at u 176.
+# The pack's inventory (inventory/InventoryLayout.java): vanilla's top with your own grid made 3x3, then eight slot
+# rows (the worn pack's four, your own three, the hotbar) instead of four, so 242 tall; the accessory column's pieces
+# to its right at u 176.
 INVENTORY = "assets/exile_core/textures/gui/container/inventory.png"
 BLOCKED = "assets/exile_core/textures/gui/sprites/inventory/blocked.png"
 ROW, GAP, BOTTOM = (83, 101), (137, 141), (159, 166)   # vanilla's slot row, its gap above the hotbar, its bottom edge
@@ -230,12 +231,20 @@ def tall_inventory(z):
     """Vanilla's inventory panel, grown to six rows, in greys (the ramp runs after)."""
     src = Image.open(io.BytesIO(z.read("assets/minecraft/textures/gui/container/inventory.png"))).convert("RGBA")
     out = Image.new("RGBA", (256, 256))
-    parts = [(0, 83)] + [ROW] * 4 + [GAP, ROW, GAP, ROW, BOTTOM]
+    parts = [(0, 83)] + [ROW] * 4 + [GAP] + [ROW] * 3 + [GAP, ROW, BOTTOM]
     y = 0
     for y0, y1 in parts:
         out.paste(src.crop((0, y0, 176, y1)), (0, y))
         y += y1 - y0
-    assert y == 206, y
+    assert y == 242, y
+    # Your own grid, 3x3 at (80, 8), its arrow and its result at (152, 26), where vanilla's 2x2 stood.
+    out.paste(Image.new("RGBA", (76, 40), (198, 198, 198, 255)), (96, 16))
+    well = src.crop((7, ROW[0], 25, ROW[1]))
+    for r in range(3):
+        for c in range(3):
+            out.paste(well, (79 + 18 * c, 7 + 18 * r))
+    out.paste(src.crop((135, 29, 151, 42)), (134, 28))   # the arrow
+    out.paste(src.crop((153, 27, 171, 45)), (151, 25))   # the result's well
     return src, out
 
 
@@ -271,7 +280,7 @@ def blocked(panel):
 def inventory(client):
     with zipfile.ZipFile(client) as z:
         src, tall = tall_inventory(z)
-    panel = kit(tall.crop((0, 0, 176, 206)), True)
+    panel = kit(tall.crop((0, 0, 176, 242)), True)
     out = Image.new("RGBA", (256, 256))
     out.paste(panel, (0, 0))
     top, band, bottom = column_pieces(src)

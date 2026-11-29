@@ -2,7 +2,10 @@ package com.cybersicilian.exile_core.inventory;
 
 import static com.cybersicilian.exile_core.inventory.InventoryLayout.*;
 
+import com.cybersicilian.exile.rules.CraftGrid;
 import com.cybersicilian.exile_core.crafting.StationAssignments;
+import com.cybersicilian.exile_core.skills.ExileSkills;
+import com.cybersicilian.exile_core.storage.InventoryLock;
 import com.mojang.datafixers.util.Pair;
 import java.util.List;
 import java.util.Optional;
@@ -34,25 +37,27 @@ import net.neoforged.neoforge.items.ItemStackHandler;
 import net.neoforged.neoforge.items.SlotItemHandler;
 
 /**
- * The player's inventory as the pack has it: every carried slot at once (design bible: Inventory). Your own grid's
- * one cell, armour, offhand, your own row and the hotbar (18 slots), the worn pack's rows (up to 36 more, {@link
+ * The player's inventory as the pack has it: every slot you can carry, at once (design bible: Inventory). Your own
+ * 3x3 grid, armour, offhand, your own three rows and the hotbar, the worn pack's rows (up to 36 more, {@link
  * PackRows}), and the accessory column ({@link AccessorySlots}). Slots the player doesn't have yet are still laid out
- * and the screen draws them blocked: pack slots past the worn pack's size are inactive, blocked accessory places have
- * no slot. Opened in place of vanilla's inventory ({@link ExileInventory#open}); vanilla's menu stays the player's own.
+ * and the screen draws them blocked: grid cells past your ring, own rows not open yet ({@link InventoryLock}) and pack
+ * slots past the worn pack are inactive; blocked accessory places have no slot. Opened in place of vanilla's inventory ({@link ExileInventory#open}); vanilla's menu stays the player's own.
  */
 public final class ExileInventoryMenu extends AbstractContainerMenu {
-    public static final int RESULT = 0, CRAFT = 1, ARMOR = 2, OFFHAND = 6, OWN = 7, HOTBAR = 16, PACK = 25;
+    public static final int RESULT = 0, CRAFT = 1, ARMOR = 10, OFFHAND = 14, OWN = 15, HOTBAR = 42, PACK = 51;
     public static final int ACCESSORIES = PACK + PackRows.MAX;
+    /** The perk grant that grows your own grid (skills table, Construction's carpentry). */
+    public static final String HAND_GRANT = "hand_grid.ring";
     private static final EquipmentSlot[] WORN = {EquipmentSlot.HEAD, EquipmentSlot.CHEST, EquipmentSlot.LEGS, EquipmentSlot.FEET};
     private static final ResourceLocation[] WORN_ICONS = {InventoryMenu.EMPTY_ARMOR_SLOT_HELMET,
             InventoryMenu.EMPTY_ARMOR_SLOT_CHESTPLATE, InventoryMenu.EMPTY_ARMOR_SLOT_LEGGINGS, InventoryMenu.EMPTY_ARMOR_SLOT_BOOTS};
 
     private final Player player;
-    private final CraftingContainer craft = new TransientCraftingContainer(this, 1, 1);
+    private final CraftingContainer craft = new TransientCraftingContainer(this, CRAFT_SIZE, CRAFT_SIZE);
     private final ResultContainer result = new ResultContainer();
     private final List<AccessorySlots.Place> column;
-    /** Open pack slots: computed on the server, synced to the client's screen. */
-    private final DataSlot packSize = DataSlot.standalone();
+    /** Open pack slots and your own grid's ring: computed on the server, synced to the client's screen. */
+    private final DataSlot packSize = DataSlot.standalone(), handRing = DataSlot.standalone();
 
     /** The server's menu, with the column it sent to the client. */
     public ExileInventoryMenu(int id, Inventory inv, List<AccessorySlots.Place> column) {
@@ -61,10 +66,12 @@ public final class ExileInventoryMenu extends AbstractContainerMenu {
         this.column = List.copyOf(column);
         IItemHandlerModifiable pack = player.level().isClientSide ? new ItemStackHandler(PackRows.MAX) : new WornPack(player);
         addSlot(new ResultSlot(player, craft, result, 0, RESULT_X, RESULT_Y));
-        addSlot(new Slot(craft, 0, CRAFT_X, CRAFT_Y));
+        for (int r = 0; r < CRAFT_SIZE; r++) {
+            for (int c = 0; c < CRAFT_SIZE; c++) addSlot(new HandCell(r, c));
+        }
         for (int k = 0; k < WORN.length; k++) addSlot(new Worn(inv, 39 - k, ARMOR_X, ARMOR_Y + k * SLOT, WORN[k], WORN_ICONS[k]));
         addSlot(new Worn(inv, 40, OFFHAND_X, OFFHAND_Y, EquipmentSlot.OFFHAND, InventoryMenu.EMPTY_ARMOR_SLOT_SHIELD));
-        for (int c = 0; c < 9; c++) addSlot(new Slot(inv, 27 + c, LEFT + c * SLOT, OWN_Y));
+        for (int i = 9; i < 36; i++) addSlot(new OwnSlot(inv, i));
         for (int c = 0; c < 9; c++) addSlot(new Slot(inv, c, LEFT + c * SLOT, HOTBAR_Y));
         for (int i = 0; i < PackRows.MAX; i++) addSlot(new PackSlot(pack, i));
         for (int n = 0; n < this.column.size(); n++) {
@@ -72,7 +79,9 @@ public final class ExileInventoryMenu extends AbstractContainerMenu {
             if (slot != null) addSlot(slot);
         }
         addDataSlot(packSize);
-        if (!player.level().isClientSide) packSize.set(PackRows.size(player));
+        addDataSlot(handRing);
+        handRing.set(CraftGrid.HAND_START);
+        measure();
     }
 
     /** The client's menu, built from what the server sent. */
@@ -86,9 +95,19 @@ public final class ExileInventoryMenu extends AbstractContainerMenu {
     /** Pack slots open now (the rest of the four rows show blocked). */
     public int packSize() { return packSize.get(); }
 
+    /** Your own grid's ring: the top-left {@code ring x ring} cells are yours, the rest show blocked. */
+    public int handRing() { return handRing.get(); }
+
+    /** The server's counts: the worn pack's slots and your own grid's ring from Construction's perks. */
+    private void measure() {
+        if (!(player instanceof ServerPlayer sp)) return;
+        packSize.set(PackRows.size(sp));
+        handRing.set(CraftGrid.handRing(ExileSkills.granted(sp, HAND_GRANT)));
+    }
+
     @Override
     public void broadcastChanges() {
-        if (!player.level().isClientSide) packSize.set(PackRows.size(player));
+        measure();
         super.broadcastChanges();
     }
 
@@ -171,6 +190,33 @@ public final class ExileInventoryMenu extends AbstractContainerMenu {
             moved |= moveItemStackTo(stack, ranges[i], ranges[i + 1], reverse);
         }
         return moved;
+    }
+
+    /** A cell of your own grid: usable inside its ring. */
+    private final class HandCell extends Slot {
+        private final int ring;
+
+        HandCell(int r, int c) {
+            super(craft, r * CRAFT_SIZE + c, CRAFT_X + c * SLOT, CRAFT_Y + r * SLOT);
+            this.ring = CraftGrid.ringOf(r, c);
+        }
+
+        @Override
+        public boolean isActive() { return ring <= handRing.get(); }
+
+        @Override
+        public boolean mayPlace(ItemStack stack) { return isActive(); }
+    }
+
+    /** One of your own main slots: shown always, usable once its row is open (Tailoring's pockets). */
+    private static final class OwnSlot extends Slot {
+        OwnSlot(Inventory inv, int i) { super(inv, i, LEFT + (i % 9) * SLOT, ownY(i)); }
+
+        @Override
+        public boolean isActive() { return !InventoryLock.isLocked(((Inventory) container).player, getContainerSlot()); }
+
+        @Override
+        public boolean mayPlace(ItemStack stack) { return isActive() && super.mayPlace(stack); }
     }
 
     /** Armour and the offhand: what vanilla's armour slots refuse, and a pack, which goes on the back. */

@@ -1,8 +1,8 @@
 #!/usr/bin/env python3
 """Pixel mock of the pack's inventory (inventory/client/ExileInventoryScreen.java), side by side in two states: the
-start of the game (nothing on your back: the four pack rows blocked), and the elytra worn on the back (it carries
-nothing, so the rows stay blocked).
-Both show the accessory column (the back slot, the pool of 3 with 3 more blocked) and your own grid's one cell.
+start of the game (nothing on your back, one row of your own, your own grid one cell), and later (the elytra worn on
+the back, which carries nothing, so the pack rows stay blocked; both pocket perks and both carpentry perks taken, so
+three rows of your own and a 3x3 grid). Both show the accessory column (the back slot, the pool of 3, 3 more blocked).
 
 Reads the textures kit_textures.py writes and the layout numbers of inventory/InventoryLayout.java; the vanilla item
 art (the elytra) comes from the client jar. Text is Minecraft's own font (mcfont.py).
@@ -16,7 +16,6 @@ from pathlib import Path
 from PIL import Image
 
 from kit_textures import CLIENT_JAR
-from mcfont import Font
 
 ROOT = Path(__file__).resolve().parents[2]
 ASSETS = ROOT / "mods/exile-core/src/main/resources/assets"
@@ -24,8 +23,9 @@ TEX = ASSETS / "exile_core/textures/gui/container/inventory.png"
 BLOCKED = ASSETS / "exile_core/textures/gui/sprites/inventory/blocked.png"
 
 # InventoryLayout.java
-WIDTH, HEIGHT, SLOT, LEFT = 176, 206, 18, 8
-CRAFT_X, CRAFT_Y, PACK_Y, PACK_ROWS, PACK_MAX = 98, 18, 84, 4, 36
+WIDTH, HEIGHT, SLOT, LEFT = 176, 242, 18, 8
+CRAFT_X, CRAFT_Y, CRAFT_SIZE, PACK_Y, PACK_ROWS, PACK_MAX = 80, 8, 3, 84, 4, 36
+OWN_Y = 160
 COLUMN_X, COLUMN_Y, COLUMN_INSET, CAP = -21, 8, 8, 7
 ICONS = {   # slot (x, y) -> its empty icon
     (8, 8): "minecraft/textures/item/empty_armor_slot_helmet.png",
@@ -46,7 +46,7 @@ def icon(im, img, x, y):
     im.alpha_composite(img.convert("RGBA"), (x, y))
 
 
-def screen(pack, back_item=None):
+def screen(pack, back_item=None, own=1, ring=1):
     """One state of the screen, with room on the left for the column."""
     tex = Image.open(TEX).convert("RGBA")
     blocked = Image.open(BLOCKED).convert("RGBA")
@@ -71,16 +71,20 @@ def screen(pack, back_item=None):
     for i in range(pack, PACK_MAX):
         x, y = pack_xy(i)
         icon(im, blocked, left + x - 1, y - 1)
-    for x, y in ((CRAFT_X + SLOT, CRAFT_Y), (CRAFT_X, CRAFT_Y + SLOT), (CRAFT_X + SLOT, CRAFT_Y + SLOT)):
-        icon(im, blocked, left + x - 1, y - 1)
-    Font().draw(im, "Crafting", left + 97, 6, (0x40, 0x40, 0x40, 255))
+    for r in range(CRAFT_SIZE):
+        for c in range(CRAFT_SIZE):
+            if max(r, c) + 1 > ring:
+                icon(im, blocked, left + CRAFT_X + c * SLOT - 1, CRAFT_Y + r * SLOT - 1)
+    for row in range(3 - own):   # your own rows open from the hotbar up
+        for c in range(9):
+            icon(im, blocked, left + LEFT + c * SLOT - 1, OWN_Y + row * SLOT - 1)
     return im
 
 
 def main(out):
     with zipfile.ZipFile(CLIENT_JAR) as z:
         elytra = Image.open(io.BytesIO(z.read("assets/minecraft/textures/item/elytra.png")))
-    states = [screen(0), screen(0, elytra)]
+    states = [screen(0), screen(0, elytra, own=3, ring=3)]
     w = sum(s.width for s in states) + 8 * (len(states) + 1)
     sheet = Image.new("RGBA", (w, HEIGHT + 16), (34, 30, 26, 255))
     x = 8

@@ -707,7 +707,8 @@
   "exile_core.ledger.no_notes": "Nothing written down yet. What you learn as you go is noted here.",
   "exile_core.inventory.pack_none": "Wear a backpack on your back to carry more.",
   "exile_core.inventory.pack_more": "A bigger backpack carries more.",
-  "exile_core.inventory.hand_grid": "Your own grid is one cell. Stations have bigger grids.",
+  "exile_core.inventory.hand_grid": "Your own grid grows with Construction's carpentry perks.",
   "exile_core.inventory.accessory_closed": "An accessory slot you haven't opened yet.",
-  "container.exile_core.inventory": "Inventory"
+  "container.exile_core.inventory": "Inventory",
+  "exile_core.inventory.own_rows": "Tailoring's pocket perks open more rows of your own."
 }

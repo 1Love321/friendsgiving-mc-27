@@ -11,6 +11,8 @@ import java.util.List;
  */
 public final class CraftGrid {
     public static final int MAX = 6;
+    /** Your own grid (the inventory's): ring 1 at the start, and perks open whole rings up to {@link #HAND_MAX}. */
+    public static final int HAND_START = 1, HAND_MAX = 3;
     private long cells; // bit (row * MAX + col)
     private final int ringCap;
 
@@ -117,6 +119,11 @@ public final class CraftGrid {
         List<int[]> out = new ArrayList<>();
         for (int r = 0; r < MAX; r++) for (int c = 0; c < MAX; c++) if (owns(r, c)) out.add(new int[]{r, c});
         return out;
+    }
+
+    /** Your own grid's ring with {@code granted} rings from perks (Construction's carpentry, 2026-11-29). */
+    public static int handRing(int granted) {
+        return Math.min(HAND_MAX, HAND_START + Math.max(0, granted));
     }
 
     /** The cells a fresh grid of this cap starts with: the starting 2x2 (or 1x1). */

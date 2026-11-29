@@ -2,10 +2,12 @@ package com.cybersicilian.exile_core.inventory.client;
 
 import static com.cybersicilian.exile_core.inventory.InventoryLayout.*;
 
+import com.cybersicilian.exile.rules.CraftGrid;
 import com.cybersicilian.exile_core.ExileCore;
 import com.cybersicilian.exile_core.inventory.AccessorySlots;
 import com.cybersicilian.exile_core.inventory.ExileInventoryMenu;
 import com.cybersicilian.exile_core.inventory.PackRows;
+import com.cybersicilian.exile_core.storage.InventoryLock;
 import com.cybersicilian.exile_core.ui.client.BlockedSlot;
 import java.util.List;
 import javax.annotation.Nullable;
@@ -15,10 +17,11 @@ import net.minecraft.client.gui.screens.inventory.InventoryScreen;
 import net.minecraft.network.chat.Component;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.entity.player.Inventory;
+import net.minecraft.world.entity.player.Player;
 
 /**
- * The inventory ({@link ExileInventoryMenu}): vanilla's top half, then all 54 carried slots, the worn pack's rows above
- * your own; the accessory column on the left. What you don't have yet stays in place, blocked out
+ * The inventory ({@link ExileInventoryMenu}): armour, the player and your own 3x3 grid on top, then every slot you can
+ * carry, the worn pack's rows above your own three; the accessory column on the left. What you don't have yet stays in place, blocked out
  * ({@link BlockedSlot}), and says how it opens when you point at it.
  */
 public final class ExileInventoryScreen extends AbstractContainerScreen<ExileInventoryMenu> {
@@ -26,15 +29,11 @@ public final class ExileInventoryScreen extends AbstractContainerScreen<ExileInv
             ResourceLocation.fromNamespaceAndPath(ExileCore.MODID, "textures/gui/container/inventory.png");
     /** The column's pieces in the texture, right of the panel: its top, one slot's band, its bottom. */
     private static final int COLUMN_U = 176, COLUMN_W = 32, CAP = 7, COLUMN_INSET = 8;
-    /** Your own grid's cells past the first (CraftGrid's ring 1 is one cell). */
-    private static final int[][] HAND_BLOCKED = {{CRAFT_X + SLOT, CRAFT_Y}, {CRAFT_X, CRAFT_Y + SLOT}, {CRAFT_X + SLOT, CRAFT_Y + SLOT}};
 
     public ExileInventoryScreen(ExileInventoryMenu menu, Inventory inv, Component title) {
         super(menu, inv, title);
         imageWidth = WIDTH;
         imageHeight = HEIGHT;
-        titleLabelX = 97;
-        titleLabelY = 6;
     }
 
     private int columns() {
@@ -48,9 +47,33 @@ public final class ExileInventoryScreen extends AbstractContainerScreen<ExileInv
         leftPos = (width - imageWidth - extra) / 2 + extra;   // the panel and its column, centred together
     }
 
+    /** No labels: the grid, the rows and the column say what they are. */
     @Override
-    protected void renderLabels(GuiGraphics g, int mouseX, int mouseY) {
-        g.drawString(font, title, titleLabelX, titleLabelY, 0x404040, false);
+    protected void renderLabels(GuiGraphics g, int mouseX, int mouseY) {}
+
+    /** What's blocked now, and why: each blocked place's slot position and its hover text's key. */
+    private void blocked(Place each) {
+        for (int i = menu.packSize(); i < PackRows.MAX; i++) {
+            each.at(packX(i), packY(i), menu.packSize() == 0 ? "exile_core.inventory.pack_none" : "exile_core.inventory.pack_more");
+        }
+        for (int r = 0; r < CRAFT_SIZE; r++) {
+            for (int c = 0; c < CRAFT_SIZE; c++) {
+                if (CraftGrid.ringOf(r, c) > menu.handRing()) each.at(CRAFT_X + c * SLOT, CRAFT_Y + r * SLOT, "exile_core.inventory.hand_grid");
+            }
+        }
+        Player player = minecraft.player;
+        for (int i = 9; i < 36; i++) {
+            if (InventoryLock.isLocked(player, i)) each.at(LEFT + (i % 9) * SLOT, ownY(i), "exile_core.inventory.own_rows");
+        }
+        List<AccessorySlots.Place> column = menu.column();
+        for (int n = 0; n < column.size(); n++) {
+            if (!column.get(n).open()) each.at(columnX(n), columnY(n), "exile_core.inventory.accessory_closed");
+        }
+    }
+
+    @FunctionalInterface
+    private interface Place {
+        void at(int x, int y, String why);
     }
 
     @Override
@@ -66,11 +89,7 @@ public final class ExileInventoryScreen extends AbstractContainerScreen<ExileInv
         g.blit(TEXTURE, x, y, 0, 0, imageWidth, imageHeight);
         InventoryScreen.renderEntityInInventoryFollowsMouse(g, x + 26, y + 8, x + 75, y + 78, 30, 0.0625F, mouseX, mouseY,
                 minecraft.player);
-        for (int i = menu.packSize(); i < PackRows.MAX; i++) BlockedSlot.draw(g, x + packX(i), y + packY(i));
-        for (int[] cell : HAND_BLOCKED) BlockedSlot.draw(g, x + cell[0], y + cell[1]);
-        for (int n = 0; n < column.size(); n++) {
-            if (!column.get(n).open()) BlockedSlot.draw(g, x + columnX(n), y + columnY(n));
-        }
+        blocked((bx, by, why) -> BlockedSlot.draw(g, x + bx, y + by));
     }
 
     @Override
@@ -84,21 +103,11 @@ public final class ExileInventoryScreen extends AbstractContainerScreen<ExileInv
     /** What opens the blocked slot under the point, or null. */
     @Nullable
     private Component blockedAt(double px, double py) {
-        for (int i = menu.packSize(); i < PackRows.MAX; i++) {
-            if (BlockedSlot.over(packX(i), packY(i), px, py)) {
-                return Component.translatable(menu.packSize() == 0 ? "exile_core.inventory.pack_none" : "exile_core.inventory.pack_more");
-            }
-        }
-        for (int[] cell : HAND_BLOCKED) {
-            if (BlockedSlot.over(cell[0], cell[1], px, py)) return Component.translatable("exile_core.inventory.hand_grid");
-        }
-        List<AccessorySlots.Place> column = menu.column();
-        for (int n = 0; n < column.size(); n++) {
-            if (!column.get(n).open() && BlockedSlot.over(columnX(n), columnY(n), px, py)) {
-                return Component.translatable("exile_core.inventory.accessory_closed");
-            }
-        }
-        return null;
+        String[] found = new String[1];
+        blocked((bx, by, why) -> {
+            if (found[0] == null && BlockedSlot.over(bx, by, px, py)) found[0] = why;
+        });
+        return found[0] == null ? null : Component.translatable(found[0]);
     }
 
     @Override
