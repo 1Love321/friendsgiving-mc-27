@@ -4,6 +4,11 @@
   "package": "com.cybersicilian.exile_core.mixin",
   "compatibilityLevel": "JAVA_21",
   "mixins": [
+    "stack.ItemStackCountMixin",
+    "stack.StackComponentCodecMixin",
+    "stack.ContainerStackMixin",
+    "stack.ItemEntityStackMixin",
+    "stack.ItemHandlerStackMixin",
     "StaminaSprintMixin",
     "elytra.LivingEntityBackFlightMixin",
     "elytra.PlayerBackFlightMixin",
