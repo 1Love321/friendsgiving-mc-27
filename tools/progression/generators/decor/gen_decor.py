@@ -444,7 +444,7 @@ m = "framedblocks"
 row(m, "framedblocks:*", 0, "Framed cube from planks and sticks, shaped at the carpentry bench, Construction 1", "keep",
     "exile:carpentry_bench", "construction", name="Framed blocks", kind="block",
     notes="The one way to make a block take another block's look (design call: FramedBlocks over Copycats+ shapes)")
-for p, a, why in [("framedblocks:framed_iron_*", 1, "iron (Act 1)"),
+for p, a, why in [("framedblocks:framed_iron_*", 1, "iron (Act 1)"), ("framedblocks:*rail*", 1, "rails (iron, Act 1)"),
                   ("framedblocks:framed_gold_*", 2, "gold (Act 2)"), ("framedblocks:framed_waterloggable_gold_*", 2, "gold (Act 2)"),
                   ("framedblocks:framed_obsidian_*", 4, "obsidian (Act 4)"), ("framedblocks:framed_waterloggable_obsidian_*", 4, "obsidian (Act 4)"),
                   ("framedblocks:framed_soul_*", 4, "soul soil (Act 4)"), ("framedblocks:framed_redstone_*", 1, "redstone (Act 1)"),
@@ -454,8 +454,6 @@ for p, a, why in [("framedblocks:framed_iron_*", 1, "iron (Act 1)"),
                   ("framedblocks:framed_lightning_rod", 0, "copper (Act 0)"), ("framedblocks:framed_target", 1, "redstone (Act 1)"),
                   ("framedblocks:framed_bouncy_cube", 0, "slime (Act 0)"), ("framedblocks:framed_one_way_window", 0, "tinted glass")]:
     row(m, p, a, f"Needs {why}", "gate", "exile:carpentry_bench", "construction", mechanism="none", kind="block")
-row(m, "framedblocks:*rail*", "-", "Cut", "cut", name="Framed rails and rail slopes", kind="block",
-    replaced_by="create:track (Create trains, Act 5)", notes="Need vanilla rails. Design call rails (Ian, 29 Nov 2026): minecarts and rails are cut; Create trains are the rail logistics")
 row(m, "framedblocks:framed_chest", 0, "Framed cubes; a chest with a look", "keep", "exile:carpentry_bench",
     "construction", kind="block", notes="Follows the storage family's chest ruling (same job as a chest)")
 row(m, "framedblocks:framed_secret_storage", 0, "Framed cubes; a hidden chest", "keep", "exile:carpentry_bench",

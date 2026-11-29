@@ -192,7 +192,7 @@ chiselsandbits,chiselsandbits:bit_bag*,,item,1,Wool and a bit; holds bits only,e
 chiselsandbits,chiselsandbits:chiseled_printer,,block,2,Chisel station: copies chiseled designs from bits you supply,exile:workbench,construction,10,keep,none,,
 framedblocks,framedblocks:*,Framed blocks,block,0,"Framed cube from planks and sticks, shaped at the carpentry bench, Construction 1",exile:carpentry_bench,construction,1,keep,none,,The one way to make a block take another block's look (design call: FramedBlocks over Copycats+ shapes)
 framedblocks,framedblocks:framed_iron_*,,block,1,Needs iron (Act 1),exile:carpentry_bench,construction,5,gate,none,,
-framedblocks,framedblocks:*rail*,Framed rails and rail slopes,block,-,Cut,,,,cut,datapack,"create:track (Create trains, Act 5)","Need vanilla rails. Design call rails (Ian, 29 Nov 2026): minecarts and rails are cut; Create trains are the rail logistics"
+framedblocks,framedblocks:*rail*,,block,1,"Needs rails (iron, Act 1)",exile:carpentry_bench,construction,5,gate,none,,
 framedblocks,framedblocks:framed_gold_*,,block,2,Needs gold (Act 2),exile:carpentry_bench,construction,10,gate,none,,
 framedblocks,framedblocks:framed_waterloggable_gold_*,,block,2,Needs gold (Act 2),exile:carpentry_bench,construction,10,gate,none,,
 framedblocks,framedblocks:framed_obsidian_*,,block,4,Needs obsidian (Act 4),exile:carpentry_bench,construction,22,gate,none,,

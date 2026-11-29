@@ -134,7 +134,7 @@
     {
       "id": "mowziesmobs:captured_grottol",
       "act": 1,
-      "change": "hide"
+      "change": "keep"
     },
     {
       "id": "mowziesmobs:clawed_log",

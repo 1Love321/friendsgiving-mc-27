@@ -327,12 +327,7 @@ have been loaded in a game yet.
 3. **Rails and minecarts.**
    - Options: keep at Act 1 as the track Create's cart contraptions run on; or cut them for one vehicle family (Exile
      carts, then Create trains at Act 5).
-   - **Decided (Ian, 29 Nov 2026): cut.** Create trains are the only rail logistics ("we can obviously have more
-     sophisticated creations down the road"). Off: vanilla rails, minecarts and cart variants; Create's cart assembler,
-     controller rail, minecart coupling and cart contraptions; Botania's spectral rail, pool minecart and mana pump;
-     Steam 'n' Rails' jukebox cart; Ender Zoology's charge carts; FramedBlocks' rail frames; Quark, Farmer's Delight
-     and Supplementaries cart recipes. Placed rails break into a nugget and mineshaft chests give nuggets where they
-     gave rails; mineshaft chest carts still generate as loot containers, and a found cart melts in the smeltery.
+   - **Decided (Ian, 29 Nov 2026): keep.** A cut was made and undone the same day ("We like minecarts").
 4. **Ender chest.**
    - Options: Act 8 with a shulker shell; or cut it, since dimensional storage is Act 9.
    - Applied: Act 8.

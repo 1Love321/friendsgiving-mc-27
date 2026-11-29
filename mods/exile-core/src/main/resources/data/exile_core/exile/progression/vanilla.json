@@ -172,8 +172,11 @@
     },
     {
       "id": "minecraft:activator_rail",
-      "act": -1,
-      "change": "cut"
+      "act": 1,
+      "change": "keep",
+      "skill": "engineering",
+      "level": 5,
+      "station": "exile:engineering_bench"
     },
     {
       "id": "minecraft:air",
@@ -1808,8 +1811,11 @@
     },
     {
       "id": "minecraft:chest_minecart",
-      "act": -1,
-      "change": "cut"
+      "act": 1,
+      "change": "keep",
+      "skill": "engineering",
+      "level": 5,
+      "station": "exile:engineering_bench"
     },
     {
       "id": "minecraft:chicken",
@@ -3172,8 +3178,11 @@
     },
     {
       "id": "minecraft:detector_rail",
-      "act": -1,
-      "change": "cut"
+      "act": 1,
+      "change": "keep",
+      "skill": "engineering",
+      "level": 5,
+      "station": "exile:engineering_bench"
     },
     {
       "id": "minecraft:diamond",
@@ -3762,8 +3771,8 @@
     },
     {
       "id": "minecraft:furnace_minecart",
-      "act": -1,
-      "change": "cut"
+      "act": 1,
+      "change": "hide"
     },
     {
       "id": "minecraft:ghast_spawn_egg",
@@ -4362,8 +4371,11 @@
     },
     {
       "id": "minecraft:hopper_minecart",
-      "act": -1,
-      "change": "cut"
+      "act": 1,
+      "change": "hook",
+      "skill": "engineering",
+      "level": 5,
+      "station": "exile:engineering_bench"
     },
     {
       "id": "minecraft:horn_coral",
@@ -5600,8 +5612,11 @@
     },
     {
       "id": "minecraft:minecart",
-      "act": -1,
-      "change": "cut"
+      "act": 1,
+      "change": "keep",
+      "skill": "engineering",
+      "level": 5,
+      "station": "exile:engineering_bench"
     },
     {
       "id": "minecraft:miner_pottery_shard",
@@ -7252,8 +7267,11 @@
     },
     {
       "id": "minecraft:powered_rail",
-      "act": -1,
-      "change": "cut"
+      "act": 2,
+      "change": "keep",
+      "skill": "engineering",
+      "level": 10,
+      "station": "exile:engineering_bench"
     },
     {
       "id": "minecraft:prismarine",
@@ -7607,8 +7625,11 @@
     },
     {
       "id": "minecraft:rail",
-      "act": -1,
-      "change": "cut"
+      "act": 1,
+      "change": "keep",
+      "skill": "engineering",
+      "level": 5,
+      "station": "exile:engineering_bench"
     },
     {
       "id": "minecraft:ravager_spawn_egg",
@@ -9099,8 +9120,11 @@
     },
     {
       "id": "minecraft:tnt_minecart",
-      "act": -1,
-      "change": "cut"
+      "act": 1,
+      "change": "keep",
+      "skill": "engineering",
+      "level": 5,
+      "station": "exile:engineering_bench"
     },
     {
       "id": "minecraft:torch",
