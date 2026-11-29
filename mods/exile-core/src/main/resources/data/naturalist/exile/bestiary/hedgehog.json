@@ -1,0 +1,11 @@
+{
+  "entity": "naturalist:hedgehog",
+  "kind": "creature",
+  "act": 0,
+  "habitat": [
+    "minecraft:forest",
+    "minecraft:plains",
+    "minecraft:meadow"
+  ],
+  "drops": "naturalist:entities/hedgehog"
+}

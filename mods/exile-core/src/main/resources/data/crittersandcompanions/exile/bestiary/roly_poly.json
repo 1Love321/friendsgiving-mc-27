@@ -1,0 +1,9 @@
+{
+  "entity": "crittersandcompanions:roly_poly",
+  "kind": "creature",
+  "act": 0,
+  "habitat": [
+    "#minecraft:is_forest"
+  ],
+  "drops": "crittersandcompanions:entities/roly_poly"
+}

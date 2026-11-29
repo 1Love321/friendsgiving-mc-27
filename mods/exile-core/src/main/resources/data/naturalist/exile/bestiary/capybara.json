@@ -1,0 +1,11 @@
+{
+  "entity": "naturalist:capybara",
+  "kind": "creature",
+  "act": 1,
+  "habitat": [
+    "minecraft:jungle",
+    "minecraft:swamp",
+    "minecraft:mangrove_swamp"
+  ],
+  "drops": "naturalist:entities/capybara"
+}

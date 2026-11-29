@@ -1,0 +1,11 @@
+{
+  "entity": "naturalist:firefly",
+  "kind": "creature",
+  "act": 0,
+  "habitat": [
+    "#minecraft:is_forest",
+    "minecraft:plains",
+    "minecraft:swamp"
+  ],
+  "drops": "naturalist:entities/firefly"
+}

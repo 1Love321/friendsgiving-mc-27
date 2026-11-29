@@ -1,0 +1,11 @@
+{
+  "entity": "naturalist:tiger",
+  "kind": "monster",
+  "act": 1,
+  "habitat": [
+    "#minecraft:is_jungle",
+    "minecraft:dark_forest",
+    "minecraft:snowy_slopes"
+  ],
+  "drops": "naturalist:entities/tiger"
+}

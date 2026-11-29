@@ -1,0 +1,10 @@
+{
+  "entity": "naturalist:deer",
+  "kind": "creature",
+  "act": 0,
+  "habitat": [
+    "#minecraft:is_forest",
+    "minecraft:cherry_grove"
+  ],
+  "drops": "naturalist:entities/deer"
+}

@@ -28,6 +28,7 @@ with everything except Immersive Portals, and run 9 showed Immersive Portals boo
 | 11 | `exile_compat` also patches entity tracking; `BOOT_HOLD=90` | **Done**, world ticked about 70 s, then the JVM died: SIGSEGV in spark's async-profiler (`ThreadFilter::accept`, conflict 7) |
 | 12 | as 11, spark on its Java profiler engine (`config/spark/config.json`), `BOOT_HOLD=180` | **Done**, ticked 9+ minutes cleanly. The hold's `stop` never reached the console (#149), so I stopped the server with SIGTERM; it saved and exited |
 | 13 | `exile_compat` also patches Sable's stand-up check (conflict 1c); booted straight from `pack-run/server` (no reinstall), held 75 s | **Done**, ticked 75 s; `Cancelled mixin ...TrackedEntityMixin` as before, error count as run 12. `echo stop > console.fifo` from a fresh writer stopped it cleanly. The patch is client-side, so this only shows the refactored canceller still works; the client boot is still to run (#179) |
+| 14 | fauna wave (Naturalist 2.0.7, Critters and Companions 2.7.0, Hybrid Birds 1.3.4, HAPI, YACL) on run 13's server with the nine CurseForge jars `main`'s manifest no longer installs put back; fresh world; the fauna data pack as a Moonlight global pack; 69 species summoned at spawn and ticked 120 s | **Done** (6.2 s). All 69 summoned, 64 alive after 2 min (catfish and piranha on land, deer and snail eaten by their neighbours), no entity or tick errors. The four Naturalist blacklist tags resolve. Without those nine jars, `main`'s manifest fails at data pack load (#308) |
 
 ## Fixes made
 

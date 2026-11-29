@@ -1,0 +1,9 @@
+{
+  "entity": "naturalist:ray",
+  "kind": "creature",
+  "act": 0,
+  "habitat": [
+    "#minecraft:is_ocean"
+  ],
+  "drops": "naturalist:entities/ray"
+}

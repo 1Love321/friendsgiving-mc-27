@@ -1,0 +1,10 @@
+{
+  "entity": "naturalist:hippo",
+  "kind": "monster",
+  "act": 1,
+  "habitat": [
+    "#minecraft:is_savanna",
+    "#minecraft:is_jungle"
+  ],
+  "drops": "naturalist:entities/hippo"
+}

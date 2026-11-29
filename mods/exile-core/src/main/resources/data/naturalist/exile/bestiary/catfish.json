@@ -1,0 +1,10 @@
+{
+  "entity": "naturalist:catfish",
+  "kind": "creature",
+  "act": 1,
+  "habitat": [
+    "minecraft:swamp",
+    "minecraft:mangrove_swamp"
+  ],
+  "drops": "naturalist:entities/catfish"
+}

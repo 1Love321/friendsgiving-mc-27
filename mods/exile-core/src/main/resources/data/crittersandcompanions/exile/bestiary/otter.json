@@ -1,0 +1,9 @@
+{
+  "entity": "crittersandcompanions:otter",
+  "kind": "creature",
+  "act": 0,
+  "habitat": [
+    "#minecraft:is_river"
+  ],
+  "drops": "crittersandcompanions:entities/otter"
+}

@@ -1,0 +1,10 @@
+{
+  "entity": "naturalist:ant",
+  "kind": "creature",
+  "act": 1,
+  "habitat": [
+    "#minecraft:is_jungle",
+    "#minecraft:is_savanna"
+  ],
+  "drops": "naturalist:entities/ant"
+}

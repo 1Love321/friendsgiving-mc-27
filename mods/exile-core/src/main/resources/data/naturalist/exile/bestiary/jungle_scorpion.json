@@ -1,0 +1,9 @@
+{
+  "entity": "naturalist:jungle_scorpion",
+  "kind": "monster",
+  "act": 1,
+  "habitat": [
+    "#minecraft:is_jungle"
+  ],
+  "drops": "naturalist:entities/jungle_scorpion"
+}

@@ -1,0 +1,9 @@
+{
+  "entity": "naturalist:jellyfish",
+  "kind": "monster",
+  "act": 0,
+  "habitat": [
+    "#minecraft:is_ocean"
+  ],
+  "drops": "naturalist:entities/jellyfish"
+}

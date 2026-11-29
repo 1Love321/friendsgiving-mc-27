@@ -1,0 +1,13 @@
+{
+  "entity": "naturalist:snail",
+  "kind": "creature",
+  "act": 0,
+  "habitat": [
+    "#minecraft:is_forest",
+    "minecraft:plains",
+    "minecraft:swamp",
+    "#minecraft:is_river",
+    "minecraft:lush_caves"
+  ],
+  "drops": "naturalist:entities/snail"
+}

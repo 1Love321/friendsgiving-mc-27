@@ -1,0 +1,10 @@
+{
+  "entity": "crittersandcompanions:shima_enaga",
+  "kind": "creature",
+  "act": 0,
+  "habitat": [
+    "minecraft:snowy_plains",
+    "#minecraft:is_taiga"
+  ],
+  "drops": "crittersandcompanions:entities/shima_enaga"
+}

@@ -1,0 +1,11 @@
+{
+  "entity": "naturalist:mole",
+  "kind": "creature",
+  "act": 0,
+  "habitat": [
+    "#minecraft:is_forest",
+    "minecraft:plains",
+    "minecraft:meadow"
+  ],
+  "drops": "naturalist:entities/mole"
+}

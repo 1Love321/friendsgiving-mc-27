@@ -1,0 +1,9 @@
+{
+  "entity": "crittersandcompanions:stick_bug",
+  "kind": "creature",
+  "act": 0,
+  "habitat": [
+    "#minecraft:is_forest"
+  ],
+  "drops": "crittersandcompanions:entities/stick_bug"
+}

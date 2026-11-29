@@ -1,0 +1,11 @@
+{
+  "entity": "hybrid_birds:puffin",
+  "kind": "creature",
+  "act": 0,
+  "habitat": [
+    "minecraft:snowy_beach",
+    "minecraft:stony_shore",
+    "minecraft:cold_ocean"
+  ],
+  "drops": "hybrid_birds:entities/puffin"
+}

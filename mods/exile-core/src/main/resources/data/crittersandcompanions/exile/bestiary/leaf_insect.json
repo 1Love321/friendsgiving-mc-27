@@ -1,0 +1,9 @@
+{
+  "entity": "crittersandcompanions:leaf_insect",
+  "kind": "creature",
+  "act": 0,
+  "habitat": [
+    "#minecraft:is_forest"
+  ],
+  "drops": "crittersandcompanions:entities/leaf_insect"
+}

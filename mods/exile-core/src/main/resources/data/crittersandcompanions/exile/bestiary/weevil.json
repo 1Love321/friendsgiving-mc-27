@@ -1,0 +1,9 @@
+{
+  "entity": "crittersandcompanions:weevil",
+  "kind": "creature",
+  "act": 0,
+  "habitat": [
+    "#minecraft:is_forest"
+  ],
+  "drops": "crittersandcompanions:entities/weevil"
+}

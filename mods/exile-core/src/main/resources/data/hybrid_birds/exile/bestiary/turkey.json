@@ -1,0 +1,11 @@
+{
+  "entity": "hybrid_birds:turkey",
+  "kind": "creature",
+  "act": 0,
+  "habitat": [
+    "#minecraft:is_forest",
+    "#minecraft:is_taiga",
+    "minecraft:plains"
+  ],
+  "drops": "hybrid_birds:entities/turkey"
+}

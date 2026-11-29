@@ -1,0 +1,9 @@
+{
+  "entity": "crittersandcompanions:sea_bunny",
+  "kind": "creature",
+  "act": 0,
+  "habitat": [
+    "#minecraft:is_ocean"
+  ],
+  "drops": "crittersandcompanions:entities/sea_bunny"
+}

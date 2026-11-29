@@ -1,0 +1,10 @@
+{
+  "entity": "hybrid_birds:pelican",
+  "kind": "creature",
+  "act": 0,
+  "habitat": [
+    "minecraft:beach",
+    "minecraft:warm_ocean"
+  ],
+  "drops": "hybrid_birds:entities/pelican"
+}

@@ -1,0 +1,10 @@
+{
+  "entity": "naturalist:piranha",
+  "kind": "monster",
+  "act": 1,
+  "habitat": [
+    "#minecraft:is_jungle",
+    "minecraft:lush_caves"
+  ],
+  "drops": "naturalist:entities/piranha"
+}

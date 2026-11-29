@@ -1,0 +1,10 @@
+{
+  "entity": "naturalist:desert_scorpion",
+  "kind": "monster",
+  "act": 1,
+  "habitat": [
+    "minecraft:desert",
+    "#minecraft:is_badlands"
+  ],
+  "drops": "naturalist:entities/desert_scorpion"
+}

@@ -1,0 +1,9 @@
+{
+  "entity": "crittersandcompanions:stag_beetle",
+  "kind": "creature",
+  "act": 0,
+  "habitat": [
+    "#minecraft:is_forest"
+  ],
+  "drops": "crittersandcompanions:entities/stag_beetle"
+}

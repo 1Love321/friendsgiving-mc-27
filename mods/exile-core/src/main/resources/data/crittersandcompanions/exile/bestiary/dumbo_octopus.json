@@ -1,0 +1,9 @@
+{
+  "entity": "crittersandcompanions:dumbo_octopus",
+  "kind": "creature",
+  "act": 1,
+  "habitat": [
+    "minecraft:deep_ocean"
+  ],
+  "drops": "crittersandcompanions:entities/dumbo_octopus"
+}

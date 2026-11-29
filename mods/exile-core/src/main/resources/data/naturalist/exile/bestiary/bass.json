@@ -1,0 +1,10 @@
+{
+  "entity": "naturalist:bass",
+  "kind": "creature",
+  "act": 0,
+  "habitat": [
+    "minecraft:swamp",
+    "#minecraft:is_river"
+  ],
+  "drops": "naturalist:entities/bass"
+}

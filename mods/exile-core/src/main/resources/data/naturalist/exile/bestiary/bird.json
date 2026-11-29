@@ -1,0 +1,12 @@
+{
+  "entity": "naturalist:bird",
+  "kind": "creature",
+  "act": 0,
+  "habitat": [
+    "#minecraft:is_forest",
+    "minecraft:plains",
+    "#minecraft:is_taiga",
+    "#minecraft:is_savanna"
+  ],
+  "drops": "naturalist:entities/bird"
+}

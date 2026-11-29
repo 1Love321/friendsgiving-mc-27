@@ -1,0 +1,10 @@
+{
+  "entity": "naturalist:great_white_shark",
+  "kind": "monster",
+  "act": 1,
+  "habitat": [
+    "minecraft:warm_ocean",
+    "minecraft:lukewarm_ocean"
+  ],
+  "drops": "naturalist:entities/great_white_shark"
+}

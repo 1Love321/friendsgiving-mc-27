@@ -1,0 +1,9 @@
+{
+  "entity": "naturalist:giant_isopod",
+  "kind": "creature",
+  "act": 1,
+  "habitat": [
+    "#minecraft:is_ocean"
+  ],
+  "drops": "naturalist:entities/giant_isopod"
+}

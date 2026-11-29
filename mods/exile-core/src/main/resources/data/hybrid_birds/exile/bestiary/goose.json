@@ -1,0 +1,10 @@
+{
+  "entity": "hybrid_birds:goose",
+  "kind": "creature",
+  "act": 0,
+  "habitat": [
+    "minecraft:river",
+    "minecraft:taiga"
+  ],
+  "drops": "hybrid_birds:entities/goose"
+}

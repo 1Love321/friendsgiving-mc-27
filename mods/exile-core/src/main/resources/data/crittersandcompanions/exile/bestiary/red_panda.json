@@ -1,0 +1,10 @@
+{
+  "entity": "crittersandcompanions:red_panda",
+  "kind": "creature",
+  "act": 1,
+  "habitat": [
+    "minecraft:bamboo_jungle",
+    "#minecraft:is_jungle"
+  ],
+  "drops": "crittersandcompanions:entities/red_panda"
+}

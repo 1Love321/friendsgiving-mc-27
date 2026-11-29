@@ -1,0 +1,13 @@
+{
+  "entity": "naturalist:snake",
+  "kind": "monster",
+  "act": 0,
+  "habitat": [
+    "#minecraft:is_forest",
+    "minecraft:plains",
+    "minecraft:swamp",
+    "minecraft:desert",
+    "#minecraft:is_jungle"
+  ],
+  "drops": "naturalist:entities/snake"
+}

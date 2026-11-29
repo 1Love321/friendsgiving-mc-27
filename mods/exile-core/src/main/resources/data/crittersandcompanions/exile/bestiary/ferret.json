@@ -1,0 +1,10 @@
+{
+  "entity": "crittersandcompanions:ferret",
+  "kind": "creature",
+  "act": 0,
+  "habitat": [
+    "minecraft:plains",
+    "#minecraft:is_forest"
+  ],
+  "drops": "crittersandcompanions:entities/ferret"
+}

@@ -1,0 +1,13 @@
+{
+  "entity": "naturalist:lizard",
+  "kind": "creature",
+  "act": 0,
+  "habitat": [
+    "minecraft:swamp",
+    "minecraft:desert",
+    "#minecraft:is_jungle",
+    "#minecraft:is_forest",
+    "#minecraft:is_savanna"
+  ],
+  "drops": "naturalist:entities/lizard"
+}

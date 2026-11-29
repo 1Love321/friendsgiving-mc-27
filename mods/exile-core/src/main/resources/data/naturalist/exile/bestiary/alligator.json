@@ -1,0 +1,11 @@
+{
+  "entity": "naturalist:alligator",
+  "kind": "monster",
+  "act": 1,
+  "habitat": [
+    "minecraft:swamp",
+    "minecraft:mangrove_swamp",
+    "minecraft:river"
+  ],
+  "drops": "naturalist:entities/alligator"
+}

@@ -55,6 +55,8 @@ Prior work and decisions also sit in Ian's Engineering Journal (Composite), jour
 
 ## Current state
 
+Fauna wave 1 (2026-11-29, branch `claude/passive-mobs`, #339): Naturalist, Critters and Companions and Hybrid Birds (plus HAPI and YACL) are pinned in `pack/mods/`, as the ledger family `fauna` (178 rows; `docs/progression/families/fauna.md`). Duplicate animals are switched off by data: Hybrid Birds owns duck and turkey, C&C the dragonfly, Naturalist the snail, Quark the crab. There are 38 food rows, 69 bestiary pages, and new hoofed animals in the rawhide and herd tags. A server on run 13's jar set reached Done, and all 69 species summon and tick without errors (BOOT-TEST run 14). Nothing has been checked in a client.
+
 Oritech fork (#8, 2026-11-29 05:57, claude-code): #8 Oritech fork, first pass (24f62b77, 72244945 on main via this branch; mods/oritech/FORK.md lists the changes).
 
 Exile Core world systems (#16, 2026-11-29): Detail: [docs/handoff/pack-state.md](docs/handoff/pack-state.md).
@@ -100,6 +102,7 @@ Exile Frontier (2026-11-29; detail in [docs/handoff/frontier.md](docs/handoff/fr
 
 ## Triage
 
+- Agents: #339 medium — fauna wave 1: client play check, Core load check of the food rows and bestiary pages, lore lines, design rows; Ian picks the second wave (Meadow, Spawn, Environmental).
 - Agents: #228 medium — compile and playtest roped stockpiles (posts, rope cost, piles of 8, live height, slate/floor, the view, old stakes converting); done when it passes or each gap has an issue.
 - Agents: #226 medium — ghost icons for third-party filtered slots (Tinkers' stations; Oritech after #8) through `GhostIcons.register`.
 
@@ -151,6 +154,7 @@ the pack ships as a packwiz export (`cd pack && packwiz modrinth export`). Serve
 
 - [#228](https://github.com/cybersicilian/friendsgiving-mc-27/issues/228): roped stockpiles. Compile, playtest, the listed gaps and the art requests.
 - [#226](https://github.com/cybersicilian/friendsgiving-mc-27/issues/226): ghost icons for third-party slots.
+- [#339](https://github.com/cybersicilian/friendsgiving-mc-27/issues/339): fauna wave 1 follow-ups (play check, bestiary lines, design rows, gear calls, second wave).
 
 - #51: the Ledger. First slice landed (Self, Feats, Settle/Make/Fight with perk constellations, Meals and home, Body); Housing, Library, Bestiary and the in-hand first-person form remain.
 - #217: purse and Resonance on the Ledger. #218: Ledger and nearby-storage sprites (art). #219: nearby storage playtest and reach growth.

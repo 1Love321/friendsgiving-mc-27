@@ -1,0 +1,11 @@
+{
+  "entity": "naturalist:tortoise",
+  "kind": "creature",
+  "act": 1,
+  "habitat": [
+    "minecraft:swamp",
+    "minecraft:desert",
+    "#minecraft:is_jungle"
+  ],
+  "drops": "naturalist:entities/tortoise"
+}

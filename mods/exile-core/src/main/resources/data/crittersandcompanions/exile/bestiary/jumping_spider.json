@@ -1,0 +1,10 @@
+{
+  "entity": "crittersandcompanions:jumping_spider",
+  "kind": "creature",
+  "act": 1,
+  "habitat": [
+    "minecraft:lush_caves",
+    "#minecraft:is_jungle"
+  ],
+  "drops": "crittersandcompanions:entities/jumping_spider"
+}

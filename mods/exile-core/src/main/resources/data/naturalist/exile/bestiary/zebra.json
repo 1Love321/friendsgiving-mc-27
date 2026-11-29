@@ -1,0 +1,9 @@
+{
+  "entity": "naturalist:zebra",
+  "kind": "creature",
+  "act": 1,
+  "habitat": [
+    "#minecraft:is_savanna"
+  ],
+  "drops": "naturalist:entities/zebra"
+}

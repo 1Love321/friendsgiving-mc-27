@@ -1,0 +1,11 @@
+{
+  "entity": "hybrid_birds:rooster",
+  "kind": "creature",
+  "act": 0,
+  "habitat": [
+    "minecraft:plains",
+    "minecraft:forest",
+    "minecraft:birch_forest"
+  ],
+  "drops": "hybrid_birds:entities/rooster"
+}

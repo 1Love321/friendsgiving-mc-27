@@ -1,0 +1,10 @@
+{
+  "entity": "crittersandcompanions:ladybug",
+  "kind": "creature",
+  "act": 0,
+  "habitat": [
+    "#minecraft:is_forest",
+    "minecraft:plains"
+  ],
+  "drops": "crittersandcompanions:entities/ladybug"
+}

@@ -1,0 +1,9 @@
+{
+  "entity": "naturalist:anglerfish",
+  "kind": "creature",
+  "act": 1,
+  "habitat": [
+    "#minecraft:is_ocean"
+  ],
+  "drops": "naturalist:entities/anglerfish"
+}

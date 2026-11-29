@@ -1,0 +1,10 @@
+{
+  "entity": "hybrid_birds:duck",
+  "kind": "creature",
+  "act": 0,
+  "habitat": [
+    "minecraft:river",
+    "minecraft:swamp"
+  ],
+  "drops": "hybrid_birds:entities/duck"
+}

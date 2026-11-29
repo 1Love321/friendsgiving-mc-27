@@ -1,0 +1,10 @@
+{
+  "entity": "crittersandcompanions:dragonfly",
+  "kind": "creature",
+  "act": 0,
+  "habitat": [
+    "#minecraft:is_river",
+    "minecraft:swamp"
+  ],
+  "drops": "crittersandcompanions:entities/dragonfly"
+}

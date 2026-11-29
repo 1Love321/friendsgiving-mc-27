@@ -1,0 +1,10 @@
+{
+  "entity": "hybrid_birds:seagull",
+  "kind": "creature",
+  "act": 0,
+  "habitat": [
+    "minecraft:beach",
+    "minecraft:ocean"
+  ],
+  "drops": "hybrid_birds:entities/seagull"
+}

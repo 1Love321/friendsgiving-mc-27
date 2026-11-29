@@ -1,0 +1,10 @@
+{
+  "entity": "naturalist:bear",
+  "kind": "monster",
+  "act": 0,
+  "habitat": [
+    "#minecraft:is_forest",
+    "#minecraft:is_taiga"
+  ],
+  "drops": "naturalist:entities/bear"
+}

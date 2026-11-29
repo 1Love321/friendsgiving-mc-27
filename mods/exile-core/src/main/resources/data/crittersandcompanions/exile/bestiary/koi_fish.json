@@ -1,0 +1,9 @@
+{
+  "entity": "crittersandcompanions:koi_fish",
+  "kind": "creature",
+  "act": 0,
+  "habitat": [
+    "#minecraft:is_river"
+  ],
+  "drops": "crittersandcompanions:entities/koi_fish"
+}
