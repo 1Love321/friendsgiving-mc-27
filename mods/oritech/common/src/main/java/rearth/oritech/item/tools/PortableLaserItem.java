@@ -1,5 +1,6 @@
 package rearth.oritech.item.tools;
 
+import rearth.oritech.util.Cues;
 import net.minecraft.ChatFormatting;
 import net.minecraft.client.gui.screens.Screen;
 import net.minecraft.client.renderer.BlockEntityWithoutLevelRenderer;
@@ -114,13 +115,13 @@ public class PortableLaserItem extends Item implements OritechEnergyItem, GeoIte
             var lastMode = isMiningEnabled(stack);
             setMiningEnabled(stack, !lastMode);
             
-            player.sendSystemMessage(Component.translatable("tooltip.oritech.portable_laser.status.begin").append(Component.literal(String.valueOf(!lastMode))));
+            Cues.toggled(player, !lastMode);
             
             return InteractionResultHolder.consume(stack);
         }
         
         if (isMiningEnabled(stack)) {
-            player.sendSystemMessage(Component.translatable("tooltip.oritech.portable_laser.status.shot_mining_error"));
+            Cues.no(player, player.blockPosition());
             return InteractionResultHolder.pass(stack);
         }
         

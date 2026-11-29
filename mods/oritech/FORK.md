@@ -25,3 +25,11 @@ over this folder on a branch, keep this file, and re-apply the pack commits (`gi
 ## Pack changes so far
 
 None yet: the first commit is upstream as-is, so the first build proves the fork builds before anything changes.
+
+- **Diegetic feedback** (pack rule: no expository on-screen text, `docs/feedback.md`; issue #245). Every chat and
+  action-bar message (39 sites) goes through `rearth.oritech.util.Cues`, which calls Exile Core's cue kit by
+  reflection when it is loaded (soft dependency; the fork still builds and runs alone, falling back to a knock and
+  a puff of dust). Unassembled machines ghost a Machine Core (or a Machine Frame) over the block; refusals knock;
+  mode switches click at a pitch per mode; the spawner's souls, the solar panel's output and the reactor's cooldown
+  show the glance dial; the pump's state is a glance, a knock or a chime. The `message.oritech.*` lang keys stay so
+  upstream merges stay clean.

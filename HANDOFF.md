@@ -86,8 +86,10 @@ Agents:
 - #26 large, #28 medium — Commons: the market counter and Ledger integration; Charter and town hall playtest.
 - #373 small — makeups for the last ~145 wiki item pages (`tools/wiki/makeup.json` rules); done when the build reports one for every item page.
 - #374 small — ore tooltips and ore pages show the mineral and its formula.
+- #348 small — a Ledger Places page listing discovered landmarks (reads `exile_wilderness:landmarks`; their title card is gone); done when a new landmark shows there.
 
 Human (Ian):
+- #246 small — merge PR #248 (diegetic cues), then in a playthrough listen and look for what a Lens tour can't show (sound levels, the calorie-bar shudder, the skill ticker and bookmark, sickness drops, filled Notes and Meals spreads); done when each reads or has a fix issue.
 - #209 small — whether the single-handle heavy tools take 2 tool handles (the merge is checked by `OneHandleGameTest`).
 - #170 small — remove the vanilla crafting table or keep it as an ingredient; fire bricks and terracotta in the pit kiln.
 - #219 small — play the Ledger, the HUD gain ticker and the nearby-storage sheet once.
@@ -117,6 +119,7 @@ the pack ships as a packwiz export (`cd pack && packwiz modrinth export`). Serve
 
 ### Backlog (moved out of Triage, 2026-11-29)
 
+- [#245](https://github.com/cybersicilian/friendsgiving-mc-27/issues/245): third-party action-bar text: after a long playthrough read the `Dropped action-bar text:` lines in `logs/latest.log` and give the worthwhile ones a cue.
 - #153 then #175-#177, #171-#173 medium: Exile Legends: compile the whole mod on the Mac, play each feature once in a dev client (the commands are in its README), then work the follow-ups; done when #153's boxes are ticked.
 - #114-#128 and #139 (progression hooks, one per family): the code each ledger `hook` row waits on; most fold into the Core, Tinkers and wiring issues they name. Start with #122 (register Resonium, Starglass and Shardglass and remove the stand-ins) and #119 (Exile Tinkers bridge). Done when each box is ticked and its row is no longer `hook`.
 - #37 large: complete broken-gear system: data-driven skill-gated stations and materials, Curios and custom damage/effect paths, armor/interaction coverage, crack overlay and repair-bypass prevention; verify a shield and Curios accessory in a client. The current anvil path is a partial prototype.

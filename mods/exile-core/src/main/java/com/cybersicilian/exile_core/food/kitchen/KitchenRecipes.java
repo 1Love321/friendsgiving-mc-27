@@ -34,7 +34,14 @@ public final class KitchenRecipes extends SimpleJsonResourceReloadListener {
     public static final KitchenRecipes INSTANCE = new KitchenRecipes();
 
     /** {@code item} or {@code tag} is set (the other null), so a recipe viewer can show what goes in. */
-    public record Ingredient(String label, Predicate<ItemStack> test, int count, Item item, TagKey<Item> tag) {}
+    public record Ingredient(String label, Predicate<ItemStack> test, int count, Item item, TagKey<Item> tag) {
+        /** What a ghost of this ingredient shows: the item, or the tag's first member once tags are bound. */
+        public java.util.function.Supplier<ItemStack> icon() {
+            if (item != null) return () -> new ItemStack(item, count);
+            return () -> BuiltInRegistries.ITEM.getTag(tag).flatMap(set -> set.stream().findFirst())
+                    .map(h -> new ItemStack(h, count)).orElse(ItemStack.EMPTY);
+        }
+    }
 
     public record Recipe(ResourceLocation id, Item output, int count, List<Ingredient> ingredients, List<String> needs,
                          int ring, double seconds, double calories, Double xp) {

@@ -1,5 +1,6 @@
 package com.cybersicilian.exile_commons.world;
 
+import com.cybersicilian.exile_core.cue.Cue;
 import com.cybersicilian.exile_commons.resident.ResidentDefinition;
 import com.cybersicilian.exile_commons.resident.ResidentDefinitions;
 import com.cybersicilian.exile_commons.town.Relationship;
@@ -166,12 +167,12 @@ public class TownspersonEntity extends PathfinderMob {
             }
         }
         if (ServiceGate.firstUnmet(conditions, context).isPresent()) {
-            player.sendSystemMessage(Component.literal(getDisplayName().getString() + " refuses service."));
+            if (player instanceof net.minecraft.server.level.ServerPlayer sp) Cue.no(sp, this);
             return InteractionResult.sidedSuccess(false);
         }
         if (definition != null && !definition.dialogue().greet().isEmpty()) {
             String line = definition.dialogue().greet().get(random.nextInt(definition.dialogue().greet().size()));
-            player.sendSystemMessage(Component.literal("<" + definition.name() + "> ").append(Component.translatable(line)));
+            Cue.say(this, Component.translatable(line));
         }
         return InteractionResult.sidedSuccess(false);
     }
