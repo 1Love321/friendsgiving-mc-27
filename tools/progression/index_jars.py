@@ -1,12 +1,34 @@
 #!/usr/bin/env python3
 """Index every mod jar's content: items, blocks, entities, names, recipes, loot tables, tags, worldgen.
-Usage: python3 index_jars.py OUT_DIR JAR_OR_DIR...   Writes OUT_DIR/<jarstem>.json and OUT_DIR/index.tsv."""
+Usage: python3 index_jars.py OUT_DIR JAR_OR_DIR...   Writes OUT_DIR/<jarstem>.json and OUT_DIR/index.tsv.
+A directory argument is a folder of jars, or a resource root (it holds assets/ or data/, as a source tree's
+src/main/resources does), indexed as if it were a jar: that is how mods we build from source enter the index.
+The whole pack's index: tools/progression/index_pack.sh."""
 import sys, os, io, json, zipfile, re
 
 try:
     import tomllib
 except ImportError:
     tomllib = None
+
+class DirZip:
+    """A resource root read like a jar."""
+    def __init__(self, root):
+        self.root = root
+        self._names = [os.path.relpath(os.path.join(d, f), root).replace(os.sep, "/")
+                       for d, _, fs in os.walk(root) for f in fs]
+
+    def namelist(self):
+        return self._names
+
+    def read(self, n):
+        with open(os.path.join(self.root, n), "rb") as f:
+            return f.read()
+
+
+def is_resource_root(d):
+    return os.path.isdir(os.path.join(d, "assets")) or os.path.isdir(os.path.join(d, "data"))
+
 
 def mods_toml(z):
     for n in ("META-INF/neoforge.mods.toml", "META-INF/mods.toml"):
@@ -82,18 +104,21 @@ def main():
     outdir = sys.argv[1]; os.makedirs(outdir, exist_ok=True)
     jars = []
     for a in sys.argv[2:]:
-        if os.path.isdir(a):
+        if os.path.isdir(a) and not is_resource_root(a):
             jars += [os.path.join(a, f) for f in sorted(os.listdir(a)) if f.endswith(".jar")]
         else:
             jars.append(a)
     rows = []
     for j in jars:
-        out = {"jar": os.path.basename(j)}
+        src = os.path.isdir(j)
+        # a resource root is named by its path below mods/ (tide/src/main/resources), so roots of one mod don't collide
+        name = re.sub(r"^.*?/mods/", "", os.path.abspath(j)) + "/" if src else os.path.basename(j)
+        out = {"jar": name}
         try:
-            index(zipfile.ZipFile(j), out, j)
+            index(DirZip(j) if src else zipfile.ZipFile(j), out, j)
         except Exception as e:
             out["errors"] = [str(e)]
-        stem = os.path.basename(j)[:-4]
+        stem = name.strip("/") if src else os.path.basename(j)[:-4]
         with open(os.path.join(outdir, re.sub(r"[^A-Za-z0-9._+-]", "_", stem) + ".json"), "w") as f:
             json.dump(out, f, separators=(",", ":"), sort_keys=True)
         ids = ",".join(m["id"] for m in out.get("mods", []) if m.get("id"))

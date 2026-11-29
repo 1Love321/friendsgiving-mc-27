@@ -134,9 +134,10 @@ No KubeJS (ROSTER.md: data packs instead). In order of preference:
   - Loot: a file at the same `loot_table/` path. Tags: `data/<ns>/tags/...` with `"replace": false` unless replacing.
   - Shared `c:` and `minecraft:` tag files are written only by their owners: `#c:` material tags by the
     processing-and-materials family, `minecraft:` tags by the vanilla family. Others ask in their notes.
-- **Generated from the ledger** (never by hand): the hidden-from-EMI tag `c:hidden_from_recipe_viewers`, the EMI
-  index, and Exile Core's act and gate table `data/exile_core/exile/progression/<family>.json`. Run
-  `python3 tools/progression/build.py` (it also validates every row).
+- **Generated from the ledger** (never by hand, never merged by hand): the hidden-from-EMI tag
+  `c:hidden_from_recipe_viewers`, the EMI index, and Exile Core's act and gate table
+  `data/exile_core/exile/progression/<family>.json`. Run `tools/progression/regen.sh` (see Content index below);
+  `python3 tools/progression/build.py --check` alone validates every row without an index.
 - **After any family generator runs**: `python3 tools/progression/fixup_datapack.py` (fixes 1.20 loot functions,
   ChemLib fluid ids and tag-as-item ingredients the boot test refuses; idempotent), then
   `python3 datapacks/tools/check_datapacks.py`, `tools/progression/check_merges.py --check` and `check_holes.py`.
@@ -152,12 +153,29 @@ No KubeJS (ROSTER.md: data packs instead). In order of preference:
   `exile/stations/<station>.json` (by recipe, output tag or mod; see `mods/exile-core/README.md`, Crafting at Act 0).
 - **Hooks and forks**: anything data can't do becomes a `hook` row and an item in the family notes for an issue.
 
-## Content index
+## Content index and regenerating
 
-`/home/user/content-index/<jar>.json` (regenerate with `tools/progression/index_jars.py OUT JARS...` on the Mac, from
-`~/Documents/Projects/friendsgiving-mc-27-pack/pack-run/client/mods`) lists every jar's mods, items, blocks, en_us names
-(`lang`), recipes (full JSON), loot tables (full JSON), tags, worldgen and nested jars (`jarjar`). The installed default
-configs are in `/home/user/pack-configs/server/config/`. Vanilla's data is `server-1.21.1-...-extra.json`.
+One command, on the Mac after `pack/tools/boot-test.sh` has installed `pack-run/`:
+
+- `tools/progression/regen.sh` indexes the installed pack and rewrites every generated file (the hidden tag, Exile
+  Core's `exile/progression/<family>.json`, `cuts.md`, `coverage.md`), runs `fixup_datapack.py`, and confirms a second
+  pass would change nothing.
+- `tools/progression/regen.sh --check` writes nothing and exits 1, naming each file, when a committed output differs
+  from a regeneration. Run it before committing a ledger change, and after any merge that touched a generated file:
+  those files are never merged by hand (#517).
+
+Both take an optional `PACK_RUN` (default `pack-run/`) and keep the index in `PACK_RUN/content-index` (`REGEN_INDEX`
+overrides it). They stop when a `pack/mods` jar that can add content isn't installed, since a partial index empties that
+mod's rows everywhere (`REGEN_ALLOW_MISSING=1` overrides; a missing client-only jar is only noted).
+
+Underneath, `tools/progression/index_pack.sh OUT [PACK_RUN]` builds the index: every jar in `pack-run/client/mods`
+(plus the server-only ones), Minecraft's own 1.21.1 client jar (so vanilla items and tags resolve: `#c:glass_blocks/
+colorless` is `minecraft:glass`, #433; `MC_JAR` overrides its path), NeoForge's universal jar (the `c:` tags), and the
+resource roots of Tide and our own mods. `tools/progression/index_jars.py OUT JARS_OR_DIRS...` is the indexer; it
+writes one `<jar>.json` per jar listing its mods, items, blocks, en_us names (`lang`), recipes (full JSON), loot tables
+(full JSON), tags, worldgen and nested jars (`jarjar`). The checkers (`check_weave.py`, `check_matrix.py`,
+`check_holes.py`, `check_merges.py`) take the same index with `--index pack-run/content-index`. `build.py --verify
+--index DIR` is the check by itself. The installed default configs are in `pack-run/server/config/`.
 
 ## Decisions since the doc copy
 
