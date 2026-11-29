@@ -129,6 +129,10 @@ No KubeJS (ROSTER.md: data packs instead). In order of preference:
 - **Generated from the ledger** (never by hand): the hidden-from-EMI tag `c:hidden_from_recipe_viewers`, the EMI
   index, and Exile Core's act and gate table `data/exile_core/exile/progression/<family>.json`. Run
   `python3 tools/progression/build.py` (it also validates every row).
+- **After any family generator runs**: `python3 tools/progression/fixup_datapack.py` (fixes 1.20 loot functions,
+  ChemLib fluid ids and tag-as-item ingredients the boot test refuses; idempotent), then
+  `python3 datapacks/tools/check_datapacks.py`, `tools/progression/check_merges.py --check` and `check_holes.py`.
+  `tools/progression/consolidate.py` lists look-alikes, dead ends and single-use chains per family.
 - **Config** `pack/config/<file>` (common and client configs) and `pack/defaultconfigs/<file>` (server configs).
   Write only the keys the pack changes, with a comment saying why; NeoForge fills in the rest.
 - **Exile Core data** (per-mod files only): `exile/skill_xp/<mod>.json`, `exile/furniture/<mod>.json`,

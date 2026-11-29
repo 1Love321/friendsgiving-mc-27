@@ -21,7 +21,7 @@
     },
     {
       "amount": 2000,
-      "fluid": "chemlib:hydrogen"
+      "fluid": "chemlib:hydrogen_fluid"
     }
   ],
   "salidas": [

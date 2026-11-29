@@ -7,7 +7,7 @@
           "conditions": [],
           "functions": [
             {
-              "function": "minecraft:set_nbt",
+              "function": "minecraft:set_custom_data",
               "tag": "{horn_of_hatred:true}"
             },
             {
@@ -18,7 +18,8 @@
               "function": "minecraft:set_lore",
               "lore": [
                 "User gets a random bad omen effect"
-              ]
+              ],
+              "mode": "append"
             }
           ],
           "name": "minecraft:goat_horn",

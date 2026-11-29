@@ -21,7 +21,7 @@
     },
     {
       "amount": 4000,
-      "fluid": "chemlib:hydrogen"
+      "fluid": "chemlib:hydrogen_fluid"
     },
     {
       "amount": 1000,
