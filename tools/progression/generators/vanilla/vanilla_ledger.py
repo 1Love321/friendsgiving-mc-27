@@ -206,20 +206,26 @@ R("dispenser", "Dispenser", "block", 1, "Cobblestone, string and redstone (recip
 R("dropper", "Dropper", "block", 1, "Cobblestone and redstone", ENG, "engineering")
 R("hopper", "Hopper", "block", 1, "Iron and a chest; still an ingredient in 21 recipes", ENG, "engineering", change="hook", mech="core-hook",
   rep="create:chute and create:andesite_funnel", notes="Design removes hoppers for Create's funnels and chutes (#22): the hook switches off its transfer; the item stays an ingredient")
-R("hopper_minecart", "Minecart with Hopper", "item", 1, "A hopper on a minecart", ENG, "engineering", change="hook", mech="core-hook",
-  rep="create:chute and create:andesite_funnel")
+# Design call rails (Ian, 29 Nov 2026): no minecarts or rails; Create trains are the only rail logistics (Act 5).
+NO_CARTS = "Design call rails (Ian, 29 Nov 2026): minecarts and rails are cut; Create trains are the rail logistics"
+R("hopper_minecart", "Minecart with Hopper", "item", "-", "Cut", change="cut", mech="datapack",
+  rep="create:chute and create:andesite_funnel", notes=NO_CARTS)
 R("crafter", "Crafter", "block", 1, "Iron, a crafting table and a dropper", ENG, "engineering", change="hook", mech="core-hook",
   rep="create:mechanical_crafter", notes="Automation is one pattern system (Create's crafters); cut once late-tech drops it from oritech:crafting/assembler(alt)")
 R("tnt", "TNT", "block", 1, "Gunpowder and sand", ENG, "engineering")
-R("tnt_minecart", "Minecart with TNT", "item", 1, "TNT on a minecart", ENG, "engineering")
+R("tnt_minecart", "Minecart with TNT", "item", "-", "Cut", change="cut", mech="datapack", rep="minecraft:tnt", notes=NO_CARTS)
 R("sculk_sensor", "Sculk Sensor", "block", 6, "The Deep Dark (Act 6); a vibration trigger")
 R("calibrated_sculk_sensor", "Calibrated Sculk Sensor", "block", 6, "A sculk sensor and amethyst", ENG, "engineering")
-for i, n, act, gate in [("rail", "Rail", 1, "Iron and sticks"), ("powered_rail", "Powered Rail", 2, "Gold (Act 2)"),
-                        ("detector_rail", "Detector Rail", 1, "Iron and a pressure plate"), ("activator_rail", "Activator Rail", 1, "Iron and a redstone torch"),
-                        ("minecart", "Minecart", 1, "Five iron"), ("chest_minecart", "Minecart with Chest", 1, "A minecart and a chest"),
-                        ("furnace_minecart", "Minecart with Furnace", 1, "A minecart and a furnace")]:
-    R(i, n, "item" if "minecart" in i else "block", act, gate, ENG, "engineering",
-      notes="Rails carry Create's cart contraptions; trains take bulk haulage at Act 5 (design call: rails)")
+TRAINS = "create:track (Create trains, Act 5)"
+for i, n, note in [("rail", "Rail", "Placed track breaks into an iron nugget"),
+                   ("powered_rail", "Powered Rail", "Placed track breaks into a gold nugget"),
+                   ("detector_rail", "Detector Rail", "Placed track breaks into an iron nugget"),
+                   ("activator_rail", "Activator Rail", "Placed track breaks into an iron nugget"),
+                   ("minecart", "Minecart", "Found carts melt in the smeltery (five iron)"),
+                   ("chest_minecart", "Minecart with Chest", "Mineshaft chest carts still generate as loot containers"),
+                   ("furnace_minecart", "Minecart with Furnace", "Also needs a furnace, which is retired")]:
+    R(i, n, "item" if "minecart" in i else "block", "-", "Cut", change="cut", mech="datapack", rep=TRAINS,
+      notes=f"{NO_CARTS}. {note}")
 
 # ---------------------------------------------------------------- stations and utility blocks
 R("crafting_table", "Crafting Table", "block", 0, "Planks; the vanilla grid", WORK, "construction", change="hook", mech="core-hook",

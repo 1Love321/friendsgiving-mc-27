@@ -42,6 +42,7 @@ for rid in [
  'create_jetpack:netherite_jetpack', 'create_jetpack:netherite_jetpack_upgrade',
  'create_jetpack:netherite_jetpack_upgrade_from_netherite', # stat tier only
  'railways:benchcart',                                      # no portable crafting grid
+ 'railways:jukeboxcart',                                    # minecarts are cut (design call rails)
  'pantographsandwires:book_and_pencil',                     # second writable-book recipe
  'pantographsandwires:blasting/coal_coke', 'pantographsandwires:coal_coke', 'pantographsandwires:coal_coke_block',
  'pantographsandwires:milling/crushed_coal_coke',           # one coke (materials)

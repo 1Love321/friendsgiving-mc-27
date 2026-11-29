@@ -2,7 +2,7 @@
   "exp": 0,
   "inputs": [
     {
-      "item": "minecraft:powered_rail"
+      "tag": "c:ingots/gold"
     },
     {
       "item": "minecraft:sugar"

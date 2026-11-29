@@ -65,8 +65,8 @@
             {"from": "createdieselgenerators:burner", "via": "host", "what": "the boiler counts Diesel's liquid-fuel burner beneath it (Act 3)"},
             {"from": "exile_core:skills", "via": "gate", "what": "Engineering 10"}
           ]},
-        "contraptions": {"name": "Contraptions: bearings, pistons, pulleys, gantries, elevators, minecart contraptions, drills, saws, harvesters", "pillar": "move", "act": 0,
-          "role": "Blocks that move: bearings, pistons, pulleys and carts carry built structures, and drills, saws, harvesters and ploughs work the world as they pass; the base of doors, lifts and trains.",
+        "contraptions": {"name": "Contraptions: bearings, pistons, pulleys, gantries, elevators, drills, saws, harvesters", "pillar": "move", "act": 0,
+          "role": "Blocks that move: bearings, pistons and pulleys carry built structures, and drills, saws, harvesters and ploughs work the world as they pass; the base of doors, lifts and trains.",
           "takes": [
             {"from": "create:kinetics", "via": "power", "what": "rotation"},
             {"from": "exile_core:skills", "via": "gate", "what": "Engineering 1 to 5"}

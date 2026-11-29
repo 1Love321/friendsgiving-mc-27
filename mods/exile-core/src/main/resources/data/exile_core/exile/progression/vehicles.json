@@ -5294,8 +5294,8 @@
     },
     {
       "id": "railways:jukeboxcart",
-      "act": 1,
-      "change": "keep"
+      "act": -1,
+      "change": "cut"
     },
     {
       "id": "railways:knuckle_coupler",
