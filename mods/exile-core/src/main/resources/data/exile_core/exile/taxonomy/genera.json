@@ -1,4 +1,10 @@
 {
+  "Abyssopiscis": [
+    "Animalia",
+    "Actinopterygii",
+    "Anguilliformes",
+    "Abyssopiscidae"
+  ],
   "Acer": [
     "Plantae",
     "Magnoliopsida",
@@ -310,6 +316,12 @@
     "Amphibia",
     "Anura",
     "Brevicipitidae"
+  ],
+  "Bruta": [
+    "Animalia",
+    "Mammalia",
+    "Artiodactyla",
+    "Suidae"
   ],
   "Bubo": [
     "Animalia",
@@ -845,6 +857,12 @@
     "Malpighiales",
     "Clusiaceae"
   ],
+  "Gargulus": [
+    "Machinae",
+    "Golemata",
+    "Golemiformes",
+    "Gargulidae"
+  ],
   "Gelatinosus": [
     "Protozoa",
     "Myxogastria",
@@ -929,6 +947,12 @@
     "Accipitriformes",
     "Accipitridae"
   ],
+  "Habitor": [
+    "Animalia",
+    "Mammalia",
+    "Artiodactyla",
+    "Camelidae"
+  ],
   "Hadrurus": [
     "Animalia",
     "Arachnida",
@@ -1012,6 +1036,12 @@
     "Insecta",
     "Lepidoptera",
     "Nymphalidae"
+  ],
+  "Incola": [
+    "Animalia",
+    "Mammalia",
+    "Primates",
+    "Vicanidae"
   ],
   "Jacaranda": [
     "Plantae",
@@ -1109,6 +1139,12 @@
     "Draconiformes",
     "Draconidae"
   ],
+  "Limax": [
+    "Animalia",
+    "Gastropoda",
+    "Stylommatophora",
+    "Limacidae"
+  ],
   "Linum": [
     "Plantae",
     "Magnoliopsida",
@@ -1120,6 +1156,12 @@
     "Mammalia",
     "Cingulata",
     "Dasypodidae"
+  ],
+  "Lithogenes": [
+    "Elementa",
+    "Lithozoa",
+    "Lapidiformes",
+    "Lithogenidae"
   ],
   "Lithoxylon": [
     "Plantae",
@@ -1408,6 +1450,12 @@
     "Magnoliopsida",
     "Nymphaeales",
     "Nymphaeaceae"
+  ],
+  "Oblitus": [
+    "Necrota",
+    "Revenantia",
+    "Ambulatores",
+    "Oblitidae"
   ],
   "Oculopiscis": [
     "Animalia",
@@ -1769,6 +1817,12 @@
     "Myrtales",
     "Lythraceae"
   ],
+  "Putridus": [
+    "Necrota",
+    "Revenantia",
+    "Ambulatores",
+    "Putridae"
+  ],
   "Pygocentrus": [
     "Animalia",
     "Actinopterygii",
@@ -1840,6 +1894,12 @@
     "Magnoliopsida",
     "Rosales",
     "Rosaceae"
+  ],
+  "Rosor": [
+    "Animalia",
+    "Mammalia",
+    "Rodentia",
+    "Muridae"
   ],
   "Rothschildia": [
     "Animalia",
@@ -2032,6 +2092,12 @@
     "Mammalia",
     "Artiodactyla",
     "Bovidae"
+  ],
+  "Tenebrana": [
+    "Animalia",
+    "Amphibia",
+    "Anura",
+    "Ranidae"
   ],
   "Testudo": [
     "Animalia",

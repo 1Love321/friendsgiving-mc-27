@@ -201,6 +201,7 @@ configs are in `/home/user/pack-configs/server/config/`. Vanilla's data is `serv
 | `bosses` | mowziesmobs, incendium, nullscape, amplified_nether, terralith, tectonic, lithostitched, create_ltab, lootr, immersive_portals_core, betterdungeons, bettermineshafts, betterstrongholds, betteroceanmonuments, betterdeserttemples, betterjungletemples, betterwitchhuts, betterfortresses, betterendisland, yungsbridges, yungsextras |
 | `twilight` | twilightforest |
 | `depths` | aquamirae, fragmentum, deeperdarker; the Ice Maze (Acts 3-5) and the Otherside (Act 6), #327 #328 |
+| `undergarden` | undergarden; the deep layer below the deep mine (Act 4, its catacombs Act 5), #331 (`families/undergarden.md`) |
 | `fishing` | tide; Tide is our fork in mods/tide, the pack's one fishing engine (#322) |
 | `quark` | quark, zeta, supplementaries, amendments |
 | `decor` | handcrafted, mcwfurnitures, mcwroofs, stoneworks, chipped, chiselsandbits, framedblocks, copycats, everycomp, createdeco, dndecor, dndesires, createframed, interiors, create_wooden_sails, createharmonics, bits_n_bobs |

@@ -277,6 +277,7 @@ Added 2026-11-29 from Part 8 of `docs/inspiration/2026-11-29-games-and-mods.md` 
 |---|---|---|---|---|
 | Immersive Portals - Sodium/Iris/DH Compat Fork (CurseForge 1611989) | `immersive-portals-sodium-iris-dh-compat-fork` | 6.0.7 | Apache-2.0 | The fork, not upstream 6.0.7: upstream's Sodium mixin crashes the client on joining a world with Sodium 0.8.13 (#425). Only its Sodium, Iris and Distant Horizons compat classes differ. Every way into another dimension uses it (Exile Core `compat/portals`); needs our `exile_compat` alongside Sable (#107); in-play checks #150 |
 | Deeper and Darker | `deeperdarker` | 1.4.1-neoforge-1.21.1 | AGPL-3.0-only | The Otherside, the Warden's realm at Act 6 (#328): its Ancient City portal opens with the Heart of the Deep, the Warden's drop (rung 6's Echo Heart). Resonarium and Warden gear, Sonorous Staff and Soul Elytra cut; sculk transmitters cut for Create's redstone link. Ledger: depths family |
+| The Undergarden | `the-undergarden` | 0.9.6 (1.21.1) | LicenseRef-All-Rights-Reserved | The deep layer below the deep mine at Act 4, its catacombs at Act 5 (#331): a deepslate-brick portal lit with a steel Catalyst; the Forgotten Guardian (Act 5 mini) drops the forgotten ingot, its core. All gear cut, metals kept for Tinkers (#616); diamond ores off; Stoneborn trades #617. Ledger: undergarden family |
 
 ## Multiplayer and server
 

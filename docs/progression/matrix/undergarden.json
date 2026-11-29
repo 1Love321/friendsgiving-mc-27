@@ -1,0 +1,36 @@
+{
+  "family": "undergarden",
+  "mods": {
+    "undergarden": {
+      "name": "The Undergarden",
+      "subsystems": {
+        "dimension": {"name": "The Undergarden", "pillar": "explore", "act": 4,
+          "role": "The deep layer below the deep mine (Act 4): a cavern dimension of mushroom bogs, smog spires and underground seas, entered through a deepslate-brick portal lit with a steel Catalyst; its rot is the hazard its utherium answers.",
+          "takes": [
+            {"from": "tfmg:industry", "via": "material", "what": "#c:ingots/steel in the Catalyst (Act 4)"},
+            {"from": "minecraft:terrain", "via": "place", "what": "deepslate masonry for the portal frame, mined below the deep mine"}
+          ]},
+        "catacombs": {"name": "The catacombs and the Forgotten", "pillar": "fight", "act": 5,
+          "role": "The Undergarden's Act 5 dungeon: the Forgotten, mimic pots and the Forgotten Guardian (mini-boss), who drops the forgotten ingot, the layer's core.",
+          "gap": "#616",
+          "takes": [
+            {"from": "undergarden:dimension", "via": "place", "what": "catacombs and forgotten vestiges in the Undergarden"}
+          ]},
+        "infuser": {"name": "The infuser", "pillar": "make", "act": 4,
+          "role": "The Undergarden's own purifier: rogdorium-fuelled, it turns utheric clusters into utherium and infuses gronglets. It only purifies Undergarden things, so it is not a second Harmonizer.",
+          "gap": "#616",
+          "takes": [
+            {"from": "undergarden:dimension", "via": "drop", "what": "utheric shards, rogdorium and dreadrock"}
+          ]},
+        "stoneborn": {"name": "The Stoneborn", "pillar": "settle", "act": 4,
+          "role": "A stone people who trade with travellers who keep the peace, the Undergarden's only market.",
+          "gap": "#617",
+          "takes": [
+            {"from": "undergarden:dimension", "via": "place", "what": "Stoneborn in its forests and fields"}
+          ]}
+      }
+    }
+  },
+  "excluded": {
+  }
+}

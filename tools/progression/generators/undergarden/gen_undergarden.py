@@ -1,0 +1,271 @@
+#!/usr/bin/env python3
+"""The Undergarden (#331): the deep layer below the deep mine, Act 4, with its catacombs at Act 5.
+
+    python3 tools/progression/generators/undergarden/gen_undergarden.py --index DIR
+
+DIR holds index_jars.py output for The Undergarden's jar (The_Undergarden*.json). Writes, re-runnably:
+  - docs/progression/ledger/undergarden.csv                every id of the mod: act, gate, change
+  - datapacks/exile-progression/data/undergarden/...       recipes off or rewritten, loot overrides, the portal frame
+                                                           tag, the diamond ore feature off
+  - mods/exile-core/.../exile_core/exile/foods/undergarden.json   the food rows
+Loot rewriting reuses the bosses family's rules (bosses/gen_loot.py): cut gear and out-of-act materials become the
+table's act materials, emeralds become coins, enchantments are stripped. Bestiary pages: bestiary.py next to this file.
+"""
+import csv, fnmatch, importlib.util, json, os, re, sys
+
+HERE = os.path.dirname(os.path.abspath(__file__))
+REPO = os.path.dirname(os.path.dirname(os.path.dirname(os.path.dirname(HERE))))
+DP = os.path.join(REPO, "datapacks/exile-progression/data")
+LEDGER = os.path.join(REPO, "docs/progression/ledger/undergarden.csv")
+FOODS = os.path.join(REPO, "mods/exile-core/src/main/resources/data/exile_core/exile/foods/undergarden.json")
+_spec = importlib.util.spec_from_file_location("gen_loot", os.path.join(HERE, "..", "bosses", "gen_loot.py"))
+gl = importlib.util.module_from_spec(_spec); _spec.loader.exec_module(gl)
+
+NS = "undergarden"
+ACT, DEEP = 4, 5                       # the dimension; its catacombs and the Forgotten
+BAND, DEEP_BAND = "28-36", "36-45"
+GEAR = "Tinkers + Apotheosis (gear family)"
+OFF = {"neoforge:conditions": [{"type": "neoforge:false"}]}
+UG = "the Undergarden: a deepslate-brick portal lit with the Catalyst (steel, Act 4)"
+CATACOMBS = "the Undergarden's catacombs (Act 5)"
+
+# ---------------------------------------------------------------- what is cut
+GEAR_RE = re.compile(r"^(cloggrum|froststeel|utherium|forgotten|ancient)_(axe|battleaxe|hoe|pickaxe|shovel|sword|helmet|"
+                     r"chestplate|leggings|boots|shield)(_.*)?$|^slingshot(_.*)?$|^spear(3d)?(_.*)?$|"
+                     r"^forgotten_upgrade_smithing_template$")
+GEAR_NOTES = {  # the verbs the cut gear had, for Exile Tinkers (#616)
+    "froststeel": "Tinkers modifier idea: Chill (froststeel tools give Chilly, a slow, on hit)",
+    "utherium": "Tinkers modifier idea: Rotbane (utherium tools hit #undergarden:rotspawn harder)",
+    "forgotten": "Tinkers modifier idea: Oblivion (forgotten tools check the bosses tag: check in play)",
+    "slingshot": "Tinkers or Exile ranged; its ammo (pebbles, goo, gronglets) stays as throwables",
+}
+ENCHANTS = ("longevity", "ricochet", "self_sling")
+
+# ---------------------------------------------------------------- items with their own place
+ITEMS = {  # id: (act, gate, change, notes)
+    "catalyst": (ACT, "steel, an ender pearl and stone, at the workbench", "recipe",
+                 "the key: lights a deepslate- or depthrock-brick frame (the gate); copper in its recipe became steel"),
+    "crumbling_catalyst": (DEEP, "cloggrum, depthrock and a forgotten nugget", "keep", "a breakable Catalyst made below: a second way home"),
+    "raw_cloggrum": (ACT, "cloggrum ore", "keep", "smelts to cloggrum: Undergarden building metal (bars, tiles, lanterns, bucket)"),
+    "cloggrum_ingot": (ACT, "smelt raw cloggrum", "keep", "building metal and the Crumbling Catalyst; not a Tinkers tier (design call 2)"),
+    "cloggrum_nugget": (ACT, "cloggrum", "keep", ""),
+    "raw_froststeel": (ACT, "froststeel ore in shiverstone (Frostfields)", "keep", ""),
+    "froststeel_ingot": (ACT, "smelt raw froststeel", "keep", "Exile Tinkers material candidate: Chill (#616)"),
+    "froststeel_nugget": (ACT, "froststeel", "keep", ""),
+    "utheric_shard": (ACT, "utherium ore; utheric growths", "keep", "nine make a cluster"),
+    "utheric_cluster": (ACT, "nine utheric shards", "keep", "the infuser purifies it to utherium"),
+    "utherium_crystal": (ACT, "a utheric cluster purified in the infuser (rogdorium fuel)", "keep", "Exile Tinkers material candidate: Rotbane (#616)"),
+    "regalium_crystal": (ACT, "regalium ore", "keep", "trim material and a block; check the Stoneborn's trades in play (#617)"),
+    "rogdorium": (ACT, "rogdorium ore in dreadrock", "keep", "the infuser's fuel, Denizen totems and gronglet infusing"),
+    "rogdorium_nugget": (ACT, "rogdorium", "keep", ""),
+    "forgotten_nugget": (DEEP, "the Forgotten and the Forgotten Guardian", "keep", "nine make a forgotten ingot"),
+    "forgotten_ingot": (DEEP, "the Forgotten Guardian; nine forgotten nuggets", "keep",
+                        "the Undergarden's core: Exile Tinkers material candidate (#616); the Crumbling Catalyst"),
+    "brute_tusk": (ACT, "Brutes", "keep", "bone meal; Tinkers material candidate"),
+    "goo_ball": (ACT, "Scintling trails", "keep", "throwable; goo blocks, leads, sticky pistons"),
+    "twistytwig": (ACT, "wigglewood", "keep", "leads, scaffolding, blisterbombs"),
+    "blisterbomb": (ACT, "blisterberries and twistytwigs", "keep", "throwable that bursts into blisterberry gas"),
+    "depthrock_pebble": (ACT, "depthrock pebbles", "keep", "throwable"),
+    "ditchbulb": (ACT, "ditchbulb plants", "keep", "paste and torches"),
+    "ditchbulb_paste": (ACT, "ditchbulbs", "keep", ""),
+    "droopvine_item": (ACT, "droopvines", "keep", "food row; glows"),
+    "gloomgourd_seeds": (ACT, "gloomgourds", "keep", "farming"),
+    "underbeans": (ACT, "underbean bushes", "keep", "food row; farming"),
+    "underbean_on_a_stick": (ACT, "underbeans and a fishing rod", "keep", "steers a ridden Dweller"),
+    "mogmoss": (ACT, "Mogs", "keep", "rugs"), "blue_mogmoss": (ACT, "Smog Mogs", "keep", "rugs"),
+    "gwibling_bucket": (ACT, "a Gwibling in a bucket", "keep", "jar and aquarium critter"),
+    "virulent_mix_bucket": (ACT, "virulent mix pools", "keep", "the infected-depths fluid; Virulence"),
+    "cloggrum_bucket": (ACT, "cloggrum", "keep", "carries virulent mix; check whether a vanilla bucket can (merge then)"),
+    "denizen_mask": (ACT, "Denizen camps", "keep", "a head-slot cosmetic, no armour: decor 1, a trophy"),
+    "music_disc_gloomper_anthem": (ACT, "Gloompers; depleted mines", "keep", ""),
+    "music_disc_gloomper_secret": (ACT, "depleted mines", "keep", ""),
+    "music_disc_limax_maximus": (ACT, "depleted mines", "keep", ""),
+    "music_disc_mammoth": (ACT, "Denizen camps", "keep", ""),
+    "music_disc_relict": (DEEP, "the catacombs; the Forgotten Guardian", "keep", ""),
+}
+FOOD = {  # id: (calories, carbs, protein, fat, vitamins, tier, group, poison) after the vanilla rows they copy
+    "droopvine_item": (80, 4, 0, 0, 7, "raw", "fruit", 0), "underbeans": (120, 8, 3, 0, 4, "raw", "root", 0),
+    "roasted_underbeans": (250, 10, 4, 0, 4, "campfire", "cooked", 0), "blisterberry": (80, 4, 0, 0, 6, "raw", "fruit", 0),
+    "rotten_blisterberry": (60, 3, 0, 0, 2, "raw", "never", 0.8), "goo_ball": (40, 2, 0, 0, 0, "raw", "never", 0.3),
+    "gloomgourd_pie": (900, 14, 3, 8, 6, "complex", "cooked", 0), "raw_dweller_meat": (300, 0, 9, 6, 0, "raw", "raw_meat", 0.1),
+    "dweller_steak": (400, 0, 12, 8, 0, "campfire", "cooked", 0), "raw_gwibling": (200, 0, 8, 2, 1, "raw", "raw_fish", 0.1),
+    "cooked_gwibling": (300, 0, 12, 4, 2, "campfire", "cooked", 0), "raw_gloomper_leg": (250, 0, 8, 4, 0, "raw", "raw_meat", 0.1),
+    "gloomper_leg": (350, 0, 11, 6, 0, "campfire", "cooked", 0), "blood_globule": (60, 0, 2, 0, 1, "raw", "never", 0.3),
+    "bloody_stew": (450, 8, 6, 2, 8, "cooked", "cooked", 0), "inky_stew": (450, 8, 4, 2, 10, "cooked", "cooked", 0),
+    "indigo_stew": (450, 8, 4, 2, 10, "cooked", "cooked", 0), "veiled_stew": (450, 8, 4, 2, 10, "cooked", "cooked", 0),
+    "slop_bowl": (200, 6, 2, 1, 2, "cooked", "cooked", 0.2),
+}
+BLOCK_GLOBS = [  # glob, name, act, gate, station, skill, level, change, notes; later rows win (ores after the stone palettes)
+    ("*", "Undergarden blocks (anything not listed)", ACT, UG, "", "", "", "keep", "catch-all"),
+    ("*grongle*", "Grongle wood set", ACT, "felled in the Undergarden; pieces at the carpentry bench", "exile:carpentry_bench", "construction", 28, "keep", "decor (rule 6)"),
+    ("*smogstem*", "Smogstem wood set", ACT, "felled in the Undergarden; pieces at the carpentry bench", "exile:carpentry_bench", "construction", 28, "keep", "decor (rule 6)"),
+    ("*wigglewood*", "Wigglewood wood set", ACT, "felled in the Undergarden; pieces at the carpentry bench", "exile:carpentry_bench", "construction", 28, "keep", "decor (rule 6)"),
+    ("*ancient_root*", "Ancient root wood set", DEEP, "the Forgotten Field's old trees; pieces at the carpentry bench", "exile:carpentry_bench", "construction", 36, "keep", "decor (rule 6)"),
+    ("*depthrock*", "Depthrock palette", ACT, "Undergarden stone; pieces at the masonry table", "exile:masonry_table", "construction", 28, "keep", "decor; depthrock bricks also frame the portal"),
+    ("*shiverstone*", "Shiverstone palette", ACT, "Frostfields stone; pieces at the masonry table", "exile:masonry_table", "construction", 28, "keep", "decor"),
+    ("*tremblecrust*", "Tremblecrust palette", ACT, "deep Undergarden stone; pieces at the masonry table", "exile:masonry_table", "construction", 28, "keep", "decor"),
+    ("*dreadrock*", "Dreadrock palette", ACT, "dreadrock spires; pieces at the masonry table", "exile:masonry_table", "construction", 28, "keep", "decor"),
+    ("*_ore", "Undergarden ores", ACT, "mined in the Undergarden", "", "mining", 28, "keep",
+     "Undergarden-only, so exile-ores stays the one Overworld ore table; coal, iron and gold ores drop vanilla's"),
+    ("*diamond_ore", "Undergarden diamond ores", ACT, "not generated: diamond is an Act 6 material", "", "", "", "worldgen",
+     "placed_feature undergarden:diamond_ore places none"),
+    ("forgotten_block", "Block of Forgotten Metal", DEEP, "nine forgotten ingots", "", "", "", "keep", "storage"),
+    ("infuser", "Infuser", ACT, "dreadrock, rogdorium and a utheric cluster", "", "", "", "keep",
+     "purifies utheric clusters to utherium and infuses gronglets; Undergarden-only, not a second purifier (the Harmonizer is Act 2's)"),
+    ("undergarden_portal", "Undergarden Portal", ACT, "made by the Catalyst", "", "", "", "hide", "technical block"),
+    ("carved_gloomgourd", "Carved Gloomgourd", ACT, "carve a gloomgourd", "", "", "", "keep", "on a body of blocks it builds a Minion, a turret ally"),
+]
+MOBS = {  # entity: (kind, act, band, where, note)
+    "rotling": ("mob", ACT, BAND, "everywhere but the Frostfields' heart", "rotspawn"),
+    "rotwalker": ("mob", ACT, BAND, "everywhere", "rotspawn"),
+    "rotbelcher": ("mob", ACT, BAND, "everywhere", "rotspawn; spits"),
+    "rotbeast": ("mob", ACT, BAND, "the depths, infected depths and smog spires", "rotspawn; the heaviest of them"),
+    "brute": ("mob", ACT, BAND, "forests and fields", "neutral until hit; drops tusks"),
+    "dweller": ("mob", ACT, BAND, "forests and smog spires", "rideable; steered with an underbean on a stick"),
+    "greater_dweller": ("mob", ACT, BAND, "the depths", "rideable"),
+    "gloomper": ("mob", ACT, BAND, "forests and bogs", "food"),
+    "gwib": ("mob", ACT, BAND, "the ancient and icy seas", "hostile in water"),
+    "gwibling": ("mob", ACT, BAND, "the ancient and icy seas", "food; bucketable"),
+    "mog": ("mob", ACT, BAND, "forests and fields", "mogmoss"),
+    "smog_mog": ("mob", ACT, BAND, "smog spires and the barren abyss", "blue mogmoss"),
+    "muncher": ("mob", ACT, BAND, "everywhere", ""),
+    "nargoyle": ("mob", ACT, BAND, "everywhere", ""),
+    "scintling": ("mob", ACT, BAND, "forests, bogs and seas", "leaves goo"),
+    "sploogie": ("mob", ACT, BAND, "everywhere", ""),
+    "stoneborn": ("mob", ACT, BAND, "forests and fields", "trades: check its wares in play (#617)"),
+    "denizen": ("mob", ACT, BAND, "the depths; Denizen camps", "camp chests, masks, totems"),
+    "minion": ("mob", ACT, BAND, "built by players from a carved gloomgourd", "a turret ally"),
+    "mysterious_pot": ("mob", DEEP, DEEP_BAND, "the catacombs", "a pot that is not one"),
+    "forgotten": ("mob", DEEP, DEEP_BAND, "the catacombs", "drops forgotten nuggets"),
+    "forgotten_guardian": ("miniboss", DEEP, DEEP_BAND, "the catacombs", "drops the forgotten ingot: the Undergarden's core"),
+}
+TABLE_ACT = {"chests/catacombs": DEEP, "chests/denizen_camp": ACT, "chests/depleted_mine/mound": ACT,
+             "chests/depleted_mine/normal": ACT, "pots/forgotten_vestige/house": DEEP}
+STRUCTS = {"catacombs": DEEP, "forgotten_vestige": DEEP, "denizen_camp": ACT, "depleted_mine": ACT}
+# The portal frame: deepslate and depthrock masonry only, so the way down is built where the deep mine ends.
+FRAME = ["minecraft:deepslate_bricks", "minecraft:cracked_deepslate_bricks", "minecraft:deepslate_tiles",
+         "minecraft:cracked_deepslate_tiles", "minecraft:polished_deepslate", "minecraft:reinforced_deepslate",
+         "undergarden:depthrock_bricks", "undergarden:depthrock_tiles", "undergarden:polished_depthrock",
+         "undergarden:shiverstone_bricks", "undergarden:dreadrock_bricks"]
+
+# ---------------------------------------------------------------- helpers
+rows = []
+def row(item, name, kind, act, gate, change, station="", skill="", level="", mech="", repl="", notes=""):
+    rows.append([NS, item, name, kind, "-" if change == "cut" else act, gate, station, skill, level, change, mech, repl, notes])
+
+def W(path, obj):
+    full = os.path.join(DP, path); os.makedirs(os.path.dirname(full), exist_ok=True)
+    with open(full, "w") as f: json.dump(obj, f, indent=2); f.write("\n")
+
+def load(idx):
+    for n in sorted(os.listdir(idx)):
+        if n.startswith("The_Undergarden") and n.endswith(".json"): return json.load(open(os.path.join(idx, n)))
+    sys.exit("no index for The Undergarden in " + idx)
+
+def name_of(d, p):
+    return d["lang"].get(f"item.{NS}.{p}") or d["lang"].get(f"block.{NS}.{p}") or ""
+
+_base_is_gear = gl.is_gear
+def is_gear(i):
+    if ":" not in i: return False
+    if i.startswith(NS + ":"): return bool(GEAR_RE.match(i.split(":", 1)[1]))
+    return _base_is_gear(i)
+gl.is_gear = is_gear  # teach the bosses rules this mod's gear
+
+def gear_note(p):
+    return next((n for k, n in GEAR_NOTES.items() if p.startswith(k)), "")
+
+# ---------------------------------------------------------------- ledger
+def ledger(d):
+    blocks = {b.split(":", 1)[1] for b in d["blocks"]}
+    for g in BLOCK_GLOBS:
+        glob_, name, act, gate, st, sk, lv, change, notes = g
+        item = f"{NS}:{glob_}"
+        row(item, name, "block", act, gate, change, st, sk, lv, "datapack" if change != "keep" else "none", notes=notes)
+    gear = sorted(i.split(":", 1)[1] for i in d["items"] if is_gear(i))
+    for p in gear:
+        row(f"{NS}:{p}", name_of(d, p), "item", "-", "removed: all gear is Tinkers", "cut", mech="datapack", repl=GEAR,
+            notes=(gear_note(p) + "; " if gear_note(p) else "") + "recipe off, out of every loot table")
+    for p, (act, gate, change, notes) in ITEMS.items():
+        row(f"{NS}:{p}", name_of(d, p), "block" if p in blocks else "item", act, gate, change,
+            mech="datapack" if change != "keep" else "none", notes=notes)
+    for p in FOOD:
+        if p not in ITEMS:
+            row(f"{NS}:{p}", name_of(d, p), "item", ACT, "Undergarden plants and game", "keep", mech="none", notes="food row")
+    row(f"{NS}:*_spawn_egg", "Undergarden spawn eggs", "item", 0, "creative only", "hide", mech="datapack")
+    for p in ("*_boat", "*_chest_boat"):
+        row(f"{NS}:{p}", "Undergarden boats", "item", ACT, "Undergarden planks", "keep", mech="none", notes="transport on its seas")
+    for e in ENCHANTS:
+        row(f"enchantment:{NS}:{e}", e.replace("_", " ").title(), "enchantment", "-",
+            "slingshot enchantments, gone with the slingshot; not in the enchanting tags (replace:true lists)", "cut",
+            mech="datapack", repl="Tinkers modifier (gear family)")
+    for e, (kind, act, band, where, note) in MOBS.items():
+        row(f"mob:{NS}:{e}", d["lang"].get(f"entity.{NS}.{e}", e), kind, act, f"{where}; level band {band}",
+            "loot" if e != "minion" else "keep", mech="datapack" if e != "minion" else "none",
+            notes=(note + "; " if note else "") + "bestiary page in Exile Core")
+    row(f"dimension:{NS}:{NS}", "The Undergarden", "dimension", ACT, UG, "gate", mech="datapack",
+        notes="the deep layer below the deep mine (#331, #321); small beside the Reaches. Its catacombs are Act 5")
+    for s, act in STRUCTS.items():
+        row(f"structure:{NS}:{s}", s.replace("_", " ").title(), "structure", act, CATACOMBS if act == DEEP else UG, "loot" if s != "forgotten_vestige" else "keep",
+            mech="datapack" if s != "forgotten_vestige" else "none")
+    row(f"mechanic:{NS}:portal_frame", "The Undergarden portal frame", "mechanic", ACT,
+        "deepslate or depthrock masonry (undergarden:portal_frame_blocks, replaced)", "gate", mech="datapack",
+        notes="stone bricks no longer work: the portal is built at the bottom of the deep mine")
+    row(f"mechanic:{NS}:utheric_infection", "Utheric infection", "mechanic", ACT, "utheric growths and the infected depths", "keep",
+        mech="none", notes="a hazard; Virulent Resistance from purified food. A pollution cousin of #321's firedamp")
+    row(f"mechanic:{NS}:stoneborn_trades", "Stoneborn trades", "mechanic", ACT, "Stoneborn in the forests", "hook",
+        mech="core-hook", notes="its wares are in code; bring them to the pack's coins and acts (#617)")
+    row(f"loot:{NS}:*", "Undergarden chests and drops", "loot", ACT, "per table: Act 4, the catacombs Act 5", "loot",
+        mech="datapack", notes="gear and diamonds out (act materials in their place), enchantments stripped")
+
+# ---------------------------------------------------------------- data pack
+def datapack(d):
+    for rid, r in sorted(d["recipes"].items()):
+        if not rid.startswith(NS + ":"): continue
+        res = r.get("result"); out = res.get("id", "") if isinstance(res, dict) else ""
+        if is_gear(out):
+            W(f"{NS}/recipe/{rid.split(':')[1]}.json", OFF)
+    cat = dict(d["recipes"]["undergarden:catalyst"])
+    cat["key"] = dict(cat["key"], C={"tag": "c:ingots/steel"})
+    W(f"{NS}/recipe/catalyst.json", cat)
+    W(f"{NS}/tags/block/portal_frame_blocks.json", {"replace": True, "values": FRAME})
+    pf = d["worldgen"]["worldgen/undergarden:placed_feature/diamond_ore"]
+    W(f"{NS}/worldgen/placed_feature/diamond_ore.json",
+      dict(pf, placement=[{"type": "minecraft:count", "count": 0}] + [p for p in pf["placement"] if p.get("type") != "minecraft:count"]))
+    report = {}
+    for tid, tbl in sorted(d["loot_tables"].items()):
+        path = tid.split(":", 1)[1]
+        if not tid.startswith(NS + ":") or path.startswith("blocks/"): continue
+        mob = path.split("/")[-1] if path.startswith("entities/") else None
+        act = TABLE_ACT.get(path) or (MOBS[mob][1] if mob in MOBS else ACT)
+        if path == "entities/forgotten_guardian":
+            out = gl.boss([gl.it("undergarden:forgotten_ingot", 1, 2), gl.it("undergarden:forgotten_nugget", 4, 12)], DEEP, 4, 8,
+                          extra=[{"rolls": 1, "entries": [gl.it("undergarden:music_disc_relict"), {"type": "minecraft:empty", "weight": 9}]}])
+            changes = ["custom: the forgotten ingot (core), nuggets, gold coins, a disc"]
+        else:
+            ctx = gl.Ctx(act, tid); out = gl.rewrite_table(tbl, ctx); changes = sorted(set(ctx.changes))
+            if not changes: continue
+        W(f"{NS}/loot_table/{path}.json", out); report[tid] = (act, changes)
+    return report
+
+def foods():
+    out = {}
+    for p, (cal, ca, pr, fa, vi, tier, group, poison) in FOOD.items():
+        e = {"calories": cal, "carbs": ca, "protein": pr, "fat": fa, "vitamins": vi, "tier": tier, "group": group}
+        if poison: e["poison"] = poison
+        out[f"{NS}:{p}"] = e
+    with open(FOODS, "w") as f: json.dump(out, f, indent=2); f.write("\n")
+
+def main(argv):
+    idx = argv[argv.index("--index") + 1] if "--index" in argv else "/home/user/content-index"
+    d = load(idx)
+    ledger(d); report = datapack(d); foods()
+    header = ["mod", "item", "name", "kind", "act", "gate", "station", "skill", "level", "change", "mechanism", "replaced_by", "notes"]
+    with open(LEDGER, "w", newline="") as f:
+        w = csv.writer(f, lineterminator="\n"); w.writerow(header); w.writerows(rows)
+    for tid, (act, ch) in sorted(report.items()):
+        print(f"{tid} (Act {act}): {', '.join(ch)}")
+    print(len(rows), "ledger rows;", len(report), "loot overrides")
+
+if __name__ == "__main__":
+    main(sys.argv[1:])

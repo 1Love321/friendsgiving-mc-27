@@ -382,3 +382,17 @@ have been loaded in a game yet.
 3. **Aquamirae's names (licence).** The Obscuria Modding License forbids presenting the mod under another name. The
    pack's rename rule therefore applies to in-game item and mob names in our resource pack only, and the mod list and
    credits keep "Aquamirae". Applied: no rename yet; the style pass does it this way.
+
+## undergarden
+
+1. **The Forgotten Guardian is an Act 5 mini-boss, not a rung.** The Undergarden's core (the forgotten ingot) comes
+   from it, in the catacombs. Options: (a) a mini-boss beside the Act 5 Overworld bosses; (b) a rung of its own on the
+   Recurrence ladder, with a boss plan in `docs/bosses/`. Recommend and applied: (a). The ladder's rungs stay ours, and
+   the layer stays small.
+2. **Cloggrum is a building metal, not a Tinkers tier.** Its tools were plain iron-tier stats with no verb, and stat-only
+   tiers are collisions. Options: (a) keep it for Undergarden building blocks and the Crumbling Catalyst only; (b) merge
+   it into iron (its ore drops raw iron); (c) give it a Tinkers trait. Recommend and applied: (a). #616 can reopen it.
+3. **The portal is built from deepslate masonry.** `undergarden:portal_frame_blocks` is replaced by deepslate and
+   depthrock bricks and tiles, so the way down is built where the deep mine ends. Options: (a) as applied; (b) also
+   require the frame to be below a depth line (an Exile Core hook on the Catalyst); (c) the mod's default, stone
+   bricks anywhere. Recommend and applied: (a). (b) is worth doing once #321 sets the deep mine's depth line.
