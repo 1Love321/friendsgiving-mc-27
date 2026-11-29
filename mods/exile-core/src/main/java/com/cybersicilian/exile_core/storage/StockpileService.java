@@ -68,7 +68,7 @@ public final class StockpileService implements StockpileAccess {
     }
 
     /** Takes up to {@code want} from the cell (which holds {@code h}); returns how many were taken. */
-    private static int takeFrom(Level level, BlockPos bp, BlockState s, Held h, int want) {
+    static int takeFrom(Level level, BlockPos bp, BlockState s, Held h, int want) {
         int t = Math.min(want, h.count());
         if (t <= 0) return 0;
         if (s.is(StockpileRegistry.PILE.get()) && level.getBlockEntity(bp) instanceof StockpilePileBlockEntity p) {
