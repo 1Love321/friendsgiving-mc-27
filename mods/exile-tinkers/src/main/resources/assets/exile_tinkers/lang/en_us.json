@@ -154,5 +154,14 @@
   "modifier.exile_tinkers.fit_loose.description": "The head was driven on off true. It shows at the joint; the fit already took its share of the tool's grade.",
   "modifier.exile_tinkers.fit_askew": "Askew",
   "modifier.exile_tinkers.fit_askew.flavor": "Shimmed and leaning",
-  "modifier.exile_tinkers.fit_askew.description": "The head sits crooked on the handle, held with a shim. The fit already took its share of the tool's grade."
+  "modifier.exile_tinkers.fit_askew.description": "The head sits crooked on the handle, held with a shim. The fit already took its share of the tool's grade.",
+  "item.exile_tinkers.gun_barrel": "Gun Barrel",
+  "item.exile_tinkers.gun_lock": "Gun Lock",
+  "item.exile_tinkers.gun_stock": "Gun Stock",
+  "block.exile_tinkers.gunsmith_vise": "Gunsmith's Vise",
+  "exile_tinkers.gun.tooltip.part": "%s: %s %s",
+  "exile_tinkers.gun.tooltip.fit": "Fit: %s",
+  "exile_tinkers.gun.part.barrel": "Barrel",
+  "exile_tinkers.gun.part.lock": "Lock",
+  "exile_tinkers.gun.part.stock": "Stock"
 }

@@ -34,6 +34,8 @@ PARTS = [
     ("broad_axe_head", 4, "hit", 70),
     ("broad_blade", 4, "draw", 80),
     ("large_plate", 4, "hit", 90),
+    ("exile_tinkers:gun_barrel", 3, "punch", 100),   # bored: the punch goes last
+    ("exile_tinkers:gun_lock", 1, "bend", 110),
 ]
 
 HEAT_SOURCES = [
@@ -168,8 +170,9 @@ def main() -> None:
     for name, row in METALS.items():
         write(FORGING / "metals" / f"{name}.json", row)
     for name, ingots, finish, order in PARTS:
-        write(FORGING / "parts" / f"{name}.json",
-              {"result": f"tconstruct:{name}", "ingots": ingots, "finish": finish, "order": order})
+        result = name if ":" in name else f"tconstruct:{name}"
+        write(FORGING / "parts" / f"{result.split(':')[1]}.json",
+              {"result": result, "ingots": ingots, "finish": finish, "order": order})
     write(FORGING / "heat_sources.json", {"sources": HEAT_SOURCES})
     write(FORGING / "anvils.json", {"anvils": ANVILS})
     for name, row in QUENCH.items():
