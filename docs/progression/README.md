@@ -186,3 +186,4 @@ configs are in `/home/user/pack-configs/server/config/`. Vanilla's data is `serv
 | `quark` | quark, zeta, supplementaries, amendments |
 | `decor` | handcrafted, mcwfurnitures, chipped, chiselsandbits, framedblocks, copycats, everycomp, createdeco, dndecor, dndesires, createframed, interiors, create_wooden_sails, createharmonics, bits_n_bobs |
 | `vanilla` | minecraft; every vanilla item, block, mob, structure, recipe and loot table |
+| `guns` | irons_artifice, cgs, ntgl; guns are built on Exile Tinkers' assembly bench (docs/guns-and-brewing.md) |
