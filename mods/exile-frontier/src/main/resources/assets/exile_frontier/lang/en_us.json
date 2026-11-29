@@ -85,5 +85,7 @@
   "exile_frontier.wake_log.page.1": "WAKE LOG\n\nIf you can read this, the pod has let you go. That is what it was built for.\n\nYou won't remember going in. None of us do.",
   "exile_frontier.wake_log.page.2": "When the stars fell, they gave up their Resonance to the world. One star never fell.\n\nThe artificers who built this place went down after it, and froze us over the Foundry to wait for whoever could follow.",
   "exile_frontier.wake_log.page.3": "The pods keep us. Each time you fall, yours brings you back and counts. The number on its panel is your Iteration.\n\nSleep in a bed of your own and you'll wake there instead.",
-  "exile_frontier.wake_log.page.4": "WHAT TO DO\n\nTake supplies from the barrels.\n\nGo out the south door. Find food, a roof and a bed.\n\nThe stair in the middle of the hall goes down into the Foundry. Go when you're ready."
+  "exile_frontier.wake_log.page.4": "WHAT TO DO\n\nTake supplies from the barrels.\n\nGo out the south door. Find food, a roof and a bed.\n\nThe stair in the middle of the hall goes down into the Foundry. Go when you're ready.",
+  "exile_frontier.bestiary.resident.lore": "Exiles who woke before you and chose to stay. Each keeps one trade alive and will tell you what they know, if you give them a room with a door, a bed and a light.",
+  "exile_frontier.bestiary.resident.behaviour": "Moves into the first fit room in the Ledger at dawn, keeps to it, opens doors and runs from monsters. Trades from the work block in their room. A resident who dies comes back after a few days once a room is free again."
 }
