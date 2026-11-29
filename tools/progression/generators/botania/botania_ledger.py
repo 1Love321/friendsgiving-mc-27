@@ -141,7 +141,7 @@ r("tiny_planet", "Tiny Planet", "item", 3, "livingrock, stone, mana pearl", "kee
 r("tiny_planet_block", "Tiny Planet block", "block", 3, "a tiny planet", "keep")
 r("abstruse_platform", "Abstruse Platform", "block", 3, "framed livingwood and a mana pearl", "keep", skill="construction")
 r("spectral_platform", "Spectral Platform", "block", 6, "framed dreamwood and pixie dust", "keep", skill="construction")
-r("spectral_rail", "Spectral Rail", "block", 6, "Cut", "cut", rep="create:track (Create trains, Act 5)", notes='Design call rails (Ian, 29 Nov 2026): minecarts and rails are cut; Create trains are the rail logistics')
+r("spectral_rail", "Spectral Rail", "block", 6, "a rail and a spectral platform", "keep")
 r("water_bowl", "Bowl of Water", "item", 0, "a bowl dipped in water", "keep", mech="none")
 r("infrangible_platform", "Infrangible Platform", "block", 3, "-", "hide", notes="Creative only")
 r("fake_air", "Fake air (technical)", "block", 0, "-", "hide", notes="Technical")
@@ -169,8 +169,8 @@ r("mana_pool", "Mana Pool", "block", 3, "livingrock and Resonium (Act 3)", "reci
 r("*diluted_mana_pool", "Diluted Mana Pool", "block", 3, "livingrock slabs and Resonium", "recipe", skill="arcana")
 r("*fabulous_mana_pool", "Fabulous Mana Pool", "block", 6, "shimmerrock or bifrost (Act 6)", "keep", skill="arcana", notes="Same pool, rainbow look")
 r("*creative_mana_pool", "Creative mana pools", "block", 0, "-", "hide", notes="Creative only")
-r("mana_pool_minecart", "Minecart with Mana Pool", "item", 3, "Cut", "cut", rep="botania:mana_spreader (bursts move mana)", notes='Design call rails (Ian, 29 Nov 2026): minecarts and rails are cut; Create trains are the rail logistics')
-r("mana_pump", "Mana Pump", "block", 4, "Cut", "cut", rep="botania:mana_spreader (bursts move mana)", notes='Only fills and empties pool minecarts. Design call rails (Ian, 29 Nov 2026): minecarts and rails are cut; Create trains are the rail logistics')
+r("mana_pool_minecart", "Minecart with Mana Pool", "item", 3, "a mana pool and a minecart", "keep")
+r("mana_pump", "Mana Pump", "block", 4, "livingrock, manasteel", "keep", notes="Fills and empties a pool minecart")
 r("*mana_spreader", "Mana spreaders (and wool-covered ones)", "block", 3, "livingwood, copper, petal, Resonium (Act 3)", "recipe",
   station="exile:arcana_bench", skill="arcana", notes="The one wireless Resonance carrier")
 r("*pulse_mana_spreader", "Pulse Mana Spreader", "block", 3, "a mana spreader and redstone", "keep", skill="arcana")
@@ -461,10 +461,9 @@ r("mob:botania:gaia_guardian", "Gaia Guardian", "boss", 8, "the Gaia ritual (gai
   notes="Normal and hard (Gaia II, a gaia ingot). Spawned mobs drop no equipment (config data)")
 r("mob:botania:pixie", "Pixie", "mob", 8, "the Gaia Guardian's fight", "keep", mech="none", notes="Its fairy-ring source is cut")
 r("mob:botania:pink_wither", "Pink Wither", "mob", 8, "The Pinkinator on a Wither", "keep", mech="none")
-for e in ["mana_burst", "thrown_item", "manastorm_epicenter", "ender_essence_flask", "diluted_ender_essence_cloud",
+for e in ["mana_burst", "thrown_item", "manastorm_epicenter", "mana_pool_minecart", "ender_essence_flask", "diluted_ender_essence_cloud",
           "pure_ender_essence_cloud", "gaia_trap"]:
-    r(f"mob:botania:{e}", f"{e} (entity)", "mob", 3 if e in ("mana_burst", "thrown_item") else 8, "its item", "keep", mech="none")
-r("mob:botania:mana_pool_minecart", "mana_pool_minecart (entity)", "mob", 3, "Its item is cut", "hide", mech="none")
+    r(f"mob:botania:{e}", f"{e} (entity)", "mob", 3 if e in ("mana_burst", "thrown_item", "mana_pool_minecart") else 8, "its item", "keep", mech="none")
 for e, src in [("mana_spark", "sparks"), ("corporea_spark", "corporea"), ("falling_star", "starcaller"), ("flame_ring", "rod of the Hells"),
                ("magic_missile", "rod of the Unstable Reservoir"), ("thorn_chakram", "chakrams"), ("treasury_weapon", "King's Law"),
                ("vine_ball", "slingshot"), ("luminizer_beam", "luminizers")]:

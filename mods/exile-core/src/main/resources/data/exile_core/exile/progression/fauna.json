@@ -2038,8 +2038,8 @@
     },
     {
       "id": "enderzoology:concussion_charge_minecart",
-      "act": -1,
-      "change": "cut"
+      "act": 1,
+      "change": "keep"
     },
     {
       "id": "enderzoology:concussion_creeper_spawn_egg",
@@ -2053,8 +2053,8 @@
     },
     {
       "id": "enderzoology:confusing_charge_minecart",
-      "act": -1,
-      "change": "cut"
+      "act": 1,
+      "change": "keep"
     },
     {
       "id": "enderzoology:confusing_powder",
@@ -2073,8 +2073,8 @@
     },
     {
       "id": "enderzoology:ender_charge_minecart",
-      "act": -1,
-      "change": "cut"
+      "act": 1,
+      "change": "keep"
     },
     {
       "id": "enderzoology:ender_fragment",

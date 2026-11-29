@@ -4180,8 +4180,8 @@
     },
     {
       "id": "botania:mana_pool_minecart",
-      "act": -1,
-      "change": "cut"
+      "act": 3,
+      "change": "keep"
     },
     {
       "id": "botania:mana_powder",
@@ -4196,8 +4196,8 @@
     },
     {
       "id": "botania:mana_pump",
-      "act": -1,
-      "change": "cut"
+      "act": 4,
+      "change": "keep"
     },
     {
       "id": "botania:mana_pylon",
@@ -6798,8 +6798,8 @@
     },
     {
       "id": "botania:spectral_rail",
-      "act": -1,
-      "change": "cut"
+      "act": 6,
+      "change": "keep"
     },
     {
       "id": "botania:spectranthemum",

@@ -310,7 +310,6 @@ ITEMS = [
     ("friendsandfoes:totem_of_illusion", "keep", 2, "The Illusioner drops it", "", "Charm: one verb (decoys when you'd die)"),
     # Ender Zoology
     ("enderzoology:hunting_bow*", "cut", "-", GEAR, "Tinkers bows", ""),
-    ("enderzoology:*_charge_minecart", "cut", "-", "Cut", "the charge itself (thrown)", "Minecarts are cut (design call rails)"),
     # Enderman Overhaul
     ("endermanoverhaul:corrupted_blade", "cut", "-", GEAR, "Tinkers swords", ""),
     ("endermanoverhaul:corrupted_shield*", "cut", "-", GEAR, "Tinkers shields", ""),

@@ -37,7 +37,7 @@ mowziesmobs,mowziesmobs:umvuthana_mask_misery,Mask of Misery,item,-,removed: all
 mowziesmobs,mowziesmobs:umvuthana_mask_rage,Mask of Rage,item,-,removed: all gear is Tinkers,,,,cut,datapack,Tinkers + Apotheosis (gear family),"recipe off, out of every loot table"
 mowziesmobs,mowziesmobs:naga_fang,Naga Fang,item,3,Naga (coastal cliffs),,,,keep,none,,Venom modifier ingredient (gear family)
 mowziesmobs,mowziesmobs:bluff_rod,Bluff Rod,item,5,Bluff (around the Monastery),,,,keep,none,,the Sculptor's trade
-mowziesmobs,mowziesmobs:captured_grottol,Captured Grottol,item,1,"Needs a minecart, which is cut",,,,hide,datapack,,its smelt-to-diamond recipes are off (diamond is Act 6); minecarts are cut (design call rails)
+mowziesmobs,mowziesmobs:captured_grottol,Captured Grottol,item,1,a Grottol caught in a minecart,,,,keep,none,,its smelt-to-diamond recipes are off (diamond is Act 6)
 mowziesmobs,mowziesmobs:foliaath_seed,Foliaath Seed,item,3,Foliaath (jungle),,,,keep,none,,plants a Foliaath guard
 mowziesmobs,mowziesmobs:glowing_jelly,Luminous Jelly,item,1,Lantern (dark forest),,,,keep,none,,food: food family row
 mowziesmobs,mowziesmobs:elokosa_paw_new,Paw of the New Moon,item,3,Elokosa (jungle),,,,keep,none,,"accessory charm, moon phases"

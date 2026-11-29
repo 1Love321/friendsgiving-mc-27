@@ -116,6 +116,9 @@
   "create:elevator_pulley": {
     "build": 8
   },
+  "create:cart_assembler": {
+    "build": 8
+  },
   "create:mechanical_drill": {
     "build": 8
   },
