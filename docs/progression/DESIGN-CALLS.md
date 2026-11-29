@@ -28,10 +28,11 @@ Rulings R1-R12 that settled cross-family conflicts are in `WAVE2.md`.
 
 ## computers
 
-1. **No mining, felling, farming, fighting or crafting turtles.** CC makes those upgrades from vanilla diamond tools
-   and the crafting table, both cut (rule 6, #170), and Tinkers tools lose their materials inside a turtle. Options: (a)
-   cut them; turtles move, place, sort and scout, digging stays with Create's drills, crafting with mechanical crafters;
-   (b) an Exile Core turtle drill head at Act 4 as a `computercraft:tool` upgrade (new content). Default: (a). #534
+1. **Tool turtles take Tinkers tools.** CC makes its tool upgrades from vanilla diamond tools, which are cut (rule 6).
+   **Decided (Ian, 29 Nov 2026): "work turtles; but genericized to tinkers tools".** Five pack upgrades (mining,
+   felling, digging, farming, fighting) each take any Tinkers tool of that kind and keep the whole tool; a turtle hits
+   with the tool's attack damage (TurtleToolDamageMixin). The crafting turtle stays cut with the crafting table
+   (#170). #534
 2. **The CC terminal is an allowed menu** (#38), like AE2's terminals; monitors are the in-world surface. Default applied.
 
 ## create-core

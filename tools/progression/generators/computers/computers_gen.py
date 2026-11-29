@@ -15,6 +15,14 @@ tin plate as the solder (C10g gives tin the circuit step), copper wire for anyth
 for the mechanisms (drive and printer), steel plate for a body under load (the turtle), and a precision mechanism
 with the three primary dyes for the colour tier (colour screen, mouse and touch). Gold stays gilding.
 
+Tool turtles take Tinkers tools, any materials and modifiers (Ian, 29 Nov 2026: "work turtles; but genericized to
+tinkers tools"). It also writes, from TOOL_JOBS:
+  - datapacks/exile-progression/data/exile_core/computercraft/turtle_upgrade/tinkers_<job>.json: one CC tool upgrade
+    per job, taking any tool in the job's tag. CC keeps the whole stack, so materials, modifiers, wear and Tinkers'
+    own harvest logic carry over.
+  - mods/exile-core/.../data/exile_core/tags/item/turtle_tools[/<job>].json: the job tags, disjoint so one tool
+    makes one kind of turtle. Exile Core's TurtleToolDamageMixin reads the umbrella tag: a turtle hits with its
+    tool's own attack damage.
 What else the family relies on lives in Exile Core and is edited there, not here:
   - data/exile_core/tags/block/needs_power.json: computers, turtles and the redstone relay emit redstone only with
     a power source beside them (PowerCells, "redstone runs on electricity").
@@ -30,6 +38,8 @@ import sys
 ROOT = os.path.dirname(os.path.dirname(os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))))
 DP = os.path.join(ROOT, "datapacks/exile-progression/data/computercraft/recipe")
 LEDGER = os.path.join(ROOT, "docs/progression/ledger/computers.csv")
+UPGRADES = os.path.join(ROOT, "datapacks/exile-progression/data/exile_core/computercraft/turtle_upgrade")
+CORE_TAGS = os.path.join(ROOT, "mods/exile-core/src/main/resources/data/exile_core/tags/item")
 OFF = {"neoforge:conditions": [{"type": "neoforge:false"}]}
 LOADED = [{"type": "neoforge:mod_loaded", "modid": "computercraft"}]
 NS = "computercraft"
@@ -94,6 +104,36 @@ REWRITES = {
                                       {"I": I, "W": W, "Y": {"item": "minecraft:ender_eye"}}),
 }
 
+# Tool turtles by job: (job, CC's adjective key, breakable block tag or None, Tinkers tools). The tags are disjoint
+# (Tinkers' own pickaxes/axes/shovels tags overlap: the mattock and pickadze are in two), and hold only the tools
+# the gear ledger keeps. CC's matching jobs set the breakable tags; mining and felling dig anything, and the tool
+# itself decides speed and drops. The multiplier is 1: TurtleToolDamageMixin already counts the tool's damage.
+TOOL_JOBS = [
+    ("mining", "diamond_pickaxe", None, ["pickaxe", "sledge_hammer", "pickadze", "war_pick"]),
+    ("felling", "diamond_axe", None, ["hand_axe", "broad_axe", "mattock", "minotaur_axe"]),
+    ("digging", "diamond_shovel", "computercraft:turtle_shovel_harvestable", ["excavator"]),
+    ("farming", "diamond_hoe", "computercraft:turtle_hoe_harvestable", ["kama", "scythe"]),
+    ("fighting", "diamond_sword", "computercraft:turtle_sword_harvestable", ["dagger", "sword", "cleaver", "swasher"]),
+]
+
+
+def tool_upgrade(job, adjective, breakable):
+    body = {"neoforge:conditions": [{"type": "neoforge:mod_loaded", "modid": "tconstruct"}],
+            "type": "computercraft:tool",
+            "adjective": {"translate": f"upgrade.minecraft.{adjective}.adjective"},
+            "item": {"tag": f"exile_core:turtle_tools/{job}"},
+            "damageMultiplier": 1.0,
+            "allowEnchantments": True,
+            "consumeDurability": "always"}
+    if breakable:
+        body["breakable"] = breakable
+    return body
+
+
+def tag(values):
+    return {"values": [{"id": v, "required": False} if ":" in v and not v.startswith("#") else v for v in values]}
+
+
 TOOL_UPGRADES = ["crafting_table", "diamond_axe", "diamond_hoe", "diamond_pickaxe", "diamond_shovel", "diamond_sword"]
 OFF_RECIPES = (
     ["computer_command", "skull_cloudy", "skull_dan200",
@@ -113,8 +153,10 @@ ST = "exile:engineering_bench"
 G3 = "Engineering 15 at the engineering bench"
 G4 = "Engineering 22 at the engineering bench"
 COLOUR_GATE = f"{G4}; the plain one with red, green and blue dyes and a precision mechanism"
-NO_TOOLS = ("the turtle's digging, farming, fighting and crafting upgrades are crafted from vanilla diamond tools "
-            "and the crafting table, both cut (rule 6, #170)")
+TOOLS_NOTE = ("A Tinkers tool beside the turtle in a crafting grid (CC's upgrade recipe), or turtle.equipLeft(): "
+              "pickaxe, sledge hammer, pickadze or war pick mines; hand axe, broad axe, mattock or minotaur axe "
+              "fells; excavator digs; kama or scythe farms; dagger, sword, cleaver or swasher fights. The turtle keeps "
+              "the whole tool (materials, modifiers, wear) and hits with its attack damage (TurtleToolDamageMixin)")
 
 COLS = ["mod", "item", "name", "kind", "act", "gate", "station", "skill", "level", "change", "mechanism", "replaced_by",
         "notes"]
@@ -162,8 +204,8 @@ ROWS = [
      "", "Takes a wireless modem or speaker by CC's upgrade recipe"),
     (NS, f"{NS}:turtle_normal", "Turtle", "block", "4", f"{G4}; a computer in a steel body with a chest", ST,
      "engineering", "22", "recipe", "datapack", "",
-     f"Moves, places, sorts and scouts; keeps its modem and speaker upgrades. Default: {NO_TOOLS}, so digging stays "
-     "with Create's drills and crafting with mechanical crafters (design call)"),
+     "Moves, places, sorts and scouts; takes a modem, a speaker, or a Tinkers tool to mine, fell, dig, farm or "
+     "fight (mechanic:turtle_tool_upgrades)"),
     (NS, f"{NS}:computer_advanced", "Advanced Computer", "block", "4", COLOUR_GATE, ST, "engineering", "22", "recipe",
      "datapack", "", "Colour, mouse and touch: a verb of its own, not a bigger number. Gold stays gilding"),
     (NS, f"{NS}:monitor_advanced", "Advanced Monitor", "block", "4",
@@ -180,9 +222,11 @@ ROWS = [
      "operators' commands", "Needs a command block; creative only"),
     (NS, "recipe:computercraft:skull_*", "Player-head easter eggs", "recipe", "-", "none", "", "", "", "cut",
      "datapack", "none", "A monitor or command computer into a named player head"),
-    (NS, "mechanic:turtle_tool_upgrades", "Mining, felling, farming, fighting and crafting turtles", "mechanic", "-",
-     "none", "", "", "", "cut", "datapack", "create:mechanical_drill, create:mechanical_crafter, Tinkers tools",
-     f"Default: {NO_TOOLS}; their display recipes are off. Design call in families/computers.md"),
+    (NS, "mechanic:turtle_tool_upgrades", "Mining, felling, digging, farming and fighting turtles", "mechanic", "4",
+     "A turtle and a Tinkers tool", "", "", "", "hook", "core-hook", "", TOOLS_NOTE + ". CC's diamond tool "
+     "upgrades stay registered but their display recipes are off: the tools are cut (rule 6)"),
+    (NS, "mechanic:crafting_turtle", "Crafting turtle", "mechanic", "-", "none", "", "", "", "cut", "datapack",
+     "create:mechanical_crafter", "CC makes it from the crafting table, which is cut (#170); its display recipes are off"),
     (NS, "mechanic:create_peripherals", "Create peripherals", "mechanic", "3",
      "A computer or wired modem beside Create's speed controller, sequenced gearshift, gauges, display link, nixie "
      "tube, station, signal, track observer, stock ticker, packager, frogport or postbox", "", "", "", "keep", "none",
@@ -215,11 +259,16 @@ def main(argv):
         write_json(os.path.join(DP, name + ".json"), body)
     for name in OFF_RECIPES:
         write_json(os.path.join(DP, name + ".json"), OFF)
+    for job, adjective, breakable, tools in TOOL_JOBS:
+        write_json(os.path.join(UPGRADES, f"tinkers_{job}.json"), tool_upgrade(job, adjective, breakable))
+        write_json(os.path.join(CORE_TAGS, "turtle_tools", job + ".json"), tag([f"tconstruct:{t}" for t in tools]))
+    write_json(os.path.join(CORE_TAGS, "turtle_tools.json"), tag([f"#exile_core:turtle_tools/{j[0]}" for j in TOOL_JOBS]))
     with open(LEDGER, "w", newline="", encoding="utf-8") as f:
         w = csv.writer(f)
         w.writerow(COLS)
         w.writerows(ROWS)
-    print(f"{len(REWRITES)} CC recipes rewritten, {len(OFF_RECIPES)} switched off; {len(ROWS)} ledger rows")
+    print(f"{len(REWRITES)} CC recipes rewritten, {len(OFF_RECIPES)} switched off, {len(TOOL_JOBS)} Tinkers turtle "
+          f"upgrades; {len(ROWS)} ledger rows")
     if argv:
         left = unhandled(argv[0])
         if left is None:

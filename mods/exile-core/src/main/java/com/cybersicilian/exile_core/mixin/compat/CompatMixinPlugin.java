@@ -9,16 +9,18 @@ import org.spongepowered.asm.mixin.extensibility.IMixinInfo;
 
 /**
  * Applies a compat mixin only when its mod is installed: the package under {@code mixin.compat} names the mod
- * ({@code pack} is Sophisticated Backpacks). Without this, a missing target class is a load error.
+ * ({@code pack} is Sophisticated Backpacks, {@code computercraft} is CC: Tweaked). Without this, a missing target class is a load error.
  */
 public final class CompatMixinPlugin implements IMixinConfigPlugin {
     private static final String ASTIKOR = "com.cybersicilian.exile_core.mixin.compat.astikor.";
     private static final String PACK = "com.cybersicilian.exile_core.mixin.compat.pack.";
+    private static final String COMPUTERCRAFT = "com.cybersicilian.exile_core.mixin.compat.computercraft.";
 
     @Override
     public boolean shouldApplyMixin(String targetClassName, String mixinClassName) {
         if (mixinClassName.startsWith(ASTIKOR)) return loaded("astikorcartsredux");
         if (mixinClassName.startsWith(PACK)) return loaded("sophisticatedbackpacks");
+        if (mixinClassName.startsWith(COMPUTERCRAFT)) return loaded("computercraft");
         return true;
     }
 
