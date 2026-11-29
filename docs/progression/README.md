@@ -114,6 +114,13 @@ physical station (a Create press, a Tinkers smeltery) is its own station: use it
    not built yet (stations, wiring, stockpiles, the Ledger), the row is `hook` with `replaced_by` and the issue: the
    thing stays playable until the hook lands, and the ledger says what happens then.
 10. **Don't block on balance.** Use sensible defaults, record them, and put real choices in `design-calls`.
+11. **Every material has its own role** (Ian, 2026-11-29). Each material brings one signature verb no other material
+    has: a Tinkers trait, a machine part only it makes, a reagent role, or a world job (heat, fuel, shielding). This
+    holds for every recipe, not only tools: each material is the ingredient for one kind of part (copper for whatever
+    carries power, bronze for whatever faces water), and a recipe picks its metal by that role, never as its act's
+    gate. If B could replace A everywhere and only the numbers changed, merge one into the other or give it a verb. The role table
+    and the open collisions are in [material-roles.md](material-roles.md); a family that adds or cuts a material
+    updates it.
 
 ## How changes are made (mechanisms)
 
@@ -134,6 +141,10 @@ No KubeJS (ROSTER.md: data packs instead). In order of preference:
   ChemLib fluid ids and tag-as-item ingredients the boot test refuses; idempotent), then
   `python3 datapacks/tools/check_datapacks.py`, `tools/progression/check_merges.py --check` and `check_holes.py`.
   `tools/progression/consolidate.py` lists look-alikes, dead ends and single-use chains per family.
+- **The industry weave** (`weave.json`): the hand-offs between the tech mods (Create, Crafts & Additions, TFMG, Diesel,
+  Oritech, AE2, CelesTech, Cosmonautics), each tier's signature parts going into the next tier's. A recipe change to a
+  machine in those mods must keep every hand-off: run `python3 tools/progression/check_weave.py --index DIR`, which
+  writes `weave.md` (hand-offs, who takes parts from whom, islands) and fails on a broken one.
 - **Config** `pack/config/<file>` for common, client and server configs alike. NeoForge 21.1 reads server configs from `config/` (a world's `serverconfig/` only overrides them), and `defaultconfigs/` only seeds a file that does not exist yet, so a pack value there never reaches an instance that already ran.
   Write only the keys the pack changes, with a comment saying why; NeoForge fills in the rest.
 - **Exile Core data** (per-mod files only): `exile/skill_xp/<mod>.json`, `exile/furniture/<mod>.json`,
@@ -181,6 +192,9 @@ configs are in `/home/user/pack-configs/server/config/`. Vanilla's data is `serv
 | `gear` | tconstruct, mantle, apotheosis, apothic_enchanting, apothic_attributes, apothic_spawners, create_sa, creategoggles, bettercombat, firstaid, parcool, gravestone, ftbultimine; and every tool, weapon and armor item in every other mod |
 | `late-tech` | oritech, celestech, creatingspace, rocketnautics; Oritech is our fork in mods/oritech, Cosmonautics is rocketnautics |
 | `magic` | irons_spellbooks, irons_lib, create_enchantment_industry, patchouli, guideme |
+| `ars` | ars_nouveau, nuggets, infiniverse; one of the Resonant Art's four mods (`magic-roots.md`) |
+| `botania` | botania; one of the Resonant Art's four mods (`magic-roots.md`) |
+| `vitae` | neovitae, modonomicon; Neo Vitae stands in for Blood Magic (`magic-roots.md`) |
 | `bosses` | mowziesmobs, incendium, nullscape, amplified_nether, terralith, tectonic, lithostitched, create_ltab, lootr, immersive_portals_core, betterdungeons, bettermineshafts, betterstrongholds, betteroceanmonuments, betterdeserttemples, betterjungletemples, betterwitchhuts, betterfortresses, betterendisland, yungsbridges, yungsextras |
 | `twilight` | twilightforest |
 | `quark` | quark, zeta, supplementaries, amendments |

@@ -171,6 +171,21 @@ Rulings R1-R12 that settled cross-family conflicts are in `WAVE2.md`.
 Unverified: `priestHouseWeight = 0` (its allowed range isn't printed in the config); the effects of the kept loot-only
 accessories (betrayer signet, wicked bone ring, lurker ring, warding amulet, resonance charm) are assumed to be verbs.
 
+## ars, botania, vitae (the Resonant Art, #382)
+
+The three families joined on 2026-11-29 under one design, [magic-roots.md](magic-roots.md). Each family's calls, with
+the defaults applied, are in its notes:
+
+- [ars.md](families/ars.md#design-calls-default-applied): infusion costs at one tenth of the fixed rate; six more
+  glyphs cut; warp portals and the planarium cut; kept apparatus recipes and the Drygmy cost no Source until #384;
+  the infinite rituals moved to Act 7.
+- [botania.md](families/botania.md#design-calls-each-with-the-default-applied): rune catalysts dropped on the
+  apparatus; a terrasteel nugget is the Act 6 elven gate; the kept functional flowers and lenses; the Cirrus Amulet
+  kept.
+- [vitae.md](families/vitae.md#design-calls-default-applied): the Demon Realm reached through two stand-in rituals
+  until Ars' brazier can open it; altar tiers 4 and 5 take certus and platinum, not dungeon drops; slates in the pool
+  from Act 3; the kept sigil list.
+
 ## materials
 
 1. **Foundry overlap.**

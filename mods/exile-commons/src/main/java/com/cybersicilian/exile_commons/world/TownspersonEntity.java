@@ -62,7 +62,8 @@ public class TownspersonEntity extends PathfinderMob {
 
     public static AttributeSupplier.Builder createAttributes() {
         return createMobAttributes().add(Attributes.MAX_HEALTH, 40.0)
-                .add(Attributes.MOVEMENT_SPEED, 0.5).add(Attributes.FOLLOW_RANGE, 24.0);
+                .add(Attributes.MOVEMENT_SPEED, 0.5).add(Attributes.FOLLOW_RANGE, 24.0)
+                .add(Attributes.ATTACK_DAMAGE, 2.0); // fists, for when a command post sends them to fight
     }
 
     @Override protected void defineSynchedData(SynchedEntityData.Builder builder) {

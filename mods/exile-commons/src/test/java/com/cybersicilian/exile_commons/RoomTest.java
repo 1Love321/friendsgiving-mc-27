@@ -33,6 +33,14 @@ class RoomTest {
     }
 
     @Test
+    void commandPostRoomIsTypedByItsPost() {
+        RoomTypeRules.Verdict post = RoomTypeRules.classify(room(Map.of("command_post", 1, "seat", 1), Set.of()));
+        assertEquals(RoomType.COMMAND_POST, post.best());
+        assertTrue(post.confident());
+        assertNotEquals(RoomType.COMMAND_POST, RoomTypeRules.classify(room(Map.of("desk", 2), Set.of())).best());
+    }
+
+    @Test
     void townHallRequiresLedgerFixture() {
         assertNotEquals(RoomType.TOWN_HALL, RoomTypeRules.classify(
                 room(Map.of("meeting_table", 3, "banner", 4), Set.of())).best());

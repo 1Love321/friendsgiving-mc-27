@@ -23,7 +23,7 @@ constructs, whips, sentries or accessories exist yet, and nothing pays Channelin
 | 3 Mossback Engine | none | Stormwire rod (lightning), Quarry staff (nature) | Rare ink (lapis) | Lantern wisps | Siphon locket, Resonance coil | Rare ink; expulsion ring; Liquid Resonance from a stand-in mixer recipe. Resonium is refined from here, so Resonance machines start here |
 | 4 Foundry Keeper | fire | Cinder wand, Ember brazier (fire) | none | Ember imp | Conductor's baton | Fire school; fireward ring; Blaze Enchanter; pyromancer tower; Lich scrolls (two are blood, a school early, as intended: see 11) |
 | 5 Overworld bosses | blood | Grave lantern (blood) | Grimoire (6 pages); epic ink (cobalt) | Grave moth swarm | Spellguard charm | Enchanted Spell Book; epic ink; the Dead King and Tyros |
-| 6 The Warden | eldritch | Lodestone staff (eldritch) | none | Stormwire drones | Mirror pendant | Eldritch school (echo shard, knowledge fragments). **The Design tab still lists Ars Nouveau here (see 4)** |
+| 6 The Warden | eldritch | Lodestone staff (eldritch) | none | Stormwire drones | Mirror pendant | Eldritch school (echo shard, knowledge fragments). **The Design tab lists Ars Nouveau here, but it opens at Act 3 (see 4)** |
 | 7 The Wither | none | Starmoss wand (holy) | Legendary ink (certus) | Stone warden | Starcharm | Legendary ink; affix augmentor |
 | 8 Ender Dragon | ender | Void staff (ender) | Codex (9 pages) | none | none | Ancient Codex; portal frames and the pocket dimension |
 | 9 Second wave | none | none | none | Starling | none | **Nothing (see 8)** |
@@ -51,8 +51,10 @@ The rest are notes for the hooks in #121 and #99.
    nature: watering crops is a nature verb, and Iron's ice school stays with the Frost needle. Act 7 then has no new
    focus. Legendary ink, the Starcharm and the Stone warden are its magic, and that is enough.
 4. **Ars Nouveau in the Design tab.** The Act 6 row reads "Echo resonators: Apotheosis enchanting tiers, Ars Nouveau".
-   The Magic tab and the roster put Ars Nouveau out. Fix: change the row to "Echo resonators: Apotheosis enchanting
-   tiers, the eldritch school".
+   The Magic tab and the roster put Ars Nouveau out. **Superseded the same day:** Ian brought in Ars Nouveau, Botania
+   and Blood Magic (Neo Vitae), rooted in the one magic ([magic-roots.md](magic-roots.md), #382). Ars Nouveau opens at
+   Act 3, so the Act 6 row is still wrong. Fix: change it to "Echo resonators: Apotheosis enchanting tiers, the eldritch
+   school", and put Ars Nouveau and Botania on Act 3's row and Neo Vitae on Act 5's.
 5. **The completeness rule costs about fifteen items.** The rule says every school has a wand, a staff, a sentry and a
    construct "by the time it is fully open". After fixes 2 and 3, the tab has 12 wands and staves, 4 sentries and 8
    constructs for nine schools. Only fire has both a wand and a staff, and the sentries cover three schools (lightning,
