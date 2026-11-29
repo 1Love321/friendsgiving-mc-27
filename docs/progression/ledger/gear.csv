@@ -84,7 +84,12 @@ tconstruct,tconstruct:small_axe_head,Small Axe Head,item,0,"Part builder from a 
 tconstruct,tconstruct:small_blade,Small Blade,item,0,"Part builder from a Tinkers material of the act (stone, flint, wood at Act 0), or cast in the smeltery from Act 1",tconstruct:part_builder,smithing,1,keep,,,
 tconstruct,tconstruct:adze_head,Adze Head,item,0,"Part builder from a Tinkers material of the act (stone, flint, wood at Act 0), or cast in the smeltery from Act 1",tconstruct:part_builder,smithing,1,keep,,,
 tconstruct,tconstruct:tool_handle,Tool Handle,item,0,"Part builder from a Tinkers material of the act (stone, flint, wood at Act 0), or cast in the smeltery from Act 1",tconstruct:part_builder,smithing,1,keep,,,
-tconstruct,tconstruct:tool_binding,Tool Binding,item,0,"Part builder from a Tinkers material of the act (stone, flint, wood at Act 0), or cast in the smeltery from Act 1",tconstruct:part_builder,smithing,1,keep,,,
+tconstruct,tconstruct:tool_binding,Tool Binding,item,0,"By hand on the crafting stump at Act 0: two cordage, bark strips, rawhide strips, string or vines (recipe/act0); part builder from Act 1, or cast in the smeltery",exile_core:crafting_stump,,,recipe,datapack,,"Cordage is the always-there binding (grass fibre, any biome); daggers need no binding"
+exile_tinkers,exile_tinkers:plant_fibre,Plant Fibre,item,0,"Short or tall grass and ferns broken by hand (1 in 3), or with a blade (3 in 4, one or two)",,,,keep,datapack,,"Loot modifiers exile_tinkers:plant_fibre and plant_fibre_cut (blades: #exile_tinkers:fibre_cutters); first hour step 1"
+exile_tinkers,exile_tinkers:cordage,Cordage,item,0,Three plant fibre twisted on the crafting stump,exile_core:crafting_stump,construction,1,keep,datapack,,"Two make a cordage binding (material exile_tinkers:cordage, trait retwined); in #exile_core:cordage for the bow drill, stakes and basket; first hour step 2"
+exile_tinkers,exile_tinkers:bark_strip,Bark Strip,item,0,Strip any log with an axe or a bark-bound tool,,,,keep,core-hook,,"Exile Tinkers act0/BarkStrips; two make a bark binding (material exile_tinkers:bark, trait tconstruct:stripping); first hour step 5"
+exile_tinkers,exile_tinkers:rawhide_strip,Rawhide Strip,item,0,"Adult hoofed animals drop one or two (#exile_tinkers:drops_rawhide: cows, pigs, sheep, goats, horses, llamas, camels...)",,,,keep,datapack,,"Loot modifier exile_tinkers:rawhide; two make a rawhide binding (material exile_tinkers:rawhide, trait tconstruct:hydraulic); first hour step 6"
+exile_tinkers,mechanic:exile_tinkers:act0_first_hour,Act 0 first hour,mechanic,0,start,,,,keep,none,,"Walkthrough in docs/act0-first-hour.md: grass fibre and sticks, cordage, flint knife (no binding), stump and Tinker Station, first bound tool, bark, rawhide; the first_steps hints chain each step to the next"
 tconstruct,tconstruct:arrow_head,Arrow Head,item,0,"Part builder from a Tinkers material of the act (stone, flint, wood at Act 0), or cast in the smeltery from Act 1",tconstruct:part_builder,smithing,1,keep,,,
 tconstruct,tconstruct:arrow_shaft,Arrow Shaft,item,0,"Part builder from a Tinkers material of the act (stone, flint, wood at Act 0), or cast in the smeltery from Act 1",tconstruct:part_builder,smithing,1,keep,,,
 tconstruct,tconstruct:fletching,Fletching,item,0,"Part builder from a Tinkers material of the act (stone, flint, wood at Act 0), or cast in the smeltery from Act 1",tconstruct:part_builder,smithing,1,keep,,,
@@ -96,7 +101,10 @@ tconstruct,tconstruct:hammer_head,Hammer Head,item,1,"Part builder from a Tinker
 tconstruct,tconstruct:broad_blade,Broad Blade,item,1,"Part builder from a Tinkers material of the act (stone, flint, wood at Act 0), or cast in the smeltery from Act 1; heavy part",tconstruct:smeltery_controller,smithing,5,keep,,,
 tconstruct,tconstruct:broad_axe_head,Broad Axe Head,item,1,"Part builder from a Tinkers material of the act (stone, flint, wood at Act 0), or cast in the smeltery from Act 1; heavy part",tconstruct:smeltery_controller,smithing,5,keep,,,
 tconstruct,tconstruct:large_plate,Large Plate,item,1,"Part builder from a Tinkers material of the act (stone, flint, wood at Act 0), or cast in the smeltery from Act 1; heavy part",tconstruct:smeltery_controller,smithing,5,keep,,,
-tconstruct,tconstruct:tough_handle,Tough Handle,item,1,"Part builder from a Tinkers material of the act (stone, flint, wood at Act 0), or cast in the smeltery from Act 1; heavy part",tconstruct:smeltery_controller,smithing,5,keep,,,
+tconstruct,tconstruct:tough_handle,Tough Handle,item,1,Not offered: see replaced_by,,,,merge,datapack,tconstruct:tool_handle,"One handle part (Ian, 29 Nov 2026): every tool that took a tough handle takes a tool handle in that slot; heavy tools take 2 handles. Recipes off, out of piglin bartering (exile-tinkers tools/gen_one_handle.py)"
+tconstruct,tconstruct:tough_handle_cast,Tough Handle Gold Cast,item,2,Not offered: see replaced_by,,,,merge,datapack,tconstruct:tool_handle_cast,cast creation off with the tough handle
+tconstruct,tconstruct:tough_handle_sand_cast,Tough Handle Sand Cast,item,1,Not offered: see replaced_by,,,,merge,datapack,tconstruct:tool_handle_sand_cast,cast creation off with the tough handle
+tconstruct,tconstruct:tough_handle_red_sand_cast,Tough Handle Red Sand Cast,item,1,Not offered: see replaced_by,,,,merge,datapack,tconstruct:tool_handle_red_sand_cast,cast creation off with the tough handle
 tconstruct,tconstruct:tough_binding,Tough Binding,item,1,"Part builder from a Tinkers material of the act (stone, flint, wood at Act 0), or cast in the smeltery from Act 1; heavy part",tconstruct:smeltery_controller,smithing,5,keep,,,
 tconstruct,tconstruct:helmet_plating,Helmet Plating,item,1,"Part builder from a Tinkers material of the act (stone, flint, wood at Act 0), or cast in the smeltery from Act 1; cast metal",tconstruct:smeltery_controller,smithing,5,keep,,,
 tconstruct,tconstruct:chestplate_plating,Chestplate Plating,item,1,"Part builder from a Tinkers material of the act (stone, flint, wood at Act 0), or cast in the smeltery from Act 1; cast metal",tconstruct:smeltery_controller,smithing,5,keep,,,
@@ -122,11 +130,11 @@ tconstruct,tconstruct:shuriken,Shuriken,item,0,Flint throwing star,tconstruct:ti
 tconstruct,tconstruct:arrow,Arrow,item,0,Tinkers arrows replace vanilla arrows,tconstruct:tinker_station,smithing,1,keep,,,
 tconstruct,tconstruct:longbow,Longbow,item,1,Bow limbs and string; Archery,tconstruct:tinker_station,smithing,5,keep,,,
 tconstruct,tconstruct:crossbow,Crossbow,item,2,Bow parts and a tough binding; Archery,tconstruct:tinker_station,smithing,10,keep,,,
-tconstruct,tconstruct:sledge_hammer,Sledge Hammer,item,1,"Hammer head, tough handle; Blunt; interim mace until Exile Tinkers' hammer (#6)",tconstruct:tinker_station,smithing,5,keep,,,
-tconstruct,tconstruct:excavator,Excavator,item,1,Large plate; 3x3 digging,tconstruct:tinker_station,smithing,5,keep,,,
+tconstruct,tconstruct:sledge_hammer,Sledge Hammer,item,1,"Hammer head, tool handle; Blunt; interim mace until Exile Tinkers' hammer (#6)",tconstruct:tinker_station,smithing,5,keep,,,
+tconstruct,tconstruct:excavator,Excavator,item,1,Large plate; takes 2 tool handles; 3x3 digging,tconstruct:tinker_station,smithing,5,keep,,,
 tconstruct,tconstruct:broad_axe,Broad Axe,item,1,Broad axe head; Blades,tconstruct:tinker_station,smithing,5,keep,,,
-tconstruct,tconstruct:scythe,Scythe,item,1,Tough parts; Farming,tconstruct:tinker_station,smithing,5,keep,,,
-tconstruct,tconstruct:cleaver,Cleaver,item,1,Broad blade; Blades,tconstruct:tinker_station,smithing,5,keep,,,
+tconstruct,tconstruct:scythe,Scythe,item,1,Broad blade and tough binding; takes 2 tool handles; Farming,tconstruct:tinker_station,smithing,5,keep,,,
+tconstruct,tconstruct:cleaver,Cleaver,item,1,Broad blade; takes 2 tool handles; Blades,tconstruct:tinker_station,smithing,5,keep,,,
 tconstruct,tconstruct:battlesign,Battlesign,item,1,Large plate; Blunt,tconstruct:tinker_station,smithing,5,keep,,,
 tconstruct,tconstruct:throwing_axe,Throwing Axe,item,1,Small axe head; Polearms (thrown),tconstruct:tinker_station,smithing,5,keep,,,
 tconstruct,tconstruct:war_pick,War Pick,item,3,Pick and crossbow; Archery,tconstruct:tinker_station,smithing,15,keep,,,

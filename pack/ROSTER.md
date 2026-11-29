@@ -70,7 +70,6 @@ Dependencies pulled in automatically are listed under the mod that needs them. P
 |---|---|---|---|---|
 | Oritech | `oritech` | 1.2.14 | CC-BY-4.0 | Upstream 1.2.15 for compat; our fork in mods/oritech replaces it (#8) |
 | Creating Space | `creating-space` | 1.7.23 | MIT | Overlaps CelesTech; a route into the one space spine |
-| Create Cosmonautics | `create-cosmonatics` | 26.08.307 (beta) | GPL-3.0-or-later | Overlaps CelesTech; a route into the one space spine |
 
 ## Create
 
@@ -130,8 +129,6 @@ Dependencies pulled in automatically are listed under the mod that needs them. P
 
 | Mod | Slug | Version | License | Notes |
 |---|---|---|---|---|
-| Create Aeronautics | `create-aeronautics` | 1.3.3+mc1.21.1 | LicenseRef-Simulated-Project-License |  |
-| Sable | `sable` | 2.0.6+mc1.21.1 | LicenseRef-PolyForm-Shield-License-1.0.0 |  |
 | Create: Ballast | `create-ballast` | 0.1.1 | LicenseRef-All-Rights-Reserved |  |
 | Create: Ornithopter Glider | `create-ornithopter-glider` | 1.2.1+1.21.1 | MIT |  |
 | Create Jetpack | `create-jetpack` | 5.2.1 | LicenseRef-Custom |  |
@@ -286,3 +283,7 @@ Mekanism and Thermal (Oritech instead), Cooking for Blockheads (our own kitchen)
 Advent of Ascension, Trash Cans, AdvancedAE, Applied Flux, ME Requester, Applied Mekanistics, Waystones, Xaero's,
 Tough As Nails, Cold Sweat, Botania, Railways Untold (freezes the server 40-140 s per route and breaks Dynamic Trees), Ars Nouveau (Iron's Spells is the one magic system), Rechiseled (Chipped instead, #91), MineColonies, When Dungeons Arise, JEI (EMI only), KubeJS (data packs instead).
 - Removed 2026-11-29 (progression ledger, materials design call 3): Create: Broken Bad (both builds) and Create: Mad Lab, because drug synthesis has no place on the acts. Their reagents are ChemLib compounds and their effects are Exile Core flasks.
+
+## Set aside
+
+- Create Aeronautics, Sable and Create Cosmonautics (2026-11-29, Ian): Sable's physics step ran twice a tick in every loaded dimension and was the main cause of tick lag in the first-look client (blocks took several tries to break or place). Out of the manifest for now; `exile_compat`'s Sable patches stay and switch off when Sable is absent. See #203.

@@ -1565,7 +1565,7 @@
     {
       "id": "minecraft:cauldron",
       "act": 1,
-      "change": "keep",
+      "change": "merge",
       "skill": "alchemy",
       "level": 5,
       "station": "exile:forge"
@@ -4779,7 +4779,7 @@
     {
       "id": "minecraft:lava_cauldron",
       "act": 1,
-      "change": "keep"
+      "change": "hide"
     },
     {
       "id": "minecraft:lead",
@@ -7194,7 +7194,7 @@
     {
       "id": "minecraft:powder_snow_cauldron",
       "act": 1,
-      "change": "keep"
+      "change": "hide"
     },
     {
       "id": "minecraft:powered_rail",
@@ -9461,7 +9461,7 @@
     {
       "id": "minecraft:water_cauldron",
       "act": 1,
-      "change": "keep"
+      "change": "hide"
     },
     {
       "id": "minecraft:waxed_chiseled_copper",

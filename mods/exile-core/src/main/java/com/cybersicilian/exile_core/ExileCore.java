@@ -45,6 +45,9 @@ public final class ExileCore {
         if (FMLEnvironment.dist == Dist.CLIENT) ExileClient.init(modBus);
         if (FMLEnvironment.dist == Dist.CLIENT) com.cybersicilian.exile_core.adrenaline.client.AdrenalineClient.init(modBus);
         JevSetup.init(modBus, container);
+        com.cybersicilian.exile_core.ledger.Ledger.init(modBus);
+        com.cybersicilian.exile_core.storage.nearby.NearbyStorage.init(modBus);
+        if (FMLEnvironment.dist == Dist.CLIENT) com.cybersicilian.exile_core.ledger.client.LedgerClient.init(modBus);
         BodyInit.init(modBus);
         com.cybersicilian.exile_core.adrenaline.Adrenaline.init(modBus);
         com.cybersicilian.exile_core.purse.Purse.init(modBus);
@@ -59,6 +62,7 @@ public final class ExileCore {
         com.cybersicilian.exile_core.congruency.CongruencyInit.init(modBus);
         com.cybersicilian.exile_core.storage.StorageRegistry.init(modBus, container);
         com.cybersicilian.exile_core.crafting.CraftingRegistry.init(modBus);
+        com.cybersicilian.exile_core.keep.KeptState.init(modBus);
 
         IEventBus game = NeoForge.EVENT_BUS;
         game.register(new com.cybersicilian.exile_core.gear.GearEvents());

@@ -4,5 +4,6 @@
   ],
   "material": "tconstruct:rock#andesite",
   "display": "minecraft:andesite",
-  "knappable": true
+  "knappable": true,
+  "hammer_uses": 64
 }

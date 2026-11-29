@@ -1,5 +1,6 @@
 package com.cybersicilian.exile_core.pottery;
 
+import com.cybersicilian.exile_core.keep.KeepsState;
 import com.cybersicilian.exile.rules.Spoilage;
 import com.cybersicilian.exile_core.food.ExileFood;
 import com.cybersicilian.exile_core.food.FoodStacks;
@@ -20,7 +21,10 @@ import net.neoforged.neoforge.items.ItemStackHandler;
  * {@link Spoilage#rate(Spoilage.Storage, Spoilage.Container)}), so food in a crock ages half as fast. The room is
  * taken as warm until Core reads a room's climate.
  */
-public class PotteryStorageBlockEntity extends BlockEntity {
+public class PotteryStorageBlockEntity extends BlockEntity implements KeepsState {
+    @Override
+    public java.util.Set<String> spilledKeys() { return java.util.Set.of("items", "stored_day"); }
+
     private final Spoilage.Container container;
     private final long[] storedDay;
     private final Handler items;

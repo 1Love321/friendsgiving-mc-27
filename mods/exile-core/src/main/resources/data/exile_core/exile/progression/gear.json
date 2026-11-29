@@ -1477,6 +1477,29 @@
       "change": "cut"
     },
     {
+      "id": "exile_tinkers:bark_strip",
+      "act": 0,
+      "change": "keep"
+    },
+    {
+      "id": "exile_tinkers:cordage",
+      "act": 0,
+      "change": "keep",
+      "skill": "construction",
+      "level": 1,
+      "station": "exile_core:crafting_stump"
+    },
+    {
+      "id": "exile_tinkers:plant_fibre",
+      "act": 0,
+      "change": "keep"
+    },
+    {
+      "id": "exile_tinkers:rawhide_strip",
+      "act": 0,
+      "change": "keep"
+    },
+    {
       "id": "firstaid:adrenaline_injector",
       "act": 2,
       "change": "hook",
@@ -7682,10 +7705,8 @@
     {
       "id": "tconstruct:tool_binding",
       "act": 0,
-      "change": "keep",
-      "skill": "smithing",
-      "level": 1,
-      "station": "tconstruct:part_builder"
+      "change": "recipe",
+      "station": "exile_core:crafting_stump"
     },
     {
       "id": "tconstruct:tool_binding_cast",
@@ -7783,34 +7804,22 @@
     {
       "id": "tconstruct:tough_handle",
       "act": 1,
-      "change": "keep",
-      "skill": "smithing",
-      "level": 5,
-      "station": "tconstruct:smeltery_controller"
+      "change": "merge"
     },
     {
       "id": "tconstruct:tough_handle_cast",
       "act": 2,
-      "change": "gate",
-      "skill": "smithing",
-      "level": 10,
-      "station": "tconstruct:smeltery_controller"
+      "change": "merge"
     },
     {
       "id": "tconstruct:tough_handle_red_sand_cast",
       "act": 1,
-      "change": "keep",
-      "skill": "smithing",
-      "level": 5,
-      "station": "tconstruct:smeltery_controller"
+      "change": "merge"
     },
     {
       "id": "tconstruct:tough_handle_sand_cast",
       "act": 1,
-      "change": "keep",
-      "skill": "smithing",
-      "level": 5,
-      "station": "tconstruct:smeltery_controller"
+      "change": "merge"
     },
     {
       "id": "tconstruct:travelers_boots",

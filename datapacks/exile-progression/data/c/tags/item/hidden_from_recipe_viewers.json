@@ -15970,6 +15970,10 @@
       "required": false
     },
     {
+      "id": "irons_spellbooks:alchemist_cauldron",
+      "required": false
+    },
+    {
       "id": "irons_spellbooks:amethyst_rapier",
       "required": false
     },
@@ -19558,6 +19562,10 @@
       "required": false
     },
     {
+      "id": "minecraft:cauldron",
+      "required": false
+    },
+    {
       "id": "minecraft:cave_spider_spawn_egg",
       "required": false
     },
@@ -19862,6 +19870,10 @@
       "required": false
     },
     {
+      "id": "minecraft:lava_cauldron",
+      "required": false
+    },
+    {
       "id": "minecraft:leather_boots",
       "required": false
     },
@@ -19983,6 +19995,10 @@
     },
     {
       "id": "minecraft:polar_bear_spawn_egg",
+      "required": false
+    },
+    {
+      "id": "minecraft:powder_snow_cauldron",
       "required": false
     },
     {
@@ -20159,6 +20175,10 @@
     },
     {
       "id": "minecraft:warden_spawn_egg",
+      "required": false
+    },
+    {
+      "id": "minecraft:water_cauldron",
       "required": false
     },
     {
@@ -25903,6 +25923,22 @@
     },
     {
       "id": "tconstruct:tinkers_gadgetry",
+      "required": false
+    },
+    {
+      "id": "tconstruct:tough_handle",
+      "required": false
+    },
+    {
+      "id": "tconstruct:tough_handle_cast",
+      "required": false
+    },
+    {
+      "id": "tconstruct:tough_handle_red_sand_cast",
+      "required": false
+    },
+    {
+      "id": "tconstruct:tough_handle_sand_cast",
       "required": false
     },
     {

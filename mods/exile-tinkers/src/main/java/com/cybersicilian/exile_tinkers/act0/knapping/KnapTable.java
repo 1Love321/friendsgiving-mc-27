@@ -33,7 +33,9 @@ import org.jetbrains.annotations.Nullable;
  *       sorts the wheel; {@code materials} (optional) limits it to those Tinkers materials (arrowheads: flint).</li>
  *   <li>{@code stones/<family>.json}: one row per stone family. {@code items} and/or {@code tag} say which items;
  *       {@code knappable} false for a soft stone, which crumbles when laid down; a hard one names the Tinkers
- *       {@code material} its heads are made of and the {@code display} block its chips are drawn with.</li>
+ *       {@code material} its heads are made of and the {@code display} block its chips are drawn with;
+ *       {@code hammer_uses} (optional, default {@value #DEFAULT_HAMMER_USES}) is how many strikes one lasts as a
+ *       hammerstone ({@link HammerWear}).</li>
  * </ul>
  * Rows from every namespace merge; a later pack's file of the same id replaces an earlier one.
  */
@@ -52,9 +54,12 @@ public final class KnapTable extends SimpleJsonResourceReloadListener {
         }
     }
 
-    /** A stone family row. */
+    /** Strikes a hammerstone takes when its row does not say ({@code #c:cobblestones} and other stand-ins). */
+    public static final int DEFAULT_HAMMER_USES = 48;
+
+    /** A stone family row; {@code hammerUses} is how many strikes one of it lasts as a hammerstone. */
     public record Stone(ResourceLocation id, List<Item> items, @Nullable TagKey<Item> tag, boolean knappable,
-                        String material, Block display) {
+                        String material, Block display, int hammerUses) {
         boolean matches(ItemStack stack) {
             return items.contains(stack.getItem()) || (tag != null && stack.is(tag));
         }
@@ -130,7 +135,8 @@ public final class KnapTable extends SimpleJsonResourceReloadListener {
                 ? BuiltInRegistries.BLOCK.getOptional(ResourceLocation.parse(json.get("display").getAsString()))
                 .orElse(Blocks.STONE)
                 : Blocks.STONE;
-        return new Stone(id, List.copyOf(items), tag, knappable, material, display);
+        int hammerUses = json.has("hammer_uses") ? Math.max(1, json.get("hammer_uses").getAsInt()) : DEFAULT_HAMMER_USES;
+        return new Stone(id, List.copyOf(items), tag, knappable, material, display, hammerUses);
     }
 
     /** The stone family a held item belongs to, if any row names it. */
@@ -141,6 +147,11 @@ public final class KnapTable extends SimpleJsonResourceReloadListener {
             }
         }
         return Optional.empty();
+    }
+
+    /** How many strikes this item lasts as a hammerstone: its stone row's, or the default. */
+    public static int hammerUses(ItemStack stack) {
+        return stoneFor(stack).map(Stone::hammerUses).orElse(DEFAULT_HAMMER_USES);
     }
 
     /** The head patterns a material can be knapped into, in wheel order. */

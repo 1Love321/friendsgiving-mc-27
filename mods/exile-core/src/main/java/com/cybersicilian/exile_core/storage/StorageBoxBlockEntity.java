@@ -1,5 +1,6 @@
 package com.cybersicilian.exile_core.storage;
 
+import com.cybersicilian.exile_core.keep.KeepsState;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.HolderLookup;
 import net.minecraft.core.NonNullList;
@@ -18,16 +19,31 @@ import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.block.entity.BlockEntity;
 import net.minecraft.world.level.block.state.BlockState;
 
-/** A basket's or crate's contents: {@code rows x 9} slots, items only (see {@link StorageRules}). */
-public final class StorageBoxBlockEntity extends BlockEntity implements Container, MenuProvider, ItemsOnly {
+/** A basket's, sack's or crate's contents: a row of nine of which only {@link #openSlots()} take items (see {@link StorageRules}). */
+public final class StorageBoxBlockEntity extends BlockEntity implements KeepsState, Container, MenuProvider, ItemsOnly {
+    @Override
+    public java.util.Set<String> spilledKeys() {
+        return getBlockState().getBlock() instanceof StorageBoxBlock b && b.carried() ? java.util.Set.of("Overflow") : java.util.Set.of("Items", "Overflow");
+    }
+
     private final int rows;
+    private final int open;
     private final NonNullList<ItemStack> items;
+    /** Items saved in slots this box no longer has (crates were bigger once); handed back on the next open. */
+    private final java.util.List<ItemStack> overflow = new java.util.ArrayList<>();
 
     public StorageBoxBlockEntity(BlockPos pos, BlockState state) {
         super(StorageRegistry.STORAGE_BOX_BE.get(), pos, state);
-        rows = state.getBlock() instanceof StorageBoxBlock b ? b.rows() : 1;
+        StorageBoxBlock b = state.getBlock() instanceof StorageBoxBlock box ? box : null;
+        rows = b != null ? b.rows() : 1;
+        open = b != null ? b.slots() : rows * 9;
         items = NonNullList.withSize(rows * 9, ItemStack.EMPTY);
     }
+
+    /** Slots that take items; the rest of the row is closed. */
+    public int openSlots() { return open; }
+
+    java.util.List<ItemStack> overflow() { return overflow; }
 
     // --- Container ---------------------------------------------------------------------------------------------
 
@@ -66,7 +82,7 @@ public final class StorageBoxBlockEntity extends BlockEntity implements Containe
     }
 
     @Override
-    public boolean canPlaceItem(int slot, ItemStack stack) { return !StorageRules.refuses(this, stack); }
+    public boolean canPlaceItem(int slot, ItemStack stack) { return slot < open && !StorageRules.refuses(this, stack); }
 
     @Override
     public boolean stillValid(Player player) {
@@ -87,6 +103,11 @@ public final class StorageBoxBlockEntity extends BlockEntity implements Containe
 
     @Override
     public AbstractContainerMenu createMenu(int id, Inventory inv, Player player) {
+        if (!overflow.isEmpty()) {
+            overflow.forEach(inv::placeItemBackInInventory);
+            overflow.clear();
+            setChanged();
+        }
         return new ChestMenu(rows == 1 ? MenuType.GENERIC_9x1 : MenuType.GENERIC_9x2, id, inv, this, Math.min(rows, 2));
     }
 
@@ -104,6 +125,11 @@ public final class StorageBoxBlockEntity extends BlockEntity implements Containe
             list.add(s.save(registries, t));
         }
         tag.put("Items", list);
+        if (!overflow.isEmpty()) {
+            ListTag extra = new ListTag();
+            for (ItemStack s : overflow) extra.add(s.save(registries));
+            tag.put("Overflow", extra);
+        }
     }
 
     @Override
@@ -114,7 +140,11 @@ public final class StorageBoxBlockEntity extends BlockEntity implements Containe
         for (int i = 0; i < list.size(); i++) {
             CompoundTag t = list.getCompound(i);
             int slot = t.getByte("Slot") & 255;
-            if (slot < items.size()) items.set(slot, ItemStack.parse(registries, t).orElse(ItemStack.EMPTY));
+            ItemStack stack = ItemStack.parse(registries, t).orElse(ItemStack.EMPTY);
+            if (slot < items.size()) items.set(slot, stack);
+            else if (!stack.isEmpty()) overflow.add(stack);
         }
+        ListTag extra = tag.getList("Overflow", Tag.TAG_COMPOUND);
+        for (int i = 0; i < extra.size(); i++) ItemStack.parse(registries, extra.getCompound(i)).ifPresent(overflow::add);
     }
 }

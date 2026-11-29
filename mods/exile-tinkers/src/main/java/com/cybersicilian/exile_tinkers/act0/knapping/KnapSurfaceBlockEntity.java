@@ -1,5 +1,6 @@
 package com.cybersicilian.exile_tinkers.act0.knapping;
 
+import com.cybersicilian.exile_core.keep.KeepsState;
 import com.cybersicilian.exile.rules.Skill;
 import com.cybersicilian.exile.rules.knapping.KnapGrid;
 import com.cybersicilian.exile_core.data.ExileXp;
@@ -34,6 +35,7 @@ import org.jetbrains.annotations.Nullable;
  * material its heads are made of, and the head being worked. The chips, the display block and the chosen head's
  * mask go to the client for the renderer; the pattern table itself stays on the server.
  */
+@KeepsState.Exempt("A worksite: a stone laid down to knap; breaking it returns the stone.")
 public class KnapSurfaceBlockEntity extends BlockEntity {
     /** Smithing XP for a finished head (five times for the first of each kind, Core's "first" rule). */
     static final double XP_PER_HEAD = 6.0;
@@ -103,8 +105,8 @@ public class KnapSurfaceBlockEntity extends BlockEntity {
                 SoundSource.BLOCKS, 0.4F, 1.4F);
     }
 
-    /** Strikes the chip at (x, y) with a stone. */
-    void strike(ServerPlayer player, int x, int y) {
+    /** Strikes the chip at (x, y) with a stone; true when the stone hit stone (and so wears, {@link HammerWear}). */
+    boolean strike(ServerPlayer player, int x, int y) {
         ServerLevel server = (ServerLevel) level;
         List<KnapTable.Pattern> patterns = KnapTable.patternsFor(material);
         KnapTable.Pattern chosen = pattern == null ? null : KnapTable.pattern(pattern);
@@ -113,7 +115,7 @@ public class KnapSurfaceBlockEntity extends BlockEntity {
             int i = KnapGrid.choose(chips, masks(patterns), x, y);
             if (i < 0) {
                 player.displayClientMessage(Component.translatable("exile_tinkers.knapping.choose"), true);
-                return;
+                return false;
             }
             chosen = patterns.get(i);
             choose(chosen);
@@ -127,11 +129,13 @@ public class KnapSurfaceBlockEntity extends BlockEntity {
         BlockParticleOption dust = new BlockParticleOption(ParticleTypes.BLOCK, look);
         switch (strike.outcome()) {
             case EMPTY -> {
+                return false;
             }
             case CHIPPED -> {
                 chips = strike.chips();
                 play(look.getSoundType().getHitSound(), 0.7F, 0.9F + server.random.nextFloat() * 0.4F);
                 server.sendParticles(dust, cx, cy, cz, 5, 0.03, 0.02, 0.03, 0.05);
+                crack(server, dust, look, cx, cy, cz);
                 sync();
             }
             case RUINED -> {
@@ -154,6 +158,22 @@ public class KnapSurfaceBlockEntity extends BlockEntity {
                     train(player, chosen);
                 }
             }
+        }
+        return true;
+    }
+
+    /**
+     * The strike's crack (Ian, 2026-11-29: skeuomorphic actions are animated): a sharp high snap of the stone over the
+     * dull hit, and a few chips flung up and away from the stone's centre. The renderer draws the struck flake flying.
+     */
+    private void crack(ServerLevel server, BlockParticleOption dust, BlockState look, double cx, double cy, double cz) {
+        play(look.getSoundType().getBreakSound(), 0.35F, 1.7F + server.random.nextFloat() * 0.2F);
+        double ox = cx - (worldPosition.getX() + 0.5);
+        double oz = cz - (worldPosition.getZ() + 0.5);
+        for (int i = 0; i < 3; i++) {
+            // count 0: the spread arguments are the particle's velocity
+            server.sendParticles(dust, cx, cy, cz, 0, ox * 0.6 + (server.random.nextDouble() - 0.5) * 0.12,
+                    0.18 + server.random.nextDouble() * 0.1, oz * 0.6 + (server.random.nextDouble() - 0.5) * 0.12, 1.0);
         }
     }
 

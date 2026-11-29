@@ -3,16 +3,15 @@
   "category": "misc",
   "group": "exile_core:crate",
   "pattern": [
-    "PSP",
-    "S S",
-    "PSP"
+    "PP",
+    "PC"
   ],
   "key": {
     "P": {
       "item": "minecraft:crimson_planks"
     },
-    "S": {
-      "tag": "c:rods/wooden"
+    "C": {
+      "tag": "exile_core:cordage"
     }
   },
   "result": {
