@@ -471,6 +471,11 @@ hash = "8675c5096c356726b6b572310c32dd1e890006ddc360caa1b3774d4658438eb8"
 metafile = true
 
 [[files]]
+file = "mods/brewin-and-chewin.pw.toml"
+hash = "22d9510588b081cf9905f6549d24bc11012aa8d9c7d38a8619ab9db5ccb7b9a8"
+metafile = true
+
+[[files]]
 file = "mods/celestech.pw.toml"
 hash = "847573e09b13a0c08e539f75f9ba0ae6cc3518ee8ed1dbc1778c0d9174ba7cfd"
 metafile = true
