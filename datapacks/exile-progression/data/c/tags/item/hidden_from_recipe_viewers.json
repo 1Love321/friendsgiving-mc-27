@@ -5542,6 +5542,10 @@
       "required": false
     },
     {
+      "id": "create_new_age:corium",
+      "required": false
+    },
+    {
       "id": "create_new_age:electrical_connector",
       "required": false
     },
@@ -5566,6 +5570,14 @@
       "required": false
     },
     {
+      "id": "create_new_age:incomplete_fuel",
+      "required": false
+    },
+    {
+      "id": "create_new_age:incomplete_reactor_casing",
+      "required": false
+    },
+    {
       "id": "create_new_age:incomplete_wire",
       "required": false
     },
@@ -5583,6 +5595,10 @@
     },
     {
       "id": "create_new_age:netherite_magnet",
+      "required": false
+    },
+    {
+      "id": "create_new_age:nuclear_fuel",
       "required": false
     },
     {
@@ -5630,6 +5646,30 @@
       "required": false
     },
     {
+      "id": "create_new_age:radioactive_thorium",
+      "required": false
+    },
+    {
+      "id": "create_new_age:reactor_casing",
+      "required": false
+    },
+    {
+      "id": "create_new_age:reactor_fuel_acceptor",
+      "required": false
+    },
+    {
+      "id": "create_new_age:reactor_glass",
+      "required": false
+    },
+    {
+      "id": "create_new_age:reactor_heat_vent",
+      "required": false
+    },
+    {
+      "id": "create_new_age:reactor_rod",
+      "required": false
+    },
+    {
       "id": "create_new_age:redstone_magnet",
       "required": false
     },
@@ -5642,11 +5682,23 @@
       "required": false
     },
     {
+      "id": "create_new_age:solid_corium",
+      "required": false
+    },
+    {
       "id": "create_new_age:stirling_engine",
       "required": false
     },
     {
       "id": "create_new_age:street_light",
+      "required": false
+    },
+    {
+      "id": "create_new_age:thorium",
+      "required": false
+    },
+    {
+      "id": "create_new_age:thorium_ore",
       "required": false
     },
     {

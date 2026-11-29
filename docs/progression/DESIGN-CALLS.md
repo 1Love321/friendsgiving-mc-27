@@ -4,7 +4,7 @@ Every real choice the 15 family audits made that changes the game (not balance n
 recommendation and the default already applied in the ledger and data pack. Change a default by editing that family's
 ledger and generator. Collected from `families/*.md` on 2026-11-29; the family notes stay the source.
 
-Open, both kept until Ian rules: **fission** (late-tech 8, create-power 4): Oritech's uranium reactor or New Age's thorium reactor.
+Ruled by Ian, 2026-11-29: **fission** is Oritech's uranium reactor. New Age's thorium reactor, fuel and thorium ore are cut (create-power ledger), and its heat pipe stays for the solar heating plate. This overrides the create-power and late-tech defaults below.
 Rulings R1-R12 that settled cross-family conflicts are in `WAVE2.md`.
 
 ## bosses

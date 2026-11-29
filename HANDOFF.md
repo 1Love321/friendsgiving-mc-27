@@ -54,7 +54,7 @@ Prior work and decisions also sit in Ian's Engineering Journal (Composite), jour
 
 ## Current state — 2026-11-28
 
-Progression ledger (PR #113, 2026-11-29): 7,944 rows across 15 families cover all 27,535 item and block ids in the pack's jars. `build.py --check` reports 0 errors, `check_holes.py` finds no real holes (7 known false positives: material, modifier and fluid ids read as items), and `check_datapacks.py` passes (about 7,080 files). The Mac boot test with the data pack is in progress. Code hooks are filed as one checklist issue per family, #114-#128. Design calls with their applied defaults are in `docs/progression/DESIGN-CALLS.md`. Fission is still open: both reactors are kept for now.
+Progression ledger (PR #113, 2026-11-29): 7,944 rows across 15 families cover all 27,535 item and block ids in the pack's jars. `build.py --check` reports 0 errors, `check_holes.py` finds no real holes (7 known false positives: material, modifier and fluid ids read as items), and `check_datapacks.py` passes (about 7,080 files). The Mac boot test with the data pack is in progress. Code hooks are filed as one checklist issue per family, #114-#128. Design calls with their applied defaults are in `docs/progression/DESIGN-CALLS.md`. Fission (Ian, 2026-11-29): Oritech's uranium reactor is the one fission reactor, and New Age's thorium reactor is cut.
 
 The repo was restructured on `user/Ian` from the old Forge 26.3 starter into the layout above. The rules library
 (`libs/exile-rules`) is written and its 28 tests pass. Exile Core's first slice (#5) compiles and a dev server reaches Done on Ian's Mac (3694b4f). It has not been played in a client yet: player data as an attachment, vanilla XP removed,
@@ -211,7 +211,7 @@ the pack ships as a packwiz export (`cd pack && packwiz modrinth export`). Serve
   - R10: Liquid Resonance is `c:experience`.
   - R11: both bread routes stay.
   - R12: the dagger is the knife.
-  Titanium is Act 8, from Cosmonautics' Overworld ore.
+  Titanium is Act 8, from Cosmonautics' Overworld ore. Fission is Oritech's uranium reactor (Ian), so New Age's thorium reactor is cut.
 - 2026-11-28: The Sunken Foundry is the pack's intro and its dungeon. Players wake from cryopods in the Wake Hall (world spawn) on top of it. The labyrinth is an irregular 3D maze under the Keeper's Hall, sealed until the Keeper falls. Its walls are Foundry stone, Terraria-dungeon-brick style: blast-proof, no vanilla spawns, and about an hour a block without a breaker tool. Ian picked the breaker tier: the first Nether-side Tinkers metal, so Scorchsteel from the Keeper doesn't count (#65). The Foundry's own spawner is the only source of its monsters.
 - 2026-11-28: NeoForge 1.21.1, not Forge 26.3 (the roster lives there). Write our own ARPG core rather than use Mine and Slash (Forge 1.20.1, ARR).
 - 2026-11-28 (Ian, pack manifest): Create Cobblestone stays; Power Loader only if needed and limited; Contraption Terminals retooled; Storage Drawers in with all upgrades but creative/vending, gated by Resonium; AE2 cells may hold blocks at higher tiers; Chipped replaces Rechiseled and its bench screens are an allowed menu; Sophisticated Backpacks in as accessories and the inventory-growth path (crafting upgrade 2x2 to 4x4, smelting on the one fuels table, feeding picks varied meals); RightClickHarvest must work with every crop.

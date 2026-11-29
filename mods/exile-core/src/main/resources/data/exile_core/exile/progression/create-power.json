@@ -297,7 +297,7 @@
     {
       "id": "create_new_age:corium",
       "act": 8,
-      "change": "keep"
+      "change": "hide"
     },
     {
       "id": "create_new_age:electrical_connector",
@@ -339,19 +339,13 @@
     },
     {
       "id": "create_new_age:incomplete_fuel",
-      "act": 8,
-      "change": "recipe",
-      "skill": "engineering",
-      "level": 55,
-      "station": "create:deployer"
+      "act": -1,
+      "change": "cut"
     },
     {
       "id": "create_new_age:incomplete_reactor_casing",
-      "act": 8,
-      "change": "recipe",
-      "skill": "engineering",
-      "level": 55,
-      "station": "create:deployer"
+      "act": -1,
+      "change": "cut"
     },
     {
       "id": "create_new_age:incomplete_wire",
@@ -380,11 +374,8 @@
     },
     {
       "id": "create_new_age:nuclear_fuel",
-      "act": 8,
-      "change": "recipe",
-      "skill": "engineering",
-      "level": 55,
-      "station": "create:deployer"
+      "act": -1,
+      "change": "cut"
     },
     {
       "id": "create_new_age:overcharged_diamond",
@@ -443,51 +434,33 @@
     },
     {
       "id": "create_new_age:radioactive_thorium",
-      "act": 8,
-      "change": "recipe",
-      "skill": "engineering",
-      "level": 55,
-      "station": "create:crushing_wheel"
+      "act": -1,
+      "change": "cut"
     },
     {
       "id": "create_new_age:reactor_casing",
-      "act": 8,
-      "change": "recipe",
-      "skill": "engineering",
-      "level": 55,
-      "station": "create:deployer"
+      "act": -1,
+      "change": "cut"
     },
     {
       "id": "create_new_age:reactor_fuel_acceptor",
-      "act": 8,
-      "change": "gate",
-      "skill": "engineering",
-      "level": 55,
-      "station": "create:mechanical_crafter"
+      "act": -1,
+      "change": "cut"
     },
     {
       "id": "create_new_age:reactor_glass",
-      "act": 8,
-      "change": "gate",
-      "skill": "engineering",
-      "level": 55,
-      "station": "create:mechanical_crafter"
+      "act": -1,
+      "change": "cut"
     },
     {
       "id": "create_new_age:reactor_heat_vent",
-      "act": 8,
-      "change": "gate",
-      "skill": "engineering",
-      "level": 55,
-      "station": "create:mechanical_crafter"
+      "act": -1,
+      "change": "cut"
     },
     {
       "id": "create_new_age:reactor_rod",
-      "act": 8,
-      "change": "recipe",
-      "skill": "engineering",
-      "level": 55,
-      "station": "create:mechanical_crafter"
+      "act": -1,
+      "change": "cut"
     },
     {
       "id": "create_new_age:redstone_magnet",
@@ -507,7 +480,7 @@
     {
       "id": "create_new_age:solid_corium",
       "act": 8,
-      "change": "keep"
+      "change": "hide"
     },
     {
       "id": "create_new_age:stirling_engine",
@@ -521,17 +494,13 @@
     },
     {
       "id": "create_new_age:thorium",
-      "act": 8,
-      "change": "keep",
-      "skill": "mining",
-      "level": 55
+      "act": -1,
+      "change": "cut"
     },
     {
       "id": "create_new_age:thorium_ore",
-      "act": 8,
-      "change": "hook",
-      "skill": "mining",
-      "level": 55
+      "act": -1,
+      "change": "cut"
     },
     {
       "id": "create_stats:acacia_powered_door",
