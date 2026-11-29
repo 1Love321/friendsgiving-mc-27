@@ -10,7 +10,7 @@ source of truth; `tools/progression/build.py` turns it into the data the game re
 - `design-calls.md`: the calls that need Ian, each with the default we applied (collected from the families).
 - `families/<family>.md`: each family's notes: what was checked, what the data pack and configs change, open issues.
 
-The design source is the design document (https://claude.ai/artifact/Ujt8iJHEGp1DKJyh1uttep), copied in
+The design source is the design document (https://claude.ai/artifact/JQE1ytuzYsVpaN5YUYSwCm), copied in
 `tools/encyclopedia/src/*.md`. Where they disagree with later decisions, the decisions in `HANDOFF.md` and the list under
 "Decisions since the doc copy" below win.
 
