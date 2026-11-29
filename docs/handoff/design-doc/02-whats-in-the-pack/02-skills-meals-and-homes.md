@@ -88,12 +88,13 @@ Tinkers already smelts and casts. Ian wants a third, hands-on step, shaping, and
 
 1. **Smelt.** The smeltery melts and alloys. The alloy and how pure the melt is set the material, and impurities show up later as flaws.
 2. **Cast.** Casting gives a rough blank, not a finished part. The cast you use sets the family (blade, axe head, plate), and a two-metal pour gives a pattern-welded blank.
-3. **Heat and shape.** Heat the blank at a hearth, then work it on the anvil. Hammer moves (draw, bend, upset, punch, fold) move a work bar toward a target, in the style of the TerraFirmaCraft anvil. Your hits pick the profile and set quality:
-   - **Profile:** for a blade, straight, curved, leaf or broad; fullers and serration; for armor, the plate shape. Each profile is its own part variant with its own texture and stat lean (a curved blade is faster, a broad one heavier).
-   - **Quality:** five grades, Rough to Masterwork, from how efficiently you reached the target. Quality is a stat multiplier, and through the Apotheosis bridge it raises the number of affix and socket slots.
+3. **Heat and shape.** Heat the metal at a hearth (better heat buys more working time), lay it on an anvil and choose the part. The part's own 16x16 sprite is chalked across the anvil's face, with the lump of metal at its root, and you draw the metal out over it with a hammer. Each blow lands on the sprite pixel you hit:
+   - **Drawing out:** a blow inside the chalk line where there is no metal yet pushes metal from the lump onto the edge nearest the blow, so the part grows toward where you strike. It is done when no pixel is left to reach or the lump is spent; every pixel never reached is a hole in the part.
+   - **Marks:** a blow on a full pixel thins it, and a second one tears it through; a blow just over the line throws a burr, which costs metal; below working heat a blow cracks the pixel, unless the metal can be cold-worked (copper, bronze), when it work-hardens instead. Thinning and holes stay on the part and on the finished tool, pixel for pixel.
+   - **Quality:** five grades, Rough to Masterwork, from the fewest blows the part needed over the blows you struck, capped by the marks (thinning or a burr at most Fine, one hole Plain, more Rough) and by the anvil (a stone block caps at Plain). Quality is a stat multiplier, and through the Apotheosis bridge it raises the number of affix and socket slots.
    - **Folding** two metals gives a visible Damascus pattern on the texture and a small trait.
 4. **Quench and temper.** Quench in water, oil or a Create-made quench fluid. How long you wait before quenching leaves temper colors on the steel (straw, bronze, blue) and trades hardness against toughness.
-5. **Assemble** at the Tinker Station as usual. The finished tool shows every choice: material color, profile, fold pattern, temper tint and a maker's mark.
+5. **Assemble** at the Tinker Station as usual. The finished tool shows every choice: material color, the marks of its forging, fold pattern, temper tint and a maker's mark.
 
 The tech link: Create can press blanks into shape at a fixed quality. Heat and Create-made forge oil raise that quality, but Masterwork stays hand-made unless a late-tier machine unlocks it. As in TFC Forge, you have to forge a pattern by hand once before you can automate it.
 
