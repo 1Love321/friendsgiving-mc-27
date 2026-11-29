@@ -43,6 +43,7 @@ public final class ExileCore {
         Alchemy.init(modBus);
         com.cybersicilian.exile_core.pottery.PotteryRegistry.init(modBus);
         if (FMLEnvironment.dist == Dist.CLIENT) ExileClient.init(modBus);
+        if (FMLEnvironment.dist == Dist.CLIENT) com.cybersicilian.exile_core.client.motion.MotionClient.init(modBus, container);
         if (FMLEnvironment.dist == Dist.CLIENT) com.cybersicilian.exile_core.adrenaline.client.AdrenalineClient.init(modBus);
         JevSetup.init(modBus, container);
         com.cybersicilian.exile_core.ledger.Ledger.init(modBus);

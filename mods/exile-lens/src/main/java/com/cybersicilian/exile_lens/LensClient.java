@@ -72,10 +72,17 @@ final class LensClient {
     /** One step of a stop: commands, then a wait (0 = the tour's default). */
     record Phase(List<String> commands, int waitTicks) {}
 
-    /** A stop: its phases run in order, then a screenshot named after it (no name = no shot). */
-    record Stop(String name, List<Phase> phases) {
+    /**
+     * A stop: its phases run in order, then a screenshot named after it (no name = no shot). With {@code settle} the
+     * shot waits for the rendered terrain to hold still first; a timed shot (something mid-motion) turns it off.
+     */
+    record Stop(String name, List<Phase> phases, boolean settle) {
         static Stop of(String name, List<String> commands, int waitTicks) {
-            return new Stop(name, List.of(new Phase(commands, waitTicks)));
+            return of(name, commands, waitTicks, true);
+        }
+
+        static Stop of(String name, List<String> commands, int waitTicks, boolean settle) {
+            return new Stop(name, List.of(new Phase(commands, waitTicks)), settle);
         }
     }
 
@@ -125,7 +132,7 @@ final class LensClient {
         if (current != null) {
             // Don't shoot a half-built horizon: wait until the rendered section count holds still for 2 seconds
             // (fresh terrain on the full stack can take far longer than a fixed wait), up to a minute.
-            if (current.name() != null && !settled(mc)) {
+            if (current.name() != null && current.settle() && !settled(mc)) {
                 return;
             }
             shoot(current.name());
@@ -218,6 +225,7 @@ final class LensClient {
             for (JsonElement e : tour.getAsJsonArray("stops")) {
                 JsonObject s = e.getAsJsonObject();
                 String stopName = s.get("name").getAsString();
+                boolean settle = !s.has("settle") || s.get("settle").getAsBoolean();
                 if (s.has("phases")) {
                     List<Phase> phases = new ArrayList<>();
                     for (JsonElement pe : s.getAsJsonArray("phases")) {
@@ -225,10 +233,10 @@ final class LensClient {
                         phases.add(new Phase(strings(po.getAsJsonArray("commands")),
                                 po.has("wait_ticks") ? po.get("wait_ticks").getAsInt() : 0));
                     }
-                    stops.add(new Stop(stopName, phases));
+                    stops.add(new Stop(stopName, phases, settle));
                 } else {
                     stops.add(Stop.of(stopName, strings(s.getAsJsonArray("commands")),
-                            s.has("wait_ticks") ? s.get("wait_ticks").getAsInt() : 0));
+                            s.has("wait_ticks") ? s.get("wait_ticks").getAsInt() : 0, settle));
                 }
             }
         }
@@ -258,7 +266,7 @@ final class LensClient {
                 // (Spreading straight into ungenerated chunks silently failed and left the camera where it was.)
                 stops.add(new Stop("survey-r" + radius + "-" + i, List.of(
                         new Phase(List.of("tp @s " + x + " 250 " + z), 160),
-                        new Phase(List.of("@ground " + lift + " " + yaw + " " + pitch), 0))));
+                        new Phase(List.of("@ground " + lift + " " + yaw + " " + pitch), 0)), true));
             }
             ring++;
         }
@@ -270,6 +278,7 @@ final class LensClient {
             return;
         }
         String file = "lens-" + (tourName == null ? "manual" : tourName) + "-" + String.format("%02d", shotIndex++) + "-" + stopName + ".png";
+        ExileLens.LOGGER.info("Exile Lens: grabbing {} at game time {}", file, mc.level.getGameTime());
         Screenshot.grab(mc.gameDirectory, file, mc.getMainRenderTarget(), msg -> ExileLens.LOGGER.info("Exile Lens: {}", msg.getString()));
         String biome = mc.level.getBiome(mc.player.blockPosition()).unwrapKey().map(k -> k.location().toString()).orElse("?");
         report.add(String.format("%s\t%d %d %d\t%s\trd %d", file, mc.player.getBlockX(), mc.player.getBlockY(), mc.player.getBlockZ(), biome,

@@ -103,6 +103,11 @@ dependencies {
     localRuntime 'maven.modrinth:yungs-bridges:urkCzBf6'
     // Our own world generation mod, from its last build (run `./gradlew build` in mods/exile-wilderness first).
     localRuntime fileTree(dir: '../exile-wilderness/build/libs', include: 'exile_wilderness-*.jar', exclude: '*-sources.jar')
+    // More of our mods, opt in from their last builds: -PlensMods=exile-core[,exile-frontier] (run their `jar` first).
+    // Tours that judge a mod's look in the world (tours/doors.json needs exile-core) name it here.
+    (project.findProperty('lensMods') ?: '').toString().split(',').findAll { it.trim() }.each { m ->
+        localRuntime fileTree(dir: "../${m.trim()}/build/libs", include: '*.jar', exclude: '*-sources.jar')
+    }
 }
 
 var generateModMetadata = tasks.register('generateModMetadata', ProcessResources) {

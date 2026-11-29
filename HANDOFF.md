@@ -62,6 +62,8 @@ Starting kit (2026-11-29, `main`, uncommitted at writing): the Survivalist's Gui
 
 Inspiration wave (2026-11-29): [docs/inspiration/2026-11-29-games-and-mods.md](docs/inspiration/2026-11-29-games-and-mods.md) proposes 11 game ideas, about 30 mods and a lean Part 3 of ideas from Minecraft mods (blocks the pack already keeps, plus small mods), each with its act, owner and how it settles any clash, and each mod confirmed on Modrinth to have a NeoForge 1.21.1 build. They wait on Ian's verdicts (#274). Nothing has been added to the pack.
 
+Subtle motion (2026-11-29, #366): doors, trapdoors and fence gates swing open and shut (Exile Core `client/motion`, client only; `exile_core-motion.toml` turns it off or retimes it, default 6 ticks). Any door, trapdoor or gate block without a block entity swings, modded ones included, unless tagged `#exile_core:no_swing`; the hinge comes from the block's two shapes (`libs/exile-rules` `motion/Hinge`, tested). Seen working in the vanilla renderer through the new lens tour `tours/doors.json` (`-PlensMods=exile-core`; lens stops can now skip the terrain-settle wait with `"settle": false`). Particular Reforged, Better Animations Collection (with Puzzles Lib) and Not Enough Animations are in the manifest (`pack/ROSTER.md`, "Feel and animation"). Not yet seen: the pack client with Sodium and Iris, two players, the fps budget (#36).
+
 Oritech fork (#8, 2026-11-29 05:57, claude-code): #8 Oritech fork, first pass (24f62b77, 72244945 on main via this branch; mods/oritech/FORK.md lists the changes).
 
 Exile Core world systems (#16, 2026-11-29): Detail: [docs/handoff/pack-state.md](docs/handoff/pack-state.md).
@@ -160,6 +162,7 @@ the pack ships as a packwiz export (`cd pack && packwiz modrinth export`). Serve
 
 ## Open work
 
+- [#366](https://github.com/cybersicilian/friendsgiving-mc-27/issues/366): swinging doors and the subtle-animation mods: check in the pack client (Sodium, Iris, two players), tune the swing, fps budget.
 - [#228](https://github.com/cybersicilian/friendsgiving-mc-27/issues/228): roped stockpiles. Compile, playtest, the listed gaps and the art requests.
 - [#226](https://github.com/cybersicilian/friendsgiving-mc-27/issues/226): ghost icons for third-party slots.
 - [#286](https://github.com/cybersicilian/friendsgiving-mc-27/issues/286): clay forming controls: no accidental form change when clay runs out, backward cycling, a whole-form view or layer count.

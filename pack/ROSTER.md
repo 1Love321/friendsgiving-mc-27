@@ -206,6 +206,16 @@ Dependencies pulled in automatically are listed under the mod that needs them. P
 | Simple Voice Chat | `simple-voice-chat` | neoforge-1.21.1-2.6.22 | LicenseRef-All-Rights-Reserved |  |
 | Chunky | `chunky` | 1.4.23 | GPL-3.0-only | Server only: in singleplayer Distant Horizons calls it before it loads and crashes world creation (#151) |
 
+## Feel and animation (client only)
+
+Subtle motion, added 2026-11-29 (Ian: "Door animations please and other subtle animations"). Doors, trapdoors and fence gates swing through Exile Core's own `client/motion` (no NeoForge 1.21.1 door mod exists: Animated Doors is Forge and Fabric only there). Each still owes the fps budget check (#36).
+
+| Mod | Slug | Version | License | Notes |
+|---|---|---|---|---|
+| Particular ✨ Reforged | `particular-reforged` | 1.21.1-NeoForge-1.6.1 | LGPL-3.0-only | Falling leaves with ripples, fireflies at dusk, pollen and spores, waterfall foam, cold breath, footstep dust, campfire embers. Taken over Falling Leaves and Subtle Effects: one mod, configurable per effect |
+| Better Animations Collection | `better-animations-collection` | v21.1.1-1.21.1-NeoForge | MPL-2.0 | Vanilla mobs' parts move (ghast and squid tentacles, wolf tails, wings). Needs Puzzles Lib |
+| Not Enough Animations | `not-enough-animations` | 1.12.7 | LicenseRef-tr7zw-Protective-License | First-person animations seen in third person (the Ledger, maps, eating) |
+
 ## Performance and shaders
 
 | Mod | Slug | Version | License | Notes |
@@ -244,6 +254,7 @@ Dependencies pulled in automatically are listed under the mod that needs them. P
 | Patchouli | `patchouli` | 1.21.1-93-neoforge | CC-BY-NC-SA-3.0 | apotheosis; Pulled in by Apotheosis. Its book is a screen; keep hidden per no-menus (#38) |
 | Petrolpark's Library | `petrolpark` | 1.21.1-1.5.14 (beta) | LicenseRef-All-Rights-Reserved | petrols-parts (needs >= 1.5.13) |
 | Placebo | `placebo` | 1.21.1-9.9.4 | MIT | apothic-attributes, apothic-enchanting, apothic-spawners |
+| Puzzles Lib | `puzzles-lib` | v21.1.66-mc1.21.1+neoforge | MPL-2.0 | better-animations-collection |
 | playerAnimator | `playeranimator` | 2.0.4+1.21.1-forge (beta) | MIT | better-combat |
 | Resourceful Lib | `resourceful-lib` | 3.0.12 | MIT | handcrafted |
 | Ritchie's Projectile Library | `rpl` | 2.1.2 | MIT | create-big-cannons |
