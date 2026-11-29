@@ -1,0 +1,14 @@
+{
+  "type": "garnished:orange_dye_blowing",
+  "ingredients": [
+    {
+      "tag": "simulated:dyeable_handles"
+    }
+  ],
+  "results": [
+    {
+      "id": "simulated:orange_handle",
+      "count": 1
+    }
+  ]
+}

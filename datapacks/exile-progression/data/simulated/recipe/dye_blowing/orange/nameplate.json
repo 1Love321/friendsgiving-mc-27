@@ -1,0 +1,14 @@
+{
+  "type": "garnished:orange_dye_blowing",
+  "ingredients": [
+    {
+      "tag": "simulated:nameplate_items"
+    }
+  ],
+  "results": [
+    {
+      "id": "simulated:orange_nameplate",
+      "count": 1
+    }
+  ]
+}

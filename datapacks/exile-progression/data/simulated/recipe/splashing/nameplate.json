@@ -1,0 +1,13 @@
+{
+  "type": "create:splashing",
+  "ingredients": [
+    {
+      "tag": "simulated:dyed/nameplate"
+    }
+  ],
+  "results": [
+    {
+      "id": "simulated:white_nameplate"
+    }
+  ]
+}

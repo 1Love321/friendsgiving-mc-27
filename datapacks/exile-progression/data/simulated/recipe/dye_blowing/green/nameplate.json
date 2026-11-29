@@ -1,0 +1,14 @@
+{
+  "type": "garnished:green_dye_blowing",
+  "ingredients": [
+    {
+      "tag": "simulated:nameplate_items"
+    }
+  ],
+  "results": [
+    {
+      "id": "simulated:green_nameplate",
+      "count": 1
+    }
+  ]
+}

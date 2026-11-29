@@ -1,0 +1,13 @@
+{
+  "type": "create:splashing",
+  "ingredients": [
+    {
+      "tag": "simulated:dyed/handle"
+    }
+  ],
+  "results": [
+    {
+      "id": "simulated:iron_handle"
+    }
+  ]
+}
