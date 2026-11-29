@@ -1,0 +1,32 @@
+package com.cybersicilian.exile_legends;
+
+import com.cybersicilian.exile_legends.world.ChronicleData;
+import com.cybersicilian.exile_legends.world.ChronicleTemplates;
+import com.cybersicilian.exile_legends.world.LegendsCommand;
+import com.mojang.logging.LogUtils;
+import net.neoforged.bus.api.IEventBus;
+import net.neoforged.fml.ModContainer;
+import net.neoforged.fml.common.Mod;
+import net.neoforged.neoforge.common.NeoForge;
+import net.neoforged.neoforge.event.AddReloadListenerEvent;
+import net.neoforged.neoforge.event.RegisterCommandsEvent;
+import org.slf4j.Logger;
+
+/**
+ * Exile Legends: the pack's living world, after the Living world tab of the design document (#153). It sits on
+ * top of Exile Core, Commons and Frontier, reads their systems, and records what happens in one Chronicle.
+ * Nothing in it ticks per block or per entity: features ride Commons' daily step, event hooks, or a one-time job
+ * at world creation.
+ */
+@Mod(ExileLegends.MOD_ID)
+public final class ExileLegends {
+    public static final String MOD_ID = "exile_legends";
+    public static final Logger LOG = LogUtils.getLogger();
+
+    public ExileLegends(IEventBus modBus, ModContainer container) {
+        IEventBus game = NeoForge.EVENT_BUS;
+        game.addListener((AddReloadListenerEvent e) -> e.addListener(ChronicleTemplates.INSTANCE));
+        game.addListener((RegisterCommandsEvent e) -> LegendsCommand.register(e.getDispatcher()));
+        LOG.info("Exile Legends loading");
+    }
+}
