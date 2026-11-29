@@ -2,6 +2,7 @@ package com.cybersicilian.exile_core.ledger.client;
 
 import com.cybersicilian.exile.rules.Skill;
 import com.cybersicilian.exile_core.ExileCore;
+import com.cybersicilian.exile_core.bestiary.BestiaryInit;
 import com.cybersicilian.exile_core.ledger.Ledger;
 import com.cybersicilian.exile_core.ledger.LedgerView;
 import com.cybersicilian.exile_core.storage.nearby.client.NearbyPanel;
@@ -72,6 +73,7 @@ public final class LedgerClient {
             latest = LedgerView.read(p.data());
             if (Minecraft.getInstance().screen instanceof LedgerScreen s) s.update(latest);
         };
+        BestiaryInit.openBook = LedgerClient::openBestiary;
         Ledger.onGain = LedgerClient::gain;
         Ledger.onHud = h -> {
             boolean more = h.perkFree() > hud.perkFree() || h.picksFree() > hud.picksFree() || h.featsFree() > hud.featsFree();
@@ -90,6 +92,12 @@ public final class LedgerClient {
     public static void open() {
         Minecraft.getInstance().setScreen(new LedgerScreen(latest));
         PacketDistributor.sendToServer(new Ledger.Open());
+    }
+
+    /** The Artificer's Bestiary in hand: the Ledger, opened on its Bestiary spread. */
+    public static void openBestiary() {
+        LedgerScreen.lastSpread = LedgerScreen.Spread.BESTIARY;
+        open();
     }
 
     static void gain(Ledger.Gain g) {

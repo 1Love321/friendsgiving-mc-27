@@ -10,6 +10,8 @@ import com.cybersicilian.exile.rules.Progress;
 import com.cybersicilian.exile.rules.Skill;
 import com.cybersicilian.exile.rules.Stomach;
 import com.cybersicilian.exile.rules.XpCurve;
+import com.cybersicilian.exile_core.bestiary.Bestiary;
+import com.cybersicilian.exile_core.bestiary.BestiaryView;
 import com.cybersicilian.exile_core.data.ExileXp;
 import com.cybersicilian.exile_core.data.PlayerData;
 import com.cybersicilian.exile_core.skills.ExileSkills;
@@ -28,7 +30,7 @@ import net.minecraft.server.level.ServerPlayer;
  * here with the same {@link Progress#check} the commands use.
  */
 public record LedgerView(Self character, List<SkillPage> skills, List<FeatLine> feats,
-                         List<BackgroundLine> backgrounds, Meals meals) {
+                         List<BackgroundLine> backgrounds, Meals meals, BestiaryView bestiary) {
 
     public record Self(int level, double xp, double from, double to, int perkFree, int picksFree, int featsFree,
                             int featsEarned, int[] attributes, int limbBonus, int stamina, int carry, int mana,
@@ -206,6 +208,7 @@ public record LedgerView(Self character, List<SkillPage> skills, List<FeatLine> 
         }
         m.put("recent", recent);
         t.put("meals", m);
+        t.put("bestiary", Bestiary.view(player).write());
         return t;
     }
 
@@ -275,7 +278,7 @@ public record LedgerView(Self character, List<SkillPage> skills, List<FeatLine> 
                 new double[] {m.getDouble("c"), m.getDouble("p"), m.getDouble("f"), m.getDouble("v")},
                 m.getDouble("density"), m.getDouble("balance"), m.getDouble("variety"), m.getDouble("meals"),
                 m.getDouble("home"), m.getDouble("home_score"), m.getDouble("total"), recent);
-        return new LedgerView(ch, skills, feats, bgs, meals);
+        return new LedgerView(ch, skills, feats, bgs, meals, BestiaryView.read(t.getCompound("bestiary")));
     }
 
     public SkillPage skill(Skill s) {
