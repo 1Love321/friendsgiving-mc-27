@@ -219,6 +219,7 @@ Added 2026-11-29 from the hostile-mobs wave (`docs/inspiration/2026-11-29-hostil
 | Farmer's Delight | `farmers-delight` | 1.21.1-1.3.4 | MIT | Comfort and Nourishment cut by config |
 | Colorful Hearts | `colorful-hearts` | 10.5.9 | MIT |  |
 | Complicated Bees | `complicated-bees` | 1.21.1-3.6.2 | MIT | Upstream for now; private fork planned (#54) |
+| Mystical Agriculture | `mystical-agriculture` | 8.0.29 | MIT | Resource crops from Act 7 (#332): star grit from a Nether Star is the way in; grades of grist on Acts 7-8; gear, souls, mob crops, ores and stat-tier machines cut; retextured and renamed by Exile Core |
 | Bok's Banging Butterflies | `boks-butterflies` | 7.10.12 | MIT on Modrinth; its jar's mods.toml says All Rights Reserved | Bug collecting (#314): net, bottled critters as decor 2, jar_catchable for Supplementaries jars; peacemaker lair loose of gear and XP (nature ledger) |
 | Carry On | `carry-on` | 2.2.6 | LGPL-3.0-only | Blocks only (entity whitelist empty), Lootr containers forbidden; Construction gates the weight (#298) |
 | Just Mob Heads | `just-mob-heads` | 1.21.1-9.7 | ARR | Random drops off (chance 0); heads drop every 50 kills as hunt trophies that ward towns (#299) |
@@ -298,6 +299,7 @@ The look pass (#323). None of these adds a system; each is held to the fps budge
 | Apothic-Spawners | `apothic-spawners` | 1.21.1-1.4.0 | LicenseRef-All-Rights-Reserved | apotheosis; Pulled in by Apotheosis. Spawner module cut by config (#49) |
 | Architectury API | `architectury-api` | 13.0.12+neoforge | LGPL-3.0-only | power-grid, oritech, create-cobblestone, create-goggles |
 | Athena | `athena-ctm` | 4.0.6 | MIT | oritech |
+| Cucumber Library | `cucumber` | 8.0.16 | MIT | mystical-agriculture |
 | Azimuth API | `azimuth-api` | 1.4.10 | MIT | create-bits-n-bobs |
 | Better Library | `better-library` | 1.0.113 | MIT | create-better-motors |
 | Cloth Config API | `cloth-config` | 15.0.140+neoforge | LGPL-3.0-only | immersive-portals-neoforge |

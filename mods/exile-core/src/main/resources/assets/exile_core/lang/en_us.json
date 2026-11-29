@@ -894,6 +894,7 @@
   "exile_core.guide.bug_bible.36.title": "Cage Critters (3)",
   "exile_core.guide.bug_bible.36": "Helmet Crab: Twilight Forest\nJerboa: desert\nKobold: Twilight Forest\nLizard: desert\nMole: plains\nOcelot: jungles\nOwl: forest\nParrot: jungles",
   "exile_core.guide.bug_bible.lore": "Where every critter lives, and how to keep it",
+  "exile_core.item_text.formerly": "Formerly %s",
   "item.exile_core.night_soil": "Night Soil",
   "effect.exile_core.soiled": "Soiled",
   "exile_core.continence.need": "You need to go. Use a toilet, or sneak and use an empty hand on a composter or open ground.",
