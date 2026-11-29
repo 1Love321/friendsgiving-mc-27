@@ -130,8 +130,8 @@ public final class DescentDrop {
     }
 
     /**
-     * The Overworld side: a framed hole where the gate stood (a blackstone rim, a weeping crying-obsidian lip, lantern
-     * posts at the corners) over a pit walled so it never opens into a labyrinth room below.
+     * The Overworld side: a framed hole where the gate stood (a blackstone rim and lantern posts at the corners) over a
+     * pit walled so it never opens into a labyrinth room below. The portal lies level with the rim and hides the pit.
      */
     private static void carvePit(ServerLevel overworld, BlockPos gate) {
         Block brick = FrontierRegistries.FORGE_BRICKS.get();
@@ -146,10 +146,7 @@ public final class DescentDrop {
                     } else if (d == 0) {
                         overworld.setBlock(p, rim(dx, dz), Block.UPDATE_CLIENTS);
                     } else {
-                        // The first course under the rim weeps: the hole's edge glows violet like a portal's frame.
-                        BlockState wall = d == 1 && !hole ? Blocks.CRYING_OBSIDIAN.defaultBlockState()
-                                : brick.defaultBlockState();
-                        overworld.setBlock(p, wall, Block.UPDATE_CLIENTS);
+                        overworld.setBlock(p, brick.defaultBlockState(), Block.UPDATE_CLIENTS);
                     }
                 }
             }
