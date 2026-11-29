@@ -65,7 +65,7 @@ ores and caves inside that box are simply replaced; the ore pack places nothing 
 Terralith's until the tour says otherwise; any tuning goes in `datapacks/exile-world` as overrides, one biome a file.
 
 **Fluids are finite.** `datapacks/exile-world` turns off `waterSourceConversion` and `lavaSourceConversion` on load,
-so no infinite water or lava sources before Act 7, and `pack/defaultconfigs/create-server.toml` sets Create's
+so no infinite water or lava sources before Act 7, and `pack/config/create-server.toml` sets Create's
 `hosePulleyBlockThreshold` to -1, so a hose pulley never treats a lake as infinite. This thread is the one owner of
 every infinite-fluid setting (agreed in the redundancy audit, #49). Wells, rain collectors and draining rivers are
 Exile Core's (#16).

@@ -28,9 +28,10 @@ SPECIES = [
      "Fur. Shy; raids beehives"),
     (N, "bird", "Songbird", 0, "creature", [FOREST, PLAINS, TAIGA, SAVANNA], "keep",
      "Spawns: forests, plains, hills (bluejay, canary, cardinal, finch, robin, sparrow)", "Feathers (fletching)"),
-    (N, "butterfly", "Butterfly", 0, "creature", [FOREST, PLAINS, SWAMP], "keep", "Spawns: flowers in forests and plains",
-     "Pollinates crops; caught with the capture net; caterpillars pupate in a chrysalis"),
-    (N, "caterpillar", "Caterpillar", 0, "creature", [FOREST, PLAINS], "keep", "Hatches from butterfly eggs", "Bait"),
+    (N, "butterfly", "Butterfly", "-", "creature", [FOREST, PLAINS, SWAMP], "cut", "Off: Bok's Banging Butterflies is the one butterfly (#314)",
+     "Its blacklist tag takes the overworld; Bok's species, life cycle and bottles replace it"),
+    (N, "caterpillar", "Caterpillar", "-", "creature", [FOREST, PLAINS], "cut", "Hatched only from Naturalist's butterflies, which are off",
+     "Bok's caterpillars replace it (#314)"),
     (N, "firefly", "Firefly", 0, "creature", [FOREST, PLAINS, SWAMP], "keep", "Spawns: forests and swamps at night",
      "Glow goop (light, alchemy); caught with the capture net"),
     (N, "hedgehog", "Hedgehog", 0, "creature", ["minecraft:forest", PLAINS, "minecraft:meadow"], "keep",
@@ -201,9 +202,9 @@ ITEMS = [
     (f"{N}:*_egg", "Alligator, ostrich and tortoise eggs", 0, "Laid by the animal; hatch when placed", "keep", "", ""),
     (f"{N}:ant*", "Ant hill and ants", 1, "Jungle and savanna ant hills", "keep", "", ""),
     (f"{N}:queen_ant", "Queen Ant", 1, "Ant hills", "keep", "", "Alchemy reagent"),
-    (f"{N}:butterfly", "Butterfly (caught)", 0, "Capture net", "keep", "", ""),
-    (f"{N}:caterpillar", "Caterpillar (caught)", 0, "Capture net", "keep", "", "Bait"),
-    (f"{N}:chrysalis", "Chrysalis", 0, "Caterpillars pupate", "keep", "", ""),
+    (f"{N}:butterfly", "Butterfly (caught)", 0, "No source: Naturalist's butterfly is off", "cut", "butterflies:bottled_*", "Hidden"),
+    (f"{N}:caterpillar", "Caterpillar (caught)", 0, "No source: Naturalist's butterfly is off", "cut", "butterflies:bottled_*", "Hidden"),
+    (f"{N}:chrysalis", "Chrysalis", 0, "No source: Naturalist's butterfly is off", "cut", "butterflies:bottled_*", "Hidden"),
     (f"{N}:firefly", "Firefly (caught)", 0, "Capture net", "keep", "", "A jar light"),
     (f"{N}:bee", "Bee (caught)", 0, "Capture net", "keep", "", "Complicated Bees owns bee breeding; this only carries one"),
     (f"{N}:silverfish", "Silverfish (caught)", 0, "Capture net", "keep", "", ""),
@@ -263,6 +264,6 @@ FOODS = {
 HOOFED = [f"{N}:{p}" for p in ("deer", "boar", "zebra", "giraffe", "rhino", "hippo", "elephant", "mammoth")]
 HERDS = HOOFED + [f"{N}:capybara", f"{N}:ostrich"]
 # Naturalist's own blacklist tags switch its duplicate species off everywhere in the Overworld.
-NATURALIST_OFF = ["duck", "turkey", "dragonfly", "crab"]
+NATURALIST_OFF = ["duck", "turkey", "dragonfly", "crab", "butterfly"]
 REMOVED_RECIPES = [f"{N}:cooked_egg", f"{N}:cooked_egg_from_campfire_cooking", f"{N}:cooked_egg_from_smoking",
                    f"{N}:knapsack", f"{N}:spectral_arrow_from_glow_goop", f"{C}:ender_pearl_from_pearl"]

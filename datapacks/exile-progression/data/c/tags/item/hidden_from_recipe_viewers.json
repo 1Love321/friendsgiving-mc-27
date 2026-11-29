@@ -30284,6 +30284,18 @@
     {
       "id": "naturalist:verdant_froglass_pane",
       "required": false
+    },
+    {
+      "id": "naturalist:butterfly",
+      "required": false
+    },
+    {
+      "id": "naturalist:caterpillar",
+      "required": false
+    },
+    {
+      "id": "naturalist:chrysalis",
+      "required": false
     }
   ]
 }

@@ -2,5 +2,5 @@
 # NeoForge fills in every other key. Ledger rows: docs/progression/ledger/late-tech.csv.
 
 [guia]
-	# Guide books are hidden (rule 4: the Ledger replaces them), so the Holotablet is not handed out on first join.
+	# Not yet: the Holotablet belongs to late tech (rule 4: the Ledger replaces guide books), so it is not handed out on first join.
 	tabletaAlEntrar = false

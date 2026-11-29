@@ -4,8 +4,8 @@ naturalist,mob:naturalist:boar,Boar,mob,0,"Spawns: forests, savanna",,,,keep,non
 naturalist,mob:naturalist:bear,Brown Bear,mob,0,"Spawns: forests, taiga",,,,keep,none,,"Fur (cold lining). Neutral, mauls when provoked; eats honey and berries"
 naturalist,mob:naturalist:black_bear,Black Bear,mob,0,"Spawns: forests, taiga",,,,keep,none,,Fur. Shy; raids beehives
 naturalist,mob:naturalist:bird,Songbird,mob,0,"Spawns: forests, plains, hills (bluejay, canary, cardinal, finch, robin, sparrow)",,,,keep,none,,Feathers (fletching)
-naturalist,mob:naturalist:butterfly,Butterfly,mob,0,Spawns: flowers in forests and plains,,,,keep,none,,Pollinates crops; caught with the capture net; caterpillars pupate in a chrysalis
-naturalist,mob:naturalist:caterpillar,Caterpillar,mob,0,Hatches from butterfly eggs,,,,keep,none,,Bait
+naturalist,mob:naturalist:butterfly,Butterfly,mob,-,Off: Bok's Banging Butterflies is the one butterfly (#314),,,,cut,datapack,butterflies:*,"Its blacklist tag takes the overworld; Bok's species, life cycle and bottles replace it"
+naturalist,mob:naturalist:caterpillar,Caterpillar,mob,-,"Hatched only from Naturalist's butterflies, which are off",,,,cut,datapack,butterflies:*,Bok's caterpillars replace it (#314)
 naturalist,mob:naturalist:firefly,Firefly,mob,0,Spawns: forests and swamps at night,,,,keep,none,,"Glow goop (light, alchemy); caught with the capture net"
 naturalist,mob:naturalist:hedgehog,Hedgehog,mob,0,"Spawns: forests, plains, meadows",,,,keep,none,,Eats garden pests; morsel
 naturalist,mob:naturalist:mole,Mole,mob,0,"Spawns: forests, plains",,,,keep,none,,Digs up dirt and fur; the farm pest that shows where soil is loose
@@ -114,9 +114,9 @@ naturalist,naturalist:*_starfish,Starfish,item,0,Ocean floor,,,,keep,none,,Decor
 naturalist,naturalist:*_egg,"Alligator, ostrich and tortoise eggs",item,0,Laid by the animal; hatch when placed,,,,keep,none,,
 naturalist,naturalist:ant*,Ant hill and ants,item,1,Jungle and savanna ant hills,,,,keep,none,,
 naturalist,naturalist:queen_ant,Queen Ant,item,1,Ant hills,,,,keep,none,,Alchemy reagent
-naturalist,naturalist:butterfly,Butterfly (caught),item,0,Capture net,,,,keep,none,,
-naturalist,naturalist:caterpillar,Caterpillar (caught),item,0,Capture net,,,,keep,none,,Bait
-naturalist,naturalist:chrysalis,Chrysalis,item,0,Caterpillars pupate,,,,keep,none,,
+naturalist,naturalist:butterfly,Butterfly (caught),item,0,No source: Naturalist's butterfly is off,,,,cut,datapack,butterflies:bottled_*,Hidden
+naturalist,naturalist:caterpillar,Caterpillar (caught),item,0,No source: Naturalist's butterfly is off,,,,cut,datapack,butterflies:bottled_*,Hidden
+naturalist,naturalist:chrysalis,Chrysalis,item,0,No source: Naturalist's butterfly is off,,,,cut,datapack,butterflies:bottled_*,Hidden
 naturalist,naturalist:firefly,Firefly (caught),item,0,Capture net,,,,keep,none,,A jar light
 naturalist,naturalist:bee,Bee (caught),item,0,Capture net,,,,keep,none,,Complicated Bees owns bee breeding; this only carries one
 naturalist,naturalist:silverfish,Silverfish (caught),item,0,Capture net,,,,keep,none,,

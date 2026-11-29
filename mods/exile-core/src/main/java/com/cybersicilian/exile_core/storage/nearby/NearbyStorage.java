@@ -4,6 +4,7 @@ import com.cybersicilian.exile.rules.Pos;
 import com.cybersicilian.exile.rules.Stockpiles;
 import com.cybersicilian.exile_core.ExileCore;
 import com.cybersicilian.exile_core.api.ExileServices;
+import com.cybersicilian.exile_core.storage.PackAnimals;
 import com.cybersicilian.exile_core.storage.StockpileData;
 import com.cybersicilian.exile_core.storage.StockpileService;
 import com.cybersicilian.exile_core.storage.StorageRules;
@@ -25,6 +26,7 @@ import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.sounds.SoundEvents;
 import net.minecraft.sounds.SoundSource;
+import net.minecraft.world.entity.animal.horse.AbstractChestedHorse;
 import net.minecraft.world.entity.player.Inventory;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.block.state.BlockState;
@@ -228,6 +230,18 @@ public final class NearbyStorage {
                 ItemStack st = h.getStackInSlot(i);
                 if (!st.isEmpty() && items.contains(BuiltInRegistries.ITEM.getKey(st.getItem()))) {
                     if (seen.add(bp.immutable())) out.add(bp.immutable());
+                    break;
+                }
+            }
+        }
+        // Pack animals light up where they stand.
+        for (AbstractChestedHorse animal : PackAnimals.near(level, min, max)) {
+            if (out.size() >= MAX_FOUND) break;
+            IItemHandler h = PackAnimals.packs(animal);
+            for (int i = 0; i < h.getSlots(); i++) {
+                ItemStack st = h.getStackInSlot(i);
+                if (!st.isEmpty() && items.contains(BuiltInRegistries.ITEM.getKey(st.getItem()))) {
+                    if (seen.add(animal.blockPosition())) out.add(animal.blockPosition());
                     break;
                 }
             }

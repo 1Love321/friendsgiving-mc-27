@@ -19,7 +19,8 @@ CORE = os.path.join(ROOT, "mods/exile-core/src/main/resources/data")
 COLUMNS = ["mod", "item", "name", "kind", "act", "gate", "station", "skill", "level", "change", "mechanism",
            "replaced_by", "notes"]
 OWNER = {"duck": "hybrid_birds:duck", "turkey": "hybrid_birds:turkey",
-         "dragonfly": "crittersandcompanions:dragonfly", "crab": "quark:crab", "snail": "naturalist:snail"}
+         "dragonfly": "crittersandcompanions:dragonfly", "crab": "quark:crab", "snail": "naturalist:snail",
+         "butterfly": "butterflies:*", "caterpillar": "butterflies:*"}
 
 
 def write_json(path, data):
