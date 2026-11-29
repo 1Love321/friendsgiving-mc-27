@@ -23,10 +23,9 @@ Friendsgiving 2027 is a Minecraft Java Forge mod and compatibility project inten
 ## Where things live
 `src/` contains the initial mod, `build.gradle` pins Forge; the private repository is https://github.com/cybersicilian/friendsgiving-mc-27. The local project is `~/Documents/Projects/friendsgiving-mc-27`.
 
-**The Exile pack (NeoForge 1.21.1: `mods/exile-*`, `libs/exile-rules`, `docs/`) is not on `main`.** It lives on the integration branch `origin/user/Ian`, which PRs target. `main` holds only this Forge starter. Before you conclude that a system is missing, check `user/Ian` (for example `git ls-tree -r --name-only origin/user/Ian`). The bestiary format is `libs/exile-rules/.../bestiary/BestiaryEntry.java` (spec in `docs/bestiary.md`). Pages go in `data/<ns>/exile/bestiary/<entity>.json`, and Frontier's per-mob checklist is `BestiaryCheck.LIVING` in `mods/exile-frontier/.../bestiary/`.
+The Exile pack lives on `origin/user/Ian` (see Known issues). Before you conclude that a system is missing, check that branch, for example with `git ls-tree -r --name-only origin/user/Ian`. On that branch, the bestiary format is `libs/exile-rules/.../bestiary/BestiaryEntry.java` (spec in `docs/bestiary.md`). Pages go in `data/<ns>/exile/bestiary/<entity>.json`, and Frontier's per-mob checklist is `BestiaryCheck.LIVING` in `mods/exile-frontier/.../bestiary/`.
 
 ## Current state
-**Last updated:** 2026-11-28 13:17 MST, by codex-mcp-client: Reviewed #17 against the starter; documented its data-driven constraint and deferred acceptance in HANDOFF.md. Earlier hand-offs are under Deltas and in `ej handoff log`.
 A minimal starter was adapted from the Forge MDK for Minecraft 26.3 and Forge 66.1.9. The starter built successfully with a temporary Temurin Java 25 runtime using `./gradlew build`; no tests were present. The development client downloaded assets and identified the Friendsgiving mod, but crashed before opening a window: SDL reported `No available video device`. See `run/crash-reports/crash-2026-11-28_12.42.02-client.txt` locally; retry in an interactive graphical session. Modlab registration and an installed Minecraft launcher were not verified.
 
 The starter on `main` has no gameplay registries, furniture/material/price tables, Ledger objectives, or content-bundle validator yet. The Exile pack code on `user/Ian` has them (see Where things live).
