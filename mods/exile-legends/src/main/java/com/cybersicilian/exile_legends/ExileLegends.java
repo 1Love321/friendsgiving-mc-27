@@ -31,6 +31,9 @@ public final class ExileLegends {
         com.cybersicilian.exile_legends.folk.FolkInit.init(modBus);
         com.cybersicilian.exile_legends.dead.DeadInit.init(modBus);
         com.cybersicilian.exile_legends.reeve.ReeveInit.init(modBus);
+        com.cybersicilian.exile_legends.roads.RoadsInit.init(modBus);
+        com.cybersicilian.exile_legends.raids.RaidsInit.init(modBus);
+        com.cybersicilian.exile_legends.calling.CallingInit.init(modBus);
 
         IEventBus game = NeoForge.EVENT_BUS;
         game.addListener((AddReloadListenerEvent e) -> e.addListener(ChronicleTemplates.INSTANCE));
