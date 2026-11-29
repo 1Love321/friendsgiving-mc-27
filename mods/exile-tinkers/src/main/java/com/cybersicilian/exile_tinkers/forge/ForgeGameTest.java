@@ -1,0 +1,188 @@
+package com.cybersicilian.exile_tinkers.forge;
+
+import com.cybersicilian.exile.rules.HeatLevel;
+import com.cybersicilian.exile.rules.Skill;
+import com.cybersicilian.exile.rules.forging.ForgeMove;
+import com.cybersicilian.exile.rules.forging.ForgeQuality;
+import com.cybersicilian.exile.rules.forging.Temper;
+import com.cybersicilian.exile.rules.forging.WorkBar;
+import com.cybersicilian.exile_core.data.ExileXp;
+import com.cybersicilian.exile_core.skills.ExileSkills;
+import com.cybersicilian.exile_tinkers.ExileTinkers;
+import java.util.List;
+import java.util.Optional;
+import net.minecraft.core.BlockPos;
+import net.minecraft.core.Direction;
+import net.minecraft.core.registries.BuiltInRegistries;
+import net.minecraft.gametest.framework.GameTest;
+import net.minecraft.gametest.framework.GameTestHelper;
+import net.minecraft.resources.ResourceLocation;
+import net.minecraft.server.level.ServerLevel;
+import net.minecraft.server.level.ServerPlayer;
+import net.minecraft.world.item.Item;
+import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.item.Items;
+import net.minecraft.world.level.block.Blocks;
+import net.minecraft.world.level.block.state.BlockState;
+import net.neoforged.neoforge.common.util.FakePlayerFactory;
+import net.neoforged.neoforge.gametest.GameTestHolder;
+import net.neoforged.neoforge.gametest.PrefixGameTestTemplate;
+import slimeknights.tconstruct.library.tools.helper.ToolBuildHandler;
+import slimeknights.tconstruct.library.tools.item.IModifiable;
+import slimeknights.tconstruct.library.tools.part.IMaterialItem;
+import slimeknights.tconstruct.library.tools.nbt.ToolStack;
+
+/**
+ * #141's done check, headless: a steel head heated, struck on a steel anvil, quenched and tempered comes out a
+ * Tinkers part, and the tool built from it carries its quality and temper. Also the Act 0 tier (cold copper on a
+ * stone anvil, quality capped low) and the gates (steel refuses a softer anvil, iron refuses to be struck cold).
+ * Strikes go through {@link WorkpieceBlockEntity#strike} with explicit game times, so no ticking is needed.
+ */
+@GameTestHolder(ExileTinkers.MODID)
+@PrefixGameTestTemplate(false)
+public final class ForgeGameTest {
+    private static final ResourceLocation WATER = ExileTinkers.id("water");
+
+    private ForgeGameTest() {
+    }
+
+    @GameTest(template = "empty")
+    public static void steelHeadHeatedStruckQuenchedTempered(GameTestHelper helper) {
+        ServerLevel level = helper.getLevel();
+        ServerPlayer smith = FakePlayerFactory.getMinecraft(level);
+        smith.getInventory().clearContent();
+        while (ExileSkills.level(smith, Skill.SMITHING) < Smith.TEMPERING_LEVEL) {
+            ExileXp.grantLevel(smith, Skill.SMITHING);
+        }
+        long now = level.getGameTime();
+        ItemStack steel = new ItemStack(item("tconstruct:steel_ingot"), 2);
+        ForgeEvents.heat(steel, HeatLevel.HOT.celsius(), 200, now, 0);
+        WorkpieceBlockEntity piece = lay(helper, Forge.STEEL_ANVIL.get().defaultBlockState(), steel, now);
+        ItemStack head = forge(helper, smith, piece, now + 10);
+        if (head == null) {
+            return;
+        }
+        Forged forged = head.get(Forge.FORGED.get());
+        if (!head.is(item("tconstruct:pick_head")) || forged == null || forged.quality() != ForgeQuality.SUPERIOR
+                || !"tconstruct:steel".equals(IMaterialItem.getMaterialFromStack(head).toString())
+                || forged.temper().orElse(null) != Temper.SOFT || !head.has(Forge.HEAT.get())) {
+            helper.fail("expected a hot, soft, Superior steel pick head, got " + head + " " + forged);
+            return;
+        }
+        ForgeTable.Metal metal = ForgeTable.metalFor(head).orElseThrow();
+        ForgeTable.Quench water = new ForgeTable.Quench(WATER, null, List.of(), 0.0, 0);
+        long quenchAt = now + 200;
+        double temp = Heat.of(head, quenchAt);
+        Temper expected = Temper.at(temp, metal.workTemp());
+        ForgeEvents.quench(smith, head, metal, water, helper.absolutePos(BlockPos.ZERO), quenchAt);
+        Forged quenched = head.get(Forge.FORGED.get());
+        if (quenched == null || quenched.temper().orElse(null) != expected || expected == Temper.SOFT
+                || head.has(Forge.HEAT.get())) {
+            helper.fail("quench at " + (int) temp + " °C: expected " + expected + ", got " + quenched);
+            return;
+        }
+        // The station step: the tool built from the head carries its grade and temper.
+        IModifiable pickaxe = (IModifiable) item("tconstruct:pickaxe");
+        ToolStack tool = ToolStack.from(ToolBuildHandler.buildItemRandomMaterials(pickaxe, level.random));
+        if (!ForgedTools.apply(tool, List.of(head, ItemStack.EMPTY))
+                || tool.getUpgrades().getLevel(ForgedTools.qualityModifier(ForgeQuality.SUPERIOR)) != 1
+                || tool.getUpgrades().getLevel(ForgedTools.temperModifier(expected)) != 1) {
+            helper.fail("the tool did not take the forged head's quality and temper: " + tool.getUpgrades());
+            return;
+        }
+        helper.succeed();
+    }
+
+    @GameTest(template = "empty")
+    public static void coldCopperOnAStoneAnvil(GameTestHelper helper) {
+        ServerLevel level = helper.getLevel();
+        ServerPlayer smith = FakePlayerFactory.getMinecraft(level);
+        smith.getInventory().clearContent();
+        long now = level.getGameTime();
+        WorkpieceBlockEntity piece = lay(helper, Blocks.STONE.defaultBlockState(), new ItemStack(Items.COPPER_INGOT, 2),
+                now);
+        ItemStack head = forge(helper, smith, piece, now + 10);
+        if (head == null) {
+            return;
+        }
+        Forged forged = head.get(Forge.FORGED.get());
+        if (!head.is(item("tconstruct:pick_head")) || forged == null || forged.quality().atLeast(ForgeQuality.FINE)
+                || forged.temper().isPresent()
+                || !"tconstruct:copper".equals(IMaterialItem.getMaterialFromStack(head).toString())) {
+            helper.fail("expected a Plain-or-worse copper pick head with no temper, got " + head + " " + forged);
+            return;
+        }
+        helper.succeed();
+    }
+
+    @GameTest(template = "empty")
+    public static void anvilAndHeatGates(GameTestHelper helper) {
+        ServerLevel level = helper.getLevel();
+        ServerPlayer smith = FakePlayerFactory.getMinecraft(level);
+        long now = level.getGameTime();
+        ItemStack steel = new ItemStack(item("tconstruct:steel_ingot"), 2);
+        ForgeEvents.heat(steel, HeatLevel.HOT.celsius(), 200, now, 0);
+        WorkpieceBlockEntity onIron = lay(helper, Blocks.ANVIL.defaultBlockState(), steel, now);
+        if (onIron.strike(smith, ForgeMove.UPSET, now + 10) != WorkpieceBlockEntity.Strike.NONE) {
+            helper.fail("steel was struck on an iron anvil");
+            return;
+        }
+        WorkpieceBlockEntity coldIron = lay(helper, new BlockPos(3, 1, 1), Blocks.ANVIL.defaultBlockState(),
+                new ItemStack(Items.IRON_INGOT, 2), now);
+        if (coldIron.strike(smith, ForgeMove.UPSET, now + 10) != WorkpieceBlockEntity.Strike.NONE) {
+            helper.fail("cold iron was struck");
+            return;
+        }
+        helper.succeed();
+    }
+
+    private static WorkpieceBlockEntity lay(GameTestHelper helper, BlockState anvil, ItemStack metal, long now) {
+        return lay(helper, new BlockPos(1, 1, 1), anvil, metal, now);
+    }
+
+    private static WorkpieceBlockEntity lay(GameTestHelper helper, BlockPos at, BlockState anvil, ItemStack metal,
+                                            long now) {
+        helper.setBlock(at, anvil);
+        BlockPos top = at.above();
+        helper.setBlock(top, Forge.WORKPIECE.get().defaultBlockState().setValue(WorkpieceBlock.FACING, Direction.EAST));
+        WorkpieceBlockEntity entity = (WorkpieceBlockEntity) helper.getBlockEntity(top);
+        entity.lay(metal, now);
+        return entity;
+    }
+
+    /** Picks the first part on the wheel and strikes the shortest path; the part the smith ends up holding. */
+    private static ItemStack forge(GameTestHelper helper, ServerPlayer smith, WorkpieceBlockEntity piece, long now) {
+        piece.cycle(smith, now);
+        Work work = piece.piece().get(Forge.WORK.get());
+        Optional<ForgeTable.Part> part = work == null ? Optional.empty() : ForgeTable.part(work.part());
+        if (part.isEmpty()) {
+            helper.fail("no part was chosen");
+            return null;
+        }
+        ForgeMove[] path = WorkBar.bestPath(0, work.target(), part.get().finish());
+        WorkpieceBlockEntity.Strike last = WorkpieceBlockEntity.Strike.NONE;
+        for (ForgeMove move : path) {
+            now += WorkpieceBlockEntity.STRIKE_TICKS;
+            last = piece.strike(smith, move, now);
+            if (last == WorkpieceBlockEntity.Strike.NONE) {
+                helper.fail("strike " + move + " was refused");
+                return null;
+            }
+        }
+        if (last != WorkpieceBlockEntity.Strike.DONE) {
+            helper.fail("the piece was not finished after " + path.length + " strikes");
+            return null;
+        }
+        for (ItemStack stack : smith.getInventory().items) {
+            if (stack.has(Forge.FORGED.get())) {
+                return stack;
+            }
+        }
+        helper.fail("the smith holds no forged part");
+        return null;
+    }
+
+    private static Item item(String id) {
+        return BuiltInRegistries.ITEM.get(ResourceLocation.parse(id));
+    }
+}
