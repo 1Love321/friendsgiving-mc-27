@@ -4,21 +4,20 @@ import com.cybersicilian.exile_core.ExileCore;
 import java.util.ArrayList;
 import java.util.List;
 import net.minecraft.core.BlockPos;
-import net.minecraft.network.FriendlyByteBuf;
 import net.minecraft.network.RegistryFriendlyByteBuf;
 import net.minecraft.network.codec.StreamCodec;
 import net.minecraft.network.protocol.common.custom.CustomPacketPayload;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.item.ItemStack;
 
-/** The stockpile's messages: its contents for the stake's view, a take from it, and how far your stakes reach. */
+/** The stockpile's messages: its contents for the corner post's view, and a take from it. */
 public final class StockpilePayloads {
     private StockpilePayloads() {}
 
     /** One kind in the view: the block, how many are stored, and whether one sits on top (so it can be lifted). */
     public record Entry(ItemStack item, int count, boolean onTop) {}
 
-    /** Server to client: open (or refresh) the view of the stockpile marked by the stake at {@code pos}. */
+    /** Server to client: open (or refresh) the view of the stockpile cornered by the post at {@code pos}; capacity is cells x per_cell. */
     public record View(BlockPos pos, int used, int capacity, int height, int cap, List<Entry> entries) implements CustomPacketPayload {
         public static final Type<View> TYPE = new Type<>(ResourceLocation.fromNamespaceAndPath(ExileCore.MODID, "stockpile_view"));
         public static final StreamCodec<RegistryFriendlyByteBuf, View> CODEC = StreamCodec.of(
@@ -50,7 +49,7 @@ public final class StockpilePayloads {
         public Type<? extends CustomPacketPayload> type() { return TYPE; }
     }
 
-    /** Client to server: lift one {@code item} (or a stack of it) off the top of the stockpile at stake {@code pos}. */
+    /** Client to server: lift one {@code item} (or a stack of it) off the top of the stockpile cornered by the post at {@code pos}. */
     public record Take(BlockPos pos, ResourceLocation item, boolean stack) implements CustomPacketPayload {
         public static final Type<Take> TYPE = new Type<>(ResourceLocation.fromNamespaceAndPath(ExileCore.MODID, "stockpile_take"));
         public static final StreamCodec<RegistryFriendlyByteBuf, Take> CODEC = StreamCodec.of(
@@ -63,25 +62,5 @@ public final class StockpilePayloads {
 
         @Override
         public Type<? extends CustomPacketPayload> type() { return TYPE; }
-    }
-
-    /** Server to client: the largest stockpile your Construction allows, for the stake-in-hand preview. */
-    public record Reach(int maxSide, int maxHeight) implements CustomPacketPayload {
-        public static final Type<Reach> TYPE = new Type<>(ResourceLocation.fromNamespaceAndPath(ExileCore.MODID, "stockpile_reach"));
-        public static final StreamCodec<FriendlyByteBuf, Reach> CODEC = StreamCodec.of(
-                (buf, m) -> {
-                    buf.writeVarInt(m.maxSide);
-                    buf.writeVarInt(m.maxHeight);
-                },
-                buf -> new Reach(buf.readVarInt(), buf.readVarInt()));
-
-        @Override
-        public Type<? extends CustomPacketPayload> type() { return TYPE; }
-
-        /** Runs on the client thread; touches no client classes, so it is safe to register on both sides. */
-        void apply() {
-            StakeMatch.clientMaxSide = Math.max(1, maxSide);
-            StakeMatch.clientMaxHeight = Math.max(1, maxHeight);
-        }
     }
 }

@@ -119,7 +119,6 @@ public final class StorageRegistry {
 
     private static void creativeTabs(BuildCreativeModeTabContentsEvent e) {
         if (e.getTabKey() == CreativeModeTabs.FUNCTIONAL_BLOCKS) {
-            e.accept(STAKE_ITEM);
             e.accept(BASKET_ITEM);
             e.accept(HIDE_SACK_ITEM);
             for (DeferredItem<BlockItem> crate : CRATE_ITEMS.values()) e.accept(crate);

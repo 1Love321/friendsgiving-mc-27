@@ -51,6 +51,24 @@ public final class StockpileData extends SavedData {
     @Nullable
     public Stockpiles.Area byStake(BlockPos stake) { return byStake.get(stake.asLong()); }
 
+    /** The stockpile with a corner post (or, for the old form, a stake) at {@code p}, or null. */
+    @Nullable
+    public Stockpiles.Area byCorner(BlockPos p) {
+        Stockpiles.Area hit = byStake(p);
+        if (hit != null) return hit;
+        for (Stockpiles.Area a : areas) {
+            if (a.stakesOutside() && p.getY() == a.y() && (p.getX() == a.minX() - 1 || p.getX() == a.maxX() + 1)
+                    && (p.getZ() == a.minZ() - 1 || p.getZ() == a.maxZ() + 1)) return a;
+        }
+        return null;
+    }
+
+    /** The four corner posts of a stockpile with posts outside: (min, min), (max, min), (max, max), (min, max). */
+    public static java.util.List<BlockPos> corners(Stockpiles.Area a) {
+        int x0 = a.minX() - 1, x1 = a.maxX() + 1, z0 = a.minZ() - 1, z1 = a.maxZ() + 1;
+        return java.util.List.of(new BlockPos(x0, a.y(), z0), new BlockPos(x1, a.y(), z0), new BlockPos(x1, a.y(), z1), new BlockPos(x0, a.y(), z1));
+    }
+
     public void add(Stockpiles.Area area) { add(area, area.height()); }
 
     public void add(Stockpiles.Area area, int cap) {

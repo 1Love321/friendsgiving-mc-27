@@ -61,6 +61,8 @@ Materials (#52, partial, branch `claude/materials-table`): the design metal/ore 
 
 Living world (2026-11-29): the design document's Living world tab (13 Dwarf Fortress-inspired ideas) is built in one new mod, Exile Legends (`mods/exile-legends`, #153), all 13 ideas in a first slice. Commons gained small hooks for it (`town/MoodModifiers`, `town/TownEvents`, `Needs.modifier`, GRAVE and TOMB room types). The first slice (Chronicle, memorials, storied items) compiles, passes 20 tests and starts a server on the Mac; the rest is merged and waiting for its Mac compile. Nothing has been played in a client yet. The By hand tab (Vintage Story-style Act 0) is built by the Act 0 thread (#156).
 
+Stockpiles, roped (2026-11-29, branch `claude/stockpile-view`, **uncompiled**, #228). Stockpile stakes are gone. Sneak-use a stick on the ground to plant a Stick Post. Use cordage on posts in turn to string rope between them, at one cordage per 4 blocks (`rope_blocks_per_cordage`). Four posts roped into a closed rectangle make the ground strictly inside a stockpile, up to `max_side` (8/12/16/24 by Construction). Its height is live: the clear space up to the lowest ceiling, capped by Construction (`StockpileWatcher`). Each cell holds up to `per_cell` (8) of one block as a pile, drawn as 2x2x2 half-size blocks. The north-west corner post draws the ropes, a trodden-earth floor and a chalk tally slate. An empty-hand use on a corner post opens a view that lets you lift blocks off the top. Old stakes turn into posts when they load. A pack-wide ghost-icon helper (`ui/GhostSlot`, `ui/client/GhostIcons`) covers vanilla furnace fuel, the brewing ingredient and the beacon payment. Third-party slots wait on #226.
+
 Act 0, by hand (2026-11-29, branch `claude/project-thread-en4zi6`, closes #156): the first hour after the Wake Hall is built and compiles on the Mac (Core, Frontier, Tinkers, rules tests), but has not been played (#164). Exile Core: the inventory crafting grid is 1x1; a log in it makes a crafting stump per wood (`crafting/`), which crafts on the block (cells bought with copper coins via `CraftGrid`, a recipe-card rack is the only screen, craft from containers within 4 blocks, recipes assigned to stations in `data/*/exile/stations/*.json`, Construction XP); stockpile stakes mark 5x5x2 floor areas (`storage/`, `StockpileService` behind `ExileServices.stockpiles()`), chests, barrels, shulkers, baskets, crates and pots refuse placeable blocks (`StorageRules`), and the inventory opens the hotbar plus one row; the campfire tier (`food/campfire/`): campfires place unlit and a bow drill lights them, rain douses open fires, a salt pan, weather on Twilight Forest's drying rack (the pack's one rack), ash flatbread, herb tea; pottery (`pottery/`): clay forming on an 8x8 layered grid, pit kiln, charcoal pit, crocks and storage jars that slow spoilage, a crucible that melts copper on a fire and pours into one-use moulds giving Tinkers copper heads; first-hour action-bar hints from data (`hints/`). Exile Tinkers (`act0/`): knapping on the ground into Tinkers heads (hard stones by data table), loose rocks and fallen sticks as ground clutter, handle and binding recipes from sticks and cord, vanilla wooden and stone tools removed, the part builder moved to Act 1. Exile Frontier: the wake log is data and rewritten for the by-hand first hour, starter barrels audited, procedural cryopod sounds (`tools/sounds/`). Specs: design document By hand tab; working notes in the project folder `act0/`.
 
 Branch `claude/commons-townsperson` merges `user/Ian` and contains incomplete #11/#25 integration: Frontier resident code is removed and specialist definitions are Commons data. Both mods build and Commons tests pass in a temporary copy. A Commons-only dedicated server booted, but console input did not reach it; #24 player interactions and #11/#25 arrivals, schedules, villager conversion and keeper acceptance remain unverified or unimplemented. Test servers on ports 25671 and 25672 could not be stopped under the sandbox; stop them before resuming. Do not run a Minecraft client.
@@ -104,6 +106,9 @@ Engineering Journal page "Friendsgiving 2027 design log" (a copy is in `docs/jou
 The design document is also bound as the Artificer's Compendium (`tools/encyclopedia/`, published 2026-11-28 from that day's six tabs). It must be regenerated after the skill-tree rework and cryopod intro land (#68). The Starfall Wiki (`tools/wiki/`, first published 2026-11-29) reads the same exports plus the repo's data: about 1,700 pages and 820 recipes. Vanilla sprites (#109), the ledger (#110, not merged yet) and boss portraits (#111) are still to come.
 
 ## Triage
+
+- Agents: #228 medium — compile and playtest roped stockpiles (posts, rope cost, piles of 8, live height, slate/floor, the view, old stakes converting); done when it passes or each gap has an issue.
+- Agents: #226 medium — ghost icons for third-party filtered slots (Tinkers' stations; Oritech after #8) through `GhostIcons.register`.
 
 - Agents: #209 small — check the one-handle merge in a dev client (slots, EMI, smeltery); Ian decides whether broad axe, sledge hammer, warhammer and spear take 2 handles.
 - Agents: #164 medium — playtest Act 0 by hand in a dev world (runtime mixins, the full loose-stone-to-copper-pick path, sounds); done when each check passes or has a fix issue.
@@ -169,6 +174,9 @@ Rules tests: `cd libs/exile-rules && ../../gradlew test` (plain Java, runs anywh
 the pack ships as a packwiz export (`cd pack && packwiz modrinth export`). Server boot test: `pack/tools/boot-test.sh` (Mac; needs packwiz and network). Client: import the `.mrpack` from `packwiz modrinth export` into Prism Launcher, or point a Prism instance's pre-launch command at packwiz-installer-bootstrap with `pack/pack.toml`. Server hosting is not chosen.
 
 ## Open work
+
+- [#228](https://github.com/cybersicilian/friendsgiving-mc-27/issues/228): roped stockpiles. Compile, playtest, the listed gaps and the art requests.
+- [#226](https://github.com/cybersicilian/friendsgiving-mc-27/issues/226): ghost icons for third-party slots.
 
 - [#26](https://github.com/cybersicilian/friendsgiving-mc-27/issues/26): counter and Ledger integration, physical stockpile/automation and live verification remain.
 - [#28](https://github.com/cybersicilian/friendsgiving-mc-27/issues/28): native verification and final assets/recipes remain.
@@ -243,6 +251,9 @@ the pack ships as a packwiz export (`cd pack && packwiz modrinth export`). Serve
 
 ## Known issues and gotchas
 
+- `tools/pack-audit/keeps_state.py` skips any path containing `.claude`, so it reports "All 0 block entities" when run from an agent worktree. Copy `mods/*/src/main/java` and the script out of the worktree to get a real result.
+- Stockpiles: only axis-aligned rectangles form. A pile added by using a block on a block flickers on the client until the server corrects it. The rope a player is holding is lost on restart (#228).
+
 - A new block entity must implement `KeepsState` (listing any contents it spills in `spilledKeys`) or be `@KeepsState.Exempt`; `tools/pack-audit/keeps_state.py` fails otherwise.
 
 - Distant Horizons: the pack ships `config/DistantHorizons.toml` with `chunkGeneratorMode = PRE_EXISTING_ONLY`, 4 threads and a 0.5 run-time ratio. DH's defaults generate full Tectonic/Terralith terrain on the integrated server and singleplayer falls behind every ~20 s. DH also warns about G1; ZGC (`-XX:+UseZGC -XX:+ZGenerational`) is the recommended JVM flag, set in the launcher, since packwiz can't carry JVM args.
@@ -263,6 +274,9 @@ the pack ships as a packwiz export (`cd pack && packwiz modrinth export`). Serve
 - Add later decisions to the journal page "Friendsgiving 2027 design log" (the journal is sometimes unreachable from cloud sessions; then append to `docs/journal/`).
 
 ## Decisions
+
+- 2026-11-29: ghost icons, pack-wide (Ian): any slot in our screens that only takes certain items draws a faint picture of what goes there while it is empty. Our slots implement `ui/GhostSlot`. Other slots get a `GhostIcons.register` rule from Exile Core or a compat module, never a mixin into another mod's screen. A slot with its own empty-slot icon keeps it.
+- 2026-11-29: stockpiles are four stick posts roped with cordage into a closed rectangle (Ian: "instead of stockpile stakes, we can place sticks and use cordage"; "the cordage cost will scale with distance"). There is no item and no auto-pairing. The ground strictly inside the posts is the stockpile, so posts and ropes stay outside it. Size is generous by Construction, and rope cost is the practical limit. Height follows the space: blocks hanging over air are a ceiling. Each cell holds 8 of one block as a pile (Ian). Only rectangles are supported, because the stockpile volume is a box.
 
 - **Blocks keep their state (Ian, 2026-11-29).** Every block entity in our mods implements Exile Core's `keep/KeepsState`: breaking drops the block's item carrying its saved state (survival through the `exile_core:keep_state` global loot modifier, creative through the break event), contents still spill (`spilledKeys`), and placing restores it via vanilla block_entity_data. Worksites and fixtures are `@KeepsState.Exempt("reason")`. Audited by `python3 tools/pack-audit/keeps_state.py`; third-party blocks are #207.
 
@@ -327,6 +341,7 @@ the pack ships as a packwiz export (`cd pack && packwiz modrinth export`). Serve
 
 ## Deltas
 
+- 2026-11-29: roped stockpiles on `claude/stockpile-view` (uncompiled): stick posts and cordage replace stakes, live height, piles of 8, rope cordon, floor and tally slate, corner-post view, old stakes convert; pack-wide ghost-icon helper. Opens #226, #228. (Written by hand: the eng-journal merge_handoff tool was not reachable from this session.)
 - 2026-11-29: Act 0 by hand: crafting stump and 1x1 grid, stockpiles and items-only storage, inventory rows, campfire tier and bow drill, knapping, clay forming, pit kiln, charcoal pit, crucible and moulds, first-hour hints, wake log, cryopod sounds. Closes #156; opens #164-#170.
 - 2026-11-29: wiki renders 3D inventory icons (Java model elements, GeckoLib machines, Bedrock vanilla mob geometry) and adds in-game tooltips, ponder steps and advancements; ~300 pages still lack an icon (mostly Twilight Forest mobs drawn by code, and our own exile_frontier items without art). sync_art.py refreshes the PixelLab art zip.
 - 2026-11-29: wiki groups every material's forms on one page; sprites from the client jar, all mod jars (CI fetches them) and the PixelLab art packs; reads the merged ledger (last row per id wins); served from GitHub Pages (custom domain optional). Closes #109, #110.

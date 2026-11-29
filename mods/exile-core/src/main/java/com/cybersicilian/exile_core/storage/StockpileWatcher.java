@@ -8,7 +8,6 @@ import java.util.LinkedHashSet;
 import java.util.List;
 import java.util.Map;
 import java.util.Set;
-import java.util.UUID;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.network.chat.Component;
@@ -16,36 +15,42 @@ import net.minecraft.resources.ResourceKey;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
-import net.minecraft.world.item.Item;
+import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.item.Items;
 import net.minecraft.world.level.Level;
+import net.minecraft.world.level.block.Block;
+import net.minecraft.world.level.block.Blocks;
+import net.minecraft.world.level.block.state.BlockState;
 import net.neoforged.bus.api.SubscribeEvent;
-import net.neoforged.neoforge.common.util.FakePlayer;
-import net.neoforged.neoforge.event.entity.player.PlayerEvent;
 import net.neoforged.neoforge.event.level.BlockEvent;
 import net.neoforged.neoforge.event.tick.LevelTickEvent;
-import net.neoforged.neoforge.event.tick.PlayerTickEvent;
-import net.neoforged.neoforge.network.PacketDistributor;
 
 /**
  * Keeps each stockpile's size and tally live (Ian, 29 Nov 2026: "whenever it receives a block update it should
- * update dimensions"). Any block update in a stockpile's footprint, from its floor to just above its cap, queues the
+ * update dimensions"). Any block update in a stockpile's ground, from its floor to just above its cap, queues the
  * stockpile; at the end of the level's tick each queued stockpile is re-measured once, however many blocks changed.
+ * A pile changing its count queues it too.
  *
- * <p>The rule (exile-rules {@link Stockpiles#liveHeight}): the footprint is fixed by the stakes; the height is the
- * clear space from the floor up to the lowest ceiling over the footprint, never above the cap set when it was
- * marked. A block standing on the floor or on a stored block is stored; one with air under it is a ceiling. Blocks
- * left above a lowered stockpile stay in the world and stop counting, and players nearby are told once.
+ * <p>The rule (exile-rules {@link Stockpiles#liveHeight}): the ground is fixed by the corner posts; the height is the
+ * clear space from the floor up to the lowest ceiling over the ground, never above the cap set when it was formed.
+ * A block standing on the floor or on a stored block is stored; one with air under it is a ceiling. Blocks left
+ * above a lowered stockpile stay in the world and stop counting, and players nearby are told once.
  *
- * <p>Also sends each player their stake reach ({@link StockpilePayloads.Reach}) when it changes.
+ * <p>It also turns old stockpile stakes into stick posts once they load ({@link StockpileStakeBlockEntity}).
  */
 public final class StockpileWatcher {
     private static final Map<ResourceKey<Level>, Set<Long>> PENDING = new HashMap<>();
-    private static final Map<UUID, Long> SENT_REACH = new HashMap<>();
-    private static final int TELL_RADIUS = 16, REACH_EVERY_TICKS = 40;
+    private static final Map<ResourceKey<Level>, Set<Long>> OLD_STAKES = new HashMap<>();
+    private static final int TELL_RADIUS = 16;
 
-    /** Queues a re-measure of the stockpile this stake marks (any stake of the pair, or any key the tick resolves). */
-    public static void schedule(ServerLevel level, BlockPos stake) {
-        PENDING.computeIfAbsent(level.dimension(), k -> new LinkedHashSet<>()).add(stake.asLong());
+    /** Queues a re-measure of the stockpile with a corner (or old stake) at {@code corner}. */
+    public static void schedule(ServerLevel level, BlockPos corner) {
+        PENDING.computeIfAbsent(level.dimension(), k -> new LinkedHashSet<>()).add(corner.asLong());
+    }
+
+    /** Queues an old stake to become a stick post on the next tick (never during chunk loading). */
+    static void convertOldStake(ServerLevel level, BlockPos pos) {
+        OLD_STAKES.computeIfAbsent(level.dimension(), k -> new LinkedHashSet<>()).add(pos.asLong());
     }
 
     @SubscribeEvent
@@ -66,19 +71,34 @@ public final class StockpileWatcher {
     @SubscribeEvent
     public void onLevelTick(LevelTickEvent.Post e) {
         if (!(e.getLevel() instanceof ServerLevel sl)) return;
+        Set<Long> old = OLD_STAKES.remove(sl.dimension());
+        if (old != null) for (long k : old) convert(sl, BlockPos.of(k));
         Set<Long> keys = PENDING.remove(sl.dimension());
         if (keys == null || keys.isEmpty()) return;
         StockpileData data = StockpileData.get(sl);
         Set<Stockpiles.Area> done = new HashSet<>();
         for (long k : keys) {
-            Stockpiles.Area a = data.byStake(BlockPos.of(k));
+            Stockpiles.Area a = data.byCorner(BlockPos.of(k));
             if (a != null && done.add(a)) recompute(sl, a);
         }
     }
 
+    /** An old stake: unmark its stockpile (the blocks stay) and plant a stick post in its place. */
+    private static void convert(ServerLevel level, BlockPos pos) {
+        if (!level.isLoaded(pos) || !level.getBlockState(pos).is(StorageRegistry.STAKE.get())) return;
+        StockpileData.get(level).removeByStake(pos);
+        BlockState post = StockpileRegistry.STICK_POST.get().defaultBlockState();
+        if (post.canSurvive(level, pos)) {
+            level.setBlock(pos, post, Block.UPDATE_ALL);
+        } else {
+            level.setBlock(pos, Blocks.AIR.defaultBlockState(), Block.UPDATE_ALL);
+            Block.popResource(level, pos, new ItemStack(Items.STICK));
+        }
+    }
+
     /**
-     * Re-measures one stockpile now: its live height, then its tally on both stakes. Returns the stockpile as it
-     * stands afterwards (the same one if nothing changed, or if part of it is not loaded).
+     * Re-measures one stockpile now: its live height, then its tally on the owning corner post. Returns the
+     * stockpile as it stands afterwards (the same one if nothing changed, or if part of it is not loaded).
      */
     public static Stockpiles.Area recompute(ServerLevel level, Stockpiles.Area area) {
         StockpileData data = StockpileData.get(level);
@@ -107,18 +127,17 @@ public final class StockpileWatcher {
 
         Map<ResourceLocation, Long> counts = StockpileService.INSTANCE.stockpileContents(level, now);
         int used = 0;
-        List<StockpileStakeBlockEntity.TallyLine> lines = new ArrayList<>();
+        List<StickPostBlockEntity.TallyLine> lines = new ArrayList<>();
         for (Map.Entry<ResourceLocation, Long> c : counts.entrySet()) {
-            used += (int) (long) c.getValue();
-            Item item = BuiltInRegistries.ITEM.get(c.getKey());
-            lines.add(new StockpileStakeBlockEntity.TallyLine(item, (int) (long) c.getValue()));
+            int n = (int) (long) c.getValue();
+            used += n;
+            lines.add(new StickPostBlockEntity.TallyLine(BuiltInRegistries.ITEM.get(c.getKey()), n));
         }
         lines.sort((a, b) -> a.count() != b.count() ? Integer.compare(b.count(), a.count())
                 : BuiltInRegistries.ITEM.getKey(a.item()).compareTo(BuiltInRegistries.ITEM.getKey(b.item())));
-        for (BlockPos stake : List.of(StockpileData.block(now.stakeA()), StockpileData.block(now.stakeB()))) {
-            if (level.isLoaded(stake) && level.getBlockEntity(stake) instanceof StockpileStakeBlockEntity be) {
-                be.sync(h, used, now.capacity(), counts.size(), lines);
-            }
+        BlockPos owner = StockpileData.block(now.stakeA());
+        if (level.isLoaded(owner) && level.getBlockEntity(owner) instanceof StickPostBlockEntity be) {
+            be.sync(now, used, now.capacity() * StockpileSizeTable.INSTANCE.perCell(), counts.size(), lines);
         }
         return now;
     }
@@ -128,29 +147,5 @@ public final class StockpileWatcher {
         for (ServerPlayer p : level.players()) {
             if (p.distanceToSqr(cx, a.y(), cz) <= TELL_RADIUS * TELL_RADIUS) p.displayClientMessage(msg, true);
         }
-    }
-
-    // --- stake reach for the preview ---------------------------------------------------------------------------
-
-    @SubscribeEvent
-    public void onLogin(PlayerEvent.PlayerLoggedInEvent e) {
-        SENT_REACH.remove(e.getEntity().getUUID());
-        if (e.getEntity() instanceof ServerPlayer sp) sendReach(sp);
-    }
-
-    @SubscribeEvent
-    public void onLogout(PlayerEvent.PlayerLoggedOutEvent e) { SENT_REACH.remove(e.getEntity().getUUID()); }
-
-    @SubscribeEvent
-    public void onPlayerTick(PlayerTickEvent.Post e) {
-        if (e.getEntity() instanceof ServerPlayer sp && sp.tickCount % REACH_EVERY_TICKS == 0) sendReach(sp);
-    }
-
-    private static void sendReach(ServerPlayer sp) {
-        if (sp instanceof FakePlayer) return;
-        Stockpiles.Size size = StockpileStakes.sizeFor(sp);
-        long packed = ((long) size.maxSide() << 32) | size.maxHeight();
-        Long last = SENT_REACH.put(sp.getUUID(), packed);
-        if (last == null || last != packed) PacketDistributor.sendToPlayer(sp, new StockpilePayloads.Reach(size.maxSide(), size.maxHeight()));
     }
 }
