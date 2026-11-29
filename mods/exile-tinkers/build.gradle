@@ -1,0 +1,141 @@
+plugins {
+    id 'java-library'
+    id 'net.neoforged.moddev' version '2.0.148'
+    id 'idea'
+}
+
+tasks.named('wrapper', Wrapper).configure {
+    gradleVersion = '9.2.1'
+    distributionType = Wrapper.DistributionType.BIN
+}
+
+version = mod_version
+group = mod_group_id
+
+base {
+    archivesName = mod_id
+}
+
+java.toolchain.languageVersion = JavaLanguageVersion.of(21)
+
+sourceSets.main.resources {
+    srcDir('src/generated/resources')
+    exclude('src/generated/**/.cache')
+}
+
+neoForge {
+    version = project.neo_version
+
+    parchment {
+        mappingsVersion = project.parchment_mappings_version
+        minecraftVersion = project.parchment_minecraft_version
+    }
+
+    runs {
+        client {
+            client()
+            systemProperty 'neoforge.enabledGameTestNamespaces', project.mod_id
+        }
+        server {
+            server()
+            programArgument '--nogui'
+            // A free port: Ian's own client/server may hold 25565 and 25599.
+            programArguments.addAll '--port', '25583'
+            systemProperty 'neoforge.enabledGameTestNamespaces', project.mod_id
+        }
+        gameTestServer {
+            type = 'gameTestServer'
+            systemProperty 'neoforge.enabledGameTestNamespaces', project.mod_id
+        }
+        data {
+            data()
+            programArguments.addAll '--mod', project.mod_id, '--all', '--output', file('src/generated/resources/').getAbsolutePath(), '--existing', file('src/main/resources/').getAbsolutePath()
+        }
+        configureEach {
+            logLevel = org.slf4j.event.Level.INFO
+        }
+    }
+
+    mods {
+        "${mod_id}" {
+            sourceSet(sourceSets.main)
+        }
+    }
+}
+
+configurations {
+    runtimeClasspath.extendsFrom localRuntime
+}
+
+repositories {
+    // Modrinth's maven, for Apotheosis and its libraries (Placebo, Apothic Attributes, Apothic Enchanting).
+    exclusiveContent {
+        forRepository { maven { name = 'Modrinth'; url = 'https://api.modrinth.com/maven' } }
+        filter { includeGroup 'maven.modrinth' }
+    }
+    // CurseMaven, for Neo Tinkers' and Neo Mantle, which are CurseForge-only (pack/mods/neotinkers.pw.toml).
+    exclusiveContent {
+        forRepository { maven { name = 'CurseMaven'; url = 'https://cursemaven.com' } }
+        filter { includeGroup 'curse.maven' }
+    }
+}
+
+dependencies {
+    // Neo Tinkers' 3.12.1-v1.33-dev (CurseForge project 1809650, file 9674115) and Neo Mantle 1.21.0-v1.28
+    // (1809664, 9645601): the same files pack/mods pins. Required at runtime.
+    compileOnly "curse.maven:neotinkers-1809650:${neotinkers_file}"
+    localRuntime "curse.maven:neotinkers-1809650:${neotinkers_file}"
+    compileOnly "curse.maven:neomantle-1809664:${neomantle_file}"
+    localRuntime "curse.maven:neomantle-1809664:${neomantle_file}"
+
+    // Apotheosis 8.9.0 with Placebo 9.9.4 and Apothic Attributes 2.11.0 (Modrinth version ids from pack/mods).
+    // Apothic Enchanting 1.6.4 is runtime-only: the bridge names its enchantments in data, never in code.
+    compileOnly "maven.modrinth:rqFWfVlz:${apotheosis_version}"
+    localRuntime "maven.modrinth:rqFWfVlz:${apotheosis_version}"
+    compileOnly "maven.modrinth:tCkE8p2N:${placebo_version}"
+    localRuntime "maven.modrinth:tCkE8p2N:${placebo_version}"
+    compileOnly "maven.modrinth:DGaH8Rh0:${apothic_attributes_version}"
+    localRuntime "maven.modrinth:DGaH8Rh0:${apothic_attributes_version}"
+    localRuntime "maven.modrinth:pL8MtgqY:${apothic_enchanting_version}"
+
+    // Exile Frontier's Foundry stone breaker hook (FoundryStone.registerBreaker). Optional at runtime: only
+    // compat/FrontierCompat names its classes, behind ModList.isLoaded("exile_frontier"). Resolved from the
+    // composite build; Frontier needs Exile Core at runtime.
+    compileOnly "com.cybersicilian.exile_frontier:exile_frontier:0.1.0"
+    localRuntime "com.cybersicilian.exile_frontier:exile_frontier:0.1.0"
+    localRuntime "com.cybersicilian.exile_core:exile_core:0.1.0"
+}
+
+var generateModMetadata = tasks.register('generateModMetadata', ProcessResources) {
+    var replaceProperties = [
+            minecraft_version      : minecraft_version,
+            minecraft_version_range: minecraft_version_range,
+            neo_version            : neo_version,
+            loader_version_range   : loader_version_range,
+            mod_id                 : mod_id,
+            mod_name               : mod_name,
+            mod_license            : mod_license,
+            mod_version            : mod_version,
+            mod_authors            : mod_authors,
+    ]
+    inputs.properties replaceProperties
+    expand replaceProperties
+    from 'src/main/templates'
+    into 'build/generated/sources/modMetadata'
+}
+sourceSets.main.resources.srcDir generateModMetadata
+neoForge.ideSyncTask generateModMetadata
+
+// Modlab installs dist/<mod_id>.jar (a stable name) into the instance's mods folder.
+// Captured at configuration time: the configuration cache can't reach project properties when the task runs.
+var distName = "${mod_id}.jar"
+var copyToDist = tasks.register('copyToDist', Copy) {
+    from tasks.named('jar')
+    into 'dist'
+    rename(/^.*\.jar$/, distName)
+}
+tasks.named('build') { finalizedBy copyToDist }
+
+tasks.withType(JavaCompile).configureEach {
+    options.encoding = 'UTF-8'
+}

@@ -1,26 +1,24 @@
-# eclipse
-bin
-*.launch
-.settings
-.metadata
-.classpath
-.project
+# gradle
+build/
+.gradle/
+**/dist/
+**/run/
+**/runs/
 
-# idea
-out
+# idea / eclipse / vscode
+.idea/
+*.iml
 *.ipr
 *.iws
-*.iml
-.idea
+out/
+.classpath
+.project
+.settings/
+bin/
+.vscode/
 
-# gradle
-build
-.gradle
+# macOS
+.DS_Store
 
-# other
-eclipse
-run
-
-# Files from Forge MDK
-forge_README.txt
-forge*changelog.txt
+# pack install and boot test (jars, server)
+pack-run/

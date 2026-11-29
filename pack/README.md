@@ -1,0 +1,19 @@
+# The pack manifest (packwiz)
+
+This folder is the modpack itself as a [packwiz](https://packwiz.infra.link/) manifest: one `.pw.toml` per third-party
+mod (pinned version and hash), config overrides, and the pack's own jars and data packs.
+
+- Add a mod: `cd pack && packwiz modrinth add <slug>` (or `packwiz curseforge add <slug>`). Check the roster in the
+  plan first: every mod has to fit the pack's rules (no vanilla gear, magic rooted in tech, and so on).
+- Refresh the index after a hand edit: `packwiz refresh`.
+- Export for the launcher: `packwiz modrinth export` (a .mrpack for Prism Launcher or the Modrinth app).
+
+The whole roster is in: 163 Modrinth mods pinned to NeoForge 1.21.1 builds, dependencies resolved (`ROSTER.md` lists
+each with its version, license and notes). The CurseForge-only mods (Neo Tinkers', Twilight Forest, ChemLib, ExtendedAE,
+FTB Ultimine, CelesTech, Chisels & Bits and two Create addons) are added by `tools/add-curseforge.sh`.
+
+- Install and boot test: `pack/tools/boot-test.sh` installs the pack into `pack-run/server` (a NeoForge dedicated
+  server) and `pack-run/client/mods`, boots the server once and writes `boot.log` and `boot-summary.txt`.
+  `pack-run/` is gitignored.
+- Sides: server-only worldgen mods (YUNG's, Lithostitched and so on) are marked `both`, because the group hosts from a
+  client over e4mc, where the integrated server needs them. Only rendering mods are `client`.

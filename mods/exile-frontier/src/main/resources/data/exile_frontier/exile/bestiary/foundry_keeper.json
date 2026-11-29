@@ -1,0 +1,19 @@
+{
+  "entity": "exile_frontier:foundry_keeper",
+  "kind": "boss",
+  "act": 4,
+  "level": 40,
+  "habitat": ["exile_frontier:sunken_foundry"],
+  "drops": "exile_frontier:entities/foundry_keeper",
+  "weaknesses": ["blunt", "cold"],
+  "resistances": ["fire", "blades"],
+  "lore": "exile_frontier.bestiary.foundry_keeper.lore",
+  "behaviour": "exile_frontier.bestiary.foundry_keeper.behaviour",
+  "stages": [
+    {"at": 1, "reveals": ["name", "sketch"]},
+    {"at": 2, "reveals": ["habitat", "level", "health"]},
+    {"at": 3, "reveals": ["drops"]},
+    {"at": 5, "reveals": ["weaknesses", "resistances", "behaviour"]},
+    {"at": 8, "reveals": ["lore"]}
+  ]
+}

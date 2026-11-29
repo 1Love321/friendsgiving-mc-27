@@ -1,0 +1,329 @@
+package com.cybersicilian.exile_commons.world;
+
+import com.cybersicilian.exile_commons.ExileCommons;
+import com.cybersicilian.exile_commons.economy.Tier;
+import com.cybersicilian.exile_commons.keeping.ChunkKeeping;
+import com.cybersicilian.exile_commons.room.RoomType;
+import com.cybersicilian.exile_commons.town.Settlement;
+import com.cybersicilian.exile_commons.town.Townsperson;
+import java.util.ArrayList;
+import java.util.Comparator;
+import java.util.HashMap;
+import java.util.LinkedHashMap;
+import java.util.List;
+import java.util.Map;
+import java.util.Optional;
+import java.util.UUID;
+import net.minecraft.core.BlockPos;
+import net.minecraft.core.HolderLookup;
+import net.minecraft.nbt.CompoundTag;
+import net.minecraft.nbt.ListTag;
+import net.minecraft.nbt.StringTag;
+import net.minecraft.nbt.Tag;
+import net.minecraft.server.MinecraftServer;
+import net.minecraft.server.level.ServerLevel;
+import net.minecraft.world.level.saveddata.SavedData;
+
+/**
+ * Every settlement, chunk claim and player account, saved with the overworld. The ledgers are plain
+ * {@link Settlement}s; this adds where each town is and the save format.
+ */
+public final class SettlementData extends SavedData {
+    private static final String NAME = ExileCommons.MOD_ID + "_settlements";
+    /** Blocks from the town hall that count as "in town". */
+    public static final int TOWN_RADIUS = 96;
+
+    /** A settlement and where it stands. */
+    public static final class Town {
+        public final Settlement settlement;
+        public final String dimension;
+        public final BlockPos center;
+        public final Map<UUID, Long> accounts = new HashMap<>();
+
+        Town(Settlement settlement, String dimension, BlockPos center) {
+            this.settlement = settlement;
+            this.dimension = dimension;
+            this.center = center;
+        }
+
+        public boolean contains(ServerLevel level, BlockPos pos) {
+            return level.dimension().location().toString().equals(dimension)
+                    && center.distSqr(pos) <= (double) TOWN_RADIUS * TOWN_RADIUS;
+        }
+    }
+
+    private final Map<UUID, Town> towns = new LinkedHashMap<>();
+    /** Refusals are retained for the player's eventual Core Ledger page (#51). */
+    public record Refusal(UUID town, UUID person, String reason, String detail) { }
+    private static final int MAX_REFUSALS_PER_PLAYER = 64;
+    private final Map<UUID, List<Refusal>> refusals = new HashMap<>();
+    private final List<ChunkKeeping.Claim> claims = new ArrayList<>();
+    /** Claim id to the dimension its chunks are in. */
+    private final Map<UUID, String> claimDimensions = new HashMap<>();
+    private long lastDay = -1;
+
+    public static SettlementData get(MinecraftServer server) {
+        return server.overworld().getDataStorage().computeIfAbsent(
+                new SavedData.Factory<>(SettlementData::new, SettlementData::load, null), NAME);
+    }
+
+    public Iterable<Town> towns() {
+        return towns.values();
+    }
+
+    public Optional<Town> town(UUID id) {
+        return Optional.ofNullable(towns.get(id));
+    }
+
+    public List<Refusal> refusals(UUID player) {
+        return List.copyOf(refusals.getOrDefault(player, List.of()));
+    }
+
+    public void recordRefusal(UUID player, UUID town, UUID person, String reason, String detail) {
+        List<Refusal> entries = refusals.computeIfAbsent(player, ignored -> new ArrayList<>());
+        Refusal entry = new Refusal(town, person, reason, detail);
+        entries.remove(entry);
+        entries.add(entry);
+        if (entries.size() > MAX_REFUSALS_PER_PLAYER) entries.remove(0);
+        setDirty();
+    }
+
+    public Optional<Town> townAt(ServerLevel level, BlockPos pos) {
+        return towns.values().stream().filter(t -> t.contains(level, pos))
+                .min(Comparator.comparingDouble(t -> t.center.distSqr(pos)));
+    }
+
+    public Optional<Town> nearest(ServerLevel level, BlockPos pos, double maxBlocks) {
+        String dim = level.dimension().location().toString();
+        return towns.values().stream().filter(t -> t.dimension.equals(dim))
+                .filter(t -> t.center.distSqr(pos) <= maxBlocks * maxBlocks)
+                .min(Comparator.comparingDouble(t -> t.center.distSqr(pos)));
+    }
+
+    public Town found(ServerLevel level, BlockPos center, String name) {
+        Settlement s = new Settlement(UUID.randomUUID(), name, 0);
+        Town t = new Town(s, level.dimension().location().toString(), center.immutable());
+        towns.put(s.id, t);
+        setDirty();
+        return t;
+    }
+
+    public List<ChunkKeeping.Claim> claims() {
+        return claims;
+    }
+
+    public String claimDimension(ChunkKeeping.Claim c) {
+        return claimDimensions.get(c.id);
+    }
+
+    public void addClaim(ChunkKeeping.Claim c, String dimension) {
+        claims.add(c);
+        claimDimensions.put(c.id, dimension);
+        setDirty();
+    }
+
+    public void removeClaim(ChunkKeeping.Claim c) {
+        claims.remove(c);
+        claimDimensions.remove(c.id);
+        setDirty();
+    }
+
+    public void deposit(Town town, UUID player, long copper) {
+        town.accounts.merge(player, copper, Long::sum);
+        setDirty();
+    }
+
+    public long balance(Town town, UUID player) {
+        return town.accounts.getOrDefault(player, 0L);
+    }
+
+    /** Takes from an account (a player's at a town, or the town's own treasury when payer is the town). */
+    public boolean pay(UUID payer, long copper) {
+        Town own = towns.get(payer);
+        if (own != null) {
+            if (own.settlement.market.treasury() < copper) {
+                return false;
+            }
+            own.settlement.market.addTreasury(-copper);
+            setDirty();
+            return true;
+        }
+        for (Town t : towns.values()) {
+            long have = t.accounts.getOrDefault(payer, 0L);
+            if (have >= copper) {
+                t.accounts.put(payer, have - copper);
+                setDirty();
+                return true;
+            }
+        }
+        return false;
+    }
+
+    public long lastDay() {
+        return lastDay;
+    }
+
+    public void setLastDay(long day) {
+        lastDay = day;
+        setDirty();
+    }
+
+    // --- save format ---
+
+    @Override
+    public CompoundTag save(CompoundTag tag, HolderLookup.Provider registries) {
+        ListTag list = new ListTag();
+        for (Town t : towns.values()) {
+            list.add(writeTown(t));
+        }
+        tag.put("towns", list);
+        ListTag refusalList = new ListTag();
+        refusals.forEach((player, entries) -> entries.forEach(entry -> {
+            CompoundTag refusal = new CompoundTag();
+            refusal.putUUID("player", player);
+            refusal.putUUID("town", entry.town());
+            refusal.putUUID("person", entry.person());
+            refusal.putString("reason", entry.reason());
+            refusal.putString("detail", entry.detail());
+            refusalList.add(refusal);
+        }));
+        tag.put("refusals", refusalList);
+        ListTag cl = new ListTag();
+        for (ChunkKeeping.Claim c : claims) {
+            CompoundTag ct = new CompoundTag();
+            ct.putUUID("id", c.id);
+            ct.putUUID("town", c.town);
+            ct.putUUID("payer", c.payer);
+            ct.putBoolean("outpost", c.outpost);
+            ct.putInt("x", c.chunkX);
+            ct.putInt("z", c.chunkZ);
+            ct.putInt("radius", c.radius);
+            ct.putLong("placed", c.placedDay);
+            ct.putInt("missed", c.missedDays);
+            ct.putBoolean("keeper", c.keeperPresent);
+            ct.putString("dim", claimDimensions.getOrDefault(c.id, "minecraft:overworld"));
+            cl.add(ct);
+        }
+        tag.put("claims", cl);
+        tag.putLong("lastDay", lastDay);
+        return tag;
+    }
+
+    private static SettlementData load(CompoundTag tag, HolderLookup.Provider registries) {
+        SettlementData d = new SettlementData();
+        for (Tag raw : tag.getList("refusals", Tag.TAG_COMPOUND)) {
+            CompoundTag refusal = (CompoundTag) raw;
+            if (refusal.hasUUID("player") && refusal.hasUUID("town") && refusal.hasUUID("person")) {
+                d.recordRefusal(refusal.getUUID("player"), refusal.getUUID("town"), refusal.getUUID("person"),
+                        refusal.getString("reason"), refusal.getString("detail"));
+            }
+        }
+        for (Tag raw : tag.getList("towns", Tag.TAG_COMPOUND)) {
+            Town t = readTown((CompoundTag) raw);
+            d.towns.put(t.settlement.id, t);
+        }
+        for (Tag raw : tag.getList("claims", Tag.TAG_COMPOUND)) {
+            CompoundTag ct = (CompoundTag) raw;
+            ChunkKeeping.Claim c = new ChunkKeeping.Claim(ct.getUUID("id"), ct.getUUID("town"), ct.getUUID("payer"),
+                    ct.getBoolean("outpost"), ct.getInt("x"), ct.getInt("z"), ct.getInt("radius"), ct.getLong("placed"));
+            c.missedDays = ct.getInt("missed");
+            c.keeperPresent = ct.getBoolean("keeper");
+            d.claims.add(c);
+            d.claimDimensions.put(c.id, ct.getString("dim"));
+        }
+        d.lastDay = tag.getLong("lastDay");
+        return d;
+    }
+
+    private static CompoundTag writeTown(Town t) {
+        Settlement s = t.settlement;
+        CompoundTag tag = new CompoundTag();
+        tag.putUUID("id", s.id);
+        tag.putString("name", s.name);
+        tag.putString("dim", t.dimension);
+        tag.putLong("center", t.center.asLong());
+        tag.putLong("treasury", s.market.treasury());
+        tag.putInt("freeBedrooms", s.freeBedrooms);
+        tag.putDouble("safety", s.safety);
+        tag.putDouble("community", s.community);
+        tag.putString("tier", s.tier.name());
+        tag.putLong("day", s.day);
+        CompoundTag stock = new CompoundTag();
+        s.market.stockView().forEach(stock::putDouble);
+        tag.put("stock", stock);
+        CompoundTag rooms = new CompoundTag();
+        s.rooms.forEach((k, v) -> rooms.putInt(k.id(), v));
+        tag.put("rooms", rooms);
+        ListTag features = new ListTag();
+        s.features.forEach(f -> features.add(StringTag.valueOf(f)));
+        tag.put("features", features);
+        CompoundTag accounts = new CompoundTag();
+        t.accounts.forEach((k, v) -> accounts.putLong(k.toString(), v));
+        tag.put("accounts", accounts);
+        ListTag people = new ListTag();
+        for (Townsperson p : s.people) {
+            CompoundTag pt = new CompoundTag();
+            pt.putUUID("id", p.id);
+            if (p.specialist != null) pt.putString("specialist", p.specialist);
+            if (p.profession != null) pt.putString("profession", p.profession);
+            pt.putBoolean("housed", p.housed);
+            pt.putDouble("homeValue", p.homeValue);
+            pt.putDouble("food", p.needs.food);
+            pt.putDouble("home", p.needs.home);
+            pt.putDouble("work", p.needs.work);
+            pt.putDouble("safety", p.needs.safety);
+            pt.putDouble("community", p.needs.community);
+            CompoundTag xp = new CompoundTag();
+            p.skillXp.forEach(xp::putLong);
+            pt.put("xp", xp);
+            CompoundTag rel = new CompoundTag();
+            p.relationships.forEach((k, v) -> rel.putInt(k.toString(), v));
+            pt.put("rel", rel);
+            people.add(pt);
+        }
+        tag.put("people", people);
+        return tag;
+    }
+
+    private static Town readTown(CompoundTag tag) {
+        Settlement s = new Settlement(tag.getUUID("id"), tag.getString("name"), tag.getLong("treasury"));
+        s.freeBedrooms = tag.getInt("freeBedrooms");
+        s.safety = tag.getDouble("safety");
+        s.community = tag.getDouble("community");
+        try {
+            s.tier = Tier.valueOf(tag.getString("tier"));
+        } catch (IllegalArgumentException e) {
+            s.tier = Tier.HAMLET;
+        }
+        s.day = tag.getLong("day");
+        CompoundTag stock = tag.getCompound("stock");
+        for (String k : stock.getAllKeys()) s.market.setStock(k, stock.getDouble(k));
+        CompoundTag rooms = tag.getCompound("rooms");
+        for (String k : rooms.getAllKeys()) {
+            RoomType type = RoomType.byId(k);
+            if (type != null) s.rooms.put(type, rooms.getInt(k));
+        }
+        for (Tag f : tag.getList("features", Tag.TAG_STRING)) s.features.add(f.getAsString());
+        Town t = new Town(s, tag.getString("dim"), BlockPos.of(tag.getLong("center")));
+        CompoundTag accounts = tag.getCompound("accounts");
+        for (String k : accounts.getAllKeys()) t.accounts.put(UUID.fromString(k), accounts.getLong(k));
+        for (Tag raw : tag.getList("people", Tag.TAG_COMPOUND)) {
+            CompoundTag pt = (CompoundTag) raw;
+            Townsperson p = new Townsperson(pt.getUUID("id"), pt.contains("specialist") ? pt.getString("specialist") : null);
+            p.profession = pt.contains("profession") ? pt.getString("profession") : null;
+            p.housed = pt.getBoolean("housed");
+            p.homeValue = pt.getDouble("homeValue");
+            p.needs.food = pt.getDouble("food");
+            p.needs.home = pt.getDouble("home");
+            p.needs.work = pt.getDouble("work");
+            p.needs.safety = pt.getDouble("safety");
+            p.needs.community = pt.getDouble("community");
+            CompoundTag xp = pt.getCompound("xp");
+            for (String k : xp.getAllKeys()) p.skillXp.put(k, xp.getLong(k));
+            CompoundTag rel = pt.getCompound("rel");
+            for (String k : rel.getAllKeys()) p.relationships.put(UUID.fromString(k), rel.getInt(k));
+            s.people.add(p);
+        }
+        return t;
+    }
+}

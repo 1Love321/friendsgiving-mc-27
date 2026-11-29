@@ -1,0 +1,38 @@
+{
+  "_comment": "The standard look at a fresh world: noon, clear, no mobs; the centre, then three rings of survey points. See docs/worldgen.md.",
+  "render_distance": 24,
+  "wait_ticks": 300,
+  "setup": [
+    "gamemode spectator",
+    "gamerule doDaylightCycle false",
+    "gamerule doWeatherCycle false",
+    "gamerule doMobSpawning false",
+    "time set 6000",
+    "weather clear"
+  ],
+  "stops": [
+    {
+      "name": "centre-high",
+      "commands": [
+        "tp @s 0 220 0 -135 35"
+      ],
+      "wait_ticks": 400
+    },
+    {
+      "name": "centre-low",
+      "commands": [
+        "@ground 12 45 10"
+      ]
+    }
+  ],
+  "survey": {
+    "radii": [
+      700,
+      2000,
+      4500
+    ],
+    "per_ring": 6,
+    "height_above": 40,
+    "pitch": 30
+  }
+}

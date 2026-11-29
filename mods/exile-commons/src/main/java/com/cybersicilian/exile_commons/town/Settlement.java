@@ -1,0 +1,290 @@
+package com.cybersicilian.exile_commons.town;
+
+import com.cybersicilian.exile_commons.economy.Commodity;
+import com.cybersicilian.exile_commons.economy.CommodityRegistry;
+import com.cybersicilian.exile_commons.economy.Market;
+import com.cybersicilian.exile_commons.economy.Tier;
+import com.cybersicilian.exile_commons.room.RoomType;
+import java.util.ArrayList;
+import java.util.Comparator;
+import java.util.EnumMap;
+import java.util.HashMap;
+import java.util.HashSet;
+import java.util.List;
+import java.util.Map;
+import java.util.Optional;
+import java.util.Set;
+import java.util.UUID;
+import java.util.function.Supplier;
+
+/**
+ * A settlement's ledger and its daily step. No Minecraft types: the world glue reports rooms, features and
+ * threats in, and acts on the report that comes out (spawn a newcomer, walk a migrant away, and so on).
+ */
+public final class Settlement {
+    /** Workers one workplace room holds. */
+    public static final int WORKERS_PER_ROOM = 2;
+    /** Days of food surplus needed to grow. */
+    public static final double GROW_FOOD_DAYS = 2.0;
+    /** A migrant leaves at most every this many days. */
+    public static final int MIGRATION_EVERY_DAYS = 3;
+
+    public final UUID id;
+    public String name;
+    public final Market market;
+    public final List<Townsperson> people = new ArrayList<>();
+    /** Typed rooms in town, from the room scanner and room-type rules. */
+    public final Map<RoomType, Integer> rooms = new EnumMap<>(RoomType.class);
+    /** Bedrooms nobody lives in yet. */
+    public int freeBedrooms;
+    /** Building features such as "mill" or "train_station", reported by the world glue. */
+    public final Set<String> features = new HashSet<>();
+    /** 0 to 100, from walls, light, guards, minus Dissonance, raids, deaths, pollution and garbage. */
+    public double safety = 50;
+    /** 0 to 100, from a market square, bell, taverns, shrines, festivals. */
+    public double community = 50;
+    public Tier tier = Tier.HAMLET;
+    public long day;
+
+    public Settlement(UUID id, String name, long treasury) {
+        this.id = id;
+        this.name = name;
+        this.market = new Market(treasury);
+    }
+
+    public int population() {
+        return people.size();
+    }
+
+    public double averageMood() {
+        return people.stream().mapToDouble(p -> p.needs.mood()).average().orElse(50);
+    }
+
+    /** Days of a commodity at the town's current use (infinite when nobody uses it). */
+    public double daysOfStock(Commodity c) {
+        double use = c.dailyUse() * population();
+        return use <= 0 ? Double.POSITIVE_INFINITY : market.stock(c.id()) / use;
+    }
+
+    public double target(Commodity c) {
+        if (c.minTier().ordinal() > tier.ordinal()) {
+            return 0; // not wanted here yet
+        }
+        return Market.target(c, Math.max(1, population()), 0);
+    }
+
+    /** Combined price factor for one player trading with one townsperson. */
+    public double priceFactor(Townsperson seller, UUID player) {
+        return Mood.priceFactor(seller.needs.mood()) * Relationship.priceFactor(seller.relationship(player));
+    }
+
+    /** Standing with a player: the average of its people's relationships. */
+    public double standing(UUID player) {
+        return people.stream().mapToInt(p -> p.relationship(player)).average().orElse(0);
+    }
+
+    /** Everything that happened in one daily step. */
+    public record DayReport(Map<String, Double> produced, double fedFraction, int foodVariety,
+                            Optional<UUID> newcomer, Optional<UUID> migrant, Tier tier, boolean tierChanged) {
+    }
+
+    public DayReport step(CommodityRegistry goods, Map<String, Profession> professions, Supplier<UUID> ids) {
+        day++;
+        Map<String, Double> produced = produce(goods, professions);
+        double[] food = eat(goods);
+        useGoods(goods);
+        updateNeeds(goods, food[0], (int) food[1], food[2]);
+        chooseJobs(goods, professions);
+        Optional<UUID> newcomer = grow(goods, ids);
+        Optional<UUID> migrant = pickMigrant();
+        Tier before = tier;
+        tier = Tier.of(population(), features);
+        return new DayReport(produced, food[0], (int) food[1], newcomer, migrant, tier, tier != before);
+    }
+
+    private Map<String, Double> produce(CommodityRegistry goods, Map<String, Profession> professions) {
+        Map<String, Double> made = new HashMap<>();
+        Map<String, Integer> seats = new HashMap<>();
+        for (Townsperson p : people) {
+            if (p.profession == null || p.isSpecialist()) {
+                continue;
+            }
+            Profession job = professions.get(p.profession);
+            if (job == null) {
+                continue;
+            }
+            int used = seats.merge(job.workRoom().name(), 1, Integer::sum);
+            if (used > rooms.getOrDefault(job.workRoom(), 0) * WORKERS_PER_ROOM) {
+                continue; // no workplace left for them today
+            }
+            double amount = job.output() * Profession.levelFactor(p.level(job.skill())) * Mood.outputFactor(p.needs.mood());
+            for (Map.Entry<String, Double> in : job.inputs().entrySet()) {
+                if (in.getValue() > 0) {
+                    amount = Math.min(amount, market.stock(in.getKey()) / in.getValue());
+                }
+            }
+            if (amount <= 0) {
+                continue;
+            }
+            for (Map.Entry<String, Double> in : job.inputs().entrySet()) {
+                market.addStock(in.getKey(), -amount * in.getValue());
+            }
+            market.addStock(job.product(), amount);
+            made.merge(job.product(), amount, Double::sum);
+            p.addXp(job.skill(), Math.round(amount * 10));
+        }
+        return made;
+    }
+
+    /** Returns {fed fraction, distinct foods eaten, share of meals}. */
+    private double[] eat(CommodityRegistry goods) {
+        int need = population();
+        if (need == 0) {
+            return new double[] {1, 0, 0};
+        }
+        double left = need;
+        double meals = 0;
+        int variety = 0;
+        Optional<Commodity> cooked = goods.get("meals");
+        if (cooked.isPresent()) {
+            meals = Math.min(left, market.stock("meals"));
+            market.addStock("meals", -meals);
+            left -= meals;
+            if (meals > 0) {
+                variety++;
+            }
+        }
+        List<Commodity> raw = goods.all().stream().filter(c -> c.food() && !c.id().equals("meals")).toList();
+        double rawStock = raw.stream().mapToDouble(c -> market.stock(c.id())).sum();
+        if (left > 0 && rawStock > 0) {
+            double take = Math.min(left, rawStock);
+            for (Commodity c : raw) {
+                double s = market.stock(c.id());
+                if (s <= 0) {
+                    continue;
+                }
+                market.addStock(c.id(), -take * s / rawStock);
+                variety++;
+            }
+            left -= take;
+        }
+        return new double[] {(need - left) / need, variety, meals / need};
+    }
+
+    private void useGoods(CommodityRegistry goods) {
+        for (Commodity c : goods.all()) {
+            if (!c.food() && c.dailyUse() > 0 && c.minTier().ordinal() <= tier.ordinal()) {
+                market.addStock(c.id(), -c.dailyUse() * population());
+            }
+        }
+    }
+
+    private void updateNeeds(CommodityRegistry goods, double fed, int variety, double mealShare) {
+        double foodScore = fed * 60 + Math.min(variety, 4) / 4.0 * 25 + mealShare * 15;
+        double toolsDays = goods.get("tools").map(this::daysOfStock).orElse(Double.POSITIVE_INFINITY);
+        for (Townsperson p : people) {
+            p.foodVariety = variety;
+            double home = p.housed ? Needs.clamp(p.homeValue) : 0;
+            double work = p.isSpecialist() || p.profession != null ? (toolsDays >= 1 ? 80 : 50) : 20;
+            p.needs.food = smooth(p.needs.food, foodScore);
+            p.needs.home = smooth(p.needs.home, home);
+            p.needs.work = smooth(p.needs.work, work);
+            p.needs.safety = smooth(p.needs.safety, safety);
+            p.needs.community = smooth(p.needs.community, community);
+        }
+    }
+
+    private static double smooth(double old, double now) {
+        return Needs.clamp(old * 0.5 + now * 0.5);
+    }
+
+    /** Pay for a person in a job: the value of a day's output minus the inputs it eats. */
+    public double pay(Townsperson p, Profession job, CommodityRegistry goods) {
+        Optional<Commodity> product = goods.get(job.product());
+        if (product.isEmpty()) {
+            return 0;
+        }
+        double perUnit = market.price(product.get(), target(product.get()));
+        for (Map.Entry<String, Double> in : job.inputs().entrySet()) {
+            perUnit -= goods.get(in.getKey()).map(c -> (double) market.price(c, target(c))).orElse(0.0) * in.getValue();
+        }
+        return perUnit * job.output() * Profession.levelFactor(p.level(job.skill()));
+    }
+
+    private void chooseJobs(CommodityRegistry goods, Map<String, Profession> professions) {
+        Map<RoomType, Integer> free = new EnumMap<>(RoomType.class);
+        rooms.forEach((type, n) -> free.put(type, n * WORKERS_PER_ROOM));
+        for (Townsperson p : people) {
+            if (p.profession != null && professions.containsKey(p.profession)) {
+                free.merge(professions.get(p.profession).workRoom(), -1, Integer::sum);
+            }
+        }
+        for (Townsperson p : people) {
+            if (p.isSpecialist()) {
+                continue;
+            }
+            Profession current = p.profession == null ? null : professions.get(p.profession);
+            double currentPay = current == null ? 0 : pay(p, current, goods);
+            Profession best = null;
+            double bestPay = currentPay;
+            for (Profession job : professions.values()) {
+                if (job == current || free.getOrDefault(job.workRoom(), 0) <= 0) {
+                    continue;
+                }
+                double pay = pay(p, job, goods);
+                // Switch only for a clearly better job, so people don't flicker between two.
+                if (pay > bestPay * 1.2 + 0.5) {
+                    best = job;
+                    bestPay = pay;
+                }
+            }
+            if (best != null) {
+                if (current != null) {
+                    free.merge(current.workRoom(), 1, Integer::sum);
+                }
+                free.merge(best.workRoom(), -1, Integer::sum);
+                p.profession = best.id();
+            }
+        }
+    }
+
+    private Optional<UUID> grow(CommodityRegistry goods, Supplier<UUID> ids) {
+        if (freeBedrooms <= 0 || averageMood() < Mood.GROW_AT_LEAST) {
+            return Optional.empty();
+        }
+        double foodStock = goods.all().stream().filter(Commodity::food).mapToDouble(c -> market.stock(c.id())).sum();
+        if (foodStock < GROW_FOOD_DAYS * Math.max(1, population())) {
+            return Optional.empty();
+        }
+        Townsperson born = new Townsperson(ids.get(), null);
+        people.add(born);
+        freeBedrooms--;
+        return Optional.of(born.id);
+    }
+
+    private Optional<UUID> pickMigrant() {
+        if (day % MIGRATION_EVERY_DAYS != 0) {
+            return Optional.empty();
+        }
+        return people.stream()
+                .filter(p -> !p.isSpecialist() && p.needs.mood() < Mood.LEAVE_BELOW)
+                .min(Comparator.comparingDouble(p -> p.needs.mood()))
+                .map(p -> p.id);
+    }
+
+    public Optional<Townsperson> person(UUID id) {
+        return people.stream().filter(p -> p.id.equals(id)).findFirst();
+    }
+
+    /** Removes a person (they left or died); their bedroom frees up. */
+    public Optional<Townsperson> remove(UUID id) {
+        Optional<Townsperson> p = person(id);
+        p.ifPresent(t -> {
+            people.remove(t);
+            if (t.housed) {
+                freeBedrooms++;
+            }
+        });
+        return p;
+    }
+}

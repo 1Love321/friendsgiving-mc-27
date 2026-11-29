@@ -1,0 +1,13 @@
+name = "Friendsgiving 2027"
+author = "cybersicilian"
+version = "0.1.0"
+pack-format = "packwiz:1.1.0"
+
+[index]
+file = "index.toml"
+hash-format = "sha256"
+hash = "950eed0c71223a744bb61f7561de1ddf2697be5bb945ab1c0f7c041aedcf7f89"
+
+[versions]
+minecraft = "1.21.1"
+neoforge = "21.1.267"

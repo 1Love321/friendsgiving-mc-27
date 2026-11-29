@@ -1,0 +1,83 @@
+package com.cybersicilian.exile_frontier.foundry;
+
+import com.cybersicilian.exile_frontier.boss.FoundryKeeperEntity;
+import com.cybersicilian.exile_frontier.registry.FrontierRegistries;
+import com.cybersicilian.exile_frontier.resident.ResidentEntity;
+import com.cybersicilian.exile_frontier.resident.TownData;
+import net.minecraft.core.BlockPos;
+import net.minecraft.core.particles.ParticleTypes;
+import net.minecraft.network.chat.Component;
+import net.minecraft.server.level.ServerLevel;
+import net.minecraft.sounds.SoundEvents;
+import net.minecraft.world.entity.MobSpawnType;
+import net.minecraft.world.entity.player.Player;
+import net.minecraft.world.phys.AABB;
+
+/**
+ * What the two Foundry captives do when you talk to them.
+ *
+ * <p>The Archivist is chained to the Keeper's ledgers. By day he only asks you to come back; after dark, talking
+ * to him wakes the Foundry Keeper in the hall below. When the Keeper falls he is gone from his alcove and moves
+ * into town like any resident (his arrival needs the {@code boss/foundry_keeper} flag).
+ *
+ * <p>The Mechanist is locked in a cell beside the Descent. The Keeper holds the keys; once it falls, talking to
+ * her sets {@code rescued/mechanist} and she leaves for town.
+ */
+public final class BoundCaptives {
+    public static final String ARCHIVIST = "exile_frontier:archivist";
+    public static final String MECHANIST = "exile_frontier:mechanist";
+    public static final String MECHANIST_FLAG = "rescued/mechanist";
+
+    private BoundCaptives() {
+    }
+
+    public static void interact(ResidentEntity captive, Player player) {
+        if (!(captive.level() instanceof ServerLevel level)) {
+            return;
+        }
+        TownData town = TownData.get(level.getServer());
+        String id = captive.residentId().map(Object::toString).orElse("");
+        switch (id) {
+            case ARCHIVIST -> archivist(level, town, captive, player);
+            case MECHANIST -> mechanist(level, town, captive, player);
+            default -> player.sendSystemMessage(Component.translatable("exile_frontier.captive.silent"));
+        }
+    }
+
+    private static void archivist(ServerLevel level, TownData town, ResidentEntity captive, Player player) {
+        if (town.hasFlag(FoundryKeeperEntity.FLAG)) {
+            // Shouldn't happen (he's removed when the Keeper dies), but free him if a save kept him.
+            captive.discard();
+            return;
+        }
+        if (level.isDay()) {
+            player.sendSystemMessage(Component.translatable("exile_frontier.captive.archivist.day"));
+            return;
+        }
+        BlockPos keeperPos = town.keeperPos();
+        if (!level.getEntitiesOfClass(FoundryKeeperEntity.class, new AABB(keeperPos).inflate(48.0)).isEmpty()) {
+            player.sendSystemMessage(Component.translatable("exile_frontier.captive.archivist.awake"));
+            return;
+        }
+        FoundryKeeperEntity keeper = FrontierRegistries.FOUNDRY_KEEPER.get()
+                .spawn(level, keeperPos, MobSpawnType.EVENT);
+        if (keeper != null) {
+            keeper.setArena(keeperPos);
+            keeper.setTarget(player);
+            level.playSound(null, keeperPos, SoundEvents.ANVIL_LAND, captive.getSoundSource(), 3.0F, 0.5F);
+            level.getServer().getPlayerList().broadcastSystemMessage(
+                    Component.translatable("exile_frontier.boss.foundry_keeper.awakens"), false);
+        }
+    }
+
+    private static void mechanist(ServerLevel level, TownData town, ResidentEntity captive, Player player) {
+        if (!town.hasFlag(FoundryKeeperEntity.FLAG)) {
+            player.sendSystemMessage(Component.translatable("exile_frontier.captive.mechanist.locked"));
+            return;
+        }
+        town.setFlag(MECHANIST_FLAG);
+        player.sendSystemMessage(Component.translatable("exile_frontier.captive.mechanist.freed"));
+        level.sendParticles(ParticleTypes.CLOUD, captive.getX(), captive.getY() + 1.0, captive.getZ(), 20, 0.3, 0.5, 0.3, 0.02);
+        captive.discard();
+    }
+}

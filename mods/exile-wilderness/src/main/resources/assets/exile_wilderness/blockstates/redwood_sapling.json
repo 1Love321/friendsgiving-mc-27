@@ -1,0 +1,10 @@
+{
+  "variants": {
+    "stage=0": {
+      "model": "exile_wilderness:block/redwood_sapling"
+    },
+    "stage=1": {
+      "model": "exile_wilderness:block/redwood_sapling"
+    }
+  }
+}

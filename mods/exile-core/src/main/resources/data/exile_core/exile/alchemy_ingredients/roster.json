@@ -1,0 +1,813 @@
+{
+  "_comment": "Alchemy tab ingredients. items are vanilla placeholders until the flora, fauna and chemistry threads add the real species and reagents; path legs are [east, north] map units, fully ground.",
+  "ingredients": {
+    "sunwort": {
+      "items": [
+        "minecraft:dandelion"
+      ],
+      "path": [
+        [
+          0,
+          3
+        ],
+        [
+          1.5,
+          0.5
+        ]
+      ]
+    },
+    "nightlace": {
+      "items": [
+        "minecraft:blue_orchid"
+      ],
+      "path": [
+        [
+          2.5,
+          0
+        ],
+        [
+          0.8,
+          0.8
+        ],
+        [
+          -0.3,
+          1.0
+        ]
+      ]
+    },
+    "flickerroot": {
+      "items": [
+        "minecraft:glow_lichen"
+      ],
+      "path": [
+        [
+          1,
+          0.7
+        ],
+        [
+          1,
+          -1.4
+        ],
+        [
+          1,
+          1.4
+        ],
+        [
+          1,
+          -0.7
+        ]
+      ]
+    },
+    "rainleaf": {
+      "items": [
+        "minecraft:fern"
+      ],
+      "path": [
+        [
+          0,
+          5
+        ]
+      ]
+    },
+    "frostspine": {
+      "items": [
+        "minecraft:azure_bluet"
+      ],
+      "path": [
+        [
+          0,
+          3
+        ],
+        [
+          0.7,
+          -0.5
+        ],
+        [
+          0.3,
+          -1
+        ]
+      ]
+    },
+    "gravebell": {
+      "items": [
+        "minecraft:wither_rose"
+      ],
+      "path": [
+        [
+          0,
+          -2.5
+        ],
+        [
+          -2,
+          0
+        ]
+      ]
+    },
+    "cinderbloom": {
+      "items": [
+        "minecraft:crimson_fungus"
+      ],
+      "path": [
+        [
+          -3,
+          0
+        ]
+      ]
+    },
+    "yarrow": {
+      "items": [
+        "minecraft:oxeye_daisy"
+      ],
+      "path": [
+        [
+          0,
+          2
+        ],
+        [
+          0.3,
+          0.5
+        ]
+      ]
+    },
+    "meadowsweet": {
+      "items": [
+        "minecraft:lily_of_the_valley"
+      ],
+      "path": [
+        [
+          0,
+          1.5
+        ],
+        [
+          -0.8,
+          0.3
+        ]
+      ]
+    },
+    "rabbit_foot": {
+      "items": [
+        "minecraft:rabbit_foot"
+      ],
+      "path": [
+        [
+          2,
+          0.5
+        ]
+      ]
+    },
+    "chicken_feather": {
+      "items": [
+        "minecraft:feather"
+      ],
+      "path": [
+        [
+          0.5,
+          1.5
+        ]
+      ]
+    },
+    "cactus": {
+      "items": [
+        "minecraft:cactus"
+      ],
+      "path": [
+        [
+          1,
+          -1
+        ]
+      ]
+    },
+    "deer_sinew": {
+      "items": [
+        "minecraft:leather"
+      ],
+      "path": [
+        [
+          1.5,
+          -0.5
+        ],
+        [
+          0.5,
+          0.5
+        ]
+      ]
+    },
+    "cogvine": {
+      "items": [
+        "minecraft:twisting_vines"
+      ],
+      "path": [
+        [
+          -1,
+          1
+        ],
+        [
+          -1,
+          1
+        ]
+      ]
+    },
+    "steam_toad_oil": {
+      "items": [
+        "minecraft:pearlescent_froglight"
+      ],
+      "path": [
+        [
+          -1.5,
+          1
+        ]
+      ]
+    },
+    "glow_berries": {
+      "items": [
+        "minecraft:glow_berries"
+      ],
+      "path": [
+        [
+          1,
+          1
+        ]
+      ]
+    },
+    "glow_ink": {
+      "items": [
+        "minecraft:glow_ink_sac"
+      ],
+      "path": [
+        [
+          1.5,
+          -1
+        ]
+      ]
+    },
+    "starmoss": {
+      "items": [
+        "minecraft:moss_carpet"
+      ],
+      "path": [
+        [
+          0.5,
+          2
+        ],
+        [
+          0.5,
+          0
+        ]
+      ]
+    },
+    "blind_cave_fish_eye": {
+      "items": [
+        "minecraft:tropical_fish"
+      ],
+      "path": [
+        [
+          2,
+          -1
+        ]
+      ]
+    },
+    "kelp": {
+      "items": [
+        "minecraft:kelp",
+        "minecraft:dried_kelp"
+      ],
+      "path": [
+        [
+          -1,
+          2
+        ]
+      ]
+    },
+    "salmon_roe": {
+      "items": [
+        "minecraft:salmon"
+      ],
+      "path": [
+        [
+          1.5,
+          1.5
+        ]
+      ]
+    },
+    "eel_slime": {
+      "items": [
+        "minecraft:slime_ball"
+      ],
+      "path": [
+        [
+          -1,
+          1.5
+        ],
+        [
+          -0.5,
+          0
+        ]
+      ]
+    },
+    "ember_pepper": {
+      "items": [
+        "minecraft:nether_wart"
+      ],
+      "path": [
+        [
+          2,
+          -0.5
+        ],
+        [
+          -0.5,
+          -0.5
+        ]
+      ]
+    },
+    "lava_eel_fire_oil": {
+      "items": [
+        "minecraft:magma_cream"
+      ],
+      "path": [
+        [
+          -2,
+          -0.5
+        ]
+      ]
+    },
+    "blaze_powder": {
+      "items": [
+        "minecraft:blaze_powder"
+      ],
+      "path": [
+        [
+          -1.5,
+          -1.5
+        ]
+      ]
+    },
+    "polar_bear_fat": {
+      "items": [
+        "minecraft:snowball"
+      ],
+      "path": [
+        [
+          -1.5,
+          1.5
+        ]
+      ]
+    },
+    "lichen": {
+      "items": [
+        "minecraft:hanging_roots"
+      ],
+      "path": [
+        [
+          -0.5,
+          -1.5
+        ]
+      ]
+    },
+    "scorpion_venom": {
+      "items": [
+        "minecraft:spider_eye"
+      ],
+      "path": [
+        [
+          0,
+          -2
+        ],
+        [
+          0.5,
+          -0.5
+        ]
+      ]
+    },
+    "pitcher_plant_fluid": {
+      "items": [
+        "minecraft:pitcher_plant"
+      ],
+      "path": [
+        [
+          -1,
+          -1.5
+        ]
+      ]
+    },
+    "copperleaf": {
+      "items": [
+        "minecraft:small_dripleaf"
+      ],
+      "path": [
+        [
+          0.5,
+          -1.5
+        ]
+      ]
+    },
+    "mercury": {
+      "items": [
+        "minecraft:ghast_tear"
+      ],
+      "path": [
+        [
+          -2,
+          -1
+        ]
+      ]
+    },
+    "arsenic": {
+      "items": [
+        "minecraft:poisonous_potato"
+      ],
+      "path": [
+        [
+          0,
+          -2.5
+        ]
+      ]
+    },
+    "truffle": {
+      "items": [
+        "minecraft:brown_mushroom"
+      ],
+      "path": [
+        [
+          1,
+          2
+        ],
+        [
+          0,
+          0.5
+        ]
+      ]
+    },
+    "pearl": {
+      "items": [
+        "minecraft:prismarine_crystals"
+      ],
+      "path": [
+        [
+          -0.5,
+          1.5
+        ],
+        [
+          0.5,
+          0.5
+        ]
+      ]
+    },
+    "chime_lily": {
+      "items": [
+        "minecraft:allium"
+      ],
+      "path": [
+        [
+          -1.5,
+          2
+        ]
+      ]
+    },
+    "sculk_bloom": {
+      "items": [
+        "minecraft:sculk"
+      ],
+      "path": [
+        [
+          -2,
+          -2
+        ]
+      ]
+    },
+    "coffee_beans": {
+      "items": [
+        "minecraft:cocoa_beans"
+      ],
+      "path": [
+        [
+          2.5,
+          0
+        ]
+      ]
+    },
+    "bone_ash": {
+      "items": [
+        "minecraft:bone_meal"
+      ],
+      "path": [
+        [
+          -0.5,
+          1
+        ]
+      ]
+    },
+    "quicklime": {
+      "items": [
+        "minecraft:calcite"
+      ],
+      "path": [
+        [
+          0.5,
+          -1
+        ],
+        [
+          0.5,
+          0
+        ]
+      ]
+    },
+    "crater_beetle_shell": {
+      "items": [
+        "minecraft:flint"
+      ],
+      "path": [
+        [
+          1,
+          -1.5
+        ]
+      ]
+    },
+    "armadillo_scute": {
+      "items": [
+        "minecraft:armadillo_scute"
+      ],
+      "path": [
+        [
+          0.5,
+          -0.5
+        ],
+        [
+          0,
+          -1
+        ]
+      ]
+    },
+    "honey": {
+      "items": [
+        "minecraft:honey_bottle",
+        "minecraft:honeycomb"
+      ],
+      "path": [
+        [
+          0,
+          1.5
+        ]
+      ]
+    },
+    "goat_horn": {
+      "items": [
+        "minecraft:goat_horn"
+      ],
+      "path": [
+        [
+          -1,
+          -1
+        ]
+      ]
+    },
+    "reed": {
+      "items": [
+        "minecraft:sugar_cane"
+      ],
+      "path": [
+        [
+          -1,
+          0.5
+        ]
+      ]
+    },
+    "bramble_berries": {
+      "items": [
+        "minecraft:sweet_berries"
+      ],
+      "path": [
+        [
+          1,
+          1.5
+        ]
+      ]
+    },
+    "earthworm": {
+      "items": [
+        "minecraft:wheat_seeds"
+      ],
+      "path": [
+        [
+          0.5,
+          -0.5
+        ]
+      ]
+    },
+    "raw_meat": {
+      "items": [
+        "minecraft:beef",
+        "minecraft:porkchop",
+        "minecraft:mutton"
+      ],
+      "path": [
+        [
+          1,
+          -1
+        ]
+      ]
+    },
+    "goat_milk": {
+      "items": [
+        "minecraft:milk_bucket"
+      ],
+      "path": [
+        [
+          0,
+          1
+        ]
+      ]
+    },
+    "magnetite_dust": {
+      "items": [
+        "minecraft:iron_nugget"
+      ],
+      "path": [
+        [
+          1,
+          0.5
+        ]
+      ]
+    },
+    "four_leaf_clover": {
+      "items": [
+        "minecraft:torchflower"
+      ],
+      "path": [
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          0
+        ]
+      ]
+    },
+    "gold_dust": {
+      "items": [
+        "minecraft:gold_nugget"
+      ],
+      "path": [
+        [
+          1,
+          0
+        ]
+      ]
+    },
+    "dyes": {
+      "items": [
+        "#c:dyes"
+      ],
+      "path": [
+        [
+          0.5,
+          0.5
+        ]
+      ]
+    },
+    "sugar": {
+      "items": [
+        "minecraft:sugar"
+      ],
+      "path": [
+        [
+          1.5,
+          0
+        ]
+      ]
+    },
+    "shardglass_dust": {
+      "items": [
+        "minecraft:echo_shard"
+      ],
+      "path": [
+        [
+          -1,
+          -2
+        ]
+      ]
+    },
+    "resonium_reagent": {
+      "items": [
+        "minecraft:amethyst_shard"
+      ],
+      "path": [
+        [
+          0.0,
+          9.0
+        ],
+        [
+          0.0,
+          9.0
+        ]
+      ],
+      "element": "resonium"
+    },
+    "fulgurium_reagent": {
+      "items": [
+        "minecraft:lightning_rod"
+      ],
+      "path": [
+        [
+          7.794,
+          4.5
+        ],
+        [
+          7.794,
+          4.5
+        ]
+      ],
+      "element": "fulgurium"
+    },
+    "tensium_reagent": {
+      "items": [
+        "minecraft:breeze_rod"
+      ],
+      "path": [
+        [
+          7.794,
+          -4.5
+        ],
+        [
+          7.794,
+          -4.5
+        ]
+      ],
+      "element": "tensium"
+    },
+    "nullium_reagent": {
+      "items": [
+        "minecraft:ender_pearl"
+      ],
+      "path": [
+        [
+          0.0,
+          -9.0
+        ],
+        [
+          0.0,
+          -9.0
+        ]
+      ],
+      "element": "nullium"
+    },
+    "pyrrhium_reagent": {
+      "items": [
+        "minecraft:fire_charge"
+      ],
+      "path": [
+        [
+          -7.794,
+          -4.5
+        ],
+        [
+          -7.794,
+          -4.5
+        ]
+      ],
+      "element": "pyrrhium"
+    },
+    "prismium_reagent": {
+      "items": [
+        "minecraft:prismarine_shard"
+      ],
+      "path": [
+        [
+          -7.794,
+          4.5
+        ],
+        [
+          -7.794,
+          4.5
+        ]
+      ],
+      "element": "prismium"
+    }
+  },
+  "salts": {
+    "sea_salt": {
+      "items": [
+        "exile_core:sea_salt"
+      ],
+      "degrees": 15
+    },
+    "rock_salt": {
+      "items": [
+        "exile_core:rock_salt"
+      ],
+      "degrees": -15
+    },
+    "saltpeter": {
+      "items": [
+        "exile_core:saltpeter"
+      ],
+      "degrees": 45
+    },
+    "alum": {
+      "items": [
+        "exile_core:alum"
+      ],
+      "degrees": -45
+    }
+  }
+}

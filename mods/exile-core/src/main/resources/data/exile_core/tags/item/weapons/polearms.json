@@ -1,0 +1,17 @@
+{
+  "values": [
+    "minecraft:trident",
+    {
+      "id": "#c:tools/spear",
+      "required": false
+    },
+    {
+      "id": "tconstruct:javelin",
+      "required": false
+    },
+    {
+      "id": "tconstruct:scythe",
+      "required": false
+    }
+  ]
+}

@@ -1,5 +1,20 @@
+// Friendsgiving 2027: one Gradle composite over the pack's own mods.
+// Each mod under mods/ is a standalone NeoForge 1.21.1 project (ModDevGradle 2) and can be built on its own.
+pluginManagement {
+    repositories {
+        gradlePluginPortal()
+    }
+}
+
 plugins {
     id 'org.gradle.toolchains.foojay-resolver-convention' version '1.0.0'
 }
 
 rootProject.name = 'friendsgiving-mc-27'
+
+includeBuild 'mods/exile-core'
+includeBuild 'mods/exile-tinkers'
+includeBuild 'mods/exile-commons'
+includeBuild 'mods/exile-frontier'
+includeBuild 'mods/exile-wilderness'  // redwoods and wild biomes (docs/worldgen.md)
+includeBuild 'mods/exile-lens'      // dev only: camera tours for judging world generation
