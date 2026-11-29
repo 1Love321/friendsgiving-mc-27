@@ -57,7 +57,7 @@ Prior work and decisions also sit in Ian's Engineering Journal (Composite), jour
 
 ## Current state
 
-Crucible copper verification ([#288](https://github.com/cybersicilian/friendsgiving-mc-27/issues/288)): the pinned Neo Tinkers jar includes `tconstruct:molten_copper` in `#c:molten_copper` via its nested tag. `CrucibleGameTest` exercises melting two raw copper, pouring and opening a copper pick head with `-PwithTinkers`; two integration runs passed this test with Tinkers loaded; the overall suite failed two existing family-validation tests, plus an arrow-turret test on the rerun. A hands-on client check remains in #288.
+Crucible ([#288](https://github.com/cybersicilian/friendsgiving-mc-27/issues/288)): the pinned Neo Tinkers copper fluid has the common tag. `CrucibleGameTest` passes with `-PwithTinkers`; suite failures: two family tests, plus an arrow turret on rerun. Client check remains.
 
 Knapping clarity (2026-11-29, #289): synced hard/soft item tags classify tooltips and the first-stone hint; completed knapped and cast parts queue pickup guidance without advancing pickup leads. The unused Verdigris chert placeholder was removed until an item exists. Tag memberships must stay aligned with stone rows when datapacks change them. Static data checks passed; build and in-game checks are pending.
 
@@ -374,9 +374,8 @@ More GameTest gotchas, from #9:
 ## Deltas
 
 <!-- composite:deltas · newest first; Composite rewrites this block on every merge (ej handoff merge / merge_handoff) -->
-- **2026-11-29 12:49 MST** · codex-mcp-client · `h-9b2092` — Verified pinned Neo Tinkers tags include molten copper and added an opt-in crucible-to-pick-head GameTest. **Next:** #288: exercise the interaction by hand in a Tinkers-loaded dev client; integration suite has unrelated family validation failures.
-
-- **2026-11-29 12:42 MST** · codex-mcp-client · `h-3167e9` — Fixed #289 with synchronized hard/soft stone tags, accurate first-stone hint and direct-acquisition head hints; removed unavailable Verdigris chert placeholder. **Next:** Verify compilation and test knapping and mould hints and tooltips on a dedicated server/client; #289 remains open until verified.
+- **2026-11-29 12:49 MST** · codex-mcp-client · `h-9b2092` — Verified pinned Neo Tinkers tags include molten copper and added an opt-in crucible-to-pick-head GameTest. **Next:** #288 client check.
+- **2026-11-29 12:42 MST** · codex-mcp-client · `h-3167e9` — Fixed #289 with synchronized hard/soft stone tags, accurate first-stone hint and direct-acquisition head hints; removed unavailable Verdigris chert placeholder. **Next:** #289 build and client checks.
 <!-- /composite:deltas -->
 
 Earlier plain-text deltas: [docs/handoff/deltas-archive.md](docs/handoff/deltas-archive.md).
