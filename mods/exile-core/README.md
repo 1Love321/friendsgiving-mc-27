@@ -205,3 +205,18 @@ spreaders), so a pump loop can never make or lose Resonance.
   Patchouli, Create, Create Dragons Plus and CEI are in the dev run only with `./gradlew :exile-core:runGameTestServer
   -PwithBotania`; without it these tests pass as skipped. The transfer uses `FluidUtil.tryFluidTransfer` between the
   tank's and the pool's capabilities, the same capability a Create pump uses; a real pipe run is checked in the pack.
+
+## EMI pages for hands-on verbs ([#253](https://github.com/cybersicilian/friendsgiving-mc-27/issues/253))
+
+Every hands-on process gets an EMI page in `compat/emi`, so a player can look up a verb the way they look up a
+recipe. The pattern for a new system:
+
+- Extend `ExileEmi.Page` (it draws the paper; you draw the rest with `ExileEmi`'s ink, slot and block-top helpers).
+- Read the numbers from the system's own data table, never copies of them, so the page follows a datapack change.
+- Add the page from the matching section of `ExileEmiPlugin` (or a new `category`), with the block or tool as the
+  workstation or catalyst, and its text under `exile_core.emi.*` in `en_us.json`.
+- Return `false` from `supportsRecipeTree` when the page is a verb rather than a recipe.
+
+Pages so far: stations and the crafting stump (`StationPages`, including `Inlay`, buying the outer ring),
+pottery, the camp (fire lighting, salt pan, stockpiles), kitchen, guides, and alchemy (`AlchemyPages`: brews,
+finishes and `Salt`, a salt's turn of the map).

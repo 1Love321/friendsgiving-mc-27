@@ -137,6 +137,7 @@ public final class ExileEmiPlugin implements EmiPlugin {
         HolderLookup.Provider registries = mc.level.registryAccess();
         StationAssignments stations = StationAssignments.INSTANCE;
         StationAssignments.Cost ringCost = stations.station(StationAssignments.STUMP).cellCost(3);
+        r.addRecipe(new StationPages.Inlay(STUMP, EmiStack.of(stump()), ringCost));
         Map<ResourceLocation, EmiRecipeCategory> other = new HashMap<>();
         Set<ResourceLocation> filed = new HashSet<>();
         for (RecipeHolder<CraftingRecipe> holder : r.getRecipeManager().getAllRecipesFor(RecipeType.CRAFTING)) {
@@ -211,6 +212,10 @@ public final class ExileEmiPlugin implements EmiPlugin {
                 AlchemyPages.Brew page = new AlchemyPages.Brew(ALCHEMY, m, n);
                 if (page.brewable()) r.addRecipe(page);
             }
+        }
+        for (AlchemyTables.Salt salt : AlchemyTables.salts()) {
+            AlchemyPages.Salt page = new AlchemyPages.Salt(ALCHEMY, salt);
+            if (!page.getInputs().get(0).isEmpty()) r.addRecipe(page);
         }
         for (Map.Entry<AlchemyFinish, List<String>> f : AlchemyTables.finishes().entrySet()) {
             AlchemyPages.Finish page = new AlchemyPages.Finish(ALCHEMY_FINISH, f.getKey(), f.getValue());

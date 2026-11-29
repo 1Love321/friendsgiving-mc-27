@@ -12,6 +12,7 @@ import dev.emi.emi.api.stack.EmiStack;
 import dev.emi.emi.api.widget.WidgetHolder;
 import java.util.ArrayList;
 import java.util.List;
+import javax.annotation.Nullable;
 import net.minecraft.core.HolderLookup;
 import net.minecraft.network.chat.Component;
 import net.minecraft.resources.ResourceLocation;
@@ -150,21 +151,7 @@ final class StationPages {
 
         @Override
         protected void draw(WidgetHolder w) {
-            Block top = CraftingRegistry.STUMPS.containsKey("oak") ? CraftingRegistry.STUMPS.get("oak").get() : null;
-            boolean outer = grid.outerCells() > 0;
-            // the stump's top, a little wider than the grid, with the inlaid ring where the recipe reaches it
-            w.addDrawable(4, 4, 58, 58, (g, mx, my, d) -> {
-                g.fill(0, 0, 58, 58, 0xFF3A2414);
-                if (top != null) drawBlockTop(g, top, 1, 1, 56, 56);
-                if (outer) {
-                    // the outer ring inlaid, as the stump shows it, edged in brass so it reads at a glance
-                    for (int r = 0; r < 3; r++) for (int c = 0; c < 3; c++) {
-                        if (r != 2 && c != 2) continue;
-                        g.blit(INLAY, 2 + c * 18, 2 + r * 18, 0, 0, 18, 18, 18, 18);
-                        frame(g, 2 + c * 18, 2 + r * 18, 18, 18, BRASS);
-                    }
-                }
-            });
+            stumpTop(w, grid.outerCells() > 0);
             for (int r = 0; r < 3; r++) for (int c = 0; c < 3; c++) {
                 w.addSlot(grid.cells().get(r * 3 + c), 6 + c * 18, 6 + r * 18).drawBack(false);
             }
@@ -183,9 +170,60 @@ final class StationPages {
 
         Grid grid() { return grid; }
 
-        private static String tagName(StationAssignments.Cost cost) {
+        static String tagName(StationAssignments.Cost cost) {
             ResourceLocation t = cost.tag().location();
             return "tag.item." + t.getNamespace() + "." + t.getPath().replace('/', '.');
+        }
+    }
+
+    /** The stump's top at (4, 4), a little wider than its 3x3, with the outer ring drawn inlaid when {@code outer}. */
+    private static void stumpTop(WidgetHolder w, boolean outer) {
+        Block top = CraftingRegistry.STUMPS.containsKey("oak") ? CraftingRegistry.STUMPS.get("oak").get() : null;
+        w.addDrawable(4, 4, 58, 58, (g, mx, my, d) -> {
+            g.fill(0, 0, 58, 58, 0xFF3A2414);
+            if (top != null) drawBlockTop(g, top, 1, 1, 56, 56);
+            if (!outer) return;
+            // the outer ring inlaid, as the stump shows it, edged in brass so it reads at a glance
+            for (int r = 0; r < 3; r++) for (int c = 0; c < 3; c++) {
+                if (r != 2 && c != 2) continue;
+                g.blit(INLAY, 2 + c * 18, 2 + r * 18, 0, 0, 18, 18, 18, 18);
+                frame(g, 2 + c * 18, 2 + r * 18, 18, 18, BRASS);
+            }
+        });
+    }
+
+    /**
+     * Inlaying the stump's outer ring as its own page (#253): sneak-use a bare cell beside an inlaid one and pay the
+     * ring's coins ({@code exile/stations}, the stump's {@code cell_costs}); the new cell then takes ingredients.
+     */
+    static final class Inlay extends Page {
+        private static final int RING = 3;
+        private final EmiIngredient coins;
+        private final EmiStack stump;
+        private final Component how;
+
+        Inlay(EmiRecipeCategory category, EmiStack stump, @Nullable StationAssignments.Cost cost) {
+            super(category, id("/crafting_stump/inlay"), 128, 64);
+            this.stump = stump;
+            this.coins = cost == null ? EmiStack.EMPTY : EmiIngredient.of(cost.tag(), cost.count());
+            int cells = CraftGrid.cellsInRing(RING);
+            this.how = cost == null ? tr("stump.inlay_free", cells)
+                    : tr("stump.inlay_how", cells, cost.count(), Component.translatable(Stump.tagName(cost)));
+            if (cost != null) inputs.add(coins);
+            catalysts.add(stump);
+            this.height = 64 + textHeight(how, 120) + 2;
+        }
+
+        @Override
+        public boolean supportsRecipeTree() { return false; }
+
+        @Override
+        protected void draw(WidgetHolder w) {
+            stumpTop(w, true);
+            if (!coins.isEmpty()) w.addSlot(coins, 72, 8).appendTooltip(tr("stump.inlay_pay"));
+            w.addTexture(EmiTexture.EMPTY_ARROW, 70, 30);
+            w.addSlot(stump, 98, 28).catalyst(true);
+            inkWrapped(w, how, 4, 64, 120, INK);
         }
     }
 
