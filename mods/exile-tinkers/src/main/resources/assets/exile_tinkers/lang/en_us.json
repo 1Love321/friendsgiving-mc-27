@@ -101,6 +101,7 @@
   "exile_tinkers.forging.quenched": "%1$s quenched: %2$s",
   "exile_tinkers.forging.quenched_unread": "%1$s quenched: %2$s (you can't read the colours yet; Smithing 45)",
   "exile_tinkers.forging.cracked": "%1$s cracked in the quench: %2$s, a grade down",
+  "exile_tinkers.forging.tooltip.working_heat": "Working temperature: %1$s °C",
   "exile_tinkers.forging.tooltip.heat": "%1$s °C",
   "exile_tinkers.forging.tooltip.work": "%1$s of %2$s drawn out",
   "exile_tinkers.forging.tooltip.forged": "%1$s, forged by %2$s",

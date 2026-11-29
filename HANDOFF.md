@@ -57,6 +57,8 @@ Prior work and decisions also sit in Ian's Engineering Journal (Composite), jour
 
 ## Current state
 
+Forging feedback ([#392](https://github.com/cybersicilian/friendsgiving-mc-27/issues/392)): forging interactions use world cues for heat, work, refusals and missing ingots; quality and temper remain on item tooltips. The pixel-drawing workpiece shows the metal and chalk outline; in-client readability still needs checking.
+
 Crucible ([#288](https://github.com/cybersicilian/friendsgiving-mc-27/issues/288)): the pinned Neo Tinkers copper fluid has the common tag. `CrucibleGameTest` passes with `-PwithTinkers`; suite failures: two family tests, plus an arrow turret on rerun. Client check remains.
 
 Knapping clarity (2026-11-29, #289): synced hard/soft item tags classify tooltips and the first-stone hint; completed knapped and cast parts queue pickup guidance without advancing pickup leads. The unused Verdigris chert placeholder was removed until an item exists. Tag memberships must stay aligned with stone rows when datapacks change them. Static data checks passed; build and in-game checks are pending.

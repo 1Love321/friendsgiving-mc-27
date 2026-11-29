@@ -5,6 +5,7 @@ import com.cybersicilian.exile.rules.forging.ForgeQuality;
 import com.cybersicilian.exile.rules.forging.Temper;
 import com.cybersicilian.exile.rules.knapping.PixelMask;
 import com.cybersicilian.exile_core.keep.KeepsState;
+import com.cybersicilian.exile_core.cue.Cue;
 import com.cybersicilian.exile_tinkers.act0.TinkersParts;
 import java.util.List;
 import java.util.Optional;
@@ -22,6 +23,7 @@ import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.sounds.SoundEvents;
 import net.minecraft.sounds.SoundSource;
 import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.phys.Vec3;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.entity.BlockEntity;
 import net.minecraft.world.level.block.state.BlockState;
@@ -74,7 +76,7 @@ public class WorkpieceBlockEntity extends BlockEntity {
             return false;
         }
         if (piece.has(Forge.WORK.get())) {
-            player.displayClientMessage(Component.translatable("exile_tinkers.forging.already_worked"), true);
+            Cue.no(player, worldPosition);
             return true;
         }
         double here = Heat.of(piece, now) * piece.getCount();
@@ -83,7 +85,7 @@ public class WorkpieceBlockEntity extends BlockEntity {
         piece.grow(one.getCount());
         Heat.set(piece, (here + added) / piece.getCount(), now, Smith.heatRetention(player));
         level.playSound(null, worldPosition, SoundEvents.CHAIN_PLACE, SoundSource.BLOCKS, 0.8F, 1.0F);
-        player.displayClientMessage(status(now), true);
+        glance(player, now);
         sync(now);
         return true;
     }
@@ -96,12 +98,12 @@ public class WorkpieceBlockEntity extends BlockEntity {
         }
         Work work = piece.get(Forge.WORK.get());
         if (work != null && work.started()) {
-            player.displayClientMessage(Component.translatable("exile_tinkers.forging.already_worked"), true);
+            Cue.no(player, worldPosition);
             return;
         }
         List<ForgeTable.Part> parts = ForgeTable.partsFor(metal.get());
         if (parts.isEmpty()) {
-            player.displayClientMessage(Component.translatable("exile_tinkers.forging.no_parts"), true);
+            Cue.no(player, worldPosition);
             return;
         }
         int at = -1;
@@ -111,7 +113,7 @@ public class WorkpieceBlockEntity extends BlockEntity {
             }
         }
         begin(parts.get((at + 1) % parts.size()), metal.get(), now);
-        player.displayClientMessage(status(now), true);
+        glance(player, now);
         level.playSound(null, worldPosition, SoundEvents.CHAIN_STEP, SoundSource.BLOCKS, 0.6F, 1.3F);
     }
 
@@ -133,8 +135,7 @@ public class WorkpieceBlockEntity extends BlockEntity {
         }
         ForgeTable.Metal metal = found.get();
         if (anvil.get().tier() < metal.anvil()) {
-            player.displayClientMessage(Component.translatable("exile_tinkers.forging.anvil_too_soft",
-                    piece.getHoverName()), true);
+            Cue.no(player, worldPosition.below());
             return Strike.NONE;
         }
         if (now - lastStrike < STRIKE_TICKS) {
@@ -143,12 +144,12 @@ public class WorkpieceBlockEntity extends BlockEntity {
         Work work = piece.get(Forge.WORK.get());
         Optional<ForgeTable.Part> part = work == null ? firstFitting(metal) : ForgeTable.part(work.part());
         if (part.isEmpty()) {
-            player.displayClientMessage(Component.translatable("exile_tinkers.forging.no_parts"), true);
+            if (work == null && !ForgeTable.partsFor(metal).isEmpty()) Cue.want(player, worldPosition, piece.copyWithCount(1));
+            else Cue.no(player, worldPosition);
             return Strike.NONE;
         }
         if (piece.getCount() < part.get().ingots()) {
-            player.displayClientMessage(Component.translatable("exile_tinkers.forging.needs_ingots",
-                    part.get().ingots(), partName(part.get())), true);
+            Cue.want(player, worldPosition, piece.copyWithCount(1));
             return Strike.NONE;
         }
         if (work == null) {
@@ -157,6 +158,7 @@ public class WorkpieceBlockEntity extends BlockEntity {
         double temp = Heat.of(piece, now);
         DrawGrid.Temp heat = temp >= metal.workTemp() ? DrawGrid.Temp.WORKING
                 : metal.coldWork() ? DrawGrid.Temp.WORK_HARDENING : DrawGrid.Temp.TOO_COLD;
+        if (heat == DrawGrid.Temp.TOO_COLD) Cue.no(player, worldPosition);
         lastStrike = now;
         DrawGrid.Blow blow = DrawGrid.blow(work.draw(), x, y, heat);
         work = work.with(blow.work());
@@ -232,8 +234,7 @@ public class WorkpieceBlockEntity extends BlockEntity {
         }
         Smith.train(player, part.id() + "/" + metal.id(), part.ingots(), grade.ordinal());
         level.playSound(null, worldPosition, SoundEvents.ANVIL_USE, SoundSource.BLOCKS, 0.9F, 1.4F);
-        player.displayClientMessage(Component.translatable("exile_tinkers.forging.done",
-                Component.translatable("exile_tinkers.forging.quality." + grade.id()), made.getHoverName()), true);
+        Cue.done((ServerLevel) level, worldPosition);
         level.removeBlock(worldPosition, false);
     }
 
@@ -243,17 +244,16 @@ public class WorkpieceBlockEntity extends BlockEntity {
         }
     }
 
-    /** The look line (an empty hand, or turning the wheel): the part, how much of it is drawn out, the heat. */
-    public Component status(long now) {
+    /** Show heat relative to working temperature and drawn work as separate, adjacent dials. */
+    public void glance(ServerPlayer player, long now) {
+        Vec3 center = Vec3.atCenterOf(worldPosition);
+        ForgeTable.metalFor(piece).ifPresent(metal -> Cue.glance(player, center.add(-0.3, 0, 0),
+                Cue.Gauge.HEAT, Heat.of(piece, now) / Math.max(1.0, metal.workTemp()), piece));
         Work work = piece.get(Forge.WORK.get());
-        int temp = (int) Heat.of(piece, now);
-        Optional<ForgeTable.Part> part = work == null ? Optional.empty() : ForgeTable.part(work.part());
-        if (work == null || part.isEmpty()) {
-            return Component.translatable("exile_tinkers.forging.status_idle", piece.getCount(),
-                    piece.getHoverName(), temp);
+        if (work != null) {
+            Cue.glance(player, center.add(0.3, 0, 0), Cue.Gauge.PROGRESS,
+                    work.draw().metal().count() / (double) Math.max(1, work.draw().piece().count()), shown());
         }
-        return Component.translatable("exile_tinkers.forging.status", partName(part.get()),
-                work.draw().metal().count(), work.draw().piece().count(), temp);
     }
 
     /**
