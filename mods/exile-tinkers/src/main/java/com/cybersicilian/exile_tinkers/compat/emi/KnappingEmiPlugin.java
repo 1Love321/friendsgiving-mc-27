@@ -42,11 +42,11 @@ public final class KnappingEmiPlugin implements EmiPlugin {
         for (KnapTable.Stone stone : KnapTable.stones()) {
             EmiIngredient items = stoneItems(stone);
             if (items.isEmpty()) continue;
-            hammers.add(items);
+            if (!stone.medium().carved()) hammers.add(items);   // sticks and bones are cut, not struck with
             if (!stone.knappable()) continue;
             registry.addWorkstation(KNAPPING, items);
             for (KnapTable.Pattern p : KnapTable.patterns()) {
-                if (!p.accepts(stone.material())) continue;
+                if (!p.accepts(stone)) continue;
                 ItemStack head = TinkersParts.part(p.result(), stone.material());
                 if (head.isEmpty()) continue;
                 registry.addRecipe(new Knap(stone, p, items, EmiStack.of(head)));
@@ -110,7 +110,11 @@ public final class KnappingEmiPlugin implements EmiPlugin {
             w.addTooltipText(List.of(tr("knapping.grid")), 4, 4, GRID, GRID);
             int x = GRID + 10;
             w.addSlot(input, x, 4).appendTooltip(tr("knapping.lay"));
-            if (!hammer.isEmpty()) w.addSlot(hammer, x + 20, 4).catalyst(true).appendTooltip(tr("knapping.hammer"));
+            if (stone.medium().carved()) {
+                w.addSlot(EmiIngredient.of(Act0.CARVING_KNIVES), x + 20, 4).catalyst(true).appendTooltip(tr("knapping.knife"));
+            } else if (!hammer.isEmpty()) {
+                w.addSlot(hammer, x + 20, 4).catalyst(true).appendTooltip(tr("knapping.hammer"));
+            }
             w.addTexture(EmiTexture.EMPTY_ARROW, x, 26);
             w.addSlot(output, x + 28, 25).recipeContext(this);
         }

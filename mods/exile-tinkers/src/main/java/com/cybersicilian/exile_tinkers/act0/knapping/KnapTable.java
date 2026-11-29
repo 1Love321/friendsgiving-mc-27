@@ -30,12 +30,14 @@ import org.jetbrains.annotations.Nullable;
  * <ul>
  *   <li>{@code <name>.json}: a head pattern. {@code pattern} is up to 8 rows of {@code #} (kept) and {@code .}
  *       (struck off); {@code result} is the Tinkers part it makes, of the knapped stone's material; {@code order}
- *       sorts the wheel; {@code materials} (optional) limits it to those Tinkers materials (arrowheads: flint).</li>
+ *       sorts the wheel; {@code materials} (optional) limits it to those Tinkers materials (arrowheads: flint);
+ *       {@code media} (optional, default {@code ["stone"]}) are the {@link Medium}s it can be cut from.</li>
  *   <li>{@code stones/<family>.json}: one row per stone family. {@code items} and/or {@code tag} say which items;
  *       {@code knappable} false for a soft stone, which crumbles when laid down; a hard one names the Tinkers
  *       {@code material} its heads are made of and the {@code display} block its chips are drawn with;
  *       {@code hammer_uses} (optional, default {@value #DEFAULT_HAMMER_USES}) is how many strikes one lasts as a
- *       hammerstone ({@link HammerWear}).</li>
+ *       hammerstone ({@link HammerWear}); {@code medium} (optional, default {@code stone}) is {@code wood} for stock
+ *       that is whittled or {@code bone} for stock that is carved, with a knife ({@link Medium}).</li>
  * </ul>
  * Rows from every namespace merge; a later pack's file of the same id replaces an earlier one.
  */
@@ -44,8 +46,19 @@ public final class KnapTable extends SimpleJsonResourceReloadListener {
     private static final String STONES = "stones/";
 
     /** A head pattern. */
-    public record Pattern(ResourceLocation id, long mask, Item result, int order, List<String> materials) {
-        /** Whether this pattern can be knapped from the material (its own filter, and the part's stat types). */
+    public record Pattern(ResourceLocation id, long mask, Item result, int order, List<String> materials,
+                          List<Medium> media) {
+        /** Whether this pattern can be cut from the row's stock (its medium, its material, the part's stat types). */
+        public boolean accepts(Stone stone) {
+            return accepts(stone.material(), stone.medium());
+        }
+
+        /** Whether this pattern can be cut from stock of this material and medium. */
+        public boolean accepts(String material, Medium medium) {
+            return media.contains(medium) && accepts(material);
+        }
+
+        /** Whether this pattern can be made of the material (its own filter, and the part's stat types). */
         public boolean accepts(String material) {
             if (!materials.isEmpty() && materials.stream().noneMatch(m -> sameMaterial(m, material))) {
                 return false;
@@ -59,7 +72,7 @@ public final class KnapTable extends SimpleJsonResourceReloadListener {
 
     /** A stone family row; {@code hammerUses} is how many strikes one of it lasts as a hammerstone. */
     public record Stone(ResourceLocation id, List<Item> items, @Nullable TagKey<Item> tag, boolean knappable,
-                        String material, Block display, int hammerUses) {
+                        String material, Block display, int hammerUses, Medium medium) {
         boolean matches(ItemStack stack) {
             return items.contains(stack.getItem()) || (tag != null && stack.is(tag));
         }
@@ -119,7 +132,16 @@ public final class KnapTable extends SimpleJsonResourceReloadListener {
                 materials.add(m.getAsString());
             }
         }
-        return new Pattern(id, mask, result, order, List.copyOf(materials));
+        List<Medium> media = new ArrayList<>();
+        if (json.has("media")) {
+            for (JsonElement m : json.getAsJsonArray("media")) {
+                media.add(Medium.byId(m.getAsString())
+                        .orElseThrow(() -> new IllegalArgumentException("no medium " + m.getAsString())));
+            }
+        } else {
+            media.add(Medium.STONE);
+        }
+        return new Pattern(id, mask, result, order, List.copyOf(materials), List.copyOf(media));
     }
 
     private static Stone stone(ResourceLocation id, JsonObject json) {
@@ -143,7 +165,20 @@ public final class KnapTable extends SimpleJsonResourceReloadListener {
                 .orElse(Blocks.STONE)
                 : Blocks.STONE;
         int hammerUses = json.has("hammer_uses") ? Math.max(1, json.get("hammer_uses").getAsInt()) : DEFAULT_HAMMER_USES;
-        return new Stone(id, List.copyOf(items), tag, knappable, material, display, hammerUses);
+        Medium medium = json.has("medium") ? Medium.byId(json.get("medium").getAsString())
+                .orElseThrow(() -> new IllegalArgumentException("no medium " + json.get("medium").getAsString()))
+                : Medium.STONE;
+        return new Stone(id, List.copyOf(items), tag, knappable, material, display, hammerUses, medium);
+    }
+
+    /** The row with this id, if loaded. */
+    public static Optional<Stone> stone(ResourceLocation id) {
+        for (Stone stone : stones) {
+            if (stone.id().equals(id)) {
+                return Optional.of(stone);
+            }
+        }
+        return Optional.empty();
     }
 
     /** The stone family a held item belongs to, if any row names it. */
@@ -161,11 +196,16 @@ public final class KnapTable extends SimpleJsonResourceReloadListener {
         return stoneFor(stack).map(Stone::hammerUses).orElse(DEFAULT_HAMMER_USES);
     }
 
-    /** The head patterns a material can be knapped into, in wheel order. */
-    public static List<Pattern> patternsFor(String material) {
+    /** The patterns a row's stock can be cut into, in wheel order. */
+    public static List<Pattern> patternsFor(Stone stone) {
+        return patternsFor(stone.material(), stone.medium());
+    }
+
+    /** The patterns stock of this material and medium can be cut into, in wheel order. */
+    public static List<Pattern> patternsFor(String material, Medium medium) {
         List<Pattern> out = new ArrayList<>();
         for (Pattern p : patterns) {
-            if (p.accepts(material)) {
+            if (p.accepts(material, medium)) {
                 out.add(p);
             }
         }

@@ -41,7 +41,8 @@ import net.neoforged.neoforge.registries.DeferredRegister;
 /**
  * Act 0, by hand (design doc "By hand" tab, #156): the first tools come from knapping, with no menu. Loose stones and
  * fallen sticks lie on the ground ({@code world}); a hard stone laid on the ground is knapped chip by chip into a
- * Tinkers head ({@code knapping}); handles and bindings come off the crafting grid (data, {@code recipe/act0}).
+ * Tinkers head ({@code knapping}), and a stick or a bone laid the same way is whittled or carved with a knife into a
+ * handle; bindings come off the crafting grid (data, {@code recipe/act0}).
  *
  * <p>Kept apart from the rest of Exile Tinkers: one call, {@link #register}, from the mod's constructor.
  */
@@ -59,6 +60,10 @@ public final class Act0 {
             TagKey.create(Registries.ITEM, ExileTinkers.id("knapping_stones"));
     /** What strikes the chips off: any stone. */
     public static final TagKey<Item> HAMMERSTONES = TagKey.create(Registries.ITEM, ExileTinkers.id("hammerstones"));
+    /** Stock that can be laid down to whittle (sticks) or carve (bone), with a knife in the other hand. */
+    public static final TagKey<Item> CARVING_STOCK = TagKey.create(Registries.ITEM, ExileTinkers.id("carving_stock"));
+    /** What whittles and carves: any knife or blade. */
+    public static final TagKey<Item> CARVING_KNIVES = TagKey.create(Registries.ITEM, ExileTinkers.id("carving_knives"));
     /** Every loose rock item. */
     public static final TagKey<Item> LOOSE_ROCKS = TagKey.create(Registries.ITEM, ExileTinkers.id("loose_rocks"));
 
@@ -124,7 +129,8 @@ public final class Act0 {
         FEATURES.register(modBus);
         modBus.addListener(Act0::fillTab);
         NeoForge.EVENT_BUS.addListener(Act0::addReloadListeners);
-        NeoForge.EVENT_BUS.addListener(KnapEvents::onRightClickBlock);
+        // High: a stick laid to whittle (knife in the other hand) must win over Core's sneak-use stick post.
+        NeoForge.EVENT_BUS.addListener(EventPriority.HIGH, KnapEvents::onRightClickBlock);
         NeoForge.EVENT_BUS.addListener(EventPriority.LOWEST, BarkStrips::onToolModify);
         // Knapping's patterns and stones go to joining clients too, for the recipe viewer (Exile Core's ViewerTables).
         com.cybersicilian.exile_core.viewer.ViewerTables.share("exile/knapping", files -> new KnapTable().load(files));

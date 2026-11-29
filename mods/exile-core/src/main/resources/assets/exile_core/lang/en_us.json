@@ -848,5 +848,6 @@
   "exile_core.guide.salt_pan.1": "Place a fired salt pan. Fill it with a water bucket, or set it beside standing water and it draws one source block itself.",
   "exile_core.guide.salt_pan.2": "Sun and wind dry it in about a day; a fire beneath boils it in minutes. Rain on an open pan stops it.",
   "exile_core.guide.salt_pan.3": "Seawater leaves salt; fresh water only a trace. Use the pan to scrape the salt out.",
-  "exile_core.guide.salt_pan": "Setting a salt pan"
+  "exile_core.guide.salt_pan": "Setting a salt pan",
+  "exile_core.emi.knapping.knife": "Cut with any knife, from the ends of the grain inward"
 }

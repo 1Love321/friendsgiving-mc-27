@@ -25,7 +25,9 @@ import net.neoforged.neoforge.event.entity.player.PlayerInteractEvent;
  * <ul>
  *   <li>on a knapping surface: turn to the next head on the wheel;</li>
  *   <li>with a stone from {@code #exile_tinkers:knapping_stones} on the top of any solid block: lay the stone down
- *       as a knapping surface, or, for a soft stone, watch it crumble.</li>
+ *       as a knapping surface, or, for a soft stone, watch it crumble;</li>
+ *   <li>with a stick or a bone ({@code #exile_tinkers:carving_stock}) and a knife in the other hand: lay it down to
+ *       whittle or carve.</li>
  * </ul>
  * Both sides cancel (the client from the synced tag, so the stone isn't placed as a block); the server does the work.
  */
@@ -50,7 +52,8 @@ public final class KnapEvents {
             return;
         }
         ItemStack stack = event.getItemStack();
-        if (!stack.is(Act0.KNAPPING_STONES) || event.getFace() != Direction.UP
+        if (!(stack.is(Act0.KNAPPING_STONES) || carving(player, event.getHand(), stack))
+                || event.getFace() != Direction.UP
                 || !state.isFaceSturdy(level, pos, Direction.UP)) {
             return;
         }
@@ -62,6 +65,12 @@ public final class KnapEvents {
         if (player instanceof ServerPlayer server) {
             lay(server, (ServerLevel) level, above, stack);
         }
+    }
+
+    /** Stock to whittle or carve, with a knife in the other hand (without one, a stick plants a post as usual). */
+    private static boolean carving(Player player, InteractionHand hand, ItemStack stack) {
+        InteractionHand other = hand == InteractionHand.MAIN_HAND ? InteractionHand.OFF_HAND : InteractionHand.MAIN_HAND;
+        return stack.is(Act0.CARVING_STOCK) && player.getItemInHand(other).is(Act0.CARVING_KNIVES);
     }
 
     private static void consume(PlayerInteractEvent.RightClickBlock event) {

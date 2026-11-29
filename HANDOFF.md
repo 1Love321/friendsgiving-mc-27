@@ -65,6 +65,8 @@ Prior work and decisions also sit in Ian's Engineering Journal (Composite), jour
 
 EMI (#254, 2026-11-29): every hands-on process has a page, and things built in the world open on a guide. All of them were opened in a dev client by the Exile Lens tour `tours/emi.json` and checked by eye: they fit and wrap at GUI scale 3. Still open is #252: a joined client, `/reload`, and JEI-only mods in the pack client.
 
+Hand assembly (2026-11-29, #390, branch `claude/tinkers-assembly`, stacked on #336 forging and #248 diegetic cues; Ian: "you have to put it all together and part of the quality is how well it all lines up"). Tools and weapons are put together on a bench, not in the Tinker Station's menu (`exile_tinkers/assembly/`). Sneak-use a part on a Tinker Station, Tinkers anvil or crafting stump to lay it down, then use more parts on it. The tool they make hangs over them, swaying. Hammer strikes seat the head where the sway had it, drive it one step per part, pushing it away from the side struck, and lock it. The station's mixin refuses those tool-building recipes; armor and arrows still build there. Handles are whittled from a stick or carved from a bone on the knapping grid with a knife in the other hand (`act0/knapping/Medium`, rules `knapping/CarveGrid`: a cut into the piece nicks it, wood tears along its grain); the stick-to-handle recipe is gone. A tool's grade is the mean of its parts' grades (unstamped parts are Plain) averaged with the fit (`rules/assembly/ToolGrade`, `Fitting`). Grade and fit draw on the tool through Tinkers' modifier overlays (`tools/gen_tool_grades.py`, preview `docs/art/tool-grades.png`). Rules tests and all 11 Exile Tinkers GameTests pass headless; not played in a client (#391). Follow-ups #392 to #394.
+
 Each feature area's state, as its agents left it, is in [docs/handoff/feature-state.md](docs/handoff/feature-state.md). Settled decisions are in [docs/decisions.md](docs/decisions.md). Open PRs and their owners are in Deltas and on GitHub.
 
 **Last updated:** 2026-11-29 06:50 MST, by claude-code: #141 forging step, first slice, on `claude/tinkers-forging-141` (off `user/Ian` e3a93d26, PR #336 into `user/Ian`). The journal MCP and the `ej` CLI were both unavailable (the CLI reports database format 7 newer than it supports), so this stamp and the Deltas line below were written by hand.
@@ -88,7 +90,12 @@ Agents:
 - #374 small — ore tooltips and ore pages show the mineral and its formula.
 - #348 small — a Ledger Places page listing discovered landmarks (reads `exile_wilderness:landmarks`; their title card is gone); done when a new landmark shows there.
 
+- #392 small — forging's action-bar messages to cues (the client drops them since #248); done when forging has no `displayClientMessage`.
+- #393 small — hand-assembly follow-ups: an EMI bench page, station part swapping, part icons.
+- #394 small — `gen_act0.py` reproduces the hand-edited knapping rows; done when rerunning it leaves git clean.
+
 Human (Ian):
+- #390 small — merge order: #336 (forging), #248 (cues), then the `claude/tinkers-assembly` PR.
 - #246 small — merge PR #248 (diegetic cues), then in a playthrough listen and look for what a Lens tour can't show (sound levels, the calorie-bar shudder, the skill ticker and bookmark, sickness drops, filled Notes and Meals spreads); done when each reads or has a fix issue.
 - #209 small — whether the single-handle heavy tools take 2 tool handles (the merge is checked by `OneHandleGameTest`).
 - #170 small — remove the vanilla crafting table or keep it as an ingredient; fire bricks and terracotta in the pit kiln.
@@ -101,6 +108,7 @@ Human (Ian):
 - #371 small — isolation acts for the elements only makeups hold (magnesium, neon, argon, technetium).
 
 Blocked (the one client slot; never while Ian is playing):
+- #391 small — assembly and whittling feel pass (tool lies along the chalk line, sway speed, strike zones, grade overlays in hand).
 - #272 small — roped stockpiles look check (ropes, slate and floor by day and night, piles, the view, old stakes).
 - #309 small — Act 0 fire look check (campfire stages, flames by fuel, rain steam, hammerstone bar) and the crucible-fuel call.
 - #215 small — the Act 0 animations, with two clients.
@@ -242,6 +250,9 @@ the pack ships as a packwiz export (`cd pack && packwiz modrinth export`). Serve
 
 ## Known issues and gotchas
 
+- The Tinker Station refuses tool-building recipes that hand assembly covers (`exile_tinkers/mixin/ToolBuildingRecipeMixin`, `assembly/ToolPlans.byHand`), but EMI still lists them as station recipes (#393). Assembly's catalogue is those same recipes, so removing one in a data pack removes the tool from the bench too.
+- Rerunning `mods/exile-tinkers/tools/gen_act0.py` drops the hand-edited `hammer_uses` from the knapping stone rows (#394): restore them with `git checkout` until it is fixed.
+
 - `tools/pack-audit/keeps_state.py` skips any path containing `.claude`, so it reports "All 0 block entities" when run from an agent worktree. Copy `mods/*/src/main/java` and the script out of the worktree to get a real result.
 - Stockpiles: only axis-aligned rectangles form. A pile added by using a block on a block flickers on the client until the server corrects it. The rope a player is holding is lost on restart (#269). Rectangles only is deliberate for now (#273).
 
@@ -270,6 +281,8 @@ the pack ships as a packwiz export (`cd pack && packwiz modrinth export`). Serve
 ## Decisions
 
 Settled decisions are in [docs/decisions.md](docs/decisions.md). Recent ones:
+
+- **Tools are put together by hand, and the fit is half the grade (Ian, 2026-11-29, #390).** A tool's grade is its parts' mean grade averaged with the fit, rounded half down, so a sloppy fit spoils good parts and a masterwork needs masterwork parts fitted straight. Parts nobody worked by hand count as Plain. The weakest-part rule of the first forging slice is replaced. Whittling and carving train Construction; assembly trains Smithing. Knapped stone heads stay ungraded (Plain). Grades show on the tool (overlays), never as on-screen text.
 
 - **The Chemist's Chart is a star chart, and every item has a makeup (Ian, 2026-11-29).** Acts are rings around the fallen star, families are sectors, and every item lists its elements on the wiki and in its tooltip. Minecraft's fantasy substances fold into the six Starfall elements by job (redstone Fulgurium, blaze Pyrrhium, soul and sculk Resonium, slime Tensium, glow and prismarine Prismium, the End Nullium), so no seventh element; new squares are real elements only.
 - **EMI explains the world** (2026-11-29, #254). Every hands-on process has an EMI category drawn on the Ledger's paper with real block textures (`exile_core/compat/emi`, `ExileEmi.Page`). Crafting recipes are filed by station (By Hand, Crafting Stump) instead of EMI's Crafting table. Things built in the world (pit kiln, charcoal pile, campfire, bow drill, stockpile) get a **guide** as their category's first page: data in `assets/<ns>/exile_guides/*.json`, words in lang, split into parts that fit EMI's window (`GuidePages`). Pages measure their wrapped text and size themselves. Server data tables reach joining clients through `viewer/ViewerTables`. JEI joins the pack, reversing the earlier "EMI only" call, because Create, its addons, Apotheosis, Iron's Spells and about 30 more mods register only with JEI; EMI hides JEI's own UI. New hands-on systems ship their EMI page, and a guide when they are built in the world.

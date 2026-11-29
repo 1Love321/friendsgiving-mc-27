@@ -81,10 +81,11 @@ public final class ForgeGameTest {
             helper.fail("quench at " + (int) temp + " °C: expected " + expected + ", got " + quenched);
             return;
         }
-        // The station step: the tool built from the head carries its grade and temper.
+        // Assembly: the tool built from the head with a Superior fit carries its grade and temper (the head alone
+        // is laid in here, so the grade is the head's and the fit's, both Superior).
         IModifiable pickaxe = (IModifiable) item("tconstruct:pickaxe");
         ToolStack tool = ToolStack.from(ToolBuildHandler.buildItemRandomMaterials(pickaxe, level.random));
-        if (!ForgedTools.apply(tool, List.of(head, ItemStack.EMPTY))
+        if (!ForgedTools.apply(tool, List.of(head, ItemStack.EMPTY), Optional.of(ForgeQuality.SUPERIOR))
                 || tool.getUpgrades().getLevel(ForgedTools.qualityModifier(ForgeQuality.SUPERIOR)) != 1
                 || tool.getUpgrades().getLevel(ForgedTools.temperModifier(expected)) != 1) {
             helper.fail("the tool did not take the forged head's quality and temper: " + tool.getUpgrades());

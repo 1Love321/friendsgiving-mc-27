@@ -125,7 +125,7 @@ public class WorkpieceBlock extends BaseEntityBlock {
     }
 
     /** A strike wears the hammer: a Tinkers tool through Tinkers, a hammerstone through knapping's wear. */
-    static void wear(ServerPlayer player, InteractionHand hand, ItemStack hammer) {
+    public static void wear(ServerPlayer player, InteractionHand hand, ItemStack hammer) {
         if (player.getAbilities().instabuild) {
             return;
         }
