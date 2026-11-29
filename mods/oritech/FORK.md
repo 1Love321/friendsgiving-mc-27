@@ -43,3 +43,6 @@ changes what data cannot:
 4. **Ore chain names (#8, Materials tab).** Oritech's clump-and-gem chain is the third tier of the pack's chain:
    the pulverizer crushes (dust), the fragment forge washes ("Washed Iron Grit", was Iron Clump), the centrifuge
    refines ("Iron Concentrate", was Iron Gem), the foundry reduces. English names only; item ids are unchanged.
+5. **Removed `lang/zh_TW.json`.** Upstream tracks both `zh_TW.json` and `zh_tw.json`; on a case-insensitive disk
+   (macOS) they are one file and git always shows one of them modified. Minecraft loads only lowercase names, so
+   `zh_tw.json` stays and the uppercase copy is gone.
