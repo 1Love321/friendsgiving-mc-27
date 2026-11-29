@@ -58,6 +58,8 @@ Prior work and decisions also sit in Ian's Engineering Journal (Composite), jour
 
 ## Current state
 
+Issue [#21](https://github.com/cybersicilian/friendsgiving-mc-27/issues/21) remains open: `SoilNutrients` supplies tested-in-isolation normalized N-P-K arithmetic, but is not connected to the world. The implementation plan and remaining acceptance checks are in `docs/plans/issue-21.md`; no crop, climate, or dev-world acceptance is claimed.
+
 Exile Core first slice ([#5](https://github.com/cybersicilian/friendsgiving-mc-27/issues/5)): skills, meals, house scanning and multiplied XP already exist; a pure-rules regression checks the scanned-room, meals and Mining XP calculation. Room scans now score furniture on a boundary once and treat the configured Chisels & Bits furniture block as a boundary; partial carvings are approximated as closed blocks. Dev-world XP acceptance, actual Chisels & Bits IDs and enclosure behavior remain to verify; only `chiselsandbits:chiseled_block` is listed.
 
 Earlier detailed state is also preserved in [the 2026-11-29 state snapshot](docs/handoff/current-state-2026-11-29.md).
