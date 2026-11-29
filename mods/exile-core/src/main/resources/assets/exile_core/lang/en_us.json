@@ -378,5 +378,17 @@
   "exile_core.alchemy.added_ground": "%s goes in, ground %s%%",
   "exile_core.alchemy.bottled": "Bottled: %s",
   "exile_core.alchemy.scheme.sludge": "Spoiled: tip it out and start again",
-  "exile_core.gear.broken": "Broken — repair at a suitable station"
+  "exile_core.gear.broken": "Broken — repair at a suitable station",
+  "exile_core.hint.first_log": "A log. Put it in the one square of your own grid and work it into a crafting stump.",
+  "exile_core.hint.first_stump": "A stump to work on. Bind a knapped head to a handle here.",
+  "exile_core.hint.first_stockpile": "Stakes mark a stockpile. Stack blocks inside it, where you can see them.",
+  "exile_core.hint.first_campfire": "A fire. Meat roasted over it feeds you more than raw. Rain will put it out.",
+  "exile_core.hint.first_meal": "Eat a different dish next time. The body counts variety, and pays it back.",
+  "exile_core.hint.first_night": "Dark comes on. Keep a fire or a torch close; things walk at night.",
+  "exile_core.hint.first_hunger": "Your stomach is talking. Eat, and cooked goes further than raw.",
+  "exile_core.hint.first_death": "You fell, and something brought you back. It won't say what.",
+  "exile_core.hint.first_knap_stone": "Hard stone. Sneak and use it on the ground to knap a head.",
+  "exile_core.hint.first_tool": "Your first tool. Mend it when it wears; don't throw it out.",
+  "exile_core.hint.first_clay": "Clay. Shape it on the ground into pots, a crucible or a mould, then fire it in a pit kiln.",
+  "exile_core.hint.first_copper": "Native copper. Melt it in a fired crucible and pour it into a clay mould."
 }
