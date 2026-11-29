@@ -1,0 +1,30 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "key": {
+    "p": {
+      "item": "minecraft:mangrove_planks"
+    },
+    "r": {
+      "tag": "exile_core:cordage"
+    },
+    "c": {
+      "tag": "c:ingots/copper"
+    },
+    "w": {
+      "item": "astikorcartsredux:wheel"
+    },
+    "s": {
+      "item": "minecraft:chest"
+    }
+  },
+  "pattern": [
+    "rs ",
+    "pcp",
+    "w w"
+  ],
+  "result": {
+    "count": 1,
+    "id": "astikorcartsredux:mangrove_hand_cart"
+  }
+}

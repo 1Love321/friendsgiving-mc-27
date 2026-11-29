@@ -7,6 +7,8 @@ import com.cybersicilian.exile_command.order.Order;
 import com.cybersicilian.exile_command.order.OrderGoal;
 import com.cybersicilian.exile_command.order.OrderKind;
 import com.cybersicilian.exile_command.order.Orders;
+import com.cybersicilian.exile_command.logic.Territory;
+import com.cybersicilian.exile_command.order.Lookout;
 import com.cybersicilian.exile_command.post.PostRules;
 import com.cybersicilian.exile_command.post.Sessions;
 import net.minecraft.nbt.CompoundTag;
@@ -25,6 +27,7 @@ import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
 import net.minecraft.world.level.GameType;
 import net.minecraft.world.level.block.Blocks;
+import net.minecraft.world.phys.Vec3;
 import net.neoforged.neoforge.gametest.GameTestHolder;
 import net.neoforged.neoforge.gametest.PrefixGameTestTemplate;
 
@@ -81,6 +84,34 @@ public final class CommandGameTest {
         Player p = h.makeMockPlayer(GameType.SURVIVAL);
         int n = order(h, new BlockPos(5, 1, 1), p, golem.getId(), OrderKind.MOVE, new BlockPos(5, 1, 10), -1);
         if (n != 0 || golem.hasData(CommandRegistries.ORDER)) h.fail("A unit behind a wall took an order");
+        else h.succeed();
+    }
+
+    /**
+     * The floor rule on a raised floor: the commander sees the ground past the floor's edge, not through a wall at eye
+     * height, never down through the floor beneath them, and only over floor within 6 blocks of the post; and nothing
+     * outside the post's territory is reached.
+     */
+    @GameTest(template = "field")
+    public static void floorAndTerritory(GameTestHelper h) {
+        floor(h);
+        for (int x = 0; x <= 7; x++) for (int z = 3; z <= 7; z++) h.setBlock(x, 6, z, Blocks.OAK_PLANKS);
+        for (int z = 0; z < 12; z++) for (int y = 7; y <= 9; y++) h.setBlock(9, y, z, Blocks.STONE);
+        BlockPos post = h.absolutePos(new BlockPos(5, 7, 5));
+        Lookout look = Lookout.at(h.getLevel(), h.absoluteVec(new Vec3(5.5, 7 + 1.62, 5.5)), h.absoluteVec(new Vec3(0, 7, 0)).y,
+                post, RANGE, Territory.EVERYWHERE);
+        // From x 1, the floor reaching to x 0 is more than 6 from the post at x 5: it blocks a shallow look past it.
+        Lookout far = Lookout.at(h.getLevel(), h.absoluteVec(new Vec3(1.5, 7 + 1.62, 5.5)), h.absoluteVec(new Vec3(0, 7, 0)).y,
+                h.absolutePos(new BlockPos(7, 7, 5)), RANGE, Territory.EVERYWHERE);
+        BlockPos c = h.absolutePos(new BlockPos(5, 0, 5));
+        Lookout fenced = new Lookout(look.eye(), look.floor(), RANGE, new Territory(c.getX(), c.getZ(), 4));
+        Vec3 pastEdge = h.absoluteVec(new Vec3(5.5, 1.5, 10.5));
+        if (!look.clear(h.getLevel(), pastEdge)) h.fail("The post's own floor hid the ground past its edge");
+        else if (look.clear(h.getLevel(), h.absoluteVec(new Vec3(11.5, 8.5, 5.5)))) h.fail("Saw through a wall at eye height");
+        else if (look.clear(h.getLevel(), h.absoluteVec(new Vec3(5.5, 1.5, 5.5)))) h.fail("Saw down through the floor");
+        else if (far.clear(h.getLevel(), h.absoluteVec(new Vec3(-3.5, 1.5, 5.5)))) h.fail("Floor 7 blocks from the post was looked over");
+        else if (fenced.reaches(h.getLevel(), pastEdge)) h.fail("Reached a point outside the territory");
+        else if (!fenced.reaches(h.getLevel(), h.absoluteVec(new Vec3(5.5, 1.5, 8.5)))) h.fail("Didn't reach inside the territory");
         else h.succeed();
     }
 

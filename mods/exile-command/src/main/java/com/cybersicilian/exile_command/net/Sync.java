@@ -1,7 +1,9 @@
 package com.cybersicilian.exile_command.net;
 
 import com.cybersicilian.exile_command.CommandRegistries;
+import com.cybersicilian.exile_command.order.Lookout;
 import com.cybersicilian.exile_command.order.Sight;
+import com.cybersicilian.exile_command.post.PostRules;
 import com.cybersicilian.exile_command.post.Sessions;
 import com.cybersicilian.exile_command.role.Repairs;
 import com.cybersicilian.exile_command.role.Roles;
@@ -67,7 +69,7 @@ public final class Sync {
         Sessions.open().forEach((id, s) -> {
             if (s.dimension() != level.dimension()) return;
             ServerPlayer p = level.getServer().getPlayerList().getPlayer(id);
-            if (p == null || !Sight.commandable(m, p) || !Sight.sees(level, Sight.viewpoint(p, s.post()), s.range(), m)) return;
+            if (p == null || !Sight.commandable(m, p) || !PostRules.lookout(level, p, s.post(), s.range()).sees(level, m)) return;
             Map<Integer, Long> last = ALERTED.computeIfAbsent(id, k -> new HashMap<>());
             Long at = last.get(m.getId());
             if (at != null && now - at < ALERT_TICKS) return;
@@ -82,11 +84,15 @@ public final class Sync {
                 e -> e.isAlive() && e.getType().is(CommandRegistries.COMMANDABLE));
     }
 
-    /** Of {@code near}, those this commander may order and the post sees from where they stand. */
+    static List<PathfinderMob> inSight(ServerLevel level, ServerPlayer p, Sessions.Session s) {
+        return inSight(level, p, s, units(level, s));
+    }
+
+    /** Of {@code near}, those this commander may order and the post's lookout sees. */
     static List<PathfinderMob> inSight(ServerLevel level, ServerPlayer p, Sessions.Session s, List<PathfinderMob> near) {
-        Vec3 eye = Sight.viewpoint(p, s.post());
+        Lookout look = PostRules.lookout(level, p, s.post(), s.range());
         List<PathfinderMob> out = new ArrayList<>();
-        for (PathfinderMob e : near) if (Sight.commandable(e, p) && Sight.sees(level, eye, s.range(), e)) out.add(e);
+        for (PathfinderMob e : near) if (Sight.commandable(e, p) && look.sees(level, e)) out.add(e);
         return out;
     }
 

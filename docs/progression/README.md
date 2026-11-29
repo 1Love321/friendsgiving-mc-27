@@ -109,7 +109,7 @@ physical station (a Create press, a Tinkers smeltery) is its own station: use it
    another mod. One item per element (ChemLib) and per alloy. Energy in J and W, fluids in mB (`#35`); fuels come from
    the one fuel table.
 8. **No vanilla XP, no emeralds.** XP costs become Resonance; emerald trades become the four coins
-   (`exile_commons:copper_coin`, `silver_coin`, `gold_coin`, `platinum_coin`).
+   (`exile_commons:copper_coin`, `silver_coin`, `gold_coin`, `diamond_chip`).
 9. **Never leave a hole.** Cut only what has a working replacement in the pack today. If the replacement is ours and
    not built yet (stations, wiring, stockpiles, the Ledger), the row is `hook` with `replaced_by` and the issue: the
    thing stays playable until the hook lands, and the ledger says what happens then.

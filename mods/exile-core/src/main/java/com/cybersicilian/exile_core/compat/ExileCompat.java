@@ -33,6 +33,10 @@ public final class ExileCompat {
     public static final String BOTANIA = "botania";
     /** Twilight Forest: its pool becomes a see-through portal when a portal mod is present (compat/twilight). */
     public static final String TWILIGHT = "twilightforest";
+    /** Ars Nouveau: Source jars get a Liquid Resonance face (compat/ars, #384). */
+    public static final String ARS = "ars_nouveau";
+    /** Neo Vitae: the altar speaks Liquid Resonance (compat/vitae, #384). */
+    public static final String VITAE = "neovitae";
 
     private ExileCompat() {}
 
@@ -80,6 +84,8 @@ public final class ExileCompat {
         if (mods.isLoaded(com.cybersicilian.exile_core.compat.irons.IronsMana.MODID)) {
             com.cybersicilian.exile_core.compat.irons.IronsMana.init();
         }
+        if (resonance && mods.isLoaded(ARS)) com.cybersicilian.exile_core.compat.ars.SourceJars.init(modBus);
+        if (resonance && mods.isLoaded(VITAE)) com.cybersicilian.exile_core.compat.vitae.AltarFaces.init(modBus);
         ExileCore.LOGGER.info("Exile Core compat: machine namespaces {}", MachineBuilding.watched());
     }
 }

@@ -11,7 +11,7 @@ Each removal has a replacement that fits the rest of the pack, so nothing leaves
 | Mending, Bottle o' Enchanting, the grindstone's XP | Tinkers repair and Smithing perks | Mending leaves the enchantment pool. |
 | Create: Enchantment Industry's liquid XP | Liquid Resonance | Same machines; the fluid comes from Resonance machines, not from mobs. |
 | Vanilla tools, weapons and armor | Tinkers gear with Apotheosis on top | As the plan's gear rule says. |
-| Emeralds and emerald trading | Copper, silver, gold and platinum coins | The villages thread owns prices. Create: Numismatics' own coins are hidden; its machines stay, on the four coins (#507). |
+| Emeralds and emerald trading | Copper, silver and gold coins and diamond chips | The villages thread owns prices. Create: Numismatics' own coins are hidden; its machines stay, on the four coins (#507). |
 | Chests holding blocks | Stockpiles and storehouses for blocks; chests for everything else | See "Storage" below. |
 | Infinite water and lava sources | Finite fluids, wells and pumps | See "Finite world" below. |
 | Free automated farms | Farms that need soil, feed, space and upkeep | See "Finite world" below. |
@@ -158,12 +158,12 @@ No 1.21.1 mod does Terraria's in-block wiring, so Exile Core builds it. Power st
 
 ### Vehicles
 
-Vehicles carry goods and do work, as in Eco, and you build them yourself. There's one vehicle family: simple carts from Exile Core early on, then vehicles built block by block on [Create Aeronautics](https://modrinth.com/mod/create-aeronautics) (NeoForge 1.21.1, 1.3.3), which builds cars, trucks, planes and airships as physical contraptions. [Create: Vehicle Surplus](https://github.com/PhlompfDev/CreateVehicleSurplus) (MIT) adds fuel tanks, a differential and a gearshift transmission. Create Aeronautics uses its own Simulated Project License, which we check before it goes in.
+Vehicles carry goods and do work, as in Eco, and you build them yourself. There's one vehicle family: animal-drawn carts from [AstikorCarts Redux](https://modrinth.com/mod/astikorcarts-redux) early on, then vehicles built block by block on [Create Aeronautics](https://modrinth.com/mod/create-aeronautics) (NeoForge 1.21.1, 1.3.3), which builds cars, trucks, planes and airships as physical contraptions. [Create: Vehicle Surplus](https://github.com/PhlompfDev/CreateVehicleSurplus) (MIT) adds fuel tanks, a differential and a gearshift transmission. Create Aeronautics uses its own Simulated Project License, which we check before it goes in.
 
 | Act | Vehicle | Does |
 | --- | --- | --- |
-| 0 | Hand cart | Carries a small stockpile of blocks; costs calories to push |
-| 1 | Ox cart and wagon | Larger loads, pulled by livestock that needs feed |
+| 0 | Hand cart (planned) | Carries a small stockpile of blocks; costs calories to push |
+| 1 | AstikorCarts Redux animal and supply carts | Larger loads, pulled by livestock that needs feed |
 | 3 | Steam tractor (built on Aeronautics) | Pulls work heads: plow, seeder, harvester |
 | 4 | Skid steer and excavator | A digging bucket and a loader, for moving earth and mining |
 | 5 | Create trains | Bulk haulage between storehouses and towns |

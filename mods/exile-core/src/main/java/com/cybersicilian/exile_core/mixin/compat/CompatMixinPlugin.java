@@ -13,6 +13,7 @@ import org.spongepowered.asm.mixin.extensibility.IMixinInfo;
  * Energistics 2). Without this, a missing target class is a load error.
  */
 public final class CompatMixinPlugin implements IMixinConfigPlugin {
+    private static final String ASTIKOR = "com.cybersicilian.exile_core.mixin.compat.astikor.";
     private static final String PACK = "com.cybersicilian.exile_core.mixin.compat.pack.";
     private static final String FIRST_AID = "com.cybersicilian.exile_core.mixin.compat.firstaid.";
     private static final String ENDERIO = "com.cybersicilian.exile_core.mixin.compat.enderio.";
@@ -20,6 +21,7 @@ public final class CompatMixinPlugin implements IMixinConfigPlugin {
 
     @Override
     public boolean shouldApplyMixin(String targetClassName, String mixinClassName) {
+        if (mixinClassName.startsWith(ASTIKOR)) return loaded("astikorcartsredux");
         if (mixinClassName.startsWith(PACK)) return loaded("sophisticatedbackpacks");
         if (mixinClassName.startsWith(FIRST_AID)) return loaded("firstaid");
         if (mixinClassName.startsWith(ENDERIO)) return loaded("enderio");

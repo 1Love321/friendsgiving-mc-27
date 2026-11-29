@@ -88,6 +88,8 @@ repositories {
 }
 
 dependencies {
+    // Pack-pinned AstikorCarts, optional for the cart integration GameTest.
+    if (project.hasProperty('withAstikor')) localRuntime 'maven.modrinth:mnLFouB0:JtPCk233'
     // Match the pack's pinned Neo Tinkers and Neo Mantle for the crucible integration GameTest.
     if (project.hasProperty('withTinkers')) {
         localRuntime 'curse.maven:neotinkers-1809650:9674115'
@@ -157,12 +159,23 @@ dependencies {
     // Botania 1.21.1-457 snapshot 20261116.071116-33 (Botania License), the same jar as pack/mods/botania.pw.toml.
     // Soft: only compat/botania names its classes, behind ModList.isLoaded("botania") and CEI (Liquid Resonance).
     compileOnly('vazkii.botania:botania-neoforge-1.21.1:457-20261116.071116-33') { transitive = false } // its POM names JEI, Curios, Patchouli: pinned here instead
-    // In the dev run only with -PwithBotania (runs ResonancePoolGameTest, #384): Botania and its Patchouli, plus Create
-    // 6.0.10, Create Dragons Plus 1.11.9 and Create: Enchantment Industry 2.4.2 for Liquid Resonance and a Create tank.
-    // Opt-in like Ender IO: without the pack's data pack their recipes skew the congruency audit the other tests check.
-    if (project.hasProperty('withBotania')) {
+    // Ars Nouveau 5.13.5 (project TKB6INcv, version ALmdjtiq; ARR, pack use allowed) and Neo Vitae 1.1.54 (project
+    // rvaW4C93, version AMCHcyqH; MIT), as pinned in pack/mods/. Soft: only compat/ars and compat/vitae name their
+    // classes, behind ModList.isLoaded and CEI.
+    compileOnly 'maven.modrinth:TKB6INcv:ALmdjtiq'
+    compileOnly 'maven.modrinth:rvaW4C93:AMCHcyqH'
+    compileOnly 'maven.modrinth:8BmcQJ2H:fTQxFFMT'   // GeckoLib 4.9.5: Neo Vitae's altar tile implements its GeoBlockEntity
+    // In the dev run only with -PwithMagic (runs ResonanceFaceGameTest, #384): the three magic mods and their
+    // libraries (Patchouli 1.21.1-93, GeckoLib 4.9.5, Modonomicon 1.123.1), plus Create 6.0.10, Create Dragons Plus
+    // 1.11.9 and Create: Enchantment Industry 2.4.2 for Liquid Resonance and a Create tank. Opt-in like Ender IO:
+    // without the pack's data pack their recipes skew the congruency audit the other tests check.
+    if (project.hasProperty('withMagic')) {
         localRuntime('vazkii.botania:botania-neoforge-1.21.1:457-20261116.071116-33') { transitive = false }
+        localRuntime 'maven.modrinth:TKB6INcv:ALmdjtiq'   // Ars Nouveau 5.13.5
+        localRuntime 'maven.modrinth:rvaW4C93:AMCHcyqH'   // Neo Vitae 1.1.54
         localRuntime 'maven.modrinth:nU0bVIaL:BIogJv2D'   // Patchouli 1.21.1-93
+        localRuntime 'maven.modrinth:8BmcQJ2H:fTQxFFMT'   // GeckoLib 4.9.5
+        localRuntime 'maven.modrinth:692GClaE:B0Pncoub'   // Modonomicon 1.123.1
         localRuntime 'maven.modrinth:LNytGWDc:UjX6dr61'   // Create 6.0.10
         localRuntime 'maven.modrinth:dzb1a5WV:b0u9vk8C'   // Create Dragons Plus 1.11.9
         localRuntime 'maven.modrinth:JWGBpFUP:qUpvzZ83'   // Create: Enchantment Industry 2.4.2
