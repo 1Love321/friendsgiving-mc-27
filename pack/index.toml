@@ -337,6 +337,11 @@ hash = "07f30551060d5eb77a36ad9eb26131751d790d8e43378faf4143c6f53f0da245"
 metafile = true
 
 [[files]]
+file = "mods/boks-butterflies.pw.toml"
+hash = "a5158b1f959e620182eea77f2367901bd585d6d4cde20cdda5fc777880645153"
+metafile = true
+
+[[files]]
 file = "mods/celestech.pw.toml"
 hash = "847573e09b13a0c08e539f75f9ba0ae6cc3518ee8ed1dbc1778c0d9174ba7cfd"
 metafile = true

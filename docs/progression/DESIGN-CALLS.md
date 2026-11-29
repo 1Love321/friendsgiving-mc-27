@@ -230,6 +230,9 @@ accessories (betrayer signet, wicked bone ring, lurker ring, warding amulet, res
    design's "few Resonant bees" allow. Recommend cutting now and adding one Resonant line in the fork.
 3. **The apiary's act gate.** Silver (Act 2, applied) as a stand-in for the Royal Comb. Recommend the Royal Comb once
    Frontier ships the Thrummother.
+4. **The Lepidopterist's Book** (Bok's Banging Butterflies, #314). Rule 4 hides guide books, but this one is the bug
+   collection log: it fills in as you catch and study species at the microscope. Options: (a) keep it as the log;
+   (b) hide it and log species in the bestiary. Recommend (a), since it needs no new Ledger page. Default applied: kept.
 
 ## quark
 
