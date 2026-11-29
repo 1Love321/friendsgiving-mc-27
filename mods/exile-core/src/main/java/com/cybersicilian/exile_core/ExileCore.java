@@ -68,6 +68,7 @@ public final class ExileCore {
         com.cybersicilian.exile_core.body.ExileBody.setVitalitySource(p -> p instanceof net.minecraft.server.level.ServerPlayer sp
                 ? com.cybersicilian.exile_core.data.ExileXp.of(sp).progress().attribute(com.cybersicilian.exile.rules.Attribute.VITALITY) : 0);
         ExileCompat.init(modBus);
+        com.cybersicilian.exile_core.skills.Fishing.init(modBus);
         com.cybersicilian.exile_core.food.ExileFood.init(modBus);
         com.cybersicilian.exile_core.hints.ExileHints.init(modBus, container);
         com.cybersicilian.exile_core.kit.StarterKits.init(modBus);

@@ -818,7 +818,7 @@ minecraft,mechanic:copper_oxidation,Copper oxidation,mechanic,0,Copper ages and 
 minecraft,mechanic:iron_smelting_heat,Iron smelting heat,mechanic,1,Iron needs Hot heat (coke),,,,hook,core-hook,the heat ladder (#52),
 minecraft,mechanic:ore_generation,Ore generation,mechanic,0,Vanilla ore features off; one ore table,,,,worldgen,datapack,,Done: datapacks/exile-ores
 minecraft,mechanic:cobblestone_generator,Cobblestone generator,mechanic,0,Flowing lava meets water,,,,keep,none,,Allowed like Create's cobblestone generator; lava itself is finite
-minecraft,mechanic:fishing,Fishing,mechanic,0,Fishing loot,,,,loot,datapack,,Treasure act 1; rods are the gear family's (Tinkers rod)
+minecraft,mechanic:fishing,Fishing,mechanic,0,Fishing loot,,,,loot,datapack,,"Treasure act 1; rods are the gear family's (Tinkers rod). Tide is the engine (fishing.csv, #322): vanilla loot only for the Tinkers rod until it casts Tide's hook (#349)"
 minecraft,mechanic:archaeology,Archaeology,mechanic,1,Brushing suspicious blocks,,,,loot,datapack,,
 minecraft,mechanic:piglin_bartering,Piglin bartering,mechanic,5,Gold for Nether goods,,,,loot,datapack,,"No gear, no enchanted books, no brewed potions"
 minecraft,mechanic:elytra_flight,Elytra flight,mechanic,8,Gliding,,,,hook,core-hook,Exile Tinkers wings (gear),
