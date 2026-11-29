@@ -102,11 +102,15 @@ hard = {
   "andesite": {"items": [f"{NS}:loose_andesite"], "material": "tconstruct:rock#andesite", "display": "minecraft:andesite"},
   "granite": {"items": [f"{NS}:loose_granite"], "material": "tconstruct:rock#granite", "display": "minecraft:granite"},
 }
+# Blows a stone takes as a hammerstone before it splits (fuel is energy: hand tools wear, docs/decisions.md).
+# Glassy obsidian and the soft sedimentary stones split soonest, the tough igneous ones last.
+HAMMER_USES = {"flint": 24, "obsidian": 12, "basalt": 64, "andesite": 64, "granite": 64, "stone": 48, "diorite": 64,
+               "tuff": 24, "deepslate": 64, "sandstone": 16, "limestone": 24, "calcite": 16}
 for fam, row in hard.items():
-    w(f"data/{NS}/exile/knapping/stones/{fam}.json", dict(row, knappable=True))
+    w(f"data/{NS}/exile/knapping/stones/{fam}.json", dict(row, knappable=True, hammer_uses=HAMMER_USES[fam]))
 for fam in ["stone","diorite","tuff","deepslate","sandstone","limestone","calcite"]:
     w(f"data/{NS}/exile/knapping/stones/{fam}.json",
-      {"items": [f"{NS}:loose_{fam}"], "knappable": False, "display": DISPLAY[fam]})
+      {"items": [f"{NS}:loose_{fam}"], "knappable": False, "display": DISPLAY[fam], "hammer_uses": HAMMER_USES[fam]})
 
 # ---- whittling and carving: a stick or bone laid with a knife in the other hand, cut at the pixel (act0/carving).
 # The patterns are the parts' own sprites, written by tools/gen_carving.py; here only the stock rows and tags.
@@ -320,7 +324,9 @@ w(f"data/{NS}/tags/entity_type/drops_rawhide.json", {"values": [
   "minecraft:donkey", "minecraft:mule", "minecraft:llama", "minecraft:trader_llama", "minecraft:camel",
   "minecraft:hoglin",
   {"id": "twilightforest:deer", "required": False}, {"id": "twilightforest:boar", "required": False},
-  {"id": "twilightforest:bighorn_sheep", "required": False}]})
+  {"id": "twilightforest:bighorn_sheep", "required": False}] + [
+  {"id": f"naturalist:{m}", "required": False}
+  for m in ["deer", "boar", "zebra", "giraffe", "rhino", "hippo", "elephant", "mammoth"]]})
 w(f"data/{NS}/loot_modifiers/rawhide.json", {"type": "mantle:add_entry",
   "conditions": [
     {"condition": "tconstruct:has_context_set", "set": "minecraft:entity"},
@@ -332,8 +338,12 @@ w(f"data/{NS}/loot_modifiers/rawhide.json", {"type": "mantle:add_entry",
     {"function": "minecraft:enchanted_count_increase", "enchantment": "minecraft:looting",
      "count": {"type": "minecraft:uniform", "min": 0.0, "max": 1.0}}],
   "post_conditions": []})
+# A mob's leather drops as Exile Core's raw hide, which is tanned before it is leather (hide tanning).
+w(f"data/{NS}/loot_modifiers/raw_hide.json", {"type": "mantle:replace_item",
+  "conditions": [{"condition": "tconstruct:has_context_set", "set": "minecraft:entity"}],
+  "original": {"item": "minecraft:leather"}, "replacement": "exile_core:raw_hide", "functions": []})
 w("data/neoforge/loot_modifiers/global_loot_modifiers.json", {"replace": False, "entries": [
-  f"{NS}:plant_fibre", f"{NS}:plant_fibre_cut", f"{NS}:rawhide"]})
+  f"{NS}:plant_fibre", f"{NS}:plant_fibre_cut", f"{NS}:rawhide", f"{NS}:raw_hide"]})
 
 for item in ["plant_fibre", "cordage", "bark_strip", "rawhide_strip"]:
     w(f"{A}/models/item/{item}.json", {"parent": "minecraft:item/generated", "textures": {"layer0": f"{NS}:item/{item}"}})

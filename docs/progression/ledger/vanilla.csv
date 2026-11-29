@@ -317,6 +317,8 @@ minecraft,minecraft:netherite_block,Block of Netherite,block,5,Nine ingots,exile
 minecraft,minecraft:amethyst_*,Amethyst,block,2,Amethyst geodes (Act 2),,mining,10,keep,none,,
 minecraft,minecraft:*_amethyst_bud,Amethyst bud,block,2,Grows on budding amethyst,,mining,10,keep,none,,
 minecraft,minecraft:budding_amethyst,Budding Amethyst,block,2,Geodes only; can't be moved,,mining,10,keep,none,,
+minecraft,minecraft:amethyst_cluster,Amethyst Cluster,block,1,"Geodes under every ring; the shard's source, Act 1 for the tuning fork (#470)",,mining,5,keep,none,,
+minecraft,minecraft:amethyst_shard,Amethyst Shard,item,1,"Amethyst clusters in geodes under every ring (Act 1, the Tolling Ring's tuning fork, #470)",,mining,5,keep,none,,
 minecraft,minecraft:emerald,Emerald,item,-,Not in the pack,,,,cut,datapack,exile_commons:copper_coin,"Money is the four coins (rule 8): recipes off, loot gives coins, ore not placed. Other mods' emerald recipes are their families' to re-ingredient"
 minecraft,minecraft:emerald_block,Block of Emerald,block,-,Not in the pack,,,,cut,datapack,exile_commons:silver_coin,
 minecraft,minecraft:emerald_ore,Emerald Ore,block,-,Not placed (exile-ores),,,,cut,datapack,exile_commons:copper_coin,
@@ -654,9 +656,9 @@ minecraft,minecraft:set_spawn,Respawn point set,effect,0,Not an item: a lang key
 minecraft,minecraft:sign,Sign,block,0,Not an item: a legacy lang key for signs,,,,keep,none,,
 minecraft,minecraft:smithing_template,Smithing Template,item,1,Not an item: the lang label shared by every smithing template,,,,keep,none,,The templates themselves are the gear family's
 minecraft,minecraft:written_book_tattered,Tattered book,item,0,Not a vanilla item: named by another mod's loot,,,,keep,none,,
-minecraft,mob:minecraft:pig,Pig,mob,0,Spawns: Wake ring grasslands,,,,keep,none,,"Livestock: feed, space and shelter (#21)"
-minecraft,mob:minecraft:cow,Cow,mob,0,Spawns: grasslands,,,,keep,none,,Livestock; milk
-minecraft,mob:minecraft:sheep,Sheep,mob,0,Spawns: grasslands,,,,keep,none,,Livestock; wool
+minecraft,mob:minecraft:pig,Pig,mob,0,Spawns: Wake ring grasslands,,,,loot,datapack,,"Livestock: feed, space and shelter (#21); pork, and lard (naturalist:fat, loot)"
+minecraft,mob:minecraft:cow,Cow,mob,0,Spawns: grasslands,,,,keep,none,,"Livestock; milk, beef, hide"
+minecraft,mob:minecraft:sheep,Sheep,mob,0,Spawns: grasslands,,,,keep,none,,"Livestock; wool, mutton"
 minecraft,mob:minecraft:chicken,Chicken,mob,0,Spawns: grasslands,,,,keep,none,,"Livestock; eggs, feathers"
 minecraft,mob:minecraft:rabbit,Rabbit,mob,0,"Spawns: plains, deserts, snow",,,,keep,none,,
 minecraft,mob:minecraft:horse,Horse,mob,0,"Spawns: plains, savanna",,,,keep,none,,The Act 0-1 mount and cart puller
@@ -664,7 +666,7 @@ minecraft,mob:minecraft:donkey,Donkey,mob,0,"Spawns: plains, savanna",,,,keep,no
 minecraft,mob:minecraft:mule,Mule,mob,0,Spawns: bred,,,,keep,none,,
 minecraft,mob:minecraft:cat,Cat,mob,0,"Spawns: villages, swamp huts",,,,keep,none,,Morning gifts
 minecraft,mob:minecraft:wolf,Wolf,mob,0,"Spawns: forests, taiga",,,,keep,none,,Tamed companion
-minecraft,mob:minecraft:bat,Bat,mob,0,Spawns: caves,,,,keep,none,,
+minecraft,mob:minecraft:bat,Bat,mob,0,Spawns: caves,,,,keep,none,,Cave life; drops nothing
 minecraft,mob:minecraft:squid,Squid,mob,0,Spawns: oceans and rivers,,,,keep,none,,
 minecraft,mob:minecraft:cod,Cod,mob,0,Spawns: oceans,,,,keep,none,,Fish follow water temperature (#21)
 minecraft,mob:minecraft:salmon,Salmon,mob,0,"Spawns: rivers, cold oceans",,,,keep,none,,
@@ -690,14 +692,14 @@ minecraft,mob:minecraft:parrot,Parrot,mob,3,Spawns: jungles,,,,keep,none,,
 minecraft,mob:minecraft:ocelot,Ocelot,mob,3,Spawns: jungles,,,,keep,none,,
 minecraft,mob:minecraft:camel,Camel,mob,3,Spawns: deserts and their villages,,,,keep,none,,Two-seat mount
 minecraft,mob:minecraft:panda,Panda,mob,5,Spawns: bamboo forests (Hardlands ring),,,,keep,none,,
-minecraft,mob:minecraft:polar_bear,Polar Bear,mob,5,Spawns: snow and ice (Hardlands ring),,,,keep,none,,
+minecraft,mob:minecraft:polar_bear,Polar Bear,mob,5,Spawns: snow and ice (Hardlands ring),,,,loot,datapack,,"Fat for the Hearthblood draught, and fur (loot)"
 minecraft,mob:minecraft:mooshroom,Mooshroom,mob,7,Spawns: mushroom fields (Reaches ring),,,,keep,none,,
 minecraft,mob:minecraft:zombie,Zombie,mob,0,Spawns: everywhere at night; level by ring (Exile Core),,,,loot,datapack,,"Rare drop is copper, not iron (loot)"
 minecraft,mob:minecraft:skeleton,Skeleton,mob,0,Spawns: everywhere at night,,,,keep,none,,Its bow is the gear family's spawn equipment
 minecraft,mob:minecraft:spider,Spider,mob,0,Spawns: everywhere at night,,,,keep,none,,
 minecraft,mob:minecraft:creeper,Creeper,mob,0,Spawns: everywhere at night,,,,keep,none,,
 minecraft,mob:minecraft:drowned,Drowned,mob,0,Spawns: oceans and rivers,,,,keep,none,,Tridents become Exile Tinkers spear parts (gear hook)
-minecraft,mob:minecraft:zombie_villager,Zombie Villager,mob,0,Spawns: everywhere at night,,,,loot,datapack,,Rare drop copper; curing gives no discounts (Commons)
+minecraft,mob:minecraft:zombie_villager,Zombie Villager,mob,0,Spawns: everywhere at night,,,,loot,datapack,,Rare drop copper; Weakness (a rot oil coating) and a golden apple cure it; curing gives no discounts (Commons)
 minecraft,mob:minecraft:phantom,Phantom,mob,0,"Spawns: the sky, after nights without sleep",,,,keep,none,,Fatigue folds into the home multiplier (#16)
 minecraft,mob:minecraft:slime,Slime,mob,1,Spawns: swamps and slime chunks,,,,keep,none,,
 minecraft,mob:minecraft:witch,Witch,mob,1,Spawns: swamp huts and at night,,,,loot,datapack,,"Drops redstone, not glowstone (loot)"
@@ -712,7 +714,7 @@ minecraft,mob:minecraft:vex,Vex,mob,2,Spawns: summoned by evokers,,,,keep,none,,
 minecraft,mob:minecraft:ravager,Ravager,mob,2,Spawns: raids,,,,keep,none,,
 minecraft,mob:minecraft:illusioner,Illusioner,mob,2,Spawns: unused in survival,,,,keep,none,,
 minecraft,mob:minecraft:giant,Giant,mob,0,Spawns: unused in survival,,,,keep,none,,
-minecraft,mob:minecraft:husk,Husk,mob,3,Spawns: deserts (Frontier ring),,,,keep,none,,
+minecraft,mob:minecraft:husk,Husk,mob,3,Spawns: deserts (Frontier ring),,,,loot,datapack,,"Rare drop is copper, as the zombie's (loot)"
 minecraft,mob:minecraft:guardian,Guardian,mob,3,Spawns: ocean monuments,,,,keep,none,,
 minecraft,mob:minecraft:bogged,Bogged,mob,3,Spawns: swamps and trial chambers,,,,keep,none,,
 minecraft,mob:minecraft:breeze,Breeze,mob,3,Spawns: trial chambers,,,,keep,none,,Wind charges
@@ -775,7 +777,7 @@ minecraft,dimension:minecraft:overworld,The Overworld,dimension,0,The start; act
 minecraft,dimension:minecraft:the_nether,The Nether,dimension,4,Only through the Descent under the Sunken Foundry,,,,hook,core-hook,the Descent (Frontier),Portal lockout is done in Frontier; the rework is #41 (bosses family's row too)
 minecraft,dimension:minecraft:the_end,The End,dimension,8,After the Wither; Hardmode,,,,hook,core-hook,Frontier's gate on the End portal,
 minecraft,loot:minecraft:chests/*,Structure chests,loot,0,"Act of where each is found; gear becomes Tinkers casts, emeralds coins, diamonds and gold the act's material; coin pools added",,,,loot,datapack,,
-minecraft,loot:minecraft:entities/*,Mob drops,loot,0,"Zombie iron becomes copper, witch glowstone goes, emeralds become coins; coins for player kills come from Commons' CoinDrops",,,,loot,datapack,,
+minecraft,loot:minecraft:entities/*,Mob drops,loot,0,"Zombie and husk iron becomes copper, witch glowstone goes, emeralds become coins; coins for player kills come from Commons' CoinDrops",,,,loot,datapack,,
 minecraft,loot:minecraft:gameplay/*,Gameplay loot,loot,0,"Fishing, bartering and hero gifts lose gear, enchanted books and brewed potions",,,,loot,datapack,,
 minecraft,loot:minecraft:archaeology/*,Archaeology,loot,0,"Emeralds become coins; diamonds become lapis (deserts, act 3); hoes and axes become casts",,,,loot,datapack,,
 minecraft,loot:minecraft:equipment/*,Trial chamber equipment,loot,0,Emptied: no vanilla armor or weapons; the gear family's bridge equips Tinkers builds,,,,loot,datapack,,

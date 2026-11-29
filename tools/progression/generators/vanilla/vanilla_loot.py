@@ -54,6 +54,26 @@ for k in V:
     p = k.split(":", 1)[1]
     if p.startswith("entities/"):
         ACT[p] = MOB_ACT[p.split("/")[1]]
+# Loot that follows a mob's family rather than its own act: the husk (act 3, deserts) drops as the zombie it is, copper
+# for iron, so the zombie family drops the same wherever it walks (#438).
+LOOT_FAMILY = {"entities/husk": "entities/zombie"}
+for p, family in LOOT_FAMILY.items():
+    ACT[p] = ACT[family]
+
+
+def job_pool(item, lo, hi):
+    """A mob's pack job as a drop (#439): lo to hi of item, one more per Looting level."""
+    return {"bonus_rolls": 0.0, "rolls": 1.0, "entries": [{"type": "minecraft:item", "name": item, "functions": [
+        {"function": "minecraft:set_count", "add": False, "count": {"type": "minecraft:uniform", "min": float(lo), "max": float(hi)}},
+        {"function": "minecraft:enchanted_count_increase", "enchantment": "minecraft:looting",
+         "count": {"type": "minecraft:uniform", "min": 0.0, "max": 1.0}}]}]}
+
+
+# The jobs the bestiary pages give mobs, from items the pack already has (docs/progression/vanilla-rework.md 5).
+JOB_POOLS = {
+    "entities/pig": [job_pool("naturalist:fat", 0, 1)],  # lard for the kitchen
+    "entities/polar_bear": [job_pool("naturalist:fat", 1, 2), job_pool("naturalist:fur", 0, 2)],  # Hearthblood, linings
+}
 
 GEAR_RE = re.compile(r"minecraft:(.*_(sword|pickaxe|axe|shovel|hoe|helmet|chestplate|leggings|boots)|bow|crossbow|"
                      r"shield|trident|mace|elytra|fishing_rod|shears|flint_and_steel)$")
@@ -67,7 +87,7 @@ MAT_ACT = {
     "minecraft:redstone": 1, "minecraft:bucket": 1, "minecraft:compass": 1, "minecraft:chain": 1, "minecraft:lantern": 1,
     "minecraft:gold_ingot": 2, "minecraft:gold_nugget": 2, "minecraft:raw_gold": 2, "minecraft:gold_block": 2,
     "minecraft:golden_apple": 2, "minecraft:golden_carrot": 2, "minecraft:glistering_melon_slice": 2,
-    "minecraft:clock": 2, "minecraft:amethyst_shard": 2, "minecraft:ender_pearl": 1, "minecraft:heart_of_the_sea": 2,
+    "minecraft:clock": 2, "minecraft:amethyst_shard": 1, "minecraft:ender_pearl": 1, "minecraft:heart_of_the_sea": 2,
     "minecraft:light_weighted_pressure_plate": 2, "minecraft:bell": 2, "minecraft:spyglass": 2, "minecraft:totem_of_undying": 2,
     "minecraft:lapis_lazuli": 3, "minecraft:prismarine_crystals": 3, "minecraft:prismarine_shard": 3,
     "minecraft:obsidian": 4, "minecraft:crying_obsidian": 4, "minecraft:quartz": 4, "minecraft:glowstone_dust": 4,
@@ -298,6 +318,8 @@ def main():
         act = ACT[path]
         base = LTAB.get(key, table)  # keep Create: Let The Adventure Begin's additions
         new = fix_table(base, act)
+        if path in JOB_POOLS:
+            new["pools"] = new.get("pools", []) + JOB_POOLS[path]
         if path.startswith("equipment/"):
             new = {"type": "minecraft:equipment", "pools": []}
         if path.startswith("chests/") and "dispenser" not in path and "intersection_barrel" not in path and "supply" not in path:
