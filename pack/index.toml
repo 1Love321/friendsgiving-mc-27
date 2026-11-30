@@ -801,7 +801,7 @@ metafile = true
 
 [[files]]
 file = "mods/create-advanced-electricity-addon.pw.toml"
-hash = "dc75c5ba7f857c609b41ee0d384f3a4f79305f9f2da044d0f148fa76d051ed5c"
+hash = "29634f863225c97c77a437c83a3192e32fd976aff3d467dd62bc2882fad3841f"
 metafile = true
 
 [[files]]

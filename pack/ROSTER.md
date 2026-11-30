@@ -480,7 +480,7 @@ These have no NeoForge 1.21.1 build on Modrinth. `tools/add-curseforge.sh` adds 
 | FTB Library | `ftb-library-forge` (404465) | 2101.1.40 | Library for FTB Ultimine |
 | CelesTech | `celestech` (1797008) | 0.1.10-alpha | ARR alpha; upstream jar for compat only, private fork later, never published |
 | Chisels & Bits | `chisels-bits` (231095) | 21.1.40 | |
-| Create: Advanced Electricity | `create-advanced-electricity-addon` (1743391) | 1.0.10 | Author excludes it from the CurseForge API: packwiz-installer cannot fetch it. The CDN serves it directly: `curl -fLO https://mediafilez.forgecdn.net/files/9482/843/create_advanced_electricity-neoforge-1.21.1_1.0.10.jar` (sha1 matches the .pw.toml) |
+| Create: Advanced Electricity | `create-advanced-electricity-addon` (1743391) | 1.0.10 | Author excludes it from the CurseForge API, so its `.pw.toml` downloads from the CurseForge CDN by URL (`mediafilez.forgecdn.net/files/9482/843/...`, sha1 checked by packwiz-installer) and no install needs a hand download (#108). `packwiz update` still reads the CurseForge project |
 
 ## No NeoForge 1.21.1 build found
 

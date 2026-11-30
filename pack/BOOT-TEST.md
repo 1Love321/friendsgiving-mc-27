@@ -167,6 +167,25 @@ with everything except Immersive Portals, and run 9 showed Immersive Portals boo
    ships `config/spark/config.json` with `"backgroundProfilerEngine": "java"`; run 12 ran 9+ minutes with it. The
    client runs the same background profiler, so the instance needs that file too.
 
+**Where conflicts 2 to 6 stand (2026-11-29, #108):**
+
+- 2, Broken Bad: settled. Both Broken Bad builds and Mad Lab left the pack (ROSTER, Removed: drug synthesis has no place
+  on the acts).
+- 3, Advanced Electricity: settled. Its `.pw.toml` now downloads from the CurseForge CDN by URL, so packwiz-installer
+  fetches it like any other mod (sha1 unchanged); `packwiz update` still reads the CurseForge project.
+- 4, data errors: the twelve third-party recipes that failed to parse in the last full boot (11:18, 29 Nov) are removed
+  by `neoforge:false` overrides at their own ids in `datapacks/exile-progression` (createdeco placard, Misc and
+  Things' two, Create Cafe's three, Every Compat's five Dynamic Trees hedges, Create's AE2 fluix milling), so the
+  broken files are never parsed; none of them ever loaded. Our own overrides that failed then (Create's campfire bread, the two backpacks) named Exile items the
+  install lacked at the time. The coin errors in that log (`exile_commons:*_coin` in our loot tables, about 140) were
+  the same: Commons wasn't installed. The loot tables for blocks Design n' Decor (256), Steam 'n' Rails (243),
+  Connected (16), Encased (9), ExtendedAE and Better Motors (1 each) don't register stay as log noise: no such block
+  can be placed or broken, so nothing drops wrong, and 526 override files would hide nothing a player sees.
+- 5, mixin overwrites: recorded above; Iron's lecterns (skipped for Amendments') are a playtest item for #632.
+- Pre-releases: Petrolpark's Library is still 1.5.14 beta (no release at or above 1.5.13 yet); TFMG Community Edition
+  1.3.3a is a release.
+- The clean log check (no broken-recipe or missing-item errors from pack mods) rides the single boot, #632.
+
 ## Fps budget: look pass and performance suite (#323, #324)
 
 The budget (#36): 60 fps with shaders and 90 without, at 12 chunks on a mid-range laptop in a busy Act 6 base. These
