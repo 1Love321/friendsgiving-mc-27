@@ -118,7 +118,7 @@ pantographsandwires,pantographsandwires:iron_rod,Iron Rod,item,1,Merged,,,,merge
 pantographsandwires,pantographsandwires:coal_coke,Coal Coke,item,1,Merged,,,,merge,datapack,"#c:coal_coke (one coke, materials family)",Its own recipe removed
 pantographsandwires,pantographsandwires:coal_coke_block,Coal Coke Block,item,1,Merged,,,,merge,datapack,#c:storage_blocks/coal_coke (materials family),Its own recipe removed
 pantographsandwires,pantographsandwires:crushed_coal_coke,Crushed Coal Coke,item,1,Merged,,,,merge,datapack,#c:dusts/coal_coke (materials family),Its own recipe removed
-pantographsandwires,pantographsandwires:graphite_*,Graphite Ingot and Block,item,1,Compacting coke dust,create:mechanical_press,engineering,5,keep,none,,The only #c:ingots/graphite; request materials to adopt it as carbon's graphite
+pantographsandwires,pantographsandwires:graphite_*,Graphite Ingot and Block,item,1,Compacting coke dust,create:mechanical_press,engineering,5,keep,none,,The only #c:ingots/graphite; request materials to adopt it as carbon's graphite. Its role: the brushes in the alternator and electric motor (#429)
 pantographsandwires,pantographsandwires:pencil,Pencil,item,1,Graphite and a stick,,,,keep,none,,The book-and-pencil writable book recipe is removed (second recipe for a vanilla item)
 pantographsandwires,pantographsandwires:mod_icon,Mod icon,item,5,Technical,,,,hide,,,
 createbigcannons,createbigcannons:*,Create Big Cannons,block,3,Artillery opens at Act 3: mounts and carriages need bronze,exile:engineering_bench,engineering,15,keep,none,,"The pack's artillery (Supplementaries cannon cut for it): ship, fortress and base-defense weapons, never hand gear. Fallback row"

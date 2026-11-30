@@ -91,8 +91,7 @@
             {"from": "exile_core:skills", "via": "gate", "what": "Construction 30"}
           ]},
         "graphite": {"name": "Graphite and the pencil", "pillar": "make", "act": 1,
-          "role": "Compacting coke dust makes graphite, the pack's only #c:ingots/graphite; today it makes only the pencil.",
-          "gap": "#429",
+          "role": "Compacting coke dust makes graphite, the pack's only #c:ingots/graphite: the electrical contact, as the brushes of every alternator and electric motor (and the pencil).",
           "takes": [
             {"from": "create:processing", "via": "gate", "what": "a Create press compacts coke dust"}
           ]}

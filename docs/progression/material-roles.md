@@ -104,7 +104,7 @@ Status key:
 | Silicon | 7 | Logic: processors | machine | ok |
 | Plastic | 7 | Rigid housings and insulation | machine | ok |
 | Rubber | 7 | Seals, belts, tires | machine | ok |
-| Graphite | 7 | Pantograph contacts | machine | C6 |
+| Graphite | 1 | Electrical contacts: the brushes in Crafts & Additions' alternator and electric motor (#429); pantograph contacts | machine | ok (C6 a) |
 | Refined radiance, shadow steel | 7, 8 | Create's light and dark casings | machine | ok (decor pair) |
 | Biosteel | 7 | Merged into steel (late-tech, "one steel") | none | resolved |
 | Platinum | 8 | Catalysts | machine, alchemy | ok (its coin role is gone) |
@@ -137,7 +137,7 @@ material's `#c:` tag or canonical item, from `tools/progression/material_uses.py
 | Steel | Parts under load or pressure: bearings, pistons, pylons, drill heads, shells, pressure vessels | Housings that iron can do | 54, mostly right |
 | Cast iron | Heavy cast bodies: engine blocks, cannon blanks, big pipes, stoves and cookware | Electrical parts | 2, under-used; the cooking pot is iron (C10h) |
 | Copper | Whatever carries power or heat: wire, coils, switches, lamps, heat pipes, fuses | Structure | 58, right; it should take the fuses (C10a) |
-| Graphite | Contacts and electrodes: pantograph strips, brushes, electrolysis | | 1 |
+| Graphite | Contacts and electrodes: pantograph strips, brushes, electrolysis | | 3: the pencil, and the alternator's and electric motor's brushes (#429) |
 | Brass | Precision mechanisms: gears, gauges, instruments, keys, sensors, Create logistics | Electrical ratings | 63, mostly right; it holds fuse_250a and fuse_500a (C10a) |
 | Bronze | Parts that face water and weather: valves, pumps, fermenters, bells, rain shields, ship fittings | Electrical parts, tier gates | 40, often the Act 3 gate (C10b) |
 | Tin | Solder and plating: circuit boards, tin cans | | 1 (bronze only); give it the circuit-board step (C10g) |
