@@ -1373,7 +1373,13 @@ Ian's verdicts of 2026-11-28, each tracked to where it landed or the issue that 
   (camp, a storm night, an inn) rests you but gives no home bonus. The Vigil draught (#718) holds off one missed night.
   Why: fatigue overlapped the home score (bible, base-life needs), so being tired just means losing that bonus.
   Building it is its own issue.
-- [ ] **Hygiene** (soap, sickness, service refusal): no owner yet; issue to file.
+- [x] **Hygiene** (soap, sickness, service refusal), kept lean (#773). Owner: Exile Core's body (`body/SicknessSources`),
+  with the townsfolk's mood hook (`Townsperson.feel`) for refusal. There is no meter, only one state, **grimy**. You
+  become grimy from dirty work: handling rot, dung, compost or a corpse, field-dressing, a sewer or swamp wade. Washing
+  clears it: use the one soap (Supplementaries) on yourself, or stand in soapy water or rain. While grimy, eating raw
+  or hand food adds to the food-poisoning chance Core already rolls, your clothes and skin look dirty (a tint on the
+  skin layer, so the cue stays in the world), and townsfolk serve you at a worse price. They refuse service only
+  when you are grimy and sick. No new item, since soap and lye exist (`quark.csv`). Building it is its own issue.
 - [~] **Research by study and teardown**, one Ledger tech tree: research is #22; teardown's salvage landed (#37 broken
   items, #413 grindstone salvage).
 - [ ] **Portal expeditions as themed maps** on the map device: no owner yet; issue to file (the atlas, #520, is the
