@@ -997,3 +997,32 @@ spawn in it. Format and rules: `docs/bestiary.md` § "Which creatures a world sh
 3. **Studied always shows.** A creature met through a spawn egg or a command keeps its page in a world that could
    not spawn it.
 
+
+## alchemy: wave 2, dozens more brews and three bases (#718, #719)
+
+Ian, 29 Nov 2026: "Can I see the full alchemy map ... I'd also like all the terraria potions to have analogues, and
+more", then "I want A TON of stuff. I want you to have dozens of potions and options." He took all 16 first proposals.
+The roster in `mods/exile-core/tools/alchemy_more.py` goes from 63 brews to 142 (plus sludge).
+
+1. **Terraria is complete; none dropped.** Genderchange becomes the Turnabout tonic (splashed on a penned animal, it
+   flips its sex, so a breeding line never stalls), and Red Potion becomes Ruddle (deep in the curdle field: three
+   random draughts outside tolerance, and three banes). Strange Brew stays sludge.
+2. **Three bases are the new "options",** each its own map: brine (Act 1, the sea: saltblood, chum, tailwind, coral
+   bloom, inkcloud, diver's), milk (Act 1, tonics for animals: turnabout, broody, fattening, placid, molting,
+   bellwether, hive) and gravewater (Act 5, thrown curses on 1.21's own effects: mire, gloom, ooze, web, swarm, gust,
+   levity, binding, plus lich's and soulsight draughts). Gravewater curdles on restorative excess, so its patches sit
+   north. Bases are data (a map file and a fill tag), so no engine change; finishes stay the ten in `AlchemyFinish`.
+3. **Every far region has brews.** Pyrrhium had none: Kindle, Ashen and Starfire. Prismium gains Clearsight and
+   Mirage, Tensium Recoil and Stride, Nullium Anchor, Fulgurium Rainmaker and Stormproof, Resonium Attune and Overflow.
+4. **The rules held.** No draught heals or raises damage (Bark, Ward, Quickhand and Lunge are flask properties). One
+   sense system: rockhounding joins Prospector's vein sense instead of a new draught. Silver oil carries silver's own
+   verb (undead bane). No new species: five new ingredients are existing drops (nautilus shell, ink sac, phantom
+   membrane, silver dust, spider silk).
+5. **Learned maps don't move.** The 63 wave-1 nodes keep their exact positions; each new node takes the free spot
+   nearest where its two key ingredients lead (`place_new`). The water disc filled at nine new Act 1 draughts, so
+   Lodestar and Mothlight sit at Act 2 on tincture, and Hive went to the milk base.
+6. **Works now vs. waits.** 27 run as soon as the data loads (vanilla effects, 1.21 attributes such as step height,
+   gravity and scale, and five instants in `AlchemyInstants`: purge, quench, rainmaker, grow-up, placid). 42 are
+   recorded for their systems and 10 instants still cue a refusal (#718). Icons and the three washes are #719.
+7. **The generator is the source again.** Two later commits had hand-edited the tables (fallen star, flask combat
+   verbs, the gilded finish). `gen_alchemy.py` now carries those, and a regen reproduces main before wave 2 adds to it.
