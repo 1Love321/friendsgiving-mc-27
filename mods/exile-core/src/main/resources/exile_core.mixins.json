@@ -20,6 +20,7 @@
     "CraftingMenuStationMixin",
     "MerchantPurseMixin",
     "MerchantCounterMixin",
+    "ItemCostRefusedMixin",
     "AmmoPickupMixin",
     "guns.IronsArmsBulletSlotMixin",
     "guns.NtglBulletSlotMixin",
