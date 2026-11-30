@@ -37,11 +37,11 @@
     },
     {
       "id": "skills",
-      "tab": "Skills and perks",
+      "tab": "Growing",
       "tab_id": "1d89f1a4-aa2a",
       "file": "skills-and-perks.md",
-      "title": "Skills and perks",
-      "subtitle": "What trains each skill, what its levels open, and the trees a character grows"
+      "title": "How you grow",
+      "subtitle": "Practice, the skills it shows you, and the hand each level deals"
     },
     {
       "id": "living",
