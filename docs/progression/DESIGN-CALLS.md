@@ -712,7 +712,9 @@ Ruled by Ian, 2026-11-29 (question cards): calls 1, 3 and 9 below.
    applied; tuned in the #569 tour.
 8. **Bygone Nether is Eternal Nether.** Bygone Nether has no 1.21.1 build, and Eternal Nether is its maintained
    continuation. Bygone's fortress (Bygone Fortress Plus) against YUNG's Better Nether Fortresses: Ian answered
-   "intersect", which is waiting on what he means. Until then YUNG's fortress stands alone.
+   "intersect", then picked "Bygone mobs in YUNG's": Bygone Fortress Plus has no 1.21.1 build, so YUNG's keeps the
+   fortress layout and Eternal Nether's Wither Skeleton Knights (weight 4) and Wex (3) join its monster pool, with
+   wither skeletons thinned from 8 to 5 (`data/betterfortresses/worldgen/structure/fortress.json`).
 9. **The fence hop is earned through Agility (Ian).** Jump Over Fences stays, and an Exile Core hook (#670) gates the
    hop by Agility level (default 10). Until it lands the hop is free. Weapon Master and Explosive Enhancement are kept
    as shipped. Weapon Master's banner and back slots are checked at the boot (#647).
