@@ -932,3 +932,42 @@ pack's potions are Exile Core's brews (flasks, draughts and coatings, `BrewItem`
 6. **No Chipped or per-wood variants.** Every rack is a single block in oak planks and stripped oak, and crates are the
    per-wood storage. If per-wood racks are wanted, they come for all the racks at once.
 7. **Act 0**, from planks and sticks at the stump, as the weapon rack is: the clay cauldron makes draughts at Act 0.
+
+## letsdo: the Let's Do set (#579-#584)
+
+The 19 first-party satisfyu mods, added 2026-11-29 at Ian's request. Settled by
+`tools/progression/generators/letsdo/gen_letsdo.py` (calls as data in `rules.py`); notes in `families/letsdo.md`.
+Boot check deferred to #632.
+
+Ian's calls (question cards, 2026-11-29; the wok and cheese as recorded in food items 3 and 4, 9f5b50f5):
+
+1. **Kaleidoscope's wok is the one wok.** Wok & Bowl's wok and bamboo steamer are cut. Its 9 stir-fries become
+   Kaleidoscope wok recipes, and its 6 dumplings, buns and rice dishes become Kaleidoscope steamer recipes, so its
+   dishes stay.
+2. **Brewery's beers and whiskeys are keg recipes.** All 16 ferment in Brewin' and Chewin's keg, each as an Exile
+   Core fluid poured into the mug or a bottle. The three brewing stations (stat tiers, rule 2), brew events, the
+   breathalyzer and the Beer Elemental are cut.
+3. **Expanded Delight's casks are the one cheese.** Meadow's cheese form and rennet are cut. Its cheese wheels and
+   slices merge into the cask's: goat cheese into goat cheese, and every other milk (cow, buffalo, sheep, grain,
+   amethyst, warped) into plain cheese. Its cheese sandwich merges into Expanded Delight's. Its cheese dishes and
+   cheese rack stay.
+4. **Palms are Beachparty's.** Crabber's Delight's palm set merges into Beachparty's, and its palm trees are off.
+
+Defaults (rule 10; say if any should change):
+
+5. **One cooking pot and one board.** The pots, saucepans and roaster of Farm & Charm and Meadow are cut for Farmer's
+   Delight's, and their recipes now cook in it. Plated assemblies are shapeless crafts.
+6. **Farm & Charm keeps its new crops, husbandry, stove (baking), crafting bowl (mixing), mincer and silo (drying).**
+   Its tomato, onion, rice, meat cuts, flour, dough, soil and compost merge into Farmer's Delight's and Create's.
+   Its trough, plow, seeder, cart and fertilizer are cut for the mods that already do those jobs. The sprinkler is
+   Act 3 (#475).
+7. **HerbalBrews keeps steeping**: kettles and teas. Its coffee is Create Cafe's, and its cauldron and flasks are
+   cut for the alchemy bench. Its stove is a hook: hide it once the kettle reads Farmer's Delight heat.
+8. **WilderNature keeps only animals no other mod has.** The nine duplicates spawn at weight 0. Its bounty board,
+   trophies, loot bags and banners are cut for Exile Commons' bounties and the Ledger (rules 4 and 8), and the
+   blunderbuss is cut (rule 6).
+9. **Gear goes, as rule 6 says.** Lucky Lures' rods, nets and dynamite, Camping's backpacks, multitool and grill,
+   and Beachparty's floaties are cut. Sleeping bags and tents stay as loom crafts.
+10. **Lili's Pottery keeps its wheel and kiln for glazed decor.** Whether its kiln should yield to Exile Core's kiln
+    is open in #583. Smoker keeps its one block.
+11. **The wandering gardener is cut.** It has no config, so a spawn hook removes it.
