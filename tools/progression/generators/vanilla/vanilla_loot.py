@@ -172,12 +172,30 @@ def sub_for(item, act):
     return "DROP"
 
 
+PARTS = {part for _, part in CAST}
+CAST_RE = re.compile(r"tconstruct:(\w+?)(_sand|_red_sand)?_cast$")
+
+
 def cast_for(item, act):
+    """The gear piece's Tinkers cast at the ledger's acts (gear.csv): sand casts Act 1, gold casts Act 2. Act 0 has no
+    smeltery, so its chests get none."""
+    if act < 1:
+        return None
     name = item.split(":")[1]
     for suf, part in CAST:
         if name.endswith(suf) or name == suf:
-            return f"tconstruct:{part}{'_cast' if act >= 1 else '_sand_cast'}"
+            return f"tconstruct:{part}{'_cast' if act >= 2 else '_sand_cast'}"
     return None
+
+
+def recast(name, act):
+    """A cast already in a table, held to the same acts: a gold cast below Act 2 becomes sand, none at Act 0."""
+    m = CAST_RE.match(name)
+    if not m or m.group(1) not in PARTS:
+        return name
+    if act < 1:
+        return None
+    return f"tconstruct:{m.group(1)}_sand_cast" if act < 2 and not m.group(2) else name
 
 
 def clean_funcs(fs):
@@ -212,6 +230,8 @@ def fix_entry(e, act):
     if t != "minecraft:item":
         return e
     name, fs = e["name"], e.get("functions", [])
+    if recast(name, act) != name:
+        return dict(e, name=recast(name, act)) if recast(name, act) else None
     if name == "minecraft:flint_and_steel":
         STATS["removed_gear"] += 1
         e = {k: v for k, v in e.items() if k != "functions"}
@@ -333,6 +353,23 @@ def mod_overrides():
     write("blocks/jungle_leaves", {"_comment": "Vanilla family (docs/progression/families/vanilla.md): NeoForge's jungle leaves (shears_dig ability, so Tinkers shears work) plus Oritech's banana pool. Oritech's own override tested for minecraft:shears, which gear cuts.", **t})
 
 
+REQUESTED = os.path.join(os.path.dirname(os.path.abspath(__file__)), "../bosses/structures/request_minecraft_loot")
+
+
+def requested():
+    """Dungeons and Taverns' own minecraft: tables (mansion rooms, fortress, jungle and swamp houses, archaeology), which
+    the bosses family rewrote at each structure's act (#618): held to the same rules again and written with ours."""
+    n = 0
+    for dirpath, _, files in os.walk(REQUESTED):
+        for f in sorted(files):
+            src = os.path.join(dirpath, f)
+            t = json.load(open(src))
+            act = int(re.search(r"Act (\d+)", t["_comment"]).group(1))
+            write(os.path.relpath(src, REQUESTED)[:-5], fix_table(t, act))
+            n += 1
+    return n
+
+
 def main():
     n = 0
     for key, table in V.items():
@@ -359,7 +396,7 @@ def main():
             f.write("\n")
         n += 1
     mod_overrides()
-    print(n, "tables", STATS)
+    print(n, "tables,", requested(), "requested", STATS)
 
 
 if __name__ == "__main__":

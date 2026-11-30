@@ -272,6 +272,75 @@ def withy(seed=82):
     return c, None
 
 
+# ---------------------------------------------------------------- ores
+
+
+CASSITERITE = [  # stubby tin-stone crystals in stone: 'c' crystal, 'h' resinous glint, 'd' deep face, 'k' twin seam
+    "................",
+    "..hc............",
+    ".hccd.......hc..",
+    ".cckd......hccd.",
+    "..cdd......cckd.",
+    "...d........cd..",
+    "................",
+    "......hc........",
+    ".....hccd.......",
+    ".....cckdd......",
+    "......cdd.......",
+    "................",
+    "..........hcc...",
+    ".hc......hcckd..",
+    ".cd.......cdd...",
+    "................",
+]
+
+
+def stone_face(seed: int) -> Canvas:
+    """Plain stone as vanilla draws it: clumps of three middle shades, a few lit and dark specks, no joints."""
+    c = Canvas("stone", 3)
+    c.set(ALL, clumps(seed, [2, 3, 4], [3, 7, 1], grain=1))
+    for x, y in ((4, 6), (13, 10), (8, 1), (1, 12)):
+        c.idx[y, x] = 4
+    for x, y in ((6, 13), (11, 4), (2, 3)):
+        c.idx[y, x] = 1
+    return c
+
+
+def cassiterite_ore(seed=113):
+    """Tin stone (cassiterite, SnO2) in stone: stubby brown-black crystals with a resinous amber glint on their
+    top-left, a darker twin seam, and a shadow cast on the stone below and to the right."""
+    c = stone_face(seed)
+    m = stamp(CASSITERITE)
+    xl = m["c"] | m["h"] | m["d"] | m["k"]
+    c.shift((np.roll(xl, 1, 0) | np.roll(xl, 1, 1)) & ~xl, -1, 1)
+    c.set(m["c"], clumps(seed + 3, [2, 3], [2, 3]), "cassiterite")
+    c.set(m["d"], 1, "cassiterite")
+    c.set(m["k"], 0, "cassiterite")
+    c.set(m["h"], 5, "cassiterite")
+    return c, None
+
+
+def rushlight(seed=131):
+    """A rushlight on vanilla's torch layout (template_torch reads x 7-8, y 6-15): a peeled rush stem coated in
+    tallow, lit on its left and shaded on its right, two drips of tallow run down it, and a small flame on top."""
+    c = Canvas("tallow", 3)
+    c.clear(ALL)
+    stem = np.zeros((N, N), bool)
+    stem[8:16, 7:9] = True
+    c.alpha[stem] = 255
+    c.set(stem, 3)
+    c.idx[8:16, 7] = [4, 4, 3, 4, 4, 3, 4, 3]
+    c.idx[8:16, 8] = [2, 2, 1, 2, 2, 1, 1, 0]
+    c.idx[9, 8] = 4  # drips
+    c.idx[12, 7] = 5
+    flame = np.zeros((N, N), bool)
+    flame[6:8, 7:9] = True
+    c.alpha[flame] = 255
+    c.set(flame, 3, "ember")
+    c.idx[6, 7], c.idx[6, 8], c.idx[7, 7], c.idx[7, 8] = 4, 2, 6, 4
+    return c, None
+
+
 DESIGNS = {f.__name__: f for f in (
     chalk, flinty_chalk, polished_chalk, chalk_bricks, rush, coppice_stool_side, coppice_stool_top,
-    coppice_shoots_1, coppice_shoots_2, coppice_shoots_3, wattle, withy)}
+    coppice_shoots_1, coppice_shoots_2, coppice_shoots_3, wattle, withy, cassiterite_ore, rushlight)}

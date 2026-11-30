@@ -1,0 +1,148 @@
+{
+ "_comment": "Twilight Forest fauna: kind, habitat (its biome spawners), lore and behaviour (#362); acts from docs/progression/ledger/twilight.csv. bestiary.py writes the pages. Its monsters and bosses are still to add.",
+ "_loot": [
+  "twilightforest:bighorn_sheep",
+  "twilightforest:boar",
+  "twilightforest:deer",
+  "twilightforest:dwarf_rabbit",
+  "twilightforest:penguin",
+  "twilightforest:raven",
+  "twilightforest:squirrel",
+  "twilightforest:tiny_bird"
+ ],
+ "twilightforest:bighorn_sheep": {
+  "kind": "creature",
+  "habitat": [
+   "twilightforest:clearing",
+   "twilightforest:dense_forest",
+   "twilightforest:dense_mushroom_forest",
+   "twilightforest:enchanted_forest",
+   "twilightforest:firefly_forest",
+   "twilightforest:forest",
+   "twilightforest:highlands",
+   "twilightforest:lake",
+   "twilightforest:mushroom_forest",
+   "twilightforest:oak_savannah",
+   "twilightforest:stream"
+  ],
+  "lore": "The Twilight Forest's sheep: horned, shaggy and hardier than ours.",
+  "behaviour": "Grazes the clearings in flocks; shears for wool."
+ },
+ "twilightforest:boar": {
+  "kind": "creature",
+  "habitat": [
+   "twilightforest:clearing",
+   "twilightforest:dense_forest",
+   "twilightforest:dense_mushroom_forest",
+   "twilightforest:enchanted_forest",
+   "twilightforest:firefly_forest",
+   "twilightforest:forest",
+   "twilightforest:highlands",
+   "twilightforest:lake",
+   "twilightforest:mushroom_forest",
+   "twilightforest:oak_savannah",
+   "twilightforest:stream"
+  ],
+  "lore": "A pig that went back to the woods and did not miss the farm.",
+  "behaviour": "Roots in the undergrowth and wanders off when approached."
+ },
+ "twilightforest:deer": {
+  "kind": "creature",
+  "habitat": [
+   "twilightforest:clearing",
+   "twilightforest:dense_forest",
+   "twilightforest:dense_mushroom_forest",
+   "twilightforest:enchanted_forest",
+   "twilightforest:firefly_forest",
+   "twilightforest:forest",
+   "twilightforest:highlands",
+   "twilightforest:lake",
+   "twilightforest:mushroom_forest",
+   "twilightforest:oak_savannah",
+   "twilightforest:stream"
+  ],
+  "lore": "Light-footed, and always half a step from bolting.",
+  "behaviour": "Flees at the first sound; venison and hide for a hunter who is quicker."
+ },
+ "twilightforest:dwarf_rabbit": {
+  "kind": "creature",
+  "habitat": [
+   "twilightforest:clearing",
+   "twilightforest:dense_forest",
+   "twilightforest:dense_mushroom_forest",
+   "twilightforest:enchanted_forest",
+   "twilightforest:firefly_forest",
+   "twilightforest:forest",
+   "twilightforest:highlands",
+   "twilightforest:lake",
+   "twilightforest:mushroom_forest",
+   "twilightforest:oak_savannah",
+   "twilightforest:stream"
+  ],
+  "lore": "A rabbit small enough to sit in a cupped hand.",
+  "behaviour": "Hops between roots and bolts from footsteps."
+ },
+ "twilightforest:squirrel": {
+  "kind": "creature",
+  "habitat": [
+   "twilightforest:clearing",
+   "twilightforest:dense_forest",
+   "twilightforest:dense_mushroom_forest",
+   "twilightforest:enchanted_forest",
+   "twilightforest:firefly_forest",
+   "twilightforest:forest",
+   "twilightforest:highlands",
+   "twilightforest:lake",
+   "twilightforest:mushroom_forest",
+   "twilightforest:oak_savannah",
+   "twilightforest:stream"
+  ],
+  "lore": "It knows which tree every acorn went into.",
+  "behaviour": "Darts about the forest floor and scatters when you come near."
+ },
+ "twilightforest:tiny_bird": {
+  "kind": "creature",
+  "habitat": [
+   "twilightforest:clearing",
+   "twilightforest:dense_forest",
+   "twilightforest:dense_mushroom_forest",
+   "twilightforest:enchanted_forest",
+   "twilightforest:firefly_forest",
+   "twilightforest:forest",
+   "twilightforest:highlands",
+   "twilightforest:lake",
+   "twilightforest:mushroom_forest",
+   "twilightforest:oak_savannah",
+   "twilightforest:stream"
+  ],
+  "lore": "Songbirds of the twilight canopy, brighter than the light they live in.",
+  "behaviour": "Flits from branch to ground and away at the first step."
+ },
+ "twilightforest:raven": {
+  "kind": "creature",
+  "habitat": [
+   "twilightforest:clearing",
+   "twilightforest:dense_forest",
+   "twilightforest:dense_mushroom_forest",
+   "twilightforest:enchanted_forest",
+   "twilightforest:firefly_forest",
+   "twilightforest:forest",
+   "twilightforest:highlands",
+   "twilightforest:lake",
+   "twilightforest:mushroom_forest",
+   "twilightforest:oak_savannah",
+   "twilightforest:stream",
+   "twilightforest:final_plateau"
+  ],
+  "lore": "It watches the Forest's travellers, and it remembers them.",
+  "behaviour": "Hops about open ground and takes wing when approached; drops its feathers."
+ },
+ "twilightforest:penguin": {
+  "kind": "creature",
+  "habitat": [
+   "twilightforest:glacier"
+  ],
+  "lore": "It has never seen the sun and does not miss it.",
+  "behaviour": "Waddles the glacier in small flocks and keeps its distance."
+ }
+}

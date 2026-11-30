@@ -94,7 +94,10 @@ public record LedgerView(Self character, List<Card> offer, List<SkillPage> skill
 
     /** One room of the home, as the Home spread draws it. plan: floor columns packed x << 16 | z from the house corner. */
     public record HomeRoom(String type, String source, double score, int tier, List<String> problems, boolean bed,
-                           int[] plan) {}
+                           int[] plan, String climate) {
+        /** The room's climate bands (#436), {@code warmth,wetness,storage} ids, or none when it was not read. */
+        public String[] bands() { return climate.isEmpty() ? new String[0] : climate.split(","); }
+    }
 
     /**
      * The player's home. present is false before a bed is claimed; found is false when the claimed bed's room
@@ -396,6 +399,14 @@ public record LedgerView(Self character, List<Card> offer, List<SkillPage> skill
             rt.putString("problems", String.join(",", r.problems()));
             rt.putBoolean("bed", r.bed());
             rt.putIntArray("plan", r.plan());
+            if (player.level().dimension().location().toString().equals(house.dimension)) {
+                // the room's bands now, and how food keeps there over a day (crocks read the day's average)
+                var now = com.cybersicilian.exile_core.world.RoomClimates.nearby(player.level(), r.start(), false);
+                var day = com.cybersicilian.exile_core.world.RoomClimates.nearby(player.level(), r.start(), false,
+                        com.cybersicilian.exile.rules.RoomClimate.AVERAGE_SUN);
+                rt.putString("climate", now.warmth().id() + "," + now.wetness().id() + ","
+                        + day.storage().name().toLowerCase(Locale.ROOT));
+            }
             rooms.add(rt);
         }
         h.put("rooms", rooms);
@@ -493,7 +504,8 @@ public record LedgerView(Self character, List<Card> offer, List<SkillPage> skill
             CompoundTag r = rl.getCompound(i);
             String p = r.getString("problems");
             rooms.add(new HomeRoom(r.getString("type"), r.getString("source"), r.getDouble("score"), r.getInt("tier"),
-                    p.isEmpty() ? List.of() : List.of(p.split(",")), r.getBoolean("bed"), r.getIntArray("plan")));
+                    p.isEmpty() ? List.of() : List.of(p.split(",")), r.getBoolean("bed"), r.getIntArray("plan"),
+                    r.getString("climate")));
         }
         return new Home(true, h.getBoolean("found"), h.getInt("w"), h.getInt("d"), h.contains("bed") ? h.getInt("bed") : -1,
                 h.getIntArray("front"), rooms, h.getDouble("score"), h.getDouble("mult"));

@@ -108,10 +108,12 @@ public final class ExileCore {
         game.register(new com.cybersicilian.exile_core.gear.GearEvents());
         game.register(new VanillaXpRemoval());
         game.register(new WorkEvents());
+        game.register(new com.cybersicilian.exile_core.event.HarvestEvents());
         game.register(new CombatEvents());
         game.register(new SkillEffects());
         game.register(new com.cybersicilian.exile_core.skills.SkillPassives());
         com.cybersicilian.exile_core.world.DimensionLocks.init(game);
+        com.cybersicilian.exile_core.skills.PerkUses.init();
         game.addListener((AddReloadListenerEvent e) -> {
             e.addListener(SkillXpTable.INSTANCE);
             e.addListener(FoodTable.INSTANCE);

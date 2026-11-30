@@ -58,11 +58,13 @@ guaranteed home for them was the Outlands' amethyst canyon.
 **Built** (2026-11-29, Exile Wilderness, not Frontier: they are plain nature biomes, beside the redwood grove).
 `tools/gen_wake.py` writes their data; `WakeBlocks`, `RushBlock` and `CoppiceStoolBlock` are the code; textures are
 `tools/textures/designs_wild.py`. TerraBlender gives them the swamp, sunflower plains and dark forest slots in
-Wilderness's region, and the Wake ring lists and guarantees all three. Lens tour: `-PlensTour=wake`. As built: rush
+Wilderness's region; the Wake ring lists all three and guarantees the Hazel Coppice (#638). Lens tour: `-PlensTour=wake`. As built: rush
 drops 1 to 2 rush (two twist into cordage, four lay as Quark thatch); chalk, polished chalk and chalk bricks each
 have stairs, a slab and a wall, cut at the masonry table; flinty chalk drops 1 to 2 flint; a coppice stool cuts 2 to 3
-withies at full growth (four weave a basket; with sticks, wattle fences and gates). The rushlight waits on a tallow
-source, and the chalk family's Chipped group on #297.
+withies at full growth (four weave a basket; with sticks, wattle fences and gates). Two rush and a fat (`naturalist:fat`,
+from pigs, boars and polar bears: the pack's one tallow) make four rushlights (#471): a dim light (10) that burns out a
+quarter of a day after it is set, with a hiss and a curl of smoke, and drops nothing. The chalk family's Chipped group
+waits on #297.
 
 **Sedgemere.** Low, flat ground along the rivers: shallow pools, waist-high sedge and rush beds, clay banks, old oaks
 leaning over the water. Palette: wet sage, straw gold, grey clay. Rush (new) is cut for cordage and thatch; dipped in

@@ -69,6 +69,7 @@ The id is the file path: `exile_frontier:wayfinder`.
 | `likes`, `dislikes` | no | Neighbour kinds and `#biome` tags, as above. |
 | `dialogue` | no | Lang keys per situation: `greet`, `refuse`, `bound`. A random line is picked. |
 | `bound` | no | See below. |
+| `needs` | no | How much each need counts toward their mood, as a multiplier on everyone's weights: `{"safety": 2, "food": 0.5}`. Keys `food`, `home`, `work`, `safety`, `community`, each 0 to 10, default 1. The weights are normalised, so mood stays 0 to 100; a weighted need drags mood (and so staying or leaving) more. |
 
 ## Talking (Terraria's talk box)
 

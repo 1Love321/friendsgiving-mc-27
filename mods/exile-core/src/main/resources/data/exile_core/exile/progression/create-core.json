@@ -8666,11 +8666,8 @@
     },
     {
       "id": "create_power_loader:brass_chunk_loader",
-      "act": 4,
-      "change": "hook",
-      "skill": "engineering",
-      "level": 22,
-      "station": "exile:engineering_bench"
+      "act": -1,
+      "change": "cut"
     },
     {
       "id": "create_power_loader:empty_andesite_chunk_loader",
@@ -8679,11 +8676,8 @@
     },
     {
       "id": "create_power_loader:empty_brass_chunk_loader",
-      "act": 4,
-      "change": "hook",
-      "skill": "engineering",
-      "level": 22,
-      "station": "exile:engineering_bench"
+      "act": -1,
+      "change": "cut"
     },
     {
       "id": "create_things_and_misc:acacia_sail",
@@ -15482,6 +15476,11 @@
     },
     {
       "id": "numismatics:cog",
+      "act": 0,
+      "change": "hide"
+    },
+    {
+      "id": "numismatics:creative_vendor",
       "act": 0,
       "change": "hide"
     },

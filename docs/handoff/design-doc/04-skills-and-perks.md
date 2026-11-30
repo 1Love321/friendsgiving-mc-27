@@ -203,7 +203,7 @@ Each row is a branch of the skill's constellation, read left to right. The colum
 | --- | --- | --- | --- | --- | --- |
 | Grower | Companion Planting: neighbouring crop pairs keep pests off each other | Cover Crops: sow clover or beans that put nitrogen back as they grow | Cold Frames: glass frames let one row grow out of season | Hot Compost: a compost heap that heats a greenhouse | Terracing: cut hillside terraces that hold water and grow paddy crops anywhere |
 | Breeder | Backcross: return a hybrid to a parent line in one generation | Hand Pollination: choose which flowers pollinate each other | Mutation Sense: the Ledger shows one more mutation condition | Swarm Calling: split a hive into a new colony when you choose | Geneweaver: lock one gene so crosses can never lose it |
-| Herder | Gentle Touch: lead animals without a lead | Milking Parlour: dairy animals line up for a Create milking machine | Rotational Grazing: animals graze a field and fertilise it as they go | Training: teach a dog to herd or guard, and a horse to come when whistled | Drover: drive a herd cross-country to market or another town |
+| Herder | Gentle Touch: lead animals without a lead | Milking Parlour: dairy animals line up for a Create milking machine | Rotational Grazing: animals graze a field and fertilise it as they go | Training: teach a dog to herd or guard, and a horse to come when whistled (Horseman's whistle, held behind this perk) | Drover: drive a herd cross-country to market or another town |
 
 ### Fishing
 
@@ -282,7 +282,7 @@ Each row is a branch of the skill's constellation, read left to right. The colum
 | Branch | 15 | 30 | 50 | 70 | 90 capstone |
 | --- | --- | --- | --- | --- | --- |
 | Weaver | Patterns: patterned cloth that counts as a new decor style | Upholstery: restyle furniture without rebuilding it | Tapestry: decor counts as one more variety category | Dye Vats: dye blocks and cloth in place, in the world | Resonant Weave: cloth woven with Resonium thread holds a rune or a coating |
-| Leatherworker | Tanning Pits: tan hides with bark tannin into leather grades | Tooling: stamp leather with patterns that count as decor | Quivers: a quiver that sorts arrows by type, so you switch without a menu | Saddler: saddles, packs and harness for mounts and pack animals | Hidebound: leather tooled from a studied beast's hide carries one of that beast's traits |
+| Leatherworker | Tanning Pits: tan hides with bark tannin into leather grades | Tooling: stamp leather with patterns that count as decor | Quivers: a quiver that sorts arrows by type, so you switch without a menu | Saddler: the better saddles, pack harness and draught harness for mounts and pack animals (anyone crafts a plain saddle) | Hidebound: leather tooled from a studied beast's hide carries one of that beast's traits |
 | Outfitter | Bedroll: sleep in the field and wake where you lay | Tents: a pitched tent counts as a small room for the home multiplier | Pouches: belt pouches that hold flasks or ammo outside the bag | Glider: a cloth glider that rides updrafts | Expedition Kit: one bundle that unfolds into tent, bedroll and campfire |
 
 ### Agility
@@ -339,7 +339,7 @@ Both traits are recorded on your character, like Skyrim's standing stones. You c
 | Sellsword | Blades, Defense | A better first sword head | Notorious: townsfolk start one step cooler |
 | Fisher | Fishing, Polearms | Reads the weather a day ahead | Landsick: 10% less stamina underground |
 | Woodsman | Logging, Archery | Chooses where trees fall from level 1 | Heavy-footed: mobs and sculk hear you from farther |
-| Hedge mage | Channeling, Arcana | Starts with a spark wand | Thin-blooded: Resonance sickness sets in sooner |
+| Hedge mage | Channeling, Arcana | Starts with three lightning scrolls (the Spark wand once it exists) | Thin-blooded: Resonance sickness sets in sooner |
 | Drifter | Tailoring, Agility | Starts with a bedroll and a patched pack | Rootless: a home's multiplier builds up slower |
 
 ## Redundancy check

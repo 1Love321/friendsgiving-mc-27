@@ -245,3 +245,17 @@ Stats & Power's **harvest bushes** as the real gaps.
 Dynamic Trees fruit, sweet berries and glow berries are vanilla-style "use" harvests and are unaffected.
 
 This was a class scan; nobody has right-clicked anything in game yet.
+
+Covered since (#101): Exile Core's `event/HarvestEvents` harvests rice from its lower half
+(`#exile_core:harvest/lower_half`) and pays Farming XP for plants that pick themselves on use
+(`#exile_core:harvest/on_use`: sweet berries, Stats & Power blueberries, FD tomatoes, cave vines). The pack test
+`RightClickHarvestGameTest` fails on any other aged plant not exempted in `data/exile_core/exile/right_click_harvest.json`
+(colonies, budding bushes, stems, saplings and Garnished's sepia fungus colony are exempt with reasons).
+
+## Client checks for the playtest (after #632)
+
+- Nearby storage (#219): with chests (items) and a stockpile (blocks) within 4 blocks, the inventory's nearby sheet
+  lists them, Take pulls a stack (shift: one), a search lights the holding containers and cells for 8 s, and Stack to
+  nearby fills the storage that already holds an item. A tamed donkey with chests within 4 blocks shows its packs the
+  same way and the stump crafts from them. A Storage Drawers controller within 4 blocks makes the sheet's title read
+  8 blocks and reaches the drawers and chests that far.

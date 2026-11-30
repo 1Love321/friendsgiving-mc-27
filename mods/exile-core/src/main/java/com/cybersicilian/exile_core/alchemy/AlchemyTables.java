@@ -104,6 +104,7 @@ public final class AlchemyTables {
 
     /** Every salt, and every finish with the items that add it (for the recipe viewer). */
     public static Collection<Salt> salts() { return List.copyOf(SALTS.values()); }
+    public static Collection<Ingredient> ingredients() { return List.copyOf(INGREDIENTS.values()); }
     public static Map<AlchemyFinish, List<String>> finishes() { return Map.copyOf(FINISHES); }
 
     /** The ingredient this stack counts as, or null. */

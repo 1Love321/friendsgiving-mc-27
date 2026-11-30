@@ -38,10 +38,6 @@
       "required": false
     },
     {
-      "id": "#c:storage_blocks/hellforged",
-      "required": false
-    },
-    {
       "id": "#c:storage_blocks/industrial_iron",
       "required": false
     },

@@ -4,6 +4,7 @@ import com.cybersicilian.exile.rules.Skill;
 import com.cybersicilian.exile.rules.combat.WieldRules;
 import com.cybersicilian.exile.rules.combat.WieldRules.Wield;
 import com.cybersicilian.exile_core.ExileCore;
+import com.cybersicilian.exile_core.cue.Cue;
 import com.cybersicilian.exile_core.data.ExileXp;
 import com.cybersicilian.exile_core.event.CombatEvents;
 import java.util.Collections;
@@ -13,9 +14,10 @@ import java.util.Set;
 import java.util.UUID;
 import java.util.WeakHashMap;
 import net.minecraft.core.registries.Registries;
-import net.minecraft.network.chat.Component;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.server.level.ServerPlayer;
+import net.minecraft.sounds.SoundEvents;
+import net.minecraft.sounds.SoundSource;
 import net.minecraft.tags.TagKey;
 import net.minecraft.world.entity.ai.attributes.AttributeInstance;
 import net.minecraft.world.entity.ai.attributes.AttributeModifier;
@@ -90,10 +92,10 @@ public final class Wielding {
     }
 
     private static void tell(ServerPlayer player, ItemStack held, Wield w) {
-        Skill skill = classOf(held);
-        int have = ExileXp.of(player).level(skill);
-        player.displayClientMessage(Component.translatable(w.effectsOff() ? "exile_core.wield.too_heavy" : "exile_core.wield.strained",
-                held.getHoverName(), Component.translatable("exile_core.skill." + skill.id()), have + w.gap(), have), true);
+        // Felt, not read: too heavy to use at all knocks; merely strained is a dull clank. The tooltip and Ledger
+        // say the level it needs.
+        if (w.effectsOff()) Cue.no(player);
+        else player.playNotifySound(SoundEvents.ARMOR_EQUIP_IRON.value(), SoundSource.PLAYERS, 0.6f, 0.6f);
     }
 
     @SubscribeEvent

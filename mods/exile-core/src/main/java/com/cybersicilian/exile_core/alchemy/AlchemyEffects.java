@@ -16,10 +16,11 @@ import net.minecraft.core.Holder;
 import net.minecraft.core.particles.DustParticleOptions;
 import net.minecraft.core.particles.ParticleTypes;
 import net.minecraft.core.registries.BuiltInRegistries;
-import net.minecraft.network.chat.Component;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
+import net.minecraft.sounds.SoundEvents;
+import net.minecraft.sounds.SoundSource;
 import net.minecraft.util.Mth;
 import net.minecraft.world.effect.MobEffect;
 import net.minecraft.world.effect.MobEffectInstance;
@@ -63,7 +64,7 @@ public final class AlchemyEffects {
         for (Player p : drinker.level().getEntitiesOfClass(Player.class, drinker.getBoundingBox().inflate(r),
                 p -> p != drinker && p.isAlive() && !p.isSpectator() && p.distanceToSqr(drinker) <= r * r)) {
             apply(p, brew, true);
-            p.displayClientMessage(Component.translatable("exile_core.alchemy.shared", drinker.getDisplayName()), true);
+            p.playNotifySound(SoundEvents.AMETHYST_BLOCK_CHIME, SoundSource.PLAYERS, 0.5f, 1.6f);   // shared: the gilt dust shows whose
         }
         if (drinker.level() instanceof ServerLevel level) {
             level.sendParticles(new DustParticleOptions(GILT_DUST, 1.0f), drinker.getX(), drinker.getY() + 1, drinker.getZ(),

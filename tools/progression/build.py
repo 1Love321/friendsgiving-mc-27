@@ -47,17 +47,20 @@ def families_from_readme():
 
 
 def load_index(path):
-    """ns -> set of item/block ids; also tag -> values; and entity ids."""
-    ids, tags, ents = defaultdict(set), defaultdict(set), set()
+    """ns -> set of item/block ids; also tag -> values; entity ids; and fluid ids (from their names)."""
+    ids, tags, ents, fluids, mods = defaultdict(set), defaultdict(set), set(), set(), set()
     if not path or not os.path.isdir(path):
         return None
     def walk(d):
+        mods.update(m.get("id") for m in d.get("mods", []) if isinstance(m, dict) and m.get("id"))
         for i in d.get("items", []) + d.get("blocks", []):
             ids[i.split(":")[0]].add(i)
         for k in d.get("lang", {}):
             p = k.split(".")
             if p[0] == "entity" and len(p) == 3:
                 ents.add(p[1] + ":" + p[2])
+            if p[0] == "fluid" and len(p) == 3:
+                fluids.add(p[1] + ":" + p[2])
             if p[0] in ("item", "block") and len(p) == 3:
                 ids[p[1]].add(p[1] + ":" + p[2])
         for t, v in d.get("tags", {}).items():
@@ -90,8 +93,12 @@ def load_index(path):
             walk(json.load(open(f, encoding="utf-8")))
         except Exception:
             pass
-    # vanilla items: from recipe results and loot entries of the vanilla jar
-    return {"ids": ids, "tags": tags, "entities": ents}
+    return {"ids": ids, "tags": tags, "entities": ents, "fluids": fluids, "mods": mods}
+
+
+# Namespaces with ids that are libraries or engines, not content a player meets: no family needs them.
+LIBRARY_NAMESPACES = {"emi", "moonlight", "ftblibrary", "irons_patreon_lib", "dragonlib", "azimuth", "scena",
+                      "vslab_compat", "destroy", "immersive_portals", "neoforge", "c"}
 
 
 def expand(item, idx):
@@ -237,6 +244,16 @@ def main(argv):
                 lines.append(f"| {fam} | {ns} | {len(allids)} | {len(allids) - len(miss)} | {len(miss)} |")
                 if "--coverage" in argv and (want is None or want == fam) and miss:
                     print(f"-- {fam}/{ns}: {len(miss)} uncovered: " + " ".join(miss[:400]))
+        # a mod in the pack that no family lists is invisible to the rows above, so name it
+        listed = {ns for nss in fams.values() for ns in nss}
+        # only installed mod ids: compat lang files also name mods that aren't in the pack
+        for ns in sorted((set(idx["ids"]) & idx["mods"]) - listed - LIBRARY_NAMESPACES):
+            if ns.startswith("exile_") or not idx["ids"][ns]:
+                continue
+            n, miss = len(idx["ids"][ns]), sorted(idx["ids"][ns] - covered)
+            lines.append(f"| (no family) | {ns} | {n} | {n - len(miss)} | {len(miss)} |")
+            if "--coverage" in argv and want is None:
+                print(f"-- (no family)/{ns}: {n} ids, {len(miss)} uncovered; list it under a family in docs/progression/README.md")
         write_text(os.path.join(ROOT, "docs/progression/coverage.md"), "\n".join(lines) + "\n")
 
     cuts = [r for r in rows if r["change"] in ("cut", "merge")]

@@ -103,8 +103,8 @@
         "channeling",
         "arcana"
       ],
-      "trait": "starts_with_a_spark_wand",
-      "trait_text": "Starts with a spark wand",
+      "trait": "starts_with_three_lightning_scrolls",
+      "trait_text": "Starts with three lightning scrolls",
       "flaw": "thin_blooded",
       "flaw_text": "Resonance sickness sets in sooner"
     },

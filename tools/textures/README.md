@@ -26,6 +26,7 @@ So the textures are our own designs drawn by Mojang's rules, and a family's vari
   - for glowing designs, a flickering emissive overlay and a two-element model with `neoforge_data` light 15, so the forge glows without shaders;
   - for families with `"chipped"`, an item tag `<ns>:chipped/<group>` and a `chipped:workbench` recipe, conditional on Chipped being loaded.
 - `blockdata.py` writes, for a family with `"blocks"`, everything a block needs besides its Java registration: blockstates and models (cube, pillar, stairs, slab, wall; the tables match vanilla's stone bricks), item models, loot (with a `breaker:#tag` rule and Silk Touch drops), tags, stairs/slab/wall/mossy/smelting recipes, lang, and the family's members in Exile Core's families manifest. It fails if the Java source named in `"java"` lacks a registration for any id it writes.
+- `ctm.py` cuts Athena's four connected-texture sprites (empty, horizontal, vertical, center) from a framed texture; a member with `"ctm": true` gets them under `<texture>_ctm/` with `_n`/`_s` maps, and its blockstate gets the `athena:ctm` loader (#641). Polished foundry, forge and chalk connect; bricks, tiles and logs already tile.
 - `vanilla_kit.py` reads the client jar, makes contact sheets and holds the recolour tools used for entity and item textures.
 
 ```bash

@@ -69,6 +69,8 @@ public class TownspersonEntity extends PathfinderMob implements Wearer, Merchant
             SynchedEntityData.defineId(TownspersonEntity.class, EntityDataSerializers.STRING);
     private static final EntityDataAccessor<Boolean> SLIM =
             SynchedEntityData.defineId(TownspersonEntity.class, EntityDataSerializers.BOOLEAN);
+    private static final EntityDataAccessor<Boolean> CHILD =
+            SynchedEntityData.defineId(TownspersonEntity.class, EntityDataSerializers.BOOLEAN);
     private static BiConsumer<TownspersonEntity, Player> boundInteraction = (person, player) -> {};
     /** Guards take on enemies this close to the town's centre. */
     public static final int GUARD_RANGE = 40;
@@ -103,6 +105,7 @@ public class TownspersonEntity extends PathfinderMob implements Wearer, Merchant
         builder.define(SKIN, "");
         builder.define(OUTFIT, "");
         builder.define(SLIM, false);
+        builder.define(CHILD, false);
     }
 
     @Override protected void registerGoals() {
@@ -176,7 +179,17 @@ public class TownspersonEntity extends PathfinderMob implements Wearer, Merchant
     @Nullable public BlockPos home() { return home; }
 
     /** On a duty that fights: the town watch. */
-    public boolean isGuard() { return !bound && Duties.is(outfit()); }
+    public boolean isGuard() { return !bound && !isBaby() && Duties.is(outfit()); }
+
+    /** A child of the town (the ledger's {@code Townsperson#isChild}): drawn and sized as vanilla draws a baby. */
+    @Override public boolean isBaby() { return entityData.get(CHILD); }
+
+    public void setChild(boolean child) { entityData.set(CHILD, child); }
+
+    @Override public void onSyncedDataUpdated(EntityDataAccessor<?> key) {
+        super.onSyncedDataUpdated(key);
+        if (CHILD.equals(key)) refreshDimensions(); // half height while a child, on both sides
+    }
 
     @Nullable public BlockPos bed() { return bed; }
 
@@ -231,8 +244,9 @@ public class TownspersonEntity extends PathfinderMob implements Wearer, Merchant
             return InteractionResult.sidedSuccess(false);
         }
         Optional<SettlementData.Town> home = town(server);
-        if (home.isPresent() && residentId().map(id -> com.cybersicilian.exile_commons.commission.Commissions
-                .interact(server, home.get(), id, player)).orElse(false)) {
+        if (home.isPresent() && player instanceof net.minecraft.server.level.ServerPlayer commissioner && residentId()
+                .map(id -> com.cybersicilian.exile_commons.commission.Commissions.interact(server, home.get(), id, this, commissioner))
+                .orElse(false)) {
             return InteractionResult.sidedSuccess(false);
         }
         // Talking opens the box with their line and buttons (TownTalk), as Terraria's townsfolk talk.
@@ -351,6 +365,7 @@ public class TownspersonEntity extends PathfinderMob implements Wearer, Merchant
         tag.putBoolean("Bound", bound);
         tag.putString("Outfit", outfit());
         tag.putBoolean("Slim", slimSkin());
+        if (isBaby()) tag.putBoolean("Child", true);
         if (home != null) tag.putLong("Home", home.asLong());
         if (bed != null) tag.putLong("Bed", bed.asLong());
     }
@@ -362,6 +377,7 @@ public class TownspersonEntity extends PathfinderMob implements Wearer, Merchant
         bound = tag.getBoolean("Bound");
         entityData.set(OUTFIT, tag.getString("Outfit"));
         entityData.set(SLIM, tag.getBoolean("Slim"));
+        entityData.set(CHILD, tag.getBoolean("Child"));
         if (tag.contains("Home")) setHome(BlockPos.of(tag.getLong("Home")));
         if (tag.contains("Bed")) bed = BlockPos.of(tag.getLong("Bed"));
     }

@@ -25,6 +25,21 @@ Rulings R1-R12 that settled cross-family conflicts are in `WAVE2.md`.
    Recommend (a): neither brings a verb. Default applied: merged (needs the materials family's tags).
 5. **Terralith structures off.** #40 already says so; recorded here because it also drops Terralith's spires and glacial
    huts, which fit the look. Default applied: off; world generation may want a few back as our own ruins.
+6. **Boss plans' open questions** (#566, `docs/bosses/`). Defaults applied, Ian to confirm: first-kill core and
+   drops are one per player present; the Ooze Regent (1b), the Thrummother (2) and the Gleam Consort (9) are optional
+   side rungs with a core and a gate; rung 5 and up have three phases (#181); the built slag wave is cut. Each plan's
+   own questions take its recommended option, listed at the top of its Open questions; where it had none: the Foundry
+   Keeper's Great Casting copies the current target, the Gale Orrery adds no material, the Drill Abbot's Recurrence
+   stamps a one-floor Delving House, the Key of Motion is one per player, and the Crucible Wyrm's body crumbles.
+
+## by hand, Act 0 (#168)
+
+1. **Obsidian is no knapping stone.** Options: (a) an obsidian shard item to knap; (b) cut obsidian from knapping.
+   Its heads used flint's material, so it brought no verb of its own (rule 11), and laying it as a stone stopped the
+   block placing. Applied: (b); flint is the one sharp stone. Chert, when Frontier supplies the item, knaps as flint too.
+2. **No grid binding.** The spec allowed binding a head to a handle on the crafting grid. Hand assembly on the bench
+   (Ian, 29 Nov: "you have to put it all together") is the one way to put a tool together (rule 1). Applied: none.
+3. **No native copper or malachite nuggets.** First copper is raw copper (ec33d2bb). Applied: none.
 
 ## computers
 
@@ -54,6 +69,11 @@ Rulings R1-R12 that settled cross-family conflicts are in `WAVE2.md`.
    the shop use off; have Commons read them as counters. Recommend Commons reads them. Applied: kept.
 7. **Gold gates the precision mechanism.** Arms, steam engines and speed controllers land at Act 2, not 1.
    Recommend keep (a new verb at the gold act). Applied: kept.
+8. **Power Loader is cut, not budgeted (#72, 2026-11-29).** Ian: keep it only if needed. Options: the brass loader
+   draws from a town or Outpost Deed chunk budget (a Commons hook into Power Loader); trains only; cut both. Applied:
+   cut both. Create trains already run through unloaded chunks on the rail graph and their stations sit in kept towns
+   or under deeds, and a loader on a contraption that never moves is a stationary loader. The jar can be dropped at
+   the next manifest pass.
 
 ## create-power
 
@@ -83,6 +103,12 @@ Rulings R1-R12 that settled cross-family conflicts are in `WAVE2.md`.
 7. **Oil refining (R1).** Oritech's refinery turns crude into heavy oil and heavy oil into diesel, so it is the one
    refinery; Diesel's distillation stays cut and gasoline is cut (Oritech makes none). Asphalt is Diesel's, bound with
    Oritech heavy oil.
+8. **JEI beside EMI for Create Horse Power (#338, 2026-11-29).** Modrinth lists JEI as a required dependency of Create
+   Horse Power; its `neoforge.mods.toml` requires only Create and it has no JEI plugin. JEI is in the pack anyway
+   (`pack/ROSTER.md`, Core): EMI hides JEI's screens and reads its plugins, so ~30 JEI-only mods show in EMI. One mod
+   per job holds: EMI is the one recipe viewer the player sees, and JEI is a plugin source, not a second viewer.
+   Applied: no new mod, nothing to settle with Ian. The Horse Crank keeps its own verb among rotation sources: power
+   with no water, wind or fuel, from a fed draft animal on a laid path (Act 1).
 
 ## decor
 
@@ -139,6 +165,15 @@ Spawn and Species (wave 3, `families/fauna.md`). Defaults are applied; each can 
    Species items are off (one route per output). Options: keep any as flavour. Default: off.
 8. **Quackling trades.** Duckling's quackling, a fisherman duck in swamps, trades in emeralds, which the pack cuts. Options: a general Core hook that turns any mod merchant's emerald trades into coins; cut the quackling. Default: keep it, with the hook pending (#640).
 
+## fishing
+
+1. **Tide's off-style names (#351).** Options: rename every Tide fish to a pack name; rename only names that clash;
+   keep all. Default applied: rename only clashes. The planet names (Neptune Koi, Pluto Snail, Saturn Cuttlefish,
+   Urania's Pisces, Marstilus) become Moonless Koi, Crescent Snail, Halo Cuttlefish, Heavenfish and Rustilus; Red 40
+   (a real food dye) becomes Void Skitter; Angler Fish becomes Cave Anglerfish, apart from Aquamirae's Anglerfish mob.
+   Sun Emblem, Flying Dutchman's Sock and the rest keep Tide's names. Change a name in Tide's `TideLanguageProvider`
+   and the generated `en_us.json` (FORK.md change 6). New Frontier species: none; any later one takes #250's art rule.
+
 ## food
 
 1. **Knives become Tinkers daggers.** Options: keep FD knives as kitchen tools (not weapons); cut to the dagger. Recommend
@@ -153,6 +188,13 @@ Spawn and Species (wave 3, `families/fauna.md`). Defaults are applied; each can 
    crafting recipe). Default: both, bottling into the FD item.
 5. **Cafe effects.** Options: config minimum now and strip later; keep caffeine as a stamina verb. Default: duration 1
    and the strip hook; caffeine-as-stamina left for Core.
+
+## guns
+
+1. **Wear and misfire numbers (#491).** Options for how long a gun lasts: a fixed count, or its barrel's Tinkers head
+   durability. Applied: the barrel's durability in shots (at least 50), so a better barrel metal also lasts longer; an
+   ingot of that metal mends a quarter at the vise. Misfire: only a Rough lock, 15% of pulls; a worn-through gun always
+   jams. Change in `libs/exile-rules/.../gunsmithing/GunWear.java`.
 
 ## gear
 
@@ -199,6 +241,20 @@ The agents' defaults under Ian's direction. Each is applied in `docs/gemcutting-
 7. **The Salvaging Table stays** for now. Breaking affixed gear into rarity materials is a different job; whether the
    grindstone takes it over is a separate call.
 
+9. **Act 5-8 verbs after Cataclysm left (#541).** Ian approved Hushed, Displace and the amethyst broadhead (#540). Two
+   source calls were left open. Withering: the Wither's drop is the Nether Star, which R3 keeps for the AE2 controller,
+   so Withering takes a wither skeleton skull at the worktable (the row the gear ledger already had). Cursed: options
+   (a) move it to the Dead King's necrotic bone, (b) cut it. Recommend (b): the necrotic bone already carries the
+   necrotic modifier, and two verbs on one material break rule 11. Applied: Cursed and Ignitium cut; Enderite becomes an
+   outer-End ore through the ore table (gear hook 2, `mechanic:exile_tinkers:displace`).
+
+9. **One handle part: heavy single-grip tools (#209).** Tinkers' tough handle is merged into the tool handle (Ian,
+   29 Nov). Options for the tools that had one tough handle (broad axe, sledge hammer, vein hammer, warhammer, spear):
+   (a) stay at 1 tool handle; (b) take 2, as "a heavier grip is 2 handles" suggests (new slot, split part scales,
+   station layout). Recommend (a): one handle part is the rule, and weight already shows in the head and plate.
+   Applied: 1 handle (`tools/gen_one_handle.py`; `OneHandleGameTest` checks the slots). The cleaver, excavator and
+   scythe keep 2. The EMI look (no tough handle or casts listed) is deferred to #632.
+
 ## late-tech
 
 1. **Which mod owns space.** (a) Cosmonautics owns crewed rockets, orbit and the Moon; CelesTech owns uncrewed missions,
@@ -206,7 +262,8 @@ The agents' defaults under Ian's direction. Each is applied in `docs/gemcutting-
    Cosmonautics. (c) Cosmonautics rockets fly to Creating Space's planets (fork work in both). **Recommend and applied:
    (a)**, since it keeps one vehicle family and the map's "Orbit and the Moon".
 2. **When Oritech opens.** Act 7 (Materials tab, Audit, the family brief) or the Multiblocks table's Act 3 pulverizer
-   and foundry. **Applied: Act 7**; Acts 3-6 processing is Create's. The Multiblocks table should change.
+   and foundry. **Applied: Act 7**; Acts 3-6 processing is Create's, with Immersive Engineering filling Acts 4-6 (#329). The design
+   document's Multiblocks table now says Act 7 (#396). Ian to confirm.
 3. **One Stellar Cannon.** CelesTech already ships a Stellar Cannon that breaks stars for matter. Make it ours (the fork
    adds firing the four keys) or build ours and rename CelesTech's. **Applied: one cannon, CelesTech's.**
 4. **When implants start.** With Oritech's augments cut, nothing fills the design's Act 7 implants, and CelesTech's
@@ -228,6 +285,15 @@ The agents' defaults under Ian's direction. Each is applied in `docs/gemcutting-
    collector and motor, the shrinker and the overcharged crystal also take as a part. Options: (a) keep it as Oritech's
    late cable; (b) make it a faster energy wire tier (a second conduit JSON per colour); (c) keep it only as a crafting
    part and give the late cable a new verb (rule 2 asks for a verb, not a number). **Applied: (a), left as is.**
+10. **Create's crushed ore into Oritech** (#396, weave). Letting Oritech's fragment forge take Create's `crushed_raw_*`
+   would hand one tier to the next mid-chain, but it is a second recipe for one ore step (rule 1). **Applied: every tier
+   starts from raw ore.** Ian to confirm.
+11. **The weave is a design rule** (#396). Each tier's signature parts go into the next tier's; the design document's
+   Integration pass says so, and `check_weave.py` keeps the hand-off list in `weave.md`. **Applied.** Ian to confirm.
+12. **Ad Astra stays out** (#333). Compared with CelesTech, Creating Space and Cosmonautics in the design document's
+   CelesTech evaluation: its rockets, machines, generators, metals and suits each duplicate a job another mod owns
+   (rules 1, 6, 11), it adds about ten dimensions, and its Terrarium Licence rules out a fork. Call 1 (a) stands.
+   **Applied: out.** Ian to confirm.
 
 ## magic
 
@@ -248,8 +314,23 @@ The agents' defaults under Ian's direction. Each is applied in `docs/gemcutting-
    Default applied: off.
 6. **The act-by-act pass** (2026-11-29, #368): early focus crystals, the school list, the Starmoss wand moved to
    Act 2, Ars Nouveau dropped from Act 6, a smaller completeness rule, the Hedge mage, Act 9 implants and Reach schools.
-   Each is in [magic-by-act.md](magic-by-act.md). Default applied: none. These change the design document, so they
-   wait for Ian.
+   Each is in [magic-by-act.md](magic-by-act.md). Default applied (2026-11-29): every recommended fix, and the Magic
+   and Design tabs edited to match. Early foci are Starglass (Act 1) or purified Shardglass (Act 2) shards cut
+   whole at the Arcana bench; the nine Iron's schools with their acts (evocation and lightning 1; ice, nature, holy 2;
+   fire 4; blood 5; eldritch 6; ender 8; no earth) and each focus's school; the Starmoss wand at Act 2 (holy) and the
+   Rainleaf staff nature; the Design tab's Act 6 row is the eldritch school (Ars Nouveau and Botania at 3, Neo Vitae at
+   5); completeness is one focus per school at its act; the Hedge mage starts with three lightning scrolls until the
+   Spark wand exists; Act 9's magic is CelesTech mana implants; Reach foci are Gearward evocation, Kiln fire, Stormwire
+   lightning, Prism holy. Hook notes for #121: Iron's summon spells train Summoning until constructs exist, and Iron's
+   base mana is the floor the stats add to.
+7. **Mithril and pyrium in the congruency audit** (#545). Iron's mithril ore, raw mithril and pyrium ingot have no
+   smelting, blasting or nugget/block recipes, which the audit flags against their `#c:` siblings. Options: (a) give
+   them the shared paths by data (smelt raw mithril, storage blocks, pyrium nuggets); (b) classify them in the audit.
+   Decided (b): mithril is cut (call 2), so adding paths would revive a cut material and a second silver; pyrium is the
+   Echo of Tyros' loot-only trophy metal (materials: it stays an Iron's item and does not merge), and a nugget or block
+   would only be a stat-free storage form with no verb (rule 11). Applied: two documented exceptions in
+   `data/exile_core/exile/congruency/pack.json`. If pyrium ever gets a materials row, drop its exception and give it
+   the paths.
 
 Unverified: `priestHouseWeight = 0` (its allowed range isn't printed in the config); the effects of the kept loot-only
 accessories (betrayer signet, wicked bone ring, lurker ring, warding amulet, resonance charm) are assumed to be verbs.
@@ -260,7 +341,7 @@ The three families joined on 2026-11-29 under one design, [magic-roots.md](magic
 the defaults applied, are in its notes:
 
 - [ars.md](families/ars.md#design-calls-default-applied): infusion costs at one tenth of the fixed rate; six more
-  glyphs cut; warp portals and the planarium cut; kept apparatus recipes and the Drygmy cost no Source until #384;
+  glyphs cut; warp portals and the planarium cut; spell writing, warp copying and the Drygmy pay Ars' own Source again now pipes fill jars (#509);
   the infinite rituals moved to Act 7.
 - [botania.md](families/botania.md#design-calls-each-with-the-default-applied): rune catalysts dropped on the
   apparatus; a terrasteel nugget is the Act 6 elven gate; the kept functional flowers and lenses; the Cirrus Amulet
@@ -319,6 +400,13 @@ the defaults applied, are in its notes:
      - (b) Keep it separate.
    - Recommend (a): both are "iron, worked", and two would need two recipes.
    - Default applied: (a), by tag substitution.
+8. **Elements only makeups hold (#371).** Rock, leaves, neon tubes, emerald, ruby and the radon lamps hold elements no
+   ledger row isolated, so the Chemist's Chart drew them as undecided. Options: (a) give each an isolation act beside
+   the elements its process already makes; (b) record each as a trace that never comes out. Recommend (a): the chart
+   reads acts, and none needs an item of its own (each stays hidden, like hydrogen). Default applied in the materials
+   ledger: magnesium Act 3 (salt electrolysis, with sodium and chlorine), neon Act 7 (air separation, with nitrogen),
+   argon Act 8 (CelesTech's gases), chromium Act 8, radon Act 8 (uranium's decay), technetium Act 9 (the reactor
+   rod), beryllium Act 9 (from emerald, beside aluminium). An element a new page brings in gets the same treatment.
 
 ## nature
 
@@ -369,6 +457,17 @@ the defaults applied, are in its notes:
    (density beats floor space) and the extended assembler (the Assembler Matrix is the one faster assembler).
 6. **Portable stations in backpacks** (anvil, smithing, stonecutter, Chipped benches). Default: cut, so work happens at
    physical stations; only the crafting upgrade stays, sized by `CraftGrid` (#96).
+7. **The backpack smelting upgrade after the furnace cut (#440).** Options: (a) cut the smelting and auto-smelting
+   upgrades with the blasting ones; (b) keep them and accept that they smelt ore past the hearth; (c) a mixin so the
+   upgrade fires pottery only (`KilnRecipes.firing`). Recommend (a) by rule 1: one smelter, the Blast Furnace hearth,
+   and pottery fires in the kiln. Default applied: cut (storage ledger, recipes off, hidden in EMI). The smoking
+   upgrades stay: they cook food as the smoker does.
+
+7. **Nearby storage's reach grows by the storage you build, not by the player's act** (#219). Options: a per-player
+   reach that rises with acts or skills; or a reach set by the storage block in the room. Default: the block. The base is
+   the crafting stump's station reach (4); a Storage Drawers controller within that reach stretches both the inventory's
+   nearby sheet and the stump's craft-from-nearby to 8 (`data/exile_core/exile/nearby_storage/ladder.json`, capped at
+   16). AE2 doesn't join the box: it reaches through its own network and terminals.
 
 ## twilight
 
@@ -437,6 +536,10 @@ have been loaded in a game yet.
 5. **Artillery from Act 3, not Act 1.** Cast iron is an Act 1 metal, but every cannon now needs a bronze mount or
    carriage, so artillery opens with base defense and pollution raids at Act 3. Option: Act 1 log and cast-iron
    cannons for early defense. Applied: Act 3.
+6. **Horseman's horn is the Herder's whistle (#337, 2026-11-29).** Options: leave the Copper Horn ungated; gate its
+   recipe; gate binding a horse to it. Applied: binding needs Herder: Training (Farming 70), through Exile Core's
+   generic `exile/perk_uses` table (an item use that needs a perk, refused with a puff of smoke); the recipe ships as
+   it is, so anyone can carry and toot a horn but only a trained herder's horse answers.
 
 ## depths
 
@@ -651,6 +754,14 @@ Ian asked for Magnum Torch, Additional Structures, Flerovium, EMI Discovery and 
 
 Ian chose each fit on a question card (lean Vinery, Trek on trial with villages off, Alex's Caves on the depths plan,
 both Delight bridges). The calls below are the defaults applied; any of them can be reversed.
+
+**Reconciled with origin's weave (2026-11-29, #746).** Two sessions fitted these mods in parallel. The merge keeps
+origin's fit wherever both wrote one: Alex's Caves by depth (Primordial 2, Magnetic 3, Abyssal 4, Candy 5, Forlorn 6,
+Toxic 8; `generators/depths/gen_alexscaves.py`), Vinery in the food family (`generators/food/build_food_delights.py`;
+the brewing family's `gen_vinery.py` is retired), the two Delight bridges in the food family, and Species' rows
+(the gear rulings of #643). From this list it keeps what origin lacked: wine ages only in storage
+(`ageOnlyInStorage`), the barrel trains Cooking (`VineryBarrelMixin`, `kitchen/vessels`), and the straw hat's
+tooltips show for everyone. Points 5 and 8 below are superseded by origin's acts where they differ.
 
 1. **Vinery: one verb, aging.** Brewin' and Chewin's keg stays the one fermenter. Vinery's fermentation barrel makes
    only wine, and wine ages only in storage (`ageOnlyInStorage = true`): racks and the wine box, faster underground or
@@ -1049,3 +1160,164 @@ spawn in it. Format and rules: `docs/bestiary.md` § "Which creatures a world sh
    names their dimension or structure.
 3. **Studied always shows.** A creature met through a spawn egg or a command keeps its page in a world that could
    not spawn it.
+
+## townsfolk family life (#674)
+
+Ian, 2026-11-29: MCA Reborn as the baseline. "Marriage, pregnancy, family trees - that's ok. plus all the stuff you're talking about as recommendations." MCA (GPL-3.0) is a design reference only; nothing is copied. Gifts, likes, traits, memories and couples already existed in Exile Legends `folk/`, so this adds only what was missing.
+
+1. **The proposal token.** Options: (a) a new Betrothal Ring item; (b) flowers or another liked gift. Recommend (a): the ring is the one skeuomorphic verb for "ask", and nothing else in the pack is a ring. Ian, 2026-11-29: "rings should be part of gemcutting and jewelry making". Applied: any ring in `#exile_legends:proposal_rings` proposes. The jewel ring from #684 (band and set gem on the assembly bench) is already listed in the tag as optional. Until it exists, `exile_legends:betrothal_ring` (gold ingot and amethyst shard) stands in, and it goes when #684 lands.
+2. **Pregnancy, kept PG.** Ian, 2026-11-29: "keep this PG rated (no body mechanics!)". Applied: the household is expecting for 3 days, then the child is born in the townsperson parent's home.
+3. **Player children.** Options: (a) only when the player chooses "Shall we have a child?"; (b) on their own, like townsfolk couples. Recommend (a): players keep control. Default applied: (a). Townsfolk couples conceive on their own when the town could grow, at most 3 children per household.
+4. **Growing up.** Default applied: 8 settlement days. A child doesn't work or stand guard, is drawn at half size, and shares a parent's room. Once grown, they take a free bedroom first or move out.
+5. **Player-to-player marriage and children who follow orders.** Not built. Follow-up issue.
+## XP costs paid in Resonance (#142, Exile Tinkers `bridge/ResonanceCosts`)
+
+1. **The body's bar pays, not a tank.** A paid screen (`#exile_tinkers:resonance_paid`: the enchanting table, anvil,
+   Apotheosis reforging and augmenting, Apothic Enchanting's table) lends the levels the player's Resonance pool
+   (Core's `ResonancePool`, Iron's mana bar) buys while it is open, takes each charge from that pool and zeroes the bar
+   on close. Options: the body's bar; or a nearby Liquid Resonance tank. Default applied: the bar, the one spender API
+   Core already has; Liquid Resonance reaches enchanting through Create: Enchantment Industry's machines (R10).
+2. **1 R per level** (`XpPrice.R_PER_LEVEL`, a tuning number): the levels a screen names are its price. Raw-point
+   charges (Apothic Enchanting, Apotheosis) are priced as the levels they make from zero, rounded up, so holding more
+   Resonance never makes a screen cheaper. A level-30 offer needs 30 R held; its three-level charge at Apothic's table
+   costs 15 R. Option: a higher rate, which would make Focus capacity a second gate on top of Eterna.
+
+## Exile Core HUD faces (#306)
+
+1. **Dial glass is Create's Engineer's Goggles** (Ian, 2026-11-29): `hud_face/gauge` keeps `create:goggles`, the
+   pack's mechanical instrument.
+2. **The amber lamp face stays empty until an electric-era instrument exists.** Default applied: `hud_face/lamp` has
+   no entries, so the face is dev-only (`-Dexile.hud.face=lamp`). Options were another mod's electric tool or our own
+   lamp screen; no instrument in the pack today reads electricity the way the goggles read Create, and adding one only
+   to light a face would be content for a number. When an electric-era instrument lands (an Oritech or CelesTech
+   reader, or our own lamp screen with the Curios instrument slot, #281), add that one item to the tag.
+
+## redstone on electricity (#405)
+
+1. **A closed switch draws nothing.** Options: (a) a switch passes on power and draws none; (b) it draws a trickle of
+   FE while closed. Default applied: (a). A trickle is a number with no new verb, and drawing it would need every
+   closed switch to tick against its source. The cost of a circuit is its source: a cell that decays, or a generator.
+2. **Cell sickness and lead lining.** The Block of Redstone's Hunger and Weakness I within 2 blocks applies to everyone
+   for now. Default: when the late-tech hazard system lands (late-tech hook 4), cell sickness is one of its sources
+   and Tinkers lead lining blocks it like any other radiation; until then there is no lining to check.
+3. **Vanilla structure traps stay dead.** Jungle temple and other structure tripwires are switches in
+   `#exile_core:needs_power`, so with no cell beside them they fire nothing, and their dispensers and pistons sit
+   idle. Options: (a) leave them dead; (b) a structure processor that sets a decayed cell beside each trap. Default
+   applied: (a). Those traps were a small hazard, an old ruin reads right with its traps run down, and (b) would be a
+   worldgen hook for little play. Revisit if a playtest misses them.
+
+## other mods' merchants (#640)
+
+1. **An emerald on another mod's merchant is a silver coin.** Exile Core's `shop/MerchantCoins` rewrites every
+   merchant's emerald prices and payouts into coins before you trade (`exile/merchant_coins/vanilla.json`: emerald
+   100 copper, emerald block 900). Default applied: a silver coin per emerald, since vanilla prices a cheap good at one
+   to a few emeralds and a silver coin is the town's price for a day's small goods. Tune the rate in that file.
+2. **One hook for every merchant mod.** It applies to any `Merchant` entity not in `#exile_core:keeps_own_trades`
+   (empty: townsfolk price in coins, so the rewrite never touches them). Ribbits (#591) and Stoneborn (#617) need only
+   a rate for their own currency item. An emerald offer whose goods are a cut item (`c:hidden_from_recipe_viewers`) is
+   dropped. Legendary Monsters' Stratling's emerald-block trades go that way once its gear is cut; its diamond and
+   book trades are not money and stay its ledger row's business.
+
+## Enhanced Celestials (#613)
+
+1. **A blood moon is more spawns, not an invasion.** Options: (a) the blood moon stays Enhanced Celestials' own night
+   (monster spawns x2.25, no sleeping); (b) it becomes an invasion night for the Command Post (#422). Default applied:
+   (a). Invasions are Frontier's and the Command Post's one system, raised by pollution and the town; a second
+   trigger on a moon would make two systems decide when a town is attacked (rule 1). The blood moon stays a dangerous
+   night to be indoors, which the sleep block already says.
+
+## command post (#423)
+
+Calls 3 to 5 of #423 (calls 1 and 2, more invasions and who moves in, are #554's), settled by default; the full text
+is in `docs/invasions-and-command.md` § "Settled by default".
+
+1. **Act 1, the present recipe** (planks, a map, paper). Options: Act 1; or Act 2 with the second-act tools. Applied:
+   Act 1, so a town can be commanded from its first raid.
+2. **12 blocks up, 160 blocks of sight** (config). Options: lower (6, a rooftop) or higher (20, a real tower).
+   Applied: 12; a play-test may move it.
+3. **Art by the block-art rule:** an original map-table-on-a-frame design, no recolour. Applied: placeholder kept until
+   the art lane draws it.
+4. **Building view later:** the post's roster grows a stockpiles-and-rooms tab once #27 reads them from the world.
+   Applied: not built now.
+
+## world generation: the rings (#106)
+
+1. **Act per ring, confirmed against the ledger.** Wake 0, Settling 1 to 2, Frontier 3 to 4, Hardlands 5 to 6,
+   Outlands 7 to 9 (`rings/overworld.json`, docs/worldgen.md "The world in rings"). Checked against the gate column
+   of the content each ring's `guaranteed` biomes hold: the Lantern (dark forest, Settling) is Act 1, Foliaath and its
+   seed (jungle, Frontier) Act 3, Frostmaw, the Bluff and the Monastery (snow, Hardlands) Act 5. None of these sits in
+   a ring later than its act. Default applied; no change to the data.
+2. **The Reaches take no quadrant.** Settled with the bosses call 1: the four Reaches are Act 10 pillar dimensions,
+   reached from their gates, so the Outlands are one ring with no quadrant split, and nothing in `rings/overworld.json`
+   reads a bearing. Where the Reach gates stand is the Reaches' own placement, not the ring layout's. Default applied.
+3. **Tuning moves to #638.** `cell_size` (320), `warp` (96), the lists and the radii are tuned there and in the
+   post-wave look (#632); the optional in-game ring map stays a want, not a gate (`tools/ring_map.py` draws it).
+4. **The Wake guarantees only what gates (#638).** On seed 2027 no Wake cell had ground for Sedgemere, Chalk Downs or
+   flower forest, so each was forced onto a misfit cell. None gates content: flint also comes from gravel, cordage
+   from plant fibre, a torch outlights a rushlight, chalk is decor, and bees nest in plains and meadows and live in
+   the wayside apiary. They leave the Wake's `guaranteed` list and appear where the climate map puts them (they stay
+   in its `land` list). Birch forest (birch wood) and Hazel Coppice (withies) stay guaranteed. Default applied.
+
+## leads
+
+1. **Closing a lead gates no verb** (#261). Closing a lead sets learned flags (`ExileLeads.knows(player, flag)`), and
+   nothing reads them to allow or refuse a verb: no pit kiln waits on the Clay lead, no station hides recipes until its
+   lead closes. Why: a player who learned by doing it another way would be blocked, and running ahead already ticks
+   the steps, so the gate would rarely bite. The flags stay data for town folk dialogue and Notes. Default applied;
+   Ian to confirm.
+
+## Abiotic Factor ideas (#59)
+
+Ian's verdicts of 2026-11-28, each tracked to where it landed or the issue that owns it:
+
+- [x] **Starting backgrounds** with good and bad traits: landed as Exile Core data (`data/exile_core/exile/backgrounds/`)
+  and talent nodes (#57).
+- [ ] **Bench attachments** that unlock recipe families on a station: #20 (crafting overhaul).
+- [ ] **Hazards**: radiation from fission, heat and cold from the one climate system, toxins from Hg/As pollution, with
+  Tinkers armour modifiers as protection: #80 (body and sickness).
+- [ ] **Sleep and fatigue**, folded into the home multiplier: no owner yet; issue to file.
+- [ ] **Hygiene** (soap, sickness, service refusal): no owner yet; issue to file.
+- [~] **Research by study and teardown**, one Ledger tech tree: research is #22; teardown's salvage landed (#37 broken
+  items, #413 grindstone salvage).
+- [ ] **Portal expeditions as themed maps** on the map device: no owner yet; issue to file (the atlas, #520, is the
+  survey map, not this).
+- [ ] **Base defence as pollution-drawn raids** with repairable breaches: #555 (invasion framework) and #556 (defence
+  pieces).
+- Dropped: continence. Folded: terminals and logs become phonograph logs in lore books (#45) at artificer ruins (#43).
+
+## weave pass (#627)
+
+The weave pass (c2eac840, every mod in the manifest woven into the ledger) made these calls. Each default is applied
+in its family's ledger; the detail is in `families/<family>.md` under "Design calls". Ian to confirm all of them; his
+playtest is the confirmation.
+
+1. **Food and brewing.** Vinery's wine effects stay as ageing's payoff, minus Mojang Noir's experience effect (rule 8).
+   Vinery's dark cherry cellar furniture stays, on vanilla cherry planks. Lilac stands in for lavender in Create Cafe's
+   lavender tea.
+2. **Fauna.** The feeding trough stays, with a breeding-cap hook. Species' limpets carry coal and amethyst only. Tamed
+   wolves still turn into bewereagers at full moon. The Wicked Mask stays as a disguise. Spectralibur stays as the
+   chamber's prize until its Tinkers modifier exists.
+3. **Nature.** The pig iron crop is hidden (pig iron is merged into cast iron). Moth silk and spider silk share a
+   `c:silk` tag instead of merging. The blue moon keeps its Luck and loses its XP and enchanting discounts.
+4. **Depths (Alex's Caves).** Subterranodon flight stays at Act 2. AC's limestone stays as the Primordial palette. The
+   submarine stays as the chasm's own vehicle. The nuclear furnace sits at Act 8. The Candy Cavity sits at Act 5.
+5. **Structures.** Dungeons and Taverns' birch, jungle and swamp villages are cut with Trek's, under "villages off".
+   Only emeralds and XP bottles become coins in structure loot; no new coin pools. Mob equipment in D&T's shrines,
+   citadel and keep is emptied (rule 6). Trek's snowy pieces stay at Act 0, pending the Lens survey.
+6. **Vehicles.** The AstikorCarts reaper is cut: Create's harvester and RightClickHarvest do the job (rule 1). Carts
+   come in vanilla woods only.
+7. **Pastimes.** Immersive Melodies' other nine instruments are pastimes with no Bard effect; the trumpet and lute are
+   the Bard's instruments for now (#576). Exposure's interplanar projector sits at Act 4.
+
+## SevTech wave (#473)
+
+Defaults applied, Ian to confirm; the row-by-row table is in `docs/inspiration/2026-11-29-sevtech.md` § Verdicts.
+
+1. **Take:** the know-how fog, changed so EMI always shows your act and the next (visibility only, never a verb gate);
+   the act title card on the kill cam's letterbox (#441); surface ore samples from the ore table; spawners that run dry
+   (rule 5).
+2. **Fold or drop:** unfamiliar things fold into research by study and teardown (#22); the group sharing an act folds
+   into #262.
+3. **Mods:** Create Horse Power and AstikorCarts Redux are in (#338, #335). Ceramics is on trial for its clay bucket
+   and fired blocks, its armour cut. Cooking for Blockheads is out (rules 1 and 4).
+

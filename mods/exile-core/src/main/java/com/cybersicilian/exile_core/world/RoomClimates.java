@@ -62,8 +62,13 @@ public final class RoomClimates {
      * scanned at most once per {@link #REFRESH_TICKS} per spot. For blocks that ask often (racks, pans); server only.
      */
     public static RoomClimate.Reading nearby(Level level, BlockPos pos, boolean open) {
+        return nearby(level, pos, open, sunNow(level));
+    }
+
+    /** As {@link #nearby(Level, BlockPos, boolean)}, with the sun given ({@link RoomClimate#AVERAGE_SUN} for a day's average). */
+    public static RoomClimate.Reading nearby(Level level, BlockPos pos, boolean open, double sun) {
         RoomClimate.Effects fx = open ? RoomClimate.Effects.NONE : cachedEffects(level, pos);
-        return RoomClimate.read(fx, outdoor(level, pos), sunNow(level));
+        return RoomClimate.read(fx, outdoor(level, pos), sun);
     }
 
     private static synchronized RoomClimate.Effects cachedEffects(Level level, BlockPos pos) {

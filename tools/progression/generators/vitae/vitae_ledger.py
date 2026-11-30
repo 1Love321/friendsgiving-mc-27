@@ -54,7 +54,7 @@ r("mechanic:self_sacrifice", "Self-sacrifice (bare altar draws blood; orb right-
 r("mechanic:mob_sacrifice", "Mob blood (spikes, kills with an orb in the off hand)", "mechanic", 5, "Ara Vitae; spikes", "keep",
   station=ALTAR, mech="none", notes="entity_sacrifice_value data map kept; the Well of Suffering went with the rituals")
 r("mechanic:soul_network", "Soul network (Anima) and blood orbs", "mechanic", 5, "a blood orb", "hook", mech="core-hook", rep=BRIDGE,
-  notes="Stand-in until the bridge: sigils drain the orb's network; then orbs are cut")
+  notes="Sigils pay from Iron's bar (Exile Core SigilBodyBar, #383); a bar too low falls through to the network, which costs health. Orbs stay as altar-tier keys in 11 recipes until those move; then orbs and the network are cut")
 r("mechanic:sigils_held_toggles", "Sigils as held toggles", "mechanic", 5, "blood focus at the apparatus", "recipe", station=APP,
   skill="channeling", notes="Kept: divination, frost (water walking), magnetism, void, suppression. Activation should train Channeling (#99)")
 r("mechanic:rituals", "Ritual stones, diviners and the ritual grammar", "mechanic", "-", "", "cut", rep=BRAZIER,
@@ -137,13 +137,11 @@ r(n("bloodstone_brick"), "Bloodstone Brick", "block", 7, "deepslate + certus qua
 r(n("crystal_cluster"), "Crystal Cluster", "block", 9, "nether star, prometheum, sculk at the apparatus (tier 6 capstone)", "recipe",
   station=APP, skill="arcana")
 r(n("crystal_cluster_brick"), "Crystal Cluster Brick", "block", 9, "a crystal cluster", "keep", station="exile:masonry_table")
-r(n("hellforged_block"), "Hellforged Block", "block", 7, "Demon Realm demonite", "keep", station="exile:workbench",
-  notes="No longer a capstone (tier 5 takes platinum blocks): demonite reached Act 7 through demon drops")
-r(n("ingot_hellforged"), "Hellforged Ingot", "item", 7, "smelt raw demonite", "keep", station="exile:forge", skill="smithing",
-  notes="Design call: a Tinkers material (gear)")
-r(n("raw_demonite"), "Raw Demonite", "item", 7, "demons and Demon Realm chests; Demonite Ore in the Mines", "keep", mech="none")
-r(n("raw_demonite_block"), "Raw Demonite Block", "block", 7, "raw demonite", "keep", station="exile:workbench")
-r(n("dungeon_ore"), "Demonite Ore", "block", 8, "the Mines", "keep", mech="none", skill="mining")
+# demonite and the hellforged ingot are cut (#430): the Demon Realm pays coins, keys and loot, not a metal
+DEMON = "Fed only the cut Hellfire Forge and Spiritus; no other system takes it (#430)"
+for g, nm, kind in [("hellforged_block", "Hellforged Block", "block"), ("ingot_hellforged", "Hellforged Ingot", "item"),
+                    ("raw_demonite", "Raw Demonite", "item"), ("raw_demonite_block", "Raw Demonite Block", "block")]:
+    cut(n(g), nm, kind, "none needed", DEMON)
 r(n("prismatic_demonite"), "Prismatic Demonite Ore", "block", 8, "the Mines", "hide", mech="none",
   notes="Fed the Spiritus prismatic gem; left in the structures")
 r(n("blood_orb_weak"), "Novicius Orb of Vitae", "item", 5, "diamond on a tier 1 altar", "hook", station=ALTAR, skill="arcana", mech="core-hook", rep=BRIDGE)
@@ -227,7 +225,7 @@ r(n("activation_crystal_creative"), "Creative Activation Crystal", "item", 0, "c
 r(n("dungeon_*"), "Demon Realm stonework (bricks, tiles, pillars, slabs, stairs, walls; five aspects)", "block", 7,
   "mined in the Demon Realm; cut and crafted among themselves", "keep", station="exile:masonry_table",
   notes="Aspect variants were forged with Spiritus; that recipe is off, the blocks are in the rooms")
-r(n("dungeon_ore"), "Demonite Ore", "block", 8, "the Mines", "keep", mech="none", skill="mining")
+cut(n("dungeon_ore"), "Demonite Ore", "block", "none needed", DEMON + "; the ore stays in the Mines' walls and drops nothing")
 for s, nm in [("dungeon_controller", "Dungeon Controller"), ("dungeon_seal", "Dungeon Seal"), ("dungeon_seal_inaccessible", "Spent Dungeon Seal"),
               ("dungeon_tester", "Dungeon Tester"), ("inversion_pillar", "Inversion Pillar"), ("inversion_pillar_cap", "Inversion Pillar Cap"),
               ("spatial_rift", "Spatial Rift"), ("spike_trap", "Spike Trap"), ("mimic", "Mimic")]:
@@ -245,9 +243,9 @@ for e, nm, act in [("daemonium_animaris", "Daemonium Animaris", 7), ("daemonium_
                    ("daemonium_rancoris", "Daemonium Rancoris", 7), ("daemonium_voraxis", "Daemonium Voraxis", 7),
                    ("slime_vitae", "Slime of Vitae", 7)]:
     r(f"mob:{NV}:{e}", nm, "mob", act, "Demon Realm", "loot", skill="blades",
-      notes="Demon trophies (cut) removed from the drops; raw demonite and vanilla drops kept")
+      notes="Demon trophies and raw demonite (cut) removed from the drops; vanilla drops kept")
 r(f"mob:{NV}:foreman", "The Foreman (empowered Daemonium Doloris)", "boss", 8, "Mine Entrance Key (Act 8)", "loot",
-  notes="Treasure: nether star, hellforged ingot, standard key; upgrade tome and hellforged parts removed")
+  notes="Treasure: nether star and standard key; upgrade tome, hellforged ingot and parts removed")
 for e, nm, rep in [("necromancy_summon", "Undead servants (all four)", "Iron's summons"), ("blood_light", "Blood Light", "Ars Light glyph"),
                    ("blood_shield", "Sanguine Ward", TINK), ("throwing_dagger", "Throwing daggers", TINK)]:
     cut(f"mob:{NV}:{e}", nm, "mob", rep, "Comes from cut content")

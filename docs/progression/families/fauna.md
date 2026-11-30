@@ -212,3 +212,33 @@ Spawn's ids in `tools/guides/critters.json`, keeping their gilding.
 - `gen_fauna.py --check` still reports the 42 stale files it did before wave 3 (wave 1's `gen.py` rows and pages are
   not in its table). Wave 3 was generated into a scratch copy and only its additions applied; don't run it blind.
 - Mobs and loot have not been checked in a client.
+
+## Species and Animal Feeding Trough (weave pass, 2026-11-29)
+
+Ian added both on 2026-11-29 (`docs/decisions.md`; #578 for Species' gear). Ledger: 120 Species rows and 2 trough rows,
+hand-added to `ledger/fauna.csv` (neither generator knows them yet: `gen_fauna.py` must carry them, as with #484).
+`build.py --coverage fauna`: none of the 133 Species ids or the trough left uncovered. No Species animal duplicates one
+another mod owns (the Mammutilation is an undead remnant, not Naturalist's mammoth), so no spawn is removed.
+
+| System | What changes | Where |
+| Acts and bands | 21 mobs on the family's habitat ladder: forests, rivers and beaches Act 0; caves, taiga, badlands, swamp and the dig-site hatchlings Act 1; snow, the cruncher and the tougher night mobs (droul, quake, spectre, fracture) Act 2; the wraptor Act 5 with the other Nether mobs. Band = act x 10 | `mob:species:*` rows |
+| Gear (rule 6) | Crankbow, Ricoshield and Harpoon cut (Tinkers crossbow, traveller's shield, javelin); their 4 enchantments go nowhere. Spectralibur is a `hook` until the gear family has a summoning modifier (rule 9). Cranktrap (a placed trap), Deflector Dummy, Smoke Bomb, Wicked Swapper and the Wicked Mask (a disguise, no armour) stay | `species/recipe/{crankbow,ricoshield,harpoon}.json` off |
+| Recipes | Iron and redstone by tag in the cranktrap and Birtday Cake; arrows from a werefang cut (Tinkers arrows); leather smelted from frozen meat cut (the drying rack tans) | `species/recipe/` |
+| Loot | Libra chest: no XP bottles, a plain book instead of a Scattershot book. Dig site rare finds: no raw gold (Act 2 in an Act 1 site). Wraptor coop kept (gold, netherite scrap, wither skull are Act 4-5) | `species/loot_table/` |
+| Rockhounding | Limpets carry coal or amethyst only: the lapis (Act 3), diamond (Act 6), emerald (cut) and Alex's Caves uranium entries are off, so a limpet is never an early ore source | `species/gameplay/limpet_ores/` |
+| Food | Ghoul tongue (never eat, like rotten flesh), cracked wraptor egg, Birtday Cake slice, monster meal. Birt eggs are already `#c:eggs` | `exile_core/exile/foods/species.json` |
+| Furniture | Birt dwelling and potted trooper (decor), hopelight, speclight, chaindelier and wicked candle (lamps), ghoul, bewereager and quake heads (trophies), the four fossil mounts (museum trophies, value 5) | `exile_core/exile/furniture/species.json` |
+| Husbandry | The Feeding Trough is the one trough (Quark's is cut): wooden slabs at the carpentry bench, Farming 5, Act 1. Animals eat from it and breed while a player is near; Core's population caps (#21) are its bound | ledger rows |
+
+The fauna holes `check_holes.py` reported are closed: dropbear-claw flint and steel, barnacle trident, Naturalist's
+duck cooking, cake and pumpkin pie, and snail-slime slime balls are off; the chorus on a stick takes any
+`#c:tools/fishing_rod` (as the carrot on a stick does) and the frontiersman's cap is sewn on `#c:leathers`.
+
+Not done here (requests in the pass report): Systema names for the Fracture (proposed *Fractura dissonans*); bestiary
+pages; jars and cages rows (`tools/guides/critters.json`); Alchemy reagents; frozen meat into `#exile_core:raw_hides`;
+the bewereager head in `#neoforge:heads`; the station assignments; Tinkers inputs (werefang for Quick Charge, kinetic
+core for Reflecting).
+
+Design calls (defaults applied): the trough stays though Quark's was cut as a free farm; limpets hold coal and amethyst
+only; tamed wolves still turn into bewereagers at full moon (`tamedWolvesTransform`, the mod's default); the Wicked Mask
+stays as a disguise; Spectralibur stays as the chamber's prize until its modifier exists.

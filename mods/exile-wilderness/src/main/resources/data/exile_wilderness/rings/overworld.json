@@ -32,10 +32,7 @@
         "minecraft:meadow"
       ],
       "guaranteed": [
-        "minecraft:flower_forest",
         "minecraft:birch_forest",
-        "exile_wilderness:sedgemere",
-        "exile_wilderness:chalk_downs",
         "exile_wilderness:hazel_coppice"
       ]
     },

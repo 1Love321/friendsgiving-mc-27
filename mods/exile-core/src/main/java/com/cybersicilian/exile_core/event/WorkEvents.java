@@ -23,7 +23,11 @@ public final class WorkEvents {
     public void onBreak(BlockEvent.BreakEvent event) {
         if (!(event.getPlayer() instanceof ServerPlayer player) || player.isCreative()) return;
         if (Carrying.moving(player)) return; // a lift, not a break (#298)
-        SkillXpTable.Award a = SkillXpTable.INSTANCE.forBlock(event.getState());
+        work(player, SkillXpTable.INSTANCE.forBlock(event.getState()));
+    }
+
+    /** The one work path: calories always, skill XP when the table names the block (also {@link HarvestEvents}). */
+    static void work(ServerPlayer player, SkillXpTable.Award a) {
         PlayerData data = ExileXp.of(player);
         data.calories().drain(a == null ? SkillXpTable.BASE_WORK_CALORIES : a.calories());
         if (a != null) ExileXp.award(player, a.skill(), a.xp());

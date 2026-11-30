@@ -3,10 +3,13 @@ package com.cybersicilian.exile_tinkers.compat.irons;
 import com.cybersicilian.exile.rules.gunsmithing.GunStats;
 import com.cybersicilian.exile_tinkers.gunsmith.GunAdapter;
 import com.cybersicilian.exile_tinkers.gunsmith.GunBuild;
+import com.cybersicilian.exile_tinkers.gunsmith.GunWear;
 import com.cybersicilian.exile_tinkers.gunsmith.Gunsmith;
 import com.cybersicilian.exile_tinkers.vise.ItemFitter;
 import com.cybersicilian.exile_tinkers.vise.Vise;
 import io.redspace.irons_artifice.api.ComposeShotEvent;
+import io.redspace.irons_artifice.api.GunAboutToShootEvent;
+import io.redspace.irons_artifice.api.GunShootEvent;
 import io.redspace.irons_artifice.data.ComponentType;
 import io.redspace.irons_artifice.data.ShotComponents;
 import io.redspace.irons_artifice.data.Value;
@@ -37,6 +40,16 @@ public final class IronsArms implements GunAdapter, ItemFitter {
         Gunsmith.register(INSTANCE);
         Vise.register(INSTANCE);
         NeoForge.EVENT_BUS.addListener(IronsArms::onCompose);
+        NeoForge.EVENT_BUS.addListener((GunAboutToShootEvent e) -> {
+            if (GunWear.misfires(e.getEntity(), e.getShotProfile().itemStack())) {
+                e.setCanceled(true);
+            }
+        });
+        NeoForge.EVENT_BUS.addListener((GunShootEvent.Post e) -> {
+            if (!e.getEntity().level().isClientSide) {
+                GunWear.fired(e.getShotProfile().itemStack());
+            }
+        });
     }
 
     static void onCompose(ComposeShotEvent event) {

@@ -10,9 +10,12 @@
     "pack.BackpackOpenPayloadMixin",
     "pack.BackpackContextItemAccess",
     "pack.TransferLockedRowsMixin",
+    "pack.CraftingUpgradeStationMixin",
     "ae2.InscriberCleanRoomMixin",
     "goety.SoulEnergyMixin",
-    "goety.DarkAltarSoulsMixin"
+    "goety.DarkAltarSoulsMixin",
+    "vitae.AnimaBodyBarMixin",
+    "botania.ManaItemHandlerBodyBarMixin"
   ],
   "client": [
     "pack.client.StorageScreenBandMixin",

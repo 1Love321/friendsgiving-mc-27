@@ -4,8 +4,8 @@
     python3 tools/progression/generators/fauna/gen_fauna.py --index DIR [--check]
 
 DIR is a content index of the mods' jars (tools/progression/index_jars.py). Writes:
-  - docs/progression/ledger/fauna.csv                        every mob, item call and enchantment
-  - datapacks/exile-progression/data/<ns>/recipe/...         recipes of cut items, and RECIPE_CUTS, switched off
+  - docs/progression/ledger/fauna.csv                        every mob, item call, enchantment and recipe cut
+  - datapacks/exile-progression/data/<ns>/recipe/...         recipes of cut items, RECIPES and RECIPE_CUTS, switched off
   - datapacks/exile-progression/data/<path>                  OVERRIDES: whole files the family replaces
   - datapacks/exile-progression/data/<ns>/loot_table/...     mob loot with the cut items taken out
   - datapacks/exile-progression/data/naturalist/neoforge/biome_modifier/exile_fauna_dedupe.json
@@ -23,7 +23,7 @@ import argparse, csv, fnmatch, glob, io, json, os, re, sys
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from fauna_table import (ALCHEMY, CRITTERS, CRITTERS_GONE, DEDUPE, ENCHANTMENTS, FOODS, HIDES, ITEMS,  # noqa: E402
                          LOOT_SWAP, LOOT_SWAP_NAMESPACES, MIDBOSSES, MOBS, OVERHAUL_ACTS, OVERHAUL_EXTRA, OVERRIDES,
-                         PLACES, RECIPE_CUTS, TINKERS, VANITY)
+                         PLACES, RECIPE_CUTS, RECIPES, TINKERS, VANITY)
 from hostile_book import BOOK as LINES  # noqa: E402  (the lines' text goes into lang via book_lines.py)
 
 ROOT = os.path.abspath(os.path.join(os.path.dirname(__file__), "../../../.."))
@@ -199,6 +199,9 @@ def mob_rows(idx, table, gen, sp):
         rows.append([ns, f"enchantment:{ns}:{ench}", "", "enchantment", "-",
                      "Not on any table, trade or loot: the vanilla family's enchantment tags leave it out", "", "", "",
                      "cut", "datapack", rep or "nothing: no Tinkers counterpart", ""])
+    for ns, path, label, rep, why in RECIPES:
+        rows.append([ns, f"recipe:{ns}:{path}", label, "recipe", "-", "Recipe removed", "", "", "", "cut", "datapack",
+                     rep, why])
     return rows
 
 
@@ -217,11 +220,19 @@ def extra_rows():
 
 
 def write_ledger(rows):
+    """The generated rows, then every row already in the ledger for a mod this generator doesn't write (Species and the
+    trough are hand-written there), so a rerun never drops another pass's rows."""
+    path = os.path.join(ROOT, "docs/progression/ledger/fauna.csv")
+    owned = {r[0] for r in rows}
+    kept = []
+    if os.path.exists(path):
+        with open(path, newline="", encoding="utf-8") as f:
+            kept = [r for r in list(csv.reader(f))[1:] if r and r[0] not in owned]
     buf = io.StringIO()
     w = csv.writer(buf, lineterminator="\n")
     w.writerow(["mod", "item", "name", "kind", "act", "gate", "station", "skill", "level", "change", "mechanism",
                 "replaced_by", "notes"])
-    w.writerows(rows)
+    w.writerows(rows + kept)
     emit(os.path.join(ROOT, "docs/progression/ledger/fauna.csv"), buf.getvalue())
 
 
@@ -246,6 +257,10 @@ def write_recipes(idx, final):
     for rid, _rep, _why in RECIPE_CUTS:
         ns, p = rid.split(":", 1)
         OWNED.append(os.path.join(DP, ns, "recipe", p + ".json"))
+        emit(OWNED[-1], js(OFF))
+        n += 1
+    for ns, path, *_ in RECIPES:
+        OWNED.append(os.path.join(DP, ns, "recipe", path + ".json"))
         emit(OWNED[-1], js(OFF))
         n += 1
     return n

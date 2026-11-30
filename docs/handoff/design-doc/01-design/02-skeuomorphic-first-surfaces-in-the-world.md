@@ -44,9 +44,9 @@ Game settings, the pause screen and server lists are outside the world and stay 
 
 ## Progression map
 
-The pack is played in twelve acts. Each act ends with a boss, and each boss drops a core that the next act's tech needs. Act 8, the Ender Dragon, starts Hardmode (the Second Starfall). Act 10 is the four Reaches, pillar-style dimensions as large as the Nether or the End, played in any order. Each Reach ends in a boss that drops a key. The Stellar Cannon fires the four keys to open the Dark Realm, where the Hollow Star is fought.
+The pack is played in eleven acts, 0 to 10. Each act ends with a boss, and each boss drops a core that the next act's tech needs. Act 8, the Ender Dragon, starts Hardmode (the Second Starfall). Act 10, the final act, is the four Reaches, pillar-style dimensions as large as the Nether or the End, played in any order. Each Reach ends in a boss that drops a key. The Stellar Cannon fires the four keys to open the Dark Realm, still Act 10, where the Hollow Star is fought.
 
-&#91;embedded content: progression map · 12 acts, 4 Reaches, 1 finale\]
+&#91;embedded content: progression map · 11 acts, 4 Reaches, 1 finale\]
 
 What each act gives you. Level bands are Exile Core monster levels (and the item level of their drops). Coins are the highest coin that act's trade deals in.
 
@@ -55,15 +55,14 @@ What each act gives you. Level bands are Exile Core monster levels (and the item
 | 0 Landfall | none | Hand tools from the Tinkers part builder, Eco logging, campfire cooking, Create andesite | Overworld surface | Stone, flint, wood, copper | 1–5 | Copper |
 | 1 The Tolling Ring | Cracked Tuning Fork, at night | Create brass tier, the smeltery's first casts | Starfall craters | Iron, zinc, tin, Starglass | 5–12 | Copper |
 | 2 Splinter Matriarch | Three Discord Hearts broken | The Harmonizer (purifier), Shardglass parts | The Dissonance, purified | Shardglass, lead | 12–20 | Silver |
-| 3 Mossback Engine | The shrine's heart repaired with Create parts | First electricity (Crafts and Additions), first multiblocks | Verdigris Wilds shrines | Verdigris, bronze | 20–28 | Silver |
+| 3 Mossback Engine | The shrine's heart repaired with Create parts | First electricity (Crafts and Additions), first multiblocks, Ars Nouveau and Botania | Verdigris Wilds shrines | Verdigris, bronze | 20–28 | Silver |
 | 4 Foundry Keeper | The bound Archivist, in the Sunken Foundry | Tinkers foundry and alloying, the forging step's quench | The Descent, the only way into the Nether | Nether metals | 28–36 | Silver |
-| 5 Overworld bosses | Their own structures | Mid-tier Tinkers materials from their cores | The reworked Nether | Cobalt, Nether alloys | 36–45 | Gold |
-| 6 The Warden | A Sculk Tuning Bell, in an Ancient City | Echo resonators: Apotheosis enchanting tiers, Ars Nouveau | The deep Deep Dark, and past the Warden the Otherside (Deeper and Darker: its portal in the Ancient City opens with the Heart of the Deep, the Warden's drop) | Echo-bearing ores | 45–55 | Gold |
+| 5 Overworld bosses | Their own structures | Mid-tier Tinkers materials from their cores, Neo Vitae | The reworked Nether | Cobalt, Nether alloys | 36–45 | Gold |
+| 6 The Warden | A Sculk Tuning Bell, in an Ancient City | Echo resonators: Apotheosis enchanting tiers, the eldritch school | The deep Deep Dark, and past the Warden the Otherside (Deeper and Darker: its portal in the Ancient City opens with the Heart of the Deep, the Warden's drop) | Echo-bearing ores | 45–55 | Gold |
 | 7 The Wither | The Nether fortress altar | AE2, Oritech power, the first infinite sources | Nether fortresses, wide open | Nether Star alloys | 55–65 | Gold |
 | 8 The Ender Dragon | The End | Hardmode recipes, CelesTech rockets | The outer End | End and asteroid ores | 65–75 | Platinum |
 | 9 Second wave | Woken by the Second Starfall | The CelesTech space tier, the Stellar Cannon's frame | Orbit and the Moon | Space metals | 75–85 | Platinum |
-| 10 The four Reaches | Each Reach's own tech gate (below) | Each key's tech: motion, heat, current, light | The Gearward, the Kiln, the Stormwire, the Prism | One exotic per Reach | 85–95 | Platinum |
-| 11 The Dark Realm | The four keys, fired from the Stellar Cannon | None: this is the end | The Dark Realm | None | 95–100 | Platinum |
+| 10 The final act: the four Reaches, then the Dark Realm | Each Reach's own tech gate (below); then the four keys, fired from the Stellar Cannon | Each key's tech: motion, heat, current, light; past the Dark Realm none, this is the end | The Gearward, the Kiln, the Stormwire, the Prism; then the Dark Realm | Tensium, Pyrrhium, Fulgurium, Prismium (one per Reach), then Nullium | 85–100 | Platinum |
 
 **The four Reaches.** Each is gated by the tech it's named for, so you need your whole factory to reach all four: the Gearward needs a Create kinetic gate, the Kiln a Tinkers foundry gate, the Stormwire an FE gate (AE2 or Mekanism power), and the Prism a CelesTech optics gate. The Terraria-track thread designs the Reaches themselves; their ores get rows in the ore data pack.
 

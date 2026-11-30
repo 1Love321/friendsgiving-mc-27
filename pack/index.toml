@@ -33,6 +33,10 @@ file = "config/Weather2/Wind.toml"
 hash = "d1408bc6718126bf2a794c25520c87152e781987da8a12af4703a88c305dce51"
 
 [[files]]
+file = "config/accdelight.json"
+hash = "a1b31e07d9a68db706efc28a11a667543b8c166d41f4f18f1d6201c33c324658"
+
+[[files]]
 file = "config/aether-client.toml"
 hash = "f12705548bf3c00a7e7fd6d57b1ff9575d18bdd07978ce5f1bd659babb60e068"
 
@@ -46,7 +50,7 @@ hash = "e17152b5124d6e641739a694b01a14e6946c57eb002f0eed877eb02b06721fe4"
 
 [[files]]
 file = "config/alexscaves-general.toml"
-hash = "019ce68be16d936cc03a2c63d47ab2341e54436c27e9ac26f3585230800fae83"
+hash = "fe8c7bc9a0d7d05403b35bfe33fd4219da77639935a146054d1704814a6aa3ab"
 
 [[files]]
 file = "config/almostunified/placeholders.json"
@@ -65,6 +69,10 @@ file = "config/almostunified/unification/materials.json"
 hash = "ce84413ceb7535ed407210e180f18a62d89029f5c70b4ec578e64f51e33db79d"
 
 [[files]]
+file = "config/amcdelight.json"
+hash = "fabe75fdb1f3bfd2a57e57805cf58de5dd5ed451eadb195d4f69e522723d7d7e"
+
+[[files]]
 file = "config/amendments-common.toml"
 hash = "5b899963981adc55f31bc157cad15caca13089e29ff66605f3dab0e4ef2e64dc"
 
@@ -78,7 +86,7 @@ hash = "081ada514e7b0be55acd800244360b23757ebc2222e2467a39ac4e0ab78c2edd"
 
 [[files]]
 file = "config/ars_nouveau-common.toml"
-hash = "45881919f4bb91de76931d1fbfe5c861c583a8e37ed828527f3a389817306386"
+hash = "9ef625fe8947bc27321363a158eb4b244b9ad17bcd8a809648400fc38544f8d3"
 
 [[files]]
 file = "config/ars_nouveau-server.toml"
@@ -230,7 +238,7 @@ hash = "815c32361f87b16b872f67b30509c448caf4c130b820c8589c221a462e8c237b"
 
 [[files]]
 file = "config/create_power_loader-server.toml"
-hash = "b70754f4f6a8b74808b098e2d0b1c236cdf0f2d5fa05e7e035d35194c85ea26c"
+hash = "541f91a604d14cca77b783247a0a80b89ee804cbd39050054f77e22bbe7964f5"
 
 [[files]]
 file = "config/create_stats-common.toml"
@@ -257,6 +265,10 @@ file = "config/createdieselgenerators-server.toml"
 hash = "5bf145e3bcd193e2ddcb59bcb0546c39aa91589c3625d4b26778adf3a06184e7"
 
 [[files]]
+file = "config/createhorsepower-server.toml"
+hash = "c616bc0db3cf34ce54982ca8762e84badb0ab13e65cfb41febfa7b33ff0e8287"
+
+[[files]]
 file = "config/crittersandcompanions-common.json5"
 hash = "e42497f9c23c999946e629aada530be39fe333a5eb06b168c44ec24bcea6b8ce"
 
@@ -274,7 +286,7 @@ hash = "1673b1e9ca60de26cb0c6c246e7d9a37819469f3e0e56bbc4137b15d0b50dcb7"
 
 [[files]]
 file = "config/defaultoptions/keybindings.txt"
-hash = "afa520ff7325867f6fb9c9e4c40df682be9a948dd8b1fefee3abd104e8330a89"
+hash = "04b03457233c6c9a9946fba5f31f9c9b615f17e5542372456c0e1df7c8104c66"
 
 [[files]]
 file = "config/drippyloadingscreen/options.txt"
@@ -299,6 +311,10 @@ hash = "6e2a14be48810e735db5b754003f18e6c72a8c6de9e805b432f9670cb1b8d14a"
 [[files]]
 file = "config/everycomp-hazardous.toml"
 hash = "f4fb1c7383451603f4565004d31219998961ad7f65137323ff83496b810f6406"
+
+[[files]]
+file = "config/exposure-server.toml"
+hash = "ecb881cf0f8827931c9a148b41d4d84dab760b0863c34ea8abaee08b4f9f09af"
 
 [[files]]
 file = "config/extendedae-common.toml"
@@ -363,6 +379,14 @@ hash = "17e819f8dddf4ad1c88a69204042e7417d7f9fdd853b5c54ac5361e5a8c92115"
 [[files]]
 file = "config/goety/goety.toml"
 hash = "dd6b314685b62d08839806dbd8fb7b86113a6a386bdcd64c8bdaa1c9da5dde3e"
+
+[[files]]
+file = "config/horseman-server.toml"
+hash = "dc0fae1fec5cb0863b402a732cccad44a0fef99cf3c0f23338243c5dd15a5ff6"
+
+[[files]]
+file = "config/immersive_melodies.json"
+hash = "80507a5abd8ab605ab8e52ffa5d43157facb06902b56f39b3f28e8defec68b42"
 
 [[files]]
 file = "config/immersive_portals.json"
@@ -502,7 +526,7 @@ hash = "d702ec7b8a124a526ed773c9f023c496f0d2740acfc0d5e8718f1c752fb1bf72"
 
 [[files]]
 file = "config/vinery-common.toml"
-hash = "3216bcd010693935be80aad8f69ebe9ae726584edcd1afb7b7fe61f0536401c7"
+hash = "8a1870c036b9039ff713a929186f60d0fc2b7092463a1424e8d160dcef3d77a4"
 
 [[files]]
 file = "config/wildernature-common.toml"
@@ -1001,6 +1025,11 @@ metafile = true
 [[files]]
 file = "mods/create-harmonics.pw.toml"
 hash = "30ddc5e1982a7854e74c60a7f428b6f679524dcd762fdcb5975aecc417956aa3"
+metafile = true
+
+[[files]]
+file = "mods/create-horse-power.pw.toml"
+hash = "a12996b593450756ebe5b374f8d7ce8969d5460d5141a4ed956c44b3387c584d"
 metafile = true
 
 [[files]]
@@ -1521,6 +1550,11 @@ metafile = true
 [[files]]
 file = "mods/healing-campfire.pw.toml"
 hash = "742d709975ec28bb22491d3abb5bc3009fbd75b8ccb2751b54f4e359a7018e73"
+metafile = true
+
+[[files]]
+file = "mods/horseman.pw.toml"
+hash = "018e97e8393dd17294a49693063a8dd4f42b2930708c4cc745ee9751f2f279c3"
 metafile = true
 
 [[files]]

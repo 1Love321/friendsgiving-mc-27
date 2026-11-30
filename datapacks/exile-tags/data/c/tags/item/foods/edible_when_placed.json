@@ -14,14 +14,6 @@
       "required": false
     },
     {
-      "id": "meadow:cheese_wheel",
-      "required": false
-    },
-    {
-      "id": "meadow:goat_cheese_wheel",
-      "required": false
-    },
-    {
       "id": "oceansdelight:stuffed_squid",
       "required": false
     },

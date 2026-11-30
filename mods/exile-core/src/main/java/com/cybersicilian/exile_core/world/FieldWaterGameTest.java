@@ -42,10 +42,14 @@ public final class FieldWaterGameTest {
         return wheat;
     }
 
-    /** Runs {@code body} with the plot painted {@code biome}, then paints the old biome back. */
+    /**
+     * Runs {@code body} with the plot painted {@code biome}, then paints the old biome back. A block's biome is read
+     * from a jittered pick among the 4-block cells round it ({@code BiomeManager}), so the paint reaches well past the
+     * crop on every side, height too; painting only the plot left the crop reading the old biome at some test spots.
+     */
     private static void inBiome(GameTestHelper h, ResourceKey<Biome> biome, Runnable body) {
         ServerLevel level = h.getLevel();
-        BlockPos from = h.absolutePos(new BlockPos(-5, 0, -5)), to = h.absolutePos(new BlockPos(5, 3, 5));
+        BlockPos from = h.absolutePos(new BlockPos(-8, -6, -8)), to = h.absolutePos(new BlockPos(8, 10, 8));
         Holder<Biome> before = level.getBiome(h.absolutePos(CROP));
         Holder<Biome> paint = level.registryAccess().registryOrThrow(Registries.BIOME).getHolderOrThrow(biome);
         FillBiomeCommand.fill(level, from, to, paint);
