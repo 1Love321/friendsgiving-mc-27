@@ -127,5 +127,16 @@ In peacetime the post is where the town is run from:
 
 - More invasions after the first, and who moves in after each: proposed in
   [invasions-and-defense.md](invasions-and-defense.md) (#554).
-- The Command Post block's recipe and act (Act 1 assumed), and whether 12 blocks is the right height.
-- Whether the post should also show the town's stockpiles and rooms (Reign of Nether's building view).
+
+## Settled by default (#423, 2026-11-29)
+
+Under the standing rule (sensible defaults, recorded in `docs/progression/DESIGN-CALLS.md` § "command post"):
+
+- **Act and recipe.** The Command Post is an Act 1 block, so a town can be commanded from its first
+  raid. The recipe stays planks, a map and two sheets of paper; a map is what you command from.
+- **Height.** 12 blocks above the ground (`CommandConfig.minElevation`), sight 160 blocks (`sightRange`): a two-storey
+  watchtower on a hill clears it, a hut does not. Both are config values, so a play-test can move them.
+- **Art.** The placeholder model is replaced by an original design drawn by vanilla's rules (the block-art rule:
+  never a recolour), a map table on a raised frame. That is the art lane's piece.
+- **The building view** (Reign of Nether's: the town's stockpiles and rooms from the post) waits until the stockpile
+  and room wiring (#27) reads the world; then it is a tab of the post's roster, not a new screen.

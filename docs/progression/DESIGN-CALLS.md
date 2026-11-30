@@ -530,3 +530,17 @@ Ian, 2026-11-29: MCA Reborn as the baseline. "Marriage, pregnancy, family trees 
    (a). Invasions are Frontier's and the Command Post's one system, raised by pollution and the town; a second
    trigger on a moon would make two systems decide when a town is attacked (rule 1). The blood moon stays a dangerous
    night to be indoors, which the sleep block already says.
+
+## command post (#423)
+
+Calls 3 to 5 of #423 (calls 1 and 2, more invasions and who moves in, are #554's), settled by default; the full text
+is in `docs/invasions-and-command.md` § "Settled by default".
+
+1. **Act 1, the present recipe** (planks, a map, paper). Options: Act 1; or Act 2 with the second-act tools. Applied:
+   Act 1, so a town can be commanded from its first raid.
+2. **12 blocks up, 160 blocks of sight** (config). Options: lower (6, a rooftop) or higher (20, a real tower).
+   Applied: 12; a play-test may move it.
+3. **Art by the block-art rule:** an original map-table-on-a-frame design, no recolour. Applied: placeholder kept until
+   the art lane draws it.
+4. **Building view later:** the post's roster grows a stockpiles-and-rooms tab once #27 reads them from the world.
+   Applied: not built now.
