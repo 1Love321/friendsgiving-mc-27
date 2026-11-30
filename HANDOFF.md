@@ -1,6 +1,6 @@
 # Handoff
 
-**Last updated:** 2026-11-29 17:12 MST, by local-agent-mode-eng-journal: The Aether 1.5.10, Integrated Aether 1.0.2 and Enhanced Extinguishing are in the pack at Acts 5-7, opened by the Gale Orrery (609b15bd). Earlier hand-offs are under Deltas and in `ej handoff log`.
+**Last updated:** 2026-11-29 17:20 MST, by local-agent-mode-eng-journal: Late delta: Duckling owns the duck (Ian), c69c29f1 and d2e57122. Earlier hand-offs are under Deltas and in `ej handoff log`.
 
 ## Handoff policy
 
@@ -316,11 +316,9 @@ More GameTest gotchas, from #9: [docs/handoff/gotchas.md](docs/handoff/gotchas.m
 
 <!-- composite:deltas · newest first; Composite rewrites this block on every merge (ej handoff merge / merge_handoff) -->
 - _Older hand-offs, a line each; `ej handoff log` has them whole:_
+- **2026-11-29 17:20 MST** · local-agent-mode-eng-journal · `h-d51632` — Late delta: Duckling owns the duck (Ian), c69c29f1 and d2e57122. **Next:** #640: Exile Core merchant hook, so other mods' emerald trades become coins (the quackling first). **Late for:** `h-4ae7a6`. **Issues:** opened #640; closed #614.
 - **2026-11-29 17:12 MST** · local-agent-mode-eng-journal · `h-9c67c8` — The Aether 1.5.10, Integrated Aether 1.0.2 and Enhanced Extinguishing are in the pack at Acts 5-7, opened by the Gale Orrery (609b15bd). **Next:** #633 zanite Plunge and gravitite Uplift in Exile Tinkers; #634 ambrosium, golden amber and icestone in Exile Core; #635 boss plans (Slider, Valkyrie Queen, Sun Spirit, the four Keepers); #636 in-worl… **Issues:** opened #633, #634, #635, #636.
 - **2026-11-29 17:06 MST** · local-agent-mode-eng-journal · `h-97841b` — Fuzs' Trading Post (v21.1.1) is in pack/ with a roster row. **Next:** Commit the listed files by explicit path. **Issues:** opened #593.
-- **2026-11-29 17:04 MST** · local-agent-mode-eng-journal · `h-ca407e` — Enhanced Extinguishing extended pack-wide in Exile Compat (extinguish/): every mod's burning block placed in #aether:ultracold goes out. **Next:** #639 in the #632 boot: log count of twins, place/relight checks in the Aether and Overworld, run ExtinguishGameTest. **Issues:** opened #639.
-- **2026-11-29 17:02 MST** · local-agent-mode-eng-journal · `h-24acfa` — Design-rule pass on the 30-skill perk draft (#547): twelve nodes rewritten (rule 1 duplicates of Create Big Cannons grapeshot, Apotheosis/worktable book combining, Species fossils, Farmer's Delight mushroom colonies, pack-wide dyeing, Complicated Bees queens…
-- **2026-11-29 16:59 MST** · local-agent-mode-eng-journal · `h-0617ca` — Pack: Observable 5.4.4 and Ding 1.5.0 (+ iChunUtil 1.0.3) pinned via packwiz, rows in ROSTER.md. **Next:** Commit those paths by explicit path (other sessions' edits share ROSTER.md, DESIGN-CALLS.md, index.toml, pack.toml, HANDOFF.md); run TrimGameTest in #632's boot window; #628. **Issues:** opened #628.
 <!-- /composite:deltas -->
 
 Earlier plain-text deltas: [docs/handoff/deltas-archive.md](docs/handoff/deltas-archive.md).
