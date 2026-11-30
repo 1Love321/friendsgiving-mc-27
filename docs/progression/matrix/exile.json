@@ -31,6 +31,7 @@
             {"from": "twilightforest:drying", "via": "material", "what": "jerky from the drying rack (foods/twilightforest.json)"},
             {"from": "twilightforest:dimension", "via": "drop", "what": "Twilight berries, venison and dishes (foods/twilightforest.json)"},
             {"from": "naturalist:animals", "via": "drop", "what": "wild meats with calories and food poisoning"},
+            {"from": "duckling:ducks", "via": "drop", "what": "duck meat and duck eggs (foods/duckling.json)"},
             {"from": "alexsmobs:creatures", "via": "drop", "what": "wild meats and fish"},
             {"from": "tide:fishing", "via": "drop", "what": "Tide's fish"}
           ]},
@@ -104,7 +105,9 @@
             {"from": "light_bulb_addon_create_crafts_and__addions:fittings", "via": "host", "what": "scored as furniture (exile/furniture/light_bulb_addon_create_crafts_and__addions.json)"},
             {"from": "create_things_and_misc:decor", "via": "host", "what": "scored as furniture (exile/furniture/create_things_and_misc.json)"},
             {"from": "handcrafted:furniture", "via": "host", "what": "scored as furniture (exile/furniture/handcrafted.json)"},
-            {"from": "mcwfurnitures:furniture", "via": "host", "what": "scored as furniture (exile/furniture/mcwfurnitures.json)"}
+            {"from": "mcwfurnitures:furniture", "via": "host", "what": "scored as furniture (exile/furniture/mcwfurnitures.json)"},
+            {"from": "mcwholidays:holidays", "via": "host", "what": "scored as furniture (exile/furniture/mcwholidays.json)"},
+            {"from": "mcwlights:lights", "via": "host", "what": "scored as furniture (exile/furniture/mcwlights.json)"}
           ]},
         "kits": {"name": "Backgrounds and starter kits", "pillar": "survive", "act": 0,
           "root": "Chosen at the first wake.",
@@ -133,6 +136,7 @@
           "takes": [
             {"from": "exile_commons:towns", "via": "trade", "what": "what towns make and need"},
             {"from": "exile_frontier:bosses", "via": "drop", "what": "coins from bosses"},
+            {"from": "neovitae:demon_realm", "via": "drop", "what": "gold coins and diamond chips from the Demon Realm's chests"},
             {"from": "mowziesmobs:bosses", "via": "drop", "what": "coins in boss loot"},
             {"from": "twilightforest:bosses", "via": "drop", "what": "coins in boss loot"},
             {"from": "incendium:nether", "via": "drop", "what": "coins in Incendium chests"},
@@ -163,8 +167,7 @@
           "root": "Built at world creation; the Wake Hall is spawn.",
           "role": "The dungeon at the world's centre: spawn, the labyrinth, and the only way into the Nether."},
         "biomes": {"name": "Frontier biomes", "pillar": "explore", "act": 0,
-          "role": "Story biomes (Verdigris Wilds) placed into the overworld's biome map.",
-          "gap": "#427",
+          "role": "Story biomes placed into the overworld's biome map: the Verdigris Wilds' boulders are patina copper, the pack's source of verdigris.",
           "takes": [
             {"from": "terralith:biomes", "via": "place", "what": "the biome map it slots into"}
           ]},
@@ -193,7 +196,8 @@
             {"from": "aquamirae:ice_maze", "via": "host", "what": "a bestiary page per mob and boss"},
             {"from": "deeperdarker:otherside", "via": "host", "what": "a bestiary page per mob"},
             {"from": "crittersandcompanions:animals", "via": "host", "what": "a bestiary page per mob, weaknesses from the Systema"},
-            {"from": "hybrid_birds:birds", "via": "host", "what": "a bestiary page per mob, weaknesses from the Systema"}
+            {"from": "hybrid_birds:birds", "via": "host", "what": "a bestiary page per mob, weaknesses from the Systema"},
+            {"from": "duckling:ducks", "via": "host", "what": "a bestiary page per mob, weaknesses from the Systema"}
           ]}
       }
     },

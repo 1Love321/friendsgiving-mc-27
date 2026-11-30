@@ -998,10 +998,8 @@
     },
     {
       "id": "neovitae:dungeon_ore",
-      "act": 8,
-      "change": "keep",
-      "skill": "mining",
-      "level": 55
+      "act": -1,
+      "change": "cut"
     },
     {
       "id": "neovitae:dungeon_pillar_cap",
@@ -1694,9 +1692,8 @@
     },
     {
       "id": "neovitae:hellforged_block",
-      "act": 7,
-      "change": "keep",
-      "station": "exile:workbench"
+      "act": -1,
+      "change": "cut"
     },
     {
       "id": "neovitae:hellforged_dust",
@@ -1785,11 +1782,8 @@
     },
     {
       "id": "neovitae:ingot_hellforged",
-      "act": 7,
-      "change": "keep",
-      "skill": "smithing",
-      "level": 46,
-      "station": "exile:forge"
+      "act": -1,
+      "change": "cut"
     },
     {
       "id": "neovitae:input_routing_node",
@@ -2570,14 +2564,13 @@
     },
     {
       "id": "neovitae:raw_demonite",
-      "act": 7,
-      "change": "keep"
+      "act": -1,
+      "change": "cut"
     },
     {
       "id": "neovitae:raw_demonite_block",
-      "act": 7,
-      "change": "keep",
-      "station": "exile:workbench"
+      "act": -1,
+      "change": "cut"
     },
     {
       "id": "neovitae:raw_spiritus",

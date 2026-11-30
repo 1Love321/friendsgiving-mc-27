@@ -33,6 +33,18 @@ file = "config/Weather2/Wind.toml"
 hash = "d1408bc6718126bf2a794c25520c87152e781987da8a12af4703a88c305dce51"
 
 [[files]]
+file = "config/aether-client.toml"
+hash = "f12705548bf3c00a7e7fd6d57b1ff9575d18bdd07978ce5f1bd659babb60e068"
+
+[[files]]
+file = "config/aether-common.toml"
+hash = "485a590d4e49958b833448b7379df1da6919a235ffd441b2b2e3d177eece8742"
+
+[[files]]
+file = "config/aether-server.toml"
+hash = "e17152b5124d6e641739a694b01a14e6946c57eb002f0eed877eb02b06721fe4"
+
+[[files]]
 file = "config/almostunified/placeholders.json"
 hash = "0fccb71450eb5b0394eff881b2f920d78937f28854c85c387190c5b4b06834f4"
 
@@ -206,7 +218,7 @@ hash = "815c32361f87b16b872f67b30509c448caf4c130b820c8589c221a462e8c237b"
 
 [[files]]
 file = "config/create_power_loader-server.toml"
-hash = "b70754f4f6a8b74808b098e2d0b1c236cdf0f2d5fa05e7e035d35194c85ea26c"
+hash = "541f91a604d14cca77b783247a0a80b89ee804cbd39050054f77e22bbe7964f5"
 
 [[files]]
 file = "config/create_stats-common.toml"
@@ -231,6 +243,10 @@ hash = "4577540adf17d95d8f76fe7ae7d4b004efba591fc91822ee30f77dc1283014ae"
 [[files]]
 file = "config/createdieselgenerators-server.toml"
 hash = "5bf145e3bcd193e2ddcb59bcb0546c39aa91589c3625d4b26778adf3a06184e7"
+
+[[files]]
+file = "config/createhorsepower-server.toml"
+hash = "c616bc0db3cf34ce54982ca8762e84badb0ab13e65cfb41febfa7b33ff0e8287"
 
 [[files]]
 file = "config/crittersandcompanions-common.json5"
@@ -262,11 +278,11 @@ hash = "476cf01bddc074534d273113c372c5106f249780c6812d2d65e1d471c192dae2"
 
 [[files]]
 file = "config/everycomp-entries.toml"
-hash = "e262d96927bd38d560e8b5dc3732090047822cab0589edaef3c3e148639c40c2"
+hash = "6e2a14be48810e735db5b754003f18e6c72a8c6de9e805b432f9670cb1b8d14a"
 
 [[files]]
 file = "config/everycomp-hazardous.toml"
-hash = "f302701d20cddab587936ffed568d1fe30fa6f08eb3a93c7eff4dee8e284733e"
+hash = "f4fb1c7383451603f4565004d31219998961ad7f65137323ff83496b810f6406"
 
 [[files]]
 file = "config/extendedae-common.toml"
@@ -321,6 +337,10 @@ file = "config/garnished-server.toml"
 hash = "d0986145b8c48a15546fe14fb555c6fe6fc4bb26ae435c43c6f8c0d0babca8e7"
 
 [[files]]
+file = "config/horseman-server.toml"
+hash = "dc0fae1fec5cb0863b402a732cccad44a0fef99cf3c0f23338243c5dd15a5ff6"
+
+[[files]]
 file = "config/immersive_portals.json"
 hash = "9048dd6c24161cdbeb032cd4614c13b8cc9dd02bc0829a8cee54c5bcf36d7b2a"
 
@@ -362,7 +382,7 @@ hash = "b65cce3378485415100947dd114e38c28c202b3cc3a29d4dfa1d108e3e681b79"
 
 [[files]]
 file = "config/quark-common.toml"
-hash = "f5663e2fa571efd84fab32a0682863744003bb83a5ef772ebf006ddbdc0548dc"
+hash = "7736f6f2dafda1f94fb6b79247f9b189c09e2cee2546d9067acaa6323e695c71"
 
 [[files]]
 file = "config/railways-server.toml"
@@ -377,8 +397,16 @@ file = "config/rightclickharvest.json5"
 hash = "3b24a0a102084fb06c33f2bf8e231d4b2438c36c95161102dd5092f62ed4ec5d"
 
 [[files]]
+file = "config/rusticdelight-common.toml"
+hash = "665d686c1db45d75f9929547ca3578bbdf72244c6d0abfdc0fa7b8f2c9681b95"
+
+[[files]]
 file = "config/sable-server.toml"
 hash = "b56b169d0f244b32f0c9a9b58e70669c78f6a8b529b9f1e56fe2ffc028b8fa3f"
+
+[[files]]
+file = "config/serilum/healingcampfire.json"
+hash = "8b4a7de1c73da391293ebe72f2cf408275a6f69d81d5a5499f0f9a98458147c0"
 
 [[files]]
 file = "config/serilum/justmobheads.json"
@@ -450,6 +478,16 @@ metafile = true
 [[files]]
 file = "mods/ae2.pw.toml"
 hash = "e5a4c0315e40bab4b2ba410dd5d2dd8b7662eaea525c1b2e6bebfa35fe3e71c7"
+metafile = true
+
+[[files]]
+file = "mods/aether-enhanced-extinguishing.pw.toml"
+hash = "3ab0e784d15c52edda001697336bc3d7bceb1d016c89b166c77b10f6fb689737"
+metafile = true
+
+[[files]]
+file = "mods/aether.pw.toml"
+hash = "cc3f6e6e8f1838d16e47cce9241e32176279673efb1438ff4451ccffa9579b14"
 metafile = true
 
 [[files]]
@@ -558,6 +596,11 @@ hash = "3434f9ec77694349b7b83e79ef179be25c8eeae83049a75d154098edb5a19889"
 metafile = true
 
 [[files]]
+file = "mods/auth-me.pw.toml"
+hash = "f3ab8f1de5571de21ab2247fcfedef8a2bf40dcf0b2ac9e90d39689a20b9e7b4"
+metafile = true
+
+[[files]]
 file = "mods/azimuth-api.pw.toml"
 hash = "a14aa30b199bcc4fb3b382327be7cabb22ce03d8e780f68c3b8307136f0589d7"
 metafile = true
@@ -605,6 +648,11 @@ metafile = true
 [[files]]
 file = "mods/biolith.pw.toml"
 hash = "cc79b689faf345a5aa19ead3423726b6f87c267d686fb5807738e0cd20756679"
+metafile = true
+
+[[files]]
+file = "mods/block-runner.pw.toml"
+hash = "05884675211a3b35feddbdef24e8da4d970954a21e5e5586a9bf5a97a1103033"
 metafile = true
 
 [[files]]
@@ -883,6 +931,11 @@ hash = "30ddc5e1982a7854e74c60a7f428b6f679524dcd762fdcb5975aecc417956aa3"
 metafile = true
 
 [[files]]
+file = "mods/create-horse-power.pw.toml"
+hash = "a12996b593450756ebe5b374f8d7ce8969d5460d5141a4ed956c44b3387c584d"
+metafile = true
+
+[[files]]
 file = "mods/create-integrated-farming.pw.toml"
 hash = "c9506b73dff84761324a0248757ebe255164a8c92f759360a4191e53e6228466"
 metafile = true
@@ -1098,6 +1151,11 @@ hash = "d89b50af502aab4416e07fa8f92433a18fac11285fe1c39ebccea610dbfdd1e7"
 metafile = true
 
 [[files]]
+file = "mods/duckling.pw.toml"
+hash = "476221491bda103461f62cee975c913f96498e39ad21b68007272d667e9eb6d5"
+metafile = true
+
+[[files]]
 file = "mods/dungeons-and-taverns.pw.toml"
 hash = "b9244dca740d333c22f3425991fdd2fd40d3ae12384079a40a6fb7d4bca18a18"
 metafile = true
@@ -1288,6 +1346,11 @@ hash = "742d709975ec28bb22491d3abb5bc3009fbd75b8ccb2751b54f4e359a7018e73"
 metafile = true
 
 [[files]]
+file = "mods/horseman.pw.toml"
+hash = "018e97e8393dd17294a49693063a8dd4f42b2930708c4cc745ee9751f2f279c3"
+metafile = true
+
+[[files]]
 file = "mods/hybrid-api.pw.toml"
 hash = "d2a5dbd90b927d700febdfb08bd2ce5ef1ab5684fa1eee5ca2dc5e1a412f6551"
 metafile = true
@@ -1315,6 +1378,16 @@ metafile = true
 [[files]]
 file = "mods/incendium.pw.toml"
 hash = "391f5b0b0fcae3ce77be6ab211435228faec79cb92c50d69471c52ba36b139d6"
+metafile = true
+
+[[files]]
+file = "mods/integrated-aether.pw.toml"
+hash = "feb09404523f9947d8e9de2e786952d88bceaf77f6c6d1369dd4620eabedc471"
+metafile = true
+
+[[files]]
+file = "mods/integrated-api.pw.toml"
+hash = "b7cfca17d3eacf7f687a92cd6a9982595575b96bf59c32abdf02f48b4736c05f"
 metafile = true
 
 [[files]]

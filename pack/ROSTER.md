@@ -13,7 +13,7 @@ Dependencies pulled in automatically are listed under the mod that needs them. P
 | Applied Energistics 2 | `ae2` | 19.2.20 | LicenseRef-Multiple | Storage network; AE2 screens are an allowed menu (#38) |
 | Applied Energistics 2 Wireless Terminals | `applied-energistics-2-wireless-terminals` | 19.5.1 | MIT |  |
 | MEGA Cells | `mega` | 4.11.0 | LGPL-3.0-only | Late tier, Acts 8-9 |
-| Curios API | `curios` | 9.6.1+1.21.1 | LGPL-3.0-or-later | One generic accessory pool (3 to 6) and the back slot; every other mod's per-kind slots taken off the player (docs/accessories.md) |
+| Curios API | `curios` | 9.6.1+1.21.1 | LGPL-3.0-or-later | One generic accessory pool (3 to 6) and the back slot; every other mod's per-kind slots taken off the player (docs/accessories.md). Kept with Accessories on purpose (Ian, 2026-11-29, #516): our pool, combinations, HUD plate row and ammo slots are written against `CuriosApi`, and the Accessories Compatibility Layer runs every Curios slot on Accessories, so the player sees one slot system. Boot check: #632 |
 | Artifacts | `artifacts` | 13.2.5 | MIT | About 45 Terraria-style accessories found in loot, worn in the pool; combinations join them (docs/accessories.md) |
 | Almost Unified | `almostunified` | 1.21.1-1.4.2+neoforge | LicenseRef-All-Rights-Reserved |  |
 | EMI | `emi` | 1.1.24+1.21.1+neoforge | MIT |  |
@@ -55,7 +55,7 @@ Dependencies pulled in automatically are listed under the mod that needs them. P
 | Aquamirae | `aquamirae` | 7.2.13 | LicenseRef-Obscuria-Modding-License (OML 1.3: modpacks, configs and data packs allowed; no re-hosting, no rebranding of the mod itself) | The oceans at Acts 3-5 (#327): the Ice Maze, Maze Mother (Act 4 mini), Captain Cornelia (Act 5, the Shell Horn); all its gear cut, materials kept for Tinkers (#347). Ledger: depths family |
 | Alex's Caves Continued | `alexs-caves-continued` | 1.1.3+neoforge-1.21.1 | LGPL-3.0-only | Rare cave biomes (Ian, 2026-11-29). Same line as Alex's Mobs Continued. Placed like Aquamirae: not tied to rings, with act set by depth and payout. Its bosses join the bosses family, its uranium becomes the pack's one uranium, and nuke block damage is off (#574). Ledger: depths family |
 | Lootr | `lootr` | 1.21.1-1.11.38.127 | LicenseRef-All-Rights-Reserved |  |
-| Create: Let The Adventure Begin | `create-let-the-adventure-begin` | 4.1.1 | GPL-3.0-only |  |
+| Create: Let The Adventure Begin | `create-let-the-adventure-begin` | 4.1.1 | GPL-3.0-only | Castles, bunker, Juno's house and the Nether roof house off; the rest wait for the Exile Lens tour (docs/worldgen.md, #40) |
 | Dungeons and Taverns | `dungeons-and-taverns` | v4.4.4 | LicenseRef-All-Rights-Reserved | Taverns, illager hideouts and small dungeons (Ian, 2026-11-29). ARR, kept as a download reference. **Owes its Exile Lens tour** and a check against YUNG's set and the Commons village pools before a real world is made (#569) |
 | Trek | `trek` | B0.6.2+mod | MIT | **On trial** (Ian, 2026-11-29: "villages off"). 150+ vanilla-style structures from a datapack shipped as a jar. Its village replacement is overridden off, because villages are Commons'. Its structures go through the #158 adoption tour, then it is kept, trimmed or cut (#573) |
 | Explorify | `explorify` | v1.6.6 | LicenseRef-All-Rights-Reserved | Small vanilla-style structures across the overworld (Ian, 2026-11-29). ARR, kept as a download reference. Owes the same Exile Lens tour and overlap check as Dungeons and Taverns (#569) |
@@ -82,7 +82,7 @@ Added 2026-11-29 from Part 8 of `docs/inspiration/2026-11-29-games-and-mods.md` 
 
 | Mod | Slug | Version | License | Notes |
 |---|---|---|---|---|
-| Enhanced Celestials | `enhanced-celestials` | 6.0.2.6 | LGPL-3.0-only | Lunar events. Exile Core adds three quiet nights (Moth Night, Glow Tide, Aurora: fewer monsters, more critters; #458). Its own blood and harvest moons stay until the boot test |
+| Enhanced Celestials | `enhanced-celestials` | 6.0.2.6 | LGPL-3.0-only | Lunar events. Exile Core adds three quiet nights (Moth Night, Glow Tide, Aurora: fewer monsters, more critters; #458). Its own blood and harvest moons stay until the boot test. The blue moon's chest luck (diamonds, enchanted gear at any act) is emptied; fit against invasions, crops and the action bar: #613 |
 | Exposure | `exposure` | 1.9.21 | MIT | Cameras and photographs. A photo of a room carries its survey, which the Builder judges for commissions (#459) |
 | [ETF] Entity Texture Features | `entitytexturefeatures` | 7.2.8 | LGPL-3.0-only | Client only. Draws gilded critters gold by name (#457), and is the route for retexturing outlier mobs |
 | Effect Timer Plus | `effecttimerplus` | 2.2.7+1.21 | LGPL-3.0-only | Client only (Ian, 2026-11-29). Countdown and potency on status effect icons. UI kit check: #608 |
@@ -91,9 +91,9 @@ Added 2026-11-29 from Part 8 of `docs/inspiration/2026-11-29-games-and-mods.md` 
 
 | Mod | Slug | Version | License | Notes |
 |---|---|---|---|---|
-| Tectonic | `tectonic` | 3.0.28-neoforge-21.1 | MIT |  |
+| Tectonic | `tectonic` | 3.0.28-neoforge-21.1 | MIT | Default preset (#40) |
 | Lithostitched | `lithostitched` | 1.8.1-neoforge-21.1 | MIT |  |
-| Terralith | `terralith` | 2.6.2 | LicenseRef-Stardust-Labs-License |  |
+| Terralith | `terralith` | 2.6.2 | LicenseRef-Stardust-Labs-License | Its structures and recipe changes off (`pack/config/terralith.json`, #40) |
 | TerraBlender | `terrablender` | 4.1.0.8 (beta) | LGPL-3.0-only |  |
 | Incendium Legacy | `incendium` | 5.4.4 (alpha) | LicenseRef-Stardust-Labs-License | Alpha build. Brings its own weapons: convert or cut per the gear rule |
 | Amplified Nether | `amplified-nether` | 1.2.16 | LicenseRef-Stardust-Labs-License |  |
@@ -129,6 +129,7 @@ Added 2026-11-29 from Part 8 of `docs/inspiration/2026-11-29-games-and-mods.md` 
 | Create: Power Grid | `power-grid` | 0.6.2 | Apache-2.0 |  |
 | Create: Diesel Generators | `create-diesel-generators` | 1.21.1-1.3.16 | MIT |  |
 | Create: Better Motors | `create-better-motors` | 4.0.0 | MIT |  |
+| Create Horse Power | `create-horse-power` | mc1.21.1-1.1.0 | MIT | The Horse Crank, Act 1: a leashed draft animal walking a path turns a shaft (donkeys, mules and llamas too, `pack/config/createhorsepower-server.toml`). Modrinth lists JEI as required, but its `neoforge.mods.toml` (tag mc1.21.1-1.1.0) requires only Create and it has no JEI plugin; JEI is in the pack anyway, hidden under EMI (DESIGN-CALLS, #338) |
 | Create: Stats & Power | `create-graphs-power` | 1.16.0 | MIT |  |
 
 ## Create addons: processing and materials
@@ -158,7 +159,7 @@ Added 2026-11-29 from Part 8 of `docs/inspiration/2026-11-29-games-and-mods.md` 
 | Petrol's Parts | `petrols-parts` | 1.21.1-1.3.8 | LicenseRef-All-Rights-Reserved |  |
 | Create Encased | `create-encased` | 1.21.1-1.10.1-fix1 | MIT |  |
 | Create: Mixed Casing | `create-mixed-casing` | 1.1.1 | MIT |  |
-| Create: Power Loader | `create-power-loader` | 2.0.5-mc1.21.1 | MIT | Kept; chunk loading belongs to Outpost Deeds, so mitigate access to its loaders if they are needed (Ian, 2026-11-28; #72) |
+| Create: Power Loader | `create-power-loader` | 2.0.5-mc1.21.1 | MIT | Not needed, so both loaders are cut (Ian, 2026-11-28: keep only if needed; #72): recipes removed and every mode off (`pack/config/create_power_loader-server.toml`). Create trains run through unloaded chunks on their own, and stations sit in towns or under Outpost Deeds, which keep chunks loaded. The jar is a candidate to drop |
 | Create: Mobile Packages | `create-mobile-packages` | 1.21.1-0.7.8 | MIT |  |
 | Create: Frogport Reworked | `create-frogport-reworked` | 1.0.1 | LicenseRef-All-Rights-Reserved |  |
 | Create Contraption Terminals | `create-contraption-terminals` | 1.21.1-1.4.0 | MIT | Kept; to be retooled so it does not stand up Tom's Simple Storage as a second storage system (Ian, 2026-11-28; #73) |
@@ -173,6 +174,7 @@ Added 2026-11-29 from Part 8 of `docs/inspiration/2026-11-29-games-and-mods.md` 
 | Mod | Slug | Version | License | Notes |
 |---|---|---|---|---|
 | AstikorCarts Redux | `astikorcarts-redux` | 1.2.4 | MIT | Act 1 animal-drawn supply and animal carts, plows and other farm vehicles (#335) |
+| Horseman | `horseman` | 1.5.13 (NeoForge 1.21.1) | MIT | Riding fixes: hitch to a fence with a lead, a saddled horse stays where you left it, swimming, boats. Its Copper Horn is the Herder's whistle: binding a horse needs the Training perk (Core `exile/perk_uses/horseman.json`); hotbar error text off (`pack/config/horseman-server.toml`, #337) |
 | Create Aeronautics | `create-aeronautics` | 1.3.3+mc1.21.1 | LicenseRef-Simulated-Project-License | Ships, propellers and the Eco-style work vehicles (#381). Back 2026-11-29 (Ian) |
 | Sable | `sable` | 2.0.6+mc1.21.1 | LicenseRef-PolyForm-Shield-License-1.0.0 | Aeronautics' physics. One substep per tick (`pack/config/sable-server.toml`); `exile_compat` skips the step in a dimension with nothing to simulate (#203) |
 | Create: Ballast | `create-ballast` | 0.1.1 | LicenseRef-All-Rights-Reserved |  |
@@ -249,6 +251,7 @@ Added 2026-11-29 from Part 8 of `docs/inspiration/2026-11-29-games-and-mods.md` 
 | Macaw's Lights and Lamps | `macaws-lights-and-lamps` | 1.1.5 | LicenseRef-All-Rights-Reserved | Ledger and furniture scoring: #570 |
 | Macaw's Paintings | `macaws-paintings` | 1.1.0 | LicenseRef-All-Rights-Reserved | Ledger: #570 |
 | Macaw's Holidays | `macaws-holidays` | 1.1.2 | LicenseRef-All-Rights-Reserved | Seasonal decor. Ledger: #570 |
+| Block Runner | `block-runner` | v21.1.2-1.21.1-NeoForge | MPL-2.0 | Both sides (Ian, 2026-11-29). Walking speed by block: roads are faster by job, never by look (paths quick, pavings and pavers slightly quick), in `datapacks/exile-progression/data/blockrunner/` from `looks.json` (#615) |
 | Double Doors | `double-doors` | 7.5 | LicenseRef-All-Rights-Reserved | Both sides (Ian, 2026-11-29). A pair of doors, gates or trapdoors opens together. Needs Collective. Client check: #571 |
 
 ## Body, movement, combat, food
@@ -263,9 +266,9 @@ Added 2026-11-29 from Part 8 of `docs/inspiration/2026-11-29-games-and-mods.md` 
 | Tide (our fork) | — (built from `mods/tide`) | 2.1.1 (upstream 876b95f) | MPL-2.0 | The one fishing engine (#322): catch tables by biome, depth, weather, time and moon, lava and void fishing, the minigame. Fork adds catch gates (Fishing opens waters by level, Exile Core) and crate catches; journal off by config (Ledger page #350); needs Cloth Config. Ledger `fishing.csv` |
 | Farmer's Delight | `farmers-delight` | 1.21.1-1.3.4 | MIT | Comfort and Nourishment cut by config |
 | Ocean's Delight | `oceans-delight` | 1.0.4 | MIT | Farmer's Delight dishes from squid, guardians and the sea (Ian, 2026-11-29). Not yet in the food ledger (#577) |
-| Rustic Delight | `rustic-delight` | 1.7.1 | MIT | Bell peppers in eight colours, coffee, cotton, calamari, pancakes and cheesecakes (Ian, 2026-11-29). Owes food ledger rows, climate bands, and unification of its coffee and cotton (#605) |
-| Healing Campfire | `healing-campfire` | 1.21.1-7.1 | ARR | Server only (Ian, 2026-11-29). Lit campfires regenerate nearby players and passive mobs. Only Exile Core's lit, fuelled campfires should heal; radius and strength still to tune (#605). Needs Collective |
-| Crops Love Rain | `crops-love-rain` | 3.2.2 | MIT | Server only (Ian, 2026-11-29). Crops grow faster in rain; check against the rainfall bands (#21) and irrigation (#475) so they don't stack (#605) |
+| Rustic Delight | `rustic-delight` | 1.7.1 | MIT | Bell peppers in eight colours, pancakes and cheesecakes (Ian, 2026-11-29). Coffee (Create Cafe's job), cotton, calamari, emerald trades and potions are off by config (DESIGN-CALLS, food and camp). Food ledger rows still owed (#605) |
+| Healing Campfire | `healing-campfire` | 1.21.1-7.1 | ARR | Server only (Ian, 2026-11-29). Regeneration I within 6 blocks of a *lit* campfire, for players and passive mobs. Exile Core's campfires burn out and go out in rain, so the fuel is the price (`config/serilum/healingcampfire.json`). Needs Collective |
+| Crops Love Rain | `crops-love-rain` | 3.2.2 | MIT | Server only (Ian, 2026-11-29). Crops under open rain grow faster. Kept as shipped as the wet side of the rainfall bands (#21); revisit with them so it doesn't stack with irrigation (#475) |
 | Immersive Melodies | `immersive-melodies` | 0.8.5+1.21.1 | GPL-3.0-only | Playable instruments with songs and animations, for the Bard (Ian, 2026-11-29). How they become the Bard's instruments: #576 |
 | [Let's Do] Vinery | `lets-do-vinery` | 1.5.6 | LicenseRef-custom | Winemaking (Ian, 2026-11-29, lean fit). The Brewin' and Chewin' keg stays the fermenter; Vinery's barrel only makes and ages wine. Apple press hidden (one cider), winemaker trader and its trees off. Food rows, Cooking XP, Serene Seasons tags and decor in the furniture catalogue (#572) |
 | Alex's Mobs Continued Delight | `alexs-mobs-continued-delight` | 1.0.1+1.21.1-neoforge | CC-BY-NC-ND-4.0 | Farmer's Delight dishes from Alex's Mobs drops; dishes from cut items get cut (#575) |
@@ -317,6 +320,9 @@ are not part of this set; Let's Do EMI Compat is in, under the EMI addons.
 | Immersive Portals - Sodium/Iris/DH Compat Fork (CurseForge 1611989) | `immersive-portals-sodium-iris-dh-compat-fork` | 6.0.7 | Apache-2.0 | The fork, not upstream 6.0.7: upstream's Sodium mixin crashes the client on joining a world with Sodium 0.8.13 (#425). Only its Sodium, Iris and Distant Horizons compat classes differ. Every way into another dimension uses it (Exile Core `compat/portals`); needs our `exile_compat` alongside Sable (#107); in-play checks #150 |
 | Deeper and Darker | `deeperdarker` | 1.4.1-neoforge-1.21.1 | AGPL-3.0-only | The Otherside, the Warden's realm at Act 6 (#328): its Ancient City portal opens with the Heart of the Deep, the Warden's drop (rung 6's Echo Heart). Resonarium and Warden gear, Sonorous Staff and Soul Elytra cut; sculk transmitters cut for Create's redstone link. Ledger: depths family |
 | The Undergarden | `the-undergarden` | 0.9.6 (1.21.1) | LicenseRef-All-Rights-Reserved | The deep layer below the deep mine at Act 4, its catacombs at Act 5 (#331): a deepslate-brick portal lit with a steel Catalyst; the Forgotten Guardian (Act 5 mini) drops the forgotten ingot, its core. All gear cut, metals kept for Tinkers (#616); diamond ores off; Stoneborn trades #617. Ledger: undergarden family |
+| The Aether | `aether` | 1.21.1-1.5.10-neoforge | LicenseRef-Custom | The sky world beside the ladder at Acts 5-7 (Ian, 2026-11-29), opened by the Gale Orrery: the glowstone portal carries only players with `aether:exile/orrery_slain` (Exile Core dimension lock, `exile/dimension_locks/aether.json`). Slider, Valkyrie Queen and Sun Spirit are side bosses beside rungs 5-7 (plans #635). All gear and accessories cut; zanite (Plunge) and gravitite (Uplift) become Tinkers materials (#633); Altar and Freezer cut, Altar conversions in Botania's mana pool. Embeds Accessories, Cumulus and Nitrogen; needs owo-lib. Newest NeoForge 1.21.1 build (The Aether II has none). Ledger: aether family; world checks #636 |
+| Integrated Aether | `integrated-aether` | 1.0.2+1.21.1-neoforge | LicenseRef-All-Rights-Reserved | Reworks the three Aether dungeons, adds outposts (Act 5) and the Meridian Observatory with its four Keepers (Acts 6-7). Loot stripped of gear, emeralds to gold coins. Uses Create and Supplementaries in its builds (both in the pack) |
+| Aether Addon: Enhanced Extinguishing | `aether-enhanced-extinguishing` | 1.21.1-1.0.0-neoforge | LicenseRef-Custom | Placed torches and lanterns go out in the Aether instead of being refused (asked for by the Module extension session, which extends it pack-wide) |
 
 ## Multiplayer and server
 
@@ -325,10 +331,11 @@ are not part of this set; Let's Do EMI Compat is in, under the EMI addons.
 | e4mc | `e4mc` | 6.2.3-neoforge | MIT |  |
 | Simple Voice Chat | `simple-voice-chat` | neoforge-1.21.1-2.6.22 | LicenseRef-All-Rights-Reserved |  |
 | Chunky | `chunky` | 1.4.23 | GPL-3.0-only | Server only: in singleplayer Distant Horizons calls it before it loads and crashes world creation (#151) |
+| Auth Me | `auth-me` | 9.0.1+1.21.1 | MIT | Client only. Re-logs into a Microsoft account from the "invalid session" disconnect screen, so nobody restarts the launcher mid-session (Ian, 2026-11-29) |
 | Chat Heads | `chat-heads` | 0.15.7 | MPL-2.0 | Client only. The speaker's head beside each chat line (Ian, 2026-11-29) |
 | Let Me Despawn | `lmd` | 1.26.11.1 | LGPL-3.0-only | Server only. Mobs that picked up an item despawn as usual, dropping it, so they don't pile up and cost ticks (Ian, 2026-11-29). Needs Almanac |
 | What Are They Up To | `what-are-they-up-to` | 1.21.0-1.2.7 | LicenseRef-All-Rights-Reserved | Both sides. Shows what other players are doing (typing, in a menu, idle) with poses and icons above them. Needs CoroUtil, already in (Ian, 2026-11-29) |
-| Scholar | `scholar` | 1.2.11 | GPL-3.0-only | Both sides (Ian, 2026-11-29). Two-page book editing and reading, formatting, coloured books. Check it leaves the guide books alone (#605) |
+| Scholar | `scholar` | 1.2.11 | GPL-3.0-only | Both sides (Ian, 2026-11-29). Two-page book editing and reading, formatting, dyed books, mobs that sometimes carry a book. No items or recipes of its own; kept as shipped |
 
 ## Feel and animation (client only)
 
@@ -360,8 +367,8 @@ The shader pack is our own, Exile Lantern (`shaders/`, shipped as `pack/shaderpa
 | Dynamic FPS | `dynamic-fps` | 3.11.4 | MIT | Client only; less load in the background (Ian, 2026-11-29) |
 | Controlling | `controlling` | 19.0.7 | MIT | Client only; search for key bindings (Ian, 2026-11-29) |
 | Distant Horizons | `distanthorizons` | 3.3.3-1.21.1 | LGPL-3.0-only | Optional, client. Side set to client: on the server it crashed world creation through its Chunky hook (BOOT-TEST.md) |
-| More Culling | `moreculling` | 1.0.11 | GPL-3.0-only | Client only. Culls hidden block faces: leaves (a forested pack's main cost), item frames, paintings, beacon beams. Entity Culling keeps entities and block entities, so the two do different jobs (#324) |
-| Cull Leaves | `cull-leaves` | 4.1.1+1.21.1-neoforge | MIT | Client only (Ian, 2026-11-29). Draws leaves inside a canopy as solid, so forests cost less. More Culling also culls leaves: decide which one does it after a client look (#571). Needs MidnightLib |
+| More Culling | `moreculling` | 1.0.11 | GPL-3.0-only | Client only. Culls hidden faces of item frames, paintings, signs, rain and beacon beams. Its leaves mode stays at `DEFAULT` (vanilla), so Cull Leaves owns leaf culling. Entity Culling keeps entities and block entities, so the jobs differ (#324). Its manifest declares Minecraft `[1.21,1.21.1)`: check it loads (#571, boot deferred to #632) |
+| Cull Leaves | `cull-leaves` | 4.1.1+1.21.1-neoforge | MIT | Client only (Ian, 2026-11-29). Draws leaves inside a canopy as solid, so forests cost less. The one leaf culler: More Culling keeps its leaves mode at vanilla (#571). Needs MidnightLib |
 | Sodium Extra | `sodium-extra` | 0.9.5 | LGPL-3.0-only | Client only. More of Sodium's switches (animations, particles, fog, weather). Pinned to 0.9.5: 0.9.6 betas need Sodium 0.8.14 betas exactly, the pack keeps Sodium's 0.8.13 release (#324) |
 | Reese's Sodium Options | `reeses-sodium-options` | 2.2.6 | MIT | Client only. The one video-settings screen, with search. Pinned to 2.2.6 for Sodium 0.8.13, as above (#324) |
 | FastSuite | `fastsuite` | 1.21.1-6.0.7 | ARR | Both sides. Cached recipe lookups for crafters, furnaces and Create; pays off on the server's MSPT (#324). Needs Placebo, already in |
@@ -391,7 +398,7 @@ The look pass (#323). None of these adds a system; each is held to the fps budge
 ## Fauna (passive and wild animals, 2026-11-29)
 
 Ledger family `fauna` (`docs/progression/ledger/fauna.csv`, generated by `tools/progression/generators/fauna/gen.py`).
-Where two mods add the same animal one keeps it: Hybrid Birds owns duck and turkey, Critters and Companions owns the
+Where two mods add the same animal one keeps it: Duckling owns the duck (#614), Hybrid Birds the turkey, Critters and Companions owns the
 dragonfly, Naturalist owns the snail, Quark owns the crab; the others' copies are switched off. Naturalist's row is
 with the hostile and wild mobs above; where this wave and that fauna pass disagree, the pass's calls stand for now
 (`docs/progression/families/fauna.md`).
@@ -399,13 +406,15 @@ with the hostile and wild mobs above; where this wave and that fauna pass disagr
 | Mod | Slug | Version | License | Notes |
 |---|---|---|---|---|
 | Critters and Companions | `critters-and-companions` | 2.7.0 | LicenseRef-All-Rights-Reserved | Otter, ferret, koi, dragonfly, red panda, jumping spider (silk), bugs and tameable beetles. Its snail is off |
-| Hybrid Birds | `hybrid-birds` | mc1.21.1-1.3.4-neoforge | LicenseRef-All-Rights-Reserved | Poultry (duck, goose, turkey, rooster, guinea fowl) and coast and river birds (swan, puffin, seagull, pelican, albatross, peacock) |
+| Hybrid Birds | `hybrid-birds` | mc1.21.1-1.3.4-neoforge | LicenseRef-All-Rights-Reserved | Poultry (goose, turkey, rooster, guinea fowl; its duck is off, #614) and coast and river birds (swan, puffin, seagull, pelican, albatross, peacock) |
+| Duckling | `duckling` | 5.0.1 (built for 1.21) | LicenseRef-All-Rights-Reserved | Ian, 2026-11-29. Owns the duck (Ian, #614): river ducks, Hybrid Birds' duck off and its items merged. The swamp quackling's emerald trades wait on the merchant hook (#640) |
 
 ## Libraries and dependencies
 
 | Mod | Slug | Version | License | Needed by |
 |---|---|---|---|---|
 | Balm | `balm` | 21.0.67+neoforge-1.21.1 | LicenseRef-All-Rights-Reserved | For Default Options and Crafting Tweaks; both sides since Crafting Tweaks came in (2026-11-29) |
+| Integrated API | `integrated-api` | 1.21.1-1.10.0 | AGPL-3.0-only | integrated-aether |
 | Moog's Structure Lib | `moogs-structure-lib` | 3.4.2 | MIT | For Moog's Voyager Structures |
 | MidnightLib | `midnightlib` | 1.10.0+1.21.1 | MIT | For Cull Leaves; client only |
 | Almanac | `almanac` | 1.26.11.1 | LGPL-3.0-only | For Let Me Despawn; server only |
@@ -439,9 +448,9 @@ with the hostile and wild mobs above; where this wave and that fauna pass disagr
 | Placebo | `placebo` | 1.21.1-9.9.4 | MIT | apothic-attributes, apothic-enchanting, apothic-spawners |
 | Puzzles Lib | `puzzles-lib` | v21.1.66-mc1.21.1+neoforge | MPL-2.0 | better-animations-collection, diagonal-fences, diagonal-walls, diagonal-windows, stoneworks |
 | Collective | `collective` | 8.88 | ARR | just-mob-heads, double-doors |
-| Accessories | `accessories` | 1.1.0-beta.54 | MIT | immersive-lanterns |
-| Accessories Compatibility Layer | `accessories-compat-layer` | 0.1.13 | MIT | Runs Curios items on Accessories so there is one slot screen (one-mod rule). Known gaps upstream: Curios active states and `ICurioSlotExtension` |
-| oωo (owo-lib) | `owo-lib` | 0.12.15.6-beta.1 | MIT | accessories (Modrinth does not list it; boot run 15 found it) |
+| Accessories | `accessories` | 1.1.0-beta.54 | MIT | immersive-lanterns. Kept with Curios on purpose (#516): Immersive Lanterns needs it, and with the compatibility layer it is the one slot system underneath both APIs |
+| Accessories Compatibility Layer | `accessories-compat-layer` | 0.1.13 | MIT | Why Curios and Accessories can both stay (#516): it mixes into Curios (optional dependency, Curios >= 9.5.1; ours is 9.6.1) so Curios' slots, payloads and button run on Accessories, one slot system and one screen (one-mod rule). Known gaps upstream: Curios active states and `ICurioSlotExtension`; our code uses neither. Our code does use two Curios internals besides the API, `common.inventory.CurioSlot` (the inventory's accessory slots, `compat/CuriosAccessories`) and `CPacketToggleRender` (the hide toggle, `compat/client/CuriosCompat`), which the layer redirects; check both at the boot (#632) |
+| oωo (owo-lib) | `owo-lib` | 0.12.15.6-beta.1 | MIT | accessories (Modrinth does not list it; boot run 15 found it); the Aether |
 | TxniLib | `txnilib` | 1.0.24 | ? | immersive-lanterns |
 | Searchables | `searchables` | 1.0.2 | MIT | controlling; client only |
 | CreativeCore | `creativecore` | 2.13.56 | LGPL-3.0-only | ambientsounds, itemphysic-lite; client only (its network channels are registered optional, so the server needn't carry it) |

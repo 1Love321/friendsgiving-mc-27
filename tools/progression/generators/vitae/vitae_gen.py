@@ -8,7 +8,7 @@ Writes datapacks/exile-progression/data/neovitae/** only (wiped and rewritten ea
   - altar crafts that are not blood-gated move to botania:mana_infusion, the alchemy table, arrays and soul forge
     crafts that stay move to ars_nouveau:enchanting_apparatus (recipe/resonant/**, mod_loaded on both mods);
   - a few recipes are rewritten to act materials; the altar gains Iron's blood vial;
-  - Demon Realm loot loses cut items, gear and XP, emeralds become coins;
+  - Demon Realm loot loses cut items, gear and XP, emeralds become coins; a cut block the rooms still place drops nothing cut;
   - data maps: every ritual but the two dungeon rituals is unpayable, blank runes carry the size bonus;
   - the tier 5 capstone tag becomes platinum blocks; First Aid sends self-sacrifice to the arms.
 """
@@ -96,6 +96,28 @@ REWRITE = {
 ALTAR_INPUT = {"master_blood_orb": I("#c:storage_blocks/certus_quartz"), "archmage_blood_orb": I("#c:storage_blocks/platinum")}
 
 counts = {"off": 0, "kept": 0, "rewritten": 0, "infusion": 0, "apparatus": 0, "altar": 0, "loot": 0}
+
+
+def without_cut(j):
+    """j with every cut alternative dropped from its ingredients, or None when an ingredient would be left empty."""
+    def ing(v):
+        if isinstance(v, list):
+            v = [x for x in v if not (isinstance(x, dict) and x.get("item", x.get("id")) in CUT)]
+            return v or None
+        return None if isinstance(v, dict) and v.get("item", v.get("id")) in CUT else v
+    k = copy.deepcopy(j)
+    slots = ([("ingredient", None)] if "ingredient" in k else []) + [("ingredients", i) for i in range(len(k.get("ingredients", [])))] \
+        + [("key", c) for c in k.get("key", {})]
+    for field, at in slots:
+        holder, idx = (k, field) if at is None else (k[field], at)
+        holder[idx] = ing(holder[idx])
+        if holder[idx] is None:
+            return None
+    outs, ins = [], []
+    ids(k, None, outs, ins)
+    return None if any(i in CUT for i in outs + ins) else k
+
+
 if os.path.isdir(OUT):
     shutil.rmtree(OUT)
 for rid, j in sorted(RECIPES.items()):
@@ -122,7 +144,11 @@ for rid, j in sorted(RECIPES.items()):
         w(f"recipe/{rid}.json", OFF); counts["off"] += 1
         continue
     if CUT_TYPES.match(t) or rid in OFF_SMELT or any(i in CUT for i in outs + ins):
-        w(f"recipe/{rid}.json", OFF); counts["off"] += 1
+        kept = None if CUT_TYPES.match(t) or rid in OFF_SMELT else without_cut(j)
+        if kept:  # a cut item was only one alternative (hellforged blocks in the dungeon metal stonecutting)
+            w(f"recipe/{rid}.json", kept); counts["rewritten"] += 1
+        else:
+            w(f"recipe/{rid}.json", OFF); counts["off"] += 1
     else:
         counts["kept"] += 1
 
@@ -163,6 +189,9 @@ GEAR = re.compile(r"^minecraft:(.+_(sword|pickaxe|axe|shovel|hoe|helmet|chestpla
                   r"experience_bottle)$")
 
 
+PLACED_CUT = {"blocks/dungeon_ore"}  # cut blocks the Demon Realm's rooms still place: they drop no cut item
+
+
 def table_act(tid):
     return 8 if tid.startswith(("chests/mines/", "chests/foreman/")) else 7
 
@@ -186,7 +215,7 @@ def fix_entries(entries, act, tid):
 
 
 for tid, j in sorted(LOOT.items()):
-    if not tid.startswith(("chests/", "entities/")):
+    if not tid.startswith(("chests/", "entities/")) and tid not in PLACED_CUT:
         continue
     new = copy.deepcopy(j)
     pools = []

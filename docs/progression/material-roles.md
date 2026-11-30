@@ -67,6 +67,7 @@ Status key:
 | Mercury | 2 | Alchemy reagent | alchemy | open (C9) |
 | Bronze | 3 | Never corrodes: rain, acid and toxins don't wear it | gear | ok (and C2) |
 | Verdigris alloy | 3 | Grows back durability in sunlight | gear | C3 |
+| Verdigris (copper carbonate) | 3 | Verdigris alloy's ingredient; only from crushing patina copper, the Verdigris Wilds' boulders (#427) | gear | ok |
 | Amethyst bronze | 3 | "Crystal-edged heads"; the emerald reinforcement cast | gear | open (C9) |
 | Resonium | 3 | The source of Resonance | magic | ok |
 | Acids and lye | 3 | Reagents: leaching, tanning, soap | alchemy | ok |
@@ -90,8 +91,15 @@ Status key:
 | Knightmetal (Twilight) | 5 | Extra damage to armored targets (Twilight's own behaviour; to confirm in Tinkers) | gear | ok |
 | Fiery (Twilight) | 5 | Sets its targets alight | gear | C5 |
 | Forgotten metal (Undergarden) | 5 | The Undergarden's core; a Tinkers trait that reads the bosses tag | gear | open (#616) |
+| Zanite (Aether) | 5 | Plunge: a hit made while falling deals more by the distance fallen and ends the fall (#633) | gear | ok |
+| Ambrosium (Aether) | 5 | Alchemy's healing salt: mending and regeneration bases (#634) | alchemy | ok, to check against the Alchemy roster |
+| Golden amber (Aether) | 5 | Seals: an amber-sealed jar or crock stops spoilage (#634) | world | ok |
+| Icestone (Aether) | 5 | The placed cold source: cools its room's climate band (#634) | world | ok |
+| Skyroot, holystone (Aether) | 5 | A wood species (the lightest handles) and a building stone | gear, world | ok |
+| Swet ball (Aether) | 5 | Slime (`#c:slime_balls`), plus spreading grass on dirt | world | ok |
 | Arsenic | 5 | Poison reagent | alchemy | ok |
 | Ignitium (bosses) | 6 | Fire | gear | C5 |
+| Gravitite (Aether) | 6 | Uplift: struck foes are thrown upward, Galebrass's Ballast inverted; floats when powered. Vehicle lift stays levitite's (#633) | gear | ok |
 | Diamond | 6 | Adamant's ingredient; Diamond & Factory makes it | machine | open (C9) |
 | Emerald | 0-6 | The emerald reinforcement only. Trades and loot are gone | gear | open (C9) |
 | Starsteel | 7 | Spends Resonance: the gear end of the Resonance chain | gear, magic | restated |
@@ -103,7 +111,7 @@ Status key:
 | Silicon | 7 | Logic: processors | machine | ok |
 | Plastic | 7 | Rigid housings and insulation | machine | ok |
 | Rubber | 7 | Seals, belts, tires | machine | ok |
-| Graphite | 7 | Pantograph contacts | machine | C6 |
+| Graphite | 1 | Electrical contacts: the brushes in Crafts & Additions' alternator and electric motor (#429); pantograph contacts | machine | ok (C6 a) |
 | Refined radiance, shadow steel | 7, 8 | Create's light and dark casings | machine | ok (decor pair) |
 | Biosteel | 7 | Merged into steel (late-tech, "one steel") | none | resolved |
 | Platinum | 8 | Catalysts | machine, alchemy | ok (its coin role is gone) |
@@ -136,7 +144,7 @@ material's `#c:` tag or canonical item, from `tools/progression/material_uses.py
 | Steel | Parts under load or pressure: bearings, pistons, pylons, drill heads, shells, pressure vessels | Housings that iron can do | 54, mostly right |
 | Cast iron | Heavy cast bodies: engine blocks, cannon blanks, big pipes, stoves and cookware | Electrical parts | 2, under-used; the cooking pot is iron (C10h) |
 | Copper | Whatever carries power or heat: wire, coils, switches, lamps, heat pipes, fuses | Structure | 58, right; it should take the fuses (C10a) |
-| Graphite | Contacts and electrodes: pantograph strips, brushes, electrolysis | | 1 |
+| Graphite | Contacts and electrodes: pantograph strips, brushes, electrolysis | | 3: the pencil, and the alternator's and electric motor's brushes (#429) |
 | Brass | Precision mechanisms: gears, gauges, instruments, keys, sensors, Create logistics | Electrical ratings | 63, mostly right; it holds fuse_250a and fuse_500a (C10a) |
 | Bronze | Parts that face water and weather: valves, pumps, fermenters, bells, rain shields, ship fittings | Electrical parts, tier gates | 40, often the Act 3 gate (C10b) |
 | Tin | Solder and plating: circuit boards, tin cans | | 1 (bronze only); give it the circuit-board step (C10g) |

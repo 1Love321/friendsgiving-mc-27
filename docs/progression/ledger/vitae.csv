@@ -55,11 +55,10 @@ neovitae,neovitae:bloodstone,Polished Bloodstone,block,5,Essentia bucket + stone
 neovitae,neovitae:bloodstone_brick,Bloodstone Brick,block,7,deepslate + certus quartz (tier 4 capstone),exile:masonry_table,construction,46,recipe,datapack,,Weak blood shard swapped for certus
 neovitae,neovitae:crystal_cluster,Crystal Cluster,block,9,"nether star, prometheum, sculk at the apparatus (tier 6 capstone)",ars_nouveau:enchanting_apparatus,arcana,65,recipe,datapack,,
 neovitae,neovitae:crystal_cluster_brick,Crystal Cluster Brick,block,9,a crystal cluster,exile:masonry_table,,,keep,datapack,,
-neovitae,neovitae:hellforged_block,Hellforged Block,block,7,Demon Realm demonite,exile:workbench,,,keep,datapack,,No longer a capstone (tier 5 takes platinum blocks): demonite reached Act 7 through demon drops
-neovitae,neovitae:ingot_hellforged,Hellforged Ingot,item,7,smelt raw demonite,exile:forge,smithing,46,keep,datapack,,Design call: a Tinkers material (gear)
-neovitae,neovitae:raw_demonite,Raw Demonite,item,7,demons and Demon Realm chests; Demonite Ore in the Mines,,,,keep,none,,
-neovitae,neovitae:raw_demonite_block,Raw Demonite Block,block,7,raw demonite,exile:workbench,,,keep,datapack,,
-neovitae,neovitae:dungeon_ore,Demonite Ore,block,8,the Mines,,mining,55,keep,none,,
+neovitae,neovitae:hellforged_block,Hellforged Block,block,-,removed,,,,cut,datapack,none needed,Fed only the cut Hellfire Forge and Spiritus; no other system takes it (#430)
+neovitae,neovitae:ingot_hellforged,Hellforged Ingot,item,-,removed,,,,cut,datapack,none needed,Fed only the cut Hellfire Forge and Spiritus; no other system takes it (#430)
+neovitae,neovitae:raw_demonite,Raw Demonite,item,-,removed,,,,cut,datapack,none needed,Fed only the cut Hellfire Forge and Spiritus; no other system takes it (#430)
+neovitae,neovitae:raw_demonite_block,Raw Demonite Block,block,-,removed,,,,cut,datapack,none needed,Fed only the cut Hellfire Forge and Spiritus; no other system takes it (#430)
 neovitae,neovitae:prismatic_demonite,Prismatic Demonite Ore,block,8,the Mines,,,,hide,none,,Fed the Spiritus prismatic gem; left in the structures
 neovitae,neovitae:blood_orb_weak,Novicius Orb of Vitae,item,5,diamond on a tier 1 altar,neovitae:ara_vitae,arcana,30,hook,core-hook,Resonance Bridge body bar: Iron's mana pool pays the drain (#382),
 neovitae,neovitae:blood_orb_apprentice,Discipulus Orb of Vitae,item,5,"redstone block, tier 2",neovitae:ara_vitae,arcana,30,hook,core-hook,Resonance Bridge body bar: Iron's mana pool pays the drain (#382),
@@ -125,7 +124,7 @@ neovitae,neovitae:deus_scribe_tool,Inscription Tool: Deus,item,-,removed,,,,cut,
 neovitae,neovitae:ritual_anchor,Ritual Anchor,block,-,removed,,,,cut,datapack,Ars' ritual brazier and tablets (the one ritual system),Ritual grammar cut
 neovitae,neovitae:activation_crystal_creative,Creative Activation Crystal,item,0,creative only,,,,hide,datapack,,
 neovitae,neovitae:dungeon_*,"Demon Realm stonework (bricks, tiles, pillars, slabs, stairs, walls; five aspects)",block,7,mined in the Demon Realm; cut and crafted among themselves,exile:masonry_table,,,keep,datapack,,"Aspect variants were forged with Spiritus; that recipe is off, the blocks are in the rooms"
-neovitae,neovitae:dungeon_ore,Demonite Ore,block,8,the Mines,,mining,55,keep,none,,
+neovitae,neovitae:dungeon_ore,Demonite Ore,block,-,removed,,,,cut,datapack,none needed,Fed only the cut Hellfire Forge and Spiritus; no other system takes it (#430); the ore stays in the Mines' walls and drops nothing
 neovitae,neovitae:dungeon_controller,Dungeon Controller,block,7,Demon Realm structure block,,,,hide,none,,
 neovitae,neovitae:dungeon_seal,Dungeon Seal,block,7,Demon Realm structure block,,,,hide,none,,
 neovitae,neovitae:dungeon_seal_inaccessible,Spent Dungeon Seal,block,7,Demon Realm structure block,,,,hide,none,,
@@ -140,18 +139,18 @@ neovitae,neovitae:standard_key,Standard Dungeon Key,item,7,Demon Realm chests an
 neovitae,neovitae:mine_entrance_key,Mine Entrance Key,item,8,"simple key, echo shard, diamond, platinum at the apparatus",ars_nouveau:enchanting_apparatus,,,recipe,datapack,,Removed from Act 7 chests: the Mines are Act 8
 neovitae,neovitae:mine_key,Mine Dungeon Key,item,8,the Foreman; Mines spawners,,,,keep,none,,
 neovitae,neovitae:boss_key,Boss Key,item,8,the Mines,,,,keep,none,,
-neovitae,mob:neovitae:daemonium_animaris,Daemonium Animaris,mob,7,Demon Realm,,blades,46,loot,datapack,,Demon trophies (cut) removed from the drops; raw demonite and vanilla drops kept
-neovitae,mob:neovitae:daemonium_corrodis,Daemonium Corrodis,mob,7,Demon Realm,,blades,46,loot,datapack,,Demon trophies (cut) removed from the drops; raw demonite and vanilla drops kept
-neovitae,mob:neovitae:daemonium_cruoris,Daemonium Cruoris,mob,7,Demon Realm,,blades,46,loot,datapack,,Demon trophies (cut) removed from the drops; raw demonite and vanilla drops kept
-neovitae,mob:neovitae:daemonium_doloris,Daemonium Doloris (and the Foreman),mob,7,Demon Realm,,blades,46,loot,datapack,,Demon trophies (cut) removed from the drops; raw demonite and vanilla drops kept
-neovitae,mob:neovitae:daemonium_fervidis,Daemonium Fervidis,mob,7,Demon Realm,,blades,46,loot,datapack,,Demon trophies (cut) removed from the drops; raw demonite and vanilla drops kept
-neovitae,mob:neovitae:daemonium_glaciaris,Daemonium Glaciaris,mob,7,Demon Realm,,blades,46,loot,datapack,,Demon trophies (cut) removed from the drops; raw demonite and vanilla drops kept
-neovitae,mob:neovitae:daemonium_ignis,Daemonium Ignis,mob,7,Demon Realm,,blades,46,loot,datapack,,Demon trophies (cut) removed from the drops; raw demonite and vanilla drops kept
-neovitae,mob:neovitae:daemonium_pestis,Daemonium Pestis,mob,7,Demon Realm,,blades,46,loot,datapack,,Demon trophies (cut) removed from the drops; raw demonite and vanilla drops kept
-neovitae,mob:neovitae:daemonium_rancoris,Daemonium Rancoris,mob,7,Demon Realm,,blades,46,loot,datapack,,Demon trophies (cut) removed from the drops; raw demonite and vanilla drops kept
-neovitae,mob:neovitae:daemonium_voraxis,Daemonium Voraxis,mob,7,Demon Realm,,blades,46,loot,datapack,,Demon trophies (cut) removed from the drops; raw demonite and vanilla drops kept
-neovitae,mob:neovitae:slime_vitae,Slime of Vitae,mob,7,Demon Realm,,blades,46,loot,datapack,,Demon trophies (cut) removed from the drops; raw demonite and vanilla drops kept
-neovitae,mob:neovitae:foreman,The Foreman (empowered Daemonium Doloris),boss,8,Mine Entrance Key (Act 8),,,,loot,datapack,,"Treasure: nether star, hellforged ingot, standard key; upgrade tome and hellforged parts removed"
+neovitae,mob:neovitae:daemonium_animaris,Daemonium Animaris,mob,7,Demon Realm,,blades,46,loot,datapack,,Demon trophies and raw demonite (cut) removed from the drops; vanilla drops kept
+neovitae,mob:neovitae:daemonium_corrodis,Daemonium Corrodis,mob,7,Demon Realm,,blades,46,loot,datapack,,Demon trophies and raw demonite (cut) removed from the drops; vanilla drops kept
+neovitae,mob:neovitae:daemonium_cruoris,Daemonium Cruoris,mob,7,Demon Realm,,blades,46,loot,datapack,,Demon trophies and raw demonite (cut) removed from the drops; vanilla drops kept
+neovitae,mob:neovitae:daemonium_doloris,Daemonium Doloris (and the Foreman),mob,7,Demon Realm,,blades,46,loot,datapack,,Demon trophies and raw demonite (cut) removed from the drops; vanilla drops kept
+neovitae,mob:neovitae:daemonium_fervidis,Daemonium Fervidis,mob,7,Demon Realm,,blades,46,loot,datapack,,Demon trophies and raw demonite (cut) removed from the drops; vanilla drops kept
+neovitae,mob:neovitae:daemonium_glaciaris,Daemonium Glaciaris,mob,7,Demon Realm,,blades,46,loot,datapack,,Demon trophies and raw demonite (cut) removed from the drops; vanilla drops kept
+neovitae,mob:neovitae:daemonium_ignis,Daemonium Ignis,mob,7,Demon Realm,,blades,46,loot,datapack,,Demon trophies and raw demonite (cut) removed from the drops; vanilla drops kept
+neovitae,mob:neovitae:daemonium_pestis,Daemonium Pestis,mob,7,Demon Realm,,blades,46,loot,datapack,,Demon trophies and raw demonite (cut) removed from the drops; vanilla drops kept
+neovitae,mob:neovitae:daemonium_rancoris,Daemonium Rancoris,mob,7,Demon Realm,,blades,46,loot,datapack,,Demon trophies and raw demonite (cut) removed from the drops; vanilla drops kept
+neovitae,mob:neovitae:daemonium_voraxis,Daemonium Voraxis,mob,7,Demon Realm,,blades,46,loot,datapack,,Demon trophies and raw demonite (cut) removed from the drops; vanilla drops kept
+neovitae,mob:neovitae:slime_vitae,Slime of Vitae,mob,7,Demon Realm,,blades,46,loot,datapack,,Demon trophies and raw demonite (cut) removed from the drops; vanilla drops kept
+neovitae,mob:neovitae:foreman,The Foreman (empowered Daemonium Doloris),boss,8,Mine Entrance Key (Act 8),,,,loot,datapack,,"Treasure: nether star and standard key; upgrade tome, hellforged ingot and parts removed"
 neovitae,mob:neovitae:necromancy_summon,Undead servants (all four),mob,-,removed,,,,cut,datapack,Iron's summons,Comes from cut content
 neovitae,mob:neovitae:blood_light,Blood Light,mob,-,removed,,,,cut,datapack,Ars Light glyph,Comes from cut content
 neovitae,mob:neovitae:blood_shield,Sanguine Ward,mob,-,removed,,,,cut,datapack,Tinkers tools and armour + modifiers (gear family),Comes from cut content

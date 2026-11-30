@@ -54,6 +54,11 @@ Rulings R1-R12 that settled cross-family conflicts are in `WAVE2.md`.
    the shop use off; have Commons read them as counters. Recommend Commons reads them. Applied: kept.
 7. **Gold gates the precision mechanism.** Arms, steam engines and speed controllers land at Act 2, not 1.
    Recommend keep (a new verb at the gold act). Applied: kept.
+8. **Power Loader is cut, not budgeted (#72, 2026-11-29).** Ian: keep it only if needed. Options: the brass loader
+   draws from a town or Outpost Deed chunk budget (a Commons hook into Power Loader); trains only; cut both. Applied:
+   cut both. Create trains already run through unloaded chunks on the rail graph and their stations sit in kept towns
+   or under deeds, and a loader on a contraption that never moves is a stationary loader. The jar can be dropped at
+   the next manifest pass.
 
 ## create-power
 
@@ -83,6 +88,12 @@ Rulings R1-R12 that settled cross-family conflicts are in `WAVE2.md`.
 7. **Oil refining (R1).** Oritech's refinery turns crude into heavy oil and heavy oil into diesel, so it is the one
    refinery; Diesel's distillation stays cut and gasoline is cut (Oritech makes none). Asphalt is Diesel's, bound with
    Oritech heavy oil.
+8. **JEI beside EMI for Create Horse Power (#338, 2026-11-29).** Modrinth lists JEI as a required dependency of Create
+   Horse Power; its `neoforge.mods.toml` requires only Create and it has no JEI plugin. JEI is in the pack anyway
+   (`pack/ROSTER.md`, Core): EMI hides JEI's screens and reads its plugins, so ~30 JEI-only mods show in EMI. One mod
+   per job holds: EMI is the one recipe viewer the player sees, and JEI is a plugin source, not a second viewer.
+   Applied: no new mod, nothing to settle with Ian. The Horse Crank keeps its own verb among rotation sources: power
+   with no water, wind or fuel, from a fed draft animal on a laid path (Act 1).
 
 ## decor
 
@@ -98,6 +109,20 @@ Rulings R1-R12 that settled cross-family conflicts are in `WAVE2.md`.
    Blazing tier of that one chain with the same yields as washing. Recommend cut.
 3. **Interiors chairs beside Handcrafted chairs.** Kept because they are Create seats that ride contraptions and
    trains. Option: hide them and leave Create's plain seats for contraptions. Applied: keep.
+4. **Macaw's Paths and Pavings beside Stoneworks' pavers and Chipped's stone variants (#594).** Eleven paving
+   patterns per stone with path, slab and stairs forms, against one paver per stone. Options: keep both (different
+   patterns), or hide Macaw's pavings for Stoneworks'. Applied: keep.
+5. **Macaw's metal candle holders and chandeliers beside Supplementaries' candle holders and rope chandeliers (#594).**
+   Applied: keep both, at the forge. Option: hide Macaw's.
+6. **Macaw's one-way glass beside FramedBlocks' one-way window, and Macaw's street lamps and ceiling lights beside the
+   Light Bulb addon's (#594).** Applied: keep. Options: hide Macaw's one-way glass and pane; hide Macaw's street lamps
+   (the addon's run on Create power).
+7. **Macaw's Holidays: seasonal or gated (#570).** Applied: gated like the rest, at the station of its material, by its
+   inputs' act (most of it Act 0); nothing is limited to a season.
+
+## fauna
+
+1. **Quackling trades.** Duckling's quackling, a fisherman duck in swamps, trades in emeralds, which the pack cuts. Options: a general Core hook that turns any mod merchant's emerald trades into coins; cut the quackling. Default: keep it, with the hook pending (#640).
 
 ## food
 
@@ -183,6 +208,14 @@ Rulings R1-R12 that settled cross-family conflicts are in `WAVE2.md`.
    Act 2, Ars Nouveau dropped from Act 6, a smaller completeness rule, the Hedge mage, Act 9 implants and Reach schools.
    Each is in [magic-by-act.md](magic-by-act.md). Default applied: none. These change the design document, so they
    wait for Ian.
+7. **Mithril and pyrium in the congruency audit** (#545). Iron's mithril ore, raw mithril and pyrium ingot have no
+   smelting, blasting or nugget/block recipes, which the audit flags against their `#c:` siblings. Options: (a) give
+   them the shared paths by data (smelt raw mithril, storage blocks, pyrium nuggets); (b) classify them in the audit.
+   Decided (b): mithril is cut (call 2), so adding paths would revive a cut material and a second silver; pyrium is the
+   Echo of Tyros' loot-only trophy metal (materials: it stays an Iron's item and does not merge), and a nugget or block
+   would only be a stat-free storage form with no verb (rule 11). Applied: two documented exceptions in
+   `data/exile_core/exile/congruency/pack.json`. If pyrium ever gets a materials row, drop its exception and give it
+   the paths.
 
 Unverified: `priestHouseWeight = 0` (its allowed range isn't printed in the config); the effects of the kept loot-only
 accessories (betrayer signet, wicked bone ring, lurker ring, warding amulet, resonance charm) are assumed to be verbs.
@@ -370,6 +403,10 @@ have been loaded in a game yet.
 5. **Artillery from Act 3, not Act 1.** Cast iron is an Act 1 metal, but every cannon now needs a bronze mount or
    carriage, so artillery opens with base defense and pollution raids at Act 3. Option: Act 1 log and cast-iron
    cannons for early defense. Applied: Act 3.
+6. **Horseman's horn is the Herder's whistle (#337, 2026-11-29).** Options: leave the Copper Horn ungated; gate its
+   recipe; gate binding a horse to it. Applied: binding needs Herder: Training (Farming 70), through Exile Core's
+   generic `exile/perk_uses` table (an item use that needs a perk, refused with a puff of smoke); the recipe ships as
+   it is, so anyone can carry and toot a horn but only a trained herder's horse answers.
 
 ## depths
 
@@ -421,3 +458,48 @@ have been loaded in a game yet.
      thrown spear carries a copy of the held javelin, so it flies as one. The projectile keeps the mod's damage and
      can't be picked up, because a mob threw it. Ian chose the mixin over keeping the spear mob-only (2026-11-29).
    - Dropped gear: the mobs keep their default drop chances. At Act 5, a damaged steel tool is in act.
+## food and camp: Rustic Delight, Healing Campfire, Crops Love Rain, Scholar (#605)
+
+Added at Ian's request on 2026-11-29 and fitted under the wire-in pass (AGENTS.md, "Boot tests paused"). Defaults
+applied by config; the boot check is deferred to #632.
+
+1. **Rustic Delight keeps its bell peppers, pancakes and cheesecakes, and turns off its coffee, cotton and calamari**
+   (rule 1). Create Cafe owns coffee, and HerbalBrews brews it too. Cotton only made string, paper and canvas, and
+   each of those already has its own way. Squid already drop calamari through Alex's Mobs Continued Delight.
+   Villager and wandering trader trades are off (rule 8), and so are its potions (no brewing stand).
+   `pack/config/rusticdelight-common.toml`. Option: bring cotton back if a later system needs a farmed fibre with a
+   verb of its own. The food ledger rows (calories, station, act) are still owed (#605).
+2. **Healing Campfire is the camp's rest verb:** regeneration I within 6 blocks of a *lit* campfire (shipped: 16).
+   It heals passive mobs as well. Exile Core's campfires burn their fuel down and go out in rain, so the fuel is
+   what the healing costs. Soul campfires work the same way. `pack/config/serilum/healingcampfire.json`.
+3. **Crops Love Rain is kept as shipped:** crops under open rain get extra growth ticks. It is the "wet" side of the
+   planned per-crop rainfall bands (#21). Revisit when those bands land, so that rain growth and irrigation (#475)
+   don't stack past the band.
+4. **Scholar is kept as shipped.** It adds no items or recipes, only the book screens, book dyeing, and mobs that now
+   and then carry or drop a book. Its verb is writing and reading books. The guide books are untouched (the Ledger
+   replaces those).
+
+## mods added 2026-11-29 (WATUT, Macaw's, Cull Leaves, Crafting Tweaks, Double Doors, Immersive Melodies, Ocean's Delight, Explorify, MVS)
+
+Ian asked for each of these by name; the calls below settle how they fit the rules. Defaults are applied.
+
+1. **Connected textures are Athena's, not Continuity's.** Continuity has no native NeoForge build (its NeoForge jar is
+   the Fabric mod wrapped for Sinytra Connector). Ian chose Athena, already in for Oritech and Chipped: our blocks get
+   `athena:ctm` blockstates, and OptiFine-format resource packs won't connect.
+2. **One leaf culler: Cull Leaves.** More Culling stays for item frames, paintings, signs, rain and beacon beams, with
+   its leaves mode at `DEFAULT` (vanilla), so the two never cull the same faces (rule 1).
+3. **One way to open double doors: Double Doors.** Quark's "Double Door Opening" tweak is off (`quark-common.toml`,
+   quark ledger row).
+4. **Immersive Melodies plays the Bard's songs; Tinkers still builds the instruments.** Rule 6 and combat-classes.md
+   ("every instrument is a Tinkers build") hold. Its trumpet and lute are `hook` rows that stand in for the Exile
+   Tinkers Brass horn and Lute (#542); the other nine instruments are gated voices of the same two verbs (calls,
+   held songs). Nothing is Act 0: Ian cut the Hide drum so Performance starts at Act 1. Metals by role: brass for
+   calls (brass is the instrument metal), steel strings for held songs. **Ian's call, open:** what the nine extra
+   voices become once the horn and lute exist (#576).
+5. **Ocean's Delight is the sea's kitchen.** Kept, verb: cooking the catch. Act 1 at the kitchen like Farmer's
+   Delight; fugu needs Cooking 15 (a poisonous fish prepared); guardian dishes are Act 5 (guardians live only at ocean
+   monuments) and the Elder Guardian's are its Act 5 trophy feast (Warm Belly). Nutrition in
+   `exile/foods/oceansdelight.json`.
+6. **Kept with one verb each:** WATUT (see what other players are doing), Crafting Tweaks (rearrange a crafting grid;
+   bought cells must stay locked, #571), Explorify and Moog's Voyager Structures (places to find; spacing and overlap
+   with the other structure mods is #569). The ten Macaw's mods are settled in the decor ledger (#570).

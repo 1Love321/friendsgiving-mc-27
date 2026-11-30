@@ -57,10 +57,9 @@ helmet -> the turret. Creative physics staff.
 
 ## Hooks needed (each becomes an issue)
 
-1. **Core: machine XP for the vehicle mods.** What: one guarded compat class per mod calling `MachineBuilding.watch`
-   for simulated, aeronautics, offroad, railways, createbigcannons, creategbd, pantographsandwires. Why: the
-   machine_xp files are written but unread. Where: `exile_core.compat`. Done when placing a physics assembler pays
-   Engineering once per position.
+1. **Core: machine XP for the vehicle mods.** Done (#544): `MachineBuilding` now pays every block any machine_xp
+   table names, so simulated, aeronautics, offroad, railways, createbigcannons, creategbd and pantographsandwires pay
+   with no compat class; `MachineXpGameTest` checks one machine per loaded namespace.
 2. **Vehicles train Exploration and their work skill (#30).** What: Exploration XP per distance driven, flown or
    ridden; work heads train their job skill (borehead Mining, plow Farming) and deplete the ground like hands. Why:
    skills, not a vehicle skill (design). Where: Core, a Sable sub-level and train tick hook. Done when a 1 km drive

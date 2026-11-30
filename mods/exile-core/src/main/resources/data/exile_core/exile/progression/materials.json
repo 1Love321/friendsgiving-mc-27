@@ -1851,7 +1851,8 @@
     {
       "id": "chemlib:copper_carbonate_dust",
       "act": 3,
-      "change": "hide"
+      "change": "recipe",
+      "station": "create:crushing_wheel"
     },
     {
       "id": "chemlib:copper_chloride",

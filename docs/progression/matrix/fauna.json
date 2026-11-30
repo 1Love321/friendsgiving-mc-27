@@ -105,6 +105,16 @@
             {"from": "minecraft:terrain", "via": "place", "what": "biome modifiers place them"}
           ]}
       }
+    },
+    "duckling": {
+      "name": "Duckling",
+      "subsystems": {
+        "ducks": {"name": "Ducks and the quackling", "pillar": "survive", "act": 0,
+          "role": "The pack's one duck (Hybrid Birds' and Naturalist's merge here, #614): river ducks give duck meat and eggs; the rare swamp quackling fishes and trades its catch (coins once #640 lands).",
+          "takes": [
+            {"from": "minecraft:terrain", "via": "place", "what": "rivers (#c:is_river) and swamps"}
+          ]}
+      }
     }
   },
   "excluded": {
