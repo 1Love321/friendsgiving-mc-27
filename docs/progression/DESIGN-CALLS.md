@@ -271,7 +271,7 @@ The three families joined on 2026-11-29 under one design, [magic-roots.md](magic
 the defaults applied, are in its notes:
 
 - [ars.md](families/ars.md#design-calls-default-applied): infusion costs at one tenth of the fixed rate; six more
-  glyphs cut; warp portals and the planarium cut; kept apparatus recipes and the Drygmy cost no Source until #384;
+  glyphs cut; warp portals and the planarium cut; spell writing, warp copying and the Drygmy pay Ars' own Source again now pipes fill jars (#509);
   the infinite rituals moved to Act 7.
 - [botania.md](families/botania.md#design-calls-each-with-the-default-applied): rune catalysts dropped on the
   apparatus; a terrasteel nugget is the Act 6 elven gate; the kept functional flowers and lenses; the Cirrus Amulet
