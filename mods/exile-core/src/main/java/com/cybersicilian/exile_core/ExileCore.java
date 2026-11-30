@@ -113,6 +113,7 @@ public final class ExileCore {
         com.cybersicilian.exile_core.skills.PerkUses.init();
         game.addListener((AddReloadListenerEvent e) -> {
             e.addListener(SkillXpTable.INSTANCE);
+            e.addListener(com.cybersicilian.exile_core.data.ActXpTable.INSTANCE);
             e.addListener(FoodTable.INSTANCE);
             e.addListener(FurnitureTable.INSTANCE);
             e.addListener(com.cybersicilian.exile_core.world.CleanRooms.INSTANCE);

@@ -33,7 +33,8 @@ Tables:
 | Supplementaries (`supplementaries`) | Furniture (shelves, lamps, decor) | data: `furniture/supplementaries.json` | Done |
 | Quark and other `c:` users | Furniture (`#c:bookshelves`, `#c:barrels/wooden`), work blocks (`#c:player_workstations/*`) | data: `furniture/common.json`, `work_blocks.json` | Done |
 | Create: New Age (`create_new_age`) | Mining (thorium) | data: `skill_xp/create_new_age.json` (`#c:ores/thorium`) | Tag unverified |
-| Iron's Spells (`irons_spellbooks`) | Mining (mithril); casting spells trains Channeling, inscribing scrolls and pages trains Arcana | data: `skill_xp/irons_spellbooks.json` (`#c:ores/mithril`) | Tag unverified; Channeling for casts and Arcana for inscription TODO (needs an Iron's Spells cast event hook) |
+| Iron's Spells (`irons_spellbooks`) | Mining (mithril); casting spells trains Channeling, summon spells Summoning, inscribing a spell into a book Arcana | data: `skill_xp/irons_spellbooks.json` (`#c:ores/mithril`), `act_xp/irons_spellbooks.json`; event: `compat/irons/IronsSpellcraft` (SpellOnCastEvent, InscribeSpellEvent) | Casts and inscription done (#99); tag unverified; scroll forge and focus tuning train nothing yet |
+| Ars Nouveau (`ars_nouveau`) | Channeling (casting a spell, more per glyph) | data: `act_xp/ars_nouveau.json`; event: `compat/ars/ArsSpellcraft` (SpellCastEvent) | Casts done (#99); the scribe's table and enchanting apparatus (Arcana) TODO |
 | TFMG, other metal ores | Mining | data: `skill_xp/common.json` (`#c:ores/lead`, `/tin`, `/silver`, `/aluminum`), `#c:ores` fallback | Done by tag |
 | Mowzie's, Incendium weapons | none yet | gear rule: converted or cut | TODO with the gear pass |
 | Create Enchantment Industry, Create experience nuggets | Resonance | orbs never spawn and XP changes are cancelled | Recipes to Liquid Resonance TODO |
