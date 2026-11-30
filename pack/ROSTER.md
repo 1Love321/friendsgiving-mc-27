@@ -325,6 +325,7 @@ are not part of this set; Let's Do EMI Compat is in, under the EMI addons.
 | e4mc | `e4mc` | 6.2.3-neoforge | MIT |  |
 | Simple Voice Chat | `simple-voice-chat` | neoforge-1.21.1-2.6.22 | LicenseRef-All-Rights-Reserved |  |
 | Chunky | `chunky` | 1.4.23 | GPL-3.0-only | Server only: in singleplayer Distant Horizons calls it before it loads and crashes world creation (#151) |
+| Auth Me | `auth-me` | 9.0.1+1.21.1 | MIT | Client only. Re-logs into a Microsoft account from the "invalid session" disconnect screen, so nobody restarts the launcher mid-session (Ian, 2026-11-29) |
 | Chat Heads | `chat-heads` | 0.15.7 | MPL-2.0 | Client only. The speaker's head beside each chat line (Ian, 2026-11-29) |
 | Let Me Despawn | `lmd` | 1.26.11.1 | LGPL-3.0-only | Server only. Mobs that picked up an item despawn as usual, dropping it, so they don't pile up and cost ticks (Ian, 2026-11-29). Needs Almanac |
 | What Are They Up To | `what-are-they-up-to` | 1.21.0-1.2.7 | LicenseRef-All-Rights-Reserved | Both sides. Shows what other players are doing (typing, in a menu, idle) with poses and icons above them. Needs CoroUtil, already in (Ian, 2026-11-29) |
