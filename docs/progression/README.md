@@ -142,6 +142,10 @@ No KubeJS (ROSTER.md: data packs instead). In order of preference:
   ChemLib fluid ids and tag-as-item ingredients the boot test refuses; idempotent), then
   `python3 datapacks/tools/check_datapacks.py`, `tools/progression/check_merges.py --check` and `check_holes.py`.
   `tools/progression/consolidate.py` lists look-alikes, dead ends and single-use chains per family.
+- **Food, flora and fauna** (#58): `python3 tools/progression/check_foods.py` checks every food-table row
+  (`exile_core/exile/foods/`) has calories, the four nutrients, a tier and a group with a shelf life, and every kitchen
+  dish has a row. `--index DIR --species` checks that each flora species (`exile/taxonomy/flora/`, the flora table:
+  item to species) feeds at least two systems (meals, kitchen, alchemy, soil, fuel, crafting).
 - **The industry weave** (`weave.json`): the hand-offs between the tech mods (Create, Crafts & Additions, TFMG, Diesel,
   Oritech, AE2, CelesTech, Cosmonautics), each tier's signature parts going into the next tier's. A recipe change to a
   machine in those mods must keep every hand-off: run `python3 tools/progression/check_weave.py --index DIR`, which
