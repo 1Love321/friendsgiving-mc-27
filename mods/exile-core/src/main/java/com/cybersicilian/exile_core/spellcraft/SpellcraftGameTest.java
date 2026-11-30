@@ -2,6 +2,7 @@ package com.cybersicilian.exile_core.spellcraft;
 
 import com.cybersicilian.exile_core.ExileCore;
 import com.cybersicilian.exile_core.compat.ars.ArsSpellcraftChecks;
+import com.cybersicilian.exile_core.compat.botania.ManaItemChecks;
 import com.cybersicilian.exile_core.compat.irons.IronsSpellcraftChecks;
 import com.cybersicilian.exile_core.compat.vitae.SigilConcentrationChecks;
 import net.minecraft.gametest.framework.GameTest;
@@ -12,7 +13,7 @@ import net.neoforged.neoforge.gametest.PrefixGameTestTemplate;
 
 /**
  * Spellcraft in the world (#528): the one bar and scaling, concentration, dual-cast and fallen stars. Iron's is in
- * Core's dev run always; Ars Nouveau and Neo Vitae only with {@code -PwithMagic}. A test whose mods are missing passes
+ * Core's dev run always; Ars Nouveau, Botania and Neo Vitae only with {@code -PwithMagic}. A test whose mods are missing passes
  * as skipped, and the bodies (which name each mod's classes) are never loaded.
  */
 @GameTestHolder(ExileCore.MODID)
@@ -20,7 +21,7 @@ import net.neoforged.neoforge.gametest.PrefixGameTestTemplate;
 public final class SpellcraftGameTest {
     private SpellcraftGameTest() {}
 
-    private static final String IRONS = "irons_spellbooks", ARS = "ars_nouveau", VITAE = "neovitae";
+    private static final String IRONS = "irons_spellbooks", ARS = "ars_nouveau", VITAE = "neovitae", BOTANIA = "botania";
 
     /** True (and the test passes) when any of {@code mods} is missing. */
     private static boolean skipped(GameTestHelper helper, String... mods) {
@@ -66,6 +67,16 @@ public final class SpellcraftGameTest {
     @GameTest(template = "empty")
     public static void arsDualCastCostsTwice(GameTestHelper helper) {
         if (!skipped(helper, IRONS, ARS)) ArsSpellcraftChecks.arsDualCastCostsTwice(helper);
+    }
+
+    @GameTest(template = "empty")
+    public static void botaniaManaItemsDrawOnTheOneBar(GameTestHelper helper) {
+        if (!skipped(helper, IRONS, BOTANIA)) ManaItemChecks.manaItemsDrawOnTheOneBar(helper);
+    }
+
+    @GameTest(template = "empty")
+    public static void aSigilDrawsOnTheOneBar(GameTestHelper helper) {
+        if (!skipped(helper, IRONS, VITAE)) SigilConcentrationChecks.aSigilDrawsOnTheOneBar(helper);
     }
 
     @GameTest(template = "empty")

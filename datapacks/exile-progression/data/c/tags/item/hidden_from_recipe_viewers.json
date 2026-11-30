@@ -4834,6 +4834,10 @@
       "required": false
     },
     {
+      "id": "botania:band_of_mana",
+      "required": false
+    },
+    {
       "id": "botania:bellethorne",
       "required": false
     },
@@ -5390,6 +5394,10 @@
       "required": false
     },
     {
+      "id": "botania:greater_band_of_mana",
+      "required": false
+    },
+    {
       "id": "botania:greater_ring_of_magnetization",
       "required": false
     },
@@ -5586,7 +5594,15 @@
       "required": false
     },
     {
+      "id": "botania:mana_mirror",
+      "required": false
+    },
+    {
       "id": "botania:mana_spark",
+      "required": false
+    },
+    {
+      "id": "botania:mana_tablet",
       "required": false
     },
     {

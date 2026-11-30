@@ -54,7 +54,7 @@ r("mechanic:self_sacrifice", "Self-sacrifice (bare altar draws blood; orb right-
 r("mechanic:mob_sacrifice", "Mob blood (spikes, kills with an orb in the off hand)", "mechanic", 5, "Ara Vitae; spikes", "keep",
   station=ALTAR, mech="none", notes="entity_sacrifice_value data map kept; the Well of Suffering went with the rituals")
 r("mechanic:soul_network", "Soul network (Anima) and blood orbs", "mechanic", 5, "a blood orb", "hook", mech="core-hook", rep=BRIDGE,
-  notes="Stand-in until the bridge: sigils drain the orb's network; then orbs are cut")
+  notes="Sigils pay from Iron's bar (Exile Core SigilBodyBar, #383); a bar too low falls through to the network, which costs health. Orbs stay as altar-tier keys in 11 recipes until those move; then orbs and the network are cut")
 r("mechanic:sigils_held_toggles", "Sigils as held toggles", "mechanic", 5, "blood focus at the apparatus", "recipe", station=APP,
   skill="channeling", notes="Kept: divination, frost (water walking), magnetism, void, suppression. Activation should train Channeling (#99)")
 r("mechanic:rituals", "Ritual stones, diviners and the ritual grammar", "mechanic", "-", "", "cut", rep=BRAZIER,

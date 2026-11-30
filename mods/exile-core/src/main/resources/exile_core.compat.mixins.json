@@ -11,7 +11,9 @@
     "pack.BackpackContextItemAccess",
     "pack.TransferLockedRowsMixin",
     "pack.CraftingUpgradeStationMixin",
-    "ae2.InscriberCleanRoomMixin"
+    "ae2.InscriberCleanRoomMixin",
+    "vitae.AnimaBodyBarMixin",
+    "botania.ManaItemHandlerBodyBarMixin"
   ],
   "client": [
     "pack.client.StorageScreenBandMixin",
