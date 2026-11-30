@@ -101,11 +101,16 @@ or if a vanilla ore feature is still active. Numbers are first drafts, to tune o
 | Lapis | 3 | -64 to 32, peak -16 | 7 | 2 | Pigment and first multiblock lenses |
 | Diamond | 6 | -64 to -40, deepslate only | 8 | 3 | The Deep Dark rung: echo resonators and enchanting tiers |
 | Emerald | none | not placed | | | Emeralds leave the pack with emerald trading |
+| Nether quartz | 4 | Nether, 10 to 117, in netherrack | 14 | 16 | The Nether's first find; vanilla's numbers (#41) |
+| Nether gold | 4 | Nether, 10 to 117, in netherrack | 10 | 10 | Gold nuggets on the way in (#41) |
+| Cobalt (Neo Tinkers) | 5 | Nether, 8 to 118, in netherrack | 5 | 6 | The first Nether-side Tinkers metal; Tinkers' own generation is off (#41) |
+| Ancient debris | 5 | Nether, 8 to 24, any Nether stone, never exposed to air | 3 | 2 | Deep Nether, an Act 5 pick (#41) |
 
 Not yet placed, each waiting on a decision elsewhere: lead (galena, Act 2, which mod supplies it once AlmostUnified
 picks one item per metal, #4), rubber trees (a jungle tree tapped for latex, #7), echo-bearing ores (Act 6, an Exile Core item), Verdigris ore and Shardglass (Frontier's
-biomes, rows owed to this pack), cobalt and the Nether alloys (the Nether rework, #41), End and space ores (Act 8 to
-9). Vanilla's giant copper and iron veins come from the terrain noise rather than features; they stay, since they
+biomes, rows owed to this pack), End and space ores (Act 8 to 9). In the Nether, the ore pack removes vanilla's six
+Nether ore features from every Nether biome (Incendium's biomes list them too, in `underground_decoration`) and places
+the four rows above in their place. Vanilla's giant copper and iron veins come from the terrain noise rather than features; they stay, since they
 are Act 0 and 1 metals in big veins, which is what the table wants anyway.
 
 Later acts, from the pack plan's old ore table (kept here so there is one source): the Nether gives cobalt and the
