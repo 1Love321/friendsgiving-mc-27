@@ -20,17 +20,17 @@
           "type": "minecraft:item"
         },
         {
-          "name": "tconstruct:chestplate_plating_cast",
+          "name": "tconstruct:chestplate_plating_sand_cast",
           "type": "minecraft:item",
           "weight": 2
         },
         {
-          "name": "tconstruct:boots_plating_cast",
+          "name": "tconstruct:boots_plating_sand_cast",
           "type": "minecraft:item",
           "weight": 2
         },
         {
-          "name": "tconstruct:helmet_plating_cast",
+          "name": "tconstruct:helmet_plating_sand_cast",
           "type": "minecraft:item",
           "weight": 2
         },
@@ -51,7 +51,7 @@
           "weight": 5
         },
         {
-          "name": "tconstruct:leggings_plating_cast",
+          "name": "tconstruct:leggings_plating_sand_cast",
           "type": "minecraft:item",
           "weight": 2
         },

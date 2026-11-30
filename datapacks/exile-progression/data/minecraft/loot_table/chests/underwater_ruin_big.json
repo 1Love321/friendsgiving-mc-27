@@ -82,15 +82,15 @@
           "weight": 5
         },
         {
-          "name": "tconstruct:chestplate_plating_cast",
+          "name": "tconstruct:chestplate_plating_sand_cast",
           "type": "minecraft:item"
         },
         {
-          "name": "tconstruct:helmet_plating_cast",
+          "name": "tconstruct:helmet_plating_sand_cast",
           "type": "minecraft:item"
         },
         {
-          "name": "tconstruct:tool_handle_cast",
+          "name": "tconstruct:tool_handle_sand_cast",
           "type": "minecraft:item",
           "weight": 5
         },

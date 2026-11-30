@@ -67,7 +67,7 @@
           "weight": 15
         },
         {
-          "name": "tconstruct:pick_head_cast",
+          "name": "tconstruct:pick_head_sand_cast",
           "type": "minecraft:item",
           "weight": 5
         },
@@ -103,7 +103,7 @@
           "weight": 20
         },
         {
-          "name": "tconstruct:adze_head_cast",
+          "name": "tconstruct:adze_head_sand_cast",
           "type": "minecraft:item",
           "weight": 5
         }

@@ -5,36 +5,6 @@
       "bonus_rolls": 0.0,
       "entries": [
         {
-          "name": "tconstruct:small_axe_head_sand_cast",
-          "type": "minecraft:item"
-        },
-        {
-          "name": "tconstruct:small_axe_head_sand_cast",
-          "type": "minecraft:item",
-          "weight": 3
-        }
-      ],
-      "rolls": 1.0
-    },
-    {
-      "bonus_rolls": 0.0,
-      "entries": [
-        {
-          "name": "tconstruct:pick_head_sand_cast",
-          "type": "minecraft:item"
-        },
-        {
-          "name": "tconstruct:pick_head_sand_cast",
-          "type": "minecraft:item",
-          "weight": 3
-        }
-      ],
-      "rolls": 1.0
-    },
-    {
-      "bonus_rolls": 0.0,
-      "entries": [
-        {
           "functions": [
             {
               "add": false,

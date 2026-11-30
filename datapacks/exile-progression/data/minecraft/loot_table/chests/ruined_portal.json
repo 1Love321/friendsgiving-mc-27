@@ -84,47 +84,47 @@
           "weight": 15
         },
         {
-          "name": "tconstruct:small_blade_cast",
+          "name": "tconstruct:small_blade_sand_cast",
           "type": "minecraft:item",
           "weight": 15
         },
         {
-          "name": "tconstruct:small_axe_head_cast",
+          "name": "tconstruct:small_axe_head_sand_cast",
           "type": "minecraft:item",
           "weight": 15
         },
         {
-          "name": "tconstruct:tool_binding_cast",
+          "name": "tconstruct:tool_binding_sand_cast",
           "type": "minecraft:item",
           "weight": 15
         },
         {
-          "name": "tconstruct:adze_head_cast",
+          "name": "tconstruct:adze_head_sand_cast",
           "type": "minecraft:item",
           "weight": 15
         },
         {
-          "name": "tconstruct:pick_head_cast",
+          "name": "tconstruct:pick_head_sand_cast",
           "type": "minecraft:item",
           "weight": 15
         },
         {
-          "name": "tconstruct:boots_plating_cast",
+          "name": "tconstruct:boots_plating_sand_cast",
           "type": "minecraft:item",
           "weight": 15
         },
         {
-          "name": "tconstruct:chestplate_plating_cast",
+          "name": "tconstruct:chestplate_plating_sand_cast",
           "type": "minecraft:item",
           "weight": 15
         },
         {
-          "name": "tconstruct:helmet_plating_cast",
+          "name": "tconstruct:helmet_plating_sand_cast",
           "type": "minecraft:item",
           "weight": 15
         },
         {
-          "name": "tconstruct:leggings_plating_cast",
+          "name": "tconstruct:leggings_plating_sand_cast",
           "type": "minecraft:item",
           "weight": 15
         },

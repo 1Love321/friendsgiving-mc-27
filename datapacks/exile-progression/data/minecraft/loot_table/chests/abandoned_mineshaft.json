@@ -26,7 +26,7 @@
           "weight": 10
         },
         {
-          "name": "tconstruct:pick_head_cast",
+          "name": "tconstruct:pick_head_sand_cast",
           "type": "minecraft:item",
           "weight": 5
         },
