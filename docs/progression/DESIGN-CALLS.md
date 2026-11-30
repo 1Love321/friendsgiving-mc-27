@@ -1552,3 +1552,20 @@ Defaults applied 2026-11-29 (rule 2, verbs not numbers):
 4. **Steady hands** was already wired (Exile Tinkers' assembly reads it: no wobble on a late strike).
 5. **Sure foot** (and the Sure-Footed feat, same verb) waits: ice friction runs on the client, which doesn't know the
    diner's table effects or feats yet.
+
+
+## gear lane, wave 2 (#765, #766, #779, #761)
+
+Defaults applied, Ian to confirm.
+
+1. **Thunderstrike (#765).** One ability slot on a melee weapon, for Legendary Monsters' air rune (the Cloud Golem's
+   drop) and two copper ingots; a 10-second cooldown per wielder; the bolt is a real one (fire, charged creepers) but
+   never strikes the wielder who called it. Option: a longer cooldown, or no fire.
+2. **Botania's metals (#766).** Manasteel Act 4 (iron mining tier, 500 durability), elementium and terrasteel Act 6
+   (diamond and netherite tiers, 720 and 1300). Verbs are Botania's own from its cut gear: Manaborne (60 mana a point
+   of wear, Botania's rate), Terra Beam (100 mana a beam, on a full-charge hit only; no air swing), Pixie Kin (+0.15
+   pixie chance held, about one elementium armour piece).
+3. **CGS attachments (#779).** The steam engine takes Exile Core's blast furnace (vanilla's `replaced_by`); the
+   launcher's auto-loader a Create fluid tank for the cut copper backtank.
+4. **Foundry and forge shingles (#761).** Logical completion over making shingles optional: both stones get drawn
+   shingles in their Chipped groups, no stairs or slabs of their own (andesite's Stoneworks shingles have none either).
