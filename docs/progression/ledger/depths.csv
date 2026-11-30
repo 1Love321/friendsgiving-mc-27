@@ -206,3 +206,5 @@ alexscaves,alexscaves:hazmat_leggings,,item,5,Toxic Caves (Act 5): kept until a 
 alexscaves,alexscaves:hazmat_boots,,item,5,Toxic Caves (Act 5): kept until a Tinkers hazmat modifier lands,,,,hook,datapack,Tinkers armour with a hazmat modifier (gear family),Never leave a hole: radiation needs protection today. Recipe and loot stay until the hook lands
 alexscaves,alexscaves:spawn_egg_*,,item,0,No source,,,,hide,none,,
 alexscaves,config:alexscaves:nuke,Nuclear bomb and Tremorzilla's beam,config,5,Toxic Caves,,,,config,config,,"No block damage, no drops (alexscaves-general.toml)"
+alexscaves,alexscaves:hologram_projector,Hologram projector,item,2,Fallback: found in Alex's Caves' cave biomes (act by cave),exile:workbench,,,keep,none,,split from the alexscaves:* row for its big-grid recipe; ring 4 recipe (#700)
+alexscaves,alexscaves:magnetic_activator,Magnetic activator,item,2,Fallback: found in Alex's Caves' cave biomes (act by cave),exile:workbench,,,keep,none,,split from the alexscaves:* row for its big-grid recipe; ring 4 recipe (#700)
