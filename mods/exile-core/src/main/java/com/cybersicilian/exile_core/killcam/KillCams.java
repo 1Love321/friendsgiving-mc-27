@@ -114,7 +114,7 @@ public final class KillCams {
         NeoForge.EVENT_BUS.addListener(EventPriority.LOWEST, KillCams::blow);
         NeoForge.EVENT_BUS.addListener(EventPriority.LOWEST, KillCams::died);
         NeoForge.EVENT_BUS.addListener((ServerTickEvent.Post e) -> PENDING.clear());
-        NeoForge.EVENT_BUS.addListener((PlayerEvent.PlayerLoggedOutEvent e) -> STREAKS.remove(e.getEntity().getUUID()));
+        NeoForge.EVENT_BUS.addListener((PlayerEvent.PlayerLoggedOutEvent e) -> forgetStreak(e.getEntity().getUUID()));
         NeoForge.EVENT_BUS.addListener((RegisterCommandsEvent e) -> e.getDispatcher().register(Commands.literal("exile")
                 .then(Commands.literal("killcam").requires(src -> src.hasPermission(2))
                         .then(Commands.literal("preview").executes(ctx -> preview(ctx.getSource().getPlayerOrException()))))));
@@ -163,6 +163,9 @@ public final class KillCams {
         if (player instanceof FakePlayer) return;   // a deployer's sword or a turret is no one's spectacle
         shoot(player, event.getEntity(), event.getSource());
     }
+
+    /** Drops a player's kill streak (they logged out; a test starts its player afresh). */
+    static void forgetStreak(UUID player) { STREAKS.remove(player); }
 
     /** Judges a player's kill and tells the listeners when it is a kill shot, which it returns. */
     static Optional<Shot> shoot(ServerPlayer player, LivingEntity victim, DamageSource source) {

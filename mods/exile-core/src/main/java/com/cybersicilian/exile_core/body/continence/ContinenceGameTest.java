@@ -45,6 +45,10 @@ public final class ContinenceGameTest {
         return p;
     }
 
+    /**
+     * Night soil lying within two blocks of {@code rel}. Earlier batches reuse these spots and leave their drops, so a
+     * test counts before and after its own go and compares the two.
+     */
     private static int nightSoilNear(GameTestHelper helper, BlockPos rel) {
         AABB box = new AABB(helper.absolutePos(rel)).inflate(2);
         return helper.getLevel().getEntities(EntityType.ITEM, box, e -> e.getItem().is(ExileContinence.NIGHT_SOIL.get()))
@@ -65,9 +69,10 @@ public final class ContinenceGameTest {
         // a nearly full composter takes what fits; the rest drops as night soil
         helper.setBlock(SPOT, Blocks.COMPOSTER.defaultBlockState().setValue(ComposterBlock.LEVEL, 5));
         ContinenceEvents.state(p).set(1.0);
+        int lying = nightSoilNear(helper, SPOT);
         ContinenceEvents.goIntoComposter(p, at, helper.getLevel().getBlockState(at));
         helper.assertBlockProperty(SPOT, ComposterBlock.LEVEL, 7);
-        int spare = nightSoilNear(helper, SPOT);
+        int spare = nightSoilNear(helper, SPOT) - lying;
         if (spare != 2) {
             helper.fail("Expected 2 spare night soil beside a level-5 composter, found " + spare);
             return;
@@ -78,6 +83,7 @@ public final class ContinenceGameTest {
     @GameTest(template = "empty")
     public static void anAccidentSoilsAndDropsNightSoil(GameTestHelper helper) {
         ServerPlayer p = goer(helper, 1.0);
+        int lying = nightSoilNear(helper, SPOT.east(2));
         ContinenceEvents.update(p);
         if (!p.hasEffect(ExileContinence.SOILED)) {
             helper.fail("A full meter did not soil the player");
@@ -87,7 +93,7 @@ public final class ContinenceGameTest {
             helper.fail("The accident left fill " + ContinenceEvents.state(p).meter().fill());
             return;
         }
-        int dropped = nightSoilNear(helper, SPOT.east(2));
+        int dropped = nightSoilNear(helper, SPOT.east(2)) - lying;
         if (dropped != 4) {
             helper.fail("Expected 4 night soil at the player's feet, found " + dropped);
             return;
@@ -120,9 +126,10 @@ public final class ContinenceGameTest {
         ContinenceEvents.state(p).set(1.0);
         ContinenceEvents.goIntoToilet(p, at, helper.getLevel().getBlockState(at));
         ContinenceEvents.state(p).set(1.0);
+        int lying = nightSoilNear(helper, rel);
         ContinenceEvents.goIntoToilet(p, at, helper.getLevel().getBlockState(at));
         helper.assertBlockProperty(rel, ToiletBlock.NIGHT_SOIL, ToiletBlock.CAPACITY);
-        int spilled = nightSoilNear(helper, rel);
+        int spilled = nightSoilNear(helper, rel) - lying;
         if (spilled != 4) {
             helper.fail("A full toilet should spill the third go's 4 night soil, spilled " + spilled);
             return;
