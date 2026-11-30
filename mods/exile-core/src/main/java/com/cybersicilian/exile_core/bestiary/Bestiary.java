@@ -66,12 +66,14 @@ public final class Bestiary {
     }
 
     /**
-     * Records {@code n} studies of an entity type. Each stage newly reached pays its first (once per player and page
+     * Records {@code n} studies of an entity type (fewer with a head injury, {@link #dazed}). Each stage newly reached pays its first (once per player and page
      * stage, however the stage was reached) with a page-turn sound. Returns false when the entity has no page.
      */
     public static boolean study(ServerPlayer player, ResourceLocation entity, int n) {
         BestiaryEntry entry = BestiaryBook.get(entity).orElse(null);
         if (entry == null || n <= 0) return false;
+        n = dazed(player, n);   // a hurt head learns less from what it sees (#242)
+        if (n <= 0) return true;
         double fill = fillSpeed(player);
         boolean one = oneStudy(player);
         int before = entry.stageReached(studies(player).count(entity), fill, one);
@@ -83,6 +85,15 @@ public final class Bestiary {
         // A new stage is a page written: the quill's sound, no text (the Ledger shows what was learned).
         if (after > before) player.playNotifySound(SoundEvents.BOOK_PAGE_TURN, SoundSource.PLAYERS, 0.5f, 1.1f);
         return true;
+    }
+
+    /** Studies that count with a head injury: each one takes with the body's study speed (1 when the head is whole). */
+    static int dazed(ServerPlayer player, int n) {
+        double speed = com.cybersicilian.exile_core.body.ExileBody.penalties(player).studySpeed();
+        if (speed >= 1) return n;
+        int kept = 0;
+        for (int i = 0; i < n; i++) if (player.getRandom().nextDouble() < speed) kept++;
+        return kept;
     }
 
     public static Component name(ResourceLocation entity) {
