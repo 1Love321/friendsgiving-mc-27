@@ -51,13 +51,6 @@ public final class RingStructures {
         if (wanted == null) {
             return false;
         }
-        RingLayout layout = source.layout();
-        int ring = layout.ringOf(layout.cellAt(chunk.getMiddleBlockX(), chunk.getMiddleBlockZ()));
-        for (int inner = 0; inner < ring; inner++) {
-            if (wanted.equals(layout.ringName(inner))) {
-                return false;
-            }
-        }
-        return !wanted.equals(layout.ringName(ring));
+        return !source.layout().atOrBeyond(wanted, chunk.getMiddleBlockX(), chunk.getMiddleBlockZ());
     }
 }

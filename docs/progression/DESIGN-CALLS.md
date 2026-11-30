@@ -705,3 +705,22 @@ Defaults applied, Ian to confirm; the row-by-row table is in `docs/inspiration/2
 3. **Mods:** Create Horse Power and AstikorCarts Redux are in (#338, #335). Ceramics is on trial for its clay bucket
    and fired blocks, its armour cut. Cooking for Blockheads is out (rules 1 and 4).
 
+
+## microbiomes (#503)
+
+Ian's call: build all twelve, each lean. Defaults applied:
+
+1. **One feature, twelve data files.** Every microbiome is `exile_wilderness:landform` (six shapes: cone, bowl, shaft,
+   boulders, log, vents) configured in data by `mods/exile-wilderness/tools/gen_microbiomes.py`, placed by a biome tag
+   `exile_wilderness:has_microbiome/<name>` and held to its ring by the new `exile_wilderness:ring` placement filter.
+   A new landform is a table row, not Java. The deadfall has a redwood-grove variant (thirteen placed features).
+2. **One new block only:** the fumarole vent. It scalds whoever stands on it without sneaking and breaks into 1 to 3
+   sulphur, so the fumarole field is a sulphur source beside roasting. Everything else is vanilla or ours already
+   (rush on the kettle pond's shore, redwood log in the grove's deadfall).
+3. **What each gives today, through what exists:** the cinder cone's throat is magma, already an alchemy heat source;
+   the salt lick's pale floor is calcite, which already grinds to rock salt; the dry basin keeps water two blocks under
+   its low point (dig there); the sinkhole is open to the caves; the warm spring melts the snow round it and runs after
+   vanilla's freeze pass, so its pool stays open. Grazers at the salt lick, specimens in the tor, the crater lake's fish,
+   the warm spring read warm by Core's climate and names from the named geography wait on their systems (follow-ups).
+4. **Rarity:** one in 30 (redwood deadfall) to one in 200 (crater lake) chunks; rings: cinder cone and warm spring from
+   the Settling, crater lake and sinkhole from the Frontier, fumarole field from the Hardlands, the rest everywhere.

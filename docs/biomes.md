@@ -155,10 +155,15 @@ counts as a place the Lens can tour.
 | **Deadfall** | Old forests, the redwood grove | A great fallen trunk, rotten, ferns and fungus on it | Forage and slugs or beetles for terrariums | Foraging, critters (#314) |
 | **Fumarole field** | Volcanic and badland biomes, Hardlands outward | Steam vents through cracked ground, yellow-crusted | A hazard and a sulphur source; new block: a vent that puffs steam | Chemistry, Create |
 
-**How they would be built:** Exile Wilderness, as the Wake biomes are: a generator script writes each one's
-configured and placed features, and a biome modifier adds it to the biome tags that suit it, so new biomes (ours or a
-mod's) pick them up by tag. Rarity is set per microbiome (about one in 40 to 200 chunks). The shapes that need more
-than vanilla features can do (the cone, the crater, the sinkhole) are small Java features, as the giant redwoods are.
+**Built (#503, Ian: "all twelve, each lean"):** Exile Wilderness's one `exile_wilderness:landform` feature
+(`world/landform/`), six shapes (cone, bowl, shaft, boulders, log, vents) configured in data. The table in
+`mods/exile-wilderness/tools/gen_microbiomes.py` writes each one's configured and placed features, a biome tag
+`exile_wilderness:has_microbiome/<name>` (biome kinds by `c:` tag, plus our own biomes by id), a biome modifier, and
+the Lens tour `mods/exile-lens/tours/microbiomes.json` (one stop each). The ring hold is the placement filter
+`exile_wilderness:ring` (`world/rings/RingFilter`), which any placed feature may use. Rarity runs from one in 30
+chunks (the redwood grove's deadfall) to one in 200 (crater lake). The fumarole is the one new block. Shapes stay
+within 19 blocks of their chunk's centre, the most a feature may write. Design calls: `docs/progression/DESIGN-CALLS.md`,
+"microbiomes". Boot check (`place feature` and counts in force-loaded chunks) deferred to #632.
 
 ## How they would be built
 

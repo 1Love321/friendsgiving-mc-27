@@ -7861,6 +7861,11 @@
       "change": "keep"
     },
     {
+      "id": "exile_wilderness:fumarole",
+      "act": 5,
+      "change": "keep"
+    },
+    {
       "id": "exile_wilderness:chalk",
       "act": 0,
       "change": "keep"

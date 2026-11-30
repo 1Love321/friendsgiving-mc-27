@@ -28,6 +28,8 @@
   "cassiterite": ["1c1411", "2e201a", "453024", "5f4230", "7e5a3c", "b08452"],
   "deepslate": ["1d1d21", "2c2c31", "3d3d43", "505057", "68686f", "84848a"],
   "echo": ["0a2a2e", "0e4246", "135d61", "1f7e80", "3aa3a0", "d9d6c3"],
+  "tuff": ["2e2f2a", "45463f", "5d5e55", "737468", "8a8b7d", "a3a494"],
+  "sulphur": ["5a4a12", "7f6a16", "a68c1c", "c9ab2a", "e0c845", "f2e27a"],
   "tallow": ["4a4232", "6b604a", "8d8263", "aea37f", "cbc19c", "e2d9b8"]
  },
  "families": [
@@ -100,6 +102,9 @@
   ]},
   {"name": "deep_ores", "namespace": "exile_wilderness", "root": "mods/exile-wilderness/src/main/resources", "pbr": "stone", "members": [
    {"out": "block/echo_ore", "draw": "echo_ore", "compare": "block/deepslate_diamond_ore"}
+  ]},
+  {"name": "wild_landforms", "namespace": "exile_wilderness", "root": "mods/exile-wilderness/src/main/resources", "pbr": "stone", "members": [
+   {"out": "block/fumarole", "draw": "fumarole", "compare": "block/tuff"}
   ]},
   {"name": "wild_plants", "namespace": "exile_wilderness", "root": "mods/exile-wilderness/src/main/resources", "pbr": "wood", "members": [
    {"out": "block/rush", "draw": "rush", "compare": "block/short_grass", "pbr": "none"},

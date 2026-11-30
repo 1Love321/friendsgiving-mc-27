@@ -384,6 +384,40 @@ def echo_ore(seed=131):
     return c, None
 
 
+FUMAROLE = [  # a vent's top: 'v' the dark throat, 'w' its wet lip, 'y' sulphur crust, 'b' bright crystals, 'r' crust shadow
+    "................",
+    "........b.......",
+    "......yyyy......",
+    "....byyyyyyy....",
+    "....yyrrrryy.b..",
+    "...yyrwwwwryy...",
+    "...yrwvvvvwry...",
+    "..byrwvvvvwryb..",
+    "...yrwvvvvwry...",
+    "...yyrwvvwrryy..",
+    "....yyrrrryyy...",
+    ".....yyyyyyb....",
+    "......byyy......",
+    "................",
+    "..b.............",
+    "................",
+]
+
+
+def fumarole(seed=149):
+    """A fumarole's top: tuff round a dark steaming throat with a wet lip, crusted with sulphur that thins outward,
+    a few bright crystals at the crust's edge."""
+    c = Canvas("tuff", 3)
+    c.set(ALL, clumps(seed, [2, 3, 4], [3, 6, 2], grain=1))
+    m = stamp(FUMAROLE)
+    c.set(m["y"], clumps(seed + 5, [2, 3], [2, 3]), "sulphur")
+    c.set(m["b"], 5, "sulphur")
+    c.set(m["r"], 1, "sulphur")
+    c.set(m["w"], 1, "tuff")
+    c.set(m["v"], 0, "tuff")
+    return c, None
+
+
 DESIGNS = {f.__name__: f for f in (
     chalk, flinty_chalk, polished_chalk, chalk_bricks, rush, coppice_stool_side, coppice_stool_top,
-    coppice_shoots_1, coppice_shoots_2, coppice_shoots_3, wattle, withy, cassiterite_ore, rushlight, echo_ore)}
+    coppice_shoots_1, coppice_shoots_2, coppice_shoots_3, wattle, withy, cassiterite_ore, rushlight, echo_ore, fumarole)}

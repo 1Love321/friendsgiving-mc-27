@@ -44,6 +44,7 @@ public final class ExileWilderness {
         WildBlocks.BLOCKS.register(modBus);
         WildBlocks.ITEMS.register(modBus);
         WildFeatures.FEATURES.register(modBus);
+        WildFeatures.PLACEMENTS.register(modBus);
         WildBiomeSources.SOURCES.register(modBus);
         Landmarks.register(modBus);
         NeoForge.EVENT_BUS.addListener(LandmarkDiscovery::onPlayerTick);
