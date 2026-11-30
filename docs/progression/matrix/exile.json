@@ -177,6 +177,31 @@
             {"from": "exile_core:home", "via": "hook", "what": "a valid room"},
             {"from": "exile_frontier:bosses", "via": "drop", "what": "rescued captives"}
           ]},
+        "reach_gates": {"name": "The four Reach gates: the Great Flywheel, the Mega Foundry, the Discharge Tower and the Prism Array", "pillar": "power", "act": 10,
+          "role": "Each Reach opens on one mega multiblock that proves a whole tech line (motion, heat, current, light); the Discharge Tower and the Prism Array also charge and aim the Stellar Cannon's shot.",
+          "gap": "#447 (#461-#464): designed, not built",
+          "takes": [
+            {"from": "celestech:stellar", "via": "power", "what": "star power runs the four mega multiblocks"},
+            {"from": "create:kinetics", "via": "gate", "what": "the Great Flywheel's kinetic gate (the Gearward)"},
+            {"from": "tconstruct:smeltery", "via": "gate", "what": "the Mega Foundry's foundry gate (the Kiln)"},
+            {"from": "oritech:power", "via": "gate", "what": "the Discharge Tower's FE gate (the Stormwire)"}
+          ]},
+        "reaches": {"name": "The four Reaches: the Gearward, the Kiln, the Stormwire and the Prism", "pillar": "explore", "act": 10,
+          "role": "Four Nether-sized dimensions played in any order, each with its exotic (Tensium, Pyrrhium, Fulgurium, Prismium) and a boss that drops a key.",
+          "gap": "#434: the dimensions are not built yet; their gates are #461-#464",
+          "takes": [
+            {"from": "exile_frontier:reach_gates", "via": "gate", "what": "each Reach opens on its tech gate"},
+            {"from": "exile_frontier:bosses", "via": "place", "what": "the Reach bosses (docs/bosses/16-19)"}
+          ]},
+        "dark_realm": {"name": "The Dark Realm and the Hollow Star", "pillar": "fight", "act": 10,
+          "role": "The finale: the Stellar Cannon fires the four keys into the Dark Realm, where the Hollow Star is fought for Nullium.",
+          "leaf": "The end of the ladder: the Hollow Star ends the game, and the Recurrence refights it.",
+          "gap": "#434: not built yet",
+          "takes": [
+            {"from": "exile_frontier:reaches", "via": "drop", "what": "the four Reach keys"},
+            {"from": "celestech:stellar", "via": "gate", "what": "the Stellar Cannon fires the keys"},
+            {"from": "exile_frontier:bosses", "via": "place", "what": "the Hollow Star, the Echoes and the Archon (docs/bosses/20-22)"}
+          ]},
         "bestiary": {"name": "Bestiary", "pillar": "fight", "act": 0,
           "role": "A page per mob and boss in every mod, in one format, read by the Ledger.",
           "leaf": "Read by the Ledger.",
