@@ -1157,6 +1157,11 @@ hash = "9ba9429afe373ac3b955325120adfd18d5cb342db0f7e12fb7774839a05c587d"
 metafile = true
 
 [[files]]
+file = "mods/cyberspace.pw.toml"
+hash = "2c83d06a840e5e3a919b07f3d896f2706369a899052ae86c0f1f6eebf124c287"
+metafile = true
+
+[[files]]
 file = "mods/data-anchor.pw.toml"
 hash = "d025359648bc99d4eec57a159fe07ba3638c519a7b568b414041fe15fb196066"
 metafile = true
