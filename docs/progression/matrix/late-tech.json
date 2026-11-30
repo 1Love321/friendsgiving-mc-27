@@ -31,11 +31,12 @@
             {"from": "createdieselgenerators:engines", "via": "power", "what": "engine rotation through Crafts & Additions alternators onto the Oritech grid (design call 6 cut Oritech's fuel generator for this)"}
           ]},
         "oil": {"name": "Crude oil and the refinery", "pillar": "make", "act": 7,
-          "role": "The pack's one crude and one refinery: finite oil springs pumped and refined into heavy oil, diesel, naphtha and sulfuric acid, the feedstock of plastic and of Diesel Generators' fuels.",
+          "role": "The pack's one crude and one refinery: finite oil springs pumped and refined into heavy oil, diesel, naphtha and sulfuric acid, the feedstock of plastic and of Diesel Generators' fuels; the farm's biodiesel is its renewable second feed (diesel and naphtha only).",
           "takes": [
             {"from": "oritech:machines", "via": "part", "what": "the pump and refinery are built on motors and machine frames"},
             {"from": "create:fluids", "via": "part", "what": "the refinery module takes a Create fluid tank"},
             {"from": "oritech:power", "via": "power", "what": "FE for the pump and refinery"},
+            {"from": "createdieselgenerators:fuels", "via": "fluid", "what": "biodiesel and catalyst beads refine to diesel and naphtha, a renewable feed beside the finite crude"},
             {"from": "exile_core:finite", "via": "gate", "what": "oil springs are finite wells"}
           ]},
         "atomic": {"name": "Particle accelerator and atomic forge", "pillar": "make", "act": 8,

@@ -52,13 +52,13 @@
     {"kind": "flow", "carrier": "rotation", "from": "createdieselgenerators", "to": "create", "how": "Diesel's engines turn Create shafts: Oritech's refined diesel and Diesel's biodiesel run the Create floor.", "issue": "#759"},
     {"kind": "flow", "carrier": "items", "from": "ae2", "to": "create", "how": "AE2's pattern provider pushes a pattern's inputs into a Create basin, mechanical crafter or deployer line and takes the result back, so AE2 autocrafts with Create machines.", "issue": "#759"},
     {"kind": "flow", "carrier": "fluid", "from": "oritech", "to": "createdieselgenerators", "how": "Oritech's refinery makes the heavy oil and diesel that Diesel's engines burn and its asphalt binds with (ruling R1)."},
+    {"kind": "flow", "carrier": "fluid", "from": "createdieselgenerators", "to": "oritech", "how": "Diesel's farm biodiesel (fermented ethanol mixed with pressed plant oil) is the refinery's renewable feed: with catalyst beads it refines to diesel and naphtha, so an old fermenting floor keeps the plastic line running after the oil springs run dry.", "issue": "#759"},
     {"kind": "flow", "carrier": "heat", "from": "tfmg", "to": "create", "how": "TFMG's coke fires Create's Hot heat level (Act 1) and the smeltery."},
     {"kind": "flow", "carrier": "ore", "from": "create", "to": "oritech", "how": "The one ore chain: the same five steps at three tiers (by hand, Create, Oritech), each recovering more per ore. A Create crushing line hands its crushed ore to Oritech's fragment forge or pulverizer mid-chain, worth what the raw ore is, so Create drills and crushing wheels stay the front end of an Oritech refinery (part hand-off below).", "issue": "#759"}
   ],
-  "seams": [["create", "createaddition"], ["create", "tfmg"], ["create", "createdieselgenerators"], ["create", "oritech"], ["create", "ae2"], ["createaddition", "oritech"], ["oritech", "ae2"], ["oritech", "celestech"], ["ae2", "celestech"]],
+  "seams": [["create", "createaddition"], ["create", "tfmg"], ["create", "createdieselgenerators"], ["createdieselgenerators", "oritech"], ["create", "oritech"], ["create", "ae2"], ["createaddition", "oritech"], ["oritech", "ae2"], ["oritech", "celestech"], ["ae2", "celestech"]],
   "open_calls": [
     "Oritech's multiblocks at Act 3-4: the design document's Multiblocks table puts the pulverizer and foundry at Act 3 and the centrifuge and assembler at Act 4, but the ledger holds all of Oritech at Act 7 (nickel). Default kept: Act 7, with Immersive Engineering (#329) filling Acts 4-6.",
-    "Cosmonautics' rockets and thrusters: its jar is not in the indexed client, so no part hand-off from CelesTech is checked. Default: none until the jar is indexed.",
-    "Diesel Generators and Oritech hand off one way only (Oritech's refinery fuels Diesel's engines; nothing of Diesel's goes into Oritech), so the pair is not a declared seam. Default: leave it a supply line; Diesel's engines reach Oritech through Create rotation and a Crafts & Additions alternator."
+    "Cosmonautics' rockets and thrusters: its jar is not in the indexed client, so no part hand-off from CelesTech is checked. Default: none until the jar is indexed."
   ]
 }
