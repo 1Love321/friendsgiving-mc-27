@@ -172,7 +172,7 @@ lives in them would start in every ring, by spawn too. `data/exile_wilderness/ri
 structure its minimum ring, and `RingStructures` (a `tryGenerateStructure` hook, like Frontier's Foundry clearing)
 refuses a start whose cell lies inside it. Held today: D&T's Trident Trial Monument (Hardlands) and Conduit Ruin
 (Settling), and Trek's Sunken City (Frontier). D&T's crypt, house and deepslate camp and Trek's underwater sword stay
-under every ring at Act 1. `/locate` still names a refused spot. The `minecraft:` sets that Trek and D&T both
+under every ring at Act 1. `/locate` and explorer maps skip a refused spot (#763). The `minecraft:` sets that Trek and D&T both
 overwrite are held in `datapacks/exile-world`: pillager outposts at frequency 0 (the Hollowed Watch rebuilt them),
 strongholds back to vanilla's single entry, End cities on Nullscape's spacing 26 and separation 18, and Trek's
 `stronghold_big` and four pillager outposts with no biomes.
