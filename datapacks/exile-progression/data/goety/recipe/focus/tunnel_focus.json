@@ -1,39 +1,7 @@
 {
-  "activation_item": {
-    "item": "goety:empty_focus"
-  },
-  "craftType": "magic",
-  "duration": 10,
-  "ingredients": [
+  "neoforge:conditions": [
     {
-      "tag": "c:ender_pearls"
-    },
-    {
-      "tag": "c:gems/quartz"
-    },
-    {
-      "tag": "c:gems/quartz"
-    },
-    {
-      "tag": "c:ender_pearls"
-    },
-    {
-      "tag": "c:storage_blocks/copper"
-    },
-    {
-      "item": "minecraft:sugar"
-    },
-    {
-      "tag": "c:gems/quartz"
-    },
-    {
-      "tag": "c:gems/quartz"
+      "type": "neoforge:false"
     }
-  ],
-  "result": {
-    "id": "goety:tunnel_focus"
-  },
-  "ritual_type": "goety:craft",
-  "soulCost": 1,
-  "type": "goety:ritual"
+  ]
 }

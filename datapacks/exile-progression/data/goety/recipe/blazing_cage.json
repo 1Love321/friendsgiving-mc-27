@@ -1,34 +1,7 @@
 {
-  "activation_item": {
-    "item": "goety:blazing_focus"
-  },
-  "craftType": "expert_nether",
-  "duration": 10,
-  "ingredients": [
+  "neoforge:conditions": [
     {
-      "item": "goety:cursed_cage"
-    },
-    {
-      "item": "goety:ectoplasm"
-    },
-    {
-      "tag": "c:ingots/netherite"
-    },
-    {
-      "tag": "c:gems/lapis"
-    },
-    {
-      "item": "minecraft:nether_bricks"
-    },
-    {
-      "item": "minecraft:nether_bricks"
+      "type": "neoforge:false"
     }
-  ],
-  "research": "bygone",
-  "result": {
-    "id": "goety:blazing_cage"
-  },
-  "ritual_type": "goety:craft",
-  "soulCost": 5,
-  "type": "goety:ritual"
+  ]
 }

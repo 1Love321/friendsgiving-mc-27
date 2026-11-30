@@ -1,39 +1,7 @@
 {
-  "activation_item": {
-    "item": "goety:animation_core"
-  },
-  "craftType": "necroturgy",
-  "duration": 10,
-  "ingredients": [
+  "neoforge:conditions": [
     {
-      "item": "minecraft:phantom_membrane"
-    },
-    {
-      "item": "goety:wind_core"
-    },
-    {
-      "item": "minecraft:phantom_membrane"
-    },
-    {
-      "tag": "c:bones"
-    },
-    {
-      "item": "minecraft:phantom_membrane"
-    },
-    {
-      "tag": "c:bones"
-    },
-    {
-      "item": "minecraft:phantom_membrane"
-    },
-    {
-      "item": "minecraft:rotten_flesh"
+      "type": "neoforge:false"
     }
-  ],
-  "result": {
-    "id": "goety:phantasm_focus"
-  },
-  "ritual_type": "goety:craft",
-  "soulCost": 1,
-  "type": "goety:ritual"
+  ]
 }

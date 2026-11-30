@@ -1,7 +1,22 @@
 {
-  "neoforge:conditions": [
+  "activation_item": {
+    "item": "minecraft:sea_pickle"
+  },
+  "craftType": "deep",
+  "duration": 10,
+  "entity_to_summon": "goety:gnasher",
+  "ingredients": [
     {
-      "type": "neoforge:false"
+      "tag": "c:bones"
+    },
+    {
+      "tag": "minecraft:fishes"
     }
-  ]
+  ],
+  "result": {
+    "id": "goety:jei_dummy/none"
+  },
+  "ritual_type": "goety:summon_tamed",
+  "soulCost": 1,
+  "type": "goety:ritual"
 }

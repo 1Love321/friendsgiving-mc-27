@@ -1,33 +1,7 @@
 {
-  "activation_item": {
-    "item": "goety:updraft_focus"
-  },
-  "craftType": "sky",
-  "duration": 10,
-  "ingredients": [
+  "neoforge:conditions": [
     {
-      "item": "minecraft:iron_sword"
-    },
-    {
-      "tag": "c:storage_blocks/lapis"
-    },
-    {
-      "tag": "c:gems/quartz"
-    },
-    {
-      "tag": "c:gems/quartz"
-    },
-    {
-      "item": "minecraft:iron_sword"
-    },
-    {
-      "item": "minecraft:phantom_membrane"
+      "type": "neoforge:false"
     }
-  ],
-  "result": {
-    "id": "goety:razor_wind_focus"
-  },
-  "ritual_type": "goety:craft",
-  "soulCost": 1,
-  "type": "goety:ritual"
+  ]
 }

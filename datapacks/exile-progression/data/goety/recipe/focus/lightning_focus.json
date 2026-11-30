@@ -21,7 +21,7 @@
       "tag": "c:dusts/prismarine"
     },
     {
-      "tag": "c:tools/trident"
+      "item": "minecraft:nautilus_shell"
     }
   ],
   "result": {

@@ -1,21 +1,7 @@
 {
-  "activation_item": {
-    "tag": "c:storage_blocks/amethyst"
-  },
-  "craftType": "geoturgy",
-  "duration": 10,
-  "ingredients": [
+  "neoforge:conditions": [
     {
-      "item": "minecraft:lava_bucket"
-    },
-    {
-      "tag": "c:gems/diamond"
+      "type": "neoforge:false"
     }
-  ],
-  "result": {
-    "id": "minecraft:budding_amethyst"
-  },
-  "ritual_type": "goety:craft",
-  "soulCost": 1,
-  "type": "goety:ritual"
+  ]
 }

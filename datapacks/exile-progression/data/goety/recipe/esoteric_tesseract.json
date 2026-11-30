@@ -1,27 +1,7 @@
 {
-  "activation_item": {
-    "item": "goety:flame_capture"
-  },
-  "craftType": "forge",
-  "duration": 10,
-  "ingredients": [
+  "neoforge:conditions": [
     {
-      "item": "minecraft:respawn_anchor"
-    },
-    {
-      "item": "goety:troop_focus"
-    },
-    {
-      "item": "goety:recall_focus"
-    },
-    {
-      "tag": "c:obsidians"
+      "type": "neoforge:false"
     }
-  ],
-  "result": {
-    "id": "goety:esoteric_tesseract"
-  },
-  "ritual_type": "goety:craft",
-  "soulCost": 10,
-  "type": "goety:ritual"
+  ]
 }

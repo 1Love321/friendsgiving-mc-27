@@ -1,7 +1,25 @@
 {
-  "neoforge:conditions": [
+  "activation_item": {
+    "item": "goety:ectoplasm"
+  },
+  "craftType": "necroturgy",
+  "duration": 30,
+  "entity_to_summon": "goety:wraith_servant",
+  "ingredients": [
     {
-      "type": "neoforge:false"
+      "tag": "c:bones"
+    },
+    {
+      "item": "goety:spirit_fabric"
+    },
+    {
+      "item": "goety:chill_fabric"
     }
-  ]
+  ],
+  "result": {
+    "id": "goety:jei_dummy/none"
+  },
+  "ritual_type": "goety:summon_tamed",
+  "soulCost": 5,
+  "type": "goety:ritual"
 }

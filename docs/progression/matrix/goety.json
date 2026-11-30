@@ -18,9 +18,14 @@
               "what": "Summoning trains on every summon (hook #99)"
             },
             {
+              "from": "ars_nouveau:apparatus",
+              "via": "gate",
+              "what": "every summon focus is assembled on the apparatus (#646)"
+            },
+            {
               "from": "goety:altar",
               "via": "gate",
-              "what": "every focus and binding is a dark altar ritual"
+              "what": "every binding and conversion is a dark altar ritual"
             },
             {
               "from": "neovitae:blood",
@@ -33,17 +38,12 @@
           "name": "The dark altar, pedestals and soul energy",
           "pillar": "magic",
           "act": 5,
-          "role": "The ritual station for what the apparatus can't do: summoning, binding and converting a living mob; its pure crafting rituals move to Ars' apparatus (#646), and its soul energy becomes Resonance through the bridge (#645).",
+          "role": "The ritual station for what the apparatus can't do: summoning, binding and converting a living mob, the storm foci (the thunderstorm is their ingredient) and the lich potion (a sacrifice). Its other crafting rituals are Ars' apparatus recipes (#646), and its soul energy becomes Resonance through the bridge (#645).",
           "takes": [
             {
               "from": "exile_core:skills",
               "via": "hook",
               "what": "the Resonance Bridge adapter for soul energy (#645)"
-            },
-            {
-              "from": "ars_nouveau:apparatus",
-              "via": "hook",
-              "what": "Goety's crafting rituals move onto the apparatus (#646)"
             }
           ]
         },
@@ -100,9 +100,14 @@
           "role": "Magic's fourth cast mode: one focus in the Dark Wand at a time, each opening at its ritual's act (Nether, sky, storm, End), flight at Act 9; the Potion of Transformation makes a lich, whose skill multiplier comes from the home alone (#669).",
           "takes": [
             {
+              "from": "ars_nouveau:apparatus",
+              "via": "gate",
+              "what": "every focus is assembled on the apparatus (#646)"
+            },
+            {
               "from": "goety:altar",
               "via": "gate",
-              "what": "every focus is a dark altar ritual"
+              "what": "the storm foci and the lich potion stay dark altar rituals (a thunderstorm, a sacrifice)"
             },
             {
               "from": "exile_core:skills",

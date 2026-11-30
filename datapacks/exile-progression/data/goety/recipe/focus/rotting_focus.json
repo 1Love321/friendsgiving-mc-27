@@ -1,36 +1,7 @@
 {
-  "activation_item": {
-    "item": "goety:animation_core"
-  },
-  "craftType": "necroturgy",
-  "duration": 10,
-  "ingredients": [
+  "neoforge:conditions": [
     {
-      "tag": "c:ingots/iron"
-    },
-    {
-      "tag": "c:crops/carrot"
-    },
-    {
-      "tag": "c:crops/potato"
-    },
-    {
-      "item": "minecraft:rotten_flesh"
-    },
-    {
-      "item": "minecraft:rotten_flesh"
-    },
-    {
-      "item": "minecraft:rotten_flesh"
-    },
-    {
-      "item": "minecraft:rotten_flesh"
+      "type": "neoforge:false"
     }
-  ],
-  "result": {
-    "id": "goety:rotting_focus"
-  },
-  "ritual_type": "goety:craft",
-  "soulCost": 1,
-  "type": "goety:ritual"
+  ]
 }

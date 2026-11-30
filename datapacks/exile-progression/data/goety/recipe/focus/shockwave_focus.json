@@ -1,27 +1,7 @@
 {
-  "activation_item": {
-    "item": "goety:empty_focus"
-  },
-  "craftType": "magic",
-  "duration": 10,
-  "ingredients": [
+  "neoforge:conditions": [
     {
-      "tag": "c:gunpowders"
-    },
-    {
-      "item": "minecraft:sculk_shrieker"
-    },
-    {
-      "tag": "c:dusts/glowstone"
-    },
-    {
-      "item": "minecraft:ghast_tear"
+      "type": "neoforge:false"
     }
-  ],
-  "result": {
-    "id": "goety:shockwave_focus"
-  },
-  "ritual_type": "goety:craft",
-  "soulCost": 1,
-  "type": "goety:ritual"
+  ]
 }

@@ -1,34 +1,7 @@
 {
-  "activation_item": {
-    "tag": "goety:haunted_glasses"
-  },
-  "craftType": "necroturgy",
-  "duration": 10,
-  "ingredients": [
+  "neoforge:conditions": [
     {
-      "tag": "c:ender_pearls"
-    },
-    {
-      "tag": "c:ingots/gold"
-    },
-    {
-      "tag": "c:ingots/gold"
-    },
-    {
-      "tag": "c:ingots/gold"
-    },
-    {
-      "tag": "c:ingots/gold"
-    },
-    {
-      "item": "minecraft:phantom_membrane"
+      "type": "neoforge:false"
     }
-  ],
-  "research": "haunting",
-  "result": {
-    "id": "goety:haunted_mirror"
-  },
-  "ritual_type": "goety:craft",
-  "soulCost": 1,
-  "type": "goety:ritual"
+  ]
 }

@@ -1,33 +1,7 @@
 {
-  "activation_item": {
-    "item": "goety:sculk_converter"
-  },
-  "craftType": "forge",
-  "duration": 10,
-  "ingredients": [
+  "neoforge:conditions": [
     {
-      "tag": "c:bones"
-    },
-    {
-      "item": "minecraft:sculk"
-    },
-    {
-      "item": "minecraft:composter"
-    },
-    {
-      "tag": "c:bones"
-    },
-    {
-      "item": "minecraft:sculk"
-    },
-    {
-      "item": "minecraft:composter"
+      "type": "neoforge:false"
     }
-  ],
-  "result": {
-    "id": "goety:sculk_grower"
-  },
-  "ritual_type": "goety:craft",
-  "soulCost": 1,
-  "type": "goety:ritual"
+  ]
 }

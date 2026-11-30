@@ -1,39 +1,7 @@
 {
-  "activation_item": {
-    "item": "goety:tunnel_focus"
-  },
-  "craftType": "end",
-  "duration": 30,
-  "ingredients": [
+  "neoforge:conditions": [
     {
-      "item": "minecraft:crying_obsidian"
-    },
-    {
-      "tag": "c:ender_pearls"
-    },
-    {
-      "item": "minecraft:crying_obsidian"
-    },
-    {
-      "tag": "c:ender_pearls"
-    },
-    {
-      "item": "minecraft:crying_obsidian"
-    },
-    {
-      "item": "minecraft:dragon_head"
-    },
-    {
-      "item": "minecraft:crying_obsidian"
-    },
-    {
-      "item": "minecraft:dragon_breath"
+      "type": "neoforge:false"
     }
-  ],
-  "result": {
-    "id": "goety:rupture_focus"
-  },
-  "ritual_type": "goety:craft",
-  "soulCost": 5,
-  "type": "goety:ritual"
+  ]
 }
