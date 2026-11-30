@@ -669,3 +669,27 @@ Ian's verdicts of 2026-11-28, each tracked to where it landed or the issue that 
   pieces).
 - Dropped: continence. Folded: terminals and logs become phonograph logs in lore books (#45) at artificer ruins (#43).
 
+## weave pass (#627)
+
+The weave pass (c2eac840, every mod in the manifest woven into the ledger) made these calls. Each default is applied
+in its family's ledger; the detail is in `families/<family>.md` under "Design calls". Ian to confirm all of them; his
+playtest is the confirmation.
+
+1. **Food and brewing.** Vinery's wine effects stay as ageing's payoff, minus Mojang Noir's experience effect (rule 8).
+   Vinery's dark cherry cellar furniture stays, on vanilla cherry planks. Lilac stands in for lavender in Create Cafe's
+   lavender tea.
+2. **Fauna.** The feeding trough stays, with a breeding-cap hook. Species' limpets carry coal and amethyst only. Tamed
+   wolves still turn into bewereagers at full moon. The Wicked Mask stays as a disguise. Spectralibur stays as the
+   chamber's prize until its Tinkers modifier exists.
+3. **Nature.** The pig iron crop is hidden (pig iron is merged into cast iron). Moth silk and spider silk share a
+   `c:silk` tag instead of merging. The blue moon keeps its Luck and loses its XP and enchanting discounts.
+4. **Depths (Alex's Caves).** Subterranodon flight stays at Act 2. AC's limestone stays as the Primordial palette. The
+   submarine stays as the chasm's own vehicle. The nuclear furnace sits at Act 8. The Candy Cavity sits at Act 5.
+5. **Structures.** Dungeons and Taverns' birch, jungle and swamp villages are cut with Trek's, under "villages off".
+   Only emeralds and XP bottles become coins in structure loot; no new coin pools. Mob equipment in D&T's shrines,
+   citadel and keep is emptied (rule 6). Trek's snowy pieces stay at Act 0, pending the Lens survey.
+6. **Vehicles.** The AstikorCarts reaper is cut: Create's harvester and RightClickHarvest do the job (rule 1). Carts
+   come in vanilla woods only.
+7. **Pastimes.** Immersive Melodies' other nine instruments are pastimes with no Bard effect; the trumpet and lute are
+   the Bard's instruments for now (#576). Exposure's interplanar projector sits at Act 4.
+
