@@ -216,6 +216,23 @@ Wave 2 (holes, R3, R12):
 7. **Lure modifier input (wave 2).** Cheese is cut. Options: spider eyes, a raw fish, or cut Lure. Applied: 3 spider eyes.
 8. **Ender-geode knightmetal (wave 2).** Options: cut the cluster, or keep it as late knightmetal. Applied: kept at Act 8.
 
+## Cut gear from Legendary Monsters and Species (#643)
+
+Their weapons, armour and shields are cut by the gear rule. Each verb they carried is ruled here: built as one Tinkers
+modifier with a boss drop as its input, or dropped because the pack already does it. Checked against Neo Tinkers'
+own modifiers (`data/tconstruct/tinkering/modifiers/` in the jar) and the other families' verbs.
+
+| Candidate | From | Ruling | Why |
+| --- | --- | --- | --- |
+| Thunderstrike | Axe of Lightning | **Build** (new issue): a fully charged melee hit calls a lightning bolt on the target, with a cooldown; input is the drop of the boss that carried the axe | No Tinkers modifier or other pack system calls lightning (Tinkers' Shock is damage in water, Conductive doubles fire damage); Cataclysm's Stormcall left with Cataclysm |
+| Rime | The Great Frost, Frostbitten Shield | Drop | Tinkers' Freezing already freezes on hit and on counter; the Undergarden's froststeel is the pack's cold metal (#616) |
+| Blink | Entity Warper, Chorus Blade | Drop | Tinkers' Warping (sling teleport) and the ender slime's teleporting are the blink verbs |
+| Overgrowth | Mossy Hammer | Drop | Plant growth is farming's (bone meal, Botania); Tinkers' own Overgrowth is a different modifier of that name |
+| Anchorfall | Monstrous Anchor | Drop | The warhammer's Smash is the slam, and Tinkers' Dragonfall is damage while airborne (zanite's Plunge was dropped for the same reason, DESIGN-CALLS aether 1) |
+| Soul parry | Soul Great Sword | Drop | Parrying is a skill move (Defense's guard and shield-edge parry, Sharp's Riposte), not a modifier |
+| Sand and chorus cannons | Legendary Monsters' cannons | Drop | Ranged weapons are the guns family's (CGS launcher, Iron's Arms) and Tinkers' bows |
+| Reflecting, grapple | Species' kinetic core, hanger coil | Keep (built) | `datapacks/exile-progression/data/tconstruct/recipe/tools/modifiers/fauna/` |
+
 ## Wave 3 (consolidation)
 
 Counts: 11 merges, 2 cuts, 1 fold; 13 recipes off, 13 retargeted to the survivor (`generators/gear/wave3_*.py`).
