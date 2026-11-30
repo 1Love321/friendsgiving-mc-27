@@ -465,10 +465,6 @@ file = "config/vinery-common.toml"
 hash = "3216bcd010693935be80aad8f69ebe9ae726584edcd1afb7b7fe61f0536401c7"
 
 [[files]]
-file = "config/woodworks-common.toml"
-hash = "26a68ed9c003823aab01bb7927f024f33a0c1b5d3b8abc1c9113c74529529e48"
-
-[[files]]
 file = "mods/3dskinlayers.pw.toml"
 hash = "2dc498bd8a43a8e02fc9d08fe5846ac17f6eabbecbf38ae39aa7b1f23fe100b0"
 metafile = true
@@ -2141,11 +2137,6 @@ metafile = true
 [[files]]
 file = "mods/what-are-they-up-to.pw.toml"
 hash = "9ce52d07c0c3d146a2a44f8bc187138ce7a5558a4e3ab540c86234702b6de274"
-metafile = true
-
-[[files]]
-file = "mods/woodworks.pw.toml"
-hash = "c528ce61fc0e0036a7b6055ad71b1a5bf1cb388537397b6852464b9855d69345"
 metafile = true
 
 [[files]]

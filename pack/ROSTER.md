@@ -253,7 +253,6 @@ Added 2026-11-29 from Part 8 of `docs/inspiration/2026-11-29-games-and-mods.md` 
 | Diagonal Windows | `diagonal-windows` | v21.1.1-1.21.1-NeoForge | MPL-2.0 | Decor (Ian, 2026-11-29, #274); panes and bars connect diagonally |
 | Macaw's Roofs | `macaws-roofs` | 2.3.2 | LicenseRef-All-Rights-Reserved | Roofs, gutters and awnings for every vanilla wood and many stones (#320); Every Compat adds roofs for modded woods. ARR: modpack use allowed with credit and a link to its Modrinth page. Thatch roofs take `#c:thatch` (Quark's) |
 | Stoneworks | `stoneworks` | v21.1.0-1.21.1-NeoForge | MPL-2.0 | Cobbled, bricks, tiles, pillars, shingles, pavers and plates for every vanilla stone, from the stonecutter (#320). Where a block already in the pack shares a name (Quark's bricks, Create's pillars, Bits 'n' Bobs and Supplementaries tiles), Stoneworks' copy is hidden; its blocks join each stone's Chipped group; needs Puzzles Lib |
-| Woodworks | `woodworks` | 4.0.2 | LicenseRef-Abnormals-License | Ian, 2026-11-29. Cut to two looks behind Chipped: boards (of planks) and wooden chiseled bookshelves. The sawmill, chests, ladders, beehives and leaf piles are off (`config/woodworks-common.toml`; Quark, Friends & Foes and the carpentry bench do those jobs), and the plain bookshelves are hidden as Quark's twins (DESIGN-CALLS, #608). Needs Blueprint |
 | Macaw's Windows | `macaws-windows` | 2.4.2 | LicenseRef-All-Rights-Reserved | Every Macaw's mod is in (Ian, 2026-11-29). Same ARR terms as Roofs: credit and a link. Not yet in the decor ledger (#570) |
 | Macaw's Fences and Walls | `macaws-fences-and-walls` | 1.2.1 | LicenseRef-All-Rights-Reserved | Ledger and overlap with Diagonal Fences/Walls: #570 |
 | Macaw's Bridges | `macaws-bridges` | 3.1.2 | LicenseRef-All-Rights-Reserved | Ledger: #570 |
@@ -522,6 +521,7 @@ Advent of Ascension, Trash Cans, AdvancedAE, Applied Flux, ME Requester, Applied
 Tough As Nails, Cold Sweat, Railways Untold (freezes the server 40-140 s per route and breaks Dynamic Trees), Rechiseled (Chipped instead, #91), MineColonies, When Dungeons Arise, KubeJS (data packs instead).
 - Brought back 2026-11-29 (Ian): Ars Nouveau, Botania and Modonomicon (with Neo Vitae), rooted in the one magic (docs/progression/magic-roots.md, #382).
 - Removed 2026-11-29 (progression ledger, materials design call 3): Create: Broken Bad (both builds) and Create: Mad Lab, because drug synthesis has no place on the acts. Their reagents are ChemLib compounds and their effects are Exile Core flasks.
+- Woodworks (added and dropped 2026-11-29, Ian): after its duplicates were cut (sawmill, chests, ladders, beehives, leaf piles, bookshelves) only boards and wooden chiseled bookshelves were left, two looks not worth a mod (#608).
 
 ## Set aside
 
