@@ -1034,6 +1034,30 @@ Defaults (rule 10; say if any should change):
     is open in #583. Smoker keeps its one block.
 11. **The wandering gardener is cut.** It has no config, so a spawn hook removes it.
 
+## decocraft: the ornament catalogue (#758)
+
+Ian added Decocraft on 2026-11-29 ("aww yea"). These calls were made against the rules and applied.
+
+1. **One job: the ornament catalogue.** Every piece is made at one Decobench from Raw Material and dye, and its price is
+   in red, green and blue dye. No other mod sells looks for dye, and most of its 3,527 pieces (toys, food props,
+   flags, signs, seasonal decor, shop fittings, clutter) have no counterpart in the pack. The bench is an allowed menu
+   for the same reason Chipped's benches are: a catalogue of that size has no in-world surface. Its Deco Brush switches
+   a placed piece between its looks.
+2. **Its duplicate jobs stay for now (Ian's call, #758).** The Decobench lists everything in its tabs from code, so
+   pieces can't be hidden or gated there one by one. Its 405 seats, 392 beds (which set spawn), storage pieces and
+   lamps keep their upstream behaviour beside Handcrafted, Macaw's and vanilla. Options: (a) keep the whole catalogue
+   (applied); (b) a small Exile Core hook that filters the bench's list by an item tag; (c) that hook for beds only.
+3. **Act 1, at the bench's iron.** The Decobench and Decomposer take logs, planks and an iron ingot, now as
+   `#minecraft:logs`, `#minecraft:planks` and `#c:ingots/iron` (rule 7). Iron is the hardware metal (material roles),
+   so the catalogue opens at Act 1, after Handcrafted and Macaw's (Act 0). Every piece is Act 1, Construction 5.
+4. **Raw Material is finite.** The Decomposer eats gathered dirt, podzol, stone, cobblestone and wooden blocks, and
+   burns coal or charcoal (both on the fuel table; its fuel list is code). Nothing is made from nothing (rule 5).
+5. **Furniture scores come from its own definitions** (`exile/furniture/decocraft.json`): beds 10, seats 3, lamps and
+   surfaces 2, storage 2 where the piece holds items, sinks 5, toilets 3, everything else decor 1. Rooms follow its
+   tabs (kitchen and food: kitchen; comfort and laundry: bedroom; hobby: workshop; tech: study; medieval: museum).
+6. **Its Essential ad button is hidden.** Decocraft bundles Essential's partner button on the title screen, which offers
+   to install Essential. `pack/config/essential-mod-partner/hide_buttons.txt` turns it off for every player.
+
 ## bestiary: only the creatures this world can hold
 
 Ian (29 Nov 2026): a world's biomes are known when it is generated, so the bestiary omits anything that will never
