@@ -309,4 +309,4 @@ Ian: culinary tasks in the world, with stations. Every grid dish (campfire, cook
 prep recipes) is now the Prep Table's (`exile_core:prep_table`), which trains Cooking and stamps the grade. Core's
 mortar and pestle (the alchemy one) grinds wheat to flour on the table (the Act 0 flour, #169); Garnished's stays
 hidden. Ube's baking mat, Farm & Charm's crafting bowl, Meadow's cheese form and the Smoker mod's station join the
-kitchen by tag. Design and the station-per-job table: `docs/kitchen-by-hand.md`; calls: DESIGN-CALLS § kitchen by hand.
+kitchen by tag. Design and the station-per-job table: `docs/kitchen-by-hand.md`; calls: its § Design calls.
