@@ -971,3 +971,20 @@ Defaults (rule 10; say if any should change):
 10. **Lili's Pottery keeps its wheel and kiln for glazed decor.** Whether its kiln should yield to Exile Core's kiln
     is open in #583. Smoker keeps its one block.
 11. **The wandering gardener is cut.** It has no config, so a spawn hook removes it.
+
+## bestiary: only the creatures this world can hold
+
+Ian (29 Nov 2026): a world's biomes are known when it is generated, so the bestiary omits anything that will never
+spawn in it. Format and rules: `docs/bestiary.md` § "Which creatures a world shows".
+
+1. **The book now lists the unstudied too, as locked rows.** It used to list only studied creatures, which left
+   nothing to omit. Studied creatures come first, then one `???` row for each other creature this world can hold,
+   and the header reads studied of total. Only the count crosses to the client, so the rows give nothing away.
+   Terraria's bestiary is the model. If the rows are too long a scroll, the header count alone can replace them.
+2. **Omit only what is certain.** A page goes only when no possible biome's spawn list or structure's spawn override
+   names the creature and every habitat id is one the game knows but the world lacks. Unknown ids and dimension ids
+   keep the page, so mobs that come from events, conversions, summons and spawners stay, as long as their habitat
+   names their dimension or structure.
+3. **Studied always shows.** A creature met through a spawn egg or a command keeps its page in a world that could
+   not spawn it.
+
