@@ -184,6 +184,14 @@ see "The wayside" below. Tuning towers and workshop ruins are still to come (#43
 **Create: Let The Adventure Begin** fills the Create-flavoured gap (mills, outposts) with the same brass-and-copper
 look. Its structures are checked on the tour; any that read as a different style are switched off.
 
+**Dungeons and Taverns** (`nova_structures`, #569) brings taverns, firewatch towers, remnant towns, ruins, the
+Hollowed's camps, hideouts and manor, keyed combat shrines, crypts and forts, and Nether and End forts. Each one sits
+at the act of the earliest ring its biomes reach. The keyed and boss structures get a ring floor, a biome tag
+`nova_structures:exile_ring/<name>`, so the combat shrines climb a tier per act and the stray fort and lone citadel
+stand only in the Hardlands. Its villages, wells, mangrove witch hut, bee keeper and extra mesa mineshafts are off for
+ours, and its two underground camps are thinned. Detail: `docs/progression/DESIGN-CALLS.md`, "Dungeons and Taverns".
+Its templates' cut blocks are #620, and the Lens tour of its rings is #632.
+
 Frontier's places (craters, Verdigris Wilds shrines, the Dissonance, the Sunken Foundry) sit on top of all this and
 follow the same palette.
 
