@@ -547,6 +547,7 @@ Vehicles carry goods and do work, as in Eco, and you build them yourself. There'
 | --- | --- | --- |
 | 0 | AstikorCarts hand cart | Carries a small stockpile of blocks; costs calories to push |
 | 1 | AstikorCarts supply and animal carts, plow and seed drill | Larger loads, pulled by livestock that needs feed; the plow tills behind a draft animal |
+| 1 | Mounts and pack animals | A plain saddle anyone crafts (leather over cordage, a copper nugget); tamed, chested donkeys, mules and llamas count as nearby storage; [Horseman](https://modrinth.com/mod/horseman) keeps a horse where you leave it; a horse walking a [Create Horse Power](https://modrinth.com/mod/create-horse-power) mill turns a shaft before water wheels |
 | 3 | Steam tractor (built on Aeronautics) | Pulls work heads: plow, seeder, harvester |
 | 4 | Skid steer and excavator | A digging bucket and a loader, for moving earth and mining |
 | 5 | Create trains | Bulk haulage between storehouses and towns |
