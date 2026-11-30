@@ -185,6 +185,7 @@ Rulings R1-R12 that settled cross-family conflicts are in `WAVE2.md`.
    station layout). Recommend (a): one handle part is the rule, and weight already shows in the head and plate.
    Applied: 1 handle (`tools/gen_one_handle.py`; `OneHandleGameTest` checks the slots). The cleaver, excavator and
    scythe keep 2. The EMI look (no tough handle or casts listed) is deferred to #632.
+
 ## late-tech
 
 1. **Which mod owns space.** (a) Cosmonautics owns crewed rockets, orbit and the Moon; CelesTech owns uncrewed missions,
