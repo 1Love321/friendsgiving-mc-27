@@ -60,7 +60,7 @@ import net.minecraft.world.level.Level;
  * {@link Merchant}, so their own trade window and Fuzs' Trading Post both reach it; whoever they refuse service is
  * refused there too.
  */
-public class TownspersonEntity extends PathfinderMob implements Wearer, Merchant {
+public class TownspersonEntity extends PathfinderMob implements Wearer, Merchant, com.cybersicilian.exile_core.cue.Talker {
     private static final EntityDataAccessor<String> SPECIALIST =
             SynchedEntityData.defineId(TownspersonEntity.class, EntityDataSerializers.STRING);
     private static final EntityDataAccessor<String> SKIN =
@@ -192,6 +192,26 @@ public class TownspersonEntity extends PathfinderMob implements Wearer, Merchant
         return Optional.empty();
     }
 
+    // Talk (TownTalk): who is talking to them, so they stand still and face them until the box closes.
+    @Nullable private Player listener;
+    private long listenUntil;
+
+    /** Talks to {@code player} for the next half minute (null ends it). */
+    void listenTo(@Nullable Player player) {
+        listener = player;
+        listenUntil = level().getGameTime() + 600;
+    }
+
+    @Override public void choose(net.minecraft.server.level.ServerPlayer player, String option) {
+        TownTalk.choose(player, this, option);
+    }
+
+    Optional<SettlementData.Town> talkTown(ServerLevel level) { return town(level); }
+
+    Optional<Townsperson> talkPerson(ServerLevel level) { return person(level); }
+
+    boolean refusesTalk(ServerLevel level, Player player) { return refuses(level, player); }
+
     private Optional<Townsperson> person(ServerLevel level) {
         for (SettlementData.Town town : SettlementData.get(level.getServer()).towns()) {
             Optional<Townsperson> person = town.settlement.person(getUUID());
@@ -215,26 +235,8 @@ public class TownspersonEntity extends PathfinderMob implements Wearer, Merchant
                 .interact(server, home.get(), id, player)).orElse(false)) {
             return InteractionResult.sidedSuccess(false);
         }
-        ResidentDefinition definition = residentId().map(ResidentDefinitions::get).orElse(null);
-        // A specialist's own verb first (the Mender's healing, the Angler's fish of the day): it may do its thing,
-        // or speak in place of the greeting, or leave the click to the shop.
-        com.cybersicilian.exile_commons.resident.verbs.Verb.Result verb =
-                com.cybersicilian.exile_commons.resident.verbs.Verb.Result.PASS;
-        Optional<Townsperson> me = person(server);
-        if (definition != null && home.isPresent() && me.isPresent()
-                && player instanceof net.minecraft.server.level.ServerPlayer sp) {
-            verb = com.cybersicilian.exile_commons.resident.verbs.Verbs.run(sp, home.get(), me.get(), this, definition, hand);
-        }
-        if (verb == com.cybersicilian.exile_commons.resident.verbs.Verb.Result.DONE) return InteractionResult.sidedSuccess(false);
-        if (verb == com.cybersicilian.exile_commons.resident.verbs.Verb.Result.SPOKE) return InteractionResult.sidedSuccess(false);
-        if (definition != null && !definition.dialogue().greet().isEmpty()) {
-            String line = definition.dialogue().greet().get(random.nextInt(definition.dialogue().greet().size()));
-            Cue.say(this, Component.translatable(line));
-        }
-        if (customer == null && !isSleeping() && !getOffers().isEmpty()) {
-            setTradingPlayer(player);
-            openTradingScreen(player, getDisplayName(), 1);
-        }
+        // Talking opens the box with their line and buttons (TownTalk), as Terraria's townsfolk talk.
+        if (player instanceof net.minecraft.server.level.ServerPlayer sp && !isSleeping()) TownTalk.greet(sp, this);
         return InteractionResult.sidedSuccess(false);
     }
 
@@ -322,9 +324,11 @@ public class TownspersonEntity extends PathfinderMob implements Wearer, Merchant
     @Override protected void customServerAiStep() {
         super.customServerAiStep();
         if (customer != null && (!customer.isAlive() || customer.isRemoved())) setTradingPlayer(null);
-        if (customer != null) {
-            getNavigation().stop(); // stand still for the customer
-            getLookControl().setLookAt(customer);
+        if (listener != null && (!listener.isAlive() || level().getGameTime() > listenUntil)) listener = null;
+        Player facing = customer != null ? customer : listener;
+        if (facing != null) {
+            getNavigation().stop(); // stand still for the customer, or whoever is talking to them
+            getLookControl().setLookAt(facing);
         } else if (!bound && level() instanceof ServerLevel server) day.tick(server);
         if (home != null && !isSleeping() && tickCount % 100 == 0 && distanceToSqr(home.getX() + 0.5, home.getY(), home.getZ() + 0.5) > 48 * 48
                 && level().getNearestPlayer(this, 24.0) == null) {

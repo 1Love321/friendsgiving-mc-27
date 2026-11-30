@@ -32,6 +32,7 @@ public final class ExileClient {
         com.cybersicilian.exile_core.client.wiki.WikiLookup.init(modBus);
         com.cybersicilian.exile_core.cue.client.CueRenderer.init();
         com.cybersicilian.exile_core.cue.client.SpeechRenderer.init();
+        com.cybersicilian.exile_core.cue.client.TalkScreen.install();
         com.cybersicilian.exile_core.chemistry.client.MakeupTooltips.init(modBus);
         com.cybersicilian.exile_core.hud.client.HudPlate.init(modBus);
         com.cybersicilian.exile_core.stamina.client.StaminaClient.init();
