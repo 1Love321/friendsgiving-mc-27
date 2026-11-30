@@ -37,14 +37,14 @@ vanilla-plus blocks, but the pack ships them to both).
 
 | Layer | Mod | Version | Role | Notes |
 |---|---|---|---|---|
-| Terrain | Tectonic | 3.0.28 | Continents, real mountains, deep valleys, big caves | Needs Lithostitched |
+| Terrain | Tectonic | 3.0.28 | Continents, real mountains, deep valleys, big caves | Needs Lithostitched. Default preset, no config shipped (#40) |
 | Library | Lithostitched | 1.8.1 | Worldgen modifiers, processor injection, compat glue | Also our tool for restyling vanilla structures |
-| Biomes | Terralith | 2.6.2 | ~95 vanilla-plus biomes, no new blocks | Its own structures (mage towers, fortified villages) clash with the lore: turn them off in its config (#40) |
+| Biomes | Terralith | 2.6.2 | ~95 vanilla-plus biomes, no new blocks | Its own structures (mage towers, fortified villages) clash with the lore, and its recipe changes double vanilla's: both modules off (`pack/config/terralith.json`, #40) |
 | Biome API | TerraBlender | 4.1.0.8 | How Exile Frontier's biomes join the world | Frontier depends on it |
 | Nether | Incendium | 5.4.4 | Big, varied Nether biomes and structures | Alpha on 1.21.x; the Act 4 to 5 rework sits on it (#41) |
 | Nether | Amplified Nether | 1.2.16 | A 256-high Nether: the "bigger Nether" | Same authors as Incendium, made to stack |
 | End | Nullscape | 1.2.14 | A larger, stranger outer End for the Dragon rung | |
-| Structures | YUNG's API + Better Dungeons, Mineshafts, Strongholds, Desert Temples, Jungle Temples, Ocean Monuments, Witch Huts, Nether Fortresses, End Island, Bridges | 1.21.1 NeoForge builds | Vanilla structures rebuilt, vanilla-plus | Kept because they replace rather than add: no new families |
+| Structures | YUNG's API + Better Dungeons, Mineshafts, Strongholds, Desert Temples, Jungle Temples, Ocean Monuments, Witch Huts, Nether Fortresses, End Island, Bridges | 1.21.1 NeoForge builds | Vanilla structures rebuilt, vanilla-plus | Kept because they replace rather than add: no new families. Spacing as shipped; their loot is the bosses family's (no vanilla gear), armour stands and item frames hold nothing, mineshaft ore deposits off (`pack/config/better*`, #40) |
 | Structures | Create: Let The Adventure Begin | 4.1.1 | Create-themed ruins and outposts | Needs Create (#4); fits the brass-and-copper look; loot routed through Exile Core later |
 
 Left out, and why: When Dungeons Arise (huge medieval castles; a second architectural style that doesn't fit the
@@ -175,7 +175,15 @@ Relay pylons, survey posts and old wells are built (2026-11-29) as wayside kinds
 see "The wayside" below. Tuning towers and workshop ruins are still to come (#43).
 
 **Create: Let The Adventure Begin** fills the Create-flavoured gap (mills, outposts) with the same brass-and-copper
-look. Its structures are checked on the tour; any that read as a different style are switched off.
+look. Its structures are checked on the tour; any that read as a different style are switched off. First pass
+(2026-11-29, #40), from each template's block palette, since the tour waits for the next boot (#632): five are off
+(structure set frequency 0 in `datapacks/exile-progression/data/create_ltab/`, cut rows in the bosses ledger). The
+two castles are a medieval style (34,000 blocks of deepslate, spruce and stone bricks), a second architecture; the
+bunker is modern and is placed in rings about 200 blocks from 0,0, inside the Wake; Juno's house is the author's joke
+(green concrete); the Nether roof house sits above the bedrock ceiling. The rest stay for the tour to judge: the
+biome houses and dungeons (spruce, dark oak, stone bricks and moss: the survivor look), the windmill, quarry, railroad,
+ruins and snow fort, the grottos (half Create blocks, some copper), the water ruins with the oil rig, and the pillaged
+works (oxidised copper shingles). Their loot is already held to the acts (bosses family).
 
 Frontier's places (craters, Verdigris Wilds shrines, the Dissonance, the Sunken Foundry) sit on top of all this and
 follow the same palette.

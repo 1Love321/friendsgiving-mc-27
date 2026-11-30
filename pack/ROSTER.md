@@ -55,7 +55,7 @@ Dependencies pulled in automatically are listed under the mod that needs them. P
 | Aquamirae | `aquamirae` | 7.2.13 | LicenseRef-Obscuria-Modding-License (OML 1.3: modpacks, configs and data packs allowed; no re-hosting, no rebranding of the mod itself) | The oceans at Acts 3-5 (#327): the Ice Maze, Maze Mother (Act 4 mini), Captain Cornelia (Act 5, the Shell Horn); all its gear cut, materials kept for Tinkers (#347). Ledger: depths family |
 | Alex's Caves Continued | `alexs-caves-continued` | 1.1.3+neoforge-1.21.1 | LGPL-3.0-only | Rare cave biomes (Ian, 2026-11-29). Same line as Alex's Mobs Continued. Placed like Aquamirae: not tied to rings, with act set by depth and payout. Its bosses join the bosses family, its uranium becomes the pack's one uranium, and nuke block damage is off (#574). Ledger: depths family |
 | Lootr | `lootr` | 1.21.1-1.11.38.127 | LicenseRef-All-Rights-Reserved |  |
-| Create: Let The Adventure Begin | `create-let-the-adventure-begin` | 4.1.1 | GPL-3.0-only |  |
+| Create: Let The Adventure Begin | `create-let-the-adventure-begin` | 4.1.1 | GPL-3.0-only | Castles, bunker, Juno's house and the Nether roof house off; the rest wait for the Exile Lens tour (docs/worldgen.md, #40) |
 | Dungeons and Taverns | `dungeons-and-taverns` | v4.4.4 | LicenseRef-All-Rights-Reserved | Taverns, illager hideouts and small dungeons (Ian, 2026-11-29). ARR, kept as a download reference. **Owes its Exile Lens tour** and a check against YUNG's set and the Commons village pools before a real world is made (#569) |
 | Trek | `trek` | B0.6.2+mod | MIT | **On trial** (Ian, 2026-11-29: "villages off"). 150+ vanilla-style structures from a datapack shipped as a jar. Its village replacement is overridden off, because villages are Commons'. Its structures go through the #158 adoption tour, then it is kept, trimmed or cut (#573) |
 | Explorify | `explorify` | v1.6.6 | LicenseRef-All-Rights-Reserved | Small vanilla-style structures across the overworld (Ian, 2026-11-29). ARR, kept as a download reference. Owes the same Exile Lens tour and overlap check as Dungeons and Taverns (#569) |
@@ -91,9 +91,9 @@ Added 2026-11-29 from Part 8 of `docs/inspiration/2026-11-29-games-and-mods.md` 
 
 | Mod | Slug | Version | License | Notes |
 |---|---|---|---|---|
-| Tectonic | `tectonic` | 3.0.28-neoforge-21.1 | MIT |  |
+| Tectonic | `tectonic` | 3.0.28-neoforge-21.1 | MIT | Default preset (#40) |
 | Lithostitched | `lithostitched` | 1.8.1-neoforge-21.1 | MIT |  |
-| Terralith | `terralith` | 2.6.2 | LicenseRef-Stardust-Labs-License |  |
+| Terralith | `terralith` | 2.6.2 | LicenseRef-Stardust-Labs-License | Its structures and recipe changes off (`pack/config/terralith.json`, #40) |
 | TerraBlender | `terrablender` | 4.1.0.8 (beta) | LGPL-3.0-only |  |
 | Incendium Legacy | `incendium` | 5.4.4 (alpha) | LicenseRef-Stardust-Labs-License | Alpha build. Brings its own weapons: convert or cut per the gear rule |
 | Amplified Nether | `amplified-nether` | 1.2.16 | LicenseRef-Stardust-Labs-License |  |
