@@ -353,6 +353,8 @@ public final class SettlementData extends SavedData {
             pt.putBoolean("spawnPending", p.spawnPending);
             pt.putBoolean("housed", p.housed);
             pt.putDouble("homeValue", p.homeValue);
+            if (p.grownOn > 0) pt.putLong("grownOn", p.grownOn);
+            if (!p.ownsBedroom) pt.putBoolean("sharesRoom", true);
             pt.putDouble("food", p.needs.food);
             pt.putDouble("home", p.needs.home);
             pt.putDouble("work", p.needs.work);
@@ -410,6 +412,8 @@ public final class SettlementData extends SavedData {
             p.spawnPending = pt.getBoolean("spawnPending");
             p.housed = pt.getBoolean("housed");
             p.homeValue = pt.getDouble("homeValue");
+            p.grownOn = pt.getLong("grownOn");
+            p.ownsBedroom = !pt.getBoolean("sharesRoom");
             p.needs.food = pt.getDouble("food");
             p.needs.home = pt.getDouble("home");
             p.needs.work = pt.getDouble("work");

@@ -114,6 +114,7 @@ public final class Settlement {
         updateNeeds(goods, food[0], (int) food[1], food[2]);
         chooseJobs(goods, professions);
         keepWatch();
+        comeOfAge();
         Optional<UUID> newcomer = grow(goods, ids, specialistArrival);
         Optional<UUID> migrant = pickMigrant();
         Tier before = tier;
@@ -128,7 +129,7 @@ public final class Settlement {
         Map<String, Double> made = new HashMap<>();
         Map<String, Integer> seats = new HashMap<>();
         for (Townsperson p : people) {
-            if (p.profession == null || Absences.away(this, p)) {
+            if (p.profession == null || p.isChild(day) || Absences.away(this, p)) {
                 continue;
             }
             Profession job = professions.get(p.profession);
@@ -207,7 +208,8 @@ public final class Settlement {
         for (Townsperson p : people) {
             p.foodVariety = variety;
             double home = p.housed ? Needs.clamp(p.homeValue) : 0;
-            double work = p.isSpecialist() || p.profession != null ? (toolsDays >= 1 ? 80 : 50) : 20;
+            double work = p.isChild(day) ? 80 // children play; no job is no hardship yet
+                    : p.isSpecialist() || p.profession != null ? (toolsDays >= 1 ? 80 : 50) : 20;
             p.needs.food = smooth(p.needs.food, foodScore);
             p.needs.home = smooth(p.needs.home, home);
             p.needs.work = smooth(p.needs.work, work);
@@ -243,7 +245,7 @@ public final class Settlement {
             }
         }
         for (Townsperson p : people) {
-            if (p.isSpecialist() || Duties.is(p.profession)) {
+            if (p.isSpecialist() || Duties.is(p.profession) || p.isChild(day)) {
                 continue;
             }
             Profession current = p.profession == null ? null : professions.get(p.profession);
@@ -281,7 +283,7 @@ public final class Settlement {
         int have = guards.size();
         for (int i = guards.size() - 1; i >= 0 && have > wanted; i--, have--) guards.get(i).profession = null;
         if (have >= wanted) return;
-        List<Townsperson> pool = people.stream().filter(p -> !p.isSpecialist() && !Duties.is(p.profession))
+        List<Townsperson> pool = people.stream().filter(p -> !p.isSpecialist() && !Duties.is(p.profession) && !p.isChild(day))
                 .sorted(Comparator.comparing((Townsperson p) -> p.profession != null)
                         .thenComparingLong(p -> p.skillXp.values().stream().mapToLong(Long::longValue).sum()))
                 .toList();
@@ -308,12 +310,39 @@ public final class Settlement {
         return Optional.of(born.id);
     }
 
+    /**
+     * A child born here: shares a parent's room until {@code grownOn}, then needs one of their own. No bedroom is
+     * taken and no growth check applies; whoever decides a birth (Exile Legends' households) has checked the town.
+     */
+    public Townsperson bear(UUID id, long grownOn) {
+        Townsperson child = new Townsperson(id, null);
+        child.grownOn = grownOn;
+        child.ownsBedroom = false;
+        child.spawnPending = true;
+        people.add(child);
+        return child;
+    }
+
+    /** Grown children take a free bedroom when there is one; the rest live at home until one frees or they move out. */
+    private void comeOfAge() {
+        for (Townsperson p : people) {
+            if (p.livesAtHome(day) && freeBedrooms > 0) {
+                p.ownsBedroom = true;
+                freeBedrooms--;
+            }
+        }
+    }
+
     private Optional<UUID> pickMigrant() {
+        Optional<UUID> leavingHome = people.stream().filter(p -> p.livesAtHome(day)).map(p -> p.id).findFirst();
+        if (leavingHome.isPresent()) {
+            return leavingHome; // grown, and no room of their own here: they go to find one
+        }
         if (day % MIGRATION_EVERY_DAYS != 0) {
             return Optional.empty();
         }
         return people.stream()
-                .filter(p -> !p.isSpecialist() && p.needs.mood() < Mood.LEAVE_BELOW)
+                .filter(p -> !p.isSpecialist() && !p.isChild(day) && p.needs.mood() < Mood.LEAVE_BELOW)
                 .min(Comparator.comparingDouble(p -> p.needs.mood()))
                 .map(p -> p.id);
     }
@@ -327,7 +356,7 @@ public final class Settlement {
         Optional<Townsperson> p = person(id);
         p.ifPresent(t -> {
             people.remove(t);
-            if (t.housed) {
+            if (t.housed && t.ownsBedroom) {
                 freeBedrooms++;
             }
         });

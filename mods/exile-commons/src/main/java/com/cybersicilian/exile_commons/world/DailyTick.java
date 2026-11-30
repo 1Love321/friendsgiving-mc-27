@@ -156,6 +156,7 @@ public final class DailyTick {
             } else {
                 entity.setHome(town.center);
                 entity.setOutfit(person.profession);
+                entity.setChild(person.isChild(town.settlement.day));
             }
             entity.setUUID(person.id);
             entity.moveTo(town.center.getX() + 0.5, town.center.getY(), town.center.getZ() + 0.5, 0, 0);
@@ -166,11 +167,14 @@ public final class DailyTick {
         }
     }
 
-    /** Loaded townspeople wear the trade the ledger gave them today (specialists keep their own skins). */
+    /** Loaded townspeople wear the trade the ledger gave them today (specialists keep their own skins), and grow up. */
     private static void dress(ServerLevel level, SettlementData.Town town) {
         for (Townsperson person : town.settlement.people) {
             if (person.isSpecialist()) continue;
-            if (level.getEntity(person.id) instanceof TownspersonEntity entity) entity.setOutfit(person.profession);
+            if (level.getEntity(person.id) instanceof TownspersonEntity entity) {
+                entity.setOutfit(person.profession);
+                entity.setChild(person.isChild(town.settlement.day)); // comes of age at dawn
+            }
         }
     }
 
@@ -185,6 +189,7 @@ public final class DailyTick {
                 com.cybersicilian.exile_commons.town.TownEvents.left(from.settlement, person, "migrated");
                 to.settlement.people.add(person);
                 to.settlement.freeBedrooms--;
+                person.ownsBedroom = true; // a grown child leaving home gets a room of their own there
                 entity.setHome(to.center);
                 data.setDirty();
             });

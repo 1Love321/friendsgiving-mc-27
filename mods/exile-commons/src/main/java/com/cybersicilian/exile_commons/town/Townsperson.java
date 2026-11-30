@@ -23,6 +23,10 @@ public final class Townsperson {
     public double homeValue = 50;
     /** Distinct food commodities eaten recently, for variety. */
     public int foodVariety;
+    /** Settlement day they come of age; 0 for anyone who arrived grown. Until then they are a child (no work, no watch). */
+    public long grownOn;
+    /** False while they share someone else's bedroom (a child at home); leaving or dying frees no room then. */
+    public boolean ownsBedroom = true;
 
     public Townsperson(UUID id, String specialist) {
         this.id = Objects.requireNonNull(id);
@@ -31,6 +35,16 @@ public final class Townsperson {
 
     public boolean isSpecialist() {
         return specialist != null;
+    }
+
+    /** A child on settlement day {@code day}: born here and not yet come of age. */
+    public boolean isChild(long day) {
+        return day < grownOn;
+    }
+
+    /** Grown, but still living in someone else's room: the next to move out when no bedroom comes free. */
+    public boolean livesAtHome(long day) {
+        return !ownsBedroom && !isChild(day);
     }
 
     public int level(String skill) {
