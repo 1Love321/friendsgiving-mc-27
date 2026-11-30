@@ -39,6 +39,11 @@ public final class SpellcraftGameTest {
     }
 
     @GameTest(template = "empty")
+    public static void ironsSpellsReadTheirOwnSchool(GameTestHelper helper) {
+        if (!skipped(helper, IRONS)) IronsSpellcraftChecks.spellsReadTheirOwnSchool(helper);
+    }
+
+    @GameTest(template = "empty")
     public static void aSecondSelfBuffEndsTheFirst(GameTestHelper helper) {
         if (!skipped(helper, IRONS)) IronsSpellcraftChecks.aSecondSelfBuffEndsTheFirst(helper);
     }

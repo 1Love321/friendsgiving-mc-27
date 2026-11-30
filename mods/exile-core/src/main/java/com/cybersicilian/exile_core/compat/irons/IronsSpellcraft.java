@@ -5,6 +5,7 @@ import com.cybersicilian.exile_core.spellcraft.FallenStars;
 import com.cybersicilian.exile_core.spellcraft.SpellBody;
 import com.cybersicilian.exile_core.spellcraft.Spellcraft;
 import com.cybersicilian.exile_core.spellcraft.Stains;
+import io.redspace.ironsspellbooks.api.config.SpellConfigManager;
 import io.redspace.ironsspellbooks.api.events.SpellDamageEvent;
 import io.redspace.ironsspellbooks.api.events.SpellOnCastEvent;
 import io.redspace.ironsspellbooks.api.magic.MagicData;
@@ -21,6 +22,8 @@ import net.minecraft.util.Mth;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.item.ItemStack;
 import net.neoforged.neoforge.common.NeoForge;
+import net.neoforged.neoforge.event.OnDatapackSyncEvent;
+import net.neoforged.neoforge.event.server.ServerStartedEvent;
 import net.neoforged.neoforge.network.PacketDistributor;
 
 /**
@@ -28,6 +31,9 @@ import net.neoforged.neoforge.network.PacketDistributor;
  * school power ({@link Body}); a spellbook cast with a same-school focus in the off hand is a dual-cast (one level
  * up, twice the Resonance); every cast banks a mark in its school; spell hits go through the stains and mana
  * sickness. Loaded only when Iron's is ({@code Spellcraft.init}).
+ * <p>Iron's builds its spell config (school, cost, cooldown per spell) only when a datapack sync reaches a player, so
+ * until someone joins every spell reads its defaults: evocation, for Firebolt too (#663). Core builds it once the
+ * server has started, so schools are right before the first join and on a GameTest server.
  */
 public final class IronsSpellcraft {
     private IronsSpellcraft() {}
@@ -36,6 +42,8 @@ public final class IronsSpellcraft {
         Spellcraft.body(new Body());
         NeoForge.EVENT_BUS.addListener(IronsSpellcraft::onCast);
         NeoForge.EVENT_BUS.addListener(IronsSpellcraft::onDamage);
+        NeoForge.EVENT_BUS.addListener((ServerStartedEvent e) ->
+                SpellConfigManager.onDatapackSync(new OnDatapackSyncEvent(e.getServer().getPlayerList(), null)));
     }
 
     /** The school Iron's calls {@code type}, if it is one of the nine. */
