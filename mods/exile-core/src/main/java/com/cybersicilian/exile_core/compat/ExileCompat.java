@@ -37,8 +37,6 @@ public final class ExileCompat {
     public static final String ARS = "ars_nouveau";
     /** Neo Vitae: the altar speaks Liquid Resonance (compat/vitae, #384). */
     public static final String VITAE = "neovitae";
-    /** CC: Tweaked: building computers and turtles pays Engineering (machine_xp/computercraft.json, #534). */
-    public static final String COMPUTERCRAFT = "computercraft";
 
     private ExileCompat() {}
 
@@ -53,7 +51,6 @@ public final class ExileCompat {
         if (mods.isLoaded(CREATE)) CreateCompat.init(game);
         if (mods.isLoaded(AE2)) Ae2Compat.init(game);
         if (mods.isLoaded(ORITECH)) OritechCompat.init(game);
-        if (mods.isLoaded(COMPUTERCRAFT)) MachineBuilding.watch(COMPUTERCRAFT);
         if (mods.isLoaded(DYNAMIC_TREES)) DynamicTreesCompat.init(game);
         if (mods.isLoaded(APOTHEOSIS)) ApotheosisCompat.init(game);
         if (mods.isLoaded(TINKERS)) TinkersCompat.init(game);
@@ -89,6 +86,5 @@ public final class ExileCompat {
         }
         if (resonance && mods.isLoaded(ARS)) com.cybersicilian.exile_core.compat.ars.SourceJars.init(modBus);
         if (resonance && mods.isLoaded(VITAE)) com.cybersicilian.exile_core.compat.vitae.AltarFaces.init(modBus);
-        ExileCore.LOGGER.info("Exile Core compat: machine namespaces {}", MachineBuilding.watched());
     }
 }

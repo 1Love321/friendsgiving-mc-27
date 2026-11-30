@@ -197,6 +197,14 @@ Rulings R1-R12 that settled cross-family conflicts are in `WAVE2.md`.
    Act 2, Ars Nouveau dropped from Act 6, a smaller completeness rule, the Hedge mage, Act 9 implants and Reach schools.
    Each is in [magic-by-act.md](magic-by-act.md). Default applied: none. These change the design document, so they
    wait for Ian.
+7. **Mithril and pyrium in the congruency audit** (#545). Iron's mithril ore, raw mithril and pyrium ingot have no
+   smelting, blasting or nugget/block recipes, which the audit flags against their `#c:` siblings. Options: (a) give
+   them the shared paths by data (smelt raw mithril, storage blocks, pyrium nuggets); (b) classify them in the audit.
+   Decided (b): mithril is cut (call 2), so adding paths would revive a cut material and a second silver; pyrium is the
+   Echo of Tyros' loot-only trophy metal (materials: it stays an Iron's item and does not merge), and a nugget or block
+   would only be a stat-free storage form with no verb (rule 11). Applied: two documented exceptions in
+   `data/exile_core/exile/congruency/pack.json`. If pyrium ever gets a materials row, drop its exception and give it
+   the paths.
 
 Unverified: `priestHouseWeight = 0` (its allowed range isn't printed in the config); the effects of the kept loot-only
 accessories (betrayer signet, wicked bone ring, lurker ring, warding amulet, resonance charm) are assumed to be verbs.

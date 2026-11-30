@@ -182,8 +182,8 @@ final class AlchemyPages {
             inputs.add(items);
             catalysts.add(EmiStack.of(AlchemyRegistry.CAULDRON_ITEM.get()));
             double deg = salt.degrees();
-            this.how = Component.translatable("exile_core.emi.salt.how", String.format(Locale.ROOT, "%.0f", Math.abs(deg)),
-                    Component.translatable(deg >= 0 ? "exile_core.emi.salt.clockwise" : "exile_core.emi.salt.counter"));
+            this.how = Component.translatable("exile_core.emi.alchemy_salt.how", String.format(Locale.ROOT, "%.0f", Math.abs(deg)),
+                    Component.translatable(deg >= 0 ? "exile_core.emi.alchemy_salt.clockwise" : "exile_core.emi.alchemy_salt.counter"));
             this.height = Math.max(2 * R + 12, 4 + textHeight(how, 150 - 84) + 2);
         }
 
