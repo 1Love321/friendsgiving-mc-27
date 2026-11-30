@@ -113,8 +113,10 @@ Audit 2026-11-29 (#119): hooks 5, 6, 7, 9 and 10 are open with nothing built; th
    - Where: `mods/exile-tinkers` (#6).
    - Done when: a Frontier-band chest gives an affixed Tinkers sword and an invader zombie carries a Tinkers axe.
    - Status (audit 2026-11-29, #119): partly landed. Affix loot as Tinkers builds (`affix_loot_entries/`), the
-     enchantment-to-modifier map and gems to sockets are in (README seam table). Open: mob spawn equipment as Tinkers
-     builds, trial-chamber tables, the Eterna/Quanta mapping.
+     enchantment-to-modifier map and gems to sockets are in (README seam table). Vanilla melee spawn gear (zombies,
+     piglins, wither skeletons, vindicators, vexes) becomes Tinkers builds through Tinkers' mob equipment
+     (`mods/exile-tinkers/tools/gen_spawn_gear.py`, #145). Open: bows, tridents and crossbows (the mobs' AI checks the
+     vanilla item), armor, trial-chamber tables, the Eterna/Quanta mapping.
 2. **Exile Tinkers materials the pack adds**
    - What: definitions, traits and textures for brass, bellbronze, verdigris alloy, scorchsteel, starsteel, adamant,
      duratium, Enderite (8: outer-End ore through the ore table, trait Displace), the Hushed trait on echo shard (6) and
