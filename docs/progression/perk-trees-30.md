@@ -215,7 +215,7 @@ breeding success.
 | --- | --- | --- | --- | --- | --- |
 | Grower | Companion Planting (carried) | Cover Crops (carried) | Cold Frames (carried) | Hot Compost (carried) | Terracing (carried) |
 | Breeder | Backcross (carried) | Hand Pollination (carried) | Mutation Sense (carried) | Seed Vault: seeds kept in a seed vault never spoil and keep their line (new; Swarm Calling went to Husbandry) | Geneweaver: lock one gene so crosses can never lose it, in crops and animals (carried) |
-| Orchardist (new; Dynamic Trees fruit: apples and cocoa) | Tree Sense: see a tree's age and when it will next fruit | Hand Picking: pick fruit blocks without shaking the tree, so unripe fruit stays on | Smudge Pots: pots that keep a tree setting fruit through a cold season | Windbreak: a hedge you plant keeps storms from stripping fruit | Heritage Tree: a tree you've tended drops seeds that grow true to its shape |
+| Orchardist (new; Fruits Delight's fruit trees, grafted at Farming 10) | Tree Sense: see when a fruit tree next flowers and fruits, and its season | Shake the Tree: strike a fruiting trunk and every ripe fruit in its crown drops | Smudge Pots: a lit pot keeps the fruit trees around it setting fruit out of season | Topworking: graft a scion onto a grown tree of the same wood and its crown turns to that fruit | Twin Graft: topwork half a crown, so one tree bears two fruits, each in its own season |
 
 ### Husbandry (new)
 
@@ -322,7 +322,7 @@ against the ledgers for a mod that already does its job (rule 1) and for materia
 | Husbandry Apiarist 50, 90 | 1: Complicated Bees already breeds queens and presses royal jelly | Queen Rearing, Royal Jelly | Hive Reading, True Queen |
 | Husbandry Stockbreeder 70 | 1: dyeing is the one wool-colour route | Wool Colours | Hardy Line |
 | Hunting Trophy Hunter 30 | 1: Handcrafted trophies at the carpentry bench | Taxidermy | Mount: the drop a Handcrafted trophy needs |
-| Farming Orchardist | Lean: the pack has no grafting mod; fruit is Dynamic Trees' | Espalier, Twin Graft | Five nodes on Dynamic Trees fruit |
+| Farming Orchardist | Ian, 29 Nov: fruit trees and grafting are a want; Fruits Delight added, grafting is the way to a tree | Five nodes on Dynamic Trees fruit; Windbreak (no storm mechanic strips fruit), Heritage Tree | Tree Sense, Shake the Tree, Smudge Pots, Topworking, Twin Graft on Fruits Delight trees |
 
-Still to check in #547: whether Bark Tan's tanning rack and Smudge Pots' cold season exist as written (the tanning
-step and the season system are other families'), and whether bottled fireflies already give light (Glowkeeper).
+Still to check in #547: whether Bark Tan's tanning rack exists as written (the tanning step is another family's; Smudge Pots' seasons
+are Serene Seasons', which Fruits Delight's trees follow), and whether bottled fireflies already give light (Glowkeeper).

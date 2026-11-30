@@ -81,6 +81,7 @@ Prior work and decisions also sit in Ian's Engineering Journal (Composite), jour
 **Waiting on Ian:** verdicts on the inspiration waves (#274, #451, #473, #533), boss calls (#566), the perk-tree draft (#547), microbiomes (#503).
 
 **Detail:** each entry's full text as of the third trim is in [docs/handoff/pack-state/06-moved-from-handoffmd-current-state-2026-11-29-third-pass.md](docs/handoff/pack-state/06-moved-from-handoffmd-current-state-2026-11-29-third-pass.md); earlier detail in [docs/handoff/pack-state.md](docs/handoff/pack-state.md) and [the 2026-11-29 snapshot](docs/handoff/current-state-2026-11-29.md). The 29 Nov 13:41 recovery left safety refs `refs/rescue/tree-20261129` and tag `rescue/stash-20261129-1341`.
+- The orchard (2026-11-29, Ian: "fruit trees / grafting are a want"): Fruits Delight added; grafting (scion leaves + Dynamic Trees seed + straw, Farming 10) is the way to a fruit tree. `fit_fruits_delight.py`; DESIGN-CALLS "fruit trees and grafting"; follow-ups #696, boot #632.
 
 ## Triage
 
@@ -122,6 +123,7 @@ the pack ships as one `.mrpack`: `pack/tools/export.sh` (builds the Exile mods a
 
 Entries marked (…) keep their first sentence; the full text is in [pack-state/07](docs/handoff/pack-state/07-moved-from-handoffmd-open-work-2026-11-29-third-pass.md).
 
+- [#696](https://github.com/cybersicilian/friendsgiving-mc-27/issues/696) Fruits Delight: Farming XP for picking and grafting, the two cranberries, climate bands, grafting gate check.
 - [#723](https://github.com/cybersicilian/friendsgiving-mc-27/issues/723) Big grids, part 2: multiblock caps, ring 4-6 skill and part gates, drawn station art, skill stations (the magic mods' big recipes wait on the Arcana bench); #700 stays open for the in-game look at #632.
 - Station workers ([docs/station-work.md](docs/station-work.md), tracking [#695](https://github.com/cybersicilian/friendsgiving-mc-27/issues/695)): townspeople ordered from the Command Post work hand-worked stations for a daily coin wage, from Work Crates that haulers and Create keep stocked. Landed: [#687](https://github.com/cybersicilian/friendsgiving-mc-27/issues/687), the `Workable` contract (`exile_core` `work/`) with both kilns through it; [#688](https://github.com/cybersicilian/friendsgiving-mc-27/issues/688), the Work Crate (`work/WorkCrate*`, `WorkCrates` joins a station's in and out crates). Open: [#689](https://github.com/cybersicilian/friendsgiving-mc-27/issues/689) Worker role, [#690](https://github.com/cybersicilian/friendsgiving-mc-27/issues/690) wages, [#691](https://github.com/cybersicilian/friendsgiving-mc-27/issues/691) haulers, [#692](https://github.com/cybersicilian/friendsgiving-mc-27/issues/692) blast furnace, grindstone and fletching, [#693](https://github.com/cybersicilian/friendsgiving-mc-27/issues/693) crafting stations, [#694](https://github.com/cybersicilian/friendsgiving-mc-27/issues/694) ledger and tour.
 - [#745](https://github.com/cybersicilian/friendsgiving-mc-27/issues/745) Main: `GearRackRenderer` doesn't compile (`GearRackBlock.PLACES`), and three Iron's Spells GameTests fail (scroll wash, dual cast, mithril congruency).

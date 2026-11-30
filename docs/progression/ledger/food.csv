@@ -55,27 +55,27 @@ createcafe,createcafe:cherry_tea*,,item,3,Tea of a fruit the pack lacks,,,,hide,
 createcafe,createcafe:citron_tea*,,item,3,Tea of a fruit the pack lacks,,,,hide,none,,"Its fruit tag is empty in this pack, so the mod's own tag_empty conditions already skip the recipe; hidden so EMI does not list it"
 createcafe,createcafe:coconut_tea*,,item,3,Tea of a fruit the pack lacks,,,,hide,none,,"Its fruit tag is empty in this pack, so the mod's own tag_empty conditions already skip the recipe; hidden so EMI does not list it"
 createcafe,createcafe:dragonfruit_tea*,,item,3,Tea of a fruit the pack lacks,,,,hide,none,,"Its fruit tag is empty in this pack, so the mod's own tag_empty conditions already skip the recipe; hidden so EMI does not list it"
-createcafe,createcafe:durian_tea*,,item,3,Tea of a fruit the pack lacks,,,,hide,none,,"Its fruit tag is empty in this pack, so the mod's own tag_empty conditions already skip the recipe; hidden so EMI does not list it"
-createcafe,createcafe:fig_tea*,,item,3,Tea of a fruit the pack lacks,,,,hide,none,,"Its fruit tag is empty in this pack, so the mod's own tag_empty conditions already skip the recipe; hidden so EMI does not list it"
+createcafe,createcafe:durian_tea*,,item,3,"Fallback: Act 3 Create kitchen, Cooking 15",exile:kitchen,cooking,15,keep,none,,Fruit from Fruits Delight: c:fruits/durian and c:foods/durian hold fruitsdelight:durian_flesh
+createcafe,createcafe:fig_tea*,,item,3,"Fallback: Act 3 Create kitchen, Cooking 15",exile:kitchen,cooking,15,keep,none,,Fruit from Fruits Delight: c:fruits/fig and c:foods/fig hold fruitsdelight:fig
 createcafe,createcafe:gooseberry_tea*,,item,3,Tea of a fruit the pack lacks,,,,hide,none,,"Its fruit tag is empty in this pack, so the mod's own tag_empty conditions already skip the recipe; hidden so EMI does not list it"
 createcafe,createcafe:grape_tea*,,item,3,Tea of a fruit the pack lacks,,,,hide,none,,"Its fruit tag is empty in this pack, so the mod's own tag_empty conditions already skip the recipe; hidden so EMI does not list it"
 createcafe,createcafe:grapefruit_tea*,,item,3,Tea of a fruit the pack lacks,,,,hide,none,,"Its fruit tag is empty in this pack, so the mod's own tag_empty conditions already skip the recipe; hidden so EMI does not list it"
 createcafe,createcafe:guava_tea*,,item,3,Tea of a fruit the pack lacks,,,,hide,none,,"Its fruit tag is empty in this pack, so the mod's own tag_empty conditions already skip the recipe; hidden so EMI does not list it"
 createcafe,createcafe:jackfruit_tea*,,item,3,Tea of a fruit the pack lacks,,,,hide,none,,"Its fruit tag is empty in this pack, so the mod's own tag_empty conditions already skip the recipe; hidden so EMI does not list it"
-createcafe,createcafe:kiwi_tea*,,item,3,Tea of a fruit the pack lacks,,,,hide,none,,"Its fruit tag is empty in this pack, so the mod's own tag_empty conditions already skip the recipe; hidden so EMI does not list it"
+createcafe,createcafe:kiwi_tea*,,item,3,"Fallback: Act 3 Create kitchen, Cooking 15",exile:kitchen,cooking,15,keep,none,,Fruit from Fruits Delight: c:fruits/kiwi and c:foods/kiwi hold fruitsdelight:kiwi
 createcafe,createcafe:lavender_tea*,,item,3,Tea of a fruit the pack lacks,,,,hide,none,,"Its fruit tag is empty in this pack, so the mod's own tag_empty conditions already skip the recipe; hidden so EMI does not list it"
-createcafe,createcafe:lemon_tea*,,item,3,Tea of a fruit the pack lacks,,,,hide,none,,"Its fruit tag is empty in this pack, so the mod's own tag_empty conditions already skip the recipe; hidden so EMI does not list it"
+createcafe,createcafe:lemon_tea*,,item,3,"Fallback: Act 3 Create kitchen, Cooking 15",exile:kitchen,cooking,15,keep,none,,Fruit from Fruits Delight: c:fruits/lemon and c:foods/lemon hold fruitsdelight:lemon
 createcafe,createcafe:lime_tea*,,item,3,Tea of a fruit the pack lacks,,,,hide,none,,"Its fruit tag is empty in this pack, so the mod's own tag_empty conditions already skip the recipe; hidden so EMI does not list it"
-createcafe,createcafe:lychee_tea*,,item,3,Tea of a fruit the pack lacks,,,,hide,none,,"Its fruit tag is empty in this pack, so the mod's own tag_empty conditions already skip the recipe; hidden so EMI does not list it"
+createcafe,createcafe:lychee_tea*,,item,3,"Fallback: Act 3 Create kitchen, Cooking 15",exile:kitchen,cooking,15,keep,none,,Fruit from Fruits Delight: c:fruits/lychee and c:foods/lychee hold fruitsdelight:lychee
 createcafe,createcafe:mana_tea*,,item,3,Tea of a fruit the pack lacks,,,,hide,none,,"Its fruit tag is empty in this pack, so the mod's own tag_empty conditions already skip the recipe; hidden so EMI does not list it"
 createcafe,createcafe:mana_berry_tea*,,item,3,Tea of a fruit the pack lacks,,,,hide,none,,"Its fruit tag is empty in this pack, so the mod's own tag_empty conditions already skip the recipe; hidden so EMI does not list it"
 createcafe,createcafe:mandarin_tea*,,item,3,Tea of a fruit the pack lacks,,,,hide,none,,"Its fruit tag is empty in this pack, so the mod's own tag_empty conditions already skip the recipe; hidden so EMI does not list it"
-createcafe,createcafe:orange_tea*,,item,3,Tea of a fruit the pack lacks,,,,hide,none,,"Its fruit tag is empty in this pack, so the mod's own tag_empty conditions already skip the recipe; hidden so EMI does not list it"
+createcafe,createcafe:orange_tea*,,item,3,"Fallback: Act 3 Create kitchen, Cooking 15",exile:kitchen,cooking,15,keep,none,,Fruit from Fruits Delight: c:fruits/orange and c:foods/orange hold fruitsdelight:orange
 createcafe,createcafe:papaya_tea*,,item,3,Tea of a fruit the pack lacks,,,,hide,none,,"Its fruit tag is empty in this pack, so the mod's own tag_empty conditions already skip the recipe; hidden so EMI does not list it"
 createcafe,createcafe:passionfruit_tea*,,item,3,Tea of a fruit the pack lacks,,,,hide,none,,"Its fruit tag is empty in this pack, so the mod's own tag_empty conditions already skip the recipe; hidden so EMI does not list it"
-createcafe,createcafe:peach_tea*,,item,3,Tea of a fruit the pack lacks,,,,hide,none,,"Its fruit tag is empty in this pack, so the mod's own tag_empty conditions already skip the recipe; hidden so EMI does not list it"
-createcafe,createcafe:persimmon_tea*,,item,3,Tea of a fruit the pack lacks,,,,hide,none,,"Its fruit tag is empty in this pack, so the mod's own tag_empty conditions already skip the recipe; hidden so EMI does not list it"
-createcafe,createcafe:pineapple_tea*,,item,3,Tea of a fruit the pack lacks,,,,hide,none,,"Its fruit tag is empty in this pack, so the mod's own tag_empty conditions already skip the recipe; hidden so EMI does not list it"
+createcafe,createcafe:peach_tea*,,item,3,"Fallback: Act 3 Create kitchen, Cooking 15",exile:kitchen,cooking,15,keep,none,,Fruit from Fruits Delight: c:fruits/peach and c:foods/peach hold fruitsdelight:peach
+createcafe,createcafe:persimmon_tea*,,item,3,"Fallback: Act 3 Create kitchen, Cooking 15",exile:kitchen,cooking,15,keep,none,,Fruit from Fruits Delight: c:fruits/persimmon and c:foods/persimmon hold fruitsdelight:persimmon
+createcafe,createcafe:pineapple_tea*,,item,3,"Fallback: Act 3 Create kitchen, Cooking 15",exile:kitchen,cooking,15,keep,none,,Fruit from Fruits Delight: c:fruits/pineapple and c:foods/pineapple hold fruitsdelight:pineapple_slice
 createcafe,createcafe:plum_tea*,,item,3,Tea of a fruit the pack lacks,,,,hide,none,,"Its fruit tag is empty in this pack, so the mod's own tag_empty conditions already skip the recipe; hidden so EMI does not list it"
 createcafe,createcafe:pomegranate_tea*,,item,3,Tea of a fruit the pack lacks,,,,hide,none,,"Its fruit tag is empty in this pack, so the mod's own tag_empty conditions already skip the recipe; hidden so EMI does not list it"
 createcafe,createcafe:pomelo_tea*,,item,3,Tea of a fruit the pack lacks,,,,hide,none,,"Its fruit tag is empty in this pack, so the mod's own tag_empty conditions already skip the recipe; hidden so EMI does not list it"
@@ -315,27 +315,27 @@ createcafe,createcafe:cherry_milk_tea,Cherry Milk Tea,item,3,Milk tea of a fruit
 createcafe,createcafe:citron_milk_tea,Citron Milk Tea,item,3,Milk tea of a fruit the pack lacks,,,,hide,none,,
 createcafe,createcafe:coconut_milk_tea,Coconut Milk Tea,item,3,Milk tea of a fruit the pack lacks,,,,hide,none,,
 createcafe,createcafe:dragonfruit_milk_tea,Dragonfruit Milk Tea,item,3,Milk tea of a fruit the pack lacks,,,,hide,none,,
-createcafe,createcafe:durian_milk_tea,Durian Milk Tea,item,3,Milk tea of a fruit the pack lacks,,,,hide,none,,
-createcafe,createcafe:fig_milk_tea,Fig Milk Tea,item,3,Milk tea of a fruit the pack lacks,,,,hide,none,,
+createcafe,createcafe:durian_milk_tea,Durian Milk Tea,item,3,"Fallback: Act 3 Create kitchen, Cooking 15",exile:kitchen,cooking,15,keep,none,,Fruit from Fruits Delight: c:fruits/durian and c:foods/durian hold fruitsdelight:durian_flesh
+createcafe,createcafe:fig_milk_tea,Fig Milk Tea,item,3,"Fallback: Act 3 Create kitchen, Cooking 15",exile:kitchen,cooking,15,keep,none,,Fruit from Fruits Delight: c:fruits/fig and c:foods/fig hold fruitsdelight:fig
 createcafe,createcafe:gooseberry_milk_tea,Gooseberry Milk Tea,item,3,Milk tea of a fruit the pack lacks,,,,hide,none,,
 createcafe,createcafe:grape_milk_tea,Grape Milk Tea,item,3,Milk tea of a fruit the pack lacks,,,,hide,none,,
 createcafe,createcafe:grapefruit_milk_tea,Grapefruit Milk Tea,item,3,Milk tea of a fruit the pack lacks,,,,hide,none,,
 createcafe,createcafe:guava_milk_tea,Guava Milk Tea,item,3,Milk tea of a fruit the pack lacks,,,,hide,none,,
 createcafe,createcafe:jackfruit_milk_tea,Jackfruit Milk Tea,item,3,Milk tea of a fruit the pack lacks,,,,hide,none,,
-createcafe,createcafe:kiwi_milk_tea,Kiwi Milk Tea,item,3,Milk tea of a fruit the pack lacks,,,,hide,none,,
+createcafe,createcafe:kiwi_milk_tea,Kiwi Milk Tea,item,3,"Fallback: Act 3 Create kitchen, Cooking 15",exile:kitchen,cooking,15,keep,none,,Fruit from Fruits Delight: c:fruits/kiwi and c:foods/kiwi hold fruitsdelight:kiwi
 createcafe,createcafe:lavender_milk_tea,Lavender Milk Tea,item,3,Milk tea of a fruit the pack lacks,,,,hide,none,,
-createcafe,createcafe:lemon_milk_tea,Lemon Milk Tea,item,3,Milk tea of a fruit the pack lacks,,,,hide,none,,
+createcafe,createcafe:lemon_milk_tea,Lemon Milk Tea,item,3,"Fallback: Act 3 Create kitchen, Cooking 15",exile:kitchen,cooking,15,keep,none,,Fruit from Fruits Delight: c:fruits/lemon and c:foods/lemon hold fruitsdelight:lemon
 createcafe,createcafe:lime_milk_tea,Lime Milk Tea,item,3,Milk tea of a fruit the pack lacks,,,,hide,none,,
-createcafe,createcafe:lychee_milk_tea,Lychee Milk Tea,item,3,Milk tea of a fruit the pack lacks,,,,hide,none,,
+createcafe,createcafe:lychee_milk_tea,Lychee Milk Tea,item,3,"Fallback: Act 3 Create kitchen, Cooking 15",exile:kitchen,cooking,15,keep,none,,Fruit from Fruits Delight: c:fruits/lychee and c:foods/lychee hold fruitsdelight:lychee
 createcafe,createcafe:mana_milk_tea,,item,3,Milk tea of a fruit the pack lacks,,,,hide,none,,
 createcafe,createcafe:mana_berry_milk_tea,Mana Berry Milk Tea,item,3,Milk tea of a fruit the pack lacks,,,,hide,none,,
 createcafe,createcafe:mandarin_milk_tea,Mandarin Milk Tea,item,3,Milk tea of a fruit the pack lacks,,,,hide,none,,
-createcafe,createcafe:orange_milk_tea,Orange Milk Tea,item,3,Milk tea of a fruit the pack lacks,,,,hide,none,,
+createcafe,createcafe:orange_milk_tea,Orange Milk Tea,item,3,"Fallback: Act 3 Create kitchen, Cooking 15",exile:kitchen,cooking,15,keep,none,,Fruit from Fruits Delight: c:fruits/orange and c:foods/orange hold fruitsdelight:orange
 createcafe,createcafe:papaya_milk_tea,Papaya Milk Tea,item,3,Milk tea of a fruit the pack lacks,,,,hide,none,,
 createcafe,createcafe:passionfruit_milk_tea,Passionfruit Milk Tea,item,3,Milk tea of a fruit the pack lacks,,,,hide,none,,
-createcafe,createcafe:peach_milk_tea,Peach Milk Tea,item,3,Milk tea of a fruit the pack lacks,,,,hide,none,,
-createcafe,createcafe:persimmon_milk_tea,Persimmon Milk Tea,item,3,Milk tea of a fruit the pack lacks,,,,hide,none,,
-createcafe,createcafe:pineapple_milk_tea,Pineapple Milk Tea,item,3,Milk tea of a fruit the pack lacks,,,,hide,none,,
+createcafe,createcafe:peach_milk_tea,Peach Milk Tea,item,3,"Fallback: Act 3 Create kitchen, Cooking 15",exile:kitchen,cooking,15,keep,none,,Fruit from Fruits Delight: c:fruits/peach and c:foods/peach hold fruitsdelight:peach
+createcafe,createcafe:persimmon_milk_tea,Persimmon Milk Tea,item,3,"Fallback: Act 3 Create kitchen, Cooking 15",exile:kitchen,cooking,15,keep,none,,Fruit from Fruits Delight: c:fruits/persimmon and c:foods/persimmon hold fruitsdelight:persimmon
+createcafe,createcafe:pineapple_milk_tea,Pineapple Milk Tea,item,3,"Fallback: Act 3 Create kitchen, Cooking 15",exile:kitchen,cooking,15,keep,none,,Fruit from Fruits Delight: c:fruits/pineapple and c:foods/pineapple hold fruitsdelight:pineapple_slice
 createcafe,createcafe:plum_milk_tea,Plum Milk Tea,item,3,Milk tea of a fruit the pack lacks,,,,hide,none,,
 createcafe,createcafe:pomegranate_milk_tea,Pomegranate Milk Tea,item,3,Milk tea of a fruit the pack lacks,,,,hide,none,,
 createcafe,createcafe:pomelo_milk_tea,Pomelo Milk Tea,item,3,Milk tea of a fruit the pack lacks,,,,hide,none,,
@@ -1302,3 +1302,76 @@ goetydelight,goetydelight:soul_convergence_room,Soul Convergence Room,item,5,A d
 goetydelight,goetydelight:spectre_knife,,item,-,Cut,,,,cut,datapack,Tinkers + Apotheosis (gear family),rule 6: a stat-tier knife; Farmer's Delight's knife is the kitchen's
 goetydelight,goetydelight:venomous_spider_knife,,item,-,Cut,,,,cut,datapack,Tinkers + Apotheosis (gear family),rule 6: a stat-tier knife; Farmer's Delight's knife is the kitchen's
 goetydelight,goetydelight:villagers_feast,Villagers Feast,item,5,A dark altar ritual,goety:dark_altar,summoning,30,hook,none,#646,ritual-made dish: moves with Goety's crafting rituals
+fruitsdelight,fruitsdelight:*,,item,1,"Fallback: Act 1 kitchen, Cooking 5",exile:kitchen,cooking,5,keep,none,,"Fallback for every Fruits Delight id. Keep: its verb is the orchard, fruit trees that flower and fruit in their season (Serene Seasons) and are picked by hand; jams and jellies in the cauldron. Nutrition in exile/foods/fruitsdelight.json"
+fruitsdelight,mechanic:fruitsdelight:grafting,Grafting,mechanic,2,"Workbench: scion (fruit leaves, cut with shears) + Dynamic Trees seed of its wood + straw; Farming 10",exile:workbench,farming,10,recipe,datapack,,The one way to a fruit tree: leaves drop no sapling. Orchardist branch builds on it (perk-trees-30.md)
+fruitsdelight,fruitsdelight:apple_crate,Apple Crate,item,0,Nine of its fruit at the workbench,exile:workbench,,,keep,none,,storage block of its fruit
+fruitsdelight,fruitsdelight:apple_leaves,Apple Leaves,item,-,Cut,,,,cut,datapack,dynamictrees:apple_oak_seed,the cut apple tree's leaves
+fruitsdelight,fruitsdelight:apple_sapling,Apple Sapling,item,-,Cut,,,,cut,datapack,dynamictrees:apple_oak_seed,rule 1: Dynamic Trees' apple oak is the apple tree; worldgen off
+fruitsdelight,fruitsdelight:attached_hamimelon_stem,Attached Hamimelon Stem,block,0,Wild patches; planted and grown in season,,farming,1,keep,none,,"Bushes and melons are crops, not grafted"
+fruitsdelight,fruitsdelight:bayberry,Bayberry,item,0,Picked from a fruiting wild plant in its biome and season,,farming,1,keep,none,,Serene Seasons sets when it fruits
+fruitsdelight,fruitsdelight:bayberry_crate,Bayberry Crate,item,0,Nine of its fruit at the workbench,exile:workbench,,,keep,none,,storage block of its fruit
+fruitsdelight,fruitsdelight:bayberry_leaves,Bayberry Leaves,item,0,Wild bayberry trees by biome; shears or Silk Touch take a leaf as a scion,,,,loot,datapack,,Sapling drop removed: grafting is the way to a tree
+fruitsdelight,fruitsdelight:bayberry_sapling,Bayberry Sapling,item,2,"Grafted: bayberry leaves on a Dynamic Trees spruce seed, with straw; Farming 10",exile:workbench,farming,10,recipe,datapack,,Sets fruit in summer. Leaves drop none; a chest find is the other way
+fruitsdelight,fruitsdelight:blueberry,Blueberry,item,0,Picked from a fruiting wild plant in its biome and season,,farming,1,keep,none,,Serene Seasons sets when it fruits
+fruitsdelight,fruitsdelight:blueberry_bush,Blueberry Bush,item,0,Wild patches; planted and grown in season,,farming,1,keep,none,,"Bushes and melons are crops, not grafted"
+fruitsdelight,fruitsdelight:blueberry_crate,Blueberry Crate,item,0,Nine of its fruit at the workbench,exile:workbench,,,keep,none,,storage block of its fruit
+fruitsdelight,fruitsdelight:chorus_jam,Chorus Jam,item,8,"Act 8 kitchen, Cooking 55",exile:kitchen,cooking,55,keep,none,,an ingredient sets its act
+fruitsdelight,fruitsdelight:cranberry,Cranberry,item,0,Picked from a fruiting wild plant in its biome and season,,farming,1,keep,none,,Serene Seasons sets when it fruits
+fruitsdelight,fruitsdelight:cranberry_bush,Cranberry Bush,block,0,Wild patches; planted and grown in season,,farming,1,keep,none,,"Bushes and melons are crops, not grafted"
+fruitsdelight,fruitsdelight:cranberry_crate,Cranberry Crate,item,0,Nine of its fruit at the workbench,exile:workbench,,,keep,none,,storage block of its fruit
+fruitsdelight,fruitsdelight:durian,Durian,item,0,Picked from a fruiting wild plant in its biome and season,,farming,1,keep,none,,Serene Seasons sets when it fruits
+fruitsdelight,fruitsdelight:durian_helmet,Durian Helmet,item,-,Cut,,,,cut,datapack,Tinkers + Apotheosis (gear family),no non-Tinkers armour; cutting a durian gives flesh and shell
+fruitsdelight,fruitsdelight:durian_leaves,Durian Leaves,item,0,Wild durian trees by biome; shears or Silk Touch take a leaf as a scion,,,,loot,datapack,,Sapling drop removed: grafting is the way to a tree
+fruitsdelight,fruitsdelight:durian_sapling,Durian Seed,item,2,"Grafted: durian leaves on a Dynamic Trees jungle seed, with straw; Farming 10",exile:workbench,farming,10,recipe,datapack,,Sets fruit in summer. Leaves drop none; a chest find or the sniffer is the other way
+fruitsdelight,fruitsdelight:fig,Fig,item,0,Picked from a fruiting wild plant in its biome and season,,farming,1,keep,none,,Serene Seasons sets when it fruits
+fruitsdelight,fruitsdelight:fig_crate,Fig Crate,item,0,Nine of its fruit at the workbench,exile:workbench,,,keep,none,,storage block of its fruit
+fruitsdelight,fruitsdelight:fig_leaves,Fig Leaves,item,0,Wild fig trees by biome; shears or Silk Touch take a leaf as a scion,,,,loot,datapack,,Sapling drop removed: grafting is the way to a tree
+fruitsdelight,fruitsdelight:fig_sapling,Fig Sapling,item,2,"Grafted: fig leaves on a Dynamic Trees oak seed, with straw; Farming 10",exile:workbench,farming,10,recipe,datapack,,Sets fruit in autumn. Leaves drop none; a chest find is the other way
+fruitsdelight,fruitsdelight:hamimelon,Hamimelon,item,0,Picked from a fruiting wild plant in its biome and season,,farming,1,keep,none,,Serene Seasons sets when it fruits
+fruitsdelight,fruitsdelight:hamimelon_seeds,Hamimelon Seeds,item,0,Wild patches; planted and grown in season,,farming,1,keep,none,,"Bushes and melons are crops, not grafted"
+fruitsdelight,fruitsdelight:hamimelon_stem,Hamimelon Stem,block,0,Wild patches; planted and grown in season,,farming,1,keep,none,,"Bushes and melons are crops, not grafted"
+fruitsdelight,fruitsdelight:hawberry,Hawberry,item,0,Picked from a fruiting wild plant in its biome and season,,farming,1,keep,none,,Serene Seasons sets when it fruits
+fruitsdelight,fruitsdelight:hawberry_crate,Hawberry Crate,item,0,Nine of its fruit at the workbench,exile:workbench,,,keep,none,,storage block of its fruit
+fruitsdelight,fruitsdelight:hawberry_leaves,Hawberry Leaves,item,0,Wild hawberry trees by biome; shears or Silk Touch take a leaf as a scion,,,,loot,datapack,,Sapling drop removed: grafting is the way to a tree
+fruitsdelight,fruitsdelight:hawberry_sapling,Hawberry Sapling,item,2,"Grafted: hawberry leaves on a Dynamic Trees spruce seed, with straw; Farming 10",exile:workbench,farming,10,recipe,datapack,,Sets fruit in winter. Leaves drop none; a chest find is the other way
+fruitsdelight,fruitsdelight:kiwi,Kiwi,item,0,Picked from a fruiting wild plant in its biome and season,,farming,1,keep,none,,Serene Seasons sets when it fruits
+fruitsdelight,fruitsdelight:kiwi_crate,Kiwi Crate,item,0,Nine of its fruit at the workbench,exile:workbench,,,keep,none,,storage block of its fruit
+fruitsdelight,fruitsdelight:kiwi_leaves,Kiwi Leaves,item,0,Wild kiwi trees by biome; shears or Silk Touch take a leaf as a scion,,,,loot,datapack,,Sapling drop removed: grafting is the way to a tree
+fruitsdelight,fruitsdelight:kiwi_sapling,Kiwi Sapling,item,2,"Grafted: kiwi leaves on a Dynamic Trees jungle seed, with straw; Farming 10",exile:workbench,farming,10,recipe,datapack,,Sets fruit in winter. Leaves drop none; a chest find is the other way
+fruitsdelight,fruitsdelight:lemon,Lemon,item,0,Picked from a fruiting wild plant in its biome and season,,farming,1,keep,none,,Serene Seasons sets when it fruits
+fruitsdelight,fruitsdelight:lemon_crate,Lemon Crate,item,0,Nine of its fruit at the workbench,exile:workbench,,,keep,none,,storage block of its fruit
+fruitsdelight,fruitsdelight:lemon_seeds,Lemon Seeds,item,0,Wild patches; planted and grown in season,,farming,1,keep,none,,"Bushes and melons are crops, not grafted"
+fruitsdelight,fruitsdelight:lemon_tree,Lemon Tree,item,0,Wild patches; planted and grown in season,,farming,1,keep,none,,"Bushes and melons are crops, not grafted"
+fruitsdelight,fruitsdelight:lychee,Lychee,item,0,Picked from a fruiting wild plant in its biome and season,,farming,1,keep,none,,Serene Seasons sets when it fruits
+fruitsdelight,fruitsdelight:lychee_crate,Lychee Crate,item,0,Nine of its fruit at the workbench,exile:workbench,,,keep,none,,storage block of its fruit
+fruitsdelight,fruitsdelight:lychee_leaves,Lychee Leaves,item,0,Wild lychee trees by biome; shears or Silk Touch take a leaf as a scion,,,,loot,datapack,,Sapling drop removed: grafting is the way to a tree
+fruitsdelight,fruitsdelight:lychee_sapling,Lychee Sapling,item,2,"Grafted: lychee leaves on a Dynamic Trees jungle seed, with straw; Farming 10",exile:workbench,farming,10,recipe,datapack,,Sets fruit in summer. Leaves drop none; a chest find is the other way
+fruitsdelight,fruitsdelight:mango,Mango,item,0,Picked from a fruiting wild plant in its biome and season,,farming,1,keep,none,,Serene Seasons sets when it fruits
+fruitsdelight,fruitsdelight:mango_crate,Mango Crate,item,0,Nine of its fruit at the workbench,exile:workbench,,,keep,none,,storage block of its fruit
+fruitsdelight,fruitsdelight:mango_leaves,Mango Leaves,item,0,Wild mango trees by biome; shears or Silk Touch take a leaf as a scion,,,,loot,datapack,,Sapling drop removed: grafting is the way to a tree
+fruitsdelight,fruitsdelight:mango_sapling,Mango Sapling,item,2,"Grafted: mango leaves on a Dynamic Trees jungle seed, with straw; Farming 10",exile:workbench,farming,10,recipe,datapack,,Sets fruit in summer. Leaves drop none; a chest find is the other way
+fruitsdelight,fruitsdelight:mangosteen,Mangosteen,item,0,Picked from a fruiting wild plant in its biome and season,,farming,1,keep,none,,Serene Seasons sets when it fruits
+fruitsdelight,fruitsdelight:mangosteen_crate,Mangosteen Crate,item,0,Nine of its fruit at the workbench,exile:workbench,,,keep,none,,storage block of its fruit
+fruitsdelight,fruitsdelight:mangosteen_leaves,Mangosteen Leaves,item,0,Wild mangosteen trees by biome; shears or Silk Touch take a leaf as a scion,,,,loot,datapack,,Sapling drop removed: grafting is the way to a tree
+fruitsdelight,fruitsdelight:mangosteen_sapling,Mangosteen Sapling,item,2,"Grafted: mangosteen leaves on a Dynamic Trees oak seed, with straw; Farming 10",exile:workbench,farming,10,recipe,datapack,,Sets fruit in summer. Leaves drop none; a chest find is the other way
+fruitsdelight,fruitsdelight:orange,Orange,item,0,Picked from a fruiting wild plant in its biome and season,,farming,1,keep,none,,Serene Seasons sets when it fruits
+fruitsdelight,fruitsdelight:orange_crate,Orange Crate,item,0,Nine of its fruit at the workbench,exile:workbench,,,keep,none,,storage block of its fruit
+fruitsdelight,fruitsdelight:orange_leaves,Orange Leaves,item,0,Wild orange trees by biome; shears or Silk Touch take a leaf as a scion,,,,loot,datapack,,Sapling drop removed: grafting is the way to a tree
+fruitsdelight,fruitsdelight:orange_sapling,Orange Sapling,item,2,"Grafted: orange leaves on a Dynamic Trees oak seed, with straw; Farming 10",exile:workbench,farming,10,recipe,datapack,,Sets fruit in autumn. Leaves drop none; a chest find is the other way
+fruitsdelight,fruitsdelight:peach,Peach,item,0,Picked from a fruiting wild plant in its biome and season,,farming,1,keep,none,,Serene Seasons sets when it fruits
+fruitsdelight,fruitsdelight:peach_crate,Peach Crate,item,0,Nine of its fruit at the workbench,exile:workbench,,,keep,none,,storage block of its fruit
+fruitsdelight,fruitsdelight:peach_leaves,Peach Leaves,item,0,Wild peach trees by biome; shears or Silk Touch take a leaf as a scion,,,,loot,datapack,,Sapling drop removed: grafting is the way to a tree
+fruitsdelight,fruitsdelight:peach_sapling,Peach Sapling,item,2,"Grafted: peach leaves on a Dynamic Trees jungle seed, with straw; Farming 10",exile:workbench,farming,10,recipe,datapack,,Sets fruit in spring. Leaves drop none; a chest find is the other way
+fruitsdelight,fruitsdelight:pear,Pear,item,0,Picked from a fruiting wild plant in its biome and season,,farming,1,keep,none,,Serene Seasons sets when it fruits
+fruitsdelight,fruitsdelight:pear_crate,Pear Crate,item,0,Nine of its fruit at the workbench,exile:workbench,,,keep,none,,storage block of its fruit
+fruitsdelight,fruitsdelight:pear_leaves,Pear Leaves,item,0,Wild pear trees by biome; shears or Silk Touch take a leaf as a scion,,,,loot,datapack,,Sapling drop removed: grafting is the way to a tree
+fruitsdelight,fruitsdelight:pear_sapling,Pear Sapling,item,2,"Grafted: pear leaves on a Dynamic Trees birch seed, with straw; Farming 10",exile:workbench,farming,10,recipe,datapack,,Sets fruit in spring. Leaves drop none; a chest find is the other way
+fruitsdelight,fruitsdelight:persimmon,Persimmon,item,0,Picked from a fruiting wild plant in its biome and season,,farming,1,keep,none,,Serene Seasons sets when it fruits
+fruitsdelight,fruitsdelight:persimmon_crate,Persimmon Crate,item,0,Nine of its fruit at the workbench,exile:workbench,,,keep,none,,storage block of its fruit
+fruitsdelight,fruitsdelight:persimmon_leaves,Persimmon Leaves,item,0,Wild persimmon trees by biome; shears or Silk Touch take a leaf as a scion,,,,loot,datapack,,Sapling drop removed: grafting is the way to a tree
+fruitsdelight,fruitsdelight:persimmon_sapling,Persimmon Sapling,item,2,"Grafted: persimmon leaves on a Dynamic Trees spruce seed, with straw; Farming 10",exile:workbench,farming,10,recipe,datapack,,Sets fruit in winter. Leaves drop none; a chest find is the other way
+fruitsdelight,fruitsdelight:pineapple,Pineapple,item,0,Picked from a fruiting wild plant in its biome and season,,farming,1,keep,none,,Serene Seasons sets when it fruits
+fruitsdelight,fruitsdelight:pineapple_crate,Pineapple Crate,item,0,Nine of its fruit at the workbench,exile:workbench,,,keep,none,,storage block of its fruit
+fruitsdelight,fruitsdelight:pineapple_sapling,Pineapple Sapling,item,0,Wild patches; planted and grown in season,,farming,1,keep,none,,"Bushes and melons are crops, not grafted"
+fruitsdelight,fruitsdelight:potted_apple_sapling,Potted Apple Sapling,block,-,Cut,,,,cut,datapack,dynamictrees:apple_oak_seed,the cut apple sapling's pot
+fruitsdelight,fruitsdelight:wild_pineapple,Wild Pineapple,item,0,Wild patches; planted and grown in season,,farming,1,keep,none,,"Bushes and melons are crops, not grafted"

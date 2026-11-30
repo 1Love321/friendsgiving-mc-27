@@ -15302,30 +15302,6 @@
       "required": false
     },
     {
-      "id": "createcafe:durian_milk_tea",
-      "required": false
-    },
-    {
-      "id": "createcafe:durian_tea",
-      "required": false
-    },
-    {
-      "id": "createcafe:durian_tea_bucket",
-      "required": false
-    },
-    {
-      "id": "createcafe:fig_milk_tea",
-      "required": false
-    },
-    {
-      "id": "createcafe:fig_tea",
-      "required": false
-    },
-    {
-      "id": "createcafe:fig_tea_bucket",
-      "required": false
-    },
-    {
       "id": "createcafe:gooseberry_milk_tea",
       "required": false
     },
@@ -15386,18 +15362,6 @@
       "required": false
     },
     {
-      "id": "createcafe:kiwi_milk_tea",
-      "required": false
-    },
-    {
-      "id": "createcafe:kiwi_tea",
-      "required": false
-    },
-    {
-      "id": "createcafe:kiwi_tea_bucket",
-      "required": false
-    },
-    {
       "id": "createcafe:lavender_milk_tea",
       "required": false
     },
@@ -15410,18 +15374,6 @@
       "required": false
     },
     {
-      "id": "createcafe:lemon_milk_tea",
-      "required": false
-    },
-    {
-      "id": "createcafe:lemon_tea",
-      "required": false
-    },
-    {
-      "id": "createcafe:lemon_tea_bucket",
-      "required": false
-    },
-    {
       "id": "createcafe:lime_milk_tea",
       "required": false
     },
@@ -15431,18 +15383,6 @@
     },
     {
       "id": "createcafe:lime_tea_bucket",
-      "required": false
-    },
-    {
-      "id": "createcafe:lychee_milk_tea",
-      "required": false
-    },
-    {
-      "id": "createcafe:lychee_tea",
-      "required": false
-    },
-    {
-      "id": "createcafe:lychee_tea_bucket",
       "required": false
     },
     {
@@ -15498,18 +15438,6 @@
       "required": false
     },
     {
-      "id": "createcafe:orange_milk_tea",
-      "required": false
-    },
-    {
-      "id": "createcafe:orange_tea",
-      "required": false
-    },
-    {
-      "id": "createcafe:orange_tea_bucket",
-      "required": false
-    },
-    {
       "id": "createcafe:papaya_milk_tea",
       "required": false
     },
@@ -15531,42 +15459,6 @@
     },
     {
       "id": "createcafe:passionfruit_tea_bucket",
-      "required": false
-    },
-    {
-      "id": "createcafe:peach_milk_tea",
-      "required": false
-    },
-    {
-      "id": "createcafe:peach_tea",
-      "required": false
-    },
-    {
-      "id": "createcafe:peach_tea_bucket",
-      "required": false
-    },
-    {
-      "id": "createcafe:persimmon_milk_tea",
-      "required": false
-    },
-    {
-      "id": "createcafe:persimmon_tea",
-      "required": false
-    },
-    {
-      "id": "createcafe:persimmon_tea_bucket",
-      "required": false
-    },
-    {
-      "id": "createcafe:pineapple_milk_tea",
-      "required": false
-    },
-    {
-      "id": "createcafe:pineapple_tea",
-      "required": false
-    },
-    {
-      "id": "createcafe:pineapple_tea_bucket",
       "required": false
     },
     {
@@ -26819,6 +26711,22 @@
     },
     {
       "id": "friendsandfoes:wildfire_spawn_egg",
+      "required": false
+    },
+    {
+      "id": "fruitsdelight:apple_leaves",
+      "required": false
+    },
+    {
+      "id": "fruitsdelight:apple_sapling",
+      "required": false
+    },
+    {
+      "id": "fruitsdelight:durian_helmet",
+      "required": false
+    },
+    {
+      "id": "fruitsdelight:potted_apple_sapling",
       "required": false
     },
     {
