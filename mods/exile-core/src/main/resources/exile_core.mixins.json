@@ -43,7 +43,8 @@
     "SlotPositionAccess",
     "RetiredFurnaceMixin",
     "PortalGateMixin",
-    "TwilightPortalLitMixin"
+    "TwilightPortalLitMixin",
+    "RecipeManagerRulesMixin"
   ],
   "client": [
     "ActionBarMixin",
