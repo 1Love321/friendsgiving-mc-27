@@ -4026,7 +4026,7 @@
     {
       "id": "farmersdelight:tree_bark",
       "act": 0,
-      "change": "keep"
+      "change": "merge"
     },
     {
       "id": "farmersdelight:vegetable_noodles",
