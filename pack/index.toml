@@ -1279,6 +1279,11 @@ hash = "d4d15ce3e1672fcab304cf971524023e3c099f86d67073921adffb6e2ac0d5d0"
 metafile = true
 
 [[files]]
+file = "mods/eternal-nether.pw.toml"
+hash = "9dfa76ffc920d0abefb53c682dbd3a7129ff149761dcd33587971a440ecc025f"
+metafile = true
+
+[[files]]
 file = "mods/every-compat.pw.toml"
 hash = "0058933d8c4f7f49bffee81799feb68d557e3b805dcbd48a0263c81acd707a11"
 metafile = true
@@ -1291,6 +1296,11 @@ metafile = true
 [[files]]
 file = "mods/explorify.pw.toml"
 hash = "133a8fa53146424351e19d604b1d47a100797a3361b8cb3c2ee8971ee84f63b4"
+metafile = true
+
+[[files]]
+file = "mods/explosive-enhancement-forge.pw.toml"
+hash = "e2ac64c1fe834e9ea0a9094e5baf15a69be32cb219b8feea00803b5b2b8c50ef"
 metafile = true
 
 [[files]]
@@ -1386,6 +1396,11 @@ metafile = true
 [[files]]
 file = "mods/glodium.pw.toml"
 hash = "9aafdd83668c1b903caf0245b0bf2de3bb743befaa78d39e74a95c9933d624ac"
+metafile = true
+
+[[files]]
+file = "mods/goety.pw.toml"
+hash = "e41fde783f2f9c53e3b4f887cd05f5063c758810a07e97f1710aa679874a9cc6"
 metafile = true
 
 [[files]]
@@ -1496,6 +1511,11 @@ metafile = true
 [[files]]
 file = "mods/jei.pw.toml"
 hash = "ceae33d762a9e4d3fda14f576fec5d00f93983cbfdee6aef27fe24e009937d78"
+metafile = true
+
+[[files]]
+file = "mods/jump-over-fences.pw.toml"
+hash = "3ee389e5b994aa1423e36140804840a6fe419dffd4798111c0624c2afebd95ab"
 metafile = true
 
 [[files]]
@@ -2081,6 +2101,11 @@ metafile = true
 [[files]]
 file = "mods/variants-and-ventures.pw.toml"
 hash = "43617b75841f752c123f45701c7f3d6f99275815f13e821c4fe14dd62ce8154e"
+metafile = true
+
+[[files]]
+file = "mods/weaponmaster.pw.toml"
+hash = "6910872a2662cdc05acd0c3fb435855fe171c69629b68b2e72f69695e2428d4b"
 metafile = true
 
 [[files]]

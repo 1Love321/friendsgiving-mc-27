@@ -598,3 +598,32 @@ Added at Ian's request on 2026-11-29 and fitted under the wire-in pass. Generato
 7. **Simple Hats, More Mob Variants and TrashSlot are kept as shipped.** Hats are vanity in their own Curios slot,
    not the accessory pool. The variants are coats on vanilla mobs, with no new entities. TrashSlot does the delete
    job of the cut Trash Cans.
+
+## goety and the 2026-11-29 adds: Goety, Eternal Nether, Weapon Master, Explosive Enhancement, Jump Over Fences (#645-#647)
+
+1. **Goety's scope: necromancy only.** Goety brings 127 foci, a witch-brewing system, enchanting and locating
+   rituals, a broom, staffs, robes and weapons. Options: (a) keep only what binds the dead (25 summon and command
+   foci, the Dark Wand, the dark altar's summon, bind and convert rituals), and cut the rest for the mods that own
+   those jobs; (b) keep its spells as a fourth way to cast. Recommend (a): magic-roots says three cast modes, never two
+   for one job. Default applied: (a), with 102 foci cut (families/goety.md).
+2. **Iron's Raise Dead stays beside Goety.** It is a scroll that summons for one fight (Act 4, from the Lich), while
+   Goety's servants stay. Options: keep both, or cut Raise Dead so undead summoning has one owner. Default: keep both,
+   because a short-lived summon is a different verb.
+3. **The lich form (Potion of Transformation) is cut.** A lich ignores hunger, which the meals and home multiplier
+   rest on. Option: keep it at Act 7 as the necromancer's capstone, with a Core hook that keeps a lich's food rules.
+   Default: cut.
+4. **Villagers are never ritual fodder.** Goety's villager and trader conversions are cut, because villagers are
+   Exile Commons townsfolk. Default applied.
+5. **The Apostle comes after the Wither.** The sabbath ritual now takes a Nether Star instead of a netherite ingot, so
+   Goety's top boss is a rung-7 side boss. Option: keep the netherite ingot (rung 5). Default: Nether Star.
+6. **The dark altar keeps living rituals only.** Its crafting rituals move to Ars' apparatus (#646). Until then the
+   altar still crafts. Default: hook.
+7. **Goety's structures by ring.** The dark ones (crypts, graveyards, keeps, manors) are in the Hardlands (Acts 5-6)
+   and the small ones (spider den, mangrove tower, blighted shack) in the Frontier. Natural spawns are off. Default
+   applied; tuned in the #569 tour.
+8. **Bygone Nether is Eternal Nether.** Bygone Nether has no 1.21.1 build, and Eternal Nether is its maintained
+   continuation. The Bygone fortress (Bygone Fortress Plus) stays out for YUNG's. Default applied.
+9. **Weapon Master, Explosive Enhancement and Jump Over Fences are kept as shipped.** Weapon Master's banner and back
+   slots are checked against backpacks and the banner cloaks at the boot (#647). Jump Over Fences stays a free hop,
+   not gated behind Agility: it only removes a friction, and animals, townsfolk and invaders still can't hop. Option:
+   gate it behind Agility with a Core hook.

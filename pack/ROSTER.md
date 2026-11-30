@@ -46,6 +46,7 @@ Dependencies pulled in automatically are listed under the mod that needs them. P
 | Botania | `botania` (maven URL) | 1.21.1-457-SNAPSHOT | Botania License | **Pre-release**: upstream's 1.21.1 beta port, pinned to one snapshot. The working garden, from Act 3 (#382) |
 | Neo Vitae | `neovitae` | 1.21.1-1.1.54 | MIT | Blood Magic's NeoForge 1.21.1 rewrite (Blood Magic itself has no 1.21.1 release). The blood school's deep end, from Act 5 (#382) |
 | Modonomicon | `modonomicon` | 1.21.1-neoforge-1.123.1 | MIT AND CC-BY-4.0 | Library for Neo Vitae's guide book |
+| Goety - The Dark Arts | `goety` | 3.2.3 | MIT | Necromancy for the Summoning class, from Act 5 (Ian, 2026-11-29). You bind the dead as servants with summon foci in the Dark Wand, and convert living mobs at the dark altar. Its gear, accessories, brewing, elemental foci, enchanting and locating rituals and flight are cut. Bosses sit beside rungs 5-8, structures in the Frontier and Hardlands rings. Its `forge:` recipe tags are rewritten to `#c:`. Soul energy to Resonance is #645, crafting rituals to Ars' apparatus #646, in-game checks #647 (`docs/progression/families/goety.md`). A 98 MB jar (#443) |
 
 ## Bosses and dungeons
 
@@ -70,6 +71,7 @@ Dependencies pulled in automatically are listed under the mod that needs them. P
 | Dungeons and Taverns | `dungeons-and-taverns` | v4.4.4 | LicenseRef-All-Rights-Reserved | Taverns, illager hideouts and small dungeons (Ian, 2026-11-29). ARR, kept as a download reference. **Owes its Exile Lens tour** and a check against YUNG's set and the Commons village pools before a real world is made (#569) |
 | Trek | `trek` | B0.6.2+mod | MIT | **On trial** (Ian, 2026-11-29: "villages off"). 150+ vanilla-style structures from a datapack shipped as a jar. Its village replacement is overridden off, because villages are Commons'. Its structures go through the #158 adoption tour, then it is kept, trimmed or cut (#573) |
 | Explorify | `explorify` | v1.6.6 | LicenseRef-All-Rights-Reserved | Small vanilla-style structures across the overworld (Ian, 2026-11-29). ARR, kept as a download reference. Owes the same Exile Lens tour and overlap check as Dungeons and Taverns (#569) |
+| Eternal Nether | `eternal-nether` | v21.1.3-1.21.1-NeoForge | MIT | Ian asked for Bygone Nether (2026-11-29), which has no 1.21.1 build; this is its continuation. Nether mobs (Wither Skeleton Knights, Wex, Wraithers, Corpors, Piglin Hunters) and three structures at Act 4, spaced 28-32 chunks apart so they don't crowd Incendium and YUNG's fortresses. Cutlass and shield cut. Bygone Fortress Plus stays out: YUNG's owns the fortress (`docs/progression/families/nether.md`, #647) |
 | MVS - Moog's Voyager Structures | `moogs-voyager-structures` | 5.1.3 | MIT | Large and small structures across the overworld (Ian, 2026-11-29). Needs Moog's Structure Lib. Owes the same Exile Lens tour and overlap check as Dungeons and Taverns (#569); its config pack can thin it |
 
 ## Hostile and wild
@@ -271,6 +273,7 @@ Added 2026-11-29 from Part 8 of `docs/inspiration/2026-11-29-games-and-mods.md` 
 |---|---|---|---|---|
 | FIrst Aid New | `first-aid-new` | 1.3.6+neoforge1.21.1 | GPL-3.0-only | Per-limb health |
 | ParCool! | `parcool` | 1.21.1-4.0.2.0 | LGPL-3.0-only | Base for the Agility skill |
+| Jump Over Fences | `jump-over-fences` | 1.6.1 | MIT | Both sides (Ian, 2026-11-29). Players hop fences and walls with a plain jump. Animals, townsfolk and invaders still can't, so pens and walls hold. ParCool's vault is for sprinting over low cover; this is a standing hop (#647) |
 | Better Combat | `better-combat` | 2.4.0+1.21.1-neoforge | LicenseRef-All-Rights-Reserved | Try first with Tinkers tools |
 | GraveStone Mod | `gravestone-mod` | neoforge-1.21.1-1.0.40 | LicenseRef-All-Rights-Reserved | Try first |
 | RightClickHarvest | `rightclickharvest` | 4.7.2+1.21.1 | MIT | Right-click harvest and replant; Farming XP and soil rules; Quark's Simple Harvest off (#101) |
@@ -396,6 +399,8 @@ The look pass (#323). None of these adds a system; each is held to the fps budge
 
 | Mod | Slug | Version | License | Notes |
 |---|---|---|---|---|
+| YDM's Weapon Master | `weaponmaster` | 1.21.1+neoforge+4.2.7 | CC0-1.0 | Both sides; the server syncs each player's layout (Ian, 2026-11-29). Hotbar weapons and tools show on the body: on the back and hip, shield on the back, banner and quiver. Its banner and back slots are checked against Sophisticated Backpacks and the vanity banner cloaks (#426, #647) |
+| Explosive Enhancement: Reforged | `explosive-enhancement-forge` | 1.2.0 | GPL-3.0-only | Client only (Ian, 2026-11-29). Explosions get blast waves, sparks, fireballs and underwater bubbles. Defaults kept; check CBC shells and Alex's Caves nukes (#647). The unofficial NeoForge port (`explosive-enhancement-neoforge`) is the fallback |
 | FancyMenu | `fancymenu` | 3.11.0 | DSMSL v3.1 | Title screen in the UI kit: `config/fancymenu/customization/exile_title_screen.txt`, art in `config/fancymenu/assets/` (drawn by `tools/ui-kit-screens.py`). License read 2026-11-29: modpacks may reference it from Keksuccino's Modrinth or CurseForge pages but must never bundle the jar, so it stays a packwiz download and never goes in an export's overrides |
 | Drippy Loading Screen | `drippy-loading-screen` | 3.1.5 | DSMSL v3 | Loading screens in the UI kit: `config/drippyloadingscreen/options.txt` (early window) and the `drippy_loading_overlay` layout. Same license terms as FancyMenu |
 | Sound Physics Remastered | `sound-physics-remastered` | neoforge-1.21.1-1.5.2 (beta) | GPL-3.0-only | Reverb and muffling: caves, halls and the Foundry sound like what they are. Reverb rays cut from 32 x 4 to 24 x 3 for the budget (`config/sound_physics_remastered/`). Hooks Simple Voice Chat |

@@ -73,6 +73,7 @@ Earlier detailed state is also preserved in [the 2026-11-29 state snapshot](docs
 **Recovery (2026-11-29 14:05).** Composite's stash-and-fast-forward at 13:41 dropped 119 untracked files and reset 15 edits in this checkout (see Known issues). They were restored from the stash and committed: game slot `863f9d6c`, coins `43b0a6d0`, Wilderness `615cf458`, Command `9b9188ff`, Core Resonance faces `a5fb93df`, static wiki `50ecfc61`, progression data `15236465`. Main compiles; rules, Commons, Wilderness and Command tests, `check_datapacks.py` and `build.py --check` pass. Safety refs: `refs/rescue/tree-20261129` (whole tree), tag `rescue/stash-20261129-1341` (the stash). Spellcraft's first slice is on main since Ian's yes (#528); its unfinished Core package is on local branch `wip/spellcraft-528` and does not compile yet.
 
 Built, waiting on a look in a client (one game at a time, `tools/game-slot`):
+- Goety (necromancy, Acts 5-8), Eternal Nether (Bygone Nether's continuation, Act 4), YDM's Weapon Master, Explosive Enhancement: Reforged and Jump Over Fences are pinned and wired in (2026-11-29): families `goety` and `nether` (ledger, matrix, generators in `tools/progression/generators/{goety,nether}/`, notes in `docs/progression/families/`), Goety's `forge:` recipe tags rewritten to `#c:`, calls in DESIGN-CALLS.md "goety and the 2026-11-29 adds". Hooks #645 (soul energy to Resonance) and #646 (crafting rituals to Ars' apparatus); in-game checks #647 (boot deferred to #632).
 - Action-bar audit #518 (third-party messages #245); forging feedback #392; knapping clarity #289; crucible #288.
 - Coins: the diamond chip replaces the platinum coin (aliases for old saves), forgery, inflation, coin die, Coin Cannon; piles unseen in a world. The shop #502 (`ShopGameTest` passes).
 - Named geography and maps #485, #520 (compass bar, inked maps, the atlas); the wayside #499; world to 10,000 blocks, Wake biomes and void edge #106, #334, #476; Sedgemere pool crash #527.
@@ -114,6 +115,9 @@ Inspiration waves waiting on Ian: #274, #451, #473, the Acts 5-11 plot, mechanic
 - Agents: [#560](https://github.com/cybersicilian/friendsgiving-mc-27/issues/560) medium: boss primitives, starting with a multipart-hitbox spike on the Tolling Ring after `claude/frontier-art-14` merges; done when a GameTest matches hitboxes to bones and the built four run on the shared core unchanged.
 - Human (Ian): [#503](https://github.com/cybersicilian/friendsgiving-mc-27/issues/503) small: pick which of the twelve drafted microbiomes to build (docs/biomes.md); then it is an agents' medium.
 - Agents: [#520](https://github.com/cybersicilian/friendsgiving-mc-27/issues/520) medium (dev client): drawing maps by skill (per-pixel detail, Core `SurveyRules` over IMC), the atlas screen, merging maps at a cartography table; done when the issue's Done-when holds.
+
+- Agents: [#646](https://github.com/cybersicilian/friendsgiving-mc-27/issues/646) medium: Goety's crafting rituals onto Ars' apparatus (generator rewrite); done when every kept `goety:craft` ritual is an apparatus recipe or listed as staying, and `check_datapacks.py` is clean.
+- Agents: [#645](https://github.com/cybersicilian/friendsgiving-mc-27/issues/645) medium: Resonance Bridge adapter for Goety's soul energy; done when foci and rituals draw on the body bar and the Totem of Souls is cut.
 
 The rest of the ranked list (in flight, client checks, Ian's calls): [docs/handoff/triage-backlog.md](docs/handoff/triage-backlog.md).
 
