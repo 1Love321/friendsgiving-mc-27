@@ -766,3 +766,16 @@ Ian asked for these four; the calls below were made against the rules and are ap
    freezes the fluids beside it**, water to ice and lava to obsidian (the Aether's own, kept), and it joins `room_cold`.
 5. **Boss plans** (`docs/bosses/aether-side-bosses.md`, #635): each fight's verdict, kept as a side boss, reworked or made
    a rung, is Ian's.
+
+## mods added 2026-11-29: Species and Animal Feeding Trough (#578)
+
+1. **The one trough.** Animal Feeding Trough (Ian asked for it) met two earlier calls: Quark's trough and
+   Supplementaries' fodder were cut as "a free farm", and Farm & Charm already has a feeding trough (rule 1).
+   **Decided (Ian, 29 Nov 2026): keep it, gated by Husbandry.** It is the one trough: livestock feed themselves from a
+   stocked trough, so a pen breeds while you work, and the feed is still finite crops. Applied: Act 1, carpentry bench,
+   Farming 10 until the Husbandry skill lands (#540) and takes the gate; Farm & Charm's feeding trough recipe is off
+   (its water trough stays). The Quark and Supplementaries cuts stand (one trough, not three).
+2. **Species' gear and items** are settled in the fauna family's wave 3 (`tools/progression/generators/fauna/fauna_wave3.py`):
+   Crankbow, Harpoon, Ricoshield and Spectralibur cut to Tinkers (their verbs carried by the quick-charge, grapple and
+   reflecting modifiers), the Wicked Mask kept as a disguise, not armour. Its 20 mobs carry Systema names
+   (`tools/bestiary/species.csv`).

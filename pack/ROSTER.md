@@ -446,7 +446,7 @@ with the hostile and wild mobs above; where this wave and that fauna pass disagr
 | Hybrid Birds | `hybrid-birds` | mc1.21.1-1.3.4-neoforge | LicenseRef-All-Rights-Reserved | Poultry (goose, turkey, rooster, guinea fowl; its duck is off, #614) and coast and river birds (swan, puffin, seagull, pelican, albatross, peacock) |
 | Spawn | `spawn-mod` | 4.0.8-1.21.1 | ARR | Sea and coast life (seal, sunfish, tuna, herring, octopus, sea cow, seahorse, clams, crabs), ants and anthills, snails, hamsters, dodos, iguanas (Ian, 2026-11-29), with ten coast and island biomes on the act rings (`docs/biomes.md`). Keeps the seal, angler fish, clam, ant and snail over Alex's and Naturalist's; its coastal crab is off (Friends&Foes keeps it); casting net and crab claw cut. Fauna family wave 3; leftovers #644. Its land biomes need Blueprint. Needs Teal Lib |
 | Duckling | `duckling` | 5.0.1 (built for 1.21) | LicenseRef-All-Rights-Reserved | Ian, 2026-11-29. Owns the duck (Ian, #614): river ducks, Hybrid Birds' duck off and its items merged. The swamp quackling's emerald trades wait on the merchant hook (#640) |
-| Animal Feeding Trough | `animal_feeding_trough` | 1.1.2+1.21(.1)-neoforge | MIT | Animals feed themselves from a trough (Ian, 2026-11-29). Needs Architectury API (already in) |
+| Animal Feeding Trough | `animal_feeding_trough` | 1.1.2+1.21(.1)-neoforge | MIT | The one trough (Ian, 2026-11-29): livestock feed themselves from it. Act 1, Farming 10 (Husbandry when it lands, #540); Farm & Charm's feeding trough is cut. Needs Architectury API (already in) |
 
 ## Libraries and dependencies
 
