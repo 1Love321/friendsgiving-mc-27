@@ -11,6 +11,7 @@
     "CampfireStageMixin",
     "DryingRackWeatherMixin",
     "KegFermentingMixin",
+    "KegHandUseMixin",
     "CookingPotMealMixin",
     "storage.InventoryLockMixin",
     "storage.SlotItemsOnlyMixin",
