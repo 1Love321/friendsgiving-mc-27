@@ -663,7 +663,8 @@ Added at Ian's request on 2026-11-29 and fitted under the wire-in pass. Generato
    to the cutting board, and its flour and oil move to Create milling. Its rice, tomato, lettuce, chili, flour, dough,
    fried egg, cooked rice and straw bale merge into the pack's own versions, and the tags that only it filled now
    hold the pack's item. Its knives, sickle, farmer clothes and straw hats are cut (rule 6), its trash can goes for
-   TrashSlot, and its scarecrow for Farm & Charm's. 269 station recipes are off: the ones that only repeat another
+   TrashSlot, its scarecrow for Farm & Charm's, and its kitchen shelf (it needs the cut dispenser) for Handcrafted's
+   shelves. 269 station recipes are off: the ones that only repeat another
    station's job. That covers the wok cooking vanilla meat, the millstone grinding ores, gems, emeralds and dyes, and
    the drying tray turning mud into clay or dyeing concrete.
 3. **One wok: Kaleidoscope's or Wok & Bowl's.** Both add a wok and a stir-fry cuisine. Options: (a) Kaleidoscope's
