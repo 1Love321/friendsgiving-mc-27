@@ -54,6 +54,11 @@ Rulings R1-R12 that settled cross-family conflicts are in `WAVE2.md`.
    the shop use off; have Commons read them as counters. Recommend Commons reads them. Applied: kept.
 7. **Gold gates the precision mechanism.** Arms, steam engines and speed controllers land at Act 2, not 1.
    Recommend keep (a new verb at the gold act). Applied: kept.
+8. **Power Loader is cut, not budgeted (#72, 2026-11-29).** Ian: keep it only if needed. Options: the brass loader
+   draws from a town or Outpost Deed chunk budget (a Commons hook into Power Loader); trains only; cut both. Applied:
+   cut both. Create trains already run through unloaded chunks on the rail graph and their stations sit in kept towns
+   or under deeds, and a loader on a contraption that never moves is a stationary loader. The jar can be dropped at
+   the next manifest pass.
 
 ## create-power
 

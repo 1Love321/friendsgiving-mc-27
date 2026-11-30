@@ -158,7 +158,7 @@ Added 2026-11-29 from Part 8 of `docs/inspiration/2026-11-29-games-and-mods.md` 
 | Petrol's Parts | `petrols-parts` | 1.21.1-1.3.8 | LicenseRef-All-Rights-Reserved |  |
 | Create Encased | `create-encased` | 1.21.1-1.10.1-fix1 | MIT |  |
 | Create: Mixed Casing | `create-mixed-casing` | 1.1.1 | MIT |  |
-| Create: Power Loader | `create-power-loader` | 2.0.5-mc1.21.1 | MIT | Kept; chunk loading belongs to Outpost Deeds, so mitigate access to its loaders if they are needed (Ian, 2026-11-28; #72) |
+| Create: Power Loader | `create-power-loader` | 2.0.5-mc1.21.1 | MIT | Not needed, so both loaders are cut (Ian, 2026-11-28: keep only if needed; #72): recipes removed and every mode off (`pack/config/create_power_loader-server.toml`). Create trains run through unloaded chunks on their own, and stations sit in towns or under Outpost Deeds, which keep chunks loaded. The jar is a candidate to drop |
 | Create: Mobile Packages | `create-mobile-packages` | 1.21.1-0.7.8 | MIT |  |
 | Create: Frogport Reworked | `create-frogport-reworked` | 1.0.1 | LicenseRef-All-Rights-Reserved |  |
 | Create Contraption Terminals | `create-contraption-terminals` | 1.21.1-1.4.0 | MIT | Kept; to be retooled so it does not stand up Tom's Simple Storage as a second storage system (Ian, 2026-11-28; #73) |

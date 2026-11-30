@@ -206,7 +206,7 @@ hash = "815c32361f87b16b872f67b30509c448caf4c130b820c8589c221a462e8c237b"
 
 [[files]]
 file = "config/create_power_loader-server.toml"
-hash = "b70754f4f6a8b74808b098e2d0b1c236cdf0f2d5fa05e7e035d35194c85ea26c"
+hash = "541f91a604d14cca77b783247a0a80b89ee804cbd39050054f77e22bbe7964f5"
 
 [[files]]
 file = "config/create_stats-common.toml"
