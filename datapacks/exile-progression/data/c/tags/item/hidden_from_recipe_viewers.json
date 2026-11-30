@@ -28494,10 +28494,6 @@
       "required": false
     },
     {
-      "id": "irons_spellbooks:concentration_amulet",
-      "required": false
-    },
-    {
       "id": "irons_spellbooks:conjurers_talisman",
       "required": false
     },

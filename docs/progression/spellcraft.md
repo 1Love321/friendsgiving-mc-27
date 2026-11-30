@@ -347,8 +347,9 @@ Exile Core's `spellcraft/` package carries the rules out in the world; each mod'
   school's. Ars sentences in Iron's spellbook slots wait for the deck runtime (cards on tomes, Building order 3).
 - **Concentration**: `Concentrating` holds one sustained spell per player. Self-buffs are `#exile_core:concentration`
   (Iron's Oakskin, Evasion, Charged and the like), Neo Vitae's switched-on sigils and Ars' Linger and Wall entities
-  report through their adapters. A hit for a quarter of max health breaks it unless Channeling holds; the Spellguard
-  charm is a hook (`Concentrating.spellguard`) until the charm exists.
+  report through their adapters. A hit for a quarter of max health breaks it unless Channeling holds; a worn Spellguard
+  charm (`#exile_core:spellguard`: Iron's Amulet of Concentration renamed, Act 5, silver and epic ink at the Arcana
+  bench) always holds, read by the Curios adapter (#550; GameTest `spellguardholdsconcentration`).
 - **Dual-cast**: an Iron's spellbook cast, or an Ars spell book cast, whose words are one school, with a focus of that
   school in the off hand, goes out one level higher (Iron's) or with a free Empowered on each word (Ars), at twice the
   Resonance (both Ars' checked and charged costs).

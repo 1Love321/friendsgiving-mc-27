@@ -51,6 +51,12 @@ FIXED = {
         "button.apotheosis.augmenting.upgrade.exp_cost": "Resonance Cost: %s R",
     },
 }
+# Exact names the one magic gives a mod's item, after the rules: the Spellguard charm is Iron's Amulet of
+# Concentration (#550).
+NAMES = {
+    "irons_spellbooks": {"item.irons_spellbooks.concentration_amulet": "Spellguard Charm",
+                         "item.irons_spellbooks.concentration_amulet.desc": "Struck, your held spell and long casts hold"},
+}
 MCMETA = {"pack": {"description": "Exile: one Resonance (Source, mana and Essentia Vitae)", "pack_format": 34}}
 
 
@@ -77,6 +83,7 @@ def renamed(ns, lang):
         new = text
         for pat, rep in RULES[ns]:
             new = re.sub(pat, rep, new)
+        new = NAMES.get(ns, {}).get(key, new)
         if new != text:
             out[key] = new
     return out
