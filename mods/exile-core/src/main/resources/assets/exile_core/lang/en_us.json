@@ -679,6 +679,8 @@
   "exile_core.ledger.attribute.focus": "+10 mana and more Resonance capacity",
   "exile_core.ledger.pick": "Put an attribute pick into %s",
   "exile_core.ledger.altogether": "Altogether",
+  "exile_core.ledger.resonance": "Resonance",
+  "exile_core.ledger.resonance_tip": "What your body holds now, of all it can hold. Focus picks raise the capacity; magic, enchanting and the anvil spend it.",
   "exile_core.ledger.altogether_line": "Every limb +%s health. Stamina +%s, carry +%s. Mana +%s.",
   "exile_core.ledger.feats": "Feats",
   "exile_core.ledger.feats_how": "A feat every ten character levels: one new thing you can do, never a bigger number. %s free.",
