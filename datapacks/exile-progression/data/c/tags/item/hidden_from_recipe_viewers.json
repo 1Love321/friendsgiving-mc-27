@@ -27074,6 +27074,10 @@
       "required": false
     },
     {
+      "id": "exile_core:sea_salt",
+      "required": false
+    },
+    {
       "id": "expandeddelight:crushing_mallet",
       "required": false
     },
