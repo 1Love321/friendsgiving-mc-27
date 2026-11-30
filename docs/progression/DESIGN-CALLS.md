@@ -915,6 +915,16 @@ Wired through `tools/progression/generators/fauna/fauna_wave3.py` on 2026-11-29 
    (rule 8). The mythical guide book is hidden (rule 4), and so is the unfinished Wendigo's spawn egg.
 4. **Mounts stay.** The Pegasus can be ridden and the Drake and Basilisk can be tamed, as shipped. Check the Pegasus's
    flight against the travel acts (Aeronautics and the Gale Orrery's wings) in the boot after the wave (#632).
+5. **Every mob meets the mob checklist** (`docs/bestiary.md`). Each of the eight has a Systema name, a bestiary page
+   (act, level, habitat, drops where its loot table has any), lore and behaviour lines from what the mod's code does,
+   and weaknesses from four new kingdom rules in `gen_fauna.py`: Fungi take fire (as Plantae do); Machinae take blunt
+   and resist blades; Fae take blades (cold iron); Draconia take cold and resist fire. The rules also fill the empty
+   pages of Friends&Foes' copper and tuff golems, glare and rascal, and Spawn's stranded. Hunt trophies need nothing:
+   every 50th kill drops a hunt banner drawn from the mob's spawn egg (#299). The Sporeling goes in a Supplementaries
+   cage through the Bug Collector's Bible. Chupacabra meat is a ledger food; the Mammalia (Chupacabra, Pegasus) keep no
+   weakness, like the pack's other mammals.
+6. **The Automaton Gear keeps one verb.** Offered gears, an Automaton may take you as its owner, and gears mend a tame
+   one; nothing else uses them. Kept as the Automaton's drop with that verb.
 
 ## alchemy: brews in the world, the brew shelf and set-down bottles (#686)
 
