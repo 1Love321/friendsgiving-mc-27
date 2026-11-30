@@ -1,5 +1,6 @@
 package com.cybersicilian.exile_core.alchemy;
 
+import com.cybersicilian.exile_core.stamina.Stamina;
 import java.util.Map;
 import java.util.WeakHashMap;
 import net.minecraft.server.level.ServerPlayer;
@@ -20,17 +21,22 @@ import net.neoforged.neoforge.event.tick.EntityTickEvent;
  *   <li>fletch: your arrows fly flat for {@link #FLAT_TICKS} ticks (two seconds, past any bow's useful range), then
  *       fall as usual</li>
  *   <li>heft: a foe you knock into a wall slams into it, taking wall damage by the flask's grade</li>
+ *   <li>fury: your swings don't tire you (no stamina spent on melee while it lasts; nothing in the pack interrupts
+ *       an attack, so stamina is what a fight wears down, DESIGN-CALLS 2026-11-29)</li>
  * </ul>
- * Fury ("your attacks can't be interrupted") has no hook yet: nothing in the pack interrupts an attack today.
  */
 public final class FlaskVerbs {
-    static final String STEADFAST = "steadfast", FLETCH = "fletch", HEFT = "heft";
+    static final String STEADFAST = "steadfast", FLETCH = "fletch", HEFT = "heft", FURY = "fury";
     static final int FLAT_TICKS = 40;
     /** Ticks after a heft hit in which hitting a wall still counts as the slam. */
     static final int SLAM_TICKS = 6;
     private static final String FLAT_TAG = "exile_core.fletch";
     /** Foes knocked by a heft hit: the game tick the slam window closes, and the flask's grade. */
     private final Map<LivingEntity, long[]> knocked = new WeakHashMap<>();
+
+    public FlaskVerbs() {
+        Stamina.freeSwings(p -> AlchemyEffects.level(p, FURY) > 0);
+    }
 
     @SubscribeEvent
     public void onKnockBack(LivingKnockBackEvent e) {

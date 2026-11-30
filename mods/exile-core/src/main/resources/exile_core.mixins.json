@@ -47,6 +47,7 @@
     "elytra.ArmorSlotElytraMixin",
     "elytra.ElytraItemBackWearMixin",
     "SlotPositionAccess",
+    "FishingHookAccess",
     "RetiredFurnaceMixin",
     "PortalGateMixin",
     "TwilightPortalLitMixin"

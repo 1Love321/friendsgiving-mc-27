@@ -195,7 +195,7 @@
   "exile_core.alchemy.effect.twin_flask": "Twin flask",
   "exile_core.alchemy.effect.twin_flask.desc": "Heals and restores mana, less of each",
   "exile_core.alchemy.effect.fury": "Fury flask",
-  "exile_core.alchemy.effect.fury.desc": "+10% damage while active",
+  "exile_core.alchemy.effect.fury.desc": "Your swings don't tire you",
   "exile_core.alchemy.effect.keen": "Keen flask",
   "exile_core.alchemy.effect.keen.desc": "+10% critical chance",
   "exile_core.alchemy.effect.iron": "Iron flask",
