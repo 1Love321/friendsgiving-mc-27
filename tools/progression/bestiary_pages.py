@@ -176,6 +176,34 @@ def unresolved() -> list[str]:
     return out
 
 
+def ledger_acts(path: str) -> dict[str, int]:
+    """entity -> act for every mob or boss row of a family ledger (docs/progression/ledger/<family>.csv) with an act."""
+    import csv
+    with open(path, encoding="utf-8") as f:
+        return {r["item"][len("mob:"):]: int(r["act"]) for r in csv.DictReader(f)
+                if r["kind"] in ("mob", "boss") and r["item"].startswith("mob:") and r["act"].strip().isdigit()}
+
+
+def json_table(table_path: str, ledger: str, namespaces: Iterable[str], label: str) -> Table:
+    """A Table from a hand-kept JSON of rows ({entity: {kind, habitat, lore, behaviour, weaknesses?, resistances?}})
+    whose acts come from the family ledger. "_loot" lists the entities whose loot table has a pool."""
+    with open(table_path, encoding="utf-8") as f:
+        rows = json.load(f)
+    acts, species, missing = ledger_acts(ledger), [], []
+    for mob, r in rows.items():
+        if mob.startswith("_"):
+            continue
+        if mob not in acts:
+            missing.append(mob)
+            continue
+        species.append(Species(mob, r["kind"], acts[mob], tuple(r["habitat"]), r["lore"], r["behaviour"],
+                               tuple(r.get("weaknesses", [])), tuple(r.get("resistances", []))))
+    if missing:
+        sys.exit(f"{label}: no mob row with an act in {os.path.relpath(ledger, ROOT)} for " + ", ".join(missing))
+    loot = frozenset(rows.get("_loot", []))
+    return Table(species, loot.__contains__, frozenset(namespaces), label)
+
+
 def generators() -> list[Table]:
     out = []
     for path in sorted(glob.glob(os.path.join(ROOT, "tools/progression/generators/*/bestiary.py"))):
