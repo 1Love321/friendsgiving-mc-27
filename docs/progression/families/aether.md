@@ -4,7 +4,7 @@ Fitted 2026-11-29 to Ian's verdicts on [the proposal](../../inspiration/2026-11-
 the Gale Orrery, gated by a dimension-lock hook, bosses as side bosses with plans later, the drafted roles and cuts.
 Ian chose 1.5.10 plus Integrated Aether over porting The Aether II (no 1.21.1 build). Ledger: `ledger/aether.csv`
 (530 rows, every one of the 629 item and block ids covered). Generator: `tools/progression/generators/aether/gen_aether.py
-INDEX_DIR` (index_jars.py output for the three jars) rewrites the ledger and the data pack files below.
+INDEX_DIR` (index_jars.py output for the three jars) rewrites the ledger, the Aether's recipe rule file and the data pack files below.
 
 ## The act ladder
 
@@ -25,7 +25,7 @@ INDEX_DIR` (index_jars.py output for the three jars) rewrites the ledger and the
   portals, Immersive Portals compatibility off (so travel fires NeoForge's event), `tools_debuff` off (Tinkers tools
   mine Aether blocks at full speed), ambrosium not edible, gummy swets feed rather than heal, no golden feather or
   valkyrie cape in loot, accessory and skins buttons hidden.
-- **Recipes** (`datapacks/exile-progression/data/aether/recipe/`, 176 removed): every gear, glove, trim, dart,
+- **Recipes** (176 removed, by Exile Core's recipe rules: `data/exile_core/exile/recipe_rules/progression/aether.json`): every gear, glove, trim, dart,
   accessory and parachute recipe; all 97 Altar repairs; the 9 Freezer recipes; the 10 Altar enchantings; the skyroot
   buckets; the book of lore. Five Altar conversions moved to Botania's mana pool (`recipe/exile/infusion/`):
   enchanted gravitite 5000 mana, golden aercloud 2000, healing stone 1500, quicksoil glass 1000, enchanted berry 500.
