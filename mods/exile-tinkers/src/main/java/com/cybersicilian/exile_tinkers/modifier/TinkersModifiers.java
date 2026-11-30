@@ -37,6 +37,9 @@ public final class TinkersModifiers {
         event.registerStatic(CLING, new ClingModifier());
         event.registerStatic(UPLIFT, new UpliftModifier());
         event.registerStatic(THUNDERSTRIKE, new ThunderstrikeModifier());
+        if (net.neoforged.fml.ModList.get().isLoaded("botania")) {
+            com.cybersicilian.exile_tinkers.compat.botania.BotaniaTraits.register(event);
+        }
         event.registerExpected(SOCKET);
         event.registerExpected(SHRINK_TIGHT);
         event.registerExpected(Kindling.KINDLING);
