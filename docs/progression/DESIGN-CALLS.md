@@ -625,3 +625,11 @@ is in `docs/invasions-and-command.md` § "Settled by default".
    from plant fibre, a torch outlights a rushlight, chalk is decor, and bees nest in plains and meadows and live in
    the wayside apiary. They leave the Wake's `guaranteed` list and appear where the climate map puts them (they stay
    in its `land` list). Birch forest (birch wood) and Hazel Coppice (withies) stay guaranteed. Default applied.
+
+## leads
+
+1. **Closing a lead gates no verb** (#261). Closing a lead sets learned flags (`ExileLeads.knows(player, flag)`), and
+   nothing reads them to allow or refuse a verb: no pit kiln waits on the Clay lead, no station hides recipes until its
+   lead closes. Why: a player who learned by doing it another way would be blocked, and running ahead already ticks
+   the steps, so the gate would rarely bite. The flags stay data for town folk dialogue and Notes. Default applied;
+   Ian to confirm.
