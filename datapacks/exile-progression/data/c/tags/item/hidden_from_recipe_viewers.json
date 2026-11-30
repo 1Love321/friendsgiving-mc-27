@@ -42758,6 +42758,10 @@
       "required": false
     },
     {
+      "id": "sophisticatedbackpacks:auto_smelting_upgrade",
+      "required": false
+    },
+    {
       "id": "sophisticatedbackpacks:battery_upgrade",
       "required": false
     },
@@ -42819,6 +42823,10 @@
     },
     {
       "id": "sophisticatedbackpacks:sawmill/sawmill_upgrade",
+      "required": false
+    },
+    {
+      "id": "sophisticatedbackpacks:smelting_upgrade",
       "required": false
     },
     {

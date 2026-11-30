@@ -335,6 +335,11 @@ the defaults applied, are in its notes:
    (density beats floor space) and the extended assembler (the Assembler Matrix is the one faster assembler).
 6. **Portable stations in backpacks** (anvil, smithing, stonecutter, Chipped benches). Default: cut, so work happens at
    physical stations; only the crafting upgrade stays, sized by `CraftGrid` (#96).
+7. **The backpack smelting upgrade after the furnace cut (#440).** Options: (a) cut the smelting and auto-smelting
+   upgrades with the blasting ones; (b) keep them and accept that they smelt ore past the hearth; (c) a mixin so the
+   upgrade fires pottery only (`KilnRecipes.firing`). Recommend (a) by rule 1: one smelter, the Blast Furnace hearth,
+   and pottery fires in the kiln. Default applied: cut (storage ledger, recipes off, hidden in EMI). The smoking
+   upgrades stay: they cook food as the smoker does.
 
 7. **Nearby storage's reach grows by the storage you build, not by the player's act** (#219). Options: a per-player
    reach that rises with acts or skills; or a reach set by the storage block in the room. Default: the block. The base is
