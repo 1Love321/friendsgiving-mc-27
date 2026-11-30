@@ -141,8 +141,29 @@ public final class StationAssignments extends SimpleJsonResourceReloadListener {
             if (out.is(e.getKey())) return new Assignment(e.getValue(), true);
         }
         s = byMod.get(id.getNamespace());
-        if (s != null) return new Assignment(s, true);
-        return new Assignment(fallback, false);
+        return bigEnough(holder, s != null ? new Assignment(s, true) : new Assignment(fallback, false));
+    }
+
+    /**
+     * A recipe's size marks its tier (design: The grid): one too big for the station it fell to goes to the smallest
+     * general station that fits it (workbench 4x4, engineering bench 5x5, grand assembly table 6x6). A recipe id or
+     * prefix naming a station keeps it there, as does a mod or tag station whose own grid is big enough.
+     */
+    private static Assignment bigEnough(RecipeHolder<?> holder, Assignment a) {
+        int ring = ring(holder.value());
+        if (ring <= StationKind.capOf(a.station())) return a;
+        StationKind k = StationKind.forRing(ring);
+        return k == null ? a : new Assignment(k.id(), true);
+    }
+
+    /** The side of the smallest square grid a recipe needs: a shaped recipe's longer side, else its ingredients' square. */
+    public static int ring(net.minecraft.world.item.crafting.Recipe<?> recipe) {
+        if (recipe instanceof net.minecraft.world.item.crafting.ShapedRecipe shaped) return Math.max(shaped.getWidth(), shaped.getHeight());
+        int n = 0;
+        for (Ingredient i : recipe.getIngredients()) if (!i.isEmpty()) n++;
+        int side = 1;
+        while (side * side < n) side++;
+        return side;
     }
 
     /** Whether a recipe crafts at this station ({@link #HAND} for your own grid). */

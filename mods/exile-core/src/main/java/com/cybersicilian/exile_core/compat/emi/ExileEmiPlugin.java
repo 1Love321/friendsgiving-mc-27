@@ -106,6 +106,8 @@ public final class ExileEmiPlugin implements EmiPlugin {
             // special grid recipes (dyeing, map copying) stay in EMI's own Crafting pages; the stump makes them
             r.addWorkstation(VanillaEmiRecipeCategories.CRAFTING, EmiStack.of(i.get()));
         });
+        // the bigger grid stations also make the stump's recipes (exile/stations "also"); their own pages are by station
+        CraftingRegistry.STATION_ITEMS.values().forEach(i -> r.addWorkstation(STUMP, EmiStack.of(i.get())));
         r.addWorkstation(CLAY_FORMING, EmiIngredient.of(PotteryRegistry.CLAY));
         r.addWorkstation(PIT_KILN, EmiIngredient.of(PotteryRegistry.KINDLING));
         r.addWorkstation(FIRE_FUEL, EmiStack.of(Items.CAMPFIRE));

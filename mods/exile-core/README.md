@@ -252,6 +252,22 @@ and mods per station, with a default station for the rest. A recipe crafts only 
 (`exile_core:hand`, also any vanilla crafting menu, via `CraftingMenuStationMixin`) makes the recipes named for it
 plus any one-ingredient recipe nothing names. The vanilla crafting table no longer opens; it is a part, made on a stump.
 
+### Big grids (issue #700)
+
+The stump is one `StationKind` of the grid station block (`CraftingStumpBlock`, `CraftingStumpBlockEntity`; one block
+entity type for all). The others are the workbench (4x4, Act 1, made on a stump), the engineering bench (5x5, Act 4, a
+4x4 recipe made at the workbench) and the grand assembly table (6x6, Act 7, a 5x5 recipe made at the engineering
+bench). Each grows from its 2x2 by bought cells exactly as the stump does; cell costs per ring are in its station file
+(ring 4 silver, ring 5 gold, ring 6 diamond coins). Each also makes the smaller stations' recipes (`"also"`).
+
+Recipes up to 6x6 are `exile_core:shaped` (`GridShapedRecipe`: vanilla's shaped JSON with that type; NeoForge's
+pattern limit is raised to 6x6 in `CraftingRegistry.init`). A recipe's ring is its longer side
+(`StationAssignments.ring`); one too big for the station it was assigned to goes to the smallest station that fits it
+(`StationKind.forRing`), unless its file's station is big enough. EMI draws them on a `side` x `side` page per station
+(`StationPages.Grid.side`). `BigGridGameTest` covers parsing, routing and a placed workbench. Retooled third-party
+recipes come from `tools/progression/big_recipes.py`, which also writes each one's Create mechanical-crafting mirror.
+Not yet: multiblock caps, skill-level and part gates on rings 4-6, and drawn art (#723).
+
 ## Recipe rules (2026-11-29)
 
 The pack removes recipes with rule files (`data/<ns>/exile/recipe_rules/**.json`: `remove`, `remove_types`, `remove_outputs`, `keep`), applied inside the recipe load by `mixin/RecipeManagerRulesMixin` and `crafting/rules/RecipeRuleFiles`; the matcher is `RecipeRules` in libs/exile-rules. Core's own file removes vanilla's brewing stand and cauldron (`RecipeRulesGameTest`). A rule beats a data pack file at the same id. Reference: [docs/recipe-rules.md](../../docs/recipe-rules.md).

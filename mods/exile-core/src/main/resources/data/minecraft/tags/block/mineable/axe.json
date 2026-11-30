@@ -25,6 +25,7 @@
     "exile_core:armour_rack",
     "exile_core:storehouse_controller",
     "exile_core:storehouse_rack",
-    "exile_core:brew_shelf"
+    "exile_core:brew_shelf",
+    "exile_core:workbench"
   ]
 }
