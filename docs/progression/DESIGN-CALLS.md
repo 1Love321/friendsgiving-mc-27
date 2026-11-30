@@ -496,3 +496,17 @@ Ian, 2026-11-29: MCA Reborn as the baseline. "Marriage, pregnancy, family trees 
    lamp screen; no instrument in the pack today reads electricity the way the goggles read Create, and adding one only
    to light a face would be content for a number. When an electric-era instrument lands (an Oritech or CelesTech
    reader, or our own lamp screen with the Curios instrument slot, #281), add that one item to the tag.
+
+## redstone on electricity (#405)
+
+1. **A closed switch draws nothing.** Options: (a) a switch passes on power and draws none; (b) it draws a trickle of
+   FE while closed. Default applied: (a). A trickle is a number with no new verb, and drawing it would need every
+   closed switch to tick against its source. The cost of a circuit is its source: a cell that decays, or a generator.
+2. **Cell sickness and lead lining.** The Block of Redstone's Hunger and Weakness I within 2 blocks applies to everyone
+   for now. Default: when the late-tech hazard system lands (late-tech hook 4), cell sickness is one of its sources
+   and Tinkers lead lining blocks it like any other radiation; until then there is no lining to check.
+3. **Vanilla structure traps stay dead.** Jungle temple and other structure tripwires are switches in
+   `#exile_core:needs_power`, so with no cell beside them they fire nothing, and their dispensers and pistons sit
+   idle. Options: (a) leave them dead; (b) a structure processor that sets a decayed cell beside each trap. Default
+   applied: (a). Those traps were a small hazard, an old ruin reads right with its traps run down, and (b) would be a
+   worldgen hook for little play. Revisit if a playtest misses them.

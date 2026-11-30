@@ -527,6 +527,14 @@ Most vanilla redstone content goes, and a Terraria-style wiring system replaces 
 - **Removed:** redstone dust, repeaters, comparators and observers, plus hoppers in favour of Create's funnels and chutes. Redstone ore stays as an ore, and the dust is a crafting material for wire and electronics.
 - **On the map:** the wrench, red wire and switches at Act 1; all four colours, timers and actuators at Act 3; logic gates and Create's redstone links as wireless wiring at Act 4; and compact circuit boards later, with [Create: Circuit Board](https://github.com/cubypig/Create-Circuit-Board) (NeoForge 1.21.1) as a candidate.
 
+**Signals run on electricity (Ian, 2026-11-29; #405).** A trigger passes on only the power it is given: a lever,
+button, plate or sensor emits nothing unless a charged cell or a block holding FE touches it, and the wires and dust
+carry that signal on unchanged. The Block of Redstone is the first cell, a single-use battery whose charge decays
+with a half-life and makes you mildly sick close by. Pistons, dispensers, droppers, observers and redstone lamps are
+cut for Create's machines and Advanced Electricity's lamps. A closed switch draws nothing from its source, and the
+traps in vanilla structures stay dead (`docs/progression/DESIGN-CALLS.md`, redstone on electricity). How it is built:
+`docs/progression/families/vanilla.md`, "Redstone runs on electricity".
+
 No 1.21.1 mod does Terraria's in-block wiring, so Exile Core builds it. Power stays separate: FE runs on the energy wires, and rotation runs on Create's shafts.
 
 **Energy wires.** FE has one carrier: energy wires on Ender IO's conduits, in the same four colours (red, blue, green and yellow). All four share one block and never join, so four power networks can run through one wall, hidden behind facades and shown by the wrench like signal wires. They arrive at Act 3 with Crafts & Additions' first electricity, carry 10,000 FE/t each, and replace Oritech's and CelesTech's cables; the rest of Ender IO (its machines and its item, fluid and redstone conduits) is cut. Signal wiring stays Exile Core's own, above.
