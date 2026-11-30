@@ -31,7 +31,7 @@
    {"out": "block/cracked_foundry_bricks", "block": "cracked_foundry_bricks", "draw": "cracked_foundry_bricks", "compare": "block/cracked_stone_bricks", "role": "cracked_bricks"},
    {"out": "block/foundry_tiles", "block": "foundry_tiles", "draw": "foundry_tiles", "compare": "block/deepslate_tiles", "role": "tiles"},
    {"out": "block/cracked_foundry_tiles", "block": "cracked_foundry_tiles", "draw": "cracked_foundry_tiles", "compare": "block/cracked_deepslate_tiles"},
-   {"out": "block/polished_foundry_stone", "block": "polished_foundry_stone", "draw": "polished_foundry_stone", "compare": "block/polished_andesite", "role": "polished"},
+   {"out": "block/polished_foundry_stone", "block": "polished_foundry_stone", "draw": "polished_foundry_stone", "compare": "block/polished_andesite", "role": "polished", "ctm": true},
    {"out": "block/chiseled_foundry_stone", "block": "chiseled_foundry_stone", "draw": "chiseled_foundry_stone", "compare": "block/chiseled_stone_bricks", "role": "chiseled"},
    {"out": "block/foundry_stone", "block": "foundry_stone", "draw": "foundry_stone", "compare": "block/stone", "role": "raw"},
    {"out": "block/cobbled_foundry_stone", "block": "cobbled_foundry_stone", "draw": "cobbled_foundry_stone", "compare": "block/cobblestone", "role": "cobbled", "chipped": false},
@@ -46,7 +46,7 @@
    {"out": "block/forge_stone", "block": "forge_stone", "draw": "forge_stone", "compare": "block/magma", "role": "raw"},
    {"out": "block/chiseled_forge_stone", "block": "chiseled_forge_stone", "draw": "chiseled_forge_stone", "compare": "block/chiseled_polished_blackstone", "role": "chiseled"},
    {"out": "block/cobbled_forge_stone", "block": "cobbled_forge_stone", "draw": "cobbled_forge_stone", "compare": "block/cobbled_deepslate", "role": "cobbled", "chipped": false},
-   {"out": "block/polished_forge_stone", "block": "polished_forge_stone", "draw": "polished_forge_stone", "compare": "block/polished_blackstone", "role": "polished"},
+   {"out": "block/polished_forge_stone", "block": "polished_forge_stone", "draw": "polished_forge_stone", "compare": "block/polished_blackstone", "role": "polished", "ctm": true},
    {"out": "block/forge_tiles", "block": "forge_tiles", "draw": "forge_tiles", "compare": "block/deepslate_tiles", "role": "tiles"},
    {"out": "block/cracked_forge_tiles", "block": "cracked_forge_tiles", "draw": "cracked_forge_tiles", "compare": "block/cracked_deepslate_tiles"},
    {"out": "block/mossy_forge_bricks", "block": "mossy_forge_bricks", "draw": "mossy_forge_bricks", "compare": "block/mossy_stone_bricks", "role": "mossy_bricks", "chipped": false},
@@ -89,7 +89,7 @@
   {"name": "chalk", "namespace": "exile_wilderness", "root": "mods/exile-wilderness/src/main/resources", "pbr": "stone", "members": [
    {"out": "block/chalk", "draw": "chalk", "compare": "block/calcite"},
    {"out": "block/flinty_chalk", "draw": "flinty_chalk", "compare": "block/coal_ore"},
-   {"out": "block/polished_chalk", "draw": "polished_chalk", "compare": "block/polished_diorite"},
+   {"out": "block/polished_chalk", "draw": "polished_chalk", "compare": "block/polished_diorite", "ctm": true},
    {"out": "block/chalk_bricks", "draw": "chalk_bricks", "compare": "block/stone_bricks"}
   ]},
   {"name": "wild_plants", "namespace": "exile_wilderness", "root": "mods/exile-wilderness/src/main/resources", "pbr": "wood", "members": [
