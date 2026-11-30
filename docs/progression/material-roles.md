@@ -67,7 +67,7 @@ Status key:
 | Mercury | 2 | Alchemy reagent | alchemy | open (C9) |
 | Bronze | 3 | Never corrodes: rain, acid and toxins don't wear it | gear | ok (and C2) |
 | Verdigris alloy | 3 | Grows back durability in sunlight | gear | C3 |
-| Amethyst bronze | 3 | "Crystal-edged heads"; the emerald reinforcement cast | gear | open (C9) |
+| Amethyst bronze | 3 | "Crystal-edged heads" | gear | open (C9) |
 | Resonium | 3 | The source of Resonance | magic | ok |
 | Acids and lye | 3 | Reagents: leaching, tanning, soap | alchemy | ok |
 | Steel | 4 | The one metal that quenches, tempers and folds (Damascus) | gear | restated |
@@ -94,7 +94,7 @@ Status key:
 | Ignitium (bosses) | 6 | Fire | gear | C5 |
 | Gravitite (Aether) | 6 | Uplift: struck foes are thrown upward, Galebrass's Ballast inverted; floats when powered. Vehicle lift stays levitite's (#633) | gear | ok |
 | Diamond | 6 | Adamant's ingredient; Diamond & Factory makes it | machine | open (C9) |
-| Emerald | 0-6 | The emerald reinforcement only. Trades and loot are gone | gear | open (C9) |
+| Emerald | 2 | The Tinkers emerald modifier and emerald reinforcement. Also the emerald block (building) and a gem for Gemcutting and rockhounding. Never money (rule 8) | gear, world | ok (Ian, 2026-11-29) |
 | Starsteel | 7 | Spends Resonance: the gear end of the Resonance chain | gear, magic | restated |
 | Certus quartz | 7 | Stores Resonance charge | magic | ok |
 | Nickel | 7 | Magnetic coils, and through them every Oritech motor | machine | ok |
@@ -235,7 +235,9 @@ Engine bronze is an aluminium bronze.
 - Amethyst bronze: proposed "the socket metal", the one material that takes Apotheosis gem sockets. This plugs into
   gear hook 1.
 - Diamond: proposed adamant's ingredient plus the gem-cutting abrasive, or narrowed to adamant alone.
-- Emerald: cut it, with the reinforcement cast from amethyst bronze alone, or give it one verb.
+- Emerald: settled by Ian, 2026-11-29. Its Tinkers verb is the emerald modifier and the emerald reinforcement (cast
+  from molten emerald again), and it is also a building block and a gem. It is never money. The reinforcement no
+  longer needs amethyst bronze, which keeps its proposed socket-metal verb.
 - Mercury: give it one alchemy verb.
 - Ender slime and Enderite: one ender verb each, chosen with the bosses family.
 - Titanium, iridium and helium: set with the CelesTech fork.

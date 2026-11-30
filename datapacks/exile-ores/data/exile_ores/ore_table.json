@@ -105,6 +105,20 @@
       "requires_mod": null
     },
     {
+      "name": "emerald",
+      "act": 2,
+      "blocks": [
+        "minecraft:emerald_ore",
+        "minecraft:deepslate_emerald_ore"
+      ],
+      "min_y": -16,
+      "max_y": 256,
+      "size": 3,
+      "count": 24,
+      "requires_mod": null,
+      "biomes": "#c:is_mountain"
+    },
+    {
       "name": "wet_stone",
       "act": 0,
       "blocks": [

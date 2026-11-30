@@ -9562,10 +9562,6 @@
       "required": false
     },
     {
-      "id": "chipped:ancient_emerald_block",
-      "required": false
-    },
-    {
       "id": "chipped:andesite_bricks",
       "required": false
     },
@@ -9583,10 +9579,6 @@
     },
     {
       "id": "chipped:calcite_pillar",
-      "required": false
-    },
-    {
-      "id": "chipped:chipped_emerald_block",
       "required": false
     },
     {
@@ -9726,14 +9718,6 @@
       "required": false
     },
     {
-      "id": "chipped:embossed_emerald_block",
-      "required": false
-    },
-    {
-      "id": "chipped:emerald_block_panels",
-      "required": false
-    },
-    {
       "id": "chipped:end_stone_bricks",
       "required": false
     },
@@ -9742,19 +9726,11 @@
       "required": false
     },
     {
-      "id": "chipped:engraved_emerald_block",
-      "required": false
-    },
-    {
       "id": "chipped:granite_bricks",
       "required": false
     },
     {
       "id": "chipped:granite_pillar",
-      "required": false
-    },
-    {
-      "id": "chipped:layered_emerald_block",
       "required": false
     },
     {
@@ -9779,10 +9755,6 @@
     },
     {
       "id": "chipped:netherrack_bricks",
-      "required": false
-    },
-    {
-      "id": "chipped:plated_emerald_block",
       "required": false
     },
     {
@@ -9811,10 +9783,6 @@
     },
     {
       "id": "chipped:polished_diorite",
-      "required": false
-    },
-    {
-      "id": "chipped:polished_emerald_block",
       "required": false
     },
     {
@@ -9854,10 +9822,6 @@
       "required": false
     },
     {
-      "id": "chipped:reinforced_emerald_block",
-      "required": false
-    },
-    {
       "id": "chipped:sandstone_bricks",
       "required": false
     },
@@ -9867,14 +9831,6 @@
     },
     {
       "id": "chipped:saw",
-      "required": false
-    },
-    {
-      "id": "chipped:sheet_emerald_block",
-      "required": false
-    },
-    {
-      "id": "chipped:shuttered_emerald_block",
       "required": false
     },
     {
@@ -9919,10 +9875,6 @@
     },
     {
       "id": "chipped:small_tuff_bricks",
-      "required": false
-    },
-    {
-      "id": "chipped:stacked_emerald_block",
       "required": false
     },
     {
@@ -32950,10 +32902,6 @@
       "required": false
     },
     {
-      "id": "minecraft:deepslate_emerald_ore",
-      "required": false
-    },
-    {
       "id": "minecraft:diamond_axe",
       "required": false
     },
@@ -33011,18 +32959,6 @@
     },
     {
       "id": "minecraft:elder_guardian_spawn_egg",
-      "required": false
-    },
-    {
-      "id": "minecraft:emerald",
-      "required": false
-    },
-    {
-      "id": "minecraft:emerald_block",
-      "required": false
-    },
-    {
-      "id": "minecraft:emerald_ore",
       "required": false
     },
     {
@@ -42955,14 +42891,6 @@
     },
     {
       "id": "tconstruct:molten_duralumin_fluid",
-      "required": false
-    },
-    {
-      "id": "tconstruct:molten_emerald_bucket",
-      "required": false
-    },
-    {
-      "id": "tconstruct:molten_emerald_fluid",
       "required": false
     },
     {
