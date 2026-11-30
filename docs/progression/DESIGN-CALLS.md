@@ -475,3 +475,14 @@ Ian, 2026-11-29: MCA Reborn as the baseline. "Marriage, pregnancy, family trees 
 3. **Player children.** Options: (a) only when the player chooses "Shall we have a child?"; (b) on their own, like townsfolk couples. Recommend (a): players keep control. Default applied: (a). Townsfolk couples conceive on their own when the town could grow, at most 3 children per household.
 4. **Growing up.** Default applied: 8 settlement days. A child doesn't work or stand guard, is drawn at half size, and shares a parent's room. Once grown, they take a free bedroom first or move out.
 5. **Player-to-player marriage and children who follow orders.** Not built. Follow-up issue.
+## XP costs paid in Resonance (#142, Exile Tinkers `bridge/ResonanceCosts`)
+
+1. **The body's bar pays, not a tank.** A paid screen (`#exile_tinkers:resonance_paid`: the enchanting table, anvil,
+   Apotheosis reforging and augmenting, Apothic Enchanting's table) lends the levels the player's Resonance pool
+   (Core's `ResonancePool`, Iron's mana bar) buys while it is open, takes each charge from that pool and zeroes the bar
+   on close. Options: the body's bar; or a nearby Liquid Resonance tank. Default applied: the bar, the one spender API
+   Core already has; Liquid Resonance reaches enchanting through Create: Enchantment Industry's machines (R10).
+2. **1 R per level** (`XpPrice.R_PER_LEVEL`, a tuning number): the levels a screen names are its price. Raw-point
+   charges (Apothic Enchanting, Apotheosis) are priced as the levels they make from zero, rounded up, so holding more
+   Resonance never makes a screen cheaper. A level-30 offer needs 30 R held; its three-level charge at Apothic's table
+   costs 15 R. Option: a higher rate, which would make Focus capacity a second gate on top of Eterna.
