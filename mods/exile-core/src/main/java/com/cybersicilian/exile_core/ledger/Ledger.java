@@ -217,7 +217,7 @@ public final class Ledger {
         PlayerData d = ExileXp.of(player);
         Progress p = d.progress();
         return new Hud((float) d.multiplier(), (float) d.mealsMultiplier(), (float) d.homeMultiplier(),
-                p.perkPointsFree(), p.attributePicksFree(), p.featsFree(), d.calories().empty());
+                p.perkPointsFree(), p.attributePicksFree(), p.featsFree(), d.starvedOfXp());
     }
 
     public static void syncHud(ServerPlayer player, boolean force) {

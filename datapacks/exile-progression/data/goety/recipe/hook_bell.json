@@ -1,27 +1,7 @@
 {
-  "activation_item": {
-    "item": "minecraft:bell"
-  },
-  "craftType": "forge",
-  "duration": 10,
-  "ingredients": [
+  "neoforge:conditions": [
     {
-      "tag": "c:chests/ender"
-    },
-    {
-      "item": "minecraft:sculk_shrieker"
-    },
-    {
-      "item": "goety:cursed_ingot"
-    },
-    {
-      "item": "goety:jade"
+      "type": "neoforge:false"
     }
-  ],
-  "result": {
-    "id": "goety:hook_bell"
-  },
-  "ritual_type": "goety:craft",
-  "soulCost": 1,
-  "type": "goety:ritual"
+  ]
 }

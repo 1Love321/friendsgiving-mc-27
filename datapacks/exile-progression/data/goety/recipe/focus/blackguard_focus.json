@@ -1,40 +1,7 @@
 {
-  "activation_item": {
-    "tag": "goety:rotting_focus"
-  },
-  "craftType": "necroturgy",
-  "duration": 10,
-  "ingredients": [
+  "neoforge:conditions": [
     {
-      "tag": "c:ingots/iron"
-    },
-    {
-      "item": "minecraft:anvil"
-    },
-    {
-      "item": "goety:cursed_metal_block"
-    },
-    {
-      "item": "goety:dark_fabric"
-    },
-    {
-      "tag": "c:ingots/iron"
-    },
-    {
-      "tag": "c:ingots/iron"
-    },
-    {
-      "tag": "c:ingots/iron"
-    },
-    {
-      "item": "goety:soul_ruby"
+      "type": "neoforge:false"
     }
-  ],
-  "research": "front",
-  "result": {
-    "id": "goety:blackguard_focus"
-  },
-  "ritual_type": "goety:craft",
-  "soulCost": 1,
-  "type": "goety:ritual"
+  ]
 }

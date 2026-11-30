@@ -749,8 +749,18 @@ Ruled by Ian, 2026-11-29 (question cards): calls 1, 3 and 9 below.
    fortress layout and Eternal Nether's Wither Skeleton Knights (weight 4) and Wex (3) join its monster pool, with
    wither skeletons thinned from 8 to 5 (`data/betterfortresses/worldgen/structure/fortress.json`).
 9. **The fence hop is earned through Agility (Ian).** Jump Over Fences stays, and an Exile Core hook (#670) gates the
-   hop by Agility level (default 10). Until it lands the hop is free. Weapon Master and Explosive Enhancement are kept
+   hop by Agility level (default 10, `AgilityConfig.fenceHopLevel`; in, a client mixin on its `onJump`). Weapon Master and Explosive Enhancement are kept
    as shipped. Weapon Master's banner and back slots are checked at the boot (#647).
+10. **Goety's crafting rituals are apparatus recipes; storm foci stay at the altar (#646, call 6 applied).** 130
+    `goety:craft` rituals are enchanting apparatus recipes: the activation item is the reagent, the ingredients are
+    the pedestal items, and souls become Source one for one (soul cost per second times the duration). The apparatus
+    has no place rule, so for each craft type bound to a place: Nether and End rituals move, because their recipes
+    already name something from there (the magma bomb focus takes a magma cream, the end walk focus a chorus fruit);
+    deep rituals move, because they already name the sea; the five storm foci stay at the altar, because the
+    thunderstorm is their ingredient. Sky, frost, overgrown and geoturgy accept blocks around the altar instead of a
+    place, so they move as they are. The lich potion stays too (it sacrifices a mob). Goety's research no longer
+    gates the 28 moved rituals that asked for it: their act and ingredients do, and the scrolls still gate the
+    altar's summon and convert rituals. Defaults applied; the table is in families/goety.md.
 
 ## new mods, 2026-11-29: Abridged, Barbeque's Delight, Crabber's Delight, Dusty Decorations (#595, #596, #597, #600)
 

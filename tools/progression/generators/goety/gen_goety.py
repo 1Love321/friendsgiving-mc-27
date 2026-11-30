@@ -4,7 +4,8 @@
     python3 tools/progression/generators/goety/gen_goety.py INDEX_DIR
 
 INDEX_DIR holds index_jars.py output for the Goety jar (goety*.json). Writes docs/progression/ledger/goety.csv and,
-under datapacks/exile-progression/data/goety/, the recipe removals, the loot rewrites, the structure placement by ring,
+under datapacks/exile-progression/data/goety/, the recipe removals, its crafting rituals as Ars enchanting apparatus
+recipes (recipe/apparatus/, #646), the loot rewrites, the structure placement by ring,
 the jade biome tag and the switched-off natural spawns. The design is docs/progression/families/goety.md; the calls
 that wait on Ian are in docs/progression/DESIGN-CALLS.md ("Goety"). Rerunning is safe: it rewrites the same files.
 
@@ -77,6 +78,10 @@ OTHER_CUTS = {
     "void_spawner": ("Act 7 infinite sources (Mystical Agriculture, the Drygmy)", "A spawner block: hidden, structure only"),
     "black_book": ("the Ledger (Exile Core)", "Guide books are hidden (rule 4)"),
     "stash_urn": ("none: structure decor", "Its recipe packs nine emeralds into an urn (rule 8); kept in structures"),
+    # Soul energy is Resonance on the body's one bar (#645): the totem that held it and the absorber that filled it
+    # have no job left. The Cursed Cage stays as a material (six recipes take it); the altar no longer needs one.
+    "totem_of_souls": ("the body's Resonance bar (Exile Core's SoulEnergyMixin, #645)", "Held soul energy: a second bar"),
+    "soul_absorber": ("Draw's three sources: refining, the garden, blood (#645)", "Filled soul energy from ectoplasm: a fourth Draw source"),
     "aging_cream": ("none: the guardian conversion it fed is kept with a prismarine crystal", "Consumable for one conversion"),
 }
 HIDE_ONLY = {"void_spawner", "black_book", "stash_urn"}
@@ -94,14 +99,46 @@ FORGE_TO_C = {"cobblestone": "cobblestones", "cobblestone/mossy": "cobblestones/
               "slimeballs": "slime_balls", "stone": "stones", "string": "strings", "tools/bows": "tools/bow",
               "tools/fishing_rods": "tools/fishing_rod", "tools/tridents": "tools/trident",
               "storage_blocks/emerald": "storage_blocks/jade", "glass/magenta": "dyed/magenta"}
-FORGE_TO_ITEM = {"gems/emerald": "goety:jade"}  # no emeralds (rule 8): jade is the soul gem
-# Kept recipes that named a cut item: what they take instead.
-SUBSTITUTE = {"goety:black_iron_helmet": "#c:ingots/iron", "goety:black_iron_chestplate": "#c:ingots/iron",
+# No emeralds (rule 8): jade is the soul gem. Tridents are gear (rule 6): the drowned's nautilus shell stands in.
+FORGE_TO_ITEM = {"gems/emerald": "goety:jade", "tools/tridents": "minecraft:nautilus_shell"}
+# Kept recipes that named a cut item: what they take instead. Cut regalia (staffs, capes, crowns, hats) become the
+# Goety material they were made of; vanilla gear becomes its own material.
+SUBSTITUTE = {"goety:soul_absorber": "minecraft:echo_shard",  # #645: the sculk converter's soul part
+              "goety:black_iron_helmet": "#c:ingots/iron", "goety:black_iron_chestplate": "#c:ingots/iron",
               "goety:black_iron_boots": "#c:ingots/iron", "goety:black_iron_leggings": "#c:ingots/iron",
               "minecraft:shield": "#c:ingots/iron", "minecraft:leather_helmet": "#c:leathers",
-              "minecraft:redstone_lamp": "minecraft:glowstone", "goety:alarming_charm": "minecraft:echo_shard"}
+              "minecraft:redstone_lamp": "minecraft:glowstone", "goety:alarming_charm": "minecraft:echo_shard",
+              "minecraft:iron_sword": "#c:ingots/iron", "minecraft:stone_sword": "#c:cobblestones", "minecraft:bow": "#c:strings",
+              "minecraft:piston": "create:mechanical_piston", "goety:dark_scythe": "goety:pale_steel_ingot",
+              "goety:necro_staff": "goety:cursed_ingot", "goety:abyss_staff": "goety:cursed_ingot",
+              "goety:nether_staff": "goety:cursed_ingot", "goety:necro_cape": "goety:occult_fabric",
+              "goety:necro_crown": "goety:soul_emerald", "goety:crone_hat": "goety:occult_fabric",
+              "goety:malefic_helm": "goety:cursed_ingot", "goety:warlock_sash": "goety:wartful_egg"}
 LOOT_DROP = {"minecraft:experience_bottle", "minecraft:enchanted_book", "minecraft:potion", "minecraft:splash_potion",
              "minecraft:lingering_potion", "minecraft:totem_of_undying"}
+# Goety 3.2.3 still writes Forge's 1.20 `forge:nbt` ingredient, which 1.21 can't read. Brewed potions are not made in
+# the pack (Exile Core flasks), so a potion becomes its brewing reagent; anything else keeps its custom data.
+POTION_REAGENT = {"minecraft:healing": "minecraft:glistering_melon_slice", "minecraft:weakness": "minecraft:fermented_spider_eye",
+                  "minecraft:slow_falling": "minecraft:phantom_membrane"}
+
+# --- #646: crafting rituals move onto Ars' enchanting apparatus (magic-roots.md, "Shape") ------------------------
+# The activation item is the reagent, the ingredients the pedestal items; soulCost is souls per second over `duration`
+# seconds, and 1 soul = 1 Source (= 1 R), so sourceCost is their product. The altar keeps what needs a living mob.
+APPARATUS = "ars_nouveau:enchanting_apparatus"
+APPARATUS_IF = [{"type": "neoforge:mod_loaded", "modid": "goety"}, {"type": "neoforge:mod_loaded", "modid": "ars_nouveau"}]
+STAYS = {"storm": "a thunderstorm over an open-sky altar is the ingredient, and no item carries the weather"}
+# Goety's place rules: Nether and End rituals must stand there, deep ones in water. On the apparatus the place lives in
+# the ingredients; a ritual that names nothing from its place gets one (PLACE_ADD), or the generator stops.
+NETHER = {"minecraft:ghast_tear", "#c:rods/blaze", "minecraft:blaze_powder", "#minecraft:soul_fire_base_blocks",
+          "minecraft:nether_wart", "minecraft:crimson_fungus", "minecraft:magma_block", "minecraft:magma_cream",
+          "minecraft:wither_skeleton_skull", "#c:ingots/netherite", "minecraft:nether_bricks", "goety:unholy_blood"}
+END = {"minecraft:chorus_fruit", "minecraft:dragon_breath", "minecraft:dragon_head", "goety:void_echo", "goety:void_block",
+       "goety:void_bucket"}
+SEA = {"minecraft:kelp", "minecraft:pufferfish", "minecraft:cod", "minecraft:water_bucket", "minecraft:nautilus_shell",
+       "minecraft:prismarine_bricks", "#c:gems/prismarine", "#c:dusts/prismarine", "#c:tools/trident"}
+PLACE = {"adept_nether": NETHER, "expert_nether": NETHER, "end": END, "deep": SEA}
+PLACE_ADD = {"goety:focus/magma_bomb_focus": "minecraft:magma_cream", "goety:focus/end_walk_focus": "minecraft:chorus_fruit"}
+
 VANILLA_GEAR = re.compile(r"^minecraft:(\w+_(sword|pickaxe|axe|shovel|hoe|helmet|chestplate|leggings|boots|horse_armor)"
                           r"|bow|crossbow|shield|trident|mace|fishing_rod|wolf_armor)$")
 
@@ -229,7 +266,8 @@ def act_of_block(p):
     return 5
 
 
-def ledger_rows(d, cuts):
+def ledger_rows(d, cuts, crafted):
+    """crafted is recipes()' {result: (craftType, station)} for the kept crafting rituals."""
     rows = [row(f"{NS}:*", "Goety blocks and items (anything not listed)", "block", 5,
                 "Hardlands structures and the dark altar (Acts 5-6); masonry and carpentry pieces at their benches",
                 notes="catch-all")]
@@ -253,33 +291,37 @@ def ledger_rows(d, cuts):
                     change="worldgen", mech="datapack", notes="#goety:has_jade replaced with the ring's mountains"))
     rows.append(row(f"{NS}:jade", "Jade", "item", 5, "Mined in the Hardlands mountains", change="recipe", mech="datapack",
                     notes="Material role: the soul gem. It takes emerald's place in Goety's recipes (rule 8, material-roles)"))
-    rows.append(row(f"{NS}:dark_altar*", "Dark Altar", "block", 5, NECRO, ALTAR, "summoning", 30, change="hook", mech="none",
-                    rep="#646", notes="Goety's ritual station: summon, bind and convert rituals stay; its crafting rituals move to Ars' apparatus (hook)"))
+    stay = sorted(i.split(":", 1)[1] for i, (_, st) in crafted.items() if st == ALTAR)
+    rows.append(row(f"{NS}:dark_altar*", "Dark Altar", "block", 5, NECRO, ALTAR, "summoning", 30,
+                    notes="Goety's ritual station for what the apparatus can't do: summon, bind and convert rituals (a living "
+                          f"mob) and {len(stay)} crafting rituals ({', '.join(stay)}: a thunderstorm or a sacrifice). Its "
+                          "other crafting rituals are enchanting apparatus recipes (#646)"))
     rows.append(row(f"{NS}:pedestal*", "Ritual pedestals", "block", 5, NECRO, ALTAR, "summoning", 30))
-    rows.append(row(f"{NS}:totem_of_souls", "Totem of Souls", "item", 5, NECRO, ALTAR, "summoning", 30, change="hook",
-                    rep="#645", notes="Soul energy becomes Resonance through the bridge; until then the totem is its stand-in"))
-    rows.append(row(f"{NS}:soul_absorber", "Soul Absorber", "block", 5, NECRO, change="hook", rep="#645",
-                    notes="Fills soul energy from ectoplasm: after the bridge it is cut (Draw has three sources)"))
     rows.append(row(f"{NS}:dark_wand", "Dark Wand", "item", 5, NECRO, ALTAR, "summoning", 30,
                     notes="The necromancer's one caster: holds a focus (Iron's foci fight, Ars' wands compose, this binds)"))
     rows.append(row(f"{NS}:focus_bag", "Focus Bag", "item", 5, NECRO, notes="Carries foci"))
     makers = {result_id(r): r.get("craftType") for r in d["recipes"].values() if isinstance(r, dict)}
     for i in sorted(x for x in d["items"] if x.endswith("_focus")):
         f = i.split(":", 1)[1][:-6]
-        act = CRAFT_ACT.get(makers.get(i), 5)
+        ct = makers.get(i)
+        act = CRAFT_ACT.get(ct, 5)
+        st = crafted.get(i, (ct, ALTAR))[1]
+        made = f"an apparatus recipe ({ct})" if st == APPARATUS else f"a dark altar ritual ({ct or 'crafted'})"
         if f in SUMMON_FOCI:
-            rows.append(row(i, name_of(d, i), "item", act, NECRO, ALTAR, "summoning", LEVEL[act],
-                            notes=f"Necromancy: {SUMMON_FOCI[f]}. Trains Summoning (hook #99)"))
+            rows.append(row(i, name_of(d, i), "item", act, NECRO if st == ALTAR else f"Necromancy (Act {act}): {made}",
+                            st, "summoning", LEVEL[act], notes=f"Necromancy: {SUMMON_FOCI[f]}. Trains Summoning (hook #99)"))
         elif f == "flying":
-            rows.append(row(i, name_of(d, i), "item", 9, "Flight waits for Act 9; its ritual takes an elytra", ALTAR,
-                            "channeling", 65, change="gate", mech="datapack", notes="Goety spell; its ritual takes a prometheum ingot (Act 9) in place of one shulker shell"))
+            rows.append(row(i, name_of(d, i), "item", 9, f"Flight waits for Act 9: {made} with a prometheum ingot", st,
+                            "channeling", 65, change="gate", mech="datapack",
+                            notes="Goety spell; its recipe takes a prometheum ingot (Act 9) in place of one shulker shell"))
         else:
-            rows.append(row(i, name_of(d, i), "item", act, f"A dark altar ritual ({makers.get(i) or 'crafted'})", ALTAR,
-                            "channeling", LEVEL[act], notes="Goety spell: the fourth cast mode, a focus in the Dark Wand. Trains Channeling (hook #99)"))
+            rows.append(row(i, name_of(d, i), "item", act, made[0].upper() + made[1:], st, "channeling", LEVEL[act],
+                            notes="Goety spell: the fourth cast mode, a focus in the Dark Wand. Trains Channeling (hook #99)"))
     rows.append(row(f"{NS}:undeath_potion", "Potion of Transformation (the lich form)", "item", 8,
                     "A necroturgy ritual: End Crystal, Totem of Undying, enchanted golden apple, echo shard", ALTAR,
-                    "summoning", 55, change="hook", rep="#669",
-                    notes="A lich has no bodily needs and its multiplier comes from the home alone (Ian, 2026-11-29)"))
+                    "summoning", 55,
+                    notes="A lich has no bodily needs and its multiplier comes from the home alone (Ian, 2026-11-29; "
+                          "Exile Core body.Needs, #669). Its sacrifice is a raider, never a villager (call 4)"))
     for p, (change, rep, why) in sorted(cuts.items()):
         i = f"{NS}:{p}"
         kind = "block" if i in d["blocks"] else "item"
@@ -309,6 +351,11 @@ def ledger_rows(d, cuts):
                     notes="A ritual must never turn a townsperson into a servant"))
     rows.append(row(f"recipe:{NS}:summon_apostle*", "The sabbath (summon the Apostle)", "recipe", 7, BOSSES["apostle"][1],
                     ALTAR, change="recipe", mech="datapack", notes="Lit with a Nether Star instead of a netherite ingot"))
+    moved = sum(1 for _, st in crafted.values() if st == APPARATUS)
+    rows.append(row(f"recipe:{NS}:apparatus/*", "Goety's crafting rituals on the enchanting apparatus", "recipe", 5,
+                    "Each opens at its ritual's act (CRAFT_ACT)", APPARATUS, change="recipe", mech="datapack",
+                    rep="#646", notes=f"{moved} goety:craft results made on the apparatus: activation item as reagent, "
+                    "ingredients on the pedestals, souls as Source; the original rituals are off (families/goety.md)"))
     rows.append(row(f"recipe:{NS}:summon_storm", "Storm ritual", "recipe", "-", "removed", change="cut", mech="datapack",
                     rep="the weather mod (Weather, Storms & Tornadoes)", notes="Weather has one owner"))
     return rows
@@ -324,10 +371,44 @@ def write(path, obj):
 OFF = {"neoforge:conditions": [{"type": "neoforge:false"}]}
 
 
+def ing_key(v):
+    return v.get("item") or v.get("items") or "#" + v.get("tag", "")
+
+
+def apparatus(rid, r):
+    """The enchanting apparatus recipe for a kept crafting ritual (#646)."""
+    peds = copy.deepcopy(r["ingredients"])
+    if rid in PLACE_ADD:  # a ninth pedestal is refused: the place item takes the most repeated one's slot
+        add = {"item": PLACE_ADD[rid]}
+        if len(peds) < 8:
+            peds.append(add)
+        else:
+            keys = [ing_key(x) for x in peds]
+            peds[max(range(len(peds)), key=lambda n: (keys.count(keys[n]), n))] = add
+    marks = PLACE.get(r["craftType"])
+    if marks and not marks & {ing_key(x) for x in peds + [r["activation_item"]]}:
+        sys.exit(f"{rid}: a {r['craftType']} ritual names nothing from its place; give it one in PLACE_ADD")
+    assert len(peds) <= 8, rid
+    res = r["result"]
+    return {"neoforge:conditions": APPARATUS_IF + r.get("neoforge:conditions", []), "type": APPARATUS,
+            "keepNbtOfReagent": False, "pedestalItems": peds, "reagent": r["activation_item"],
+            "result": {"count": res.get("count", 1), "id": res["id"]}, "sourceCost": r["soulCost"] * r["duration"]}
+
+
+def altar_reason(r):
+    """Why a kept crafting ritual stays at the dark altar, or None when it moves to the apparatus."""
+    if r.get("entity_to_sacrifice"):
+        return "a sacrifice: the apparatus takes no living mob"
+    return STAYS.get(r.get("craftType"))
+
+
 def recipes(d, cuts):
-    """Removes every recipe that makes a cut item or is of a cut ritual or type; rewrites the emerald and Apostle ones."""
-    cut_ids = {f"{NS}:{p}" for p, (c, _, _) in cuts.items()}
-    removed, rewritten = [], []
+    """Removes every recipe that makes a cut item or is of a cut ritual or type; rewrites the emerald and Apostle ones;
+    moves the crafting rituals onto the apparatus. Returns the removed and rewritten ids and {result: (craftType,
+    station)} for every kept crafting ritual."""
+    # jei_dummy/* is the placeholder result of every summon and convert ritual: hidden, but never a reason to drop one
+    cut_ids = {f"{NS}:{p}" for p in cuts if not p.startswith("jei_dummy/")}
+    removed, rewritten, crafted = [], [], {}
     for rid, r in sorted(d["recipes"].items()):
         if not rid.startswith(NS + ":") or not isinstance(r, dict):
             continue
@@ -336,7 +417,8 @@ def recipes(d, cuts):
         conv = r.get("entity_to_convert") or {}
         drop = (result_id(r) in cut_ids or result_id(r) in ("patchouli:guide_book", "minecraft:emerald", "goety:big_end_basalt_bricks") or t in CUT_TYPES or rt in CUT_RITUALS
                 or conv.get("tag") in VILLAGER_TAGS or rid in ("goety:summon_storm", "goety:convert_cow_to_mooshroom",
-                                                                 "goety:convert_pig_to_hoglin"))
+                                                                 "goety:convert_pig_to_hoglin",
+                                                                 "goety:focus/bulwark_focus_twilight"))  # its scepter is cut
         if drop:
             write(path, OFF)
             removed.append(rid)
@@ -353,10 +435,17 @@ def recipes(d, cuts):
         if rid == "goety:convert_guardian_to_elder_guardian":
             new = copy.deepcopy(new or r)
             new["activation_item"] = {"item": "minecraft:prismarine_crystals"}
+        if rt == "goety:craft" and altar_reason(r) is None:
+            write(os.path.join(DP, NS, "recipe/apparatus", rid.split(":", 1)[1] + ".json"), apparatus(rid, new or r))
+            write(path, OFF)
+            crafted[result_id(r)] = (r["craftType"], APPARATUS)
+            continue
+        if rt == "goety:craft":
+            crafted[result_id(r)] = (r["craftType"], ALTAR)
         if new is not None:
             write(path, new)
             rewritten.append(rid)
-    return removed, rewritten
+    return removed, rewritten, crafted
 
 
 def retag(r, cut_ids):
@@ -370,6 +459,14 @@ def retag(r, cut_ids):
         if not isinstance(v, dict):
             return v
         v = {k: ing(x) for k, x in v.items()}
+        if v.get("type") == "forge:nbt":
+            changed = True
+            potion = re.search(r'"Potion": "([^"]+)"', v.get("nbt", ""))
+            if v["item"] == "minecraft:potion" and potion:
+                v = {"item": POTION_REAGENT[potion.group(1)]}
+            else:
+                snbt = re.sub(r'"(\w+)":', r"\1:", v["nbt"]).replace(" ", "")
+                return {"type": "neoforge:components", "items": v["item"], "components": {"minecraft:custom_data": snbt}}
         t, i = v.get("tag"), v.get("item") or v.get("id")
         if isinstance(t, str) and t.startswith("forge:"):
             path = t[6:]
@@ -393,6 +490,9 @@ def retag(r, cut_ids):
         e = new.get(key)
         if isinstance(e, dict) and isinstance(e.get("tag"), str) and e["tag"].startswith("forge:"):
             e["tag"] = "c:" + e["tag"][6:]
+            changed = True
+        if isinstance(e, dict) and e.get("tag") in VILLAGER_TAGS and key == "entity_to_sacrifice":
+            new[key] = {"display_name": "entity.minecraft.witch", "tag": "minecraft:raiders"}  # call 4: never a villager
             changed = True
     if "conditions" in new:  # 1.20's key, ignored by 1.21: carried over as neoforge:conditions
         new["neoforge:conditions"] = json.loads(json.dumps(new.pop("conditions")).replace('"forge:', '"neoforge:'))
@@ -469,16 +569,18 @@ def world():
 def main(argv):
     d = load(argv[0])
     cuts = classify(d)
-    rows = ledger_rows(d, cuts)
+    removed, rewritten, crafted = recipes(d, cuts)
+    rows = ledger_rows(d, cuts, crafted)
     with open(LEDGER, "w", newline="", encoding="utf-8") as f:
         w = csv.DictWriter(f, fieldnames=COLS)
         w.writeheader()
         w.writerows(rows)
-    removed, rewritten = recipes(d, cuts)
     changed = loot(d, cuts)
     world()
+    moved = sum(1 for _, st in crafted.values() if st == APPARATUS)
     print(f"{len(rows)} ledger rows, {len(cuts)} items cut or hidden, {len(removed)} recipes removed, "
-          f"{len(rewritten)} rewritten, {len(changed)} loot tables cleaned")
+          f"{len(rewritten)} rewritten, {moved} crafting results moved to the apparatus and "
+          f"{len(crafted) - moved} kept at the altar, {len(changed)} loot tables cleaned")
 
 
 if __name__ == "__main__":

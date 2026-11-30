@@ -15,7 +15,7 @@
       "tag": "c:storage_blocks/redstone"
     },
     {
-      "item": "minecraft:bow"
+      "tag": "c:strings"
     },
     {
       "tag": "c:dusts/prismarine"

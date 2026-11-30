@@ -116,6 +116,14 @@ public final class FuelTable extends SimpleJsonResourceReloadListener {
         if (!left.isEmpty() && !player.getInventory().add(left)) player.drop(left, false);
     }
 
+    /** As {@link #consume(Player, ItemStack)}, for anyone working a station; the bucket goes back to the worker. */
+    public static void consume(com.cybersicilian.exile_core.work.Worker who, ItemStack held) {
+        if (!who.spends()) return;
+        ItemStack left = held.hasCraftingRemainingItem() ? held.getCraftingRemainingItem().copy() : ItemStack.EMPTY;
+        held.shrink(1);
+        who.receive(left);
+    }
+
     public static int kilnDefaultEnergy() { return kilnDefault; }
     public static int kilnMinKindling() { return kilnMinKindling; }
     public static int campfireLightEnergy() { return campfireLight; }

@@ -1,25 +1,7 @@
 {
-  "activation_item": {
-    "tag": "c:storage_blocks/jade"
-  },
-  "craftType": "sky",
-  "duration": 10,
-  "ingredients": [
+  "neoforge:conditions": [
     {
-      "tag": "c:gems/prismarine"
-    },
-    {
-      "tag": "c:gems/quartz"
-    },
-    {
-      "item": "goety:wind_core"
+      "type": "neoforge:false"
     }
-  ],
-  "research": "mistral",
-  "result": {
-    "id": "goety:resonance_crystal"
-  },
-  "ritual_type": "goety:craft",
-  "soulCost": 1,
-  "type": "goety:ritual"
+  ]
 }

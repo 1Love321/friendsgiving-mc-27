@@ -1,39 +1,7 @@
 {
-  "activation_item": {
-    "item": "goety:wind_core"
-  },
-  "craftType": "magic",
-  "duration": 10,
-  "ingredients": [
+  "neoforge:conditions": [
     {
-      "tag": "c:tools/bow"
-    },
-    {
-      "item": "minecraft:fletching_table"
-    },
-    {
-      "tag": "c:tools/bow"
-    },
-    {
-      "item": "minecraft:fletching_table"
-    },
-    {
-      "tag": "c:tools/bow"
-    },
-    {
-      "item": "minecraft:fletching_table"
-    },
-    {
-      "tag": "c:tools/bow"
-    },
-    {
-      "item": "minecraft:fletching_table"
+      "type": "neoforge:false"
     }
-  ],
-  "result": {
-    "id": "goety:arrow_rain_focus"
-  },
-  "ritual_type": "goety:craft",
-  "soulCost": 1,
-  "type": "goety:ritual"
+  ]
 }

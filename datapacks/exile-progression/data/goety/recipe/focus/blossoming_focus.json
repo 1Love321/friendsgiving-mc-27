@@ -1,30 +1,7 @@
 {
-  "activation_item": {
-    "item": "goety:poison_dart_focus"
-  },
-  "craftType": "overgrown",
-  "duration": 10,
-  "ingredients": [
+  "neoforge:conditions": [
     {
-      "item": "goety:overgrown_roots"
-    },
-    {
-      "item": "goety:animation_core"
-    },
-    {
-      "tag": "c:seeds"
-    },
-    {
-      "item": "minecraft:bone_meal"
-    },
-    {
-      "item": "goety:corpse_blossom"
+      "type": "neoforge:false"
     }
-  ],
-  "result": {
-    "id": "goety:blossoming_focus"
-  },
-  "ritual_type": "goety:craft",
-  "soulCost": 1,
-  "type": "goety:ritual"
+  ]
 }

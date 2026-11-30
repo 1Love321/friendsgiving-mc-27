@@ -10,12 +10,15 @@
     "pack.BackpackOpenPayloadMixin",
     "pack.BackpackContextItemAccess",
     "pack.TransferLockedRowsMixin",
-    "ae2.InscriberCleanRoomMixin"
+    "ae2.InscriberCleanRoomMixin",
+    "goety.SoulEnergyMixin",
+    "goety.DarkAltarSoulsMixin"
   ],
   "client": [
     "pack.client.StorageScreenBandMixin",
     "firstaid.client.StatusTextMixin",
-    "enderio.client.FacadeRevealMixin"
+    "enderio.client.FacadeRevealMixin",
+    "jumpoverfences.client.FenceHopMixin"
   ],
   "injectors": {
     "defaultRequire": 1

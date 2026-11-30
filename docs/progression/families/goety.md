@@ -16,13 +16,14 @@ servant form. Iron's Raise Dead (a blood scroll from the Lich, Act 4) stays as t
 fight, while Goety binds for good. This is Summoning's dark branch. Constructs and sentries stay Summoning's tech
 branch (combat-classes.md).
 
-- **Kept:** the Dark Wand (Goety's one caster), the Focus Bag, all 127 foci, and the dark altar and its pedestals.
+- **Kept:** the Dark Wand (Goety's one caster), the Focus Bag, all 127 foci, and the dark altar and its pedestals
+  (summoning, binding and converting; crafting is Ars' apparatus, below).
   The 25 foci in `SUMMON_FOCI` raise, call or command servants and train Summoning. The other 102 are Goety's spells
   and train Channeling (Ian, 2026-11-29: "Keep its spells too"). That makes Goety magic's fourth cast mode, beside
   Iron's named spells, Ars' composed spells and Neo Vitae's held sigils. Each focus opens at the act of its ritual's
   craft type (`CRAFT_ACT`: Nether rituals at 5 or 7, sky and storm at 6, End at 8). The flight focus waits for Act 9:
   its ritual takes a prometheum ingot in place of one shulker shell. Pulverize stays as a spell. Also
-  the Totem of Souls and Soul Absorber as stand-ins (below), Goety's materials, scrolls (its research unlocks), six
+  Goety's materials, scrolls (its research unlocks), six
   wood sets, the stone palettes and decor.
 - **Servants obey the Command Post:** `#goety:servants` joins `#exile_command:commandable`.
 - **Trains Summoning** on every summon (Core's XP hook, #99).
@@ -40,6 +41,7 @@ branch (combat-classes.md).
 | 20 locating rituals, the Arca Compass, the teleport ritual | the maps and the atlas (#485, #520) | 1 |
 | Haunted Broom, Flying Ointment, the flight focus | Act 9 flight (the Flügel Tiara, Exile Tinkers' wings) | finite early |
 | Dark anvils, Soul Mender, Repair Putty | Tinkers repair | 1 |
+| Totem of Souls, Soul Absorber (#645) | the body's one Resonance bar; Draw's three sources | magic-roots: Hold, Draw |
 | Villager and trader conversions (witch, warlock, ravaged, neollager, reprobate), cow-to-mooshroom, pig-to-hoglin | none: villagers are townsfolk (Exile Commons) | a ritual never turns a townsperson into a servant |
 | The storm ritual | the weather mod | weather has one owner |
 | The Black Book and Goety's Patchouli books | the Ledger | 4 |
@@ -54,7 +56,12 @@ The Potion of Transformation stays as a late reward (Act 8: its ritual takes an 
 an enchanted golden apple). Ian, 2026-11-29: "it's a worthy reward - so their housing multiplier becomes all that
 matters anymore, and food doesn't matter. (it should also remove other human needs too)". The Exile Core hook (#669)
 turns off a lich's hunger, stomach, thirst, continence, sleep and temperature needs, and its skill multiplier comes
-from the home score alone. Until the hook lands, Goety's own lich rules apply.
+from the home score alone. The hook is in: Exile Core's `body.Needs` takes Goety's `LichdomHelper.isLich`
+(`compat/goety/GoetyLich`), and while it holds, calories stop draining (no starving or slowdown), continence stops
+filling, the whiteout's chill never bites, and the meals half of the skill-XP multiplier sits at x1, so the home
+alone sets it and XP keeps coming at zero calories. Exile Core has no thirst or sleep need; Goety itself holds a
+lich's food level and resets its time since rest. Sickness (food poisoning, lung and Resonance sickness) still
+applies: those are hazards, not needs. The Ledger's reckoning reads "Lich: no bodily needs".
 
 ## Materials, units and recipes
 
@@ -67,9 +74,46 @@ from the home score alone. Until the hook lands, Goety's own lich rules apply.
 - **Jade (rule 11):** the soul gem. It takes emerald's place in Goety's recipes. Jade ore is mined only in the
   Hardlands and Outlands mountains (`#goety:has_jade` replaced). It stays Goety's own biome modifier, not an
   `exile-ores` row, because those rows aren't bound to biomes.
-- **Kept recipes that named a cut item** take something else: black iron armour and
-  the shield become `#c:ingots/iron`, the leather helmet becomes `#c:leathers`, the redstone lamp (cut by vanilla)
-  becomes glowstone, and the Alarming Charm becomes an echo shard.
+- **Kept recipes that named a cut item** take something else: black iron armour, the shield and the iron sword
+  become `#c:ingots/iron`, the leather helmet becomes `#c:leathers`, the stone sword cobblestone, the bow string, the
+  redstone lamp (cut by vanilla) glowstone, the piston Create's mechanical piston, and the Alarming Charm an echo
+  shard. Cut regalia become the Goety material they were made of: staffs and the malefic helm a cursed ingot, the
+  necromancer's cape and the Crone's hat occult fabric, the necromancer's crown a soul emerald, the warlock's sash a
+  wartful egg, the scythe a pale steel ingot. Tridents (gear) become nautilus shells. The Twilight Forest variant of
+  the bulwark focus is off (its scepter is cut); the plain recipe stays.
+- **Forge's `forge:nbt` ingredient** (four recipes) can't load on 1.21. The healing, weakness and slow-falling potions
+  become their brewing reagents (glistering melon, fermented spider eye, phantom membrane), because brewed potions are
+  not made here. Pure unholy blood becomes a `neoforge:components` ingredient on its custom data.
+
+## Crafting on the apparatus (#646)
+
+Ars' enchanting apparatus is the one assemble-around-a-core station (magic-roots.md, "Shape"), so Goety's crafting
+rituals (`goety:craft`) are apparatus recipes under `data/goety/recipe/apparatus/`, and the original rituals are off.
+The activation item is the reagent and the ingredients sit on the pedestals (none needs more than eight). Goety's
+soul cost is souls per second over the ritual's duration, and 1 soul = 1 Source (= 1 R), so `sourceCost` is their
+product: 10 for most, 1,500 at most. Each result keeps the act of its ritual's craft type (`CRAFT_ACT`). The
+apparatus doesn't read Goety's research: the 28 moved rituals that asked for a scroll's research (haunting, front,
+floral, bygone and others) are gated by their act and ingredients instead, and the scrolls still gate the altar's
+summon and convert rituals.
+
+130 crafting rituals moved (126 results). The dark altar keeps 60 rituals: the 54 that summon, bind or convert a
+living mob (25 `summon_tamed`, 10 `summon_tamed_no_variant`, 9 `convert_tamed`, 8 `convert_complete_tamed`, the 2
+sabbath summons of the Apostle), the five storm foci, and the lich potion, which sacrifices a mob.
+
+Goety's craft types are where the altar must stand. Most of them can be met with blocks around the altar instead of a
+place, so they move as they are. The ones bound to a place:
+
+| Craft type (kept rituals) | Goety's rule | Call |
+| --- | --- | --- |
+| adept_nether (5), expert_nether (8) | the altar stands in the Nether | Moves. The Nether is in the ingredients already (ghast tears, blaze rods, soul sand, nether wart, magma, the Apostle's unholy blood). The magma bomb focus named none, so it takes a magma cream. |
+| end (9) | the altar stands in the End | Moves. Chorus fruit, dragon's breath, the dragon head or the Ender Keeper's void echo are in each recipe; the end walk focus takes a chorus fruit in place of one shadow essence. |
+| deep (5) | a waterlogged altar below sea level | Moves: each recipe already names the sea (kelp, pufferfish, prismarine, nautilus shells). |
+| storm (5) | an open-sky altar, high up, in a thunderstorm | **Stays at the altar.** The thunderstorm is the ingredient, and no item carries the weather. |
+| sky (9), frost (6), overgrown (10), geoturgy (4) | height, snow, jungle or depth, or else the right blocks around the altar | Move: the place was never required. |
+| forge (30), magic (21), necroturgy (18), animation (5) | blocks around the altar only | Move. |
+
+`PLACE` and `PLACE_ADD` in the generator hold this. A Nether, End or deep ritual that names nothing from its place
+stops the generator, so a Goety update can't slip one through.
 
 ## Places and bosses
 
@@ -88,12 +132,18 @@ check (#569).
 
 ## Hooks and open work
 
-- **#645:** soul energy becomes Resonance (a Resonance Bridge adapter). Until it lands, the Totem of Souls and the Soul
-  Absorber are the stand-in (`hook`). Afterwards the Absorber is cut, because Draw has three sources.
-- **#646:** Goety's crafting rituals move to Ars' apparatus. The dark altar keeps summon, bind and convert rituals,
-  which need a living mob.
-- **#669:** the lich form in Exile Core (above).
-- **#647:** in-game checks at the #632 boot: what each kept focus summons, Goety's configs (raid waves, the lich and
+- **#645 (in):** soul energy is Resonance. Exile Core's `SoulEnergyMixin` answers Goety's `SEHelper` from the body's
+  one bar at `ResonanceUnit.GOETY_SOUL` (1 soul = 1 R), kills no longer give souls (Draw has three sources), and
+  `DarkAltarSoulsMixin` takes a ritual's soul cost from the casting player's pool. So the Totem of Souls and the Soul
+  Absorber are cut; the Cursed Cage stays as a material, no longer needed under the altar.
+- **#646 (done):** Goety's crafting rituals are apparatus recipes (above). The dark altar keeps the summon, bind and
+  convert rituals, the storm foci and the lich potion. Until this pass every summon and convert ritual was off by
+  mistake: their placeholder result (`jei_dummy/none`) is a hidden item, and the generator dropped any recipe whose
+  result was hidden. They are back on.
+- **#669 (in):** the lich form in Exile Core (above).
+- **Config (#647):** `pack/config/goety/` turns off the totem's save, the soul bar, starter items, villager
+  conversions, illager assaults and Goety's raid additions.
+- **#647 (now #632):** in-game checks at the #632 boot: what each kept focus summons, Goety's configs (raid waves, the lich and
   villager conversion off by config too), the Command Post, the 98 MB jar against the memory budget (#443), and its
   "Resonance Crystal" block renamed in #385.
 - **The gear family:** Goety's metals (cursed metal, dark alloy, pale steel) are Tinkers material candidates. Their roles

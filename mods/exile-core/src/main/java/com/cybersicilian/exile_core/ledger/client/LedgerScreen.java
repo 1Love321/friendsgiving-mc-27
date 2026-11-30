@@ -628,9 +628,9 @@ public final class LedgerScreen extends Screen {
         y = pageTop();
         header(g, tr("reckoning"), x, y);
         y += 20;
-        text(g, tr("meals"), x, y, INK);
+        text(g, tr(m.needsOff() ? "meals_lich" : "meals"), x, y, INK);
         right(g, mult(m.meals()), x + PAGE_W - 8, y, INK);
-        hot(x, y - 1, PAGE_W - 6, 10, null, List.of(tr("meals_tip")));
+        hot(x, y - 1, PAGE_W - 6, 10, null, List.of(tr(m.needsOff() ? "meals_lich_tip" : "meals_tip")));
         y += 10;
         text(g, tr("home", String.format(Locale.ROOT, "%.1f", m.homeScore())), x, y, INK);
         right(g, mult(m.home()), x + PAGE_W - 8, y, INK);

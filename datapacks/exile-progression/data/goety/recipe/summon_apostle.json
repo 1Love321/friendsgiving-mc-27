@@ -1,7 +1,28 @@
 {
-  "neoforge:conditions": [
+  "activation_item": {
+    "item": "minecraft:nether_star"
+  },
+  "craftType": "sabbath",
+  "duration": 30,
+  "entity_to_summon": "goety:summon_apostle",
+  "ingredients": [
     {
-      "type": "neoforge:false"
+      "item": "goety:occult_fabric"
+    },
+    {
+      "item": "goety:cursed_ingot"
+    },
+    {
+      "item": "goety:wartful_egg"
+    },
+    {
+      "item": "goety:infernal_tome"
     }
-  ]
+  ],
+  "result": {
+    "id": "goety:jei_dummy/none"
+  },
+  "ritual_type": "goety:summon",
+  "soulCost": 1,
+  "type": "goety:ritual"
 }

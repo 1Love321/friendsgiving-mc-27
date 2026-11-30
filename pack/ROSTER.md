@@ -287,7 +287,7 @@ Added 2026-11-29 from Part 8 of `docs/inspiration/2026-11-29-games-and-mods.md` 
 |---|---|---|---|---|
 | FIrst Aid New | `first-aid-new` | 1.3.6+neoforge1.21.1 | GPL-3.0-only | Per-limb health |
 | ParCool! | `parcool` | 1.21.1-4.0.2.0 | LGPL-3.0-only | Base for the Agility skill |
-| Jump Over Fences | `jump-over-fences` | 1.6.1 | MIT | Both sides (Ian, 2026-11-29). Players hop fences and walls with a plain jump, earned at an Agility level (Ian; Core hook #670, free until it lands). Animals, townsfolk and invaders still can't, so pens and walls hold. ParCool's vault is for sprinting over low cover; this is a standing hop (#647) |
+| Jump Over Fences | `jump-over-fences` | 1.6.1 | MIT | Both sides (Ian, 2026-11-29). Players hop fences and walls with a plain jump, earned at Agility 10 (Ian; Exile Core's `FENCE_HOP` move, #670). Animals, townsfolk and invaders still can't, so pens and walls hold. ParCool's vault is for sprinting over low cover; this is a standing hop (#647) |
 | Better Combat | `better-combat` | 2.4.0+1.21.1-neoforge | LicenseRef-All-Rights-Reserved | Try first with Tinkers tools |
 | GraveStone Mod | `gravestone-mod` | neoforge-1.21.1-1.0.40 | LicenseRef-All-Rights-Reserved | Try first |
 | RightClickHarvest | `rightclickharvest` | 4.7.2+1.21.1 | MIT | Right-click harvest and replant; Farming XP and soil rules; Quark's Simple Harvest off (#101) |

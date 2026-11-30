@@ -1,30 +1,7 @@
 {
-  "activation_item": {
-    "item": "goety:empty_focus"
-  },
-  "craftType": "magic",
-  "duration": 10,
-  "ingredients": [
+  "neoforge:conditions": [
     {
-      "item": "minecraft:ender_chest"
-    },
-    {
-      "item": "minecraft:obsidian"
-    },
-    {
-      "item": "minecraft:obsidian"
-    },
-    {
-      "item": "minecraft:obsidian"
-    },
-    {
-      "tag": "c:ender_pearls"
+      "type": "neoforge:false"
     }
-  ],
-  "result": {
-    "id": "goety:ender_chest_focus"
-  },
-  "ritual_type": "goety:craft",
-  "soulCost": 1,
-  "type": "goety:ritual"
+  ]
 }

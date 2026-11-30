@@ -119,6 +119,7 @@ dependencies {
     compileOnly 'maven.modrinth:rLLJ1OZM:H2YXCYUY'
     // Serene Seasons 10.1.0.9 (project e0bNACJD, version pHEgQQUE; ARR): the season, for wildfire's drying (compat/sereneseasons).
     compileOnly 'maven.modrinth:e0bNACJD:pHEgQQUE'
+    compileOnly 'maven.modrinth:4ZVIxU8x:9DZs33ZX'   // Goety 3.2.3 (MIT): its lich (#669) and soul energy as Resonance (#645), behind ModList/CompatMixinPlugin (compat/goety)
     // In the dev run only with -PwithWeather2 (runs Weather2GameTest), so storms never touch the other GameTests.
     if (project.hasProperty('withWeather2')) {
         localRuntime 'maven.modrinth:dv5SFk5T:yjf2exnB'

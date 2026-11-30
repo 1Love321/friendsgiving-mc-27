@@ -75,7 +75,8 @@ public record LedgerView(Self character, List<SkillPage> skills, List<FeatLine> 
     public record MealLine(String food, double calories, String tier) {}
 
     public record Meals(double calories, int max, double[] nutrients, double density, double balance, double variety,
-                        double meals, double home, double homeScore, double total, List<MealLine> recent) {}
+                        double meals, double home, double homeScore, double total, List<MealLine> recent,
+                        boolean needsOff) {}
 
     /** One room of the home, as the Home spread draws it. plan: floor columns packed x << 16 | z from the house corner. */
     public record HomeRoom(String type, String source, double score, int tier, List<String> problems, boolean bed,
@@ -221,6 +222,7 @@ public record LedgerView(Self character, List<SkillPage> skills, List<FeatLine> 
         m.putDouble("balance", stomach.balance());
         m.putDouble("variety", stomach.variety());
         m.putDouble("meals", data.mealsMultiplier());
+        m.putBoolean("needs_off", data.needsOff());
         m.putDouble("home", data.homeMultiplier());
         m.putDouble("home_score", data.homeScore());
         m.putDouble("total", data.multiplier());
@@ -436,7 +438,7 @@ public record LedgerView(Self character, List<SkillPage> skills, List<FeatLine> 
         Meals meals = new Meals(m.getDouble("cal"), m.getInt("max"),
                 new double[] {m.getDouble("c"), m.getDouble("p"), m.getDouble("f"), m.getDouble("v")},
                 m.getDouble("density"), m.getDouble("balance"), m.getDouble("variety"), m.getDouble("meals"),
-                m.getDouble("home"), m.getDouble("home_score"), m.getDouble("total"), recent);
+                m.getDouble("home"), m.getDouble("home_score"), m.getDouble("total"), recent, m.getBoolean("needs_off"));
         List<String> notes = new ArrayList<>();
         ListTag nl = t.getList("notes", Tag.TAG_STRING);
         for (int i = 0; i < nl.size(); i++) notes.add(nl.getString(i));

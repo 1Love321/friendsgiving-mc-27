@@ -1,39 +1,7 @@
 {
-  "activation_item": {
-    "tag": "c:storage_blocks/amethyst"
-  },
-  "craftType": "forge",
-  "duration": 30,
-  "ingredients": [
+  "neoforge:conditions": [
     {
-      "item": "goety:sculk_devourer"
-    },
-    {
-      "item": "goety:shadow_essence"
-    },
-    {
-      "tag": "c:obsidians"
-    },
-    {
-      "item": "goety:shadow_essence"
-    },
-    {
-      "tag": "minecraft:soul_fire_base_blocks"
-    },
-    {
-      "item": "goety:shadow_essence"
-    },
-    {
-      "item": "goety:hunger_core"
-    },
-    {
-      "item": "goety:shadow_essence"
+      "type": "neoforge:false"
     }
-  ],
-  "result": {
-    "id": "goety:black_crystal"
-  },
-  "ritual_type": "goety:craft",
-  "soulCost": 5,
-  "type": "goety:ritual"
+  ]
 }

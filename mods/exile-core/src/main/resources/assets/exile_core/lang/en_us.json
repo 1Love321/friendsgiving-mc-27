@@ -734,6 +734,8 @@
   "exile_core.ledger.reckoning": "The reckoning",
   "exile_core.ledger.meals": "Meals",
   "exile_core.ledger.meals_tip": "(0.5 + density) × balance × variety, from what you ate in the last two days",
+  "exile_core.ledger.meals_lich": "Lich: no bodily needs",
+  "exile_core.ledger.meals_lich_tip": "A lich neither eats nor drinks: the meals half stays at ×1 and the home alone sets your XP",
   "exile_core.ledger.home": "Home (score %s)",
   "exile_core.ledger.home_tip": "Your home is the house around the bed you sleep in. Its best room of each kind counts, so a varied, well-furnished, well-lit house rises furthest.",
   "exile_core.ledger.all_xp": "All skill XP",
@@ -2196,5 +2198,17 @@
   "exile_core.guide.bug_bible.58.title": "Young in Cages (5)",
   "exile_core.guide.bug_bible.58": "Springling: paleontology dig site\nTurkey: forest\nTurkey poult: forests, taiga and plains\nTusklin: snowy\nWraptor: warped forest, wraptor coop\nZebra: savanna",
   "exile_core.guide.bug_bible.59.title": "Keeping a Collection",
-  "exile_core.guide.bug_bible.59": "Jars and bottles count toward a home's decor. A room of them is a small museum. When a new mod brings new critters, this book gains their pages."
+  "exile_core.guide.bug_bible.59": "Jars and bottles count toward a home's decor. A room of them is a small museum. When a new mod brings new critters, this book gains their pages.",
+  "block.exile_core.factory_controller": "Factory Controller",
+  "block.exile_core.factory_port": "Factory Port",
+  "block.exile_core.factory_wall": "Factory Wall",
+  "exile_core.factory.port_role": "Port: %s",
+  "exile_core.factory.role.item_in": "items in",
+  "exile_core.factory.role.item_out": "items out",
+  "exile_core.factory.role.fluid_in": "fluids in",
+  "exile_core.factory.role.fluid_out": "fluids out",
+  "exile_core.factory.role.power": "power",
+  "block.exile_core.prep_table": "Prep Table",
+  "block.exile_core.prep_table.tip": "The kitchen's work surface. Lay ingredients on the top and use a side to make the dish; it trains Cooking. Work an ingredient on a cell with a rolling pin or a mortar and pestle.",
+  "emi.category.exile_core.station.exile_core.prep_table": "Prep Table"
 }
