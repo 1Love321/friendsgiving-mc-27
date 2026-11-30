@@ -1,0 +1,55 @@
+package com.cybersicilian.exile_core.leads;
+
+import com.cybersicilian.exile_core.ExileCore;
+import com.cybersicilian.exile_core.net.ToClient;
+import io.netty.buffer.ByteBuf;
+import java.util.List;
+import java.util.concurrent.CopyOnWriteArrayList;
+import java.util.function.BiConsumer;
+import java.util.function.IntConsumer;
+import net.minecraft.network.codec.ByteBufCodecs;
+import net.minecraft.network.codec.StreamCodec;
+import net.minecraft.network.protocol.common.custom.CustomPacketPayload;
+import net.minecraft.resources.ResourceLocation;
+import net.minecraft.server.level.ServerPlayer;
+import net.neoforged.bus.api.IEventBus;
+import net.neoforged.neoforge.network.event.RegisterPayloadHandlersEvent;
+
+/**
+ * The act title card (#775; SevTech wave, take 1.3): when a player's chapter of leads closes, the next act opens with
+ * a letterboxed card on their screen ("Act 1 · The Tolling Ring"), drawn like the kill cam's letterbox, with no chat
+ * text. The act's name is the lang key {@code exile_core.act.<n>}. Other mods can {@link #listen} for a Chronicle line.
+ */
+public final class ActCard {
+    /** The act a player has just reached. */
+    public record Card(int act) implements CustomPacketPayload {
+        public static final Type<Card> TYPE = new Type<>(ResourceLocation.fromNamespaceAndPath(ExileCore.MODID, "act_card"));
+        public static final StreamCodec<ByteBuf, Card> CODEC = ByteBufCodecs.VAR_INT.map(Card::new, Card::act);
+
+        @Override
+        public Type<? extends CustomPacketPayload> type() { return TYPE; }
+    }
+
+    private static final List<BiConsumer<ServerPlayer, Integer>> LISTENERS = new CopyOnWriteArrayList<>();
+    private static IntConsumer onClient = act -> {};
+
+    private ActCard() {}
+
+    static void init(IEventBus modBus) {
+        modBus.addListener((RegisterPayloadHandlersEvent e) -> e.registrar("1").optional()
+                .playToClient(Card.TYPE, Card.CODEC, (msg, ctx) -> ctx.enqueueWork(() -> onClient.accept(msg.act()))));
+    }
+
+    /** Shows the card for {@code act} to the player and tells the listeners; acts past 10 have no card. */
+    public static void reached(ServerPlayer player, int act) {
+        if (act < 1 || act > 10) return;
+        ToClient.send(player, new Card(act));
+        for (BiConsumer<ServerPlayer, Integer> l : LISTENERS) l.accept(player, act);
+    }
+
+    /** Called on the server thread with each act a player reaches. */
+    public static void listen(BiConsumer<ServerPlayer, Integer> listener) { LISTENERS.add(listener); }
+
+    /** The client's handler for cards sent to it. */
+    public static void onClient(IntConsumer handler) { onClient = handler; }
+}
