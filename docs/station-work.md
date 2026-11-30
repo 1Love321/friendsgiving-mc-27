@@ -34,33 +34,24 @@ Each piece plugs into a system that already exists, with each mod keeping its ow
 
 ### 1. Workable stations (Exile Core)
 
-Every hand-worked station implements one contract. The player's clicks are rewritten to call it, so a worker and a
-player run the same code and can't drift apart.
+Every hand-worked station implements one contract (built in #687). The station's own click handlers call it with
+`Worker.of(player)`, so a worker and a player run the same code and can't drift apart.
 
-```java
-public interface Workable {
-    /** What the station wants next: an input, a stroke of work, a wait, or its output taken. */
-    Step next(ServerLevel level, BlockPos pos);
-    /** Offers an input (a piece, fuel, a charge, a part); returns what it didn't take. */
-    ItemStack offer(ServerLevel level, BlockPos pos, ItemStack stack, Worker who);
-    /** One stroke of hand work (crank, pump, fletch, light, craft). */
-    StrokeResult stroke(ServerLevel level, BlockPos pos, Worker who);
-    /** Takes finished output; empty when there is none. */
-    ItemStack take(ServerLevel level, BlockPos pos, Worker who);
-    /** The skill this station's work trains and is paced by. */
-    Skill skill();
-}
+| Piece | Where | What it is |
+| --- | --- | --- |
+| `Workable` | `exile_core` `work/Workable.java` | `next`, `offer`, `stroke`, `take`, plus `skill()` (empty when the station trains nothing, as kilns don't) and `strokeTicks()` |
+| `Workable.Station` | same file | The same verbs on a block entity. A block entity that implements it is found with no registration |
+| `Workables` | `work/Workables.java` | `at(level, pos)`: the block entity's station, else a `Workable` registered by block or block tag (for stations without a block entity, such as the worktops) |
+| `Step` | `work/Step.java` | What the station wants next: `Load` (a predicate, ghosts for `Cue.want`, and an `orElse`), `Stroke` (a tool predicate; empty means bare hands), `Wait`, `Take` (the stack that comes out), `Blocked` (the spots to point at) |
+| `Worker` | `work/Worker.java` | Whoever works it: `Worker.of(ServerPlayer)` or `Worker.mob(body, levels, receive)`. It answers whether things are spent, where handed items go, who sees the cues, and `use(tool)` (wear by one, or spend) |
+| `StationWork.step` | `work/StationWork.java` | One step from a supply inventory into an output inventory: it fetches what `Load` wants, strokes with a tool from the supply, and takes output only when the whole stack fits. It returns an `Outcome` (`LOADED`, `STRUCK`, `TOOK`, `WAITING`, `SHORT`, `FULL`, `BLOCKED`, `NOT_A_STATION`) and the step, so the caller shows the cue and keeps the pace |
+| Pace | `libs/exile-rules` `rules/work/StationPace.java` | `strokeTicks(base, level)`, `levelFactor` (shared with Commons' `Profession`), `level(stationSkill, tradeSkill, tradeLevel)` |
+| Kilns | `pottery/PitKilnBlockEntity`, `KilnHatchBlockEntity` | Both are `Workable.Station`s. `addPiece`, `addFuel`, `light`, `ignite` and `handUse` take a `Worker`; the `ServerPlayer` overloads wrap one |
+| Tests | `pottery/KilnWorkGameTest.java`, `StationPaceTest` | A non-player worker fires a built kiln (32 sand to glass) and a pit kiln (four bowls) from a supply into an output |
 
-sealed interface Step { record Load(Ingredient wants) ...; record Stroke() ...; record Wait(int ticks) ...;
-                        record Take() ...; record Idle() ... }
-```
-
-`Worker` wraps a `LivingEntity` with its skill level and what it holds, so a `ServerPlayer` and a townsperson both fit.
-Implementations are registered by block or block tag (`Workables.register`), so another mod's station joins with a
-compat class and no core branch. The brass automatons of Engineering's Clockmaker perk ("each does one taught task",
-`automata.md`) should reuse this contract later.
-
-The pure rules go in `libs/exile-rules/.../rules/work/` with unit tests: stroke pace by level and wage arithmetic.
+`Worker` wraps a `LivingEntity` with its skill levels, so a `ServerPlayer` and a townsperson both fit. Another mod's
+station joins with a compat class and no core branch. The brass automatons of Engineering's Clockmaker perk ("each
+does one taught task", `automata.md`) should reuse `StationWork` later.
 
 **Stations in the first pass:**
 
