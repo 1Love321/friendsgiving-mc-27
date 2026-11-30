@@ -216,6 +216,7 @@ public final class Settlement {
             p.needs.safety = smooth(p.needs.safety, safetyWithGuards());
             p.needs.community = smooth(p.needs.community, community);
             p.needs.modifier = MoodModifiers.total(this, p);
+            p.needs.weights = Needs.weightsOf.apply(p.specialist);
         }
     }
 

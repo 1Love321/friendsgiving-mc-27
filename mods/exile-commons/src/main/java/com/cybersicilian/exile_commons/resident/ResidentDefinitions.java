@@ -1,6 +1,7 @@
 package com.cybersicilian.exile_commons.resident;
 
 import com.cybersicilian.exile_commons.ExileCommons;
+import com.cybersicilian.exile_commons.town.Needs;
 import com.google.gson.Gson;
 import com.google.gson.GsonBuilder;
 import com.google.gson.JsonElement;
@@ -30,6 +31,10 @@ public final class ResidentDefinitions extends SimpleJsonResourceReloadListener 
                 .resultOrPartial(error -> ExileCommons.LOG.error("Resident {} is invalid: {}", id, error))
                 .ifPresent(def -> loaded.put(id, def)));
         definitions = Map.copyOf(loaded);
+        Needs.weightsOf = id -> {
+            ResidentDefinition def = id == null ? null : definitions.get(ResourceLocation.tryParse(id));
+            return def == null ? Needs.Weights.EVEN : def.needs();
+        };
         ExileCommons.LOG.info("Loaded {} specialists", loaded.size());
     }
 

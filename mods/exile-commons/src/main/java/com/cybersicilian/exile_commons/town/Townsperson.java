@@ -31,6 +31,7 @@ public final class Townsperson {
     public Townsperson(UUID id, String specialist) {
         this.id = Objects.requireNonNull(id);
         this.specialist = specialist;
+        this.needs.weights = Needs.weightsOf.apply(specialist);
     }
 
     public boolean isSpecialist() {

@@ -1,5 +1,6 @@
 package com.cybersicilian.exile_commons.resident;
 
+import com.cybersicilian.exile_commons.town.Needs;
 import com.mojang.serialization.Codec;
 import com.mojang.serialization.codecs.RecordCodecBuilder;
 import java.util.List;
@@ -10,7 +11,17 @@ import net.minecraft.resources.ResourceLocation;
 public record ResidentDefinition(String name, int order, Optional<ResourceLocation> skin, boolean slim, Optional<String> profession,
                                  String room, Optional<ResourceLocation> workBlock, Arrival arrival,
                                  List<Service> service, List<String> goods, Dialogue dialogue,
-                                 Optional<Bound> bound) {
+                                 Optional<Bound> bound, Needs.Weights needs) {
+    private static final Codec<Double> WEIGHT = Codec.doubleRange(0, 10);
+    /** {@code "needs": {"safety": 2}}: each need's weight on mood, default 1 (Needs.Weights). */
+    public static final Codec<Needs.Weights> NEEDS = RecordCodecBuilder.create(i -> i.group(
+            WEIGHT.optionalFieldOf("food", 1.0).forGetter(Needs.Weights::food),
+            WEIGHT.optionalFieldOf("home", 1.0).forGetter(Needs.Weights::home),
+            WEIGHT.optionalFieldOf("work", 1.0).forGetter(Needs.Weights::work),
+            WEIGHT.optionalFieldOf("safety", 1.0).forGetter(Needs.Weights::safety),
+            WEIGHT.optionalFieldOf("community", 1.0).forGetter(Needs.Weights::community)
+    ).apply(i, Needs.Weights::new));
+
     public static final Codec<ResidentDefinition> CODEC = RecordCodecBuilder.create(i -> i.group(
             Codec.STRING.fieldOf("name").forGetter(ResidentDefinition::name),
             Codec.INT.optionalFieldOf("order", 100).forGetter(ResidentDefinition::order),
@@ -23,7 +34,8 @@ public record ResidentDefinition(String name, int order, Optional<ResourceLocati
             Service.CODEC.listOf().optionalFieldOf("service", List.of()).forGetter(ResidentDefinition::service),
             Codec.STRING.listOf().optionalFieldOf("goods", List.of()).forGetter(ResidentDefinition::goods),
             Dialogue.CODEC.optionalFieldOf("dialogue", new Dialogue(List.of(), List.of(), List.of())).forGetter(ResidentDefinition::dialogue),
-            Bound.CODEC.optionalFieldOf("bound").forGetter(ResidentDefinition::bound)
+            Bound.CODEC.optionalFieldOf("bound").forGetter(ResidentDefinition::bound),
+            NEEDS.optionalFieldOf("needs", Needs.Weights.EVEN).forGetter(ResidentDefinition::needs)
     ).apply(i, ResidentDefinition::new));
 
     public record Arrival(String type, List<ResourceLocation> items, Optional<String> flag) {
