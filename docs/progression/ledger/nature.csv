@@ -253,6 +253,7 @@ exile_wilderness,biome:exile_wilderness:chalk_downs,Chalk Downs,biome,0,Wake rin
 exile_wilderness,biome:exile_wilderness:hazel_coppice,Hazel Coppice,biome,0,Wake ring (guaranteed); TerraBlender dark forest slot,,,,keep,none,,"Coppice stools under a few tall oaks, cornflowers (docs/biomes.md, #334)"
 exile_wilderness,exile_wilderness:rush,Rush,block,0,"Sedgemere, thick by water",,,,keep,none,,"Cut for rush: two twist into cordage on the stump, four lay as Quark thatch"
 exile_wilderness,exile_wilderness:flinty_chalk,Flinty Chalk,block,0,Chalk Downs (worldgen),,,,keep,none,,Breaks into 1-2 flint (fortune adds); silk touch keeps the block. The Act 0 knapper's flint
+exile_wilderness,exile_wilderness:cassiterite_ore,Tin Stone,block,1,"exile-ores: stone, -16 to 80 (#7)",,,,keep,none,,"Cassiterite (SnO2). Breaks into cassiterite dust (chemlib:tin_oxide_dust; fortune adds), smelted to tin. The one tin source"
 exile_wilderness,exile_wilderness:chalk,Chalk,block,0,Chalk Downs (worldgen),,,,keep,none,,Soft white stone; the family's base
 exile_wilderness,exile_wilderness:chalk_*,"Chalk family (stairs, slab, wall, bricks)",block,0,Chalk,exile:masonry_table,construction,1,hook,core-hook,,Logical completion: each form has stairs; slab and wall
 exile_wilderness,exile_wilderness:polished_chalk*,Polished chalk family,block,0,Chalk,exile:masonry_table,construction,1,hook,core-hook,,

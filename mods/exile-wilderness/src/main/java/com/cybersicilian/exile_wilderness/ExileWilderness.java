@@ -2,6 +2,7 @@ package com.cybersicilian.exile_wilderness;
 
 import com.cybersicilian.exile_wilderness.block.WakeBlocks;
 import com.cybersicilian.exile_wilderness.block.WildBlocks;
+import com.cybersicilian.exile_wilderness.block.WildOres;
 import com.cybersicilian.exile_wilderness.world.WildFeatures;
 import com.cybersicilian.exile_wilderness.world.landmark.Charting;
 import com.cybersicilian.exile_wilderness.world.landmark.LandmarkCommands;
@@ -39,6 +40,7 @@ public final class ExileWilderness {
 
     public ExileWilderness(IEventBus modBus, ModContainer container) {
         WakeBlocks.bootstrap();
+        WildOres.bootstrap();
         WildBlocks.BLOCKS.register(modBus);
         WildBlocks.ITEMS.register(modBus);
         WildFeatures.FEATURES.register(modBus);

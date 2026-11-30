@@ -977,9 +977,9 @@ createoreexcavation,mechanic:createoreexcavation_veins,Endless veins,mechanic,8,
 almostunified,mechanic:almost_unified,Almost Unified: one item per element and alloy,config,0,pack/config/almostunified,,,,config,config,,priorities and overrides in families/materials.md (canonical table); recipe viewer hiding and loot unification on
 tfmg,tfmg:cinderblock,Cinderblock (item),item,-,folded,,,,cut,datapack,tfmg:cinder_block,wave 3 fold: concrete goes straight into the cinder block recipe
 tfmg,tfmg:cinderflourblock,Cinderflourblock (item),item,-,folded,,,,cut,datapack,tfmg:cinderflour_block,wave 3 fold: cinder flour goes straight into the cinderflour block recipe
-chemlib,recipe:chemlib:milling/cassiterite_from_sand,Cassiterite from sand (interim tin),recipe,1,create:millstone,create:millstone,smithing,5,recipe,datapack,,"R9: no tin ore exists; 12% tin oxide per sand, smelted to tin. Remove when world generation places a tin ore (#7)"
+chemlib,recipe:chemlib:milling/cassiterite_from_sand,Cassiterite from sand (interim tin),recipe,-,"cut: tin stone is placed now (#7)",,,,cut,datapack,exile_wilderness:cassiterite_ore,"R9 interim removed: the recipe file is deleted"
 chemlib,recipe:chemlib:smelting/tin_ingot_from_cassiterite,Tin from cassiterite,recipe,1,smelted in a blast furnace,exile_core:blast_furnace,smithing,5,recipe,datapack,,
-chemlib,mechanic:tin_ore,Tin ore (planned),hook,1,world generation (#7),,,,hook,core-hook,,"the real tin source; when it lands, drop the sand milling recipe"
+chemlib,mechanic:tin_ore,Tin ore,mechanic,1,"exile-ores row tin: tin stone in stone, -16 to 80",,,,worldgen,datapack,,"the real tin source (#7); the sand milling interim is cut"
 chemlib,recipe:chemlib:mixing/salt_from_water,Salt by evaporation,recipe,1,create:mixer (heated),create:mechanical_mixer,alchemy,5,recipe,datapack,,the one salt (c:dusts/salt) before Garnished's Act 3 chain
 chemlib,recipe:chemlib:mixing/lye_from_ash,Lye from wood ash,recipe,1,create:mixer,create:mechanical_mixer,alchemy,5,recipe,datapack,,leach ash with water: the one lye recipe
 chemlib,recipe:chemlib:crushing/ilmenite,Crushed ilmenite,recipe,8,create:crushing_wheel,create:crushing_wheel,smithing,55,recipe,datapack,,

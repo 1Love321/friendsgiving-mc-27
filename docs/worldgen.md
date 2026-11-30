@@ -96,13 +96,14 @@ or if a vanilla ore feature is still active. Numbers are first drafts, to tune o
 | Iron | 1 | -24 to 72, peak 24 | 9 | 10 | Create's brass tier, the smeltery's first casts |
 | Zinc (Create) | 1 | -16 to 64, peak 24 | 9 | 6 | Brass. Placed only when Create is loaded |
 | Redstone | 1 | -64 to 16, peak -32 | 8 | 5 | The wiring carrier (#22) |
+| Tin (tin stone, cassiterite) | 1 | -16 to 80, stone only | 9 | 7 | Bronze. Exile Wilderness's block (#7); breaks into cassiterite dust, smelted to tin |
 | Gold | 2 | -64 to 32, peak -16 | 9 | 4 | Shardglass parts and Resonance contacts |
 | Lapis | 3 | -64 to 32, peak -16 | 7 | 2 | Pigment and first multiblock lenses |
 | Diamond | 6 | -64 to -40, deepslate only | 8 | 3 | The Deep Dark rung: echo resonators and enchanting tiers |
 | Emerald | none | not placed | | | Emeralds leave the pack with emerald trading |
 
-Not yet placed, each waiting on a decision elsewhere: tin and lead (which mod supplies them once AlmostUnified picks
-one item per metal, #4), echo-bearing ores (Act 6, an Exile Core item), Verdigris ore and Shardglass (Frontier's
+Not yet placed, each waiting on a decision elsewhere: lead (galena, Act 2, which mod supplies it once AlmostUnified
+picks one item per metal, #4), rubber trees (a jungle tree tapped for latex, #7), echo-bearing ores (Act 6, an Exile Core item), Verdigris ore and Shardglass (Frontier's
 biomes, rows owed to this pack), cobalt and the Nether alloys (the Nether rework, #41), End and space ores (Act 8 to
 9). Vanilla's giant copper and iron veins come from the terrain noise rather than features; they stay, since they
 are Act 0 and 1 metals in big veins, which is what the table wants anyway.

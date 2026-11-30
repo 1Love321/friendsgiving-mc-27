@@ -67,6 +67,18 @@
       "requires_mod": null
     },
     {
+      "name": "tin",
+      "act": 1,
+      "blocks": [
+        "exile_wilderness:cassiterite_ore"
+      ],
+      "min_y": -16,
+      "max_y": 80,
+      "size": 9,
+      "count": 7,
+      "requires_mod": "exile_wilderness"
+    },
+    {
       "name": "gold",
       "act": 2,
       "blocks": [

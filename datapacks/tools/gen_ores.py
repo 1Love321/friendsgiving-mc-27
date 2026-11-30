@@ -14,6 +14,8 @@ ORES = [
  ("iron",     1, "minecraft:iron_ore",     "minecraft:deepslate_iron_ore",   -24,  72,  9, 10, 0.0, None),
  ("zinc",     1, "create:zinc_ore",        "create:deepslate_zinc_ore",      -16,  64,  9,  6, 0.0, "create"),
  ("redstone", 1, "minecraft:redstone_ore", "minecraft:deepslate_redstone_ore",-64, 16,  8,  5, 0.0, None),
+ # Tin stone (cassiterite, SnO2), Exile Wilderness's block (#7): the Act 1 tin, in stone above the deepslate.
+ ("tin",      1, "exile_wilderness:cassiterite_ore", None,                -16,  80,  9,  7, 0.0, "exile_wilderness"),
  ("gold",     2, "minecraft:gold_ore",     "minecraft:deepslate_gold_ore",   -64,  32,  9,  4, 0.3, None),
  ("lapis",    3, "minecraft:lapis_ore",    "minecraft:deepslate_lapis_ore",  -64,  32,  7,  2, 0.0, None),
  ("diamond",  6, None,                     "minecraft:deepslate_diamond_ore",-64, -40,  8,  3, 0.5, None),
