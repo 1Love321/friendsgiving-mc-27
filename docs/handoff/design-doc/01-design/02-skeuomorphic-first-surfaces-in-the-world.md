@@ -44,9 +44,9 @@ Game settings, the pause screen and server lists are outside the world and stay 
 
 ## Progression map
 
-The pack is played in twelve acts. Each act ends with a boss, and each boss drops a core that the next act's tech needs. Act 8, the Ender Dragon, starts Hardmode (the Second Starfall). Act 10 is the four Reaches, pillar-style dimensions as large as the Nether or the End, played in any order. Each Reach ends in a boss that drops a key. The Stellar Cannon fires the four keys to open the Dark Realm, where the Hollow Star is fought.
+The pack is played in eleven acts, 0 to 10. Each act ends with a boss, and each boss drops a core that the next act's tech needs. Act 8, the Ender Dragon, starts Hardmode (the Second Starfall). Act 10, the final act, is the four Reaches, pillar-style dimensions as large as the Nether or the End, played in any order. Each Reach ends in a boss that drops a key. The Stellar Cannon fires the four keys to open the Dark Realm, still Act 10, where the Hollow Star is fought.
 
-&#91;embedded content: progression map · 12 acts, 4 Reaches, 1 finale\]
+&#91;embedded content: progression map · 11 acts, 4 Reaches, 1 finale\]
 
 What each act gives you. Level bands are Exile Core monster levels (and the item level of their drops). Coins are the highest coin that act's trade deals in.
 
@@ -62,8 +62,7 @@ What each act gives you. Level bands are Exile Core monster levels (and the item
 | 7 The Wither | The Nether fortress altar | AE2, Oritech power, the first infinite sources | Nether fortresses, wide open | Nether Star alloys | 55–65 | Gold |
 | 8 The Ender Dragon | The End | Hardmode recipes, CelesTech rockets | The outer End | End and asteroid ores | 65–75 | Platinum |
 | 9 Second wave | Woken by the Second Starfall | The CelesTech space tier, the Stellar Cannon's frame | Orbit and the Moon | Space metals | 75–85 | Platinum |
-| 10 The four Reaches | Each Reach's own tech gate (below) | Each key's tech: motion, heat, current, light | The Gearward, the Kiln, the Stormwire, the Prism | One exotic per Reach | 85–95 | Platinum |
-| 11 The Dark Realm | The four keys, fired from the Stellar Cannon | None: this is the end | The Dark Realm | None | 95–100 | Platinum |
+| 10 The final act: the four Reaches, then the Dark Realm | Each Reach's own tech gate (below); then the four keys, fired from the Stellar Cannon | Each key's tech: motion, heat, current, light; past the Dark Realm none, this is the end | The Gearward, the Kiln, the Stormwire, the Prism; then the Dark Realm | Tensium, Pyrrhium, Fulgurium, Prismium (one per Reach), then Nullium | 85–100 | Platinum |
 
 **The four Reaches.** Each is gated by the tech it's named for, so you need your whole factory to reach all four: the Gearward needs a Create kinetic gate, the Kiln a Tinkers foundry gate, the Stormwire an FE gate (AE2 or Mekanism power), and the Prism a CelesTech optics gate. The Terraria-track thread designs the Reaches themselves; their ores get rows in the ore data pack.
 
