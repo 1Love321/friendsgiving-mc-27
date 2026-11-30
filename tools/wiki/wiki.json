@@ -743,20 +743,20 @@
     },
     {
       "slug": "guide-skills",
-      "title": "Skills and perks",
-      "blurb": "21 skills, the character level, perks and feats.",
+      "title": "How you grow",
+      "blurb": "Practice, the skills it shows you, and the hand each level deals.",
       "from": [
         [
           "skills-and-perks.md",
-          "Three axes, no overlap"
+          "Practice"
         ],
         [
           "skills-and-perks.md",
-          "How XP is earned"
+          "A skill shows itself"
         ],
         [
           "skills-and-perks.md",
-          "Character level, perks and feats"
+          "Your character level and the draft"
         ]
       ]
     },
