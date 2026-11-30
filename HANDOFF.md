@@ -141,6 +141,7 @@ the pack ships as one `.mrpack`: `pack/tools/export.sh` (builds the Exile mods a
 
 ## Open work
 
+- [#686](https://github.com/cybersicilian/friendsgiving-mc-27/issues/686) Brews in the world: look at the brew shelf, set-down bottles and the per-brew liquid colours in a client (boot test deferred to #632). Design calls in DESIGN-CALLS, "alchemy: brews in the world".
 - Gemcutting and jewelry, Tinkers style with no menus (docs/gemcutting-and-jewelry.md): [#683](https://github.com/cybersicilian/friendsgiving-mc-27/issues/683) the lapidary wheel and rough stones … ([detail](docs/handoff/pack-state/07-moved-from-handoffmd-open-work-2026-11-29-third-pass.md))
 - [#673](https://github.com/cybersicilian/friendsgiving-mc-27/issues/673) The world's pace: run the `field_water` GameTests, then check the slower crops, trees, seasons, calories and spoilage in play ([docs/pacing.md](docs/pacing.md); deferred to #632).
 - Superb Warfare for base defence (docs/warfare.md): [#609](https://github.com/cybersicilian/friendsgiving-mc-27/issues/609) perks as vise modifiers; [#610](https://github.com/cybersicilian/friendsgiving-mc-27/issues/610) pack-run check and tower balance (boot test deferred to #632). ([detail](docs/handoff/pack-state/07-moved-from-handoffmd-open-work-2026-11-29-third-pass.md))

@@ -904,3 +904,31 @@ Wired through `tools/progression/generators/fauna/fauna_wave3.py` on 2026-11-29 
 4. **Mounts stay.** The Pegasus can be ridden and the Drake and Basilisk can be tamed, as shipped. Check the Pegasus's
    flight against the travel acts (Aeronautics and the Gale Orrery's wings) in the boot after the wave (#632).
 
+## alchemy: brews in the world, the brew shelf and set-down bottles (#686)
+
+Ian asked for placeable potions and a potion shelf that shows what it holds, with potions stackable on the shelf. The
+pack's potions are Exile Core's brews (flasks, draughts and coatings, `BrewItem`), not vanilla potions.
+
+1. **Built in Exile Core, on the armory racks.** No pack mod places our brews: Supplementaries' item shelf is cut
+   (Handcrafted's shelves are the display shelf), Amendments places no bottles, Macaw's Holidays' potions are fixed
+   decor, and Ars Nouveau's potion jar holds vanilla potion liquid. The shelf and the set-down group are two more kinds
+   of `GearRackBlock` (`BREWS`, `SET_DOWN`), so they share the racks' storage box, client sync, renderer and the
+   items-only and nearby-storage rules.
+2. **Keep the brew shelf; its verb is keeping brews in sight, stacked.** Handcrafted's shelves stay the shelf for
+   showing any one item. The brew shelf holds only `#exile_core:racks/brews`, and nearby storage and the recipe rack
+   read it, as they read the weapon rack.
+3. **"Stackable" means bottles of one brew share a place.** A place holds up to 8 (a sensible default), capped by the
+   brew's own stack size: draughts and coatings stack to 16 already, and flasks stay one to a place because each carries
+   its own charges. The shelf draws one, two or three bottles per place. One use puts in as many as fit, an empty hand
+   takes one back, and sneaking opens the row (fewer clicks).
+4. **Setting down: sneak-use a brew on the top of a block,** up to four to a block, one to a corner. The group has no
+   item or recipe; the bottles are its drops. It can be walked through and is knocked over when the block below goes.
+   The tag is the extension point: vanilla potions stay out because there is no brewing stand.
+5. **A brew's liquid is coloured by its brew, not its kind.** `BrewItem.tint` now picks one of 12 muted mid shades of
+   palette ramps by the first effect. Sludge stays sludge green, and a brew with no effect is glass-coloured water. It
+   was red for flasks, blue for draughts and amber for coatings, and that blue and amber sat inside the Resonance and
+   ember colours the Cohesion rules keep for glow. The vessel's shape now shows the kind, both on the icon and on the
+   shelf.
+6. **No Chipped or per-wood variants.** Every rack is a single block in oak planks and stripped oak, and crates are the
+   per-wood storage. If per-wood racks are wanted, they come for all the racks at once.
+7. **Act 0**, from planks and sticks at the stump, as the weapon rack is: the clay cauldron makes draughts at Act 0.
