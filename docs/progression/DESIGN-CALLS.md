@@ -693,3 +693,15 @@ playtest is the confirmation.
 7. **Pastimes.** Immersive Melodies' other nine instruments are pastimes with no Bard effect; the trumpet and lute are
    the Bard's instruments for now (#576). Exposure's interplanar projector sits at Act 4.
 
+## SevTech wave (#473)
+
+Defaults applied, Ian to confirm; the row-by-row table is in `docs/inspiration/2026-11-29-sevtech.md` § Verdicts.
+
+1. **Take:** the know-how fog, changed so EMI always shows your act and the next (visibility only, never a verb gate);
+   the act title card on the kill cam's letterbox (#441); surface ore samples from the ore table; spawners that run dry
+   (rule 5).
+2. **Fold or drop:** unfamiliar things fold into research by study and teardown (#22); the group sharing an act folds
+   into #262.
+3. **Mods:** Create Horse Power and AstikorCarts Redux are in (#338, #335). Ceramics is on trial for its clay bucket
+   and fired blocks, its armour cut. Cooking for Blockheads is out (rules 1 and 4).
+
