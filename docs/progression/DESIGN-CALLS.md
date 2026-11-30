@@ -649,3 +649,23 @@ is in `docs/invasions-and-command.md` § "Settled by default".
    lead closes. Why: a player who learned by doing it another way would be blocked, and running ahead already ticks
    the steps, so the gate would rarely bite. The flags stay data for town folk dialogue and Notes. Default applied;
    Ian to confirm.
+
+## Abiotic Factor ideas (#59)
+
+Ian's verdicts of 2026-11-28, each tracked to where it landed or the issue that owns it:
+
+- [x] **Starting backgrounds** with good and bad traits: landed as Exile Core data (`data/exile_core/exile/backgrounds/`)
+  and talent nodes (#57).
+- [ ] **Bench attachments** that unlock recipe families on a station: #20 (crafting overhaul).
+- [ ] **Hazards**: radiation from fission, heat and cold from the one climate system, toxins from Hg/As pollution, with
+  Tinkers armour modifiers as protection: #80 (body and sickness).
+- [ ] **Sleep and fatigue**, folded into the home multiplier: no owner yet; issue to file.
+- [ ] **Hygiene** (soap, sickness, service refusal): no owner yet; issue to file.
+- [~] **Research by study and teardown**, one Ledger tech tree: research is #22; teardown's salvage landed (#37 broken
+  items, #413 grindstone salvage).
+- [ ] **Portal expeditions as themed maps** on the map device: no owner yet; issue to file (the atlas, #520, is the
+  survey map, not this).
+- [ ] **Base defence as pollution-drawn raids** with repairable breaches: #555 (invasion framework) and #556 (defence
+  pieces).
+- Dropped: continence. Folded: terminals and logs become phonograph logs in lore books (#45) at artificer ruins (#43).
+
