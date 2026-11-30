@@ -449,11 +449,40 @@ def sub_ings(o):
         return out, ch
     return o, False
 
+# #266: the ore chain's yield. A concentrate chain (grit, concentrate, then the foundry's 2 to 3 ingots) grinds 1 and 6/9
+# grit per raw ore and washes 1 concentrate per grit: 2.5 ingots per raw ore. The acid leach gives the same concentrate
+# plus the side metal of the cut dry spin. The Oritech fork's MetalProcessingChainBuilder makes the same numbers.
+CHAIN = re.compile(r"^oritech:(grinder/(compat/[a-z_]+/)?raw|centrifuge/fluid/(compat/[a-z_]+/)?(clump|clumpacid))/")
+
+def chain_yield(rid, r):
+    m = CHAIN.match(rid)
+    if not m or not isinstance(r.get("results"), list) or not r["results"]:
+        return r, False
+    n = copy.deepcopy(r)
+    res = n["results"]
+    if not rid.startswith("oritech:grinder/") and not res[0]["id"].endswith("_gem"):
+        return r, False
+    if rid.startswith("oritech:grinder/"):
+        ns, name = res[0]["id"].split(":", 1)
+        if len(res) < 2 or res[1]["id"] != f"{ns}:small_{name}" or res[1].get("count") != 3:
+            return r, False
+        res[1]["count"] = 6
+    elif m.group(4) == "clump":
+        res[0]["count"] = max(1, res[0].get("count", 1) // 2)
+    else:
+        res[0]["count"] = max(1, res[0].get("count", 1) // 3)
+        dry = ORI["recipes"].get(re.sub(r"centrifuge/fluid/(compat/[a-z_]+/)?clumpacid/", lambda g: f"centrifuge/{g.group(1) or ''}clump/", rid))
+        if dry:
+            res.extend(copy.deepcopy(dry["results"][1:]))
+    return n, True
+
 ori_rewrites = {}
 for k, r in ORI["recipes"].items():
     if k in ORI_OFF or not loads_here(r):
         continue
     nr, ch = sub_ings(r)
+    nr, ych = chain_yield(k, nr)
+    ch = ch or ych
     res = nr.get("results")
     if isinstance(res, list) and any(isinstance(x, dict) and x.get("id") == "oritech:fluxite" for x in res):
         nr["results"] = [x for x in res if not (isinstance(x, dict) and x.get("id") == "oritech:fluxite")]

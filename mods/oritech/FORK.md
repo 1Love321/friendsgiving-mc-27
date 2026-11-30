@@ -73,3 +73,10 @@ changes what data cannot:
    bedrock. Shades come from the shared ramps in `tools/textures/palette.json`. The originals were partly CC BY /
    CC BY-NC (README, Credits); the new textures are ours, and this fork stays private. Only the `common/` copies
    exist and ship; machine atlases, items, fluids and animated textures are untouched.
+9. **Ore chain yield (#266).** A concentrate chain (iron, copper, gold, nickel, platinum) gives 2.5 ingots per raw
+   ore: the fragment forge grinds 1 grit and 6 small grit (upstream 3), the water wash gives 1 concentrate per grit
+   (upstream 2), and the foundry still reduces 2 concentrate to 3 ingots. The acid leach gives the same concentrate
+   plus the side metal the cut dry spin gave (upstream 3 concentrate). Chains whose centrifuge makes the metal itself
+   (Create zinc, Mekanism) keep upstream's numbers. `MetalProcessingChainBuilder`; the 15 generated files were edited
+   to match (no `runData` while boot tests are paused), and the progression pack carries the same numbers
+   (`tools/progression/generators/late-tech/gen.py`, `chain_yield`).

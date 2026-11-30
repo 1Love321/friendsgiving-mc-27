@@ -240,6 +240,14 @@ Rulings R1-R12 that settled cross-family conflicts are in `WAVE2.md`.
    CelesTech evaluation: its rockets, machines, generators, metals and suits each duplicate a job another mod owns
    (rules 1, 6, 11), it adds about ten dimensions, and its Terrarium Licence rules out a fork. Call 1 (a) stands.
    **Applied: out.** Ian to confirm.
+13. **The Oritech chain's yield** (#266). Upstream gave about 4 ingots per raw ore on the water wash (1 and 3/9 grit, 2
+   concentrate per grit, 2 concentrate to 3 ingots) and 6 on the acid leach; the Materials tab asks for about 2.5.
+   Options: (a) the foundry reduces 1:1 (2.67 per ore; the foundry is then no better than a furnace); (b) grind 1 and
+   6/9 grit and wash 1 concentrate per grit (2.5 exactly; the foundry keeps its 2 to 3); (c) the acid leach keeps a
+   bigger number. **Applied: (b)**, and the acid leach gives the same concentrate plus the side metal the cut dry spin
+   gave (nickel from iron, gold from copper), so acid brings a verb, not a number (rule 2). Chains whose centrifuge
+   makes the metal itself (Create zinc) keep upstream's numbers (about 2.33). Fork `MetalProcessingChainBuilder`,
+   generator `late-tech/gen.py` `chain_yield`.
 
 ## magic
 
