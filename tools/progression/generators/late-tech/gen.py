@@ -374,7 +374,7 @@ ORI_OFF_IDS = [
     # wave 2: raw mithril is cut by magic; the assembler had two recipes
     "grinder/compat/ironsspellbooks/rawmithril", "pulverizer/compat/ironsspellbooks/rawmithril", "crafting/assembleralt",
     # wave 2, create-power (R1): Diesel's engine is the one combustion engine; biodiesel is Diesel's
-    "crafting/fuelgen", "centrifuge/fluid/biofuel", "refinery/biodiesel",
+    "crafting/fuelgen", "centrifuge/fluid/biofuel",  # refinery/biodiesel is back (Ian, 29 Nov): reads #c:biodiesel
     *[k.split(":", 1)[1] for k in ORI["recipes"] if k.startswith("oritech:fuelgen/")],
     # wave 3: the steam engine's fuel, the wheat bale's uses, the second biopolymer route from a block
     "steamgen/steameng", "biogen/packedwheat", "centrifuge/fluid/biopolymer", "centrifuge/fluid/biopolymer_bioblock",
@@ -499,8 +499,9 @@ row(O, "recipe:oritech:centrifuge/clump/*", "-", "none", "cut", "Dry clump refin
     replaced_by="recipe:oritech:centrifuge/fluid/clump/* (wash) and clumpacid (leach)", notes="One refine step; the dry variant was a third route.")
 row(O, "recipe:oritech:fuelgen/*", "-", "none", "cut", "Fuel generator fuels", "recipe", mechanism="datapack",
     replaced_by="createdieselgenerators:diesel_engine", notes="Wave 2 (create-power, R1): the fuel generator is cut.")
-row(O, "recipe:oritech:refinery/biodiesel", "-", "none", "cut", "Biofuel to diesel", "recipe", mechanism="datapack",
-    replaced_by="createdieselgenerators:biodiesel", notes="Wave 2 (create-power, R1): biodiesel is Diesel's; Oritech's refinery keeps crude to heavy oil to diesel.")
+row(O, "recipe:oritech:refinery/biodiesel", 7, "Engineering 46", "recipe", "Biodiesel refining", "recipe", station="oritech:refinery_block",
+    skill="engineering", level=46, mechanism="datapack",
+    notes="The farm's feed into the one refinery (Ian, 29 Nov 2026): reads #c:biodiesel; see the ledger row.")
 row(O, "recipe:oritech:centrifuge/fluid/biofuel", "-", "none", "cut", "Biomass to biofuel", "recipe", mechanism="datapack",
     replaced_by="createdieselgenerators:biodiesel", notes="Wave 2 (create-power, R1).")
 row(O, "recipe:oritech:refinery/rawsheol/*", "-", "none", "cut", "Raw ore to clumps in sheol fire", "recipe", mechanism="datapack",
@@ -614,9 +615,11 @@ for i in cids:
             notes="Gases are fluids in sealed vessels carried by Create (materials). Stays until the fork checks CelesTech's gases are fluid stacks Create can move, and its recipes stop asking for these pipes; tank tiers II-V are stat tiers (rule 2).")
     elif p.startswith("creative_") or p in ("machine_part", "machine_volume", "celda_contencion_llena", "fantasma"):
         row(C, i, 8, "not obtainable", "hide", nm, "block", mechanism="datapack", notes="Creative or technical.")
-    elif p == "holotablet":
-        row(C, i, 8, "not offered", "hide", nm, "item", mechanism="config", replaced_by="the Ledger (Exile Core)",
-            notes="Guide books are hidden (rule 4); no longer handed out on first join.")
+    elif p == "holotablet":  # design call late-tech 10: CelesTech's displays at the top of the ladder
+        row(C, i, 8, "Engineering 55; platinum and a basic circuit", "gate", nm, "item", skill="engineering", level=55,
+            mechanism="datapack",
+            notes="Act 8 handheld display (design call late-tech 10): telemetry from linked machines, missions, the atlas and the meteorite impact log the tracking antenna fills, with its HUD route. "
+                  "Recipe: the book becomes a basic circuit and the redstone a platinum ingot. Not handed out on first join (config). Its Wiki and Blueprints apps are guide content (rule 4): the fork removes them (#707).")
     elif p.endswith("_spawn_egg"):
         row(C, i, 9, "not obtainable", "hide", nm, "item", mechanism="datapack")
     elif any(p.startswith(s) and p.endswith(("_2", "_3")) for s in [c + "_chip" for c in STAT_CHIPS]):
@@ -759,6 +762,11 @@ row(C, "fluid:celestech:oxygen", 8, "Engineering 55; the PEM electrolyzer", "mer
 for _g, _a in (("helium", 9), ("argon", 8), ("nitrogen", 8)):
     row(C, "fluid:celestech:" + _g, _a, "CelesTech machines (code)", "hook", _g.title(), "fluid", mechanism="fork",
         replaced_by="chemlib:" + _g, notes="Wave 3b: merges into ChemLib's once the fork makes CelesTech's code-made gases ChemLib's and its recipes accept #c:" + _g + " (hook 6). The fluid tag already holds both.")
+_ht = copy.deepcopy(CEL["recipes"]["celestech:mesa/holotableta"])  # design call late-tech 10
+_ht["pattern"] = ["CVC", "CNC", "CPC"]
+_ht["key"] = {"C": {"tag": "c:ingots/copper"}, "V": {"tag": "c:glass_blocks/colorless"},
+              "N": {"item": "celestech:basic_circuit"}, "P": {"tag": "c:ingots/platinum"}}
+put("celestech:mesa/holotableta", _ht)
 _sc = copy.deepcopy(CEL["recipes"]["celestech:mesa/consola_seguridad"])
 _sc["key"]["N"] = {"item": "celestech:basic_circuit"}
 put("celestech:mesa/consola_seguridad", _sc)

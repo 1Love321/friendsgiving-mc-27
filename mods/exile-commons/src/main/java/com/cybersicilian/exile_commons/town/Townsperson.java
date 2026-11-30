@@ -32,6 +32,8 @@ public final class Townsperson {
     public long grownOn;
     /** False while they share someone else's bedroom (a child at home); leaving or dying frees no room then. */
     public boolean ownsBedroom = true;
+    /** The station they were hired to work from a Command Post, or null. */
+    public Employment employment;
 
     public Townsperson(UUID id, String specialist) {
         this.id = Objects.requireNonNull(id);
@@ -61,6 +63,11 @@ public final class Townsperson {
     /** Grown, but still living in someone else's room: the next to move out when no bedroom comes free. */
     public boolean livesAtHome(long day) {
         return !ownsBedroom && !isChild(day);
+    }
+
+    /** Hired from a Command Post to work a station (#690). */
+    public boolean employed() {
+        return employment != null;
     }
 
     public int level(String skill) {

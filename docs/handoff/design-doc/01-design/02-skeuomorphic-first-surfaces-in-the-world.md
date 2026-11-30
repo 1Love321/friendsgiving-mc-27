@@ -14,7 +14,8 @@ Ian's rule, revised 28 Nov 2026: skeuomorphism wherever possible. Menus are fine
 | --- | --- |
 | 0 to 2 | Chalk on slate, parchment pinned to boards, carved tallies, brass pointers |
 | 3 to 5 | Mechanical: dials, gauges, split-flap counters, sight glasses on tanks |
-| 6 to 9 | Electric: lit amber screens like the reference, with scan lines and labelled panes |
+| 6 to 7 | Electric: lit amber screens like the reference, with scan lines and labelled panes |
+| 8 to 9 | Space tier: CelesTech's machine monitors, a screen on the machine's front or a hologram above it running an OS with apps; camera optics; the Neural Visor's HUD; the Holotablet in hand. Oritech's Act 8 machines and ours use the same style (#705) |
 | Reaches and Dark Realm | Each Reach has its own; the Dark Realm's surfaces flicker and invert |
 
 **Every system, in the world:**
@@ -23,7 +24,7 @@ Ian's rule, revised 28 Nov 2026: skeuomorphism wherever possible. Menus are fine
 | --- | --- | --- |
 | Crafting grids | A grid screen | The grid is inlaid on the station's work surface. You place items on cells with a click, then strike with the station's tool. Owned cells are fitted tiles, and buying one means fitting a tile with a mallet |
 | What you can make (the Terraria-style list) | A recipe menu | A rack of recipe cards beside the station. Cards you can afford light up. Look at one and its ghost fills the grid; click it to pull the items from nearby storage. The same cards drive automation |
-| Machines (Oritech, Exile Core) | Machine screens | A screen on the machine, like the reference |
+| Machines (Oritech, Exile Core, CelesTech) | Machine screens | A screen on the machine, like the reference; from Act 8 in CelesTech's monitor style, which CelesTech's own machines already use |
 | Create | Already in the world | Unchanged; goggles stay a HUD overlay |
 | Smelting, the smeltery, the forge | Furnace screens | Click items in and out like a campfire; progress shows as glow, gauges and a sight glass |
 | Trading and markets | The villager screen | Shop counters: goods on shelves with price tags. Take what you want and pay coins into the till. Town folk talk in speech bubbles with answers you can click |
