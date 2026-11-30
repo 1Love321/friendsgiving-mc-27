@@ -468,13 +468,14 @@ Ian asked for Magnum Torch, Additional Structures, Flerovium, EMI Discovery and 
    inside a town's 96 blocks, the torch every natural monster within 64 blocks anywhere. Options: (a) keep both, the
    torch for outposts, mines and homesteads, the trophy for towns and the wild a player has hunted; (b) the torch works
    only outside a settlement (a Commons hook), so towns stay the trophy's; (c) cut the torch, the trophy is the one
-   ward. Default: (a), and the question goes to Ian, since the torch was his request.
+   ward. **Ruled by Ian, 2026-11-29: "The Magnum Torch should be very late tier".** Both stay; the torch comes at
+   Act 9 (Second wave), long after trophies have warded the towns, as the late answer for a whole base.
 2. **One torch, not three.** The emerald torch (animals) is cut: no emeralds (rule 8), and stopping animal spawns works
    against Husbandry and the wild. The amethyst torch (squid and fish) is cut: nothing needs it, and aquatic mobs feed
    Tide and the bestiary. Both name the trophy ward as their replacement.
-3. **The ward torch's recipe and act.** Silver (its role is mirrors and wards) and gold (the sigil) round a log, lit by
-   a fire charge, at the Arcana bench, Arcana 22: Act 4, the act of the fire charge. Diamond leaves the recipe (its role
-   is precise cuts). The name stays Diamond Magnum Torch until a lang override is worth it.
+3. **The ward torch's recipe and act.** Act 9 at the Arcana bench, Arcana 65 (Ian's ruling in 1). Prometheum crowns
+   it (its role is non-locality: the ward acts across the whole area), over silver (mirrors and wards) and gold (the
+   sigil) round a log. Diamond leaves the recipe (its role is precise cuts). The name stays Diamond Magnum Torch until a lang override is worth it.
 4. **What the torch blocks.** Natural spawns only: patrols (the Hollowed) and structure spawns (portal piglins) are
    taken off its defaults, so the Hollow Star's servants still walk, as with the trophy ward. Our invasions, boss
    summons and Frontier events don't spawn as natural, so it can't stop them (to see in the boot after the wave, #632).

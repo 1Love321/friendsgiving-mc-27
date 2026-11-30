@@ -3054,10 +3054,10 @@
     },
     {
       "id": "magnumtorch:diamond_magnum_torch",
-      "act": 4,
+      "act": 9,
       "change": "recipe",
       "skill": "arcana",
-      "level": 22,
+      "level": 65,
       "station": "exile:arcana_bench"
     },
     {

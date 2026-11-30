@@ -80,7 +80,7 @@ Added 2026-11-29 from the hostile-mobs wave (`docs/inspiration/2026-11-29-hostil
 
 | Mod | Slug | Version | License | Notes |
 |---|---|---|---|---|
-| Magnum Torch | `magnum-torch` | v21.1.1-1.21.1-NeoForge | MPL-2.0 | Both sides (Ian, 2026-11-29). Diamond, emerald and amethyst torches that stop natural spawns in a large area; check they do not block invasions or Frontier boss spawns (#588). Needs Puzzles Lib |
+| Magnum Torch | `magnum-torch` | v21.1.1-1.21.1-NeoForge | MPL-2.0 | Both sides (Ian, 2026-11-29). One ward torch kept, very late tier (Act 9, Ian): it stops natural monster spawns in a large area; the emerald and amethyst torches are cut (#588). Needs Puzzles Lib |
 | Variants&Ventures | `variants-and-ventures` | neoforge-1.0.30+mc1.21.1 | CC-BY-NC-ND-4.0 | Gelid, Thicket, Verdant, Murk: zombie and skeleton subspecies by biome |
 | Creeper Overhaul | `creeper-overhaul` | 4.0.6 | ARR | 16 biome creepers; last release 2025-01 |
 | Enderman Overhaul | `enderman-overhaul` | 2.0.3 | ARR | 18 biome endermen, the scarab and the spirit; 8 pearl variants to check against the Descent gate |

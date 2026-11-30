@@ -109,11 +109,11 @@
     "magnumtorch": {
       "name": "Magnum Torch",
       "subsystems": {
-        "ward_torch": {"name": "The ward torch", "pillar": "settle", "act": 4,
-          "role": "Keeps natural monster spawns out of a wide area anywhere, an outpost or a mine as well as a home; patrols and events still come. The hunt trophy wards one species inside a town (#299, #588).",
+        "ward_torch": {"name": "The ward torch", "pillar": "settle", "act": 9,
+          "role": "Very late tier (Act 9, Ian): keeps natural monster spawns out of a wide area anywhere, a whole base at once; patrols and events still come. Before it, hunt trophies ward towns one species at a time (#299, #588).",
           "leaf": "A protection placed in the world, not an ingredient: nothing should take from it.",
           "takes": [
-            {"from": "exile_core:skills", "via": "gate", "what": "Arcana 22"},
+            {"from": "exile_core:skills", "via": "gate", "what": "Arcana 65"},
             {"from": "exile_core:stations", "via": "gate", "what": "the Arcana bench"}
           ]}
       }
