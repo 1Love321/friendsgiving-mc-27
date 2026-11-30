@@ -414,3 +414,27 @@ applied by config; the boot check is deferred to #632.
    and then carry or drop a book. Its verb is writing and reading books. The guide books are untouched (the Ledger
    replaces those).
 
+## mods added 2026-11-29 (WATUT, Macaw's, Cull Leaves, Crafting Tweaks, Double Doors, Immersive Melodies, Ocean's Delight, Explorify, MVS)
+
+Ian asked for each of these by name; the calls below settle how they fit the rules. Defaults are applied.
+
+1. **Connected textures are Athena's, not Continuity's.** Continuity has no native NeoForge build (its NeoForge jar is
+   the Fabric mod wrapped for Sinytra Connector). Ian chose Athena, already in for Oritech and Chipped: our blocks get
+   `athena:ctm` blockstates, and OptiFine-format resource packs won't connect.
+2. **One leaf culler: Cull Leaves.** More Culling stays for item frames, paintings, signs, rain and beacon beams, with
+   its leaves mode at `DEFAULT` (vanilla), so the two never cull the same faces (rule 1).
+3. **One way to open double doors: Double Doors.** Quark's "Double Door Opening" tweak is off (`quark-common.toml`,
+   quark ledger row).
+4. **Immersive Melodies plays the Bard's songs; Tinkers still builds the instruments.** Rule 6 and combat-classes.md
+   ("every instrument is a Tinkers build") hold. Its trumpet and lute are `hook` rows that stand in for the Exile
+   Tinkers Brass horn and Lute (#542); the other nine instruments are gated voices of the same two verbs (calls,
+   held songs). Nothing is Act 0: Ian cut the Hide drum so Performance starts at Act 1. Metals by role: brass for
+   calls (brass is the instrument metal), steel strings for held songs. **Ian's call, open:** what the nine extra
+   voices become once the horn and lute exist (#576).
+5. **Ocean's Delight is the sea's kitchen.** Kept, verb: cooking the catch. Act 1 at the kitchen like Farmer's
+   Delight; fugu needs Cooking 15 (a poisonous fish prepared); guardian dishes are Act 5 (guardians live only at ocean
+   monuments) and the Elder Guardian's are its Act 5 trophy feast (Warm Belly). Nutrition in
+   `exile/foods/oceansdelight.json`.
+6. **Kept with one verb each:** WATUT (see what other players are doing), Crafting Tweaks (rearrange a crafting grid;
+   bought cells must stay locked, #571), Explorify and Moog's Voyager Structures (places to find; spacing and overlap
+   with the other structure mods is #569). The ten Macaw's mods are settled in the decor ledger (#570).
