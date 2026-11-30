@@ -162,6 +162,18 @@
           ]}
       }
     },
+    "abridged": {
+      "name": "Abridged",
+      "subsystems": {
+        "bridges": {"name": "Bridges across rivers", "pillar": "explore", "act": 0,
+          "role": "Bridges big and small across rivers in their biome's wood or stone, some with a badlands mining camp or a pillager post and its chest.",
+          "leaf": "A crossing and a landmark; its two chests pay vanilla loot.",
+          "takes": [
+            {"from": "tectonic:terrain", "via": "place", "what": "rivers"},
+            {"from": "terralith:biomes", "via": "place", "what": "the biome picks the bridge's wood or stone"}
+          ]}
+      }
+    },
     "betterstrongholds": {
       "name": "YUNG's Better Strongholds",
       "subsystems": {
