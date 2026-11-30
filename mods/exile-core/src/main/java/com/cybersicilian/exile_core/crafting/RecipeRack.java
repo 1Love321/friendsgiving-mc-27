@@ -260,12 +260,13 @@ public final class RecipeRack {
     }
 
     /**
-     * The player's own inventory, then every container within the station's reach (a double chest once), then the
+     * The player's own inventory, then every container within the station's reach (grown by the storage ladder,
+     * {@code NearbyReach}; a double chest once), then the
      * packs of pack animals within it, then the stockpiles there, top layer first (#270): the same storage
      * {@code NearbyStorage} reads, so there is one craft-from-nearby rule.
      */
     static List<IItemHandler> sources(ServerPlayer player, Level level, BlockPos pos) {
-        int reach = StationAssignments.INSTANCE.station(StationAssignments.STUMP).reach();
+        int reach = com.cybersicilian.exile_core.storage.nearby.NearbyReach.INSTANCE.at(level, pos);
         List<IItemHandler> out = new ArrayList<>();
         out.add(new PlayerMainInvWrapper(player.getInventory()));
         Set<BlockPos> skip = new HashSet<>();

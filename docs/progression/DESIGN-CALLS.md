@@ -336,6 +336,12 @@ the defaults applied, are in its notes:
 6. **Portable stations in backpacks** (anvil, smithing, stonecutter, Chipped benches). Default: cut, so work happens at
    physical stations; only the crafting upgrade stays, sized by `CraftGrid` (#96).
 
+7. **Nearby storage's reach grows by the storage you build, not by the player's act** (#219). Options: a per-player
+   reach that rises with acts or skills; or a reach set by the storage block in the room. Default: the block. The base is
+   the crafting stump's station reach (4); a Storage Drawers controller within that reach stretches both the inventory's
+   nearby sheet and the stump's craft-from-nearby to 8 (`data/exile_core/exile/nearby_storage/ladder.json`, capped at
+   16). AE2 doesn't join the box: it reaches through its own network and terminals.
+
 ## twilight
 
 1. **Which act opens the portal, and with what.** Options: Act 3 (early side dimension); Act 4 after the Foundry Keeper;

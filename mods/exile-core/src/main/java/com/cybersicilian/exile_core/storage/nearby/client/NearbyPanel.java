@@ -61,6 +61,8 @@ public final class NearbyPanel {
     static long foundUntil;
     static EditBox search;
     static String lastQuery = "";
+    /** The reach the server last reported; the stump's Act 0 reach until then. */
+    static int reach = 4;
     static int scroll;
     static long ticks;
 
@@ -69,6 +71,7 @@ public final class NearbyPanel {
     public static void init() {
         NearbyStorage.onContents = c -> {
             contents = c.items();
+            reach = c.reach();
             refilter();
         };
         NearbyStorage.onFound = f -> {
@@ -162,7 +165,7 @@ public final class NearbyPanel {
             g.fill(x + 1, y + 1, x + W - 1, y + h - 1, PAPER);
         }
         g.fill(x + W / 2 - 2, y + 2, x + W / 2 + 2, y + 6, PIN);    // pinned to the window
-        g.drawString(font, Component.translatable("exile_core.nearby.title", NearbyStorage.REACH), x + 6, y + 7, INK, false);
+        g.drawString(font, Component.translatable("exile_core.nearby.title", reach), x + 6, y + 7, INK, false);
         g.fill(x + 5, y + 16, x + W - 5, y + 29, SHADE);
         g.fill(x + 5, y + 28, x + W - 5, y + 29, EDGE);
         g.pose().popPose();
