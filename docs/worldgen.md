@@ -594,6 +594,13 @@ filled map is the survey map (#239). The plan and what's left is #520.
   - They are map decorations of our own types, drawn by `client/MapLabels` in ink with a parchment halo: regions
     brown, water blue italic, peaks, villages and landmarks with a small inked icon.
   - Vanilla doesn't save decorations, so they are put back whenever the map is held again.
+- **Charting** (#130, `world/landmark/Charting`). Every landmark's book names two places its keeper knew of, and a
+  survey post's note names three (the survey left its charts). Reading one, in the hand or on its lectern, writes the
+  nearest landmarks you haven't found into your record as charted: the kind ("Failed Gate"), the spot, no name. They
+  are lettered on your maps and shown on the compass bar and in the Ledger ahead of you; walking in replaces the entry
+  with the found landmark, its name and its discovery credit. Each book charts once per player. Spots come from the
+  ring placement, so a spot the ground refused (too wet or steep) can be charted and found empty. Villages join the
+  record when settlements are named (#131).
 - **Maps in the hotbar** keep drawing as you walk, as the one in your hand does.
 - **The atlas** (`world/atlas/`): a book of maps, made from a book and an empty map.
   - Drop filled maps on it to bind them in, and paper or empty maps for blank sheets.

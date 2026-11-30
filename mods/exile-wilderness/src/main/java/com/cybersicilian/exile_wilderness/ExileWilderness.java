@@ -3,6 +3,7 @@ package com.cybersicilian.exile_wilderness;
 import com.cybersicilian.exile_wilderness.block.WakeBlocks;
 import com.cybersicilian.exile_wilderness.block.WildBlocks;
 import com.cybersicilian.exile_wilderness.world.WildFeatures;
+import com.cybersicilian.exile_wilderness.world.landmark.Charting;
 import com.cybersicilian.exile_wilderness.world.landmark.LandmarkCommands;
 import com.cybersicilian.exile_wilderness.world.landmark.LandmarkDiscovery;
 import com.cybersicilian.exile_wilderness.world.landmark.Landmarks;
@@ -44,6 +45,8 @@ public final class ExileWilderness {
         WildBiomeSources.SOURCES.register(modBus);
         Landmarks.register(modBus);
         NeoForge.EVENT_BUS.addListener(LandmarkDiscovery::onPlayerTick);
+        NeoForge.EVENT_BUS.addListener(Charting::onRightClickItem);
+        NeoForge.EVENT_BUS.addListener(Charting::onRightClickBlock);
         NeoForge.EVENT_BUS.addListener(LandmarkCommands::register);
         NeoForge.EVENT_BUS.addListener(com.cybersicilian.exile_wilderness.world.rings.RingAudit::register);
         NeoForge.EVENT_BUS.addListener(RingInstaller::onLevelLoad);
