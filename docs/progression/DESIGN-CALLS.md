@@ -1221,10 +1221,10 @@ Ian added Decocraft on 2026-11-29 ("aww yea"). These calls were made against the
    flags, signs, seasonal decor, shop fittings, clutter) have no counterpart in the pack. The bench is an allowed menu
    for the same reason Chipped's benches are: a catalogue of that size has no in-world surface. Its Deco Brush switches
    a placed piece between its looks.
-2. **Its duplicate jobs stay for now (Ian's call, #758).** The Decobench lists everything in its tabs from code, so
-   pieces can't be hidden or gated there one by one. Its 405 seats, 392 beds (which set spawn), storage pieces and
-   lamps keep their upstream behaviour beside Handcrafted, Macaw's and vanilla. Options: (a) keep the whole catalogue
-   (applied); (b) a small Exile Core hook that filters the bench's list by an item tag; (c) that hook for beds only.
+2. **Its duplicate jobs stay. Ruled by Ian, 2026-11-29: "Keep it all".** The Decobench lists everything in its tabs
+   from code, so its 405 seats, 392 beds (which set spawn), storage pieces and lamps keep their upstream behaviour
+   beside Handcrafted, Macaw's and vanilla. The whole catalogue is one job, so no Exile Core hook filters the bench's
+   list. Options that were weighed: a hook that filters the list by an item tag, or that hook for beds only.
 3. **Act 1, at the bench's iron.** The Decobench and Decomposer take logs, planks and an iron ingot, now as
    `#minecraft:logs`, `#minecraft:planks` and `#c:ingots/iron` (rule 7). Iron is the hardware metal (material roles),
    so the catalogue opens at Act 1, after Handcrafted and Macaw's (Act 0). Every piece is Act 1, Construction 5.
