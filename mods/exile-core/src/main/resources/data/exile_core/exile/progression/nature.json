@@ -7866,6 +7866,16 @@
       "change": "keep"
     },
     {
+      "id": "exile_wilderness:rubber_log",
+      "act": 0,
+      "change": "keep"
+    },
+    {
+      "id": "exile_wilderness:latex",
+      "act": 0,
+      "change": "keep"
+    },
+    {
       "id": "exile_wilderness:chalk",
       "act": 0,
       "change": "keep"

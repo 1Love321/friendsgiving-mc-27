@@ -30,6 +30,9 @@
   "echo": ["0a2a2e", "0e4246", "135d61", "1f7e80", "3aa3a0", "d9d6c3"],
   "tuff": ["2e2f2a", "45463f", "5d5e55", "737468", "8a8b7d", "a3a494"],
   "sulphur": ["5a4a12", "7f6a16", "a68c1c", "c9ab2a", "e0c845", "f2e27a"],
+  "rubber_bark": ["3a3a33", "50504a", "666660", "7c7b73", "918f86", "a9a69b"],
+  "rubber_wood": ["8a7650", "a38e63", "b9a476", "cdb98b", "ddcc9f", "ebdfb8"],
+  "latex": ["9c9a8c", "b8b6a6", "cfcdbe", "e2e0d2", "efeee4", "fafaf4"],
   "tallow": ["4a4232", "6b604a", "8d8263", "aea37f", "cbc19c", "e2d9b8"]
  },
  "families": [
@@ -105,6 +108,12 @@
   ]},
   {"name": "wild_landforms", "namespace": "exile_wilderness", "root": "mods/exile-wilderness/src/main/resources", "pbr": "stone", "members": [
    {"out": "block/fumarole", "draw": "fumarole", "compare": "block/tuff"}
+  ]},
+  {"name": "rubber", "namespace": "exile_wilderness", "root": "mods/exile-wilderness/src/main/resources", "pbr": "wood", "members": [
+   {"out": "block/rubber_log", "draw": "rubber_log", "compare": "block/jungle_log"},
+   {"out": "block/rubber_log_weeping", "draw": "rubber_log_weeping", "compare": "block/jungle_log"},
+   {"out": "block/rubber_log_top", "draw": "rubber_log_top", "compare": "block/jungle_log_top"},
+   {"out": "item/latex", "draw": "latex", "compare": "item/mushroom_stew", "pbr": "none"}
   ]},
   {"name": "wild_plants", "namespace": "exile_wilderness", "root": "mods/exile-wilderness/src/main/resources", "pbr": "wood", "members": [
    {"out": "block/rush", "draw": "rush", "compare": "block/short_grass", "pbr": "none"},

@@ -107,8 +107,12 @@ or if a vanilla ore feature is still active. Numbers are first drafts, to tune o
 | Ancient debris | 5 | Nether, 8 to 24, any Nether stone, never exposed to air | 3 | 2 | Deep Nether, an Act 5 pick (#41) |
 | Echo-bearing deepslate (Exile Wilderness) | 6 | -64 to -32, deepslate only | 5 | 2 | Echo shards mined, not only looted: the Hushed rung (#782) |
 
+Rubber trees (#7) are Exile Wilderness's: a straight jungle tree of rubber logs under jungle leaves, one in three
+jungle chunks (`tools/gen_rubber.py`). A wild log weeps latex; a bowl held to it takes a Bowl of Latex (Act 0), and it
+weeps again in a few minutes. There is no sapling, so rubber stays wild.
+
 Not yet placed, each waiting on a decision elsewhere: lead (galena, Act 2, which mod supplies it once AlmostUnified
-picks one item per metal, #4), rubber trees (a jungle tree tapped for latex, #7), Verdigris ore and Shardglass (Frontier's
+picks one item per metal, #4), Verdigris ore and Shardglass (Frontier's
 biomes, rows owed to this pack), End and space ores (Act 8 to 9). In the Nether, the ore pack removes vanilla's six
 Nether ore features from every Nether biome (Incendium's biomes list them too, in `underground_decoration`) and places
 the four rows above in their place. Vanilla's giant copper and iron veins come from the terrain noise rather than features; they stay, since they

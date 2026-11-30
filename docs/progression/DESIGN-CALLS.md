@@ -724,3 +724,9 @@ Ian's call: build all twelve, each lean. Defaults applied:
    the warm spring read warm by Core's climate and names from the named geography wait on their systems (follow-ups).
 4. **Rarity:** one in 30 (redwood deadfall) to one in 200 (crater lake) chunks; rings: cinder cone and warm spring from
    the Settling, crater lake and sinkhole from the Frontier, fumarole field from the Hardlands, the rest everywhere.
+
+## rubber trees (#7)
+
+Defaults applied: the rubber tree is a jungle log under vanilla jungle leaves (no new leaves, no wood set: the log is
+in `#minecraft:jungle_logs`, so it saws to jungle planks); tapped with a bowl (Act 0, no tap block); no sapling, so
+rubber is wild-only and finite early, as rule 5 asks. The latex-to-rubber recipe stays the materials hook (#54).
