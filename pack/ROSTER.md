@@ -260,8 +260,8 @@ Added 2026-11-29 from Part 8 of `docs/inspiration/2026-11-29-games-and-mods.md` 
 |---|---|---|---|---|
 | FIrst Aid New | `first-aid-new` | 1.3.6+neoforge1.21.1 | GPL-3.0-only | Per-limb health |
 | ParCool! | `parcool` | 1.21.1-4.0.2.0 | LGPL-3.0-only | Base for the Agility skill |
-| Better Combat | `better-combat` | 2.4.0+1.21.1-neoforge | LicenseRef-All-Rights-Reserved | Try first with Tinkers tools |
-| GraveStone Mod | `gravestone-mod` | neoforge-1.21.1-1.0.40 | LicenseRef-All-Rights-Reserved | Try first |
+| Better Combat | `better-combat` | 2.4.0+1.21.1-neoforge | LicenseRef-All-Rights-Reserved | Kept (#39): the one melee feel. Every Tinkers weapon gets a swing pattern from `datapacks/exile-progression/data/tconstruct/weapon_attributes/` (sword, dagger, cleaver, axes, hammer, kama, scythe, javelin, war pick, battlesign, swasher; vein hammer cut), and Blades, Blunt and Polearms train on its hits (`gear.csv`). Feel check rides #632 |
+| GraveStone Mod | `gravestone-mod` | neoforge-1.21.1-1.0.40 | LicenseRef-All-Rights-Reserved | Kept (#39) over death costing calories and durability: the pack's one keep-your-stuff rule. Your full inventory and half your purse (rounded up) wait in a grave where you fell (docs/decisions.md, coins); Twilight's charms of keeping, Botania's Resolute Ivy and the Everlasting Upgrade are cut to it. The ghost stays off (its default, `spawn_ghost = false`) |
 | RightClickHarvest | `rightclickharvest` | 4.7.2+1.21.1 | MIT | Right-click harvest and replant; Farming XP and soil rules; Quark's Simple Harvest off (#101) |
 | Tide (our fork) | — (built from `mods/tide`) | 2.1.1 (upstream 876b95f) | MPL-2.0 | The one fishing engine (#322): catch tables by biome, depth, weather, time and moon, lava and void fishing, the minigame. Fork adds catch gates (Fishing opens waters by level, Exile Core) and crate catches; journal off by config (Ledger page #350); needs Cloth Config. Ledger `fishing.csv` |
 | Farmer's Delight | `farmers-delight` | 1.21.1-1.3.4 | MIT | Comfort and Nourishment cut by config |
