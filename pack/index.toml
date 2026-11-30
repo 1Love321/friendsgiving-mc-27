@@ -218,7 +218,7 @@ hash = "815c32361f87b16b872f67b30509c448caf4c130b820c8589c221a462e8c237b"
 
 [[files]]
 file = "config/create_power_loader-server.toml"
-hash = "b70754f4f6a8b74808b098e2d0b1c236cdf0f2d5fa05e7e035d35194c85ea26c"
+hash = "541f91a604d14cca77b783247a0a80b89ee804cbd39050054f77e22bbe7964f5"
 
 [[files]]
 file = "config/create_stats-common.toml"
@@ -243,6 +243,10 @@ hash = "4577540adf17d95d8f76fe7ae7d4b004efba591fc91822ee30f77dc1283014ae"
 [[files]]
 file = "config/createdieselgenerators-server.toml"
 hash = "5bf145e3bcd193e2ddcb59bcb0546c39aa91589c3625d4b26778adf3a06184e7"
+
+[[files]]
+file = "config/createhorsepower-server.toml"
+hash = "c616bc0db3cf34ce54982ca8762e84badb0ab13e65cfb41febfa7b33ff0e8287"
 
 [[files]]
 file = "config/crittersandcompanions-common.json5"
@@ -333,6 +337,10 @@ file = "config/garnished-server.toml"
 hash = "d0986145b8c48a15546fe14fb555c6fe6fc4bb26ae435c43c6f8c0d0babca8e7"
 
 [[files]]
+file = "config/horseman-server.toml"
+hash = "dc0fae1fec5cb0863b402a732cccad44a0fef99cf3c0f23338243c5dd15a5ff6"
+
+[[files]]
 file = "config/immersive_portals.json"
 hash = "9048dd6c24161cdbeb032cd4614c13b8cc9dd02bc0829a8cee54c5bcf36d7b2a"
 
@@ -374,7 +382,7 @@ hash = "b65cce3378485415100947dd114e38c28c202b3cc3a29d4dfa1d108e3e681b79"
 
 [[files]]
 file = "config/quark-common.toml"
-hash = "f5663e2fa571efd84fab32a0682863744003bb83a5ef772ebf006ddbdc0548dc"
+hash = "7736f6f2dafda1f94fb6b79247f9b189c09e2cee2546d9067acaa6323e695c71"
 
 [[files]]
 file = "config/railways-server.toml"
@@ -923,6 +931,11 @@ hash = "30ddc5e1982a7854e74c60a7f428b6f679524dcd762fdcb5975aecc417956aa3"
 metafile = true
 
 [[files]]
+file = "mods/create-horse-power.pw.toml"
+hash = "a12996b593450756ebe5b374f8d7ce8969d5460d5141a4ed956c44b3387c584d"
+metafile = true
+
+[[files]]
 file = "mods/create-integrated-farming.pw.toml"
 hash = "c9506b73dff84761324a0248757ebe255164a8c92f759360a4191e53e6228466"
 metafile = true
@@ -1330,6 +1343,11 @@ metafile = true
 [[files]]
 file = "mods/healing-campfire.pw.toml"
 hash = "742d709975ec28bb22491d3abb5bc3009fbd75b8ccb2751b54f4e359a7018e73"
+metafile = true
+
+[[files]]
+file = "mods/horseman.pw.toml"
+hash = "018e97e8393dd17294a49693063a8dd4f42b2930708c4cc745ee9751f2f279c3"
 metafile = true
 
 [[files]]

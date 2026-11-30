@@ -54,6 +54,11 @@ Rulings R1-R12 that settled cross-family conflicts are in `WAVE2.md`.
    the shop use off; have Commons read them as counters. Recommend Commons reads them. Applied: kept.
 7. **Gold gates the precision mechanism.** Arms, steam engines and speed controllers land at Act 2, not 1.
    Recommend keep (a new verb at the gold act). Applied: kept.
+8. **Power Loader is cut, not budgeted (#72, 2026-11-29).** Ian: keep it only if needed. Options: the brass loader
+   draws from a town or Outpost Deed chunk budget (a Commons hook into Power Loader); trains only; cut both. Applied:
+   cut both. Create trains already run through unloaded chunks on the rail graph and their stations sit in kept towns
+   or under deeds, and a loader on a contraption that never moves is a stationary loader. The jar can be dropped at
+   the next manifest pass.
 
 ## create-power
 
@@ -83,6 +88,12 @@ Rulings R1-R12 that settled cross-family conflicts are in `WAVE2.md`.
 7. **Oil refining (R1).** Oritech's refinery turns crude into heavy oil and heavy oil into diesel, so it is the one
    refinery; Diesel's distillation stays cut and gasoline is cut (Oritech makes none). Asphalt is Diesel's, bound with
    Oritech heavy oil.
+8. **JEI beside EMI for Create Horse Power (#338, 2026-11-29).** Modrinth lists JEI as a required dependency of Create
+   Horse Power; its `neoforge.mods.toml` requires only Create and it has no JEI plugin. JEI is in the pack anyway
+   (`pack/ROSTER.md`, Core): EMI hides JEI's screens and reads its plugins, so ~30 JEI-only mods show in EMI. One mod
+   per job holds: EMI is the one recipe viewer the player sees, and JEI is a plugin source, not a second viewer.
+   Applied: no new mod, nothing to settle with Ian. The Horse Crank keeps its own verb among rotation sources: power
+   with no water, wind or fuel, from a fed draft animal on a laid path (Act 1).
 
 ## decor
 
@@ -392,6 +403,10 @@ have been loaded in a game yet.
 5. **Artillery from Act 3, not Act 1.** Cast iron is an Act 1 metal, but every cannon now needs a bronze mount or
    carriage, so artillery opens with base defense and pollution raids at Act 3. Option: Act 1 log and cast-iron
    cannons for early defense. Applied: Act 3.
+6. **Horseman's horn is the Herder's whistle (#337, 2026-11-29).** Options: leave the Copper Horn ungated; gate its
+   recipe; gate binding a horse to it. Applied: binding needs Herder: Training (Farming 70), through Exile Core's
+   generic `exile/perk_uses` table (an item use that needs a perk, refused with a puff of smoke); the recipe ships as
+   it is, so anyone can carry and toot a horn but only a trained herder's horse answers.
 
 ## depths
 

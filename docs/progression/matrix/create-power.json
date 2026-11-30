@@ -119,6 +119,19 @@
             {"from": "exile_core:skills", "via": "gate", "what": "Engineering 46"}
           ]}
       }
+    },
+    "createhorsepower": {
+      "name": "Create Horse Power",
+      "subsystems": {
+        "horse_crank": {"name": "Horse Crank", "pillar": "power", "act": 1,
+          "role": "Animal power (Act 1): a leashed draft animal walking a laid path turns a shaft, with no river, wind or fuel; the path sets the speed.",
+          "leaf": "A rotation source: what it turns is Create's kinetic network, which the machines already take power from.",
+          "takes": [
+            {"from": "create:kinetics", "via": "part", "what": "a cogwheel in the crank", "items": ["create:cogwheel", "createhorsepower:horse_crank"]},
+            {"from": "exile_core:skills", "via": "gate", "what": "Engineering 5"},
+            {"from": "exile_core:stations", "via": "gate", "what": "the engineering bench"}
+          ]}
+      }
     }
   },
   "excluded": {

@@ -13,7 +13,7 @@ Dependencies pulled in automatically are listed under the mod that needs them. P
 | Applied Energistics 2 | `ae2` | 19.2.20 | LicenseRef-Multiple | Storage network; AE2 screens are an allowed menu (#38) |
 | Applied Energistics 2 Wireless Terminals | `applied-energistics-2-wireless-terminals` | 19.5.1 | MIT |  |
 | MEGA Cells | `mega` | 4.11.0 | LGPL-3.0-only | Late tier, Acts 8-9 |
-| Curios API | `curios` | 9.6.1+1.21.1 | LGPL-3.0-or-later | One generic accessory pool (3 to 6) and the back slot; every other mod's per-kind slots taken off the player (docs/accessories.md) |
+| Curios API | `curios` | 9.6.1+1.21.1 | LGPL-3.0-or-later | One generic accessory pool (3 to 6) and the back slot; every other mod's per-kind slots taken off the player (docs/accessories.md). Kept with Accessories on purpose (Ian, 2026-11-29, #516): our pool, combinations, HUD plate row and ammo slots are written against `CuriosApi`, and the Accessories Compatibility Layer runs every Curios slot on Accessories, so the player sees one slot system. Boot check: #632 |
 | Artifacts | `artifacts` | 13.2.5 | MIT | About 45 Terraria-style accessories found in loot, worn in the pool; combinations join them (docs/accessories.md) |
 | Almost Unified | `almostunified` | 1.21.1-1.4.2+neoforge | LicenseRef-All-Rights-Reserved |  |
 | EMI | `emi` | 1.1.24+1.21.1+neoforge | MIT |  |
@@ -55,7 +55,7 @@ Dependencies pulled in automatically are listed under the mod that needs them. P
 | Aquamirae | `aquamirae` | 7.2.13 | LicenseRef-Obscuria-Modding-License (OML 1.3: modpacks, configs and data packs allowed; no re-hosting, no rebranding of the mod itself) | The oceans at Acts 3-5 (#327): the Ice Maze, Maze Mother (Act 4 mini), Captain Cornelia (Act 5, the Shell Horn); all its gear cut, materials kept for Tinkers (#347). Ledger: depths family |
 | Alex's Caves Continued | `alexs-caves-continued` | 1.1.3+neoforge-1.21.1 | LGPL-3.0-only | Rare cave biomes (Ian, 2026-11-29). Same line as Alex's Mobs Continued. Placed like Aquamirae: not tied to rings, with act set by depth and payout. Its bosses join the bosses family, its uranium becomes the pack's one uranium, and nuke block damage is off (#574). Ledger: depths family |
 | Lootr | `lootr` | 1.21.1-1.11.38.127 | LicenseRef-All-Rights-Reserved |  |
-| Create: Let The Adventure Begin | `create-let-the-adventure-begin` | 4.1.1 | GPL-3.0-only |  |
+| Create: Let The Adventure Begin | `create-let-the-adventure-begin` | 4.1.1 | GPL-3.0-only | Castles, bunker, Juno's house and the Nether roof house off; the rest wait for the Exile Lens tour (docs/worldgen.md, #40) |
 | Dungeons and Taverns | `dungeons-and-taverns` | v4.4.4 | LicenseRef-All-Rights-Reserved | Taverns, illager hideouts and small dungeons (Ian, 2026-11-29). ARR, kept as a download reference. **Owes its Exile Lens tour** and a check against YUNG's set and the Commons village pools before a real world is made (#569) |
 | Trek | `trek` | B0.6.2+mod | MIT | **On trial** (Ian, 2026-11-29: "villages off"). 150+ vanilla-style structures from a datapack shipped as a jar. Its village replacement is overridden off, because villages are Commons'. Its structures go through the #158 adoption tour, then it is kept, trimmed or cut (#573) |
 | Explorify | `explorify` | v1.6.6 | LicenseRef-All-Rights-Reserved | Small vanilla-style structures across the overworld (Ian, 2026-11-29). ARR, kept as a download reference. Owes the same Exile Lens tour and overlap check as Dungeons and Taverns (#569) |
@@ -91,9 +91,9 @@ Added 2026-11-29 from Part 8 of `docs/inspiration/2026-11-29-games-and-mods.md` 
 
 | Mod | Slug | Version | License | Notes |
 |---|---|---|---|---|
-| Tectonic | `tectonic` | 3.0.28-neoforge-21.1 | MIT |  |
+| Tectonic | `tectonic` | 3.0.28-neoforge-21.1 | MIT | Default preset (#40) |
 | Lithostitched | `lithostitched` | 1.8.1-neoforge-21.1 | MIT |  |
-| Terralith | `terralith` | 2.6.2 | LicenseRef-Stardust-Labs-License |  |
+| Terralith | `terralith` | 2.6.2 | LicenseRef-Stardust-Labs-License | Its structures and recipe changes off (`pack/config/terralith.json`, #40) |
 | TerraBlender | `terrablender` | 4.1.0.8 (beta) | LGPL-3.0-only |  |
 | Incendium Legacy | `incendium` | 5.4.4 (alpha) | LicenseRef-Stardust-Labs-License | Alpha build. Brings its own weapons: convert or cut per the gear rule |
 | Amplified Nether | `amplified-nether` | 1.2.16 | LicenseRef-Stardust-Labs-License |  |
@@ -129,6 +129,7 @@ Added 2026-11-29 from Part 8 of `docs/inspiration/2026-11-29-games-and-mods.md` 
 | Create: Power Grid | `power-grid` | 0.6.2 | Apache-2.0 |  |
 | Create: Diesel Generators | `create-diesel-generators` | 1.21.1-1.3.16 | MIT |  |
 | Create: Better Motors | `create-better-motors` | 4.0.0 | MIT |  |
+| Create Horse Power | `create-horse-power` | mc1.21.1-1.1.0 | MIT | The Horse Crank, Act 1: a leashed draft animal walking a path turns a shaft (donkeys, mules and llamas too, `pack/config/createhorsepower-server.toml`). Modrinth lists JEI as required, but its `neoforge.mods.toml` (tag mc1.21.1-1.1.0) requires only Create and it has no JEI plugin; JEI is in the pack anyway, hidden under EMI (DESIGN-CALLS, #338) |
 | Create: Stats & Power | `create-graphs-power` | 1.16.0 | MIT |  |
 
 ## Create addons: processing and materials
@@ -158,7 +159,7 @@ Added 2026-11-29 from Part 8 of `docs/inspiration/2026-11-29-games-and-mods.md` 
 | Petrol's Parts | `petrols-parts` | 1.21.1-1.3.8 | LicenseRef-All-Rights-Reserved |  |
 | Create Encased | `create-encased` | 1.21.1-1.10.1-fix1 | MIT |  |
 | Create: Mixed Casing | `create-mixed-casing` | 1.1.1 | MIT |  |
-| Create: Power Loader | `create-power-loader` | 2.0.5-mc1.21.1 | MIT | Kept; chunk loading belongs to Outpost Deeds, so mitigate access to its loaders if they are needed (Ian, 2026-11-28; #72) |
+| Create: Power Loader | `create-power-loader` | 2.0.5-mc1.21.1 | MIT | Not needed, so both loaders are cut (Ian, 2026-11-28: keep only if needed; #72): recipes removed and every mode off (`pack/config/create_power_loader-server.toml`). Create trains run through unloaded chunks on their own, and stations sit in towns or under Outpost Deeds, which keep chunks loaded. The jar is a candidate to drop |
 | Create: Mobile Packages | `create-mobile-packages` | 1.21.1-0.7.8 | MIT |  |
 | Create: Frogport Reworked | `create-frogport-reworked` | 1.0.1 | LicenseRef-All-Rights-Reserved |  |
 | Create Contraption Terminals | `create-contraption-terminals` | 1.21.1-1.4.0 | MIT | Kept; to be retooled so it does not stand up Tom's Simple Storage as a second storage system (Ian, 2026-11-28; #73) |
@@ -173,6 +174,7 @@ Added 2026-11-29 from Part 8 of `docs/inspiration/2026-11-29-games-and-mods.md` 
 | Mod | Slug | Version | License | Notes |
 |---|---|---|---|---|
 | AstikorCarts Redux | `astikorcarts-redux` | 1.2.4 | MIT | Act 1 animal-drawn supply and animal carts, plows and other farm vehicles (#335) |
+| Horseman | `horseman` | 1.5.13 (NeoForge 1.21.1) | MIT | Riding fixes: hitch to a fence with a lead, a saddled horse stays where you left it, swimming, boats. Its Copper Horn is the Herder's whistle: binding a horse needs the Training perk (Core `exile/perk_uses/horseman.json`); hotbar error text off (`pack/config/horseman-server.toml`, #337) |
 | Create Aeronautics | `create-aeronautics` | 1.3.3+mc1.21.1 | LicenseRef-Simulated-Project-License | Ships, propellers and the Eco-style work vehicles (#381). Back 2026-11-29 (Ian) |
 | Sable | `sable` | 2.0.6+mc1.21.1 | LicenseRef-PolyForm-Shield-License-1.0.0 | Aeronautics' physics. One substep per tick (`pack/config/sable-server.toml`); `exile_compat` skips the step in a dimension with nothing to simulate (#203) |
 | Create: Ballast | `create-ballast` | 0.1.1 | LicenseRef-All-Rights-Reserved |  |
@@ -445,8 +447,8 @@ with the hostile and wild mobs above; where this wave and that fauna pass disagr
 | Placebo | `placebo` | 1.21.1-9.9.4 | MIT | apothic-attributes, apothic-enchanting, apothic-spawners |
 | Puzzles Lib | `puzzles-lib` | v21.1.66-mc1.21.1+neoforge | MPL-2.0 | better-animations-collection, diagonal-fences, diagonal-walls, diagonal-windows, stoneworks |
 | Collective | `collective` | 8.88 | ARR | just-mob-heads, double-doors |
-| Accessories | `accessories` | 1.1.0-beta.54 | MIT | immersive-lanterns |
-| Accessories Compatibility Layer | `accessories-compat-layer` | 0.1.13 | MIT | Runs Curios items on Accessories so there is one slot screen (one-mod rule). Known gaps upstream: Curios active states and `ICurioSlotExtension` |
+| Accessories | `accessories` | 1.1.0-beta.54 | MIT | immersive-lanterns. Kept with Curios on purpose (#516): Immersive Lanterns needs it, and with the compatibility layer it is the one slot system underneath both APIs |
+| Accessories Compatibility Layer | `accessories-compat-layer` | 0.1.13 | MIT | Why Curios and Accessories can both stay (#516): it mixes into Curios (optional dependency, Curios >= 9.5.1; ours is 9.6.1) so Curios' slots, payloads and button run on Accessories, one slot system and one screen (one-mod rule). Known gaps upstream: Curios active states and `ICurioSlotExtension`; our code uses neither. Our code does use two Curios internals besides the API, `common.inventory.CurioSlot` (the inventory's accessory slots, `compat/CuriosAccessories`) and `CPacketToggleRender` (the hide toggle, `compat/client/CuriosCompat`), which the layer redirects; check both at the boot (#632) |
 | oωo (owo-lib) | `owo-lib` | 0.12.15.6-beta.1 | MIT | accessories (Modrinth does not list it; boot run 15 found it); the Aether |
 | TxniLib | `txnilib` | 1.0.24 | ? | immersive-lanterns |
 | Searchables | `searchables` | 1.0.2 | MIT | controlling; client only |
