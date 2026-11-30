@@ -442,3 +442,24 @@ Ian asked for each of these by name; the calls below settle how they fit the rul
 6. **Kept with one verb each:** WATUT (see what other players are doing), Crafting Tweaks (rearrange a crafting grid;
    bought cells must stay locked, #571), Explorify and Moog's Voyager Structures (places to find; spacing and overlap
    with the other structure mods is #569). The ten Macaw's mods are settled in the decor ledger (#570).
+
+## mods added 2026-11-29: Woodworks, Stack Refill, Perception, Effect Timer Plus (#608)
+
+Added at Ian's request on 2026-11-29 and fitted under the wire-in pass (AGENTS.md, "Boot tests paused"). Defaults
+applied; the boot check is deferred to #632.
+
+1. **Woodworks is cut down to two looks** (rule 1 and the looks rule, #615). Almost every piece duplicates one the pack
+   already settled, so it is off in `pack/config/woodworks-common.toml` and cut in the decor ledger: the sawmill (the
+   carpentry bench shapes wood), wooden chests, trapped chests and the bamboo closet (as Quark's variant chests, #16),
+   ladders (Quark's), beehives (Friends & Foes'), leaf piles (Quark's leaf carpets) and its village swaps (Commons
+   owns villages). Kept: boards, a look of each wood's planks in Chipped's planks group, and wooden chiseled
+   bookshelves, a look of the vanilla chiseled bookshelf; both are made at a carpenter's table, their own recipes off.
+   The plain wooden bookshelves share the chiseled ones' switch, so they stay registered and are hidden as duplicates
+   of Quark's bookshelf of the same wood. Option for Ian: drop the mod, since two looks are all it now brings.
+   Every Compat's Woodworks copies for modded woods (`everycomp:abnww/...`) are not handled yet (#608).
+2. **Stack Refill is kept as shipped.** Its verb is refilling the hand from the inventory when the last item of a stack
+   is used. Quark's Automatic Tool Restock is already off, so it is the one refill.
+3. **Perception is kept as shipped** (client only). It adds projectile and entity trails and a directional shake from
+   loud sounds. It has no items. Its fps cost goes into the #36 budget, and turning the shake down is a player setting.
+4. **Effect Timer Plus is kept as shipped** (client only). It adds a countdown and strength on status effect icons
+   and nothing else. Its look against the UI kit is checked with the other HUD pieces (#592).
