@@ -2,6 +2,7 @@
   "exile_core.skill.mining": "Mining",
   "exile_core.skill.logging": "Logging",
   "exile_core.skill.farming": "Farming",
+  "exile_core.recipe_skill.needs": "Needs %1$s %2$s",
   "exile_core.skill.fishing": "Fishing",
   "exile_core.skill.exploration": "Exploration",
   "exile_core.skill.trade": "Trade",

@@ -6307,10 +6307,10 @@
     },
     {
       "id": "fruitsdelight:chorus_jam_block",
-      "act": 1,
+      "act": 8,
       "change": "keep",
       "skill": "cooking",
-      "level": 5,
+      "level": 55,
       "station": "exile:kitchen"
     },
     {
@@ -6348,16 +6348,12 @@
     {
       "id": "fruitsdelight:cranberry",
       "act": 0,
-      "change": "keep",
-      "skill": "farming",
-      "level": 1
+      "change": "merge"
     },
     {
       "id": "fruitsdelight:cranberry_bush",
       "act": 0,
-      "change": "keep",
-      "skill": "farming",
-      "level": 1
+      "change": "merge"
     },
     {
       "id": "fruitsdelight:cranberry_cauldron",
@@ -6378,8 +6374,7 @@
     {
       "id": "fruitsdelight:cranberry_crate",
       "act": 0,
-      "change": "keep",
-      "station": "exile:workbench"
+      "change": "merge"
     },
     {
       "id": "fruitsdelight:cranberry_jam",

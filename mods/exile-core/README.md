@@ -256,6 +256,13 @@ and mods per station, with a default station for the rest. A recipe crafts only 
 (`exile_core:hand`, also any vanilla crafting menu, via `CraftingMenuStationMixin`) makes the recipes named for it
 plus any one-ingredient recipe nothing names. The vanilla crafting table no longer opens; it is a part, made on a stump.
 
+A few recipes belong to a skill, not their station: `data/<ns>/exile/recipe_skills/*.json` (`RecipeSkills`) names
+recipes (ids or globs) with a skill, a level and XP per craft. Below the level every station refuses them with a line
+saying what they need; at it they train that skill instead of the station's. Opt-in, recipe by recipe: the ledger's
+skill and level columns are not enforced here. Grafting (`fruitsdelight:graft/*`, Farming 10) is the first (#696).
+Picking pays too: a `"use"` entry in `exile/skill_xp` pays when a right-click changes a block in the named state
+(fruit on leaves, a ripe bush), and breaking it pays nothing.
+
 ### Big grids (issue #700)
 
 The stump is one `StationKind` of the grid station block (`CraftingStumpBlock`, `CraftingStumpBlockEntity`; one block

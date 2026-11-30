@@ -641,6 +641,44 @@ toward perks this player hasn't seen; perks need icons; skill level passively af
     value. Note for Ian: furniture value raises the home score, so it lifts the XP multiplier for every skill a
     little. The 14 still unread are #744.
 
+## skills: asymmetry is fine, more is better (Ian, 2026-11-29)
+
+Ian: "With the new skill system hiding skills and perks, I'm ok with asymmetry now. We can have as many skills and
+perks as we want, including niche ones - in fact, I'm ok with more than less, especially for more 'comedic' effect as
+long as skills have meaningful progression, perks, and passive scaling bonuses and don't impact performance."
+
+Players never see the full list (discovery first, above), so the list no longer has to look balanced. This lifts:
+
+1. **No fixed count and no equal areas.** "An even 30" and "ten per area" were the shape of a visible tree. The 30
+   in [skills-30.md](skills-30.md) are the core, not a cap. An area may hold more skills than another.
+2. **No fixed constellation shape.** A skill may have one, two, three or more branches, and a branch may be shorter
+   than five. Node levels stay on the 15/30/50/70/90 steps; a branch ends in a capstone at 90 if it reaches it.
+3. **Niche and comedic skills are welcome.** A skill can be small and silly (it still has to clear the bar below).
+4. **Backgrounds don't need to cover every skill.** A background gives a head start in the skills it names; a niche
+   skill can have none.
+
+What every skill still needs (Ian's bar), checked before it lands:
+
+- **Meaningful progression:** trained by at least one action no other skill trains (rule: every action trains exactly
+  one skill, so a niche skill owns a narrow action or carves one out of a broad skill, named in its row), and fixed
+  unlocks at levels from 1 to 99, at least one at each tier (20, 45, 70) and one at 99.
+- **Perks:** at least one branch, every node a verb (the skills tab's rule), none repeating another skill's node or a
+  feat.
+- **A passive scaling bonus:** a flat bonus row (one or two stats at 99) that `skills/SkillPassives` reads.
+- **No performance cost:** a skill is data (one `exile/skills/<id>.json`), its XP comes from an event the game
+  already fires (no per-tick scan per skill or per player), and its passives are read at the moment of the action.
+  Adding a skill must not add work to a tick.
+
+Defaults set:
+
+5. **The draft is unchanged.** It deals only perks of skills you have found, at levels you have reached, so more
+   skills don't thin anyone's offers; one draft per character level stays (#547's recommendation).
+6. **Character XP is unchanged.** Every skill level still pays its new level in character XP, so a niche skill is a
+   real way to level. Character level still caps at 100.
+7. **Code follows the data.** `Skill` in `libs/exile-rules` is a closed enum of the 21; #548 makes the skill set
+   come from the skill JSON so a new skill is one file, not a code change.
+8. **Comedic still means a verb.** A joke skill earns its laugh from what you can do, not from numbers or text alone.
+
 ## acts 5-9 kits (#533)
 
 The Acts 5 to 9 kits (`docs/inspiration/2026-11-29-acts-5-9-in-full.md`) held to the rules on 2026-11-29. The full
@@ -1152,6 +1190,30 @@ Defaults (rule 10; say if any should change):
 10. **Lili's Pottery keeps its wheel and kiln for glazed decor.** Whether its kiln should yield to Exile Core's kiln
     is open in #583. Smoker keeps its one block.
 11. **The wandering gardener is cut.** It has no config, so a spawn hook removes it.
+
+## decocraft: the ornament catalogue (#758)
+
+Ian added Decocraft on 2026-11-29 ("aww yea"). These calls were made against the rules and applied.
+
+1. **One job: the ornament catalogue.** Every piece is made at one Decobench from Raw Material and dye, and its price is
+   in red, green and blue dye. No other mod sells looks for dye, and most of its 3,527 pieces (toys, food props,
+   flags, signs, seasonal decor, shop fittings, clutter) have no counterpart in the pack. The bench is an allowed menu
+   for the same reason Chipped's benches are: a catalogue of that size has no in-world surface. Its Deco Brush switches
+   a placed piece between its looks.
+2. **Its duplicate jobs stay for now (Ian's call, #758).** The Decobench lists everything in its tabs from code, so
+   pieces can't be hidden or gated there one by one. Its 405 seats, 392 beds (which set spawn), storage pieces and
+   lamps keep their upstream behaviour beside Handcrafted, Macaw's and vanilla. Options: (a) keep the whole catalogue
+   (applied); (b) a small Exile Core hook that filters the bench's list by an item tag; (c) that hook for beds only.
+3. **Act 1, at the bench's iron.** The Decobench and Decomposer take logs, planks and an iron ingot, now as
+   `#minecraft:logs`, `#minecraft:planks` and `#c:ingots/iron` (rule 7). Iron is the hardware metal (material roles),
+   so the catalogue opens at Act 1, after Handcrafted and Macaw's (Act 0). Every piece is Act 1, Construction 5.
+4. **Raw Material is finite.** The Decomposer eats gathered dirt, podzol, stone, cobblestone and wooden blocks, and
+   burns coal or charcoal (both on the fuel table; its fuel list is code). Nothing is made from nothing (rule 5).
+5. **Furniture scores come from its own definitions** (`exile/furniture/decocraft.json`): beds 10, seats 3, lamps and
+   surfaces 2, storage 2 where the piece holds items, sinks 5, toilets 3, everything else decor 1. Rooms follow its
+   tabs (kitchen and food: kitchen; comfort and laundry: bedroom; hobby: workshop; tech: study; medieval: museum).
+6. **Its Essential ad button is hidden.** Decocraft bundles Essential's partner button on the title screen, which offers
+   to install Essential. `pack/config/essential-mod-partner/hide_buttons.txt` turns it off for every player.
 
 ## bestiary: only the creatures this world can hold
 
