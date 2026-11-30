@@ -1,6 +1,6 @@
 # Handoff
 
-**Last updated:** 2026-11-29 20:07 MST, by local-agent-mode-eng-journal: Biofuel is the refinery's renewable feed (7dfb80b9): Oritech's refinery/biodiesel is back, reading Diesel Generators' #c:biodiesel (1000 mB + catalyst bead -> 500 mB diesel, 200 mB naphtha), so the farm line (ferment et… Earlier hand-offs are under Deltas and in `ej handoff log`.
+**Last updated:** 2026-11-29 20:53 MST, by local-agent-mode-eng-journal: Reconciled the diverged main (#746) by merging, not force-pushing. Earlier hand-offs are under Deltas and in `ej handoff log`.
 
 ## Handoff policy
 
@@ -268,6 +268,7 @@ The older epics and backlog (59 one-line entries from #3 to #640, filed before t
 
 <!-- composite:deltas · newest first; Composite rewrites this block on every merge (ej handoff merge / merge_handoff) -->
 - _Older hand-offs, a line each; `ej handoff log` has them whole:_
+- **2026-11-29 20:53 MST** · local-agent-mode-eng-journal · `h-36d67a` — Reconciled the diverged main (#746) by merging, not force-pushing. **Next:** #697: install the 15 missing jars, re-run regen.sh without REGEN_ALLOW_MISSING, and fold Superb Warfare's removals. **Issues:** closed #746.
 - **2026-11-29 20:07 MST** · local-agent-mode-eng-journal · `h-e24047` — Biofuel is the refinery's renewable feed (7dfb80b9): Oritech's refinery/biodiesel is back, reading Diesel Generators' #c:biodiesel (1000 mB + catalyst bead -> 500 mB diesel, 200 mB naphtha), so the farm line (ferment ethanol, press plant oil, mix biodiesel) r… **Next:** #759: at the next boot, pipe biodiesel into a refinery with catalyst beads and confirm diesel and naphtha come out (EMI shows oritech:refinery/biodiesel).
 - **2026-11-29 20:02 MST** · local-agent-mode-eng-journal · `h-0f60e4` — Mod wave 1129d on main (901e022b, 315e42a2). **Next:** At the #632 boot, run the checks in the issue comment: no duplicate skyroot set from Ascended Quark or Every Compat, gold trims calm piglins on Tinkers armour, the count of Delightful Creators' fallb… **Issues:** opened #757.
 - **2026-11-29 19:55 MST** · local-agent-mode-eng-journal · `h-3733f6` — Engineering weave (#759): the core tech mods now hand off both ways. **Next:** #759: at the #632 boot (or any later one), check the four swapped recipes in EMI, a crushed ore in the fragment forge and pulverizer, and the four in-world flows. **Issues:** opened #759.
@@ -277,7 +278,6 @@ The older epics and backlog (59 one-line entries from #3 to #640, filed before t
 - **2026-11-29 19:36 MST** · local-agent-mode-eng-journal · `h-051440` — Skills are discovery-first and leveling is a draft (Ian, 2026-11-29). **Next:** #632's single boot: run the draft flow (comment on #632 lists the checks). **Issues:** opened #740, #741, #744.
 - **2026-11-29 19:33 MST** · local-agent-mode-eng-journal · `h-89981d` — Specialists' verbs landed (fa5fe856).
 - **2026-11-29 19:30 MST** · local-agent-mode-eng-journal · `h-3f110f` — #552 landed (d674c479). **Next:** #736: Tinkers wands and staves replace the test wand, and Iron's non-projectile spells go off at a far origin. **Issues:** opened #735, #736, #737; closed #552.
-- **2026-11-29 19:21 MST** · local-agent-mode-eng-journal · `h-8896d5` — Big grids (#700): recipes up to 6x6 (exile_core:shaped, NeoForge pattern limit raised) at three new grid stations, the workbench (4x4, Act 1), engineering bench (5x5, Act 4) and grand assembly table (6x6, Act 7), built as one block family with the stump and t… **Next:** #723: multiblock caps (a bare station one ring below its cap), ring 4-6 skill-level and part gates on cells, drawn station art (6x6 cells are ~2.5 px on one block top), and the skill stations; the ma… **Issues:** opened #700, #723, #748; closed #748.
 <!-- /composite:deltas -->
 
 Earlier plain-text deltas: [docs/handoff/deltas-archive.md](docs/handoff/deltas-archive.md).
