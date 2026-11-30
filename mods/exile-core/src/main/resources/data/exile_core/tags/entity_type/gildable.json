@@ -449,6 +449,10 @@
     {
       "id": "friendsandfoes:crab",
       "required": false
+    },
+    {
+      "id": "alexscaves:gloomoth",
+      "required": false
     }
   ]
 }

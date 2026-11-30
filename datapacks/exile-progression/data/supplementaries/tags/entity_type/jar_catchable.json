@@ -671,6 +671,10 @@
       "required": false
     },
     {
+      "id": "alexscaves:gloomoth",
+      "required": false
+    },
+    {
       "id": "crittersandcompanions:dragonfly",
       "required": false
     },
