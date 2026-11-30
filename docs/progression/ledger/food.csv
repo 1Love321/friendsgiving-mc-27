@@ -133,7 +133,7 @@ farmersdelight,farmersdelight:full_tatami_mat,Full Tatami Mat,block,0,Tatami,,,,
 farmersdelight,farmersdelight:half_tatami_mat,Half Tatami Mat,block,0,Tatami,,,,keep,none,,
 farmersdelight,farmersdelight:rice_bale,Rice Bale,block,0,Nine rice panicles,,,,keep,none,,
 farmersdelight,farmersdelight:rice_bag,Bag of Rice,block,0,Nine rice,,,,keep,none,,
-farmersdelight,farmersdelight:tree_bark,Tree Bark,block,0,Stripping logs with a dagger or axe,,,,keep,none,,Compost and organic compost input
+farmersdelight,farmersdelight:tree_bark,Tree Bark,block,0,Stripping logs with a dagger or axe,,,,merge,datapack,exile_tinkers:bark_strip,"One bark item (#652): the cutting board strips logs into the bark strip, and organic compost, paper and Pale Jane take #exile_core:bark_strips (tools/progression/merge_item.py)"
 farmersdelight,farmersdelight:wooden_basket,Basket,block,0,Planks,,,,keep,none,,
 farmersdelight,farmersdelight:bamboo_basket,Bamboo Basket,block,0,Bamboo,,,,keep,none,,
 farmersdelight,farmersdelight:rope,Rope,item,0,Merged into Supplementaries rope (ruling R4),,,,merge,datapack,supplementaries:rope,"One rope. FD rope recipes removed; rope fence, gate and safety net take #c:ropes; chest loot gives Supplementaries rope; broken tomato vines leave Supplementaries rope (defaultTomatoVineRope)"

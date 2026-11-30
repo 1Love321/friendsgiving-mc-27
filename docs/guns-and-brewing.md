@@ -96,7 +96,11 @@ The keg (Brewin' and Chewin') is the pack's fermenter for drinks, cheese and pre
 - **Food**: every drink and cheese gets a row in Exile Core's food tables (calories, group, spoilage). A filled keg is
   sealed storage (it keeps its contents when broken). Fermenting trains Cooking. Intoxication's saturation block is moot
   (the pack sets vanilla saturation to zero), and Tipsy stays as the small buff and balance cost the Alchemy tab gives ale.
-- **The keg's screen** stays for now (four input slots); an in-world keg is a follow-up.
+- **The keg is used by hand, with no screen (#498).** Lay ingredients in one at a time (any held item goes to its
+  four inputs), fill its base from a bucket, pour a drink from the tap into a held mug or bottle (the mod's own tap),
+  and take finished goods, or the last ingredient back, with an empty hand. Exile Core's `world/HandFed` does it
+  through the keg's own item and fluid capabilities (`KegHandUseMixin` replaces the call that opened the menu), so any
+  other container can be used the same way.
 
 ## Beverages are fluids
 

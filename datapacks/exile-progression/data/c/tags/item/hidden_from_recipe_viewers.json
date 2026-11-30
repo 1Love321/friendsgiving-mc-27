@@ -27514,6 +27514,10 @@
       "required": false
     },
     {
+      "id": "farmersdelight:tree_bark",
+      "required": false
+    },
+    {
       "id": "farmersdelight:wheat_dough",
       "required": false
     },
@@ -40895,6 +40899,30 @@
     },
     {
       "id": "neovitae:blood_light",
+      "required": false
+    },
+    {
+      "id": "neovitae:blood_orb_apprentice",
+      "required": false
+    },
+    {
+      "id": "neovitae:blood_orb_archmage",
+      "required": false
+    },
+    {
+      "id": "neovitae:blood_orb_magician",
+      "required": false
+    },
+    {
+      "id": "neovitae:blood_orb_master",
+      "required": false
+    },
+    {
+      "id": "neovitae:blood_orb_transcendent",
+      "required": false
+    },
+    {
+      "id": "neovitae:blood_orb_weak",
       "required": false
     },
     {

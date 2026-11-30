@@ -48,7 +48,10 @@
     "RetiredFurnaceMixin",
     "PortalGateMixin",
     "TwilightPortalLitMixin",
-    "RecipeManagerRulesMixin"
+    "RecipeManagerRulesMixin",
+    "KegHandUseMixin",
+    "BeeRoomTemperatureMixin",
+    "BeeRoomHumidityMixin"
   ],
   "client": [
     "ActionBarMixin",

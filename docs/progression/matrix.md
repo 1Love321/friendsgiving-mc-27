@@ -722,8 +722,8 @@ Recipe links (3 or more recipes) between two placed mods that the matrix doesn't
 | create_dragons_plus | create | 4 | `create:copper_sheet`, `create:item_drain` |
 | quark | supplementaries | 4 | `supplementaries:feather_block`, `supplementaries:soap` |
 | exile_core | oritech | 4 | `#c:ingots/prometheum`, `oritech:machine_core_1`, `oritech:motor`, `oritech:processing_unit` |
-| exile_core | enderio | 4 | `enderio:conduit_binder` |
 | exile_core | alloyed | 4 | `#c:plates/bronze` |
+| exile_core | enderio | 4 | `enderio:conduit_binder` |
 | alloyed | tconstruct | 4 | `#tconstruct:casts/multi_use/ingot`, `#tconstruct:casts/multi_use/nugget`, `#tconstruct:casts/single_use/ingot`, `#tconstruct:casts/single_use/nugget` |
 | alloyed | light_bulb_addon_create_crafts_and__addions | 4 | `light_bulb_addon_create_crafts_and__addions:steel_door`, `light_bulb_addon_create_crafts_and__addions:steel_hatch` |
 | accdelight | naturalist | 4 | `naturalist:fat` |

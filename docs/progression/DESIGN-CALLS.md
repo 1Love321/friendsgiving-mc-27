@@ -165,6 +165,20 @@ Spawn and Species (wave 3, `families/fauna.md`). Defaults are applied; each can 
    Species items are off (one route per output). Options: keep any as flavour. Default: off.
 8. **Quackling trades.** Duckling's quackling, a fisherman duck in swamps, trades in emeralds, which the pack cuts. Options: a general Core hook that turns any mod merchant's emerald trades into coins; cut the quackling. Default: keep it, with the hook pending (#640).
 
+1. **Quackling trades.** Duckling's quackling, a fisherman duck in swamps, trades in emeralds, which the pack cuts. Options: a general Core hook that turns any mod merchant's emerald trades into coins; cut the quackling. Default: keep it, with the hook pending (#640).
+2. **Locators (#426).** Alex's echolocator and endolocator and Ender Zoology's strange fish finder overlap the
+   Exploration skill's job of finding places. Options: keep; cut (Exploration finds places); keep as Exploration's
+   Act 4+ tools. Default applied: kept, each a different target (caves, End cities, fish).
+3. **Which duplicate keeps its spawn (#426).** Ten animals in two mods keep one spawn (`fauna_table.py` DEDUPE:
+   Alex's blobfish, catfish, elephant, komodo dragon and rhino over Naturalist's, Naturalist's tiger over Alex's).
+   Default applied: the richer mob stays; swapping one is a one-line change.
+4. **Wave-1 gear drops (#339).** Each of Naturalist's gear drops gets one verb in Tinkers' existing systems, no new
+   material: antler = bone material (handles), tooth = Sharpness input, scorpion gland = venom (venombone's
+   poison), fur = Tailoring hide, tortoise scute = vanilla's Turtle Shell input. Options for later: a Tinkers
+   antler material of its own; a serrated modifier for teeth. Default applied: the reuse above.
+5. **Fauna second wave (#339).** Options: Environmental (yak, reindeer; doubles deer and duck), none. Default applied:
+   none now; Meadow (#582) and Spawn (fauna wave 3, #644) fill the open niches. Revisit only for a niche that is empty.
+
 ## fishing
 
 1. **Tide's off-style names (#351).** Options: rename every Tide fish to a pack name; rename only names that clash;
@@ -357,6 +371,13 @@ the defaults applied, are in its notes:
 - [vitae.md](families/vitae.md#design-calls-default-applied): the Demon Realm reached through two stand-in rituals
   until Ars' brazier can open it; altar tiers 4 and 5 take certus and platinum, not dungeon drops; slates in the pool
   from Act 3; the kept sigil list.
+- **Blood orbs cut (#767), default applied.** No orb fills a soul network any more: sigils pay from the body bar
+  (#383), and a recipe that wanted an orb of tier N takes that altar tier's own piece, consumed: Sands of Vitae (tier 1:
+  lava crystal, blank rune), a blank rune (tier 2: ritual stone, wood brick path), blood-stained glass (tier 3: master
+  ritual stone, stone brick path), bloodstone brick (tier 4: worn stone brick path) and a platinum ingot (tier 5:
+  obsidian brick path). The two Demon Realm rituals, which drew 80,000 and 150,000 LP from the network, cost nothing;
+  the master ritual stone, Tenebrae stones and keys stay their gates. Alternative: pay those two rituals in Liquid
+  Resonance from a jar (a Core hook), if a free entry feels cheap in play.
 
 ## materials
 

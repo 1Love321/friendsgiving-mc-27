@@ -27,7 +27,7 @@ and every file below from it, and `--check` reports anything stale. DIR is a con
 | Spawns | Ten duplicate animals have one spawn: `neoforge:remove_spawns` (which runs after every add) takes out Naturalist's blobfish, catfish, elephant, komodo dragon and rhino (Alex's are richer), Alex's tiger (Naturalist's has four coats), and Naturalist's butterfly, caterpillar, rat and crab (Bok's butterflies, the settlement rat and Friends&Foes' crab cover them) | `datapacks/.../naturalist/neoforge/biome_modifier/exile_fauna_dedupe.json` |
 | Enchantments | Ender Zoology's and Alex's eight enchantments are on no table, trade or loot, because the vanilla family's enchantment tags replace every jar's lists | rows only |
 
-## Calls left to Ian (DESIGN-CALLS, issue #426)
+## Calls and checks (DESIGN-CALLS fauna, issue #426)
 
 - **Cosmetic hats** (decided 2026-11-29, Ian): the fedora, sombrero, novelty hat, frontiersman's cap, kimono, antler
   headdress, the three Enderman Overhaul hoods and the Wildfire's crown are **vanity only**. They are in
@@ -42,6 +42,10 @@ and every file below from it, and `--check` reports anything stale. DIR is a con
   ledger kind `miniboss`, no core and no ladder rung). The Wildfire keeps its crown fragments, and the crown they make
   is a vanity trophy.
 - **Which duplicate stays:** the dedupe list above is a default; swapping one is a one-line change in the table.
+- **Hunt trophies (#299):** nothing per species. Core's `HuntBanners` makes every species' banner from its spawn
+  egg's colours, so all 196 pages' mobs have one.
+- **Client and spawn check** (vanity slots, a worn cloak, mobs in their biomes, the dedupe in a real world, ETF
+  retextures): on the 0.2.0 playtest checklist (#672) and the consolidated boot (#632).
 
 ## Gotchas
 
@@ -56,8 +60,9 @@ and every file below from it, and `--check` reports anything stale. DIR is a con
 - Lore and behaviour lines (#426): `hostile_book.py` holds them for the seven mods' 149 pages, as `book.py` does for wave 1.
   `book_lines.py` writes both tables onto the pages that exist and into Core's `en_us.json`, touching nothing else, so it
   runs without the content index (`--check` to verify). `gen_fauna.py` points its pages at the keys, so a rerun keeps
-  them. Seven Naturalist pages (duck, turkey, dragonfly, crab, butterfly, caterpillar, rat) still have no lines: they
-  are the species the two fauna generators disagree on (switched off, or owned by another mod), left for that decision.
+  them. The seven switched-off Naturalist pages (duck, turkey, dragonfly, crab, butterfly, caterpillar, rat) are kept
+  for spawn eggs and kin; their lines say which mod's animal is the pack's one (2026-11-29, #426), and a world that
+  cannot spawn them hides them (#710).
 - Hides are tanned on the drying rack (2026-11-29): Naturalist's hide and Alex's kangaroo hide are in
   `#exile_core:raw_hides`, their leather shortcuts (smelting, the 2x2) are cut, and any mob's leather drop becomes
   `exile_core:raw_hide`. Tailoring's Tanning Pits (leather grades) are still to come. The two recipe-cut rows are
@@ -101,7 +106,7 @@ The inspiration wave (`docs/inspiration/2026-11-29-games-and-mods.md`) confirmed
 | Animal | Kept | Switched off | How |
 | --- | --- | --- | --- |
 | Duck | Duckling (white and mallard ducks in rivers; Ian, 2026-11-29, #614) | Naturalist, Hybrid Birds | Hybrid Birds' by `duckling/neoforge/biome_modifier/one_duck.json`; its and Naturalist's duck meat and eggs merge into Duckling's, and the turducken takes Duckling's duck |
-| Turkey | Hybrid Birds (its goose lays eggs, its turkey fattens, and the turducken) | Naturalist | Naturalist's own `blacklist/blacklist_<mob>` biome tags take `#minecraft:is_overworld` |
+| Turkey | Hybrid Birds (its goose lays eggs, its turkey fattens, and the turducken); Autumnity's placed roast turkey is the dish (Ian, 2026-11-29, #657) | Naturalist, WilderNature | Naturalist's own `blacklist/blacklist_<mob>` biome tags take `#minecraft:is_overworld`; WilderNature's by `wildernature/neoforge/biome_modifier/one_turkey.json` |
 | Dragonfly | Critters and Companions (its wings tame the jumping spider; it wears armour) | Naturalist | as above. This loses Naturalist's froglass, which only its dragonfly drops |
 | Crab | Quark (already ledgered) | Naturalist | as above |
 | Rat | Exile Legends (the vermin `VerminSpawner` sends to food stores) | Naturalist | as above, with its caught rat |
@@ -137,15 +142,23 @@ The inspiration wave (`docs/inspiration/2026-11-29-games-and-mods.md`) confirmed
   cages.
 - Food: there is no row for Naturalist's `cooked_fish_fillet`. 2.0.7 has a name for it but registers no item.
 
-### Open (#339)
+### Settled (#339, 2026-11-29)
 
-Boot: run 15 in `pack/BOOT-TEST.md`. Every species summons and ticks; nothing has been checked in a client yet. The
-butterfly switch-off came after that run, when Bok's landed on main.
-
-- Each species needs its row in the design document's fauna table (climate band, alleles) and wild-population rules
-  (#21).
-- Art: retexture to the pack look through Entity Texture Features (the inspiration wave), or leave them as they are.
-- Second wave: water buffalo, seal, yak and elk, bison.
+- **Design rows:** every kept species has its row (climate band, what it gives, alleles for the bred poultry) and the
+  wild-population rules are written, in the encyclopedia's Flora, fauna and food tab
+  (`tools/encyclopedia/src/flora-fauna-and-food.md`, "The wild-animal mods, species by species").
+- **Gear calls:** antler is Tinkers' bone material (`#tconstruct:bones`); a tooth is 4 points of Sharpness beside
+  quartz (`tconstruct/recipe/tools/modifiers/fauna/sharpness_tooth.json`); a scorpion gland melts to 500 mB of
+  venom, so venombone carries the poison; fur stays a Tailoring hide (`#exile_core:hides`); the tortoise drops
+  vanilla's turtle scute, already the Turtle Shell input. Pearl necklaces are Curios necklaces and Exile Tinkers'
+  accessory category takes them (#143). The grappling hook's range from Agility waits on its own issue.
+- **Second wave, defaulted lean (one animal per niche):** Meadow's stock came in with the Let's Do fit (#582), and
+  Spawn is fauna wave 3's (#644); Friends & Foes is in the hostile pass. Environmental is not taken: its deer and duck
+  double animals the pack has, and its yak and reindeer fill the cold-grazer niche the mammoth and Alex's moose
+  already hold (DESIGN-CALLS fauna 5).
+- **Checks:** the client play check is on the 0.2.0 playtest checklist (#672); Core's food-row and bestiary load
+  check is on the consolidated boot (#632). Boot test deferred to #632.
+- Art (Entity Texture Features retextures) stays with the playtest.
 
 ## Wave 3: Spawn and Species
 
