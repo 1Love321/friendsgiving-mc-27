@@ -26890,6 +26890,18 @@
       "required": false
     },
     {
+      "id": "fruitsdelight:cranberry",
+      "required": false
+    },
+    {
+      "id": "fruitsdelight:cranberry_bush",
+      "required": false
+    },
+    {
+      "id": "fruitsdelight:cranberry_crate",
+      "required": false
+    },
+    {
       "id": "fruitsdelight:durian_helmet",
       "required": false
     },

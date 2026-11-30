@@ -149,7 +149,7 @@ No KubeJS (ROSTER.md: data packs instead). In order of preference:
   writes `weave.md` (hand-offs, who takes parts from whom, islands) and fails on a broken one.
 - **Config** `pack/config/<file>` for common, client and server configs alike. NeoForge 21.1 reads server configs from `config/` (a world's `serverconfig/` only overrides them), and `defaultconfigs/` only seeds a file that does not exist yet, so a pack value there never reaches an instance that already ran.
   Write only the keys the pack changes, with a comment saying why; NeoForge fills in the rest.
-- **Exile Core data** (per-mod files only): `exile/skill_xp/<mod>.json`, `exile/furniture/<mod>.json`,
+- **Exile Core data** (per-mod files only): `exile/skill_xp/<mod>.json`, `exile/recipe_skills/<mod>.json`, `exile/furniture/<mod>.json`,
   `exile/machine_xp/<mod>.json` (see `docs/wiring.md`). Crafting recipes are assigned to stations in
   `exile/stations/<station>.json` (by recipe, output tag or mod; see `mods/exile-core/README.md`, Crafting at Act 0).
   Key tech items take big grids (#700): `exile_core:shaped` patterns up to 6x6, specified per mod in

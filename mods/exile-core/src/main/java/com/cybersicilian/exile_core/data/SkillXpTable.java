@@ -29,6 +29,11 @@ import net.minecraft.world.level.block.state.properties.Property;
  * file names), whatever order the files load in. A block with an {@code age} property (crops, colonies) pays only when
  * fully grown, so planting and breaking a seedling trains nothing. Blocks with no entry give no XP and cost the base
  * work calories. Roster mods' entries live in one file per mod beside {@code vanilla.json} (docs/wiring.md).
+ *
+ * <p>An entry with a {@code "use"} object pays for picking, not breaking: a right-click that changes a block standing in
+ * that state (every named property at the named value) pays the award, and breaking it pays nothing. Fruit on Fruits
+ * Delight's leaves: {@code "fruitsdelight:peach_leaves": { "xp": 2, "use": { "type": "fruits", "persistent": "false" } }}
+ * ({@link com.cybersicilian.exile_core.event.WorkEvents#onUse}).
  */
 public final class SkillXpTable extends SimpleJsonResourceReloadListener {
     public static final SkillXpTable INSTANCE = new SkillXpTable();
@@ -36,9 +41,21 @@ public final class SkillXpTable extends SimpleJsonResourceReloadListener {
 
     public record Award(Skill skill, double xp, double calories) {}
 
+    /** A picking award: paid when a right-click changes a block standing in {@code state} (property name to value). */
+    public record Use(Map<String, String> state, Award award) {
+        public boolean matches(BlockState s) {
+            for (Map.Entry<String, String> e : state.entrySet()) {
+                Property<?> p = s.getBlock().getStateDefinition().getProperty(e.getKey());
+                if (p == null || !e.getValue().equals(valueName(s, p))) return false;
+            }
+            return true;
+        }
+    }
+
     private final Map<ResourceLocation, Award> byBlock = new HashMap<>();
     private final List<Map.Entry<TagKey<Block>, Award>> byTag = new ArrayList<>();
     private final List<Map.Entry<TagKey<Block>, Award>> fallbackTags = new ArrayList<>();
+    private final Map<ResourceLocation, List<Use>> byUse = new HashMap<>();
 
     private SkillXpTable() { super(new Gson(), "exile/skill_xp"); }
 
@@ -47,6 +64,7 @@ public final class SkillXpTable extends SimpleJsonResourceReloadListener {
         byBlock.clear();
         byTag.clear();
         fallbackTags.clear();
+        byUse.clear();
         files.forEach((file, json) -> {
             try {
                 JsonObject root = json.getAsJsonObject();
@@ -55,7 +73,11 @@ public final class SkillXpTable extends SimpleJsonResourceReloadListener {
                     JsonObject o = e.getValue().getAsJsonObject();
                     Skill skill = Skill.valueOf((o.has("skill") ? o.get("skill").getAsString() : fileSkill).toUpperCase(Locale.ROOT));
                     Award a = new Award(skill, JsonTables.num(o, "xp", 0), JsonTables.num(o, "calories", BASE_WORK_CALORIES));
-                    if (JsonTables.isTag(e.getKey())) {
+                    if (o.has("use")) {   // a picking award, by block id only
+                        Map<String, String> state = new HashMap<>();
+                        o.getAsJsonObject("use").entrySet().forEach(u -> state.put(u.getKey(), u.getValue().getAsString()));
+                        byUse.computeIfAbsent(ResourceLocation.parse(e.getKey()), k -> new ArrayList<>()).add(new Use(Map.copyOf(state), a));
+                    } else if (JsonTables.isTag(e.getKey())) {
                         boolean fallback = o.has("fallback") && o.get("fallback").getAsBoolean();
                         (fallback ? fallbackTags : byTag).add(
                                 Map.entry(TagKey.create(Registries.BLOCK, ResourceLocation.parse(e.getKey().substring(1))), a));
@@ -67,8 +89,8 @@ public final class SkillXpTable extends SimpleJsonResourceReloadListener {
                 ExileCore.LOGGER.error("Bad skill XP file {}: {}", file, ex.getMessage());
             }
         });
-        ExileCore.LOGGER.info("Exile Core: {} block, {} tag and {} fallback tag XP entries", byBlock.size(), byTag.size(),
-                fallbackTags.size());
+        ExileCore.LOGGER.info("Exile Core: {} block, {} tag, {} fallback tag and {} picking XP entries", byBlock.size(),
+                byTag.size(), fallbackTags.size(), byUse.size());
     }
 
     /** The award for breaking this block, or null. */
@@ -79,6 +101,19 @@ public final class SkillXpTable extends SimpleJsonResourceReloadListener {
         for (Map.Entry<TagKey<Block>, Award> t : byTag) if (state.is(t.getKey())) return t.getValue();
         for (Map.Entry<TagKey<Block>, Award> t : fallbackTags) if (state.is(t.getKey())) return t.getValue();
         return null;
+    }
+
+    /** The picking award for right-clicking a block in this state, or null. */
+    public Use forUse(BlockState state) {
+        List<Use> uses = byUse.get(BuiltInRegistries.BLOCK.getKey(state.getBlock()));
+        if (uses == null) return null;
+        for (Use u : uses) if (u.matches(state)) return u;
+        return null;
+    }
+
+    /** A property's value as its serialized name ({@code "fruits"}, {@code "4"}, {@code "false"}). */
+    static <T extends Comparable<T>> String valueName(BlockState state, Property<T> p) {
+        return p.getName(state.getValue(p));
     }
 
     /** False for a block whose {@code age} property is below its maximum (an unripe crop); true for everything else. */
