@@ -289,6 +289,10 @@ file = "config/dynamictrees-server.toml"
 hash = "b3e60ed5b29fd97049df6a76ab32b036ceb2c2e083cf1d7dcb830f104750c738"
 
 [[files]]
+file = "config/essential-mod-partner/hide_buttons.txt"
+hash = "ceb617ce488650fa38414a104d069c8d3e7c14538e8d4a56efc69184400b3eb1"
+
+[[files]]
 file = "config/everycomp-entries.toml"
 hash = "6e2a14be48810e735db5b754003f18e6c72a8c6de9e805b432f9670cb1b8d14a"
 
@@ -1167,6 +1171,11 @@ metafile = true
 [[files]]
 file = "mods/data-anchor.pw.toml"
 hash = "d025359648bc99d4eec57a159fe07ba3638c519a7b568b414041fe15fb196066"
+metafile = true
+
+[[files]]
+file = "mods/decocraft.pw.toml"
+hash = "e07e26a8bf2af1dd03c09f0361cc0b0067fbc20c8f0612c9f800113427b12c9d"
 metafile = true
 
 [[files]]

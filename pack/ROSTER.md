@@ -280,6 +280,7 @@ Added 2026-11-29 from Part 8 of `docs/inspiration/2026-11-29-games-and-mods.md` 
 | Double Doors | `double-doors` | 7.5 | LicenseRef-All-Rights-Reserved | Both sides (Ian, 2026-11-29). A pair of doors, gates or trapdoors opens together. Needs Collective. Client check: #571 |
 | Trading Post | `trading-post` | v21.1.1-1.21.1-NeoForge | MPL-2.0 | Both sides (Ian, 2026-11-29). One block that trades with every merchant within 24 blocks. In this pack those are Commons townspeople, who keep shop for their trade at their town market's prices in coins (`world/TownShop`), and Legends' road peddlers at the square. Paid from the purse like any trade window. Needs Puzzles Lib |
 | Dusty Decorations | `dusty-decorations` | 2.3.2 | MIT | Port and market decor (Ian, 2026-11-29). Needs GeckoLib. Duplicate pieces are Chipped looks of a crafted base (`looks.json`); rope, books, pans, cutting boards and gold coin piles hidden or cut; seaglass and marine fossils generate. Furniture in `furniture/dustydecorations.json`; follow-ups #667 |
+| Decocraft | `decocraft` | 3.0.11 | LicenseRef-All-Rights-Reserved | The ornament catalogue (Ian, 2026-11-29): 3,527 pieces from the Decobench, priced in Raw Material and dye; the Decomposer burns coal to break dirt, stone and wood into Raw Material. Act 1 (the bench's iron). Recipes on pack tags; furniture in `furniture/decocraft.json`; its bundled Essential button hidden by `config/essential-mod-partner/hide_buttons.txt`. ARR: config and data only. Follow-ups #758 |
 
 ## Body, movement, combat, food
 

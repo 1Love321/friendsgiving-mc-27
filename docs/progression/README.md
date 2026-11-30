@@ -211,7 +211,7 @@ configs are in `/home/user/pack-configs/server/config/`. Vanilla's data is `serv
 | `depths` | aquamirae, fragmentum, deeperdarker, accdelight, alexscaves; the Ice Maze (Acts 3-5) and the Otherside (Act 6), #327 #328 |
 | `fishing` | tide; Tide is our fork in mods/tide, the pack's one fishing engine (#322) |
 | `quark` | quark, zeta, supplementaries, amendments |
-| `decor` | blockrunner, handcrafted, mcwfurnitures, mcwroofs, mcwwindows, mcwfences, mcwbridges, mcwdoors, mcwstairs, mcwpaths, mcwpaintings, mcwtrpdoors, mcwholidays, mcwlights, stoneworks, chipped, chiselsandbits, framedblocks, copycats, everycomp, createdeco, dndecor, dndesires, createframed, interiors, create_wooden_sails, createharmonics, bits_n_bobs |
+| `decor` | blockrunner, handcrafted, mcwfurnitures, mcwroofs, mcwwindows, mcwfences, mcwbridges, mcwdoors, mcwstairs, mcwpaths, mcwpaintings, mcwtrpdoors, mcwholidays, mcwlights, stoneworks, chipped, chiselsandbits, framedblocks, copycats, everycomp, createdeco, dndecor, dndesires, createframed, interiors, create_wooden_sails, createharmonics, bits_n_bobs, decocraft |
 | `accessories` | artifacts, simplehats; the accessory pool, combinations and affixes are Exile Core and Exile Tinkers (docs/accessories.md) |
 | `vanilla` | minecraft; every vanilla item, block, mob, structure, recipe and loot table |
 | `fauna` | alexsmobs, amcdelight, magnumtorch, naturalist, duckling, friendsandfoes, enderzoology, endermanoverhaul, creeperoverhaul, variantsandventures, spawn, species, codxlib, resourcefulconfig, crittersandcompanions, hybrid_birds, ribbits, moremobvariants, hapi, yet_another_config_lib_v3; the wild and hostile mob mods, wired into food, hides, Alchemy, jars and cages, Tinkers and the bestiary (`families/fauna.md`) |
