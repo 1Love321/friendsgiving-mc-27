@@ -100,6 +100,8 @@ public final class AlchemyTables {
 
     public static EffectSpec effect(String id) { return EFFECTS.get(id); }
 
+    public static Collection<EffectSpec> effects() { return List.copyOf(EFFECTS.values()); }
+
     public static Salt salt(String id) { return SALTS.get(id); }
 
     /** Every salt, and every finish with the items that add it (for the recipe viewer). */
