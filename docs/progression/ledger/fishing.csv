@@ -43,22 +43,22 @@ tide,tide:great_white_shark,Great White Shark,item,5,Fishing 30 (sea and deep-wa
 tide,tide:mackerel,Mackerel,item,5,Fishing 30 (sea and deep-water fish),,fishing,30,gate,fork,,Tide saltwater fish; water sea (exile_core:fishing/sea); food row in foods/tide.json
 tide,tide:mahi_mahi,Mahi-Mahi,item,5,Fishing 30 (sea and deep-water fish),,fishing,30,gate,fork,,Tide saltwater fish; water sea (exile_core:fishing/sea); food row in foods/tide.json
 tide,tide:manta_ray,Manta Ray,item,5,Fishing 30 (sea and deep-water fish),,fishing,30,gate,fork,,Tide saltwater fish; water sea (exile_core:fishing/sea); food row in foods/tide.json
-tide,tide:marstilus,Marstilus,item,10,Fishing 75 (night and storm species),,fishing,75,gate,fork,,Tide saltwater fish; water night_storm (exile_core:fishing/night_storm); food row in foods/tide.json
-tide,tide:neptune_koi,Neptune Koi,item,10,Fishing 75 (night and storm species),,fishing,75,gate,fork,,Tide saltwater fish; water night_storm (exile_core:fishing/night_storm); food row in foods/tide.json
+tide,tide:marstilus,Rustilus,item,10,Fishing 75 (night and storm species),,fishing,75,gate,fork,,Tide saltwater fish; water night_storm (exile_core:fishing/night_storm); food row in foods/tide.json
+tide,tide:neptune_koi,Moonless Koi,item,10,Fishing 75 (night and storm species),,fishing,75,gate,fork,,Tide saltwater fish; water night_storm (exile_core:fishing/night_storm); food row in foods/tide.json
 tide,tide:ocean_perch,Ocean Perch,item,5,Fishing 30 (sea and deep-water fish),,fishing,30,gate,fork,,Tide saltwater fish; water sea (exile_core:fishing/sea); food row in foods/tide.json
-tide,tide:pluto_snail,Pluto Snail,item,10,Fishing 75 (night and storm species),,fishing,75,gate,fork,,Tide saltwater fish; water night_storm (exile_core:fishing/night_storm); food row in foods/tide.json
+tide,tide:pluto_snail,Crescent Snail,item,10,Fishing 75 (night and storm species),,fishing,75,gate,fork,,Tide saltwater fish; water night_storm (exile_core:fishing/night_storm); food row in foods/tide.json
 tide,tide:red_snapper,Red Snapper,item,5,Fishing 30 (sea and deep-water fish),,fishing,30,gate,fork,,Tide saltwater fish; water sea (exile_core:fishing/sea); food row in foods/tide.json
 tide,tide:sailfish,Sailfish,item,5,Fishing 30 (sea and deep-water fish),,fishing,30,gate,fork,,Tide saltwater fish; water sea (exile_core:fishing/sea); food row in foods/tide.json
-tide,tide:saturn_cuttlefish,Saturn Cuttlefish,item,10,Fishing 75 (night and storm species),,fishing,75,gate,fork,,Tide saltwater fish; water night_storm (exile_core:fishing/night_storm); food row in foods/tide.json
+tide,tide:saturn_cuttlefish,Halo Cuttlefish,item,10,Fishing 75 (night and storm species),,fishing,75,gate,fork,,Tide saltwater fish; water night_storm (exile_core:fishing/night_storm); food row in foods/tide.json
 tide,tide:shooting_starfish,Shooting Starfish,item,10,Fishing 99 (each biome's legendary fish),,fishing,99,gate,fork,,Tide saltwater fish; water legendary (exile_core:fishing/legendary); food row in foods/tide.json
 tide,tide:snook,Snook,item,5,Fishing 30 (sea and deep-water fish),,fishing,30,gate,fork,,Tide saltwater fish; water sea (exile_core:fishing/sea); food row in foods/tide.json
 tide,tide:spore_stalker,Spore Stalker,item,5,Fishing 30 (sea and deep-water fish),,fishing,30,gate,fork,,Tide saltwater fish; water sea (exile_core:fishing/sea); food row in foods/tide.json
 tide,tide:sun_emblem,Sun Emblem,item,10,Fishing 75 (night and storm species),,fishing,75,gate,fork,,Tide saltwater fish; water night_storm (exile_core:fishing/night_storm); food row in foods/tide.json
 tide,tide:swordfish,Swordfish,item,5,Fishing 30 (sea and deep-water fish),,fishing,30,gate,fork,,Tide saltwater fish; water sea (exile_core:fishing/sea); food row in foods/tide.json
 tide,tide:tuna,Tuna,item,5,Fishing 30 (sea and deep-water fish),,fishing,30,gate,fork,,Tide saltwater fish; water sea (exile_core:fishing/sea); food row in foods/tide.json
-tide,tide:uranias_pisces,Urania's Pisces,item,10,Fishing 75 (night and storm species),,fishing,75,gate,fork,,Tide saltwater fish; water night_storm (exile_core:fishing/night_storm); food row in foods/tide.json
+tide,tide:uranias_pisces,Heavenfish,item,10,Fishing 75 (night and storm species),,fishing,75,gate,fork,,Tide saltwater fish; water night_storm (exile_core:fishing/night_storm); food row in foods/tide.json
 tide,tide:abyss_angler,Abyss Angler,item,5,Fishing 30 (sea and deep-water fish),,fishing,30,gate,fork,,Tide underground fish; water sea (exile_core:fishing/sea); food row in foods/tide.json
-tide,tide:anglerfish,Angler Fish,item,5,Fishing 30 (sea and deep-water fish),,fishing,30,gate,fork,,Tide underground fish; water sea (exile_core:fishing/sea); food row in foods/tide.json
+tide,tide:anglerfish,Cave Anglerfish,item,5,Fishing 30 (sea and deep-water fish),,fishing,30,gate,fork,,Tide underground fish; water sea (exile_core:fishing/sea); food row in foods/tide.json
 tide,tide:bedrock_tetra,Bedrock Tetra,item,5,Fishing 30 (sea and deep-water fish),,fishing,30,gate,fork,,Tide underground fish; water sea (exile_core:fishing/sea); food row in foods/tide.json
 tide,tide:cave_crawler,Cave Crawler,item,5,Fishing 30 (sea and deep-water fish),,fishing,30,gate,fork,,Tide underground fish; water sea (exile_core:fishing/sea); food row in foods/tide.json
 tide,tide:cave_eel,Cave Eel,item,5,Fishing 30 (sea and deep-water fish),,fishing,30,gate,fork,,Tide underground fish; water sea (exile_core:fishing/sea); food row in foods/tide.json
@@ -96,7 +96,7 @@ tide,tide:mantyvern,Mantyvern,item,10,"Fishing 90 with the Abyssal node, a void 
 tide,tide:nephrosilu,Nephrosilu,item,10,"Fishing 90 with the Abyssal node, a void hook, the End",,fishing,90,gate,fork,,Tide void fish; water void (exile_core:fishing/void); food row in foods/tide.json
 tide,tide:pale_clubfish,Pale Clubfish,item,10,"Fishing 90 with the Abyssal node, a void hook, the End",,fishing,90,gate,fork,,Tide void fish; water void (exile_core:fishing/void); food row in foods/tide.json
 tide,tide:pentapus,Pentapus,item,10,"Fishing 90 with the Abyssal node, a void hook, the End",,fishing,90,gate,fork,,Tide void fish; water void (exile_core:fishing/void); food row in foods/tide.json
-tide,tide:red_40,Red 40,item,10,"Fishing 90 with the Abyssal node, a void hook, the End",,fishing,90,gate,fork,,Tide void fish; water void (exile_core:fishing/void); food row in foods/tide.json
+tide,tide:red_40,Void Skitter,item,10,"Fishing 90 with the Abyssal node, a void hook, the End",,fishing,90,gate,fork,,Tide void fish; water void (exile_core:fishing/void); food row in foods/tide.json
 tide,tide:shadow_shark,Shadow Shark,item,10,"Fishing 90 with the Abyssal node, a void hook, the End",,fishing,90,gate,fork,,Tide void fish; water void (exile_core:fishing/void); food row in foods/tide.json
 tide,tide:sleepy_carp,Sleepy Carp,item,10,"Fishing 90 with the Abyssal node, a void hook, the End",,fishing,90,gate,fork,,Tide void fish; water void (exile_core:fishing/void); food row in foods/tide.json
 tide,tide:snatcher_squid,Snatcher Squid,item,10,"Fishing 90 with the Abyssal node, a void hook, the End",,fishing,90,gate,fork,,Tide void fish; water void (exile_core:fishing/void); food row in foods/tide.json

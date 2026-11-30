@@ -133,6 +133,15 @@ Rulings R1-R12 that settled cross-family conflicts are in `WAVE2.md`.
 
 1. **Quackling trades.** Duckling's quackling, a fisherman duck in swamps, trades in emeralds, which the pack cuts. Options: a general Core hook that turns any mod merchant's emerald trades into coins; cut the quackling. Default: keep it, with the hook pending (#640).
 
+## fishing
+
+1. **Tide's off-style names (#351).** Options: rename every Tide fish to a pack name; rename only names that clash;
+   keep all. Default applied: rename only clashes. The planet names (Neptune Koi, Pluto Snail, Saturn Cuttlefish,
+   Urania's Pisces, Marstilus) become Moonless Koi, Crescent Snail, Halo Cuttlefish, Heavenfish and Rustilus; Red 40
+   (a real food dye) becomes Void Skitter; Angler Fish becomes Cave Anglerfish, apart from Aquamirae's Anglerfish mob.
+   Sun Emblem, Flying Dutchman's Sock and the rest keep Tide's names. Change a name in Tide's `TideLanguageProvider`
+   and the generated `en_us.json` (FORK.md change 6). New Frontier species: none; any later one takes #250's art rule.
+
 ## food
 
 1. **Knives become Tinkers daggers.** Options: keep FD knives as kitchen tools (not weapons); cut to the dagger. Recommend
