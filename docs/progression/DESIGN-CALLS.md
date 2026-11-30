@@ -939,10 +939,14 @@ pack's potions are Exile Core's brews (flasks, draughts and coatings, `BrewItem`
 2. **Keep the brew shelf; its verb is keeping brews in sight, stacked.** Handcrafted's shelves stay the shelf for
    showing any one item. The brew shelf holds only `#exile_core:racks/brews`, and nearby storage and the recipe rack
    read it, as they read the weapon rack.
-3. **"Stackable" means bottles of one brew share a place.** A place holds up to 8 (a sensible default), capped by the
-   brew's own stack size: draughts and coatings stack to 16 already, and flasks stay one to a place because each carries
-   its own charges. The shelf draws one, two or three bottles per place. One use puts in as many as fit, an empty hand
-   takes one back, and sneaking opens the row (fewer clicks).
+3. **A shelf holds 64 brews, as a drawer does (Ian: "like armory from drawers, where it can hold up to 64 potions").**
+   Two boards of two places, 16 of one brew to a place: 16 is a draught's and a coating's own stack size, so a place is
+   one stack and 4 × 16 = 64. Flasks stay one to a place because each carries its own charges (they stack to 1). The
+   shelf is a 3D frame open at the front, and each place stands one to six small 3D bottles in the brew's colour,
+   more as it fills (Ian: "more 3D model which shows potions on the shelf"), not one bottle per brew. Quick in and out,
+   as a drawer: one use puts in the whole held stack, an empty hand takes one, a sneaking empty hand takes the place.
+   Storage Drawers is in the pack and would store draughts, but its face shows a flat icon and a count, not bottles on
+   boards, so it stays the bulk store and the brew shelf is the brew display.
 4. **Setting down: sneak-use a brew on the top of a block,** up to four to a block, one to a corner. The group has no
    item or recipe; the bottles are its drops. It can be walked through and is knocked over when the block below goes.
    The tag is the extension point: vanilla potions stay out because there is no brewing stand.
@@ -1009,4 +1013,3 @@ spawn in it. Format and rules: `docs/bestiary.md` § "Which creatures a world sh
    names their dimension or structure.
 3. **Studied always shows.** A creature met through a spawn egg or a command keeps its page in a world that could
    not spawn it.
-
