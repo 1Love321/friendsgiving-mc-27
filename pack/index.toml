@@ -345,6 +345,10 @@ file = "config/light_bulb_addon_create_crafts_and__addions-common.toml"
 hash = "5e3b7305477c63e6c4a51190efc90a179e35b942059b73e60395e8186ca7794b"
 
 [[files]]
+file = "config/magnumtorch-server.toml"
+hash = "d93e79f51fbef51b353161fde840bd08617099661c4ef8ce7c70e0d3d70f692e"
+
+[[files]]
 file = "config/mowziesmobs-common.toml"
 hash = "c75e0fae7bc013413e442fa4209b01ba2ab98f8172e69ec38a9180cc9502921a"
 
@@ -374,7 +378,7 @@ hash = "b65cce3378485415100947dd114e38c28c202b3cc3a29d4dfa1d108e3e681b79"
 
 [[files]]
 file = "config/quark-common.toml"
-hash = "f5663e2fa571efd84fab32a0682863744003bb83a5ef772ebf006ddbdc0548dc"
+hash = "7736f6f2dafda1f94fb6b79247f9b189c09e2cee2546d9067acaa6323e695c71"
 
 [[files]]
 file = "config/railways-server.toml"
@@ -469,6 +473,11 @@ metafile = true
 [[files]]
 file = "mods/accessories.pw.toml"
 hash = "2017362c793d95887d38b3353abb7c77f212175e82ed848296575ea0e466b7d7"
+metafile = true
+
+[[files]]
+file = "mods/additional-structures.pw.toml"
+hash = "6f332c9e6932b2885561345aee6f8c631fbfe251027f9d80fd0201ab29b61c81"
 metafile = true
 
 [[files]]
@@ -1187,8 +1196,48 @@ hash = "37b9a90822a2a8c0d38f49c0f427f1c61b9c6dcf572b572b60a3d6ede86a2b99"
 metafile = true
 
 [[files]]
+file = "mods/emi-create-schematics.pw.toml"
+hash = "e0da63d5ba6b0649e29325584dd15046070f7b5b251f41fc7e33ce85be240f8f"
+metafile = true
+
+[[files]]
+file = "mods/emi-discovery.pw.toml"
+hash = "6b0ee667fa691345dba67e3623c36f612d9e7b6202e6113b9cf9519e5d579eca"
+metafile = true
+
+[[files]]
+file = "mods/emi-for-create-stock.pw.toml"
+hash = "cd3ffc95761459e2c509135f4178d317024ada24c345d19d1cc0dac3f70b9b0a"
+metafile = true
+
+[[files]]
+file = "mods/emi-loot.pw.toml"
+hash = "1f7ee5ea0a84276fa059773e57e6b14c76ce1cf2954fe0b3cce938f268047c6e"
+metafile = true
+
+[[files]]
+file = "mods/emi-ores.pw.toml"
+hash = "f2cbcb3d01017133313e1594cb89f052923592b7fa0c78eb9b6d09fb6e03bfb5"
+metafile = true
+
+[[files]]
+file = "mods/emi-patternizer.pw.toml"
+hash = "d80e811774e8a7ce54650d2aaa68aee7588ef3ae746d3165f6c33e9e220a9138"
+metafile = true
+
+[[files]]
+file = "mods/emi-professions-emip.pw.toml"
+hash = "0477d572817d9de3a5569109a8d07a2e519af9ccf0e8236cae621369afbc6e4c"
+metafile = true
+
+[[files]]
 file = "mods/emi.pw.toml"
 hash = "67bb77eae0b644960be3b1074178ceb5d54facbb42f326981b9d94625238a54a"
+metafile = true
+
+[[files]]
+file = "mods/emiffect.pw.toml"
+hash = "b53c40130b7c2f91237cf62480877414296fbea3525f2c824351c0c07f136ddb"
 metafile = true
 
 [[files]]
@@ -1247,6 +1296,11 @@ hash = "59cfcbd44968549b7dc2f6e13b691d50c9c65af6bad966b47e097c7c937e6cfc"
 metafile = true
 
 [[files]]
+file = "mods/extra-mod-integrations.pw.toml"
+hash = "1c516c3cdedc1a2b6bdd4d7ab12469142d5ee9dadc03e815be3f2a04b95f7135"
+metafile = true
+
+[[files]]
 file = "mods/fancymenu.pw.toml"
 hash = "e645b7354a3ceb1cb1e32bebc98374308efb5f700ab3f6438d055e875e23acc8"
 metafile = true
@@ -1272,6 +1326,11 @@ hash = "82fa9ba3194d4d010c8627e4948505caf6ed6ddf5ab11fb78f5d83239c63713b"
 metafile = true
 
 [[files]]
+file = "mods/flerovium.pw.toml"
+hash = "20513e4a2c2606a25599ed98ee7d10147ce1c795449729472cb80d2ba755327d"
+metafile = true
+
+[[files]]
 file = "mods/fragmentum.pw.toml"
 hash = "e937517aca4968decca4550ea9f436bcf371892fb6bd9dcd0d6b06d0beb350a4"
 metafile = true
@@ -1294,6 +1353,11 @@ metafile = true
 [[files]]
 file = "mods/ftb-ultimine-forge.pw.toml"
 hash = "3529bc9c3a7b54933869be1d1d84a948d091c3d6064bbb6b17874d7c153b4dca"
+metafile = true
+
+[[files]]
+file = "mods/fzzy-config.pw.toml"
+hash = "f2849c357f9c82d017ff71c6d5e91ac8e51d6b0f2de9e7ae8d95bfb81759cd63"
 metafile = true
 
 [[files]]
@@ -1482,6 +1546,11 @@ hash = "7de945741c35a7162ffe6b03ef1a2ad371784be665aa6b8be8cc04b59c0b432a"
 metafile = true
 
 [[files]]
+file = "mods/lets-do-emi-compat.pw.toml"
+hash = "a3290784b22069ccc1936eb2b0408ae6ecea4b5e58bc972cff35cd078df46aec"
+metafile = true
+
+[[files]]
 file = "mods/lets-do-farm-charm.pw.toml"
 hash = "5b2f7c2cc1486ae75c04fdf49ed07cb8b770a3307e7559de4b162b1861189cb5"
 metafile = true
@@ -1624,6 +1693,11 @@ metafile = true
 [[files]]
 file = "mods/macaws-windows.pw.toml"
 hash = "450ed5663bf1d12ffddc78eda5aa56cb7808cbdac6db8102d18461361aaa555f"
+metafile = true
+
+[[files]]
+file = "mods/magnum-torch.pw.toml"
+hash = "e0eb9856cfbcefd70a853efd4e5ab8deb6a3add9f97f927860ed19b8055f8b88"
 metafile = true
 
 [[files]]
@@ -1989,6 +2063,11 @@ metafile = true
 [[files]]
 file = "mods/txnilib.pw.toml"
 hash = "bbf8f2ba1e4bba18c1f61b2f003063052f56dd9951ceae3e227b6cbf9affd29f"
+metafile = true
+
+[[files]]
+file = "mods/uei.pw.toml"
+hash = "05f280748ecd74aea874048cc874bf2b6867b3040c35ba3498fb1182025c3115"
 metafile = true
 
 [[files]]

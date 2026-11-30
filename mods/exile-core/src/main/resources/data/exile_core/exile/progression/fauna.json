@@ -2632,6 +2632,24 @@
       "change": "keep"
     },
     {
+      "id": "magnumtorch:amethyst_magnum_torch",
+      "act": -1,
+      "change": "cut"
+    },
+    {
+      "id": "magnumtorch:diamond_magnum_torch",
+      "act": 4,
+      "change": "recipe",
+      "skill": "arcana",
+      "level": 22,
+      "station": "exile:arcana_bench"
+    },
+    {
+      "id": "magnumtorch:emerald_magnum_torch",
+      "act": -1,
+      "change": "cut"
+    },
+    {
       "id": "naturalist:alligator_egg",
       "act": 0,
       "change": "keep"

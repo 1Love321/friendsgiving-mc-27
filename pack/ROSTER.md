@@ -24,6 +24,17 @@ Dependencies pulled in automatically are listed under the mod that needs them. P
 | Sophisticated Core | `sophisticated-core` | 1.21.1-1.5.43.2504 | ARR | Library for Sophisticated Backpacks |
 | Polymorph | `polymorph` | 1.1.0+1.21.1 | LGPL-3.0-or-later |  |
 | Crafting Tweaks | `crafting-tweaks` | 21.1.11+neoforge-1.21.1 | LicenseRef-All-Rights-Reserved | Both sides (Ian, 2026-11-29). Rotate, balance, clear and spread buttons and keys on crafting grids. Grids are bought cell by cell (#20), so check it never moves items into locked cells (#571). Needs Balm |
+| EMI Loot | `emi-loot` | 0.7.10+1.21+neoforge | MIT | Both sides (the server sends loot tables). Chest, block and mob drops as EMI recipes. Our mob-loot filter (LivingDropsEvent, #16) runs after loot tables, so EMI may show drops the filter strips (#588). Needs Fzzy Config |
+| EMI Ores | `emi-ores` | 1.3+1.21.1+neoforge | LGPL-3.0-only | Both sides. Ore heights and biomes read from placed features, so `datapacks/exile-ores` shows as written |
+| EMIffect | `emiffect` | 2.1.6+mc1.21.1 | MIT | Client. Status effects as EMI entries with descriptions |
+| Universal Enchantment Info | `uei` | 1.6.0-neoforge+1.21.1 | MIT | Client. Enchantment pages (items, exclusions, levels); chosen over EMI Enchanting (last build 2024) |
+| EMI Professions | `emi-professions-emip` | 1.0.3 | MIT | Client. Villager workstations per profession |
+| EMI Addon: Extra Mod Integrations | `extra-mod-integrations` | 1.0.3+1.21.1.neoforge | MIT | Client. EMI categories for mods that ship none |
+| Let's Do EMI Compat | `lets-do-emi-compat` | 2.0.3 | MIT | Client. Native EMI recipes for Let's Do Vinery |
+| EMI: Create Schematics | `emi-create-schematics` | 1.1.0 | MIT | Client. Schematics in EMI favourites |
+| EMI For Create Stock | `emi-for-create-stock` | 1.0.8 (beta) | MIT | Client. Request and craft from EMI in Create's Stock Keeper screen |
+| EMI Patternizer | `emi-patternizer` | 1.1.3 (beta) | LGPL-3.0-only | Client. Encodes AE2 patterns from EMI's recipe tree |
+| EMI Discovery | `emi-discovery` | 2.2.0+1.21.1 | MIT | Both sides (Ian, 2026-11-29). EMI shows only items the player has held, and recipes made wholly from known items; known items are kept per player and world on the client. Advancements can unlock items, tags or mods (`config/emi_discovery/`), a hook for the acts; pre-discovered items in `config/emi_discovery_pre_discovered.json` (#588). Needs Cloth Config, already in |
 | Stack Refill | `stack-refill` | 1.21.1-6.2 | LicenseRef-All-Rights-Reserved | Both sides (Ian, 2026-11-29). Refills the hand from the inventory when its last item is used; Quark's Automatic Tool Restock is already off. Backpack and Curios check: #608. Needs Collective |
 
 ## Magic (rooted in tech)
@@ -67,6 +78,7 @@ Added 2026-11-29 from the hostile-mobs wave (`docs/inspiration/2026-11-29-hostil
 
 | Mod | Slug | Version | License | Notes |
 |---|---|---|---|---|
+| Magnum Torch | `magnum-torch` | v21.1.1-1.21.1-NeoForge | MPL-2.0 | Both sides (Ian, 2026-11-29). Diamond, emerald and amethyst torches that stop natural spawns in a large area; check they do not block invasions or Frontier boss spawns (#588). Needs Puzzles Lib |
 | Variants&Ventures | `variants-and-ventures` | neoforge-1.0.30+mc1.21.1 | CC-BY-NC-ND-4.0 | Gelid, Thicket, Verdant, Murk: zombie and skeleton subspecies by biome |
 | Creeper Overhaul | `creeper-overhaul` | 4.0.6 | ARR | 16 biome creepers; last release 2025-01 |
 | Enderman Overhaul | `enderman-overhaul` | 2.0.3 | ARR | 18 biome endermen, the scarab and the spirit; 8 pearl variants to check against the Descent gate |
@@ -103,6 +115,7 @@ Added 2026-11-29 from Part 8 of `docs/inspiration/2026-11-29-games-and-mods.md` 
 | Dynamic Trees - Terralith | `dynamic-trees-terralith` | 1.3.0 | MIT |  |
 | Dynamic Trees - Quark | `dynamic-trees-quark` | 2.6.1 | MIT |  |
 | Serene Seasons | `serene-seasons` | 10.1.0.9 (beta) | LicenseRef-All-Rights-Reserved | Climate layer with Exile Core |
+| Additional Structures | `additional-structures` | v.6.3.2 | LicenseRef-ARR-Expanded | Both sides (Ian, 2026-11-29). 200+ overworld structures. Owes the worldgen rule's Exile Lens tour, spacing against YUNG's, the Commons pools and Dungeons and Taverns, adopted names and remapped loot (#589) |
 
 ## Tech: late tier and space
 
@@ -374,6 +387,7 @@ The shader pack is our own, Exile Lantern (`shaders/`, shipped as `pack/shaderpa
 | Krypton Reno | `krypton-fnp` | 0.2.28.1-1.21.1 | LGPL-3.0-only | Both sides. NeoForge port of Krypton (the original is Fabric only): leaner networking stack, less bandwidth and CPU per player (Ian, 2026-11-29) |
 | Clumps | `clumps` | 19.0.0.1 | MIT | Both sides. Experience orbs merge into one, so mob farms and Create crushers don't flood the server with orb entities (Ian, 2026-11-29) |
 | BetterF3 | `betterf3` | 11.0.3 | MIT | Client only. A sorted, coloured, configurable F3 screen. Needs Cloth Config, already in (Ian, 2026-11-29) |
+| Flerovium | `flerovium` | 1.2.1 (beta) | LGPL-3.0-only | **On trial.** Client only (Ian, 2026-11-29). Faster item, particle and entity rendering (backface culling, fast math, LOD); needs Sodium, already in. Check it with Iris and Exile Lantern, Create's Flywheel contraptions and EMI's item lists (#588) |
 
 ## Look, sound and feel (client only)
 
@@ -437,13 +451,14 @@ with the hostile and wild mobs above; where this wave and that fauna pass disagr
 | GuideME | `guideme` | 21.1.22 | LicenseRef-Multiple-OSS-Licenses | ae2 |
 | JamLib | `jamlib` | 1.3.6+1.21.1 | MIT | rightclickharvest |
 | Kotlin for Forge | `kotlin-for-forge` | 5.13.0 | LGPL-2.1-only | create-track-map-unofficial-fork, create-harmonics |
+| Fzzy Config | `fzzy-config` | 0.7.7+fix1+1.21+neoforge | LicenseRef-TDL-M | emi-loot (both sides) |
 | Iron's Lib | `irons-lib` | 1.21.1-2.4.0 | LicenseRef-All-Rights-Reserved | irons-spells-n-spellbooks (missing, added at boot test) |
 | Mechanicals Lib | `mechanicals-lib` | 1.21.1-1.1.6 | LGPL-3.0-only | create-mechanical-extruder |
 | Moonlight Lib | `moonlight` | 1.21.1-3.8.5 | LicenseRef-LGPL-with-additional-dependency-clause | supplementaries |
 | Patchouli | `patchouli` | 1.21.1-93-neoforge | CC-BY-NC-SA-3.0 | apotheosis; Pulled in by Apotheosis. Its book is a screen; keep hidden per no-menus (#38) |
 | Petrolpark's Library | `petrolpark` | 1.21.1-1.5.14 (beta) | LicenseRef-All-Rights-Reserved | petrols-parts (needs >= 1.5.13) |
 | Placebo | `placebo` | 1.21.1-9.9.4 | MIT | apothic-attributes, apothic-enchanting, apothic-spawners |
-| Puzzles Lib | `puzzles-lib` | v21.1.66-mc1.21.1+neoforge | MPL-2.0 | better-animations-collection, diagonal-fences, diagonal-walls, diagonal-windows, stoneworks |
+| Puzzles Lib | `puzzles-lib` | v21.1.66-mc1.21.1+neoforge | MPL-2.0 | magnum-torch, better-animations-collection, diagonal-fences, diagonal-walls, diagonal-windows, stoneworks |
 | Collective | `collective` | 8.88 | ARR | just-mob-heads, double-doors |
 | Accessories | `accessories` | 1.1.0-beta.54 | MIT | immersive-lanterns |
 | Accessories Compatibility Layer | `accessories-compat-layer` | 0.1.13 | MIT | Runs Curios items on Accessories so there is one slot screen (one-mod rule). Known gaps upstream: Curios active states and `ICurioSlotExtension` |

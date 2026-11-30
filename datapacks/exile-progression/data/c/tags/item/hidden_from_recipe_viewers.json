@@ -27606,6 +27606,14 @@
       "required": false
     },
     {
+      "id": "magnumtorch:amethyst_magnum_torch",
+      "required": false
+    },
+    {
+      "id": "magnumtorch:emerald_magnum_torch",
+      "required": false
+    },
+    {
       "id": "mcwbridges:pale_oak_bridge_pier",
       "required": false
     },
