@@ -24,7 +24,7 @@ Dependencies pulled in automatically are listed under the mod that needs them. P
 | Sophisticated Core | `sophisticated-core` | 1.21.1-1.5.43.2504 | ARR | Library for Sophisticated Backpacks |
 | Polymorph | `polymorph` | 1.1.0+1.21.1 | LGPL-3.0-or-later |  |
 | Crafting Tweaks | `crafting-tweaks` | 21.1.11+neoforge-1.21.1 | LicenseRef-All-Rights-Reserved | Both sides (Ian, 2026-11-29). Rotate, balance, clear and spread buttons and keys on crafting grids. Grids are bought cell by cell (#20), so check it never moves items into locked cells (#571). Needs Balm |
-| Stack Refill | `stack-refill` | 1.21.1-6.2 | LicenseRef-All-Rights-Reserved | Both sides (Ian, 2026-11-29). Refills the hand from the inventory when its last item is used; Quark's Automatic Tool Restock is already off. Backpack and Curios check: #608. Needs Collective |
+| Stack Refill | `stack-refill` | 1.21.1-6.2 | LicenseRef-All-Rights-Reserved | Both sides (Ian, 2026-11-29). Refills the hand from the inventory when its last item is used; Quark's Automatic Tool Restock is already off. Kept as shipped (#608, DESIGN-CALLS). Whether it pulls from backpacks or Curios slots is a playtest item (#632). Needs Collective |
 
 ## Magic (rooted in tech)
 
@@ -85,7 +85,7 @@ Added 2026-11-29 from Part 8 of `docs/inspiration/2026-11-29-games-and-mods.md` 
 | Enhanced Celestials | `enhanced-celestials` | 6.0.2.6 | LGPL-3.0-only | Lunar events. Exile Core adds three quiet nights (Moth Night, Glow Tide, Aurora: fewer monsters, more critters; #458). Its own blood and harvest moons stay until the boot test. The blue moon's chest luck (diamonds, enchanted gear at any act) is emptied; fit against invasions, crops and the action bar: #613 |
 | Exposure | `exposure` | 1.9.21 | MIT | Cameras and photographs. A photo of a room carries its survey, which the Builder judges for commissions (#459) |
 | [ETF] Entity Texture Features | `entitytexturefeatures` | 7.2.8 | LGPL-3.0-only | Client only. Draws gilded critters gold by name (#457), and is the route for retexturing outlier mobs |
-| Effect Timer Plus | `effecttimerplus` | 2.2.7+1.21 | LGPL-3.0-only | Client only (Ian, 2026-11-29). Countdown and potency on status effect icons. UI kit check: #608 |
+| Effect Timer Plus | `effecttimerplus` | 2.2.7+1.21 | LGPL-3.0-only | Client only (Ian, 2026-11-29). Countdown and potency on status effect icons. Kept as shipped (#608, DESIGN-CALLS); its overlay against the UI kit is #592 |
 
 ## World generation
 
@@ -345,7 +345,7 @@ Subtle motion, added 2026-11-29 (Ian: "Door animations please and other subtle a
 | Particular ✨ Reforged | `particular-reforged` | 1.21.1-NeoForge-1.6.1 | LGPL-3.0-only | Falling leaves with ripples, fireflies at dusk, pollen and spores, waterfall foam, cold breath, footstep dust, campfire embers. Taken over Falling Leaves and Subtle Effects: one mod, configurable per effect |
 | Better Animations Collection | `better-animations-collection` | v21.1.1-1.21.1-NeoForge | MPL-2.0 | Vanilla mobs' parts move (ghast and squid tentacles, wolf tails, wings). Needs Puzzles Lib |
 | Not Enough Animations | `not-enough-animations` | 1.12.7 | LicenseRef-tr7zw-Protective-License | First-person animations seen in third person (the Ledger, maps, eating) |
-| Perception | `perception` | 0.2.1 | LicenseRef-All-Rights-Reserved | Client only (Ian, 2026-11-29). Trails behind projectiles and entities, directional screen shake from loud sounds. Fps budget and a shake off switch: #608 |
+| Perception | `perception` | 0.2.1 | LicenseRef-All-Rights-Reserved | Client only (Ian, 2026-11-29). Trails behind projectiles and entities, directional screen shake from loud sounds. Kept as shipped (#608, DESIGN-CALLS). The shake off switch for motion-sick players is its own `enabledShakesModule` (trails and chromatic aberration have one each); the fps cost is #36 |
 
 ## Performance and shaders
 
