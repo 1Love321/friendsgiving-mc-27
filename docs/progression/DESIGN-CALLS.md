@@ -1607,3 +1607,13 @@ pestle) are **cut as blocks**. None is registered, and none gets a recipe or a l
 
 If alchemy later gains a distilling verb (for example, concentrating a brew past the cauldron's cap), the alembic is
 the block to bring back, and its model is in the zip.
+
+## greenhouses read room climate (#750)
+
+- **Frost, not a crop table.** A crop on farmland doesn't grow where the air reads Freezing (0 °C or below). In the
+  open that means the cold biomes, high ground and Serene Seasons' winters. Inside a scanned room the room's own
+  climate counts, so a heated or sunlit glass room is a greenhouse. There are no per-crop temperature ranges yet.
+- **No double "no" with Serene Seasons.** Seasons still own fertility. Their winter crops are in
+  `#exile_core:crops/frost_hardy`, so a crop the season allows is never stopped by frost too. Serene Seasons'
+  greenhouse glass keeps its own out-of-season job.
+- Humidity stays irrigation's (#475): dry bands cost water and don't stop growth.
