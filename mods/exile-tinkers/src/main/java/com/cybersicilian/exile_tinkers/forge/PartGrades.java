@@ -80,11 +80,14 @@ public final class PartGrades {
         Optional<ForgeQuality> fit = tool.getPersistentData().contains(FIT, Tag.TAG_INT)
                 ? Optional.of(ForgeQuality.values()[tool.getPersistentData().getInt(FIT)]) : Optional.empty();
         ForgeQuality current = current(tool);
-        int[] grades = tool.getPersistentData().contains(PARTS, Tag.TAG_INT_ARRAY)
-                ? tool.getPersistentData().get(PARTS, (tag, key) -> tag.getIntArray(key)) : new int[0];
-        if (grades.length != size) {
+        int[] grades;
+        if (tool.getPersistentData().contains(PARTS, Tag.TAG_INT_ARRAY)) {
+            int[] kept = tool.getPersistentData().get(PARTS, (tag, key) -> tag.getIntArray(key));
+            grades = Arrays.copyOf(kept, size);
+            Arrays.fill(grades, Math.min(kept.length, size), size, EMPTY);   // slots the record never saw
+        } else {
             grades = new int[size];
-            Arrays.fill(grades, current.ordinal());
+            Arrays.fill(grades, current.ordinal());   // no record: every part at the tool's grade
         }
         if (index < 0 || index >= size) {
             return false;
