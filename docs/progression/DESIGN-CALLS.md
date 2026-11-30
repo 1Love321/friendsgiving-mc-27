@@ -510,3 +510,15 @@ Ian, 2026-11-29: MCA Reborn as the baseline. "Marriage, pregnancy, family trees 
    idle. Options: (a) leave them dead; (b) a structure processor that sets a decayed cell beside each trap. Default
    applied: (a). Those traps were a small hazard, an old ruin reads right with its traps run down, and (b) would be a
    worldgen hook for little play. Revisit if a playtest misses them.
+
+## other mods' merchants (#640)
+
+1. **An emerald on another mod's merchant is a silver coin.** Exile Core's `shop/MerchantCoins` rewrites every
+   merchant's emerald prices and payouts into coins before you trade (`exile/merchant_coins/vanilla.json`: emerald
+   100 copper, emerald block 900). Default applied: a silver coin per emerald, since vanilla prices a cheap good at one
+   to a few emeralds and a silver coin is the town's price for a day's small goods. Tune the rate in that file.
+2. **One hook for every merchant mod.** It applies to any `Merchant` entity not in `#exile_core:keeps_own_trades`
+   (empty: townsfolk price in coins, so the rewrite never touches them). Ribbits (#591) and Stoneborn (#617) need only
+   a rate for their own currency item. An emerald offer whose goods are a cut item (`c:hidden_from_recipe_viewers`) is
+   dropped. Legendary Monsters' Stratling's emerald-block trades go that way once its gear is cut; its diamond and
+   book trades are not money and stay its ledger row's business.
