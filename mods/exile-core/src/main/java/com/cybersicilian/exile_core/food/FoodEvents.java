@@ -108,6 +108,12 @@ public final class FoodEvents {
         if (player.tickCount % 20 != 0) return;
         PlayerData data = ExileXp.of(player);
         FoodState state = player.getData(ExileFood.STATE);
+        if (com.cybersicilian.exile_core.body.Needs.off(player)) {
+            // no calories burned, no starving, no slowdown; the needs' owner (Goety's lich) keeps the vanilla gauge
+            setModifier(player.getAttribute(Attributes.MOVEMENT_SPEED), SLOW_ID, 0, AttributeModifier.Operation.ADD_MULTIPLIED_TOTAL);
+            if (player.tickCount % (20 * STACK_PASS_SECONDS) == 0) FoodStacks.maintain(player.getInventory(), player.level());
+            return;
+        }
         boolean exerting = player.isSprinting() || player.isSwimming();
         data.calories().drain(PaceTable.current().burn(REST_PER_SECOND * (exerting ? EXERTION : 1.0)));
 
@@ -164,7 +170,7 @@ public final class FoodEvents {
         ItemStack result = campfire.getCookableRecipe(held).get().value().getResultItem(player.level().registryAccess());
         Food food = FoodStacks.food(result);
         if (food == null || food.tier() == FoodTier.RAW) return;
-        if (ExileXp.of(player).calories().empty()) return;
+        if (ExileXp.of(player).starvedOfXp()) return;
         boolean first = ExileXp.of(player).progress().first("cook:" + food.id()) > 1;
         double xp = Cuisine.cookingXp(null, food.tier(), ExileFood.CFG);
         ExileXp.award(player, com.cybersicilian.exile.rules.Skill.COOKING, xp * (first ? SkillRules.FIRST_MULTIPLIER : 1.0));

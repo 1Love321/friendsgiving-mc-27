@@ -728,6 +728,8 @@
   "exile_core.ledger.reckoning": "The reckoning",
   "exile_core.ledger.meals": "Meals",
   "exile_core.ledger.meals_tip": "(0.5 + density) × balance × variety, from what you ate in the last two days",
+  "exile_core.ledger.meals_lich": "Lich: no bodily needs",
+  "exile_core.ledger.meals_lich_tip": "A lich neither eats nor drinks: the meals half stays at ×1 and the home alone sets your XP",
   "exile_core.ledger.home": "Home (score %s)",
   "exile_core.ledger.home_tip": "Your home is the house around the bed you sleep in. Its best room of each kind counts, so a varied, well-furnished, well-lit house rises furthest.",
   "exile_core.ledger.all_xp": "All skill XP",
