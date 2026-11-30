@@ -1589,3 +1589,21 @@ Defaults applied, Ian to confirm.
    launcher's auto-loader a Create fluid tank for the cut copper backtank.
 4. **Foundry and forge shingles (#761).** Logical completion over making shingles optional: both stones get drawn
    shingles in their Chipped groups, no stairs or slabs of their own (andesite's Stoneworks shingles have none either).
+
+
+## alchemy props (#762)
+
+The five prop blocks drawn into `tools/wiki/art/pixellab-art.zip` (alembic, still, water jug, bellows, mortar and
+pestle) are **cut as blocks**. None is registered, and none gets a recipe or a ledger row:
+
+- **Bellows** and **mortar and pestle** stay as the tools they already are (`exile_core:bellows` pumps the cauldron and
+  the blast furnace; `exile_core:mortar_and_pestle` grinds, and is Handwork's mortar). A placed copy would be a second
+  object for the same job, so they keep their item sprites.
+- **Alembic** and **still**: alchemy has no distilling verb. Brews are worked in the cauldron, oil is refined only in
+  Oritech's refinery (R1), and spirits are fermented in the keg. A still would be either decor with no verb or a
+  second way to make the same output (rule 1).
+- **Water jug**: carrying water before iron is the clay bucket's job (#776), and holding it is the crock's and the
+  clay cauldron's.
+
+If alchemy later gains a distilling verb (for example, concentrating a brew past the cauldron's cap), the alembic is
+the block to bring back, and its model is in the zip.
