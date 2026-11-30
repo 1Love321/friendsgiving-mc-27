@@ -19,6 +19,8 @@ ORES = [
  ("gold",     2, "minecraft:gold_ore",     "minecraft:deepslate_gold_ore",   -64,  32,  9,  4, 0.3, None),
  ("lapis",    3, "minecraft:lapis_ore",    "minecraft:deepslate_lapis_ore",  -64,  32,  7,  2, 0.0, None),
  ("diamond",  6, None,                     "minecraft:deepslate_diamond_ore",-64, -40,  8,  3, 0.5, None),
+ # Echo-bearing deepslate, Exile Wilderness's block (#782): the Act 6 echo shards, deepest deepslate, rare.
+ ("echo",     6, None,                     "exile_wilderness:echo_ore",      -64, -32,  5,  2, 0.5, "exile_wilderness"),
  # Not an ore: water-bearing stone (Exile Legends, Living world idea 11). A band of wet stone that turns into a
  # seep when the block beside it is broken. Placed only when Exile Legends is loaded.
  ("wet_stone", 0, "exile_legends:wet_stone", None,                      8,  56, 24,  4, 0.0, "exile_legends"),

@@ -25096,6 +25096,8 @@
 "twilightforest:zombie_skull_candle": "Ca P O C"
 },
 "minerals": {
+"exile_wilderness:cassiterite_ore": "Cassiterite SnO₂",
+"exile_wilderness:echo_ore": "Echo crystal in sculk-veined deepslate",
 "celestech:deepslate_pentlandite_ore": "Pentlandite (Fe,Ni)₉S₈",
 "celestech:pentlandite_ore": "Pentlandite (Fe,Ni)₉S₈",
 "create:deepslate_zinc_ore": "Sphalerite ZnS",

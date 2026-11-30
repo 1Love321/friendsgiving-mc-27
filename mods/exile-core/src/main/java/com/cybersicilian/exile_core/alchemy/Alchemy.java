@@ -21,6 +21,7 @@ public final class Alchemy {
         modBus.addListener(Alchemy::creativeTabs);
         NeoForge.EVENT_BUS.register(new AlchemyEvents());
         NeoForge.EVENT_BUS.register(new FlaskVerbs());
+        BrewWares.register();
         NeoForge.EVENT_BUS.addListener((AddReloadListenerEvent e) -> {
             e.addListener(AlchemyTables.MAPS_LISTENER);
             e.addListener(AlchemyTables.INGREDIENTS_LISTENER);

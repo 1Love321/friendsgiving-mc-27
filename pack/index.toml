@@ -66,7 +66,7 @@ hash = "4b0e2eb9318e39a40a011adb1c033c394d49a607624eab1d266d3175f800cb80"
 
 [[files]]
 file = "config/almostunified/unification/materials.json"
-hash = "ce84413ceb7535ed407210e180f18a62d89029f5c70b4ec578e64f51e33db79d"
+hash = "ec3f9a12dffcaac59d04366e1bd9517b90ca85198605b5577e87b82e17804e49"
 
 [[files]]
 file = "config/amcdelight.json"
@@ -889,7 +889,7 @@ metafile = true
 
 [[files]]
 file = "mods/create-advanced-electricity-addon.pw.toml"
-hash = "dc75c5ba7f857c609b41ee0d384f3a4f79305f9f2da044d0f148fa76d051ed5c"
+hash = "29634f863225c97c77a437c83a3192e32fd976aff3d467dd62bc2882fad3841f"
 metafile = true
 
 [[files]]
@@ -1170,11 +1170,6 @@ metafile = true
 [[files]]
 file = "mods/createschematicchecker.pw.toml"
 hash = "39bb4c3af41437a6b7b0bff9bd91117d4e95881312aaac108cd282c117288597"
-metafile = true
-
-[[files]]
-file = "mods/creating-space.pw.toml"
-hash = "b7014aba5bdcac0f1dac35ea9962d959995a162f89213c1dbffc5214d24eac42"
 metafile = true
 
 [[files]]

@@ -131,7 +131,6 @@ Added 2026-11-29 from Part 8 of `docs/inspiration/2026-11-29-games-and-mods.md` 
 | Mod | Slug | Version | License | Notes |
 |---|---|---|---|---|
 | Oritech | `oritech` | 1.2.14 | CC-BY-4.0 | Upstream 1.2.15 for compat; our fork in mods/oritech replaces it (#8) |
-| Creating Space | `creating-space` | 1.7.23 | MIT | Overlaps CelesTech; a route into the one space spine |
 | Create Cosmonautics | `create-cosmonatics` | 26.08.307 (beta) | GPL-3.0-or-later | Rockets on Sable; its titanium ore is the pack's titanium (Act 8). Back 2026-11-29 (Ian) |
 | Ender IO | `enderio` | 8.2.14-beta | Unlicense | Energy conduits only: Exile Core's four wire colours share a tile (docs/wiring-conduits.md, #22). Everything else is cut by the ledger (`wiring` family) |
 | CC: Tweaked | `cc-tweaked` | 1.122.0 (beta) | CCPL / MPL-2.0 | Lua computers at Act 3, turtles and the colour tier at Act 4; reads and drives Create through Create's own peripherals; redstone output needs power (`computers` family, #534) |
@@ -547,7 +546,7 @@ These have no NeoForge 1.21.1 build on Modrinth. `tools/add-curseforge.sh` adds 
 | FTB Library | `ftb-library-forge` (404465) | 2101.1.40 | Library for FTB Ultimine |
 | CelesTech | `celestech` (1797008) | 0.1.10-alpha | ARR alpha; upstream jar for compat only, private fork later, never published |
 | Chisels & Bits | `chisels-bits` (231095) | 21.1.40 | |
-| Create: Advanced Electricity | `create-advanced-electricity-addon` (1743391) | 1.0.10 | Author excludes it from the CurseForge API: packwiz-installer cannot fetch it. The CDN serves it directly: `curl -fLO https://mediafilez.forgecdn.net/files/9482/843/create_advanced_electricity-neoforge-1.21.1_1.0.10.jar` (sha1 matches the .pw.toml) |
+| Create: Advanced Electricity | `create-advanced-electricity-addon` (1743391) | 1.0.10 | Author excludes it from the CurseForge API, so its `.pw.toml` downloads from the CurseForge CDN by URL (`mediafilez.forgecdn.net/files/9482/843/...`, sha1 checked by packwiz-installer) and no install needs a hand download (#108). `packwiz update` still reads the CurseForge project |
 
 ## No NeoForge 1.21.1 build found
 
@@ -569,6 +568,7 @@ Advent of Ascension, Trash Cans, AdvancedAE, Applied Flux, ME Requester, Applied
 Tough As Nails, Cold Sweat, Railways Untold (freezes the server 40-140 s per route and breaks Dynamic Trees), Rechiseled (Chipped instead, #91), MineColonies, When Dungeons Arise, KubeJS (data packs instead).
 - Tool Trims (asked for 2026-11-29): it trims only vanilla tools, which the pack cuts, and its five chest loot tables lose to `datapacks/exile-progression`. Tinkers armor already takes trims at the Tinker Station; Tinkers tools get the same in #628 (gear design call 9).
 - Brought back 2026-11-29 (Ian): Ars Nouveau, Botania and Modonomicon (with Neo Vitae), rooted in the one magic (docs/progression/magic-roots.md, #382).
+- Removed 2026-11-29 (late-tech hook 11, #120): Creating Space. Design call 1 gives space to Cosmonautics (crewed rockets, orbit, the Moon) and CelesTech (the space tier's tech); its content was already cut, so the jar left the pack.
 - Removed 2026-11-29 (progression ledger, materials design call 3): Create: Broken Bad (both builds) and Create: Mad Lab, because drug synthesis has no place on the acts. Their reagents are ChemLib compounds and their effects are Exile Core flasks.
 - Woodworks (added and dropped 2026-11-29, Ian): after its duplicates were cut (sawmill, chests, ladders, beehives, leaf piles, bookshelves) only boards and wooden chiseled bookshelves were left, two looks not worth a mod (#608).
 - Convenient Decor (asked for 2026-11-29, left out by Ian): Fabric 1.21.1 only, no NeoForge build, and All Rights Reserved, so no port (#601).

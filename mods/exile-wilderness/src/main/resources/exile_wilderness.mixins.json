@@ -7,7 +7,8 @@
     "VoidEdgeNoiseMixin",
     "VoidEdgeGeneratorMixin",
     "MapInkMixin",
-    "RingStructureMixin"
+    "RingStructureMixin",
+    "RingStructureCheckMixin"
   ],
   "injectors": {
     "defaultRequire": 1

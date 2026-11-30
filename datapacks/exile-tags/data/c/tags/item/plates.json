@@ -10,6 +10,10 @@
       "required": false
     },
     {
+      "id": "#c:plates/cobalt",
+      "required": false
+    },
+    {
       "id": "#c:plates/copper",
       "required": false
     },

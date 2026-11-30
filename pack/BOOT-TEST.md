@@ -103,6 +103,10 @@ with everything except Immersive Portals, and run 9 showed Immersive Portals boo
      never applies that Sable mixin. `CompatCanceller` (the tracking canceller, now table-driven from `CompatPatch`)
      cancels it, and `SableStandupPortalMixin` (client, priority 1500) wraps the same `noCollision` call inside Immersive
      Portals' body with Sable's rule (no standing up into a sub-level, `CanFallAtleastHelper`).
+     The crash came back on 2026-11-29 (#637) in an Exile Lens `-PlensPack` client run from `pack-run/client/mods`,
+     which holds no jars of ours, so Exile Compat and this patch were absent. A full-pack client needs Exile Compat:
+     `boot-client.sh` now copies our built jars (`mods/*/dist`, `CLIENT_OURS=0` leaves them out), and a Lens pack run
+     needs `-PlensMods=exile-compat` (or the jar in the pack's `mods/`). Client confirmation rides #632.
 
    **Static sweep** (`pack/tools/mixin-clash/run.sh immersive_portals`, which reads every mixin's `@Mixin`, priority,
    injectors and `@At` targets from the jars): against Sable, Create Aeronautics (with Simulated and Offroad) and
@@ -162,6 +166,25 @@ with everything except Immersive Portals, and run 9 showed Immersive Portals boo
    (`libasyncProfiler.so`, `ThreadFilter::accept`, from `WallClock::threadEntry`) about 70 s after Done. The pack now
    ships `config/spark/config.json` with `"backgroundProfilerEngine": "java"`; run 12 ran 9+ minutes with it. The
    client runs the same background profiler, so the instance needs that file too.
+
+**Where conflicts 2 to 6 stand (2026-11-29, #108):**
+
+- 2, Broken Bad: settled. Both Broken Bad builds and Mad Lab left the pack (ROSTER, Removed: drug synthesis has no place
+  on the acts).
+- 3, Advanced Electricity: settled. Its `.pw.toml` now downloads from the CurseForge CDN by URL, so packwiz-installer
+  fetches it like any other mod (sha1 unchanged); `packwiz update` still reads the CurseForge project.
+- 4, data errors: the twelve third-party recipes that failed to parse in the last full boot (11:18, 29 Nov) are removed
+  by `neoforge:false` overrides at their own ids in `datapacks/exile-progression` (createdeco placard, Misc and
+  Things' two, Create Cafe's three, Every Compat's five Dynamic Trees hedges, Create's AE2 fluix milling), so the
+  broken files are never parsed; none of them ever loaded. Our own overrides that failed then (Create's campfire bread, the two backpacks) named Exile items the
+  install lacked at the time. The coin errors in that log (`exile_commons:*_coin` in our loot tables, about 140) were
+  the same: Commons wasn't installed. The loot tables for blocks Design n' Decor (256), Steam 'n' Rails (243),
+  Connected (16), Encased (9), ExtendedAE and Better Motors (1 each) don't register stay as log noise: no such block
+  can be placed or broken, so nothing drops wrong, and 526 override files would hide nothing a player sees.
+- 5, mixin overwrites: recorded above; Iron's lecterns (skipped for Amendments') are a playtest item for #632.
+- Pre-releases: Petrolpark's Library is still 1.5.14 beta (no release at or above 1.5.13 yet); TFMG Community Edition
+  1.3.3a is a release.
+- The clean log check (no broken-recipe or missing-item errors from pack mods) rides the single boot, #632.
 
 ## Fps budget: look pass and performance suite (#323, #324)
 
