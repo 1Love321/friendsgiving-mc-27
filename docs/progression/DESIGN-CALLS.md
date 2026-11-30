@@ -1366,7 +1366,13 @@ Ian's verdicts of 2026-11-28, each tracked to where it landed or the issue that 
 - [ ] **Bench attachments** that unlock recipe families on a station: #20 (crafting overhaul).
 - [ ] **Hazards**: radiation from fission, heat and cold from the one climate system, toxins from Hg/As pollution, with
   Tinkers armour modifiers as protection: #80 (body and sickness).
-- [ ] **Sleep and fatigue**, folded into the home multiplier: no owner yet; issue to file.
+- [x] **Sleep and fatigue**, folded into the home multiplier (#772). Owner: Exile Core (`house/Houses` keeps the
+  bed, `data/PlayerData.homeMultiplier` the bonus). Lean design, no meter and no new penalty: the home multiplier counts
+  only while you are **rested**, which means you slept a night in your own bed within the last two nights. Past that it
+  falls back to x1.0 until you sleep at home again, and the Ledger's home line says "unrested". Sleeping elsewhere
+  (camp, a storm night, an inn) rests you but gives no home bonus. The Vigil draught (#718) holds off one missed night.
+  Why: fatigue overlapped the home score (bible, base-life needs), so being tired just means losing that bonus.
+  Building it is its own issue.
 - [ ] **Hygiene** (soap, sickness, service refusal): no owner yet; issue to file.
 - [~] **Research by study and teardown**, one Ledger tech tree: research is #22; teardown's salvage landed (#37 broken
   items, #413 grindstone salvage).
