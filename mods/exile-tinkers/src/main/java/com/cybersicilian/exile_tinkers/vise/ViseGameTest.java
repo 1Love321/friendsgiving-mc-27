@@ -76,6 +76,47 @@ public final class ViseGameTest {
         helper.succeed();
     }
 
+    /**
+     * NTGL (Create: Gunsmithing's runtime, #490): two attachments of different types seated on a clamped nailgun come
+     * back out last first ({@code NtglGuns.unseat}). Skipped without CGS.
+     */
+    @GameTest(template = "empty")
+    public static void viseUnseatsTheLastNtglAttachment(GameTestHelper helper) {
+        if (!ModList.get().isLoaded("cgs") || !ModList.get().isLoaded("ntgl")) {
+            ExileTinkers.LOGGER.info("Vise NTGL GameTest skipped: CGS not on the runtime (ORG_GRADLE_PROJECT_withGuns=true)");
+            helper.succeed();
+            return;
+        }
+        ServerPlayer smith = FakePlayerFactory.getMinecraft(helper.getLevel());
+        BlockPos at = new BlockPos(1, 1, 1);
+        helper.setBlock(at, Vise.VISE.get());
+        ViseBlockEntity vise = (ViseBlockEntity) helper.getBlockEntity(at);
+        if (!vise.clamp(smith, new ItemStack(item("cgs:nailgun")))) {
+            helper.fail("the vise did not clamp a nailgun");
+            return;
+        }
+        List<Item> seated = new java.util.ArrayList<>();
+        for (int n = 0; n < 2; n++) {
+            ItemStack next = BuiltInRegistries.ITEM.stream().map(ItemStack::new).filter(vise::takes).findFirst()
+                    .orElse(ItemStack.EMPTY);
+            if (next.isEmpty() || !vise.lay(smith, next.copy()) || !vise.strike(smith)) {
+                helper.fail("could not seat attachment " + (n + 1) + " on the nailgun (seated " + seated + ")");
+                return;
+            }
+            seated.add(next.getItem());
+        }
+        ItemStack back = vise.takeLast(smith);
+        if (!back.is(seated.get(1))) {
+            helper.fail("expected the last seated " + seated.get(1) + " back first, got " + back);
+            return;
+        }
+        if (!vise.takeLast(smith).is(seated.get(0)) || !vise.takeLast(smith).isEmpty()) {
+            helper.fail("the first attachment did not come out second, or something was left");
+            return;
+        }
+        helper.succeed();
+    }
+
     private static Item item(String id) {
         return BuiltInRegistries.ITEM.get(ResourceLocation.parse(id));
     }
