@@ -68,7 +68,7 @@ Status key:
 | Bronze | 3 | Never corrodes: rain, acid and toxins don't wear it | gear | ok (and C2) |
 | Verdigris alloy | 3 | Grows back durability in sunlight | gear | C3 |
 | Verdigris (copper carbonate) | 3 | Verdigris alloy's ingredient; only from crushing patina copper, the Verdigris Wilds' boulders (#427) | gear | ok |
-| Amethyst bronze | 3 | "Crystal-edged heads"; the emerald reinforcement cast | gear | open (C9) |
+| Amethyst bronze | 3 | The amethyst broadhead: crystal shards stay in a foe and the next hit bursts them (#541); the emerald reinforcement cast | gear | ok (#541) |
 | Resonium | 3 | The source of Resonance | magic | ok |
 | Acids and lye | 3 | Reagents: leaching, tanning, soap | alchemy | ok |
 | Steel | 4 | The one metal that quenches, tempers and folds (Damascus) | gear | restated |
@@ -92,7 +92,7 @@ Status key:
 | Skyroot, holystone (Aether) | 5 | A wood species (the lightest handles) and a building stone | gear, world | ok |
 | Swet ball (Aether) | 5 | Slime (`#c:slime_balls`), plus spreading grass on dirt | world | ok |
 | Arsenic | 5 | Poison reagent | alchemy | ok |
-| Ignitium (bosses) | 6 | Fire | gear | C5 |
+| Echo shard | 6 | Hushed: kills and footsteps make no vibration (sculk, the Warden and listeners don't hear them) | gear | ok (#541) |
 | Gravitite (Aether) | 6 | Uplift: struck foes are thrown upward, Galebrass's Ballast inverted; floats when powered. Vehicle lift stays levitite's (#633) | gear | ok |
 | Diamond | 6 | Adamant's ingredient; Diamond & Factory makes it | machine | open (C9) |
 | Emerald | 0-6 | The emerald reinforcement only. Trades and loot are gone | gear | open (C9) |
@@ -119,7 +119,8 @@ Status key:
 | Prometheum | 9 | "Oritech's top material" | machine | C7 |
 | Titanium, iridium, helium | 9 | Set with the CelesTech fork | machine | open (C9) |
 | Tensium, Pyrrhium, Fulgurium, Prismium, Nullium | 10 | A stored strike; Starfire heat; energy weapons; the Stellar Cannon's lens; unmaking | gear, world | ok |
-| Ender slime, Enderite | 8 | Ender-themed, no verb set for either | gear | open (C9) |
+| Enderite (outer-End ore) | 8 | Displace: a melee lunge ends behind the target; an arrow pulls the target to you | gear | ok (#541) |
+| Ender slime | 8 | Ender-themed, no verb set | gear | open (C9) |
 | Manasteel, terrasteel, elementium (Botania) | 3-6 | Mana's metals, used only inside Botania's chain | magic | ok, to check with the botania family |
 | Invar (CelesTech) | 9 | CelesTech's own Fe-Ni ingot (`c:ingots/invar`), in the security console | machine | open (C10) |
 
@@ -197,12 +198,11 @@ material rows (#6 hook 2) or another family's data. Tracked in #404.
   - (b) The Luck modifier stays and rose gold gets a new verb.
 - Recommend (a).
 
-**C5. Three fire metals: fiery, scorchsteel and Ignitium.**
+**C5. Fire metals: fiery and scorchsteel** (Ignitium left with Cataclysm, #541).
 - Options:
-  - (a) Fiery sets targets alight. Scorchsteel hits harder on burning targets, so the two pair on one tool. Ignitium
-    becomes fire immunity: armor that wades lava.
+  - (a) Fiery sets targets alight. Scorchsteel hits harder on burning targets, so the two pair on one tool.
   - (b) Merge scorchsteel into fiery.
-- Recommend (a). The three become a set, and none of them has to be cut.
+- Recommend (a). The two become a pair, and neither has to be cut.
 
 **C6. Who carries power: copper, energite, fluix, graphite, electrum and lithium.**
 - Options:
@@ -230,12 +230,12 @@ Engine bronze is an aluminium bronze.
 
 **C9. Materials that still need a verb.**
 - Ironwood: proposed "rooted", so it can't be knocked back while you hold or wear it.
-- Amethyst bronze: proposed "the socket metal", the one material that takes Apotheosis gem sockets. This plugs into
-  gear hook 1.
+- Amethyst bronze: settled by the amethyst broadhead (#541, approved in #540): crystal shards stay in a foe and the
+  next hit bursts them.
 - Diamond: proposed adamant's ingredient plus the gem-cutting abrasive, or narrowed to adamant alone.
 - Emerald: cut it, with the reinforcement cast from amethyst bronze alone, or give it one verb.
 - Mercury: give it one alchemy verb.
-- Ender slime and Enderite: one ender verb each, chosen with the bosses family.
+- Ender slime: one ender verb, chosen with the bosses family (Enderite's is Displace, #541).
 - Titanium, iridium and helium: set with the CelesTech fork.
 
 **C10. Ingredients picked for their act, not their role.** These are the recipe moves the scan turned up. Each one

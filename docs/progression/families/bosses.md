@@ -23,7 +23,7 @@ id covered, `build.py --check --coverage bosses` clean).
 - Installed configs: `cataclysm-common`, `mowziesmobs-common`, `lootr-common`, `immersive_portals.json`, `terralith.json`,
   `tectonic.json` and every YUNG's toml and JSON selector. Keys set were checked against the installed defaults.
 
-## The boss ladder (Cataclysm, Mowzie's, Incendium)
+## The boss ladder (Mowzie's, Iron's Spells, Incendium, vanilla)
 
 Frontier keeps Acts 1 to 4 (Tolling Ring, Splinter Matriarch, Mossback Engine, Foundry Keeper); nothing here drops an
 act-opening core before Act 5, so no Frontier role is doubled. A boss on act N is fought with act N-1 gear: its locator eye
@@ -34,25 +34,22 @@ needs act N-1's material, and its core is what act N's tech (or the next boss's 
 | 3 (20-28) | Naga (mini) | coastal cliffs (any ring) | none | Naga Fang: Venom modifier (gear) |
 | 4 (28-36) | Ferrous Wroughtnaut (mini) | Wrought Chamber under the Frontier and Hardlands rings | enter the chamber | steel, iron blocks, silver coins; core is a hook |
 | 4 | Maze Mother (Aquamirae, mini) | the Ice Maze's deep water, deep frozen and deep cold oceans (any ring) | none | abyssal amethyst: Tinkers material candidate (#347); depths family |
-| 5 (36-45) | Netherite Monstrosity | Soul Black Smith, Nether | Eye of Monstrous (needs Scorchsteel, the Keeper's metal) | Monstrous Horn, Lava Power Cell, netherite scrap: the Act 5 Nether alloys |
-| 5 | Ancient Remnant | Cursed Pyramid, Hardlands deserts | Eye of Desert (steel) | Sandstorm in a Bottle (accessory), cobalt |
-| 5 | Maledictus | Frosted Prison, Hardlands snow | Eye of Curse (steel), Cursed Tombstone | Cursium: gear's Cursed modifier |
 | 5 | The Dead King (Iron's Spells) | Catacombs | the phylactery | necrotic bone (Tinkers material); core and trophy part are hooks |
 | 5 | Echo of Tyros (Iron's Spells) | the Citadel, Nether | the Cinderous Soulcaller | blazing bone (Tinkers material), pyrium trophy metal; core by hook 1 (cinder essence is now blaze powder) |
 | 5 | Elder Guardian (vanilla) | ocean monuments | none | the vanilla family's drops; monuments are an Act 5 structure here |
 | 5 | Frostmaw | Hardlands open snow | wake it | cobalt, blue ice, disc; core is a hook |
 | 5 | Umvuthi, the Sunbird | Umvuthana Grove, Hardlands savannas | enter the grove; Sun's Blessing for 7 gold coins | gold, cobalt; core is a hook |
 | 5 | Tongbi, the Sculptor | Monastery, Hardlands peaks | a Bluff Rod, then the climb | cobalt, amethyst; core is a hook |
-| 5 | Kobolediator, Wadjet, Aptrgangr (minis) | around the Pyramid and the Prison | none | bronze (was ancient metal), steel (was black steel), Strange Key |
 | 5 | Ghost of Captain Cornelia (Aquamirae) | the Ice Maze | the Shell Horn (maze captains on frozen pirate ships), blown near maze water | Frozen Key (opens the frozen chest), cobalt, treasure pouches, gold coins; her Tidepiercer is cut (Frontier's CutDrops) |
-| 6 (45-55) | Ignis | Burning Arena, Nether | Eye of Flame; Burning Ashes on the Altar of Fire | Ignitium: the Wither altar's summon (request), Tinkers material |
-| 6 | Scylla | Acropolis, warm ocean | Eye of Storm (cobalt) | Essence of the Storm: Stormcall modifier or lightning focus |
 | 6 | The Hovering Inferno (Incendium, mini) | Forbidden Castle, Nether | none | Act 5 materials (its named vanilla weapons are gone) |
 | 6 | The Warden (rung 6) | Ancient City | the Sculk Tuning Bell (Frontier hook) | the Heart of the Deep, which is the Echo Heart: it lights the Otherside portal (Deeper and Darker, #328) |
 | 6 | Stalker (Deeper and Darker, mini) | the Otherside's ancient temples | none | soul crystal: Tinkers material candidate (#347) |
-| 7 (55-65) | The Harbinger | Ancient Factory under the Outlands ring | Eye of Mech (echo shards, the Warden's act) | Witherite: gear's Withering modifier; the Leviathan's eye and summon (R3: no AE2 change) |
-| 8 (65-75) | The Leviathan | Sunken City, deep ocean | Eye of Abyss (Witherite); Abyssal Sacrifice (Lacrima, platinum, Witherite) | Abyssal Egg, Lacrima |
-| 8 | Ender Guardian, Ender Golem (mini) | Ruined Citadel, outer End | Eye of Void | Enderite: Tinkers material; Void Shards |
+
+The Cataclysm bosses that held Acts 5 to 8 (Netherite Monstrosity, Ancient Remnant, Maledictus, Ignis, Scylla, the
+Harbinger, the Leviathan, the Ender Guardian) left with the mod. Their gear verbs have new sources (#541,
+`combat-classes.md` finding 1): Act 6's verb is **Hushed**, an echo shard trait (the Warden's act); **Withering** comes
+from a wither skeleton skull at the worktable (Act 7); **Enderite** is an outer-End ore through the ore table, with
+**Displace** as its trait (Act 8); **Cursed** and Ignitium are cut.
 
 Every boss drops coins of its act (silver 4, gold 5 to 7, platinum 8) and its music disc. Cataclysm's own respawner stays
 on, so a group of four can each refight a boss; Lootr keeps chests per player.
@@ -134,23 +131,21 @@ Jelly), `furniture/cataclysm.json` (four trophies, the void lantern).
 
 ## Requests to other families
 
-- **materials**: add `cataclysm:black_steel_ingot/nugget/block` to `c:ingots|nuggets|storage_blocks/steel`, and
+- **materials** (the Cataclysm half is void since it left): add `cataclysm:black_steel_ingot/nugget/block` to `c:ingots|nuggets|storage_blocks/steel`, and
   `cataclysm:ancient_metal_*` to the bronze tags, so Almost Unified folds them; add `c:ingots/scorchsteel` for
   `exile_frontier:scorchsteel_ingot` (the Eye of Monstrous needs it, or that recipe has no input); check that
   `oritech:biosteel_ingot` should be in `c:ingots/steel` (it is today); turn on Almost Unified's loot unification so the
   `c:` tag entries in loot drop the one item.
-- **gear**: Tinkers materials Cursium (Act 5), Ignitium (6), Witherite (7), Enderite (8), maybe Amethyst Crab Shell
-  (armor, 2); modifiers Horned (Monstrous Horn), Stormcall (Essence of the Storm), Void Rune (Void Shard), Tidal Hook
-  (Lacrima), Venom (Naga Fang), Frostbreath (Frostmaw), Thousand Metals (Wroughtnaut), Solar Flare (Umvuthi), Earthrend
+- **gear**: Enderite (8, outer-End ore, trait Displace) and the Hushed echo shard trait (6) replace the Cataclysm
+  materials (#541); modifiers Venom (Naga Fang), Frostbreath (Frostmaw), Thousand Metals (Wroughtnaut), Solar Flare (Umvuthi), Earthrend
   (Sculptor), Rallying (Umvuthana masks); the gear roll for loot chests (hook 4).
 - **vanilla**: Incendium overrides `minecraft:entities/wither` (it drops a named netherite sword), `entities/ghast`,
   `entities/silverfish` and every `blocks/*_log`; LTAB overrides `minecraft:chests/abandoned_mineshaft`,
   `bastion_treasure`, `buried_treasure`, `village/village_cartographer` and both fishing tables (adding Create items);
   Nullscape overrides `blocks/amethyst_block`; Incendium also replaces vanilla's comparator, dispenser, dropper, lever,
   observer, piston and repeater recipes. All are `minecraft:` files, so they are yours. Vanilla potions in these tables
-  were left as they are (your call with alchemy). Please make the Wither's fortress altar summon need Ignitium (Ignis,
-  Act 6), so Act 6 hands on to Act 7.
-- **late-tech / storage**: withdrawn (R3: the AE2 controller keeps the Nether Star; Witherite is gear's Withering modifier).
+  were left as they are (your call with alchemy). (The Ignitium altar request left with Ignis.)
+- **late-tech / storage**: withdrawn (R3: the AE2 controller keeps the Nether Star; Withering is gear's modifier, from a wither skeleton skull).
 - **create-core**: remove `create:potion_of_luck1` (LTAB's Luck IV mixing recipe; it sits in `create:`'s namespace).
 - **world generation**: hooks 2, 3 and 7; the ring review below; strongholds at Act 4 (Frontier ring minimum, matching vanilla); the batch edit list at the end of these notes.
 - **food**: food-table rows for the crab meat, lionfish and Luminous Jelly are in Core's `foods/`; adjust as you like.
@@ -212,8 +207,8 @@ Settling rings, with the Second Starfall (Act 9) allowed to drop them anywhere, 
   recipes, gen_recipes.py); `terralith:dispenser_alt` removed (one of Terralith's 6 removals); Mowzie's `thatch_block`
   merged into `quark:thatch` (recipe removed, block drops `quark:thatch`, ledger `rb`); monuments moved to Act 5 so the
   Elder Guardian is an Act 5 boss; YUNG's strongholds and fortresses moved to Act 4 to match vanilla's tables.
-- **R3 applied.** No AE2 change from bosses. The Harbinger keeps the Nether Star route to the AE2 controller; Witherite
-  becomes gear's Withering modifier (ledger notes updated), Cursium the Cursed modifier (Maledictus).
+- **R3 applied.** No AE2 change from bosses. The AE2 controller keeps the Nether Star; Withering is gear's modifier,
+  now from a wither skeleton skull, and Cursed is cut (Cataclysm left, #541).
 - **Dead King and Echo of Tyros (magic's request).** Their loot tables are in `irons_spellbooks`, magic's namespace, so I
   did not write them. Ledger hook rows `mob:irons_spellbooks:dead_king` and `mob:irons_spellbooks:fire_boss` (Act 5) record
   the cores. Pools for magic to paste into `irons_spellbooks/loot_table/entities/`:

@@ -156,6 +156,12 @@ Rulings R1-R12 that settled cross-family conflicts are in `WAVE2.md`.
    moves now. Recommend keep. Applied: kept.
 7. **Lure modifier input (wave 2).** Cheese is cut. Options: spider eyes, a raw fish, or cut Lure. Applied: 3 spider eyes.
 8. **Ender-geode knightmetal (wave 2).** Options: cut the cluster, or keep it as late knightmetal. Applied: kept at Act 8.
+9. **Act 5-8 verbs after Cataclysm left (#541).** Ian approved Hushed, Displace and the amethyst broadhead (#540). Two
+   source calls were left open. Withering: the Wither's drop is the Nether Star, which R3 keeps for the AE2 controller,
+   so Withering takes a wither skeleton skull at the worktable (the row the gear ledger already had). Cursed: options
+   (a) move it to the Dead King's necrotic bone, (b) cut it. Recommend (b): the necrotic bone already carries the
+   necrotic modifier, and two verbs on one material break rule 11. Applied: Cursed and Ignitium cut; Enderite becomes an
+   outer-End ore through the ore table (gear hook 2, `mechanic:exile_tinkers:displace`).
 
 ## late-tech
 
