@@ -163,6 +163,13 @@ Rulings R1-R12 that settled cross-family conflicts are in `WAVE2.md`.
    necrotic modifier, and two verbs on one material break rule 11. Applied: Cursed and Ignitium cut; Enderite becomes an
    outer-End ore through the ore table (gear hook 2, `mechanic:exile_tinkers:displace`).
 
+9. **One handle part: heavy single-grip tools (#209).** Tinkers' tough handle is merged into the tool handle (Ian,
+   29 Nov). Options for the tools that had one tough handle (broad axe, sledge hammer, vein hammer, warhammer, spear):
+   (a) stay at 1 tool handle; (b) take 2, as "a heavier grip is 2 handles" suggests (new slot, split part scales,
+   station layout). Recommend (a): one handle part is the rule, and weight already shows in the head and plate.
+   Applied: 1 handle (`tools/gen_one_handle.py`; `OneHandleGameTest` checks the slots). The cleaver, excavator and
+   scythe keep 2. The EMI look (no tough handle or casts listed) is deferred to #632.
+
 ## late-tech
 
 1. **Which mod owns space.** (a) Cosmonautics owns crewed rockets, orbit and the Moon; CelesTech owns uncrewed missions,
