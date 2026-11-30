@@ -11,6 +11,7 @@
     "CampfireStageMixin",
     "DryingRackWeatherMixin",
     "KegFermentingMixin",
+    "CookingPotMealMixin",
     "storage.InventoryLockMixin",
     "storage.SlotItemsOnlyMixin",
     "storage.ShulkerBoxSlotItemsOnlyMixin",

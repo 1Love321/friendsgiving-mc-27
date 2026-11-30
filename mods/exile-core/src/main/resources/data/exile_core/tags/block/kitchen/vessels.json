@@ -4,6 +4,10 @@
     {
       "id": "brewinandchewin:keg",
       "required": false
+    },
+    {
+      "id": "farmersdelight:cooking_pot",
+      "required": false
     }
   ]
 }
