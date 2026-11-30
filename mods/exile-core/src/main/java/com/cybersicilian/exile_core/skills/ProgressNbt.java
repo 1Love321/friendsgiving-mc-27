@@ -10,7 +10,10 @@ import net.minecraft.nbt.Tag;
 
 /**
  * Saves and loads a player's {@link Progress}. Perks are saved as {@code perks: {id: 1}} (older saves held ranks;
- * any rank counts as taken), feats as a string list. The old {@code boosts} tag is ignored on load.
+ * any rank counts as taken), feats as a string list, the draft as {@code drafts_done}, {@code draft_credit}, the
+ * {@code offer} on the table and the {@code seen} cards. A save from before the draft (no {@code drafts_done}) has
+ * its spent points turned into offers ({@link Progress#restoreDraftsFromPoints}). The old {@code boosts} tag is
+ * ignored on load.
  */
 public final class ProgressNbt {
     private ProgressNbt() {}
@@ -40,6 +43,10 @@ public final class ProgressNbt {
         t.put("firsts", firsts);
         if (p.background() != null) t.putString("background", p.background());
         t.putBoolean("flaw_off", p.flawBoughtOff());
+        t.putInt("drafts_done", p.draftsDone());
+        t.putInt("draft_credit", p.draftCredit());
+        t.put("offer", strings(p.offer()));
+        t.put("seen", strings(p.seen()));
         return t;
     }
 
@@ -61,7 +68,24 @@ public final class ProgressNbt {
         ListTag firsts = t.getList("firsts", Tag.TAG_STRING);
         for (int i = 0; i < firsts.size(); i++) p.restoreFirst(firsts.getString(i));
         p.restoreBackground(t.contains("background") ? t.getString("background") : null, t.getBoolean("flaw_off"));
+        if (t.contains("drafts_done")) {
+            p.restoreDrafts(t.getInt("drafts_done"), t.getInt("draft_credit"));
+            ListTag seen = t.getList("seen", Tag.TAG_STRING);
+            for (int i = 0; i < seen.size(); i++) p.restoreSeen(seen.getString(i));
+            ListTag offer = t.getList("offer", Tag.TAG_STRING);
+            java.util.List<String> keys = new java.util.ArrayList<>();
+            for (int i = 0; i < offer.size(); i++) keys.add(offer.getString(i));
+            p.restoreOffer(keys);
+        } else {
+            p.restoreDraftsFromPoints();
+        }
         return p;
+    }
+
+    private static ListTag strings(java.util.Collection<String> values) {
+        ListTag out = new ListTag();
+        for (String v : values) out.add(StringTag.valueOf(v));
+        return out;
     }
 
     /**

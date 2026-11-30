@@ -118,11 +118,12 @@ public final class PlayerData implements INBTSerializable<CompoundTag> {
         out.add(String.format("Calories %.0f / %d", calories.calories(), calories.max()));
         out.add(needsOff ? String.format("Lich: no bodily needs  Home x%.2f  =  x%.2f", homeMultiplier(), multiplier())
                 : String.format("Meals x%.2f  Home x%.2f  =  x%.2f", mealsMultiplier(), homeMultiplier(), multiplier()));
-        out.add(String.format("Character level %d  (%d perk points, %d attribute picks, %d feats free)",
-                progress.characterLevel(), progress.perkPointsFree(), progress.attributePicksFree(), progress.featsFree()));
+        out.add(String.format("Character level %d  (%d level-up drafts waiting)", progress.characterLevel(),
+                progress.draftsPending()));
         for (Skill.Area a : Skill.Area.values()) {
             StringBuilder line = new StringBuilder(a.id()).append(":");
             for (Skill s : a.skills()) {
+                if (!progress.discovered(s)) continue;   // a skill is unknown until it first trains
                 line.append(' ').append(s.id()).append(' ').append(level(s));
                 if (progress.legendary(s) > 0) line.append('*');
             }

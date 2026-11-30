@@ -51,9 +51,11 @@ Implants and augments write stats, never skill levels.
 
 **One character level, fed by every skill.** As in Skyrim, each time any skill gains a level, you gain character XP equal to the skill's new level. Going from character level L to L+1 takes 12.5 × L + 62.5 character XP, Skyrim's own rule. Raising your best skills is the fastest way up, and every skill counts, whether you mine, cook or fight. Character level runs from 1 to 100. It is also the level the Craft to Exile core reads: monster bands, map tiers and drop levels stay keyed to the acts, as the content spec says.
 
-**Each character level gives one perk point**, to spend in any skill's constellation. A node also needs that skill's level, so points go where you've trained. Each level also gives one attribute pick, as in Skyrim: Vitality (+1 health to every limb), Stamina (+10 stamina and +5 carry weight) or Focus (+10 mana and a little more Resonance capacity).
+**Discovery first (Ian, 2026-11-29).** Players never see the skill list or the perk trees. A skill is written into the Ledger the first time it gains XP (a background's head start counts), with its level, its bonuses now and the unlocks already reached; the perks you kept or glimpsed are listed on its page. Everything below is the hidden rulebook, not a screen.
 
-**Every tenth level gives a feat.** A feat is a verb that belongs to no one skill. You pick ten over a whole game, from a list of about twenty:
+**Each character level deals a draft** (`libs/exile-rules` `Draft`, the Ledger's Growth page, `/exile draft`): the three stat boosts, Vitality (+1 health to every limb), Stamina (+10 stamina and +5 carry weight) and Focus (+10 mana and a little more Resonance capacity), and up to three perks or feats you are eligible for (always three when three are eligible). You keep two, any two. Perk and feat cards are drawn by weight: one nobody in the world has kept yet weighs 4×, one you were never dealt 2×, both 8×, so the draft leans toward what is still undiscovered. An offer stays on the table until chosen, and several levels' offers queue.
+
+**Feats are dealt from level 10.** A feat is a verb that belongs to no one skill. A feat can turn up in a draft while you hold fewer than one per ten character levels, so a whole game still holds about ten, from a list of about twenty:
 
 | Feat | What you can do |
 | --- | --- |
@@ -78,11 +80,11 @@ Implants and augments write stats, never skill levels.
 | Barehanded | Unarmed blows stagger |
 | Hardy Traveller | Rest in a tent as well as in a bed |
 
-**Health, stamina and mana grow two ways.** The attribute picks raise them a little every level, so where you put them shapes your build, as in Skyrim. Gear traits (Tinkers armour and traveller's gear) and CelesTech implants raise them further. The picks are one of the three places numbers grow, with the flat bonuses and act scaling (the Design tab's rule 4).
+**Health, stamina and mana grow two ways.** The attribute picks raise them a little every level, so where you put them shapes your build, as in Skyrim. Gear traits (Tinkers armour and traveller's gear) and CelesTech implants raise them further. The stat boosts are one of the three places numbers grow, with the flat bonuses and act scaling (the Design tab's rule 4).
 
-**The numbers.** With every skill at 99 you would pass level 100, so the cap is reached first. That gives about 100 perk points for 315 branch nodes across 21 skills, about a third, as in Skyrim. Every character is a real specialist, and a group of four covers each other.
+**The numbers.** With every skill at 99 you would pass level 100, so the cap is reached first. That gives about 100 drafts, two cards each, shared between stat boosts and 315 branch nodes across 21 skills, so a character holds well under a third of the perks, as in Skyrim. Every character is a real specialist, and a group of four covers each other.
 
-**Legendary skills.** At 99, you can make a skill Legendary, as in Skyrim. It drops back to 15, refunds its perk points, and keeps a gold star in the Ledger. It levels again from there, so it feeds character XP again and leaves room to try another build.
+**Legendary skills.** At 99, you can make a skill Legendary, as in Skyrim. It drops back to 15, gives its perks back as drafts (one per two perks, rounded up), and keeps a gold star in the Ledger. It levels again from there, so it feeds character XP again and leaves room to try another build.
 
 **Resets.** A town Scribe resets one constellation for coin in your act's coin. Attributes and feats are permanent.
 
@@ -116,11 +118,11 @@ The fixed unlocks in the next section are on top of these: ranges, tools, moves,
 
 ### How a perk constellation works
 
-Each skill has one constellation of 16 stars in the Ledger: a root and three branches of five.
+Each skill has one hidden constellation: a root (the skill itself, never dealt) and three branches of five. It decides only what a draft may deal.
 
-- **Root node.** It's free. Taking it names the skill as one you're working at and opens its three branches.
-- **Branch nodes** need the node before them and a skill level: 15, 30, 50, 70 or 90. Each costs one point.
-- **Capstones** sit at the end of each branch at skill 90. You can take all three if you have the points, as in Skyrim. Points are scarce, so few do.
+- **Branch nodes** can be dealt once the node before them is kept and the skill reaches 15, 30, 50, 70 or 90. A branch's first node needs only the level.
+- **Capstones** sit at the end of each branch at skill 90. You can hold all three if the draft deals them, but picks are scarce, so few do.
+- **Icons.** Every perk and feat has an icon: a drawn sprite at `textures/gui/sprites/perk/<skill>/<node>.png` (or `perk/<feat>.png`) when one exists, else a stand-in item from `data/exile_core/exile/perk_icons/icons.json`.
 - **What perks do.** Every perk is a new verb: something you can now do, build, see or choose. A perk is never only a bigger number. It never unlocks a recipe (research does that) or a grid ring (skill level does that).
 
 ## Every skill: what its levels unlock

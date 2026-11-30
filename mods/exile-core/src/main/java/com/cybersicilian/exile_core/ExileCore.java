@@ -119,6 +119,7 @@ public final class ExileCore {
             e.addListener(SkillTable.SKILLS);
             e.addListener(SkillTable.BACKGROUNDS);
             e.addListener(SkillTable.FEATS);
+            e.addListener(SkillTable.ICONS);
         });
         game.addListener((RegisterCommandsEvent e) -> {
             ExileCommand.register(e.getDispatcher());

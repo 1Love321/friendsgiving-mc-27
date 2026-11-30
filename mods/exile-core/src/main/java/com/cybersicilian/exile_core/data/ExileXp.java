@@ -55,12 +55,14 @@ public final class ExileXp {
 
     static void report(ServerPlayer player, Progress.Gain gain) {
         // No text (one-mod rule: feedback is diegetic). A skill level shows as the HUD ticker's gold flash; a
-        // character level rings out, and the Ledger's bookmark glows on the HUD until the new picks are spent.
+        // character level rings out, deals the next level-up draft, and the Ledger's bookmark glows on the HUD until
+        // every offer is chosen from.
         if (gain.leveled()) {
             player.playNotifySound(SoundEvents.NOTE_BLOCK_CHIME.value(), SoundSource.PLAYERS, 0.5f, 1.5f);
         }
         if (gain.characterLevelsGained() > 0) {
             player.level().playSound(null, player.blockPosition(), SoundEvents.AMETHYST_BLOCK_RESONATE, SoundSource.PLAYERS, 1f, 1f);
+            com.cybersicilian.exile_core.skills.SkillDraft.dealIfNeeded(player);
         }
     }
 

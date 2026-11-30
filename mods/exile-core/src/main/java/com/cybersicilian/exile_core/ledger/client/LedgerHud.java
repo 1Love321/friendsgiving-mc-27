@@ -19,7 +19,7 @@ import net.minecraft.world.item.Items;
  *   <li><b>The skill you're training</b>: the last skill that gained XP, read by the plate as its icon and a pointer
  *       riding a scale under the plate's brass rule (brighter, with a hop, on a level-up). It is the plate's smallest
  *       piece on purpose, and it stays, dimmed, once you stop.</li>
- *   <li><b>A red bookmark</b> stands out of the plate's top edge while a perk, pick or feat waits, fluttering for a
+ *   <li><b>A red bookmark</b> stands out of the plate's top edge while a level-up draft waits, fluttering for a
  *       few seconds when one becomes free.</li>
  *   <li><b>A quill</b> beside it for a moment when a note is written.</li>
  * </ul>
@@ -93,7 +93,7 @@ public final class LedgerHud {
     }
 
     static void hud(Ledger.Hud h) {
-        boolean more = h.perkFree() > hud.perkFree() || h.picksFree() > hud.picksFree() || h.featsFree() > hud.featsFree();
+        boolean more = h.drafts() > hud.drafts();
         if (more && h.waiting()) remindUntil = System.currentTimeMillis() + REMIND_MS;
         hud = h;
     }

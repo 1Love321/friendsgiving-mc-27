@@ -36,8 +36,8 @@ import org.lwjgl.glfw.GLFW;
 /**
  * The Ledger, held open in front of you (#51; Design tab: the Ledger holds every progression surface). A leather
  * book with parchment pages and cloth ribbons, drawn over the world (no dimming, the game keeps running). Ribbons
- * or the scroll wheel turn the spreads: the character, feats, the three skill areas (click a skill for its
- * constellation of stars), meals and home, the body, the Leads (what you mean to do next), the Places found and Notes. Every number you plan with sits on one of these pages.
+ * or the scroll wheel turn the spreads: the character, Growth (the level-up draft), the three skill areas (only the
+ * skills you have trained; click one for what you know of it), meals and home, the body, the Leads (what you mean to do next), the Places found and Notes. Every number you plan with sits on one of these pages.
  *
  * <p>Drawn with fills in the UI kit's colours until the art thread's sprites land; each surface checks for its
  * sprite first ({@code textures/gui/sprites/ledger/*.png}: cover, page_left, page_right, ribbon, star_taken,
@@ -52,7 +52,7 @@ public final class LedgerScreen extends Screen {
     public static final int PAGE_W = 142;
 
     enum Spread {
-        SELF(0xFF8A2A22), FEATS(0xFF5A3A7A), SETTLE(0xFF3E6A2A), MAKE(0xFF9A6A2A), FIGHT(0xFF6A2A3A),
+        SELF(0xFF8A2A22), DRAFT(0xFF5A3A7A), SETTLE(0xFF3E6A2A), MAKE(0xFF9A6A2A), FIGHT(0xFF6A2A3A),
         MEALS(0xFFB07A2A), HOME(0xFF7A4A2A), BODY(0xFF2A4A6A), LEADS(0xFF3A5A52), PLACES(0xFF4A5A3A), NOTES(0xFF5A4A3A),
         FISHING(0xFF2A5A7A), BESTIARY(0xFF2A6A5A);
 
@@ -91,6 +91,7 @@ public final class LedgerScreen extends Screen {
     /** The skill shown on an area's right page (hovered, or the last one hovered). */
     private Skill focus;
     private final BestiaryPage bestiaryPage = new BestiaryPage();
+    private final SkillPages skillPages = new SkillPages();
     private int left, top;
     private final List<Hotspot> hotspots = new ArrayList<>();
 
@@ -125,10 +126,7 @@ public final class LedgerScreen extends Screen {
 
     // ---- Drawing helpers -------------------------------------------------------------------------------------
 
-    private static boolean has(ResourceLocation id) {
-        return net.minecraft.client.Minecraft.getInstance().getGuiSprites().getSprite(id).contents().name()
-                .equals(MissingTextureAtlasSprite.getLocation()) == false;
-    }
+    private static boolean has(ResourceLocation id) { return LedgerInk.has(id); }
 
     static ResourceLocation sprite(String name) { return ResourceLocation.fromNamespaceAndPath("exile_core", "ledger/" + name); }
 
@@ -146,31 +144,13 @@ public final class LedgerScreen extends Screen {
 
     private void right(GuiGraphics g, String s, int xRight, int y, int colour) { g.drawString(font, s, xRight - font.width(s), y, colour, false); }
 
-    private int wrap(GuiGraphics g, Component c, int x, int y, int w, int colour) {
-        for (FormattedCharSequence line : font.split(c, w)) {
-            g.drawString(font, line, x, y, colour, false);
-            y += font.lineHeight;
-        }
-        return y;
-    }
+    private int wrap(GuiGraphics g, Component c, int x, int y, int w, int colour) { return LedgerInk.wrap(g, font, c, x, y, w, colour); }
 
     private int lines(Component c, int w) { return font.split(c, w).size(); }
 
-    private void header(GuiGraphics g, Component c, int x, int y) {
-        g.pose().pushPose();
-        g.pose().translate(x, y, 0);
-        g.pose().scale(1.25f, 1.25f, 1f);
-        g.drawString(font, c, 0, 0, INK, false);
-        g.pose().popPose();
-        g.fill(x, y + 13, x + PAGE_W - 6, y + 14, PAPER_EDGE);
-    }
+    private void header(GuiGraphics g, Component c, int x, int y) { LedgerInk.header(g, font, c, x, y); }
 
-    private void bar(GuiGraphics g, int x, int y, int w, int h, float f, int colour) {
-        g.fill(x, y, x + w, y + h, PAPER_EDGE);
-        g.fill(x + 1, y + 1, x + w - 1, y + h - 1, PAPER_SHADE);
-        int fill = Math.round((w - 2) * Math.max(0, Math.min(1, f)));
-        if (fill > 0) g.fill(x + 1, y + 1, x + 1 + fill, y + h - 1, colour);
-    }
+    private void bar(GuiGraphics g, int x, int y, int w, int h, float f, int colour) { LedgerInk.bar(g, x, y, w, h, f, colour); }
 
     private void hot(int x, int y, int w, int h, Runnable click, List<Component> tip) { hotspots.add(new Hotspot(x, y, w, h, click, tip)); }
 
@@ -207,10 +187,10 @@ public final class LedgerScreen extends Screen {
         }
         switch (spread) {
             case SELF -> self(g);
-            case FEATS -> feats(g);
+            case DRAFT -> skillPages.draft(ctx(g, mouseX, mouseY));
             case SETTLE, MAKE, FIGHT -> {
-                if (open != null && open.area() == spread.area()) stars(g, mouseX, mouseY);
-                else area(g, mouseX, mouseY, spread.area());
+                if (open != null && open.area() == spread.area()) skillPages.skill(ctx(g, mouseX, mouseY), open, () -> turnTo(spread, null));
+                else focus = skillPages.area(ctx(g, mouseX, mouseY), spread.area(), focus, s -> turnTo(spread, s));
             }
             case MEALS -> meals(g);
             case HOME -> home(g, mouseX, mouseY);
@@ -229,6 +209,11 @@ public final class LedgerScreen extends Screen {
                 break;
             }
         }
+    }
+
+    private SkillPages.Ctx ctx(GuiGraphics g, int mouseX, int mouseY) {
+        return new SkillPages.Ctx(g, font, view, lp(), rp(), pageTop(), pageBottom(), mouseX, mouseY, this::hot,
+                keys -> send(Ledger.Action.DRAFT, keys), id -> send(Ledger.Action.LEGENDARY, id));
     }
 
     private void cover(GuiGraphics g) {
@@ -320,13 +305,8 @@ public final class LedgerScreen extends Screen {
                 tr("character_xp_how").copy().withStyle(ChatFormatting.GRAY)));
         y += 9;
         y = wrap(g, tr("character_how"), x, y, PAGE_W - 6, FADED) + 4;
-        text(g, tr("perk_points", c.perkFree()), x, y, c.perkFree() > 0 ? GOLD : INK);
-        y += 10;
-        text(g, tr("attribute_picks", c.picksFree()), x, y, c.picksFree() > 0 ? GOLD : INK);
-        y += 10;
-        int nextFeat = (c.featsEarned() + 1) * 10;
-        text(g, c.featsFree() > 0 ? tr("feats_free", c.featsFree()) : tr("feats_next", nextFeat), x, y, c.featsFree() > 0 ? GOLD : INK);
-        hot(x, y - 1, PAGE_W - 6, 10, () -> turnTo(Spread.FEATS, null), List.of(tr("to_feats")));
+        text(g, c.drafts() > 0 ? tr("drafts_waiting", c.drafts()) : tr("drafts_none"), x, y, c.drafts() > 0 ? GOLD : INK);
+        hot(x, y - 1, PAGE_W - 6, 10, () -> turnTo(Spread.DRAFT, null), List.of(tr("to_draft")));
         y += 14;
 
         if (c.background() != null) {
@@ -367,14 +347,7 @@ public final class LedgerScreen extends Screen {
         for (Attribute a : Attribute.values()) {
             int n = c.attributes()[a.ordinal()];
             text(g, Component.translatable("exile_core.attribute." + a.id()), x, y, INK);
-            right(g, Integer.toString(n), x + PAGE_W - 24, y, INK);
-            if (c.picksFree() > 0) {
-                int bx = x + PAGE_W - 18, by = y - 2;
-                g.fill(bx, by, bx + 11, by + 11, BRASS_DARK);
-                g.fill(bx + 1, by + 1, bx + 10, by + 10, BRASS);
-                g.drawString(font, "+", bx + 3, by + 2, 0xFF2A1A0A, false);
-                hot(bx, by, 11, 11, () -> send(Ledger.Action.ATTRIBUTE, a.id()), List.of(tr("pick", Component.translatable("exile_core.attribute." + a.id()))));
-            }
+            right(g, Integer.toString(n), x + PAGE_W - 8, y, INK);
             y += 10;
             y = wrap(g, tr("attribute." + a.id()), x + 4, y, PAGE_W - 10, FADED) + 5;
         }
@@ -405,185 +378,6 @@ public final class LedgerScreen extends Screen {
     }
 
     private static Component skillName(String id) { return Component.translatable("exile_core.skill." + id.trim()); }
-
-    // ---- Feats -----------------------------------------------------------------------------------------------
-
-    private void feats(GuiGraphics g) {
-        LedgerView.Self c = view.character();
-        int x = lp(), y = pageTop();
-        header(g, tr("feats"), x, y);
-        y += 20;
-        y = wrap(g, tr("feats_how", c.featsFree()), x, y, PAGE_W - 6, FADED) + 4;
-        List<LedgerView.FeatLine> all = view.feats();
-        int perPage = (pageBottom() - y) / 11;
-        int i = 0;
-        for (int page = 0; page < 2; page++) {
-            int px = page == 0 ? lp() : rp();
-            int py = page == 0 ? y : pageTop() + 4;
-            int room = page == 0 ? perPage : (pageBottom() - py) / 11;
-            for (int k = 0; k < room && i < all.size(); k++, i++) {
-                LedgerView.FeatLine f = all.get(i);
-                boolean can = !f.taken() && c.featsFree() > 0;
-                String mark = f.taken() ? "★ " : can ? "☆ " : "· ";
-                text(g, mark + f.name(), px, py, f.taken() ? GOLD : can ? INK : FADED);
-                List<Component> tip = new ArrayList<>();
-                tip.add(lit(f.name()).withStyle(ChatFormatting.GOLD));
-                tip.add(lit(f.text()));
-                tip.add((f.taken() ? tr("taken") : can ? tr("click_take_feat") : tr("feat_wait")).copy().withStyle(ChatFormatting.GRAY));
-                hot(px, py - 1, PAGE_W - 6, 11, can ? () -> send(Ledger.Action.FEAT, f.id()) : null, tip);
-                py += 11;
-            }
-        }
-    }
-
-    // ---- Skills: an area -------------------------------------------------------------------------------------
-
-    private void area(GuiGraphics g, int mouseX, int mouseY, Skill.Area area) {
-        int x = lp(), y = pageTop();
-        header(g, tr("area." + area.id()), x, y);
-        y += 18;
-        y = wrap(g, tr("area." + area.id() + ".blurb"), x, y, PAGE_W - 6, FADED) + 3;
-        List<Skill> skills = area.skills();
-        if (focus == null || focus.area() != area) focus = skills.get(0);
-        int row = Math.min(19, (pageBottom() - y) / skills.size());
-        for (Skill s : skills) {
-            LedgerView.SkillPage p = view.skill(s);
-            if (p == null) continue;
-            boolean hover = mouseX >= x - 2 && mouseX < x + PAGE_W - 4 && mouseY >= y - 2 && mouseY < y + row - 2;
-            if (hover) {
-                focus = s;
-                g.fill(x - 2, y - 2, x + PAGE_W - 4, y + row - 2, PAPER_SHADE);
-            }
-            String name = (p.working() ? "✦ " : "") + Component.translatable("exile_core.skill." + s.id()).getString();
-            text(g, name, x, y, INK);
-            String lvl = Integer.toString(p.level());
-            right(g, lvl, x + PAGE_W - 8, y, INK);
-            if (p.legendary() > 0) right(g, "★".repeat(Math.min(3, p.legendary())), x + PAGE_W - 12 - font.width(lvl), y, GOLD);
-            bar(g, x, y + 10, PAGE_W - 8, 3, p.fraction(), RESONANT);
-            final Skill target = s;
-            hot(x - 2, y - 2, PAGE_W - 2, row, () -> turnTo(spread, target), null);
-            y += row;
-        }
-
-        // Right page: the focused skill.
-        LedgerView.SkillPage p = view.skill(focus);
-        if (p == null) return;
-        x = rp();
-        y = pageTop();
-        header(g, Component.translatable("exile_core.skill." + focus.id()), x, y);
-        y += 20;
-        y = skillSummary(g, p, x, y);
-        LedgerView.Unlock next = p.unlocks().stream().filter(u -> u.level() > p.level()).findFirst().orElse(null);
-        if (next != null) {
-            y += 3;
-            y = wrap(g, tr("next_unlock", next.level(), next.text()), x, y, PAGE_W - 6, INK);
-        }
-        y += 3;
-        text(g, tr("stars_taken", p.taken(), p.stars().size() - 1), x, y, INK);
-        y += 12;
-        wrap(g, tr("click_for_stars"), x, Math.max(y, pageBottom() - 18), PAGE_W - 6, FADED);
-    }
-
-    /** Level, XP, how it trains, and its flat bonuses now. Returns the next y. */
-    private int skillSummary(GuiGraphics g, LedgerView.SkillPage p, int x, int y) {
-        text(g, tr("skill_level", p.level(), num(p.xp() - p.from()), num(p.to() - p.from())), x, y, INK);
-        y += 10;
-        bar(g, x, y, PAGE_W - 6, 4, p.fraction(), RESONANT);
-        y += 8;
-        if (!p.trainedBy().isEmpty()) y = wrap(g, tr("trained_by", p.trainedBy()), x, y, PAGE_W - 6, FADED);
-        if (!p.stations().isEmpty() && !p.stations().equalsIgnoreCase("none")) y = wrap(g, tr("stations", p.stations()), x, y, PAGE_W - 6, FADED);
-        for (LedgerView.Bonus b : p.bonuses()) y = wrap(g, lit(b.value() + " " + b.text()), x, y, PAGE_W - 6, 0xFF3E6A2A);
-        return y;
-    }
-
-    // ---- Skills: one constellation ---------------------------------------------------------------------------
-
-    private void stars(GuiGraphics g, int mouseX, int mouseY) {
-        LedgerView.SkillPage p = view.skill(open);
-        if (p == null) return;
-        int x = lp(), y = pageTop();
-        MutableComponent title = Component.translatable("exile_core.skill." + open.id()).copy();
-        if (p.legendary() > 0) title.append(" " + "★".repeat(Math.min(3, p.legendary())));
-        header(g, title, x, y);
-        y += 20;
-        y = skillSummary(g, p, x, y) + 3;
-        text(g, tr("unlocks"), x, y, INK);
-        y += 10;
-        for (LedgerView.Unlock u : p.unlocks()) {
-            Component line = lit((u.level() <= p.level() ? "✓ " : "   ") + u.level() + "  " + u.text());
-            int h = lines(line, PAGE_W - 6) * font.lineHeight;
-            if (y + h > pageBottom() - 12) break;
-            y = wrap(g, line, x, y, PAGE_W - 6, u.level() <= p.level() ? INK : FADED);
-        }
-        if (p.canLegendary()) {
-            Component leg = tr("make_legendary");
-            text(g, leg, x, pageBottom() - 20, GOLD);
-            hot(x, pageBottom() - 21, font.width(leg), 10, () -> send(Ledger.Action.LEGENDARY, open.id()), List.of(tr("legendary_tip")));
-        }
-        Component back = tr("back", tr("area." + open.area().id()));
-        text(g, back, x, pageBottom() - 9, FADED);
-        hot(x, pageBottom() - 10, font.width(back), 10, () -> turnTo(spread, null), null);
-
-        // Right page: the stars. The root at the foot, three branches rising from it, capstones at the top.
-        x = rp();
-        y = pageTop();
-        header(g, tr("stars"), x, y);
-        right(g, tr("points_free", view.character().perkFree()).getString(), x + PAGE_W - 6, y + 3,
-                view.character().perkFree() > 0 ? GOLD : FADED);
-        LedgerView.Star root = p.stars().stream().filter(s -> s.branch() == null).findFirst().orElse(null);
-        int rootX = x + (PAGE_W - 6) / 2, rootY = pageBottom() - 10;
-        int[] colX = {x + 22, x + (PAGE_W - 6) / 2, x + PAGE_W - 28};
-        int rowGap = (rootY - (pageTop() + 44)) / 5;
-        List<String> branches = p.branches();
-        for (int b = 0; b < Math.min(3, branches.size()); b++) {
-            String branch = branches.get(b);
-            List<LedgerView.Star> nodes = p.stars().stream().filter(s -> branch.equals(s.branch())).toList();
-            String label = nodes.isEmpty() ? branch : prettyBranch(branch);
-            g.drawString(font, font.plainSubstrByWidth(label, 46), colX[b] - Math.min(46, font.width(label)) / 2, pageTop() + 20, FADED, false);
-            int px = rootX, py = rootY;
-            boolean prevTaken = root != null && root.state() == 2;
-            for (int i = 0; i < nodes.size(); i++) {
-                LedgerView.Star s = nodes.get(i);
-                int sx = colX[b], sy = rootY - 18 - i * rowGap;
-                line(g, px, py, sx, sy, prevTaken && s.state() == 2 ? GOLD : PAPER_EDGE);
-                px = sx;
-                py = sy;
-                prevTaken = s.state() == 2;
-            }
-            for (int i = 0; i < nodes.size(); i++) star(g, nodes.get(i), colX[b], rootY - 18 - i * rowGap, mouseX, mouseY);
-        }
-        if (root != null) star(g, root, rootX, rootY, mouseX, mouseY);
-    }
-
-    private static String prettyBranch(String id) {
-        String s = id.replace('_', ' ');
-        return s.isEmpty() ? s : Character.toUpperCase(s.charAt(0)) + s.substring(1);
-    }
-
-    private void star(GuiGraphics g, LedgerView.Star s, int cx, int cy, int mouseX, int mouseY) {
-        int r = s.capstone() ? 5 : s.branch() == null ? 5 : 4;
-        String key = s.state() == 2 ? "star_taken" : s.state() == 1 ? "star_open" : "star_locked";
-        if (has(sprite(key))) {
-            g.blitSprite(sprite(key), cx - r - 1, cy - r - 1, 2 * r + 2, 2 * r + 2);
-        } else {
-            int edge = s.state() == 2 ? BRASS_DARK : s.state() == 1 ? RESONANT : PAPER_EDGE;
-            int fill = s.state() == 2 ? 0xFFE8C060 : s.state() == 1 ? 0xFFCFE4F4 : PAPER_SHADE;
-            for (int dy = -r; dy <= r; dy++) {   // a diamond, the pack's star
-                int half = r - Math.abs(dy);
-                g.fill(cx - half - 1, cy + dy, cx + half + 2, cy + dy + 1, edge);
-                if (half > 0) g.fill(cx - half, cy + dy, cx + half + 1, cy + dy + 1, fill);
-            }
-            if (s.state() == 1 && (System.currentTimeMillis() / 500) % 2 == 0) g.fill(cx, cy, cx + 1, cy + 1, RESONANT);
-        }
-        if (s.branch() != null) g.drawString(font, Integer.toString(s.level()), cx + r + 2, cy - 3, s.state() == 0 ? PAPER_EDGE : FADED, false);
-        List<Component> tip = new ArrayList<>();
-        tip.add(lit(s.name()).withStyle(s.capstone() ? ChatFormatting.GOLD : ChatFormatting.YELLOW));
-        tip.add(lit(s.text()));
-        if (s.state() == 2) tip.add(tr("taken").copy().withStyle(ChatFormatting.GOLD));
-        else if (s.state() == 1) tip.add((s.branch() == null ? tr("click_root") : tr("click_take")).copy().withStyle(ChatFormatting.AQUA));
-        else tip.add(tr("why." + s.why().toLowerCase(Locale.ROOT), s.level()).copy().withStyle(ChatFormatting.GRAY));
-        hot(cx - r - 1, cy - r - 1, 2 * r + 3, 2 * r + 3, s.state() == 1 ? () -> send(Ledger.Action.PERK, s.id()) : null, tip);
-    }
 
     // ---- Meals and home --------------------------------------------------------------------------------------
 
