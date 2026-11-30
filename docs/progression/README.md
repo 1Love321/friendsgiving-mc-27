@@ -132,6 +132,8 @@ No KubeJS (ROSTER.md: data packs instead). In order of preference:
   - Remove a recipe: a recipe rule (`data/exile_core/exile/recipe_rules/`, [docs/recipe-rules.md](../recipe-rules.md)). Generators may still write a `neoforge:false` file at the same path; `tools/progression/recipe_rules.py fold` (regen.sh runs it) moves those into `recipe_rules/progression/<namespace>.json`. A rule beats a data pack file at the same id, so restoring a removed recipe takes a `keep`. Tools that read recipes apply rules with `recipe_rules.load().drop(recipes)`.
   - Replace a recipe: a file at the same path with the new recipe (keep the same type when the station stays).
   - Loot: a file at the same `loot_table/` path. Tags: `data/<ns>/tags/...` with `"replace": false` unless replacing.
+  - Missing shared-tag memberships (same-named items, shaped names, parent links, tree parts) are not written by
+    hand: `tools/tags/audit_tags.py` generates them into `datapacks/exile-tags/` (regen.sh runs it).
   - Shared `c:` and `minecraft:` tag files are written only by their owners: `#c:` material tags by the
     processing-and-materials family, `minecraft:` tags by the vanilla family. Others ask in their notes.
 - **Generated from the ledger** (never by hand): the hidden-from-EMI tag `c:hidden_from_recipe_viewers`, the EMI
@@ -213,3 +215,4 @@ configs are in `/home/user/pack-configs/server/config/`. Vanilla's data is `serv
 | `warfare` | superbwarfare; Superb Warfare shaped around base defence: fortifications, traps, crewed guns and self-aiming towers, vehicles late (Acts 9-10); its hand guns, perks, ores and gear cut (`docs/warfare.md`) |
 | `goety` | goety; Goety - The Dark Arts as Summoning's necromancy (Acts 5-8): servants, the dark altar, its bosses and structures; its gear, accessories, brewing and elemental foci cut (`families/goety.md`) |
 | `nether` | eternalnether; Eternal Nether (Bygone Nether's continuation): Nether mobs and three structures at Act 4 (`families/nether.md`) |
+| `letsdo` | farm_and_charm, bakery, candlelight, brewery, herbalbrews, smoker, wok_and_bowl, meadow, bloomingnature, alpinewhispers, wildernature, beachparty, camping, lilis_lucky_lures, furniture, hearth_and_timber, lilis_pottery; the Let's Do set (Acts 0-1): farmhouse kitchen, bakery, tea, cheese, two biome mods and their furniture; its pots and boards fold into Farmer's Delight's, its beers into the keg (`families/letsdo.md`, #579-#584) |
