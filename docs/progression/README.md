@@ -129,8 +129,7 @@ No KubeJS (ROSTER.md: data packs instead). In order of preference:
 
 - **Data pack** `datapacks/exile-progression/`, pack_format 48. Each mod's files go under `data/<that mod's namespace>/`
   so families never touch the same file.
-  - Remove a recipe: a file at the same path whose whole body is
-    `{"neoforge:conditions": [{"type": "neoforge:false"}]}`.
+  - Remove a recipe: a recipe rule (`data/exile_core/exile/recipe_rules/`, [docs/recipe-rules.md](../recipe-rules.md)). Generators may still write a `neoforge:false` file at the same path; `tools/progression/recipe_rules.py fold` (regen.sh runs it) moves those into `recipe_rules/progression/<namespace>.json`. A rule beats a data pack file at the same id, so restoring a removed recipe takes a `keep`. Tools that read recipes apply rules with `recipe_rules.load().drop(recipes)`.
   - Replace a recipe: a file at the same path with the new recipe (keep the same type when the station stays).
   - Loot: a file at the same `loot_table/` path. Tags: `data/<ns>/tags/...` with `"replace": false` unless replacing.
   - Shared `c:` and `minecraft:` tag files are written only by their owners: `#c:` material tags by the
