@@ -624,3 +624,27 @@ Added at Ian's request on 2026-11-29 and fitted under the wire-in pass. Generato
    slots are checked against backpacks and the banner cloaks at the boot (#647). Jump Over Fences stays a free hop,
    not gated behind Agility: it only removes a friction, and animals, townsfolk and invaders still can't hop. Option:
    gate it behind Agility with a Core hook.
+
+## acts 5-9 kits (#533)
+
+The Acts 5 to 9 kits (`docs/inspiration/2026-11-29-acts-5-9-in-full.md`) held to the rules on 2026-11-29. The full
+call table is that doc's "Settled against the rules"; these are the ones that change a system. All are proposals not
+yet built, so nothing in the ledger changes.
+
+1. **Station steps per act are cut** (rule 11). An upgrade bought with the act's core uses a material as the act's
+   gate. Acts gate by skill level and boss already. Default applied: no Cinderite anvil, star-fed Forge, platinum
+   anvil or sealed Workbench.
+2. **The lava exchanger is cut** (rules 1 and 5). Heated already comes from the coal-fired burner (create-core call 1),
+   and fuel-free heat waits for Act 7. Hot-spring cooking is cut for the same reason.
+3. **The echo relay is cut** (rule 1). Create's Redstone Link carries a signal without wire from Act 4. Echo keeps one
+   verb: sensing at range (the sculk radar, the theodolite).
+4. **Proposed mobs merge into what exists.** The six hangar-crew automatons become the Act 9 bosses' own adds (darning
+   mites, spotter kites, lay-brothers), which also fill the hangar musters; cairn-keepers become Commons townsfolk of
+   the Hollowed culture (coin trades only, rule 8); slaglings are cut (the Slag Regent has no adds on purpose).
+5. **One structure per job.** Archive vaults merge into the Cast Lock vaults; cairn shrines into the Hollowed Hall;
+   the two Starwatch observatories are one design; the Moon's relay masts are the relay pylon wayside kind.
+6. **No second way to do a job.** Hydroponics merges into greenhouses that are sealed rooms; canning into the food
+   family's space ration (a tin is `group: preserved`); the air bladder is cut (the space helmet); the meteor compass
+   is cut (a fresh crater gets a map record); storm glass, its ring and cinder spurs are cut (no new verb).
+7. **The two fish moves are withdrawn.** Tide's waters open by Fishing level, not by fish, so lava fish stay at the
+   lava water's gate (Act 8) and void fish at the Abyssal node's (Act 10).
