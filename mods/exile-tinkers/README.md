@@ -108,7 +108,10 @@ Materials tab "Smithing"). No menu: heat, strike and quench where the metal is. 
    (fired before the parts are used up) and adds `exile_tinkers:quality_<grade>` (the weakest forged part's; Plain
    adds none; Fine and up add upgrade slots, Masterwork an ability slot and a socket for the Apotheosis bridge) and
    `exile_tinkers:temper_<colour>` (stat trades) to the tool. Modifiers: `tinkering/modifiers/quality_*.json`,
-   `temper_*.json`.
+   `temper_*.json`. The tool remembers each part slot's grade and the fit (`PartGrades`, in its persistent data), so
+   swapping a part at the Tinker Station re-grades it by the new part (#393; the temper and the fit's look stay, and a
+   Masterwork's socket is never taken back). A graded part shows its grade in the slot (`forge/client/PartGradeMarks`:
+   one dark mark Rough, one light Fine, two Superior, three gold Masterwork).
 
 The steel anvil (`SteelAnvilBlock`) has no menu and doesn't fall; recipe like the vanilla anvil's from steel blocks
 and ingots (`recipe/forging/steel_anvil.json`); placeholder textures from `tools/gen_forging.py`.
