@@ -1,5 +1,10 @@
 # Thirty skills: ten per area
 
+> **Not a cap (Ian, 2026-11-29):** skills and perks are hidden until found, so asymmetry is fine and more skills are
+> welcome, niche and comedic ones included. These 30 are the core; areas need not be equal and a skill's
+> constellation need not be three branches of five. Each skill still needs real progression, perks, a passive bonus
+> and no performance cost: [DESIGN-CALLS.md § skills: asymmetry is fine](DESIGN-CALLS.md#skills-asymmetry-is-fine-more-is-better-ian-2026-11-29).
+
 Ian, 2026-11-29: skills should be spread more evenly across the combat classes, guns and the rest of magic
 (spellcrafting, enchanting) need a home, and the total is "an even 30". This replaces the 21-skill layout of the skills
 tab ([04-skills-and-perks.md](../handoff/design-doc/04-skills-and-perks.md)). Everything else in that tab stands

@@ -530,6 +530,44 @@ toward perks this player hasn't seen; perks need icons; skill level passively af
     value. Note for Ian: furniture value raises the home score, so it lifts the XP multiplier for every skill a
     little. The 14 still unread are #744.
 
+## skills: asymmetry is fine, more is better (Ian, 2026-11-29)
+
+Ian: "With the new skill system hiding skills and perks, I'm ok with asymmetry now. We can have as many skills and
+perks as we want, including niche ones - in fact, I'm ok with more than less, especially for more 'comedic' effect as
+long as skills have meaningful progression, perks, and passive scaling bonuses and don't impact performance."
+
+Players never see the full list (discovery first, above), so the list no longer has to look balanced. This lifts:
+
+1. **No fixed count and no equal areas.** "An even 30" and "ten per area" were the shape of a visible tree. The 30
+   in [skills-30.md](skills-30.md) are the core, not a cap. An area may hold more skills than another.
+2. **No fixed constellation shape.** A skill may have one, two, three or more branches, and a branch may be shorter
+   than five. Node levels stay on the 15/30/50/70/90 steps; a branch ends in a capstone at 90 if it reaches it.
+3. **Niche and comedic skills are welcome.** A skill can be small and silly (it still has to clear the bar below).
+4. **Backgrounds don't need to cover every skill.** A background gives a head start in the skills it names; a niche
+   skill can have none.
+
+What every skill still needs (Ian's bar), checked before it lands:
+
+- **Meaningful progression:** trained by at least one action no other skill trains (rule: every action trains exactly
+  one skill, so a niche skill owns a narrow action or carves one out of a broad skill, named in its row), and fixed
+  unlocks at levels from 1 to 99, at least one at each tier (20, 45, 70) and one at 99.
+- **Perks:** at least one branch, every node a verb (the skills tab's rule), none repeating another skill's node or a
+  feat.
+- **A passive scaling bonus:** a flat bonus row (one or two stats at 99) that `skills/SkillPassives` reads.
+- **No performance cost:** a skill is data (one `exile/skills/<id>.json`), its XP comes from an event the game
+  already fires (no per-tick scan per skill or per player), and its passives are read at the moment of the action.
+  Adding a skill must not add work to a tick.
+
+Defaults set:
+
+5. **The draft is unchanged.** It deals only perks of skills you have found, at levels you have reached, so more
+   skills don't thin anyone's offers; one draft per character level stays (#547's recommendation).
+6. **Character XP is unchanged.** Every skill level still pays its new level in character XP, so a niche skill is a
+   real way to level. Character level still caps at 100.
+7. **Code follows the data.** `Skill` in `libs/exile-rules` is a closed enum of the 21; #548 makes the skill set
+   come from the skill JSON so a new skill is one file, not a code change.
+8. **Comedic still means a verb.** A joke skill earns its laugh from what you can do, not from numbers or text alone.
+
 ## acts 5-9 kits (#533)
 
 The Acts 5 to 9 kits (`docs/inspiration/2026-11-29-acts-5-9-in-full.md`) held to the rules on 2026-11-29. The full
