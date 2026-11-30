@@ -242,8 +242,9 @@ public class TownspersonEntity extends PathfinderMob implements Wearer {
             return InteractionResult.sidedSuccess(false);
         }
         Optional<SettlementData.Town> home = town(server);
-        if (home.isPresent() && residentId().map(id -> com.cybersicilian.exile_commons.commission.Commissions
-                .interact(server, home.get(), id, player)).orElse(false)) {
+        if (home.isPresent() && player instanceof net.minecraft.server.level.ServerPlayer sp && residentId()
+                .map(id -> com.cybersicilian.exile_commons.commission.Commissions.interact(server, home.get(), id, this, sp))
+                .orElse(false)) {
             return InteractionResult.sidedSuccess(false);
         }
         if (definition != null && !definition.dialogue().greet().isEmpty()) {

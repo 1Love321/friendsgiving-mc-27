@@ -354,7 +354,7 @@ public final class RoadsManager {
         find(level.getServer(), e).ifPresent(t -> {
             Optional<Merchant> m = MerchantCircuits.merchant(RoadsData.get(level.getServer()), t.merchant);
             if (m.isPresent()) {
-                player.sendSystemMessage(t.isStay()
+                Cue.say(e, t.isStay()
                         ? Component.translatable("message.exile_legends.merchant.stay", m.get().name, t.toName)
                         : Component.translatable("message.exile_legends.merchant.road", m.get().name, t.fromName, t.toName));
                 return;
