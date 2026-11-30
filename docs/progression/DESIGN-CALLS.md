@@ -1423,6 +1423,14 @@ Defaults applied, Ian to confirm; the row-by-row table is in `docs/inspiration/2
    into #262.
 3. **Mods:** Create Horse Power and AstikorCarts Redux are in (#338, #335). Ceramics is on trial for its clay bucket
    and fired blocks, its armour cut. Cooking for Blockheads is out (rules 1 and 4).
+4. **Ceramics, judged (#776).** Keep it for one verb: the **clay bucket carries water before iron**. Nothing else does
+   that job. Vanilla's bucket is Act 1 at the forge, and Core's crocks, jars and clay cauldron hold liquid but don't move
+   it. The unfired bucket is a Core clay-forming pattern, fired in the pit kiln, like the crock. It cracks on hot
+   fluids, as Ceramics already does, which keeps the iron bucket's place at Act 1 for lava and molten metal.
+   Cut under rule 1: its faucets, channels, cisterns and gauges (Tinkers' seared casting and Create's fluid pipes at
+   Engineering 5 do those jobs), its kiln (the pit kiln and Core's kiln fire clay), its clay plate and its clay armour
+   (rule 6). Its porcelain and coloured bricks are looks of the brick job, in one Chipped group, with their own recipes
+   off. Ceramics is not in the manifest yet, so adding it with these rows is its own issue.
 
 ## Dungeons and Taverns: acts, rings and loot (#569)
 
