@@ -167,6 +167,29 @@ Spawn and Species (wave 3, `families/fauna.md`). Defaults are applied; each can 
    Tinker Station (#628). Armor trims already work on traveler's, plate and slime armor (`TrimGameTest`); the smithing
    table does not take Tinkers armor.
 
+## gemcutting and jewelry (Ian, 2026-11-29: "tinkers inspired and diegetic")
+
+The agents' defaults under Ian's direction. Each is applied in `docs/gemcutting-and-jewelry.md`, and code follows in
+#683-#685.
+
+1. **Gems drop rough.** Options: (a) the same Apotheosis item, uncut until a component marks it cut; (b) a new rough
+   item for every gem kind; (c) no rough stones, with cutting only upgrading rarity. Recommend (a): it adds no items,
+   and the perk tree already cuts raw gems. Default applied: (a).
+2. **The pattern comes from the rarity, not from a choice.** The stone shows what it can become (cabochon up to
+   brilliant), so no menu or cycling is needed. The Lapidary 30 perk (Facet Choice) is the only choice. Default
+   applied.
+3. **A poor cut costs a rarity, not a number.** Grinding past the line drops one rarity, and grinding through the
+   middle gives dust. The cut grade feeds the jewel's grade under the existing `ToolGrade` rule. Default applied.
+4. **Jewels are Tinkers builds**: band, setting and chain are parts on the existing stat types, made at the anvil or in
+   a clay mould and seated on the assembly bench. The settings are the sockets. Default applied.
+5. **Only silver and electrum bands have a verb** (warding; Resonance for spell gems), taken from material roles. Other
+   metals give plain bands until #404 gives them a worn verb. Default applied.
+6. **Socketing moves to the vise.** Prying is free, but below Gemcutting 20 it cracks the gem. The Sigil of Withdrawal
+   is the paid way to lift gems whole. The Vials of Extraction and Expulsion are cut (one job each). The smithing table
+   refuses gems. Default applied.
+7. **The Salvaging Table stays** for now. Breaking affixed gear into rarity materials is a different job; whether the
+   grindstone takes it over is a separate call.
+
 ## late-tech
 
 1. **Which mod owns space.** (a) Cosmonautics owns crewed rockets, orbit and the Moon; CelesTech owns uncrewed missions,

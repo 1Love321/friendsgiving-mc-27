@@ -173,6 +173,7 @@ the pack ships as one `.mrpack`: `pack/tools/export.sh` (builds the Exile mods a
 
 ## Open work
 
+- Gemcutting and jewelry, Tinkers style with no menus (docs/gemcutting-and-jewelry.md): [#683](https://github.com/cybersicilian/friendsgiving-mc-27/issues/683) the lapidary wheel and rough stones; [#684](https://github.com/cybersicilian/friendsgiving-mc-27/issues/684) rings, pendants and circlets on the assembly bench; [#685](https://github.com/cybersicilian/friendsgiving-mc-27/issues/685) setting and prying at the vise.
 - [#673](https://github.com/cybersicilian/friendsgiving-mc-27/issues/673) The world's pace: run the `field_water` GameTests, then check the slower crops, trees, seasons, calories and spoilage in play ([docs/pacing.md](docs/pacing.md); deferred to #632).
 - Superb Warfare for base defence (docs/warfare.md): [#609](https://github.com/cybersicilian/friendsgiving-mc-27/issues/609) perks as vise modifiers; [#610](https://github.com/cybersicilian/friendsgiving-mc-27/issues/610) pack-run check and tower balance (boot test deferred to #632). Design-rule calls: DESIGN-CALLS.md § warfare.
 - [#633](https://github.com/cybersicilian/friendsgiving-mc-27/issues/633)-[#636](https://github.com/cybersicilian/friendsgiving-mc-27/issues/636) The Aether: Tinkers zanite and gravitite, Core ambrosium/amber/icestone, boss plans, in-world checks ([families/aether.md](docs/progression/families/aether.md)).
