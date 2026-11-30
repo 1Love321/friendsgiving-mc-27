@@ -2707,6 +2707,11 @@ def git_rev() -> str:
 ITEM_KINDS = ("item", "block", "food", "ingredient", "material", "fluid")
 
 
+def is_thing(p: dict) -> bool:
+    """An item-like page that has a makeup: not a status effect or enchantment the ledger lists as an item row."""
+    return p["k"] in ITEM_KINDS and p.get("sub") not in ("Effect", "Enchantment")
+
+
 def item_makeups(pages: list[dict]) -> dict[str, list[str]]:
     """Every item's elements (makeup.py; raw materials in makeup.json), solved over every recipe in the pack:
     the repository's and the mod jars' (read_recipes), with the jars' tags already merged."""
@@ -2846,7 +2851,7 @@ def main() -> int:
     makeups = item_makeups(data["pages"])
     data["elements"] = element_table(data["pages"], doc, makeups)
     for p in data["pages"]:
-        if p.get("id") in makeups and p["k"] in ITEM_KINDS:
+        if p.get("id") in makeups and is_thing(p):
             p["mk"] = " ".join(makeups[p["id"]])
         if p["k"] in ITEM_KINDS:  # an ore's mineral; a material page lists each of its ores' (Iron: hematite, magnetite)
             ores = [(t, MINERALS[i]) for i, t, *_ in [(p.get("id"), p.get("t"))] + (p.get("var") or []) if i in MINERALS]
@@ -2867,7 +2872,7 @@ def main() -> int:
         counts[p["k"]] += 1
     report = (f"{len(data['pages'])} pages ({', '.join(f'{k} {v}' for k, v in sorted(counts.items()))}), "
               f"{len(data['recipes'])} recipes, {len(data['guides'])} guides, {len(tex)} textures, {len(quads)} models, ledger rows {n_ledger}; "
-              f"makeups for {sum(1 for p in data['pages'] if p.get('mk'))} of {sum(1 for p in data['pages'] if p.get('id') and p['k'] in ITEM_KINDS)} item pages, {len(mk_file['items'])} ids in all")
+              f"makeups for {sum(1 for p in data['pages'] if p.get('mk'))} of {sum(1 for p in data['pages'] if p.get('id') and is_thing(p))} item pages, {len(mk_file['items'])} ids in all")
     mk_json = json.dumps(mk_file, indent=0, ensure_ascii=False, sort_keys=False)
     if a.makeup_out:
         Path(a.makeup_out).write_text(mk_json, encoding="utf-8")
