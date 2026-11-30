@@ -1719,7 +1719,7 @@
     {
       "id": "exile_core:sea_salt",
       "act": 0,
-      "change": "keep"
+      "change": "hide"
     },
     {
       "id": "exile_core:sketching_kit",

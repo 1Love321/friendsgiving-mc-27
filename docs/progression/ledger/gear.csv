@@ -119,7 +119,7 @@ exile_core,exile_core:hide_sack,Hide Sack,item,0,A hide and cordage on the stump
 exile_core,exile_core:raw_hide,Raw Hide,item,0,Four rabbit hides on the stump,,,,keep,none,,#165 Act 0 camp
 exile_core,exile_core:barked_hide,Barked Hide,item,0,A raw hide packed with two bark strips on the stump; tans into leather,,,,keep,none,,#165 Act 0 camp
 exile_core,exile_core:salt_pan,Salt Pan,item,0,Bricks on the stump; dries sea water into salt,,,,keep,none,,#165 Act 0 camp
-exile_core,exile_core:sea_salt,Sea Salt,item,0,"A water bucket and sand on the stump, or a salt pan in the sun",,,,keep,none,,#165 Act 0 camp
+exile_core,exile_core:sea_salt,Sea Salt,item,0,"Fallback only: its recipe is off when ChemLib is loaded, and the salt pan makes ChemLib salt",,,,hide,datapack,chemlib:sodium_chloride_dust,#169: one salt
 exile_core,exile_core:rock_salt,Rock Salt,item,0,Calcite ground on the stump,,,,keep,none,,#165 Act 0 camp
 exile_core,exile_core:dried_herbs,Dried Herbs,item,0,Herbs hung on a drying rack,,,,keep,none,,#165 Act 0 camp
 exile_core,exile_core:herb_tea,Herb Tea,item,0,Dried herbs in a bottle of water,,,,keep,none,,#165 Act 0 camp
