@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """The pack's recipe rules, read and written the way Exile Core applies them.
 
-    python3 tools/progression/recipe_rules.py fold [--index DIR]   # removal files -> rule files
+    python3 tools/progression/recipe_rules.py fold [--index DIR] [--ns A,B]   # removal files -> rule files
     python3 tools/progression/recipe_rules.py check                  # exit 1 if a removal file is left unfolded
     python3 tools/progression/recipe_rules.py stats                  # what the rules remove
 
@@ -191,10 +191,15 @@ def collapse(removed, known, live):
     return out
 
 
-def fold(index_dir=None):
-    files = [(p, r) for p, r, j in recipe_files(DP) if is_removal(j)]
+def fold(index_dir=None, only=None):
+    """`only` (a set of namespaces) folds just those namespaces' removal files and rule files, leaving every other
+    namespace's as it is: for a shared checkout where other sessions' removal files are still in flight."""
+    inscope = (lambda ns: True) if only is None else (lambda ns: ns in only)
+    files = [(p, r) for p, r, j in recipe_files(DP) if is_removal(j) and inscope(r.split(":", 1)[0])]
     existing = {}
     for p in glob.glob(os.path.join(FOLDED, "*.json")):
+        if not inscope(os.path.basename(p)[:-5]):
+            continue
         with open(p, encoding="utf-8") as f:
             existing[os.path.basename(p)[:-5]] = json.load(f).get("remove", [])
     pats = [x for v in existing.values() for x in v]
@@ -203,7 +208,8 @@ def fold(index_dir=None):
     live = set()
     for base in data_roots():
         live |= {r for _, r, j in recipe_files(base) if not is_removal(j)}
-    others = Rules([json.load(open(p, encoding="utf-8")) for p in rule_files() if not p.startswith(FOLDED)])
+    others = Rules([json.load(open(p, encoding="utf-8")) for p in rule_files()
+                    if not p.startswith(FOLDED) or not inscope(os.path.basename(p)[:-5])])
     live = {r for r in live if not others.removes_by_id(r)}
     if index_dir:
         known = index_recipe_ids(index_dir)
@@ -237,7 +243,8 @@ def fold(index_dir=None):
 def main(argv):
     cmd = argv[1] if len(argv) > 1 else "stats"
     if cmd == "fold":
-        fold(argv[argv.index("--index") + 1] if "--index" in argv else None)
+        fold(argv[argv.index("--index") + 1] if "--index" in argv else None,
+             set(argv[argv.index("--ns") + 1].split(",")) if "--ns" in argv else None)
     elif cmd == "check":
         left = sorted(r for _, r, j in recipe_files(DP) if is_removal(j))
         if left:

@@ -59,7 +59,7 @@ window shrinks to the shop's offers, up to five rows, and scrolls past that.
 - **What sells** (`shop/ShopValues`): coins at face value; the merchant's "will buy" offers (by vanilla's trade, so
   stock, demand and XP apply); then registered `ShopValues.Buyer`s. Exile Commons registers `MarketBuyer`: its
   commodities (the market goods) **always sell, at the best rate** (Ian: "especially privileged"): each unit to the
-  town's market at its price when the player stands in a town that wants it (the Trade Post's rule: stock rises,
+  town's market at its price when the player stands in a town that wants it (the Export Post's rule: stock rises,
   the treasury pays), else at a traveller's cut (0.6 × base value). A merchant offer that pays less than the market
   is passed over. Market goods are tinted gold in the inventory and on the counter, with a "Market good" tooltip
   line; goods the merchant buys are green; counter goods nobody buys are red. Quotes come from the server

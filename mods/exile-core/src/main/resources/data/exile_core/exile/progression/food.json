@@ -1846,6 +1846,802 @@
       "change": "hide"
     },
     {
+      "id": "expandeddelight:apple_juice",
+      "act": 1,
+      "change": "keep",
+      "skill": "cooking",
+      "level": 5,
+      "station": "exile:kitchen"
+    },
+    {
+      "id": "expandeddelight:asparagus",
+      "act": 0,
+      "change": "keep",
+      "skill": "farming",
+      "level": 1
+    },
+    {
+      "id": "expandeddelight:asparagus_and_bacon_cheesy",
+      "act": 1,
+      "change": "keep",
+      "skill": "cooking",
+      "level": 5,
+      "station": "exile:kitchen"
+    },
+    {
+      "id": "expandeddelight:asparagus_crate",
+      "act": 1,
+      "change": "keep",
+      "skill": "cooking",
+      "level": 5,
+      "station": "exile:kitchen"
+    },
+    {
+      "id": "expandeddelight:asparagus_crop",
+      "act": 0,
+      "change": "keep",
+      "skill": "farming",
+      "level": 1
+    },
+    {
+      "id": "expandeddelight:asparagus_frittata",
+      "act": 1,
+      "change": "keep",
+      "skill": "cooking",
+      "level": 5,
+      "station": "exile:kitchen"
+    },
+    {
+      "id": "expandeddelight:asparagus_mushroom_pasta",
+      "act": 1,
+      "change": "keep",
+      "skill": "cooking",
+      "level": 5,
+      "station": "exile:kitchen"
+    },
+    {
+      "id": "expandeddelight:asparagus_seeds",
+      "act": 0,
+      "change": "keep",
+      "skill": "farming",
+      "level": 1
+    },
+    {
+      "id": "expandeddelight:asparagus_soup",
+      "act": 1,
+      "change": "keep",
+      "skill": "cooking",
+      "level": 5,
+      "station": "exile:kitchen"
+    },
+    {
+      "id": "expandeddelight:asparagus_soup_creamy",
+      "act": 1,
+      "change": "keep",
+      "skill": "cooking",
+      "level": 5,
+      "station": "exile:kitchen"
+    },
+    {
+      "id": "expandeddelight:baked_sweet_potato",
+      "act": 1,
+      "change": "keep",
+      "skill": "cooking",
+      "level": 5,
+      "station": "exile:kitchen"
+    },
+    {
+      "id": "expandeddelight:berry_sweet_roll",
+      "act": 1,
+      "change": "keep",
+      "skill": "cooking",
+      "level": 5,
+      "station": "exile:kitchen"
+    },
+    {
+      "id": "expandeddelight:cask",
+      "act": 1,
+      "change": "keep",
+      "skill": "cooking",
+      "level": 5,
+      "station": "exile:kitchen"
+    },
+    {
+      "id": "expandeddelight:cheese_cask",
+      "act": 1,
+      "change": "keep",
+      "skill": "cooking",
+      "level": 5,
+      "station": "exile:kitchen"
+    },
+    {
+      "id": "expandeddelight:cheese_sandwich",
+      "act": 1,
+      "change": "keep",
+      "skill": "cooking",
+      "level": 5,
+      "station": "exile:kitchen"
+    },
+    {
+      "id": "expandeddelight:cheese_slice",
+      "act": 1,
+      "change": "keep",
+      "skill": "cooking",
+      "level": 5,
+      "station": "exile:kitchen"
+    },
+    {
+      "id": "expandeddelight:cheese_wheel",
+      "act": 1,
+      "change": "keep",
+      "skill": "cooking",
+      "level": 5,
+      "station": "exile:kitchen"
+    },
+    {
+      "id": "expandeddelight:chili_pepper",
+      "act": 0,
+      "change": "keep",
+      "skill": "farming",
+      "level": 1
+    },
+    {
+      "id": "expandeddelight:chili_pepper_crate",
+      "act": 1,
+      "change": "keep",
+      "skill": "cooking",
+      "level": 5,
+      "station": "exile:kitchen"
+    },
+    {
+      "id": "expandeddelight:chili_pepper_crop",
+      "act": 0,
+      "change": "keep",
+      "skill": "farming",
+      "level": 1
+    },
+    {
+      "id": "expandeddelight:chili_pepper_salmon",
+      "act": 1,
+      "change": "keep",
+      "skill": "cooking",
+      "level": 5,
+      "station": "exile:kitchen"
+    },
+    {
+      "id": "expandeddelight:chili_pepper_seeds",
+      "act": 0,
+      "change": "keep",
+      "skill": "farming",
+      "level": 1
+    },
+    {
+      "id": "expandeddelight:chocolate_cookie",
+      "act": 1,
+      "change": "keep",
+      "skill": "cooking",
+      "level": 5,
+      "station": "exile:kitchen"
+    },
+    {
+      "id": "expandeddelight:cinnamon",
+      "act": 0,
+      "change": "keep",
+      "skill": "farming",
+      "level": 1
+    },
+    {
+      "id": "expandeddelight:cinnamon_apples",
+      "act": 1,
+      "change": "keep",
+      "skill": "cooking",
+      "level": 5,
+      "station": "exile:kitchen"
+    },
+    {
+      "id": "expandeddelight:cinnamon_boat",
+      "act": 0,
+      "change": "keep",
+      "skill": "logging",
+      "level": 1
+    },
+    {
+      "id": "expandeddelight:cinnamon_button",
+      "act": 0,
+      "change": "keep",
+      "skill": "logging",
+      "level": 1
+    },
+    {
+      "id": "expandeddelight:cinnamon_cabinet",
+      "act": 0,
+      "change": "keep",
+      "skill": "logging",
+      "level": 1
+    },
+    {
+      "id": "expandeddelight:cinnamon_ceiling_hanging_sign",
+      "act": 0,
+      "change": "keep",
+      "skill": "logging",
+      "level": 1
+    },
+    {
+      "id": "expandeddelight:cinnamon_chest_boat",
+      "act": 0,
+      "change": "keep",
+      "skill": "logging",
+      "level": 1
+    },
+    {
+      "id": "expandeddelight:cinnamon_door",
+      "act": 0,
+      "change": "keep",
+      "skill": "logging",
+      "level": 1
+    },
+    {
+      "id": "expandeddelight:cinnamon_fence",
+      "act": 0,
+      "change": "keep",
+      "skill": "logging",
+      "level": 1
+    },
+    {
+      "id": "expandeddelight:cinnamon_fence_gate",
+      "act": 0,
+      "change": "keep",
+      "skill": "logging",
+      "level": 1
+    },
+    {
+      "id": "expandeddelight:cinnamon_hanging_sign",
+      "act": 0,
+      "change": "keep",
+      "skill": "logging",
+      "level": 1
+    },
+    {
+      "id": "expandeddelight:cinnamon_leaves",
+      "act": 0,
+      "change": "keep",
+      "skill": "farming",
+      "level": 1
+    },
+    {
+      "id": "expandeddelight:cinnamon_log",
+      "act": 0,
+      "change": "keep",
+      "skill": "logging",
+      "level": 1
+    },
+    {
+      "id": "expandeddelight:cinnamon_planks",
+      "act": 0,
+      "change": "keep",
+      "skill": "logging",
+      "level": 1
+    },
+    {
+      "id": "expandeddelight:cinnamon_pressure_plate",
+      "act": 0,
+      "change": "keep",
+      "skill": "logging",
+      "level": 1
+    },
+    {
+      "id": "expandeddelight:cinnamon_rice",
+      "act": 1,
+      "change": "keep",
+      "skill": "cooking",
+      "level": 5,
+      "station": "exile:kitchen"
+    },
+    {
+      "id": "expandeddelight:cinnamon_sapling",
+      "act": 0,
+      "change": "keep",
+      "skill": "farming",
+      "level": 1
+    },
+    {
+      "id": "expandeddelight:cinnamon_sign",
+      "act": 0,
+      "change": "keep",
+      "skill": "logging",
+      "level": 1
+    },
+    {
+      "id": "expandeddelight:cinnamon_slab",
+      "act": 0,
+      "change": "keep",
+      "skill": "logging",
+      "level": 1
+    },
+    {
+      "id": "expandeddelight:cinnamon_stairs",
+      "act": 0,
+      "change": "keep",
+      "skill": "logging",
+      "level": 1
+    },
+    {
+      "id": "expandeddelight:cinnamon_stick",
+      "act": 1,
+      "change": "keep",
+      "skill": "cooking",
+      "level": 5,
+      "station": "exile:kitchen"
+    },
+    {
+      "id": "expandeddelight:cinnamon_trapdoor",
+      "act": 0,
+      "change": "keep",
+      "skill": "logging",
+      "level": 1
+    },
+    {
+      "id": "expandeddelight:cinnamon_wall_hanging_sign",
+      "act": 0,
+      "change": "keep",
+      "skill": "logging",
+      "level": 1
+    },
+    {
+      "id": "expandeddelight:cinnamon_wall_sign",
+      "act": 0,
+      "change": "keep",
+      "skill": "logging",
+      "level": 1
+    },
+    {
+      "id": "expandeddelight:cinnamon_wood",
+      "act": 0,
+      "change": "keep",
+      "skill": "logging",
+      "level": 1
+    },
+    {
+      "id": "expandeddelight:cranberries",
+      "act": 0,
+      "change": "keep",
+      "skill": "farming",
+      "level": 1
+    },
+    {
+      "id": "expandeddelight:cranberry_bag",
+      "act": 1,
+      "change": "keep",
+      "skill": "cooking",
+      "level": 5,
+      "station": "exile:kitchen"
+    },
+    {
+      "id": "expandeddelight:cranberry_chicken",
+      "act": 1,
+      "change": "keep",
+      "skill": "cooking",
+      "level": 5,
+      "station": "exile:kitchen"
+    },
+    {
+      "id": "expandeddelight:cranberry_cobbler",
+      "act": 1,
+      "change": "keep",
+      "skill": "cooking",
+      "level": 5,
+      "station": "exile:kitchen"
+    },
+    {
+      "id": "expandeddelight:cranberry_cobbler_slice",
+      "act": 1,
+      "change": "keep",
+      "skill": "cooking",
+      "level": 5,
+      "station": "exile:kitchen"
+    },
+    {
+      "id": "expandeddelight:cranberry_goat_cheese_toast",
+      "act": 1,
+      "change": "keep",
+      "skill": "cooking",
+      "level": 5,
+      "station": "exile:kitchen"
+    },
+    {
+      "id": "expandeddelight:cranberry_jelly",
+      "act": 1,
+      "change": "keep",
+      "skill": "cooking",
+      "level": 5,
+      "station": "exile:kitchen"
+    },
+    {
+      "id": "expandeddelight:cranberry_jelly_sandwich",
+      "act": 1,
+      "change": "keep",
+      "skill": "cooking",
+      "level": 5,
+      "station": "exile:kitchen"
+    },
+    {
+      "id": "expandeddelight:cranberry_juice",
+      "act": 1,
+      "change": "keep",
+      "skill": "cooking",
+      "level": 5,
+      "station": "exile:kitchen"
+    },
+    {
+      "id": "expandeddelight:cranberry_plant",
+      "act": 0,
+      "change": "keep",
+      "skill": "farming",
+      "level": 1
+    },
+    {
+      "id": "expandeddelight:crushing_mallet",
+      "act": -1,
+      "change": "cut"
+    },
+    {
+      "id": "expandeddelight:deepslate_salt_ore",
+      "act": 0,
+      "change": "keep",
+      "skill": "mining",
+      "level": 1
+    },
+    {
+      "id": "expandeddelight:glass_jar",
+      "act": 1,
+      "change": "keep",
+      "skill": "cooking",
+      "level": 5,
+      "station": "exile:kitchen"
+    },
+    {
+      "id": "expandeddelight:glow_berry_jelly",
+      "act": 1,
+      "change": "keep",
+      "skill": "cooking",
+      "level": 5,
+      "station": "exile:kitchen"
+    },
+    {
+      "id": "expandeddelight:glow_berry_jelly_sandwich",
+      "act": 1,
+      "change": "keep",
+      "skill": "cooking",
+      "level": 5,
+      "station": "exile:kitchen"
+    },
+    {
+      "id": "expandeddelight:glow_berry_juice",
+      "act": 1,
+      "change": "keep",
+      "skill": "cooking",
+      "level": 5,
+      "station": "exile:kitchen"
+    },
+    {
+      "id": "expandeddelight:glow_berry_sweet_roll",
+      "act": 1,
+      "change": "keep",
+      "skill": "cooking",
+      "level": 5,
+      "station": "exile:kitchen"
+    },
+    {
+      "id": "expandeddelight:goat_cheese_beetroot_salad",
+      "act": 1,
+      "change": "keep",
+      "skill": "cooking",
+      "level": 5,
+      "station": "exile:kitchen"
+    },
+    {
+      "id": "expandeddelight:goat_cheese_cask",
+      "act": 1,
+      "change": "keep",
+      "skill": "cooking",
+      "level": 5,
+      "station": "exile:kitchen"
+    },
+    {
+      "id": "expandeddelight:goat_cheese_slice",
+      "act": 1,
+      "change": "keep",
+      "skill": "cooking",
+      "level": 5,
+      "station": "exile:kitchen"
+    },
+    {
+      "id": "expandeddelight:goat_cheese_wheel",
+      "act": 1,
+      "change": "keep",
+      "skill": "cooking",
+      "level": 5,
+      "station": "exile:kitchen"
+    },
+    {
+      "id": "expandeddelight:goat_milk_bottle",
+      "act": 1,
+      "change": "keep",
+      "skill": "cooking",
+      "level": 5,
+      "station": "exile:kitchen"
+    },
+    {
+      "id": "expandeddelight:goat_milk_bucket",
+      "act": 1,
+      "change": "keep",
+      "skill": "cooking",
+      "level": 5,
+      "station": "exile:kitchen"
+    },
+    {
+      "id": "expandeddelight:goat_milk_cask",
+      "act": 1,
+      "change": "keep",
+      "skill": "cooking",
+      "level": 5,
+      "station": "exile:kitchen"
+    },
+    {
+      "id": "expandeddelight:grilled_cheese",
+      "act": 1,
+      "change": "keep",
+      "skill": "cooking",
+      "level": 5,
+      "station": "exile:kitchen"
+    },
+    {
+      "id": "expandeddelight:honeyed_goat_cheese_tart",
+      "act": 1,
+      "change": "keep",
+      "skill": "cooking",
+      "level": 5,
+      "station": "exile:kitchen"
+    },
+    {
+      "id": "expandeddelight:honeyed_goat_cheese_tart_slice",
+      "act": 1,
+      "change": "keep",
+      "skill": "cooking",
+      "level": 5,
+      "station": "exile:kitchen"
+    },
+    {
+      "id": "expandeddelight:juicer",
+      "act": 1,
+      "change": "keep",
+      "skill": "cooking",
+      "level": 5,
+      "station": "exile:kitchen"
+    },
+    {
+      "id": "expandeddelight:mac_and_cheese",
+      "act": 1,
+      "change": "keep",
+      "skill": "cooking",
+      "level": 5,
+      "station": "exile:kitchen"
+    },
+    {
+      "id": "expandeddelight:milk_cask",
+      "act": 1,
+      "change": "keep",
+      "skill": "cooking",
+      "level": 5,
+      "station": "exile:kitchen"
+    },
+    {
+      "id": "expandeddelight:peanut",
+      "act": 0,
+      "change": "keep",
+      "skill": "farming",
+      "level": 1
+    },
+    {
+      "id": "expandeddelight:peanut_butter",
+      "act": 1,
+      "change": "keep",
+      "skill": "cooking",
+      "level": 5,
+      "station": "exile:kitchen"
+    },
+    {
+      "id": "expandeddelight:peanut_butter_honey_sandwich",
+      "act": 1,
+      "change": "keep",
+      "skill": "cooking",
+      "level": 5,
+      "station": "exile:kitchen"
+    },
+    {
+      "id": "expandeddelight:peanut_butter_sandwich",
+      "act": 1,
+      "change": "keep",
+      "skill": "cooking",
+      "level": 5,
+      "station": "exile:kitchen"
+    },
+    {
+      "id": "expandeddelight:peanut_crop",
+      "act": 0,
+      "change": "keep",
+      "skill": "farming",
+      "level": 1
+    },
+    {
+      "id": "expandeddelight:peanut_honey_soup",
+      "act": 1,
+      "change": "keep",
+      "skill": "cooking",
+      "level": 5,
+      "station": "exile:kitchen"
+    },
+    {
+      "id": "expandeddelight:peanut_salad",
+      "act": 1,
+      "change": "keep",
+      "skill": "cooking",
+      "level": 5,
+      "station": "exile:kitchen"
+    },
+    {
+      "id": "expandeddelight:peperonata",
+      "act": 1,
+      "change": "keep",
+      "skill": "cooking",
+      "level": 5,
+      "station": "exile:kitchen"
+    },
+    {
+      "id": "expandeddelight:salt",
+      "act": 1,
+      "change": "merge"
+    },
+    {
+      "id": "expandeddelight:salt_ore",
+      "act": 0,
+      "change": "keep",
+      "skill": "mining",
+      "level": 1
+    },
+    {
+      "id": "expandeddelight:salt_rock",
+      "act": 0,
+      "change": "keep",
+      "skill": "mining",
+      "level": 1
+    },
+    {
+      "id": "expandeddelight:snickerdoodle",
+      "act": 1,
+      "change": "keep",
+      "skill": "cooking",
+      "level": 5,
+      "station": "exile:kitchen"
+    },
+    {
+      "id": "expandeddelight:stripped_cinnamon_log",
+      "act": 0,
+      "change": "keep",
+      "skill": "logging",
+      "level": 1
+    },
+    {
+      "id": "expandeddelight:stripped_cinnamon_wood",
+      "act": 0,
+      "change": "keep",
+      "skill": "logging",
+      "level": 1
+    },
+    {
+      "id": "expandeddelight:sugar_cookie",
+      "act": 1,
+      "change": "keep",
+      "skill": "cooking",
+      "level": 5,
+      "station": "exile:kitchen"
+    },
+    {
+      "id": "expandeddelight:sweet_berry_jelly",
+      "act": 1,
+      "change": "keep",
+      "skill": "cooking",
+      "level": 5,
+      "station": "exile:kitchen"
+    },
+    {
+      "id": "expandeddelight:sweet_berry_jelly_sandwich",
+      "act": 1,
+      "change": "keep",
+      "skill": "cooking",
+      "level": 5,
+      "station": "exile:kitchen"
+    },
+    {
+      "id": "expandeddelight:sweet_berry_juice",
+      "act": 1,
+      "change": "keep",
+      "skill": "cooking",
+      "level": 5,
+      "station": "exile:kitchen"
+    },
+    {
+      "id": "expandeddelight:sweet_potato",
+      "act": 0,
+      "change": "keep",
+      "skill": "farming",
+      "level": 1
+    },
+    {
+      "id": "expandeddelight:sweet_potato_casserole",
+      "act": 1,
+      "change": "keep",
+      "skill": "cooking",
+      "level": 5,
+      "station": "exile:kitchen"
+    },
+    {
+      "id": "expandeddelight:sweet_potato_crate",
+      "act": 1,
+      "change": "keep",
+      "skill": "cooking",
+      "level": 5,
+      "station": "exile:kitchen"
+    },
+    {
+      "id": "expandeddelight:sweet_potato_crop",
+      "act": 0,
+      "change": "keep",
+      "skill": "farming",
+      "level": 1
+    },
+    {
+      "id": "expandeddelight:sweet_potato_salad",
+      "act": 1,
+      "change": "keep",
+      "skill": "cooking",
+      "level": 5,
+      "station": "exile:kitchen"
+    },
+    {
+      "id": "expandeddelight:sweet_roll",
+      "act": 1,
+      "change": "merge"
+    },
+    {
+      "id": "expandeddelight:wild_asparagus",
+      "act": 0,
+      "change": "keep",
+      "skill": "farming",
+      "level": 1
+    },
+    {
+      "id": "expandeddelight:wild_chili_pepper",
+      "act": 0,
+      "change": "keep",
+      "skill": "farming",
+      "level": 1
+    },
+    {
+      "id": "expandeddelight:wild_peanuts",
+      "act": 0,
+      "change": "keep",
+      "skill": "farming",
+      "level": 1
+    },
+    {
+      "id": "expandeddelight:wild_sweet_potato",
+      "act": 0,
+      "change": "keep",
+      "skill": "farming",
+      "level": 1
+    },
+    {
       "id": "farmersdelight:acacia_cabinet",
       "act": 1,
       "change": "keep",
@@ -11625,6 +12421,1703 @@
       "skill": "construction",
       "level": 15,
       "station": "exile:masonry_table"
+    },
+    {
+      "id": "kaleidoscope_cookery:apple_platter",
+      "act": 1,
+      "change": "keep",
+      "skill": "cooking",
+      "level": 5,
+      "station": "exile:kitchen"
+    },
+    {
+      "id": "kaleidoscope_cookery:apple_skewer",
+      "act": 1,
+      "change": "keep",
+      "skill": "cooking",
+      "level": 5,
+      "station": "exile:kitchen"
+    },
+    {
+      "id": "kaleidoscope_cookery:bamboo_tray",
+      "act": 1,
+      "change": "keep",
+      "skill": "cooking",
+      "level": 5,
+      "station": "exile:kitchen"
+    },
+    {
+      "id": "kaleidoscope_cookery:bamboo_tube_rice",
+      "act": 1,
+      "change": "keep",
+      "skill": "cooking",
+      "level": 5,
+      "station": "exile:kitchen"
+    },
+    {
+      "id": "kaleidoscope_cookery:baozi",
+      "act": 1,
+      "change": "keep",
+      "skill": "cooking",
+      "level": 5,
+      "station": "exile:kitchen"
+    },
+    {
+      "id": "kaleidoscope_cookery:baozi_plate",
+      "act": 1,
+      "change": "keep",
+      "skill": "cooking",
+      "level": 5,
+      "station": "exile:kitchen"
+    },
+    {
+      "id": "kaleidoscope_cookery:barley_tea",
+      "act": 1,
+      "change": "keep",
+      "skill": "cooking",
+      "level": 5,
+      "station": "exile:kitchen"
+    },
+    {
+      "id": "kaleidoscope_cookery:barley_tea_bag",
+      "act": 1,
+      "change": "keep",
+      "skill": "cooking",
+      "level": 5,
+      "station": "exile:kitchen"
+    },
+    {
+      "id": "kaleidoscope_cookery:beef_meatball_soup",
+      "act": 1,
+      "change": "keep",
+      "skill": "cooking",
+      "level": 5,
+      "station": "exile:kitchen"
+    },
+    {
+      "id": "kaleidoscope_cookery:beef_noodle",
+      "act": 1,
+      "change": "keep",
+      "skill": "cooking",
+      "level": 5,
+      "station": "exile:kitchen"
+    },
+    {
+      "id": "kaleidoscope_cookery:berry_platter",
+      "act": 1,
+      "change": "keep",
+      "skill": "cooking",
+      "level": 5,
+      "station": "exile:kitchen"
+    },
+    {
+      "id": "kaleidoscope_cookery:biluochun",
+      "act": 1,
+      "change": "keep",
+      "skill": "cooking",
+      "level": 5,
+      "station": "exile:kitchen"
+    },
+    {
+      "id": "kaleidoscope_cookery:biluochun_tea_bag",
+      "act": 1,
+      "change": "keep",
+      "skill": "cooking",
+      "level": 5,
+      "station": "exile:kitchen"
+    },
+    {
+      "id": "kaleidoscope_cookery:blaze_lamb_chop",
+      "act": 4,
+      "change": "keep",
+      "skill": "cooking",
+      "level": 22,
+      "station": "exile:kitchen"
+    },
+    {
+      "id": "kaleidoscope_cookery:borscht",
+      "act": 1,
+      "change": "keep",
+      "skill": "cooking",
+      "level": 5,
+      "station": "exile:kitchen"
+    },
+    {
+      "id": "kaleidoscope_cookery:braised_beef",
+      "act": 1,
+      "change": "keep",
+      "skill": "cooking",
+      "level": 5,
+      "station": "exile:kitchen"
+    },
+    {
+      "id": "kaleidoscope_cookery:braised_beef_rice_bowl",
+      "act": 1,
+      "change": "keep",
+      "skill": "cooking",
+      "level": 5,
+      "station": "exile:kitchen"
+    },
+    {
+      "id": "kaleidoscope_cookery:braised_beef_with_potatoes",
+      "act": 1,
+      "change": "keep",
+      "skill": "cooking",
+      "level": 5,
+      "station": "exile:kitchen"
+    },
+    {
+      "id": "kaleidoscope_cookery:braised_pork_ribs",
+      "act": 1,
+      "change": "keep",
+      "skill": "cooking",
+      "level": 5,
+      "station": "exile:kitchen"
+    },
+    {
+      "id": "kaleidoscope_cookery:brown_mushroom_pot_soup",
+      "act": 1,
+      "change": "keep",
+      "skill": "cooking",
+      "level": 5,
+      "station": "exile:kitchen"
+    },
+    {
+      "id": "kaleidoscope_cookery:buddha_jumps_over_the_wall",
+      "act": 1,
+      "change": "keep",
+      "skill": "cooking",
+      "level": 5,
+      "station": "exile:kitchen"
+    },
+    {
+      "id": "kaleidoscope_cookery:butter_tea",
+      "act": 1,
+      "change": "keep",
+      "skill": "cooking",
+      "level": 5,
+      "station": "exile:kitchen"
+    },
+    {
+      "id": "kaleidoscope_cookery:butter_tea_bag",
+      "act": 1,
+      "change": "keep",
+      "skill": "cooking",
+      "level": 5,
+      "station": "exile:kitchen"
+    },
+    {
+      "id": "kaleidoscope_cookery:candied_apple_skewer",
+      "act": 1,
+      "change": "keep",
+      "skill": "cooking",
+      "level": 5,
+      "station": "exile:kitchen"
+    },
+    {
+      "id": "kaleidoscope_cookery:candied_apple_skewer_side",
+      "act": 1,
+      "change": "keep",
+      "skill": "cooking",
+      "level": 5,
+      "station": "exile:kitchen"
+    },
+    {
+      "id": "kaleidoscope_cookery:candied_apple_skewer_upright",
+      "act": 1,
+      "change": "keep",
+      "skill": "cooking",
+      "level": 5,
+      "station": "exile:kitchen"
+    },
+    {
+      "id": "kaleidoscope_cookery:candied_caterpillar_skewer",
+      "act": 1,
+      "change": "keep",
+      "skill": "cooking",
+      "level": 5,
+      "station": "exile:kitchen"
+    },
+    {
+      "id": "kaleidoscope_cookery:candied_caterpillar_skewer_side",
+      "act": 1,
+      "change": "keep",
+      "skill": "cooking",
+      "level": 5,
+      "station": "exile:kitchen"
+    },
+    {
+      "id": "kaleidoscope_cookery:candied_caterpillar_skewer_upright",
+      "act": 1,
+      "change": "keep",
+      "skill": "cooking",
+      "level": 5,
+      "station": "exile:kitchen"
+    },
+    {
+      "id": "kaleidoscope_cookery:candied_chorus_fruit_skewer",
+      "act": 8,
+      "change": "keep",
+      "skill": "cooking",
+      "level": 55,
+      "station": "exile:kitchen"
+    },
+    {
+      "id": "kaleidoscope_cookery:candied_chorus_fruit_skewer_side",
+      "act": 1,
+      "change": "keep",
+      "skill": "cooking",
+      "level": 5,
+      "station": "exile:kitchen"
+    },
+    {
+      "id": "kaleidoscope_cookery:candied_chorus_fruit_skewer_upright",
+      "act": 1,
+      "change": "keep",
+      "skill": "cooking",
+      "level": 5,
+      "station": "exile:kitchen"
+    },
+    {
+      "id": "kaleidoscope_cookery:candied_glow_berry_skewer",
+      "act": 1,
+      "change": "keep",
+      "skill": "cooking",
+      "level": 5,
+      "station": "exile:kitchen"
+    },
+    {
+      "id": "kaleidoscope_cookery:candied_glow_berry_skewer_side",
+      "act": 1,
+      "change": "keep",
+      "skill": "cooking",
+      "level": 5,
+      "station": "exile:kitchen"
+    },
+    {
+      "id": "kaleidoscope_cookery:candied_glow_berry_skewer_upright",
+      "act": 1,
+      "change": "keep",
+      "skill": "cooking",
+      "level": 5,
+      "station": "exile:kitchen"
+    },
+    {
+      "id": "kaleidoscope_cookery:candied_potato",
+      "act": 1,
+      "change": "keep",
+      "skill": "cooking",
+      "level": 5,
+      "station": "exile:kitchen"
+    },
+    {
+      "id": "kaleidoscope_cookery:candied_sweet_berry_skewer",
+      "act": 1,
+      "change": "keep",
+      "skill": "cooking",
+      "level": 5,
+      "station": "exile:kitchen"
+    },
+    {
+      "id": "kaleidoscope_cookery:candied_sweet_berry_skewer_side",
+      "act": 1,
+      "change": "keep",
+      "skill": "cooking",
+      "level": 5,
+      "station": "exile:kitchen"
+    },
+    {
+      "id": "kaleidoscope_cookery:candied_sweet_berry_skewer_upright",
+      "act": 1,
+      "change": "keep",
+      "skill": "cooking",
+      "level": 5,
+      "station": "exile:kitchen"
+    },
+    {
+      "id": "kaleidoscope_cookery:caterpillar",
+      "act": 1,
+      "change": "keep",
+      "skill": "cooking",
+      "level": 5,
+      "station": "exile:kitchen"
+    },
+    {
+      "id": "kaleidoscope_cookery:caterpillar_skewer",
+      "act": 1,
+      "change": "keep",
+      "skill": "cooking",
+      "level": 5,
+      "station": "exile:kitchen"
+    },
+    {
+      "id": "kaleidoscope_cookery:chicken_and_mushroom_stew",
+      "act": 1,
+      "change": "keep",
+      "skill": "cooking",
+      "level": 5,
+      "station": "exile:kitchen"
+    },
+    {
+      "id": "kaleidoscope_cookery:chili_crop",
+      "act": 0,
+      "change": "hide"
+    },
+    {
+      "id": "kaleidoscope_cookery:chili_ristra",
+      "act": 1,
+      "change": "keep",
+      "skill": "cooking",
+      "level": 5,
+      "station": "exile:kitchen"
+    },
+    {
+      "id": "kaleidoscope_cookery:chili_seed",
+      "act": 0,
+      "change": "merge"
+    },
+    {
+      "id": "kaleidoscope_cookery:chopping_board",
+      "act": -1,
+      "change": "cut"
+    },
+    {
+      "id": "kaleidoscope_cookery:chorus_fried_egg",
+      "act": 8,
+      "change": "keep",
+      "skill": "cooking",
+      "level": 55,
+      "station": "exile:kitchen"
+    },
+    {
+      "id": "kaleidoscope_cookery:chorus_fruit_platter",
+      "act": 8,
+      "change": "keep",
+      "skill": "cooking",
+      "level": 55,
+      "station": "exile:kitchen"
+    },
+    {
+      "id": "kaleidoscope_cookery:chorus_fruit_skewer",
+      "act": 8,
+      "change": "keep",
+      "skill": "cooking",
+      "level": 55,
+      "station": "exile:kitchen"
+    },
+    {
+      "id": "kaleidoscope_cookery:clay_pot_milk_tea",
+      "act": 1,
+      "change": "keep",
+      "skill": "cooking",
+      "level": 5,
+      "station": "exile:kitchen"
+    },
+    {
+      "id": "kaleidoscope_cookery:cold_cut_ham_slices",
+      "act": 1,
+      "change": "keep",
+      "skill": "cooking",
+      "level": 5,
+      "station": "exile:kitchen"
+    },
+    {
+      "id": "kaleidoscope_cookery:cold_cut_ham_slices_block",
+      "act": 1,
+      "change": "keep",
+      "skill": "cooking",
+      "level": 5,
+      "station": "exile:kitchen"
+    },
+    {
+      "id": "kaleidoscope_cookery:cold_roasted_meat",
+      "act": 1,
+      "change": "keep",
+      "skill": "cooking",
+      "level": 5,
+      "station": "exile:kitchen"
+    },
+    {
+      "id": "kaleidoscope_cookery:cold_style_sashimi",
+      "act": 1,
+      "change": "keep",
+      "skill": "cooking",
+      "level": 5,
+      "station": "exile:kitchen"
+    },
+    {
+      "id": "kaleidoscope_cookery:cooked_cow_offal",
+      "act": 1,
+      "change": "keep",
+      "skill": "cooking",
+      "level": 5,
+      "station": "exile:kitchen"
+    },
+    {
+      "id": "kaleidoscope_cookery:cooked_cut_small_meats",
+      "act": 1,
+      "change": "keep",
+      "skill": "cooking",
+      "level": 5,
+      "station": "exile:kitchen"
+    },
+    {
+      "id": "kaleidoscope_cookery:cooked_lamb_chops",
+      "act": 1,
+      "change": "keep",
+      "skill": "cooking",
+      "level": 5,
+      "station": "exile:kitchen"
+    },
+    {
+      "id": "kaleidoscope_cookery:cooked_meatball",
+      "act": 1,
+      "change": "keep",
+      "skill": "cooking",
+      "level": 5,
+      "station": "exile:kitchen"
+    },
+    {
+      "id": "kaleidoscope_cookery:cooked_pork_belly",
+      "act": 1,
+      "change": "keep",
+      "skill": "cooking",
+      "level": 5,
+      "station": "exile:kitchen"
+    },
+    {
+      "id": "kaleidoscope_cookery:cooked_rice",
+      "act": 0,
+      "change": "merge"
+    },
+    {
+      "id": "kaleidoscope_cookery:crimson_fungus_pot_soup",
+      "act": 4,
+      "change": "keep",
+      "skill": "cooking",
+      "level": 22,
+      "station": "exile:kitchen"
+    },
+    {
+      "id": "kaleidoscope_cookery:crystal_lamb_chop",
+      "act": 1,
+      "change": "keep",
+      "skill": "cooking",
+      "level": 5,
+      "station": "exile:kitchen"
+    },
+    {
+      "id": "kaleidoscope_cookery:dark_cuisine",
+      "act": 1,
+      "change": "keep",
+      "skill": "cooking",
+      "level": 5,
+      "station": "exile:kitchen"
+    },
+    {
+      "id": "kaleidoscope_cookery:desert_style_sashimi",
+      "act": 1,
+      "change": "keep",
+      "skill": "cooking",
+      "level": 5,
+      "station": "exile:kitchen"
+    },
+    {
+      "id": "kaleidoscope_cookery:diamond_kitchen_knife",
+      "act": -1,
+      "change": "cut"
+    },
+    {
+      "id": "kaleidoscope_cookery:dongpo_pork",
+      "act": 1,
+      "change": "keep",
+      "skill": "cooking",
+      "level": 5,
+      "station": "exile:kitchen"
+    },
+    {
+      "id": "kaleidoscope_cookery:donkey_burger",
+      "act": 1,
+      "change": "keep",
+      "skill": "cooking",
+      "level": 5,
+      "station": "exile:kitchen"
+    },
+    {
+      "id": "kaleidoscope_cookery:dough_drop_soup",
+      "act": 1,
+      "change": "keep",
+      "skill": "cooking",
+      "level": 5,
+      "station": "exile:kitchen"
+    },
+    {
+      "id": "kaleidoscope_cookery:dried_tea_leaves",
+      "act": 1,
+      "change": "keep",
+      "skill": "cooking",
+      "level": 5,
+      "station": "exile:kitchen"
+    },
+    {
+      "id": "kaleidoscope_cookery:dumpling",
+      "act": 1,
+      "change": "keep",
+      "skill": "cooking",
+      "level": 5,
+      "station": "exile:kitchen"
+    },
+    {
+      "id": "kaleidoscope_cookery:egg",
+      "act": 1,
+      "change": "keep",
+      "skill": "cooking",
+      "level": 5,
+      "station": "exile:kitchen"
+    },
+    {
+      "id": "kaleidoscope_cookery:egg_fried_rice",
+      "act": 1,
+      "change": "keep",
+      "skill": "cooking",
+      "level": 5,
+      "station": "exile:kitchen"
+    },
+    {
+      "id": "kaleidoscope_cookery:eight_immortals_table",
+      "act": 1,
+      "change": "keep",
+      "skill": "cooking",
+      "level": 5,
+      "station": "exile:kitchen"
+    },
+    {
+      "id": "kaleidoscope_cookery:empty_cup",
+      "act": 1,
+      "change": "keep",
+      "skill": "cooking",
+      "level": 5,
+      "station": "exile:kitchen"
+    },
+    {
+      "id": "kaleidoscope_cookery:enamel_basin",
+      "act": 1,
+      "change": "keep",
+      "skill": "cooking",
+      "level": 5,
+      "station": "exile:kitchen"
+    },
+    {
+      "id": "kaleidoscope_cookery:end_style_sashimi",
+      "act": 8,
+      "change": "keep",
+      "skill": "cooking",
+      "level": 55,
+      "station": "exile:kitchen"
+    },
+    {
+      "id": "kaleidoscope_cookery:farmer_boots",
+      "act": -1,
+      "change": "cut"
+    },
+    {
+      "id": "kaleidoscope_cookery:farmer_chest_plate",
+      "act": -1,
+      "change": "cut"
+    },
+    {
+      "id": "kaleidoscope_cookery:farmer_leggings",
+      "act": -1,
+      "change": "cut"
+    },
+    {
+      "id": "kaleidoscope_cookery:fearsome_thick_soup",
+      "act": 6,
+      "change": "keep",
+      "skill": "cooking",
+      "level": 38,
+      "station": "exile:kitchen"
+    },
+    {
+      "id": "kaleidoscope_cookery:fish_flavored_shredded_pork",
+      "act": 1,
+      "change": "keep",
+      "skill": "cooking",
+      "level": 5,
+      "station": "exile:kitchen"
+    },
+    {
+      "id": "kaleidoscope_cookery:fish_flavored_shredded_pork_rice_bowl",
+      "act": 1,
+      "change": "keep",
+      "skill": "cooking",
+      "level": 5,
+      "station": "exile:kitchen"
+    },
+    {
+      "id": "kaleidoscope_cookery:flour",
+      "act": 1,
+      "change": "merge"
+    },
+    {
+      "id": "kaleidoscope_cookery:flower_tea",
+      "act": 1,
+      "change": "keep",
+      "skill": "cooking",
+      "level": 5,
+      "station": "exile:kitchen"
+    },
+    {
+      "id": "kaleidoscope_cookery:fondant_pie",
+      "act": 1,
+      "change": "keep",
+      "skill": "cooking",
+      "level": 5,
+      "station": "exile:kitchen"
+    },
+    {
+      "id": "kaleidoscope_cookery:fondant_spider_eye",
+      "act": 1,
+      "change": "keep",
+      "skill": "cooking",
+      "level": 5,
+      "station": "exile:kitchen"
+    },
+    {
+      "id": "kaleidoscope_cookery:four_joy_meatball_soup",
+      "act": 1,
+      "change": "keep",
+      "skill": "cooking",
+      "level": 5,
+      "station": "exile:kitchen"
+    },
+    {
+      "id": "kaleidoscope_cookery:fresh_tea_leaves",
+      "act": 1,
+      "change": "keep",
+      "skill": "cooking",
+      "level": 5,
+      "station": "exile:kitchen"
+    },
+    {
+      "id": "kaleidoscope_cookery:fried_caterpillar",
+      "act": 1,
+      "change": "keep",
+      "skill": "cooking",
+      "level": 5,
+      "station": "exile:kitchen"
+    },
+    {
+      "id": "kaleidoscope_cookery:fried_egg",
+      "act": 1,
+      "change": "merge"
+    },
+    {
+      "id": "kaleidoscope_cookery:fried_spring_roll",
+      "act": 1,
+      "change": "keep",
+      "skill": "cooking",
+      "level": 5,
+      "station": "exile:kitchen"
+    },
+    {
+      "id": "kaleidoscope_cookery:frost_lamb_chop",
+      "act": 1,
+      "change": "keep",
+      "skill": "cooking",
+      "level": 5,
+      "station": "exile:kitchen"
+    },
+    {
+      "id": "kaleidoscope_cookery:fruit_basket",
+      "act": 1,
+      "change": "keep",
+      "skill": "cooking",
+      "level": 5,
+      "station": "exile:kitchen"
+    },
+    {
+      "id": "kaleidoscope_cookery:fruit_basket_full",
+      "act": 1,
+      "change": "keep",
+      "skill": "cooking",
+      "level": 5,
+      "station": "exile:kitchen"
+    },
+    {
+      "id": "kaleidoscope_cookery:glow_berry_skewer",
+      "act": 1,
+      "change": "keep",
+      "skill": "cooking",
+      "level": 5,
+      "station": "exile:kitchen"
+    },
+    {
+      "id": "kaleidoscope_cookery:gold_kitchen_knife",
+      "act": -1,
+      "change": "cut"
+    },
+    {
+      "id": "kaleidoscope_cookery:golden_salad",
+      "act": 2,
+      "change": "keep",
+      "skill": "cooking",
+      "level": 10,
+      "station": "exile:kitchen"
+    },
+    {
+      "id": "kaleidoscope_cookery:green_chili",
+      "act": 0,
+      "change": "merge"
+    },
+    {
+      "id": "kaleidoscope_cookery:honey",
+      "act": 1,
+      "change": "keep",
+      "skill": "cooking",
+      "level": 5,
+      "station": "exile:kitchen"
+    },
+    {
+      "id": "kaleidoscope_cookery:hot_dry_noodles",
+      "act": 1,
+      "change": "keep",
+      "skill": "cooking",
+      "level": 5,
+      "station": "exile:kitchen"
+    },
+    {
+      "id": "kaleidoscope_cookery:hui_noodle",
+      "act": 1,
+      "change": "keep",
+      "skill": "cooking",
+      "level": 5,
+      "station": "exile:kitchen"
+    },
+    {
+      "id": "kaleidoscope_cookery:iron_kitchen_knife",
+      "act": -1,
+      "change": "cut"
+    },
+    {
+      "id": "kaleidoscope_cookery:kitchen_shelf",
+      "act": 1,
+      "change": "keep",
+      "skill": "cooking",
+      "level": 5,
+      "station": "exile:kitchen"
+    },
+    {
+      "id": "kaleidoscope_cookery:kitchen_shovel",
+      "act": 1,
+      "change": "keep",
+      "skill": "cooking",
+      "level": 5,
+      "station": "exile:kitchen"
+    },
+    {
+      "id": "kaleidoscope_cookery:kitchen_shovel_has_oil",
+      "act": 1,
+      "change": "keep",
+      "skill": "cooking",
+      "level": 5,
+      "station": "exile:kitchen"
+    },
+    {
+      "id": "kaleidoscope_cookery:kitchen_shovel_no_oil",
+      "act": 1,
+      "change": "keep",
+      "skill": "cooking",
+      "level": 5,
+      "station": "exile:kitchen"
+    },
+    {
+      "id": "kaleidoscope_cookery:kitchenware_racks",
+      "act": 1,
+      "change": "keep",
+      "skill": "cooking",
+      "level": 5,
+      "station": "exile:kitchen"
+    },
+    {
+      "id": "kaleidoscope_cookery:laba_congee",
+      "act": 1,
+      "change": "keep",
+      "skill": "cooking",
+      "level": 5,
+      "station": "exile:kitchen"
+    },
+    {
+      "id": "kaleidoscope_cookery:lamb_and_radish_soup",
+      "act": 1,
+      "change": "keep",
+      "skill": "cooking",
+      "level": 5,
+      "station": "exile:kitchen"
+    },
+    {
+      "id": "kaleidoscope_cookery:lettuce",
+      "act": 0,
+      "change": "merge"
+    },
+    {
+      "id": "kaleidoscope_cookery:lettuce_crop",
+      "act": 0,
+      "change": "hide"
+    },
+    {
+      "id": "kaleidoscope_cookery:lettuce_seed",
+      "act": 0,
+      "change": "merge"
+    },
+    {
+      "id": "kaleidoscope_cookery:long_bench",
+      "act": 1,
+      "change": "keep",
+      "skill": "cooking",
+      "level": 5,
+      "station": "exile:kitchen"
+    },
+    {
+      "id": "kaleidoscope_cookery:mantou",
+      "act": 1,
+      "change": "keep",
+      "skill": "cooking",
+      "level": 5,
+      "station": "exile:kitchen"
+    },
+    {
+      "id": "kaleidoscope_cookery:meat_pie",
+      "act": 1,
+      "change": "keep",
+      "skill": "cooking",
+      "level": 5,
+      "station": "exile:kitchen"
+    },
+    {
+      "id": "kaleidoscope_cookery:millstone",
+      "act": -1,
+      "change": "cut"
+    },
+    {
+      "id": "kaleidoscope_cookery:mystery_tea",
+      "act": 1,
+      "change": "keep",
+      "skill": "cooking",
+      "level": 5,
+      "station": "exile:kitchen"
+    },
+    {
+      "id": "kaleidoscope_cookery:nether_style_sashimi",
+      "act": 4,
+      "change": "keep",
+      "skill": "cooking",
+      "level": 22,
+      "station": "exile:kitchen"
+    },
+    {
+      "id": "kaleidoscope_cookery:netherite_kitchen_knife",
+      "act": -1,
+      "change": "cut"
+    },
+    {
+      "id": "kaleidoscope_cookery:numbing_spicy_chicken",
+      "act": 1,
+      "change": "keep",
+      "skill": "cooking",
+      "level": 5,
+      "station": "exile:kitchen"
+    },
+    {
+      "id": "kaleidoscope_cookery:oil",
+      "act": 1,
+      "change": "keep",
+      "skill": "cooking",
+      "level": 5,
+      "station": "exile:kitchen"
+    },
+    {
+      "id": "kaleidoscope_cookery:oil_block",
+      "act": 1,
+      "change": "keep",
+      "skill": "cooking",
+      "level": 5,
+      "station": "exile:kitchen"
+    },
+    {
+      "id": "kaleidoscope_cookery:oil_in_millstone",
+      "act": 1,
+      "change": "keep",
+      "skill": "cooking",
+      "level": 5,
+      "station": "exile:kitchen"
+    },
+    {
+      "id": "kaleidoscope_cookery:oil_pot",
+      "act": 1,
+      "change": "keep",
+      "skill": "cooking",
+      "level": 5,
+      "station": "exile:kitchen"
+    },
+    {
+      "id": "kaleidoscope_cookery:oil_splashed_fish",
+      "act": 1,
+      "change": "keep",
+      "skill": "cooking",
+      "level": 5,
+      "station": "exile:kitchen"
+    },
+    {
+      "id": "kaleidoscope_cookery:oolong",
+      "act": 8,
+      "change": "keep",
+      "skill": "cooking",
+      "level": 55,
+      "station": "exile:kitchen"
+    },
+    {
+      "id": "kaleidoscope_cookery:oolong_tea_bag",
+      "act": 8,
+      "change": "keep",
+      "skill": "cooking",
+      "level": 55,
+      "station": "exile:kitchen"
+    },
+    {
+      "id": "kaleidoscope_cookery:pan_seared_knight_steak",
+      "act": 1,
+      "change": "keep",
+      "skill": "cooking",
+      "level": 5,
+      "station": "exile:kitchen"
+    },
+    {
+      "id": "kaleidoscope_cookery:pork_bone_soup",
+      "act": 1,
+      "change": "keep",
+      "skill": "cooking",
+      "level": 5,
+      "station": "exile:kitchen"
+    },
+    {
+      "id": "kaleidoscope_cookery:pot",
+      "act": 1,
+      "change": "keep",
+      "skill": "cooking",
+      "level": 5,
+      "station": "exile:kitchen"
+    },
+    {
+      "id": "kaleidoscope_cookery:pot_has_oil",
+      "act": 1,
+      "change": "keep",
+      "skill": "cooking",
+      "level": 5,
+      "station": "exile:kitchen"
+    },
+    {
+      "id": "kaleidoscope_cookery:pot_no_oil",
+      "act": 1,
+      "change": "keep",
+      "skill": "cooking",
+      "level": 5,
+      "station": "exile:kitchen"
+    },
+    {
+      "id": "kaleidoscope_cookery:pufferfish_soup",
+      "act": 1,
+      "change": "keep",
+      "skill": "cooking",
+      "level": 5,
+      "station": "exile:kitchen"
+    },
+    {
+      "id": "kaleidoscope_cookery:qingtuan",
+      "act": 1,
+      "change": "keep",
+      "skill": "cooking",
+      "level": 5,
+      "station": "exile:kitchen"
+    },
+    {
+      "id": "kaleidoscope_cookery:qingtuan_plate",
+      "act": 1,
+      "change": "keep",
+      "skill": "cooking",
+      "level": 5,
+      "station": "exile:kitchen"
+    },
+    {
+      "id": "kaleidoscope_cookery:raw_bamboo_tube_rice",
+      "act": 1,
+      "change": "keep",
+      "skill": "cooking",
+      "level": 5,
+      "station": "exile:kitchen"
+    },
+    {
+      "id": "kaleidoscope_cookery:raw_cow_offal",
+      "act": 1,
+      "change": "keep",
+      "skill": "cooking",
+      "level": 5,
+      "station": "exile:kitchen"
+    },
+    {
+      "id": "kaleidoscope_cookery:raw_cut_small_meats",
+      "act": 1,
+      "change": "keep",
+      "skill": "cooking",
+      "level": 5,
+      "station": "exile:kitchen"
+    },
+    {
+      "id": "kaleidoscope_cookery:raw_dough",
+      "act": 1,
+      "change": "merge"
+    },
+    {
+      "id": "kaleidoscope_cookery:raw_dough_0",
+      "act": 1,
+      "change": "keep",
+      "skill": "cooking",
+      "level": 5,
+      "station": "exile:kitchen"
+    },
+    {
+      "id": "kaleidoscope_cookery:raw_dough_1",
+      "act": 1,
+      "change": "keep",
+      "skill": "cooking",
+      "level": 5,
+      "station": "exile:kitchen"
+    },
+    {
+      "id": "kaleidoscope_cookery:raw_dough_2",
+      "act": 1,
+      "change": "keep",
+      "skill": "cooking",
+      "level": 5,
+      "station": "exile:kitchen"
+    },
+    {
+      "id": "kaleidoscope_cookery:raw_dough_3",
+      "act": 1,
+      "change": "keep",
+      "skill": "cooking",
+      "level": 5,
+      "station": "exile:kitchen"
+    },
+    {
+      "id": "kaleidoscope_cookery:raw_dough_4",
+      "act": 1,
+      "change": "keep",
+      "skill": "cooking",
+      "level": 5,
+      "station": "exile:kitchen"
+    },
+    {
+      "id": "kaleidoscope_cookery:raw_lamb_chops",
+      "act": 1,
+      "change": "keep",
+      "skill": "cooking",
+      "level": 5,
+      "station": "exile:kitchen"
+    },
+    {
+      "id": "kaleidoscope_cookery:raw_meatball",
+      "act": 1,
+      "change": "keep",
+      "skill": "cooking",
+      "level": 5,
+      "station": "exile:kitchen"
+    },
+    {
+      "id": "kaleidoscope_cookery:raw_noodles",
+      "act": 1,
+      "change": "keep",
+      "skill": "cooking",
+      "level": 5,
+      "station": "exile:kitchen"
+    },
+    {
+      "id": "kaleidoscope_cookery:raw_pork_belly",
+      "act": 1,
+      "change": "keep",
+      "skill": "cooking",
+      "level": 5,
+      "station": "exile:kitchen"
+    },
+    {
+      "id": "kaleidoscope_cookery:raw_zongzi",
+      "act": 1,
+      "change": "keep",
+      "skill": "cooking",
+      "level": 5,
+      "station": "exile:kitchen"
+    },
+    {
+      "id": "kaleidoscope_cookery:recipe_block",
+      "act": 1,
+      "change": "keep",
+      "skill": "cooking",
+      "level": 5,
+      "station": "exile:kitchen"
+    },
+    {
+      "id": "kaleidoscope_cookery:recipe_item",
+      "act": 1,
+      "change": "keep",
+      "skill": "cooking",
+      "level": 5,
+      "station": "exile:kitchen"
+    },
+    {
+      "id": "kaleidoscope_cookery:recipe_item_has_recipe",
+      "act": 1,
+      "change": "keep",
+      "skill": "cooking",
+      "level": 5,
+      "station": "exile:kitchen"
+    },
+    {
+      "id": "kaleidoscope_cookery:recipe_item_no_recipe",
+      "act": 1,
+      "change": "keep",
+      "skill": "cooking",
+      "level": 5,
+      "station": "exile:kitchen"
+    },
+    {
+      "id": "kaleidoscope_cookery:red_chili",
+      "act": 0,
+      "change": "merge"
+    },
+    {
+      "id": "kaleidoscope_cookery:red_lantern",
+      "act": 1,
+      "change": "keep",
+      "skill": "cooking",
+      "level": 5,
+      "station": "exile:kitchen"
+    },
+    {
+      "id": "kaleidoscope_cookery:red_mushroom_pot_soup",
+      "act": 1,
+      "change": "keep",
+      "skill": "cooking",
+      "level": 5,
+      "station": "exile:kitchen"
+    },
+    {
+      "id": "kaleidoscope_cookery:rice",
+      "act": 0,
+      "change": "merge"
+    },
+    {
+      "id": "kaleidoscope_cookery:rice_crop",
+      "act": 0,
+      "change": "hide"
+    },
+    {
+      "id": "kaleidoscope_cookery:rice_panicle",
+      "act": 0,
+      "change": "merge"
+    },
+    {
+      "id": "kaleidoscope_cookery:sakura_fubuki",
+      "act": 1,
+      "change": "keep",
+      "skill": "cooking",
+      "level": 5,
+      "station": "exile:kitchen"
+    },
+    {
+      "id": "kaleidoscope_cookery:sakura_fubuki_tea_bag",
+      "act": 1,
+      "change": "keep",
+      "skill": "cooking",
+      "level": 5,
+      "station": "exile:kitchen"
+    },
+    {
+      "id": "kaleidoscope_cookery:samsa",
+      "act": 1,
+      "change": "keep",
+      "skill": "cooking",
+      "level": 5,
+      "station": "exile:kitchen"
+    },
+    {
+      "id": "kaleidoscope_cookery:sashimi",
+      "act": 1,
+      "change": "keep",
+      "skill": "cooking",
+      "level": 5,
+      "station": "exile:kitchen"
+    },
+    {
+      "id": "kaleidoscope_cookery:scarecrow",
+      "act": -1,
+      "change": "cut"
+    },
+    {
+      "id": "kaleidoscope_cookery:scramble_egg_with_tomatoes",
+      "act": 1,
+      "change": "keep",
+      "skill": "cooking",
+      "level": 5,
+      "station": "exile:kitchen"
+    },
+    {
+      "id": "kaleidoscope_cookery:scramble_egg_with_tomatoes_rice_bowl",
+      "act": 1,
+      "change": "keep",
+      "skill": "cooking",
+      "level": 5,
+      "station": "exile:kitchen"
+    },
+    {
+      "id": "kaleidoscope_cookery:seafood_miso_soup",
+      "act": 1,
+      "change": "keep",
+      "skill": "cooking",
+      "level": 5,
+      "station": "exile:kitchen"
+    },
+    {
+      "id": "kaleidoscope_cookery:shawarma_spit",
+      "act": 1,
+      "change": "keep",
+      "skill": "cooking",
+      "level": 5,
+      "station": "exile:kitchen"
+    },
+    {
+      "id": "kaleidoscope_cookery:shengjian_mantou",
+      "act": 1,
+      "change": "keep",
+      "skill": "cooking",
+      "level": 5,
+      "station": "exile:kitchen"
+    },
+    {
+      "id": "kaleidoscope_cookery:shengjian_mantou_plate",
+      "act": 1,
+      "change": "keep",
+      "skill": "cooking",
+      "level": 5,
+      "station": "exile:kitchen"
+    },
+    {
+      "id": "kaleidoscope_cookery:sickle",
+      "act": -1,
+      "change": "cut"
+    },
+    {
+      "id": "kaleidoscope_cookery:slime_ball_meal",
+      "act": 1,
+      "change": "keep",
+      "skill": "cooking",
+      "level": 5,
+      "station": "exile:kitchen"
+    },
+    {
+      "id": "kaleidoscope_cookery:spicy_blood_stew",
+      "act": 4,
+      "change": "keep",
+      "skill": "cooking",
+      "level": 22,
+      "station": "exile:kitchen"
+    },
+    {
+      "id": "kaleidoscope_cookery:spicy_chicken",
+      "act": 1,
+      "change": "keep",
+      "skill": "cooking",
+      "level": 5,
+      "station": "exile:kitchen"
+    },
+    {
+      "id": "kaleidoscope_cookery:spicy_rabbit_head",
+      "act": 1,
+      "change": "keep",
+      "skill": "cooking",
+      "level": 5,
+      "station": "exile:kitchen"
+    },
+    {
+      "id": "kaleidoscope_cookery:stargazy_pie",
+      "act": 1,
+      "change": "keep",
+      "skill": "cooking",
+      "level": 5,
+      "station": "exile:kitchen"
+    },
+    {
+      "id": "kaleidoscope_cookery:steamer",
+      "act": 1,
+      "change": "keep",
+      "skill": "cooking",
+      "level": 5,
+      "station": "exile:kitchen"
+    },
+    {
+      "id": "kaleidoscope_cookery:steamer_has_items",
+      "act": 1,
+      "change": "keep",
+      "skill": "cooking",
+      "level": 5,
+      "station": "exile:kitchen"
+    },
+    {
+      "id": "kaleidoscope_cookery:steamer_no_items",
+      "act": 1,
+      "change": "keep",
+      "skill": "cooking",
+      "level": 5,
+      "station": "exile:kitchen"
+    },
+    {
+      "id": "kaleidoscope_cookery:sticky_candy",
+      "act": 1,
+      "change": "keep",
+      "skill": "cooking",
+      "level": 5,
+      "station": "exile:kitchen"
+    },
+    {
+      "id": "kaleidoscope_cookery:sticky_candy_plate",
+      "act": 1,
+      "change": "keep",
+      "skill": "cooking",
+      "level": 5,
+      "station": "exile:kitchen"
+    },
+    {
+      "id": "kaleidoscope_cookery:sticky_rice_cake",
+      "act": 1,
+      "change": "keep",
+      "skill": "cooking",
+      "level": 5,
+      "station": "exile:kitchen"
+    },
+    {
+      "id": "kaleidoscope_cookery:sticky_rice_cake_plate",
+      "act": 1,
+      "change": "keep",
+      "skill": "cooking",
+      "level": 5,
+      "station": "exile:kitchen"
+    },
+    {
+      "id": "kaleidoscope_cookery:stir_fried_pork_with_peppers",
+      "act": 1,
+      "change": "keep",
+      "skill": "cooking",
+      "level": 5,
+      "station": "exile:kitchen"
+    },
+    {
+      "id": "kaleidoscope_cookery:stir_fried_pork_with_peppers_rice_bowl",
+      "act": 1,
+      "change": "keep",
+      "skill": "cooking",
+      "level": 5,
+      "station": "exile:kitchen"
+    },
+    {
+      "id": "kaleidoscope_cookery:stockpot",
+      "act": 1,
+      "change": "keep",
+      "skill": "cooking",
+      "level": 5,
+      "station": "exile:kitchen"
+    },
+    {
+      "id": "kaleidoscope_cookery:stockpot_lid",
+      "act": 1,
+      "change": "keep",
+      "skill": "cooking",
+      "level": 5,
+      "station": "exile:kitchen"
+    },
+    {
+      "id": "kaleidoscope_cookery:stockpot_lid_normal",
+      "act": 1,
+      "change": "keep",
+      "skill": "cooking",
+      "level": 5,
+      "station": "exile:kitchen"
+    },
+    {
+      "id": "kaleidoscope_cookery:stockpot_lid_using",
+      "act": 1,
+      "change": "keep",
+      "skill": "cooking",
+      "level": 5,
+      "station": "exile:kitchen"
+    },
+    {
+      "id": "kaleidoscope_cookery:stove",
+      "act": -1,
+      "change": "cut"
+    },
+    {
+      "id": "kaleidoscope_cookery:straw_block",
+      "act": 0,
+      "change": "merge"
+    },
+    {
+      "id": "kaleidoscope_cookery:straw_hat",
+      "act": -1,
+      "change": "cut"
+    },
+    {
+      "id": "kaleidoscope_cookery:straw_hat_flower",
+      "act": -1,
+      "change": "cut"
+    },
+    {
+      "id": "kaleidoscope_cookery:strung_mushrooms",
+      "act": 1,
+      "change": "keep",
+      "skill": "cooking",
+      "level": 5,
+      "station": "exile:kitchen"
+    },
+    {
+      "id": "kaleidoscope_cookery:stuffed_dough_food",
+      "act": 1,
+      "change": "keep",
+      "skill": "cooking",
+      "level": 5,
+      "station": "exile:kitchen"
+    },
+    {
+      "id": "kaleidoscope_cookery:stuffed_tiger_skin_pepper",
+      "act": 1,
+      "change": "keep",
+      "skill": "cooking",
+      "level": 5,
+      "station": "exile:kitchen"
+    },
+    {
+      "id": "kaleidoscope_cookery:suspicious_stir_fry",
+      "act": 1,
+      "change": "keep",
+      "skill": "cooking",
+      "level": 5,
+      "station": "exile:kitchen"
+    },
+    {
+      "id": "kaleidoscope_cookery:sweet_and_sour_ender_pearls",
+      "act": 4,
+      "change": "keep",
+      "skill": "cooking",
+      "level": 22,
+      "station": "exile:kitchen"
+    },
+    {
+      "id": "kaleidoscope_cookery:sweet_and_sour_pork",
+      "act": 1,
+      "change": "keep",
+      "skill": "cooking",
+      "level": 5,
+      "station": "exile:kitchen"
+    },
+    {
+      "id": "kaleidoscope_cookery:sweet_and_sour_pork_rice_bowl",
+      "act": 1,
+      "change": "keep",
+      "skill": "cooking",
+      "level": 5,
+      "station": "exile:kitchen"
+    },
+    {
+      "id": "kaleidoscope_cookery:sweet_berry_skewer",
+      "act": 1,
+      "change": "keep",
+      "skill": "cooking",
+      "level": 5,
+      "station": "exile:kitchen"
+    },
+    {
+      "id": "kaleidoscope_cookery:tea_banner",
+      "act": 1,
+      "change": "keep",
+      "skill": "cooking",
+      "level": 5,
+      "station": "exile:kitchen"
+    },
+    {
+      "id": "kaleidoscope_cookery:tea_egg",
+      "act": 1,
+      "change": "keep",
+      "skill": "cooking",
+      "level": 5,
+      "station": "exile:kitchen"
+    },
+    {
+      "id": "kaleidoscope_cookery:tea_seed",
+      "act": 0,
+      "change": "keep",
+      "skill": "farming",
+      "level": 1
+    },
+    {
+      "id": "kaleidoscope_cookery:tea_tree",
+      "act": 1,
+      "change": "keep",
+      "skill": "cooking",
+      "level": 5,
+      "station": "exile:kitchen"
+    },
+    {
+      "id": "kaleidoscope_cookery:teapot",
+      "act": 1,
+      "change": "keep",
+      "skill": "cooking",
+      "level": 5,
+      "station": "exile:kitchen"
+    },
+    {
+      "id": "kaleidoscope_cookery:teapot_3d",
+      "act": 1,
+      "change": "keep",
+      "skill": "cooking",
+      "level": 5,
+      "station": "exile:kitchen"
+    },
+    {
+      "id": "kaleidoscope_cookery:tieguanyin",
+      "act": 1,
+      "change": "keep",
+      "skill": "cooking",
+      "level": 5,
+      "station": "exile:kitchen"
+    },
+    {
+      "id": "kaleidoscope_cookery:tieguanyin_tea_bag",
+      "act": 1,
+      "change": "keep",
+      "skill": "cooking",
+      "level": 5,
+      "station": "exile:kitchen"
+    },
+    {
+      "id": "kaleidoscope_cookery:tomato",
+      "act": 0,
+      "change": "merge"
+    },
+    {
+      "id": "kaleidoscope_cookery:tomato_crop",
+      "act": 0,
+      "change": "hide"
+    },
+    {
+      "id": "kaleidoscope_cookery:tomato_platter",
+      "act": 1,
+      "change": "keep",
+      "skill": "cooking",
+      "level": 5,
+      "station": "exile:kitchen"
+    },
+    {
+      "id": "kaleidoscope_cookery:tomato_seed",
+      "act": 0,
+      "change": "merge"
+    },
+    {
+      "id": "kaleidoscope_cookery:transmutation_lunch_bag",
+      "act": 1,
+      "change": "keep",
+      "skill": "cooking",
+      "level": 5,
+      "station": "exile:kitchen"
+    },
+    {
+      "id": "kaleidoscope_cookery:transmutation_lunch_bag_has_items",
+      "act": 1,
+      "change": "keep",
+      "skill": "cooking",
+      "level": 5,
+      "station": "exile:kitchen"
+    },
+    {
+      "id": "kaleidoscope_cookery:transmutation_lunch_bag_no_items",
+      "act": 1,
+      "change": "keep",
+      "skill": "cooking",
+      "level": 5,
+      "station": "exile:kitchen"
+    },
+    {
+      "id": "kaleidoscope_cookery:trash_can",
+      "act": -1,
+      "change": "cut"
+    },
+    {
+      "id": "kaleidoscope_cookery:tundra_style_sashimi",
+      "act": 1,
+      "change": "keep",
+      "skill": "cooking",
+      "level": 5,
+      "station": "exile:kitchen"
+    },
+    {
+      "id": "kaleidoscope_cookery:udon_noodle",
+      "act": 1,
+      "change": "keep",
+      "skill": "cooking",
+      "level": 5,
+      "station": "exile:kitchen"
+    },
+    {
+      "id": "kaleidoscope_cookery:warped_fungus_pot_soup",
+      "act": 4,
+      "change": "keep",
+      "skill": "cooking",
+      "level": 22,
+      "station": "exile:kitchen"
+    },
+    {
+      "id": "kaleidoscope_cookery:watermelon_platter",
+      "act": 1,
+      "change": "keep",
+      "skill": "cooking",
+      "level": 5,
+      "station": "exile:kitchen"
+    },
+    {
+      "id": "kaleidoscope_cookery:wild_mushroom_rabbit_soup",
+      "act": 1,
+      "change": "keep",
+      "skill": "cooking",
+      "level": 5,
+      "station": "exile:kitchen"
+    },
+    {
+      "id": "kaleidoscope_cookery:wild_rice",
+      "act": 0,
+      "change": "merge"
+    },
+    {
+      "id": "kaleidoscope_cookery:zongzi",
+      "act": 1,
+      "change": "keep",
+      "skill": "cooking",
+      "level": 5,
+      "station": "exile:kitchen"
+    },
+    {
+      "id": "kaleidoscope_cookery:zongzi_plate",
+      "act": 1,
+      "change": "keep",
+      "skill": "cooking",
+      "level": 5,
+      "station": "exile:kitchen"
     },
     {
       "id": "oceansdelight:baked_tentacle_on_a_stick",

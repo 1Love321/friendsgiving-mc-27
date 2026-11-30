@@ -44,7 +44,7 @@ INDEX_DIR` (index_jars.py output for the three jars) rewrites the ledger and the
 
 | Cut | Replaced by |
 | --- | --- |
-| All Aether tools, weapons, armour, gloves and trims, darts and shooters, the phoenix bow, staffs, lances, hammers | Tinkers + Apotheosis (zanite and gravitite as materials, #633) |
+| All Aether tools, weapons, armour, gloves and trims, darts and shooters, the phoenix bow, staffs, lances, hammers | Tinkers + Apotheosis (zanite and gravitite are Exile Tinkers materials) |
 | 20 accessories (capes, pendants, rings, shield of repulsion, regeneration stone, iron bubble, golden feather) | Curios accessories (Artifacts, Exile Core's pool) |
 | Golden and cold parachutes | Aerclouds, and Exile Tinkers' wings from the Orrery Gimbal |
 | Life shards | Exile Core's food-variety hearts (#21) |
@@ -52,13 +52,23 @@ INDEX_DIR` (index_jars.py output for the three jars) rewrites the ledger and the
 | Freezer | Vanilla ice, packed ice, blue ice and obsidian |
 | Overworld ruined portals | The dimension lock |
 
-## Hooks (issues)
+## Materials (#633, #634)
 
-- #633: Exile Tinkers materials, zanite **Plunge** and gravitite **Uplift**.
-- #634: ambrosium as Alchemy's healing salt, golden amber seals (spoilage stops), icestone cools a room.
-- #635: boss plans for the Slider, Valkyrie Queen, Sun Spirit and the four Keepers.
-- #636: the in-world checks (the lock, the Slider vs Tinkers picks, the accessory tab, gravitite's tier, level bands,
-  Integrated Aether's structures and loot, extinguishing).
+| Material | Verb | Where |
+| --- | --- | --- |
+| Zanite | Cling: a zanite tool used on a block while falling bites in and stops the fall | `exile_tinkers:zanite`, `ClingModifier` |
+| Gravitite | Uplift: a full hit throws the target about three blocks up | `exile_tinkers:gravitite`, `UpliftModifier` |
+| Ambrosium | The light that burns in the Aether (its torches stay lit); the Incubator's fuel | the Aether's own |
+| Golden amber | Seals: the Alchemy bench's sealed finish, beside beeswax (C11, Ian's call) | `exile_core/exile/alchemy_finishes/aether.json` |
+| Icestone | Freezes the fluids beside it, water to ice and lava to obsidian; a `room_cold` source | the Aether's own; `exile_core:room_cold` via the data pack |
+
+Zanite, ambrosium and icestone changed from the drafts when each collided with a verb the pack already had (DESIGN-CALLS,
+aether 1-4).
+
+## Open (issues)
+
+- #635: boss plans for the Slider, Valkyrie Queen, Sun Spirit and the four Keepers (`docs/bosses/aether-side-bosses.md`).
+- #636: the in-world checks, at the #632 boot.
 
 ## Requests to other families
 
