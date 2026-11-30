@@ -230,6 +230,10 @@ Rulings R1-R12 that settled cross-family conflicts are in `WAVE2.md`.
    starts from raw ore.** Ian to confirm.
 11. **The weave is a design rule** (#396). Each tier's signature parts go into the next tier's; the design document's
    Integration pass says so, and `check_weave.py` keeps the hand-off list in `weave.md`. **Applied.** Ian to confirm.
+12. **Ad Astra stays out** (#333). Compared with CelesTech, Creating Space and Cosmonautics in the design document's
+   CelesTech evaluation: its rockets, machines, generators, metals and suits each duplicate a job another mod owns
+   (rules 1, 6, 11), it adds about ten dimensions, and its Terrarium Licence rules out a fork. Call 1 (a) stands.
+   **Applied: out.** Ian to confirm.
 
 ## magic
 
