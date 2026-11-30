@@ -53,10 +53,14 @@ The Forgotten Guardian is an Act 5 mini-boss beside the Overworld bosses, not a 
   (corrupting). So rogdorium keeps a role: it is the purifying catalyst. The pool is Act 3, so nothing moves later.
 - **The cloggrum bucket is cut** for `minecraft:bucket` (rule 1, one bucket). It was a second bucket system: water,
   lava, milk and mobs. Virulent mix has its own bucket item.
-- **Held gear:** Forgotten spawn in ancient armour with cloggrum and forgotten weapons, and Denizens carry spears.
-  Mobs drop held equipment by chance, so every cut Undergarden gear id is in `#exile_frontier:cut_from_drops/undergarden`
-  (Frontier's `CutDrops` strips it). The depths generator's `cut_from_drops` tag now includes every family's sub-tag.
-  The Denizens' wooden axes and swords are vanilla gear, the gear family's.
+- **Spawn gear is Tinkers** (design call 6). Tinkers' own mob equipment
+  (`datapacks/exile-progression/data/undergarden/tinkering/mob_equipment/`, written from `SPAWN_GEAR`) swaps it
+  at spawn. The Forgotten carry a steel-on-bone pickaxe, broad axe, sword or hand axe in place of their forgotten
+  and cloggrum weapons, and wear steel plate armour in place of ancient and cloggrum armour. Denizens carry a wooden
+  Tinkers sword or hand axe in place of vanilla's. The **Denizen spear stays**, because their throw goal checks for
+  that item. Every cut Undergarden gear id, the spear included, is in `#exile_frontier:cut_from_drops/undergarden`,
+  so Frontier's `CutDrops` strips it from drops. The depths generator's `cut_from_drops` tag includes every family's
+  sub-tag.
 - **Kept as they are:** utheric
   infection and virulent mix (hazards), Dwellers ridden with an underbean on a stick, Minions built from a carved
   gloomgourd, the Denizen mask (a head-slot cosmetic with no armour), boats and music discs.
@@ -66,6 +70,7 @@ The Forgotten Guardian is an Act 5 mini-boss beside the Overworld bosses, not a 
 | Job | Owner | Settled |
 | --- | --- | --- |
 | Weapons, tools, armour | Tinkers and Apotheosis | All Undergarden gear cut |
+| Mob spawn gear | Tinkers' mob equipment | The Forgotten's and Denizens' gear swapped for Tinkers builds; the spear stays mob-only |
 | Ores | `exile-ores` (Overworld) | Undergarden ores exist only there; diamonds off |
 | Single-item infusing | Botania's mana pool | Infuser cut; its recipes are mana infusions over rogdorium or utherium blocks |
 | Buckets | `minecraft:bucket` | Cloggrum bucket cut |
@@ -76,7 +81,8 @@ The Forgotten Guardian is an Act 5 mini-boss beside the Overworld bosses, not a 
 
 ## Open
 
-- #616: Exile Tinkers materials from froststeel, utherium and forgotten metal.
+- #616: Exile Tinkers materials from froststeel, utherium and forgotten metal. Once forgotten metal is one, the
+  Forgotten's pickaxe and broad axe heads in `SPAWN_GEAR` switch to it.
 - #617: Stoneborn trades in coins and acts; regalium's job.
 - Boot test deferred to #632 (boot tests paused by Ian, 2026-11-29).
 - A full `tools/progression/regen.sh` from an installed pack. This change took only the Undergarden's outputs from an

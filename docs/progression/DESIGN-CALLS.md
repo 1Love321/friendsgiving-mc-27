@@ -404,3 +404,19 @@ have been loaded in a game yet.
    diamonds for it, in code. That is a second barter currency beside the coins, and its diamond trade is above Act 4.
    Applied: kept as a `hook` row until #617 moves the trades to coins and Act 4 goods. Regalium's role is the
    Stoneborn's barter crystal until then.
+6. **Spawn gear is Tinkers builds, through Tinkers' own mob equipment.** Ian asked (2026-11-29) for the Forgotten's and
+   Denizens' gear to become Tinkers equivalents. Tinkers already does this job: `tinkering/mob_equipment` runs on
+   `FinalizeSpawnEvent`, after the mob's own `finalizeSpawn`, and replaces each slot whose item matches with a built
+   tool. So it takes data only, no new code (rule 1). The swaps live in `SPAWN_GEAR` (the Undergarden generator).
+   - **Forgotten** (Act 5, "armour and bone"): steel heads on bone handles, and steel plate armour with steel maille.
+     The miner's forgotten pickaxe becomes a pickaxe, the champion's cloggrum battleaxe a broad axe, the cloggrum
+     sword a sword and the cloggrum axe a hand axe. Ancient and cloggrum armour become plate helmet, chestplate and
+     leggings. Steel is the Act 4 metal that cloggrum stood beside. Forgotten metal heads come once #616 makes it a
+     Tinkers material.
+   - **Denizens** (Act 4): their wooden sword and axe become wooden Tinkers ones, the same mapping the gear ledger
+     uses for vanilla tools.
+   - **The Denizen spear stays.** `DenizenSpearAttackGoal` throws only while that exact item is held, so a swap would
+     take away the Denizens' one verb. It never reaches a player: its recipe is off, it is hidden, and
+     `#exile_frontier:cut_from_drops/undergarden` strips it from drops. Options: (a) keep it mob-only; (b) a mixin
+     that lets the goal throw a Tinkers javelin. Applied: (a).
+   - Dropped gear: the mobs keep their default drop chances. At Act 5, a damaged steel tool is in act.

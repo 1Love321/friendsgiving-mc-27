@@ -14,7 +14,8 @@
           "role": "The Undergarden's Act 5 dungeon: the Forgotten, mimic pots and the Forgotten Guardian (mini-boss), who drops the forgotten ingot, the layer's core.",
           "gap": "#616",
           "takes": [
-            {"from": "undergarden:dimension", "via": "place", "what": "catacombs and forgotten vestiges in the Undergarden"}
+            {"from": "undergarden:dimension", "via": "place", "what": "catacombs and forgotten vestiges in the Undergarden"},
+            {"from": "tconstruct:tools", "via": "material", "what": "the Forgotten spawn with steel-on-bone Tinkers weapons and steel plate armour (Tinkers mob equipment)"}
           ]},
         "metals": {"name": "Froststeel, utherium, rogdorium and regalium", "pillar": "make", "act": 4,
           "role": "The layer's own materials, each with one job: froststeel chills, utherium bites the rot (and corrupts as a catalyst), rogdorium is the purifying catalyst under a mana pool, regalium is the Stoneborn's barter crystal.",
