@@ -7851,6 +7851,11 @@
       "change": "hide"
     },
     {
+      "id": "exile_wilderness:cassiterite_ore",
+      "act": 1,
+      "change": "keep"
+    },
+    {
       "id": "exile_wilderness:chalk",
       "act": 0,
       "change": "keep"
@@ -7955,6 +7960,11 @@
     },
     {
       "id": "exile_wilderness:rush",
+      "act": 0,
+      "change": "keep"
+    },
+    {
+      "id": "exile_wilderness:rushlight",
       "act": 0,
       "change": "keep"
     },
