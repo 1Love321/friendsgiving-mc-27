@@ -325,6 +325,7 @@
 "recipe/dungeon/dungeon_metal_stonecutting.json",
 "recipe/dungeon/dungeon_metal_v_stonecutting.json",
 "recipe/dungeon/hellforged_ingot_from_dungeon_metal.json",
+"recipe/dungeon/spike_trap.json",
 "recipe/experience_tome.json",
 "recipe/flask/bounce.json",
 "recipe/flask/cycle_basic.json",

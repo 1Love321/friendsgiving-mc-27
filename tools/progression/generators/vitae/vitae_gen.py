@@ -3,7 +3,8 @@
 
     python3 -I vitae_gen.py --index DIR      (run vitae_ledger.py first: the cut list comes from vitae.csv)
 
-Writes datapacks/exile-progression/data/neovitae/** only (wiped and rewritten each run):
+Writes datapacks/exile-progression/data/neovitae/** (each run removes the files the last run wrote, listed in
+vitae_gen_log.json, so files other tools own there, such as gen_slots.py's curios slots, survive):
   - every jar recipe that makes or needs a cut item, or belongs to a cut station, is disabled;
   - altar crafts that are not blood-gated move to botania:mana_infusion, the alchemy table, arrays and soul forge
     crafts that stay move to ars_nouveau:enchanting_apparatus (recipe/resonant/**, mod_loaded on both mods);
@@ -12,7 +13,7 @@ Writes datapacks/exile-progression/data/neovitae/** only (wiped and rewritten ea
   - data maps: every ritual but the two dungeon rituals is unpayable, blank runes carry the size bonus;
   - the tier 5 capstone tag becomes platinum blocks; First Aid sends self-sacrifice to the arms.
 """
-import copy, csv, json, os, re, shutil, sys
+import copy, csv, json, os, re, sys
 
 ROOT = os.path.abspath(os.path.join(os.path.dirname(os.path.abspath(__file__)), "../../../.."))
 sys.path.insert(0, os.path.join(ROOT, "tools/progression"))
@@ -82,7 +83,7 @@ def ids(o, key=None, outs=None, ins=None):
 
 REWRITE = {
     "ara_vitae": {"type": "minecraft:crafting_shaped", "category": "misc",
-                  "key": {"s": I("#neovitae:vitae_stone"), "f": I("minecraft:furnace"), "c": I("#c:ingots/cobalt"),
+                  "key": {"s": I("#neovitae:vitae_stone"), "f": I("exile_core:kiln_hatch"), "c": I("#c:ingots/cobalt"),
                           "r": I("#c:dusts/resonium")},
                   "pattern": ["srs", "sfs", "ccc"], "result": {"count": 1, "id": "neovitae:ara_vitae"}},
     "bloodstone_brick": {"type": "minecraft:crafting_shaped", "category": "building",
@@ -92,6 +93,11 @@ REWRITE = {
                             "key": {"c": {"type": "neovitae:orb_tier", "tier": 2}, "o": I("minecraft:obsidian"),
                                     "q": I("#c:gems/certus_quartz"), "s": I("neovitae:ritual_stone")},
                             "pattern": ["oqo", "scs", "oqo"], "result": {"count": 1, "id": "neovitae:master_ritual_stone"}},
+    # the dispenser is cut (vanilla.csv); a deployer pushes the spikes out
+    "dungeon/spike_trap": {"category": "redstone", "key": {"S": I("neovitae:dungeon_stone"), "d": I("create:deployer"),
+                                                           "k": I("neovitae:spikes")},
+                           "pattern": ["SkS", "SdS", "SSS"], "result": {"count": 1, "id": "neovitae:spike_trap"},
+                           "type": "minecraft:crafting_shaped"},
 }
 ALTAR_INPUT = {"master_blood_orb": I("#c:storage_blocks/certus_quartz"), "archmage_blood_orb": I("#c:storage_blocks/platinum")}
 
@@ -118,8 +124,10 @@ def without_cut(j):
     return None if any(i in CUT for i in outs + ins) else k
 
 
-if os.path.isdir(OUT):
-    shutil.rmtree(OUT)
+LOG = os.path.join(os.path.dirname(os.path.abspath(__file__)), "vitae_gen_log.json")
+for rel in (json.load(open(LOG)) if os.path.exists(LOG) else []):
+    if os.path.exists(os.path.join(OUT, rel)):
+        os.remove(os.path.join(OUT, rel))
 for rid, j in sorted(RECIPES.items()):
     t = j.get("type", "")
     outs, ins = [], []
@@ -241,4 +249,4 @@ w("firstaid/damage_distributions/self_sacrifice.json", {
     "algorithm": {"type": "firstaid:standard", "partMap": {"chest": ["left_arm", "right_arm"]}}})
 
 print(f"{len(written)} files under data/neovitae; " + ", ".join(f"{k} {v}" for k, v in counts.items()))
-json.dump(sorted(written), open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "vitae_gen_log.json"), "w"), indent=0)
+json.dump(sorted(written), open(LOG, "w"), indent=0)
