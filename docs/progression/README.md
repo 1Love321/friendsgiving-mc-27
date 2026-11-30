@@ -138,7 +138,8 @@ No KubeJS (ROSTER.md: data packs instead). In order of preference:
     processing-and-materials family, `minecraft:` tags by the vanilla family. Others ask in their notes.
 - **Generated from the ledger** (never by hand): the hidden-from-EMI tag `c:hidden_from_recipe_viewers`, the EMI
   index, and Exile Core's act and gate table `data/exile_core/exile/progression/<family>.json`. Run
-  `python3 tools/progression/build.py` (it also validates every row).
+  `python3 tools/progression/build.py --index DIR --write` (it also validates every row; without `--write` it only
+  reports what would change).
 - **After any family generator runs**: `python3 tools/progression/fixup_datapack.py` (fixes 1.20 loot functions,
   ChemLib fluid ids and tag-as-item ingredients the boot test refuses; idempotent), then
   `python3 datapacks/tools/check_datapacks.py`, `tools/progression/check_merges.py --check` and `check_holes.py`.

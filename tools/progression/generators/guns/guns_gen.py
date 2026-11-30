@@ -7,7 +7,7 @@ keeps NTGL's attachment screen.
     python3 tools/progression/generators/guns/guns_gen.py IRONS_JAR CGS_JAR NTGL_JAR
 
 Writes (idempotent; it owns these folders and clears them first):
-  - docs/progression/ledger/guns.csv (then run tools/progression/build.py)
+  - docs/progression/ledger/guns.csv (then run tools/progression/build.py --write)
   - datapacks/exile-progression/data/irons_artifice/: gun, hat and black powder recipes off; black powder becomes
     minecraft:gunpowder in every recipe and loot table (and a stray one converts); components and two cores rewritten
     to act metals; a lead bullet recipe (Act 2) for the iron one; emeralds in its mobs' loot become copper coins.

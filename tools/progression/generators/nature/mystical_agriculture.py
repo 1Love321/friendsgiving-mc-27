@@ -3,7 +3,7 @@
 
     python3 tools/progression/generators/nature/mystical_agriculture.py [PATH/TO/MysticalAgriculture-1.21.1-*.jar]
 
-Rewrites only its own output (run tools/progression/build.py afterwards):
+Rewrites only its own output (run tools/progression/build.py --write afterwards):
   - docs/progression/ledger/nature.csv: the mysticalagriculture and cucumber rows (other rows untouched)
   - datapacks/exile-progression/data/mysticalagriculture/recipe/: cut recipes and the Act 7/8 rewrites
   - mods/exile-core/.../data/exile_core/exile/skill_xp/mysticalagriculture.json: Farming XP per crop tier

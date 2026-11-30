@@ -170,5 +170,5 @@ Guide books (the Botania lexicon, Ars' worn notebook, Neo Vitae's book) stay unt
 Each mod has a ledger family: `docs/progression/ledger/{ars,botania,vitae}.csv`,
 `docs/progression/families/{ars,botania,vitae}.md`, and data under `datapacks/exile-progression/data/<namespace>/`.
 A recipe moved to another mod's station lives in the source mod's folder, in the destination's recipe format, with a
-`neoforge:mod_loaded` condition on both mods. Build with `python3 tools/progression/build.py`, and check with
+`neoforge:mod_loaded` condition on both mods. Build with `python3 tools/progression/build.py --index DIR --write`, and check with
 `tools/progression/check_holes.py --family <family>`.
