@@ -106,6 +106,7 @@ public final class ExileCore {
         game.register(new com.cybersicilian.exile_core.gear.GearEvents());
         game.register(new VanillaXpRemoval());
         game.register(new WorkEvents());
+        game.register(new com.cybersicilian.exile_core.event.HarvestEvents());
         game.register(new CombatEvents());
         game.register(new SkillEffects());
         com.cybersicilian.exile_core.world.DimensionLocks.init(game);

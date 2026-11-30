@@ -73,7 +73,11 @@ public final class SkillXpTable extends SimpleJsonResourceReloadListener {
 
     /** The award for breaking this block, or null. */
     public Award forBlock(BlockState state) {
-        if (!fullyGrown(state)) return null;
+        return fullyGrown(state) ? forHarvest(state) : null;
+    }
+
+    /** The award for harvesting this block in place (a berry bush picked at any ripe stage), or null. */
+    public Award forHarvest(BlockState state) {
         Award a = byBlock.get(BuiltInRegistries.BLOCK.getKey(state.getBlock()));
         if (a != null) return a;
         for (Map.Entry<TagKey<Block>, Award> t : byTag) if (state.is(t.getKey())) return t.getValue();
