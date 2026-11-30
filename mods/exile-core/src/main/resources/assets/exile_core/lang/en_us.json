@@ -2199,5 +2199,8 @@
   "exile_core.factory.role.item_out": "items out",
   "exile_core.factory.role.fluid_in": "fluids in",
   "exile_core.factory.role.fluid_out": "fluids out",
-  "exile_core.factory.role.power": "power"
+  "exile_core.factory.role.power": "power",
+  "block.exile_core.prep_table": "Prep Table",
+  "block.exile_core.prep_table.tip": "The kitchen's work surface. Lay ingredients on the top and use a side to make the dish; it trains Cooking. Work an ingredient on a cell with a rolling pin or a mortar and pestle.",
+  "emi.category.exile_core.station.exile_core.prep_table": "Prep Table"
 }
