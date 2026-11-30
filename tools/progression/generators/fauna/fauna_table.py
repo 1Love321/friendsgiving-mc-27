@@ -332,6 +332,12 @@ ENCHANTMENTS = [
     ("alexsmobs", "straddle_jump", ""),
 ]
 
+# Recipes switched off whose output stays: (namespace, recipe path, name, replaced_by, why).
+RECIPES = [
+    ("alexsmobs", "kangaroo_hide_to_leather", "Leather from kangaroo hide", "minecraft:leather",
+     "Hides are raw hides (#exile_core:raw_hides): barked with two bark strips, dried to leather"),
+]
+
 # Food: id -> (calories, carbs, protein, fat, vitamins, tier, group, poison). Scaled to vanilla's rows.
 _RAW_MEAT = lambda kcal, p, f, poison=0.1: (kcal, 0, p, f, 0, "raw", "raw_meat", poison)
 _RAW_FISH = lambda kcal, p, f, v=1, poison=0.1: (kcal, 0, p, f, v, "raw", "raw_fish", poison)

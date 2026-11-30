@@ -4,8 +4,8 @@
     python3 tools/progression/generators/fauna/gen_fauna.py --index DIR [--check]
 
 DIR is a content index of the mods' jars (tools/progression/index_jars.py). Writes:
-  - docs/progression/ledger/fauna.csv                        every mob, item call and enchantment
-  - datapacks/exile-progression/data/<ns>/recipe/...         recipes of cut items switched off
+  - docs/progression/ledger/fauna.csv                        every mob, item call, enchantment and recipe cut
+  - datapacks/exile-progression/data/<ns>/recipe/...         recipes of cut items, and RECIPES, switched off
   - datapacks/exile-progression/data/<ns>/loot_table/...     mob loot with the cut items taken out
   - datapacks/exile-progression/data/naturalist/neoforge/biome_modifier/exile_fauna_dedupe.json
   - datapacks/exile-progression/data/exile_core/tags/item/hides.json   pelts for the hides tag
@@ -21,7 +21,7 @@ import argparse, csv, fnmatch, glob, io, json, os, re, sys
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from fauna_table import (ALCHEMY, CRITTERS, DEDUPE, ENCHANTMENTS, FOODS, HIDES, ITEMS, MIDBOSSES, MOBS,  # noqa: E402
-                         OVERHAUL_ACTS, OVERHAUL_EXTRA, TINKERS, VANITY)
+                         OVERHAUL_ACTS, OVERHAUL_EXTRA, RECIPES, TINKERS, VANITY)
 from hostile_book import BOOK as LINES  # noqa: E402  (the lines' text goes into lang via book_lines.py)
 
 ROOT = os.path.abspath(os.path.join(os.path.dirname(__file__), "../../../.."))
@@ -191,6 +191,9 @@ def mob_rows(idx, table, gen, sp):
         rows.append([ns, f"enchantment:{ns}:{ench}", "", "enchantment", "-",
                      "Not on any table, trade or loot: the vanilla family's enchantment tags leave it out", "", "", "",
                      "cut", "datapack", rep or "nothing: no Tinkers counterpart", ""])
+    for ns, path, label, rep, why in RECIPES:
+        rows.append([ns, f"recipe:{ns}:{path}", label, "recipe", "-", "Recipe removed", "", "", "", "cut", "datapack",
+                     rep, why])
     return rows
 
 
@@ -221,6 +224,10 @@ def write_recipes(idx, final):
             OWNED.append(os.path.join(DP, ns, "recipe", p + ".json"))
             emit(OWNED[-1], js(OFF))
             n += 1
+    for ns, path, *_ in RECIPES:
+        OWNED.append(os.path.join(DP, ns, "recipe", path + ".json"))
+        emit(OWNED[-1], js(OFF))
+        n += 1
     return n
 
 

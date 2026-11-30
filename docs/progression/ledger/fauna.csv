@@ -309,6 +309,7 @@ alexsmobs,enchantment:alexsmobs:board_return,,enchantment,-,"Not on any table, t
 alexsmobs,enchantment:alexsmobs:lavawax,,enchantment,-,"Not on any table, trade or loot: the vanilla family's enchantment tags leave it out",,,,cut,datapack,nothing: no Tinkers counterpart,
 alexsmobs,enchantment:alexsmobs:serpentfriend,,enchantment,-,"Not on any table, trade or loot: the vanilla family's enchantment tags leave it out",,,,cut,datapack,nothing: no Tinkers counterpart,
 alexsmobs,enchantment:alexsmobs:straddle_jump,,enchantment,-,"Not on any table, trade or loot: the vanilla family's enchantment tags leave it out",,,,cut,datapack,nothing: no Tinkers counterpart,
+alexsmobs,recipe:alexsmobs:kangaroo_hide_to_leather,Leather from kangaroo hide,recipe,-,Recipe removed,,,,cut,datapack,minecraft:leather,"Hides are raw hides (#exile_core:raw_hides): barked with two bark strips, dried to leather"
 naturalist,naturalist:duck,Raw Duck (Naturalist),item,-,Its duck never spawns,,,,cut,datapack,duckling:raw_duck,
 naturalist,naturalist:cooked_duck,Cooked Duck (Naturalist),item,-,Its duck never spawns,,,,cut,datapack,duckling:cooked_duck,
 naturalist,naturalist:duck_egg,Duck Egg (Naturalist),item,-,Its duck never spawns,,,,cut,datapack,duckling:duck_egg,
@@ -320,7 +321,8 @@ naturalist,naturalist:dragonfly_spawn_egg,Dragonfly Spawn Egg,item,0,Creative on
 naturalist,naturalist:cooked_egg,Cooked Egg (Naturalist),item,0,Recipes removed,,,,merge,datapack,hybrid_birds:cooked_egg,Both mods smelt eggs; Hybrid Birds' recipe keeps the job and its egg tag now takes #c:eggs
 naturalist,naturalist:knapsack,Knapsack,item,-,Recipe removed,,,,cut,datapack,sophisticatedbackpacks:backpack,"One backpack system (Sophisticated Backpacks, #95)"
 naturalist,recipe:naturalist:spectral_arrow_from_glow_goop,Spectral arrow from glow goop,recipe,-,Recipe removed,,,,cut,datapack,minecraft:spectral_arrow,Second recipe for the same output (one-mod rule)
-naturalist,naturalist:hide,Hide,item,0,"Boar, elephant, rhino, komodo dragon",,,,hook,core-hook,exile:tanning (#21),Smelts to leather today; becomes the tanning step's input (oak-bark tannin) when it lands
+naturalist,recipe:naturalist:leather_from_smelting_hide,Leather from smelting hide,recipe,-,Recipe removed,,,,cut,datapack,minecraft:leather,"Hides are raw hides (#exile_core:raw_hides): barked with two bark strips, dried to leather"
+naturalist,naturalist:hide,Hide,item,0,"Boar, elephant, rhino, komodo dragon",,,,hook,core-hook,exile:tanning (#21),In #exile_core:raw_hides: barked with two bark strips and dried to leather on a drying rack
 naturalist,naturalist:fur,Fur,item,0,"Bears, big cats, mammoth, rats, moles",,,,keep,none,,The design's fur lining (cold modifier); gear family to pick it up
 naturalist,naturalist:fat,Fat,item,0,"Boar, mammoth, whale",,,,keep,none,,"Lard and blubber: cooking fat, soap, lamp oil (industry)"
 naturalist,naturalist:antler,Antler,item,0,Deer,,,,keep,none,,Antler handles for Act 0 Tinkers (gear family)

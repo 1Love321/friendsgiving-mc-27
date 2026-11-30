@@ -162,8 +162,10 @@ ITEMS = [
      "minecraft:spectral_arrow", "Second recipe for the same output (one-mod rule)"),
     (f"recipe:{C}:ender_pearl_from_pearl", "Ender pearl from pearl", "-", "Recipe removed", "cut",
      "minecraft:ender_pearl", "Ender pearls come from endermen; a river-pearl route would skip the End's gate"),
+    (f"recipe:{N}:leather_from_smelting_hide", "Leather from smelting hide", "-", "Recipe removed",
+     "cut", "minecraft:leather", "Hides are raw hides (#exile_core:raw_hides): barked with two bark strips, dried to leather"),
     (f"{N}:hide", "Hide", 0, "Boar, elephant, rhino, komodo dragon", "hook", "exile:tanning (#21)",
-     "Smelts to leather today; becomes the tanning step's input (oak-bark tannin) when it lands"),
+     "In #exile_core:raw_hides: barked with two bark strips and dried to leather on a drying rack"),
     (f"{N}:fur", "Fur", 0, "Bears, big cats, mammoth, rats, moles", "keep", "", "The design's fur lining (cold modifier); gear family to pick it up"),
     (f"{N}:fat", "Fat", 0, "Boar, mammoth, whale", "keep", "", "Lard and blubber: cooking fat, soap, lamp oil (industry)"),
     (f"{N}:antler", "Antler", 0, "Deer", "keep", "", "Antler handles for Act 0 Tinkers (gear family)"),
@@ -261,4 +263,5 @@ HERDS = HOOFED + [f"{N}:capybara", f"{N}:ostrich"]
 # Naturalist's own blacklist tags switch its duplicate species off everywhere in the Overworld.
 NATURALIST_OFF = ["duck", "turkey", "dragonfly", "crab", "butterfly", "rat"]
 REMOVED_RECIPES = [f"{N}:cooked_egg", f"{N}:cooked_egg_from_campfire_cooking", f"{N}:cooked_egg_from_smoking",
-                   f"{N}:knapsack", f"{N}:spectral_arrow_from_glow_goop", f"{C}:ender_pearl_from_pearl"]
+                   f"{N}:knapsack", f"{N}:spectral_arrow_from_glow_goop", f"{C}:ender_pearl_from_pearl",
+                   f"{N}:leather_from_smelting_hide"]
