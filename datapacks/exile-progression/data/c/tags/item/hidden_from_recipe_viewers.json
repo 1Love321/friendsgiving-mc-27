@@ -50816,6 +50816,274 @@
     {
       "id": "weather2:wind_vane",
       "required": false
+    },
+    {
+      "id": "goetydelight:apocalyptium_ingot_brush",
+      "required": false
+    },
+    {
+      "id": "goetydelight:apocalyptium_knife",
+      "required": false
+    },
+    {
+      "id": "goetydelight:blue_marble",
+      "required": false
+    },
+    {
+      "id": "goetydelight:cursed_ingot_knife",
+      "required": false
+    },
+    {
+      "id": "goetydelight:cursed_ingot_pot",
+      "required": false
+    },
+    {
+      "id": "goetydelight:cursed_metal_brush",
+      "required": false
+    },
+    {
+      "id": "goetydelight:custom_doll",
+      "required": false
+    },
+    {
+      "id": "goetydelight:dark_brush",
+      "required": false
+    },
+    {
+      "id": "goetydelight:dark_knife",
+      "required": false
+    },
+    {
+      "id": "goetydelight:doll/custom_doll",
+      "required": false
+    },
+    {
+      "id": "goetydelight:doll_5152",
+      "required": false
+    },
+    {
+      "id": "goetydelight:doll_bai",
+      "required": false
+    },
+    {
+      "id": "goetydelight:doll_baka",
+      "required": false
+    },
+    {
+      "id": "goetydelight:doll_dimspector",
+      "required": false
+    },
+    {
+      "id": "goetydelight:doll_djm",
+      "required": false
+    },
+    {
+      "id": "goetydelight:doll_dwky",
+      "required": false
+    },
+    {
+      "id": "goetydelight:doll_fish",
+      "required": false
+    },
+    {
+      "id": "goetydelight:doll_fox",
+      "required": false
+    },
+    {
+      "id": "goetydelight:doll_haozi",
+      "required": false
+    },
+    {
+      "id": "goetydelight:doll_htohtosgoy",
+      "required": false
+    },
+    {
+      "id": "goetydelight:doll_item",
+      "required": false
+    },
+    {
+      "id": "goetydelight:doll_kunkun",
+      "required": false
+    },
+    {
+      "id": "goetydelight:doll_kunzhong",
+      "required": false
+    },
+    {
+      "id": "goetydelight:doll_lamiao",
+      "required": false
+    },
+    {
+      "id": "goetydelight:doll_lll252",
+      "required": false
+    },
+    {
+      "id": "goetydelight:doll_m3",
+      "required": false
+    },
+    {
+      "id": "goetydelight:doll_maid1",
+      "required": false
+    },
+    {
+      "id": "goetydelight:doll_maid2",
+      "required": false
+    },
+    {
+      "id": "goetydelight:doll_moon",
+      "required": false
+    },
+    {
+      "id": "goetydelight:doll_p0",
+      "required": false
+    },
+    {
+      "id": "goetydelight:doll_p7",
+      "required": false
+    },
+    {
+      "id": "goetydelight:doll_sim",
+      "required": false
+    },
+    {
+      "id": "goetydelight:doll_skillupper",
+      "required": false
+    },
+    {
+      "id": "goetydelight:doll_sky",
+      "required": false
+    },
+    {
+      "id": "goetydelight:doll_vblackcat",
+      "required": false
+    },
+    {
+      "id": "goetydelight:doll_windis",
+      "required": false
+    },
+    {
+      "id": "goetydelight:doll_xiaoarin",
+      "required": false
+    },
+    {
+      "id": "goetydelight:doll_yushi",
+      "required": false
+    },
+    {
+      "id": "goetydelight:doll_zswj",
+      "required": false
+    },
+    {
+      "id": "goetydelight:dripmarble_block",
+      "required": false
+    },
+    {
+      "id": "goetydelight:false_proverbs_inventory",
+      "required": false
+    },
+    {
+      "id": "goetydelight:false_proverbs_model",
+      "required": false
+    },
+    {
+      "id": "goetydelight:ghost_farmer_spawn_egg",
+      "required": false
+    },
+    {
+      "id": "goetydelight:goetydelight_icon",
+      "required": false
+    },
+    {
+      "id": "goetydelight:jungle_marble",
+      "required": false
+    },
+    {
+      "id": "goetydelight:marble",
+      "required": false
+    },
+    {
+      "id": "goetydelight:marble_button",
+      "required": false
+    },
+    {
+      "id": "goetydelight:marble_door",
+      "required": false
+    },
+    {
+      "id": "goetydelight:marble_fence",
+      "required": false
+    },
+    {
+      "id": "goetydelight:marble_fence_gate",
+      "required": false
+    },
+    {
+      "id": "goetydelight:marble_focus",
+      "required": false
+    },
+    {
+      "id": "goetydelight:marble_op_sword",
+      "required": false
+    },
+    {
+      "id": "goetydelight:marble_pressure_plate",
+      "required": false
+    },
+    {
+      "id": "goetydelight:marble_slab",
+      "required": false
+    },
+    {
+      "id": "goetydelight:marble_stairs",
+      "required": false
+    },
+    {
+      "id": "goetydelight:marble_trapdoor",
+      "required": false
+    },
+    {
+      "id": "goetydelight:marble_wall",
+      "required": false
+    },
+    {
+      "id": "goetydelight:menu",
+      "required": false
+    },
+    {
+      "id": "goetydelight:nether_marble",
+      "required": false
+    },
+    {
+      "id": "goetydelight:night_stove",
+      "required": false
+    },
+    {
+      "id": "goetydelight:not_anything",
+      "required": false
+    },
+    {
+      "id": "goetydelight:pointed_dripmarble",
+      "required": false
+    },
+    {
+      "id": "goetydelight:restaurant",
+      "required": false
+    },
+    {
+      "id": "goetydelight:shade_stove",
+      "required": false
+    },
+    {
+      "id": "goetydelight:silt_marble_heavy",
+      "required": false
+    },
+    {
+      "id": "goetydelight:spectre_knife",
+      "required": false
+    },
+    {
+      "id": "goetydelight:venomous_spider_knife",
+      "required": false
     }
   ]
 }

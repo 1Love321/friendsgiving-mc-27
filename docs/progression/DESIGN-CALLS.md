@@ -843,3 +843,23 @@ are the design-rule pass that followed (defaults applied in `ledger/warfare.csv`
 9. **Vehicles beside Create Aeronautics.** Both make vehicles (rule 1). Ian kept every Superb Warfare vehicle; the split
    recorded is that Aeronautics builds transport from blocks, and Superb Warfare's are the armed, armored war machines
    of Acts 9-10.
+
+## mods added 2026-11-29: Goety's Delight (#680)
+
+Ian chose to add it (question card, 2026-11-29). Settled by `tools/progression/generators/food/fit_goetydelight.py`;
+rows in `ledger/food.csv`, removals in the hand rule file `exile_core/exile/recipe_rules/goetydelight.json`.
+
+1. **Keep the necromancer's kitchen** (verb: cooking Goety's larder). Its dishes cook on Farmer's Delight's pot and
+   board from ectoplasm, corpse maggots, spider eggs and the ectoplasmic melon, so they open with necromancy at Act 5
+   (Cooking 30). Ritual-made dishes and feasts stay at the dark altar and move with Goety's crafting rituals (#646).
+   Nutrition by kind in `exile/foods/goetydelight.json`; drinks count as sweets until the beverage family takes them.
+2. **Keep its five farming foci** (grass cutting, hoe, laowang, love and fertility, rich soil) as Goety spells at the
+   dark altar, Channeling, like Goety's own foci.
+3. **Cut, rule 6:** five knives and the Marble OP Sword (gear family); three brushes are the vanilla brush in metal.
+4. **Cut, one mod per job:** the night and shade stoves (Farmer's Delight's stove), the cursed ingot pot (the cooking
+   pot), the marble set, dripmarble and the marble focus (Goety owns marble), the 28 dolls (head cosmetics: Simple Hats).
+5. **Cut, rules 1, 5 and 8:** smithing shortcuts to crying obsidian, dark metal and the pithos; the echo shard rituals;
+   the soul affix, healing and mending enchant rituals; its potion amplifier and goety:brewing recipe go with Goety's
+   brewing.
+6. **Ectoplasmic melon fields** (its one structure) keep the mod's placement until the rings place it; checked with the
+   other in-game checks (boot test deferred to #632).
