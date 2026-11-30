@@ -2190,5 +2190,14 @@
   "exile_core.guide.bug_bible.58.title": "Young in Cages (5)",
   "exile_core.guide.bug_bible.58": "Springling: paleontology dig site\nTurkey: forest\nTurkey poult: forests, taiga and plains\nTusklin: snowy\nWraptor: warped forest, wraptor coop\nZebra: savanna",
   "exile_core.guide.bug_bible.59.title": "Keeping a Collection",
-  "exile_core.guide.bug_bible.59": "Jars and bottles count toward a home's decor. A room of them is a small museum. When a new mod brings new critters, this book gains their pages."
+  "exile_core.guide.bug_bible.59": "Jars and bottles count toward a home's decor. A room of them is a small museum. When a new mod brings new critters, this book gains their pages.",
+  "block.exile_core.factory_controller": "Factory Controller",
+  "block.exile_core.factory_port": "Factory Port",
+  "block.exile_core.factory_wall": "Factory Wall",
+  "exile_core.factory.port_role": "Port: %s",
+  "exile_core.factory.role.item_in": "items in",
+  "exile_core.factory.role.item_out": "items out",
+  "exile_core.factory.role.fluid_in": "fluids in",
+  "exile_core.factory.role.fluid_out": "fluids out",
+  "exile_core.factory.role.power": "power"
 }
