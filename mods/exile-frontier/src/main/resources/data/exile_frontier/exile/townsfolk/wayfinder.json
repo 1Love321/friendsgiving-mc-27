@@ -22,5 +22,8 @@
   ],
   "dislikes": [
     "#c:is_underground"
-  ]
+  ],
+  "verb": {
+    "id": "exile_commons:guide"
+  }
 }

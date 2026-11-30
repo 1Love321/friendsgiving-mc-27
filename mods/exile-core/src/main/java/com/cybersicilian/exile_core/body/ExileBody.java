@@ -151,6 +151,45 @@ public final class ExileBody {
         return part;
     }
 
+    /**
+     * What a town healer would mend: the health missing over every part (vanilla's missing hearts without First Aid),
+     * and the sicknesses only a healer cures.
+     */
+    public record Ailing(double missing, Set<Sickness> sicknesses) {
+        public boolean well() { return missing < 0.5 && sicknesses.isEmpty(); }
+    }
+
+    public static Ailing ailing(ServerPlayer player) {
+        BodyHealth body = backend.read(player);
+        double missing = 0;
+        if (body == null) missing = Math.max(0, player.getMaxHealth() - player.getHealth());
+        else for (BodyPart p : BodyPart.values()) missing += Math.max(0, body.max(p) - body.health(p));
+        Set<Sickness> sick = java.util.EnumSet.noneOf(Sickness.class);
+        for (Sickness s : data(player).sicknesses.active()) if (s.cure == Sickness.Cure.TOWN_HEALER) sick.add(s);
+        return new Ailing(missing, sick);
+    }
+
+    /**
+     * A town healer's care (the Mender): every part healed in full, which no flask or bandage does (those follow
+     * {@link Treatments}), and what a healer cures, cured. Returns the health restored.
+     */
+    public static double mend(ServerPlayer player) {
+        BodyHealth body = backend.read(player);
+        double restored = 0;
+        if (body == null) {
+            restored = Math.max(0, player.getMaxHealth() - player.getHealth());
+            player.heal((float) restored);
+        } else {
+            for (BodyPart p : BodyPart.values()) {
+                double gap = body.max(p) - body.health(p);
+                if (gap > 0) restored += backend.heal(player, p, (float) gap);
+            }
+            data(player).previous = null; // a heal is not a hit; re-read next second
+        }
+        cure(player, Sickness.Cure.TOWN_HEALER);
+        return restored;
+    }
+
     public static Component name(Sickness s) { return Component.translatable("exile_core.body.sickness." + s.id()); }
 
     public static Component name(BodyPart p) { return Component.translatable("exile_core.body.part." + p.id()); }

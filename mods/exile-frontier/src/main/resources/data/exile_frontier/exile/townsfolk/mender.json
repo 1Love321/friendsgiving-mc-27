@@ -29,5 +29,9 @@
   ],
   "dislikes": [
     "weaponsmith"
-  ]
+  ],
+  "verb": {
+    "id": "exile_commons:mend",
+    "copper": 2
+  }
 }

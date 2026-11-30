@@ -37,5 +37,14 @@
   ],
   "dislikes": [
     "butcher"
-  ]
+  ],
+  "verb": {
+    "id": "exile_commons:buy_critters",
+    "items": [
+      "supplementaries:jar",
+      "supplementaries:cage"
+    ],
+    "copper": 80,
+    "per_day": 3
+  }
 }

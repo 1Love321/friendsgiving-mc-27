@@ -29,5 +29,8 @@
   ],
   "dislikes": [
     "#c:is_swamp"
-  ]
+  ],
+  "verb": {
+    "id": "exile_commons:study"
+  }
 }

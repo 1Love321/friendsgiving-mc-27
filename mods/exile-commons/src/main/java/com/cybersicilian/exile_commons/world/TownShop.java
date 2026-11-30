@@ -6,6 +6,7 @@ import com.cybersicilian.exile_commons.economy.Market;
 import com.cybersicilian.exile_commons.resident.ResidentDefinition;
 import com.cybersicilian.exile_commons.resident.ResidentDefinitions;
 import com.cybersicilian.exile_commons.resident.SpecialistArrivals;
+import com.cybersicilian.exile_commons.resident.verbs.Wares;
 import com.cybersicilian.exile_commons.town.Mood;
 import com.cybersicilian.exile_commons.economy.ShopLots;
 import com.cybersicilian.exile_commons.registry.CommonsRegistries;
@@ -26,7 +27,6 @@ import net.minecraft.server.level.ServerLevel;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
-import net.minecraft.world.item.Items;
 import net.minecraft.world.item.trading.ItemCost;
 import net.minecraft.world.item.trading.MerchantOffer;
 import net.minecraft.world.item.trading.MerchantOffers;
@@ -89,15 +89,15 @@ public final class TownShop {
         for (int i = 0; i < wares.size(); i++) {
             ResidentDefinition.Ware ware = wares.get(i);
             if (ware.after().isPresent() && !SpecialistArrivals.flag(level, ware.after().get())) continue;
-            Item item = BuiltInRegistries.ITEM.getOptional(ware.item()).orElse(Items.AIR);
+            if (Wares.grownHere(ware, s.biomes)) continue;
+            ItemStack goods = Wares.stack(level, ware);
             String key = p.specialist + "#" + i;
             int left = ware.perDay() - town.waresSold.getOrDefault(key, 0);
-            if (item == Items.AIR || left <= 0) continue;
+            if (goods.isEmpty() || left <= 0) continue;
             long copper = ShopLots.warePrice(ware.copper(), Market.priceLevel(), Mood.priceFactor(p.needs.mood()));
             List<ShopLots.Coin> coins = ShopLots.cost(copper);
             Optional<ItemCost> second = coins.size() > 1 ? Optional.of(cost(coins.get(1))) : Optional.empty();
-            MerchantOffer o = new MerchantOffer(cost(coins.get(0)), second,
-                    new ItemStack(item, Math.max(1, ware.count())), 0, left, 0, 0F);
+            MerchantOffer o = new MerchantOffer(cost(coins.get(0)), second, goods, 0, left, 0, 0F);
             stall.offers().add(o);
             stall.wares().put(o, new WareLot(key, copper));
         }

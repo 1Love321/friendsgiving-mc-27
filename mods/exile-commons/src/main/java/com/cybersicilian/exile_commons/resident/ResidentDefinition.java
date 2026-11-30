@@ -4,7 +4,9 @@ import com.mojang.serialization.Codec;
 import com.mojang.serialization.codecs.RecordCodecBuilder;
 import java.util.List;
 import java.util.Optional;
+import com.google.gson.JsonElement;
 import net.minecraft.resources.ResourceLocation;
+import net.minecraft.util.ExtraCodecs;
 
 /**
  * A stateless specialist definition supplied by a datapack. {@code slim}: the skin is drawn for slim (Alex) arms.
@@ -15,7 +17,7 @@ import net.minecraft.resources.ResourceLocation;
 public record ResidentDefinition(String name, int order, Optional<ResourceLocation> skin, boolean slim, Optional<String> profession,
                                  String room, Optional<ResourceLocation> workBlock, Arrival arrival,
                                  List<Service> service, List<String> goods, List<Ware> wares, Dialogue dialogue,
-                                 Optional<Bound> bound, List<String> likes, List<String> dislikes) {
+                                 Optional<Bound> bound, List<String> likes, List<String> dislikes, Optional<VerbSpec> verb) {
     public static final Codec<ResidentDefinition> CODEC = RecordCodecBuilder.create(i -> i.group(
             Codec.STRING.fieldOf("name").forGetter(ResidentDefinition::name),
             Codec.INT.optionalFieldOf("order", 100).forGetter(ResidentDefinition::order),
@@ -31,20 +33,45 @@ public record ResidentDefinition(String name, int order, Optional<ResourceLocati
             Dialogue.CODEC.optionalFieldOf("dialogue", new Dialogue(List.of(), List.of(), List.of())).forGetter(ResidentDefinition::dialogue),
             Bound.CODEC.optionalFieldOf("bound").forGetter(ResidentDefinition::bound),
             Codec.STRING.listOf().optionalFieldOf("likes", List.of()).forGetter(ResidentDefinition::likes),
-            Codec.STRING.listOf().optionalFieldOf("dislikes", List.of()).forGetter(ResidentDefinition::dislikes)
+            Codec.STRING.listOf().optionalFieldOf("dislikes", List.of()).forGetter(ResidentDefinition::dislikes),
+            VerbSpec.CODEC.optionalFieldOf("verb").forGetter(ResidentDefinition::verb)
     ).apply(i, ResidentDefinition::new));
+
+    /**
+     * The one thing a specialist does besides keeping shop ({@link com.cybersicilian.exile_commons.resident.verbs.Verbs}):
+     * {@code id} names the verb; the rest is that verb's settings, each read only by the verbs that need it. {@code tag}
+     * and {@code exclude} pick items (the Angler's fish), {@code items} name them (the Zoologist's containers),
+     * {@code copper} is a base price or payment, {@code per_day} how often a day, {@code rewards} what it gives.
+     */
+    public record VerbSpec(String id, Optional<String> tag, Optional<String> exclude, List<ResourceLocation> items,
+                           long copper, int perDay, List<Ware> rewards) {
+        public static final Codec<VerbSpec> CODEC = RecordCodecBuilder.create(i -> i.group(
+                Codec.STRING.fieldOf("id").forGetter(VerbSpec::id),
+                Codec.STRING.optionalFieldOf("tag").forGetter(VerbSpec::tag),
+                Codec.STRING.optionalFieldOf("exclude").forGetter(VerbSpec::exclude),
+                ResourceLocation.CODEC.listOf().optionalFieldOf("items", List.of()).forGetter(VerbSpec::items),
+                Codec.LONG.optionalFieldOf("copper", 0L).forGetter(VerbSpec::copper),
+                Codec.INT.optionalFieldOf("per_day", 1).forGetter(VerbSpec::perDay),
+                Ware.CODEC.listOf().optionalFieldOf("rewards", List.of()).forGetter(VerbSpec::rewards)
+        ).apply(i, VerbSpec::new));
+    }
 
     /**
      * One thing a specialist sells from their own stock: {@code count} of {@code item} for {@code copper} (before the
      * price level and their mood), at most {@code per_day} times a day per town, once the flag {@code after} is set.
+     * {@code components} are item components as JSON, read with the world's registries when offered (an Ender IO
+     * conduit's colour); {@code native} is a {@code #biome} tag where it grows wild, so it isn't sold in a town there.
      */
-    public record Ware(ResourceLocation item, int count, long copper, Optional<String> after, int perDay) {
+    public record Ware(ResourceLocation item, int count, long copper, Optional<String> after, int perDay,
+                       Optional<JsonElement> components, Optional<String> nativeTo) {
         public static final Codec<Ware> CODEC = RecordCodecBuilder.create(i -> i.group(
                 ResourceLocation.CODEC.fieldOf("item").forGetter(Ware::item),
                 Codec.INT.optionalFieldOf("count", 1).forGetter(Ware::count),
-                Codec.LONG.fieldOf("copper").forGetter(Ware::copper),
+                Codec.LONG.optionalFieldOf("copper", 0L).forGetter(Ware::copper),
                 Codec.STRING.optionalFieldOf("after").forGetter(Ware::after),
-                Codec.INT.optionalFieldOf("per_day", 4).forGetter(Ware::perDay)
+                Codec.INT.optionalFieldOf("per_day", 4).forGetter(Ware::perDay),
+                ExtraCodecs.JSON.optionalFieldOf("components").forGetter(Ware::components),
+                Codec.STRING.optionalFieldOf("native").forGetter(Ware::nativeTo)
         ).apply(i, Ware::new));
     }
 

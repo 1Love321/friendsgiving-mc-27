@@ -64,10 +64,29 @@ The id is the file path: `exile_frontier:wayfinder`.
 | `arrival` | yes | `{"kind":"always"}`, or `{"kind":"flag","flag":"boss/foundry_keeper"}` (a world flag: Frontier's own, or Commons' `killed/<mod>` and `killed/<mod>:<creature>`, set when a player kills a `#c:bosses` creature), or `{"kind":"holding","items":["minecraft:compass"]}` (an online player standing inside the town holds one at dawn). Add `"with": ["exile_frontier:peddler"]` for specialists who must already live there. |
 | `service` | no | `ServiceGate` conditions; all must hold for them to trade or serve. Kinds: `min_relationship` (`level`), `ledger_objective` (`objective`), `town_stock` (`commodity`, `amount`), `not_hostile`. |
 | `goods` | no | Commodity ids they sell from the town's stock in their own trade window, at the market's price. |
-| `wares` | no | Their own stock, Terraria style: `item`, `count` (default 1), `copper` (base price, before the price level and their mood), `after` (a progression flag that opens it; none means from the start), `per_day` (sales a day per town, default 4). Coins paid go to the town's treasury. |
+| `wares` | no | Their own stock, Terraria style: `item`, `count` (default 1), `copper` (base price, before the price level and their mood), `after` (a progression flag that opens it; none means from the start), `per_day` (sales a day per town, default 4), `components` (item components as JSON, e.g. `{"enderio:conduit": "exile_core:red_wire"}`), `native` (a `#biome` tag where it grows wild: not sold in a town there). Coins paid go to the town's treasury. |
+| `verb` | no | Their one verb besides keeping shop, by `id` (below), with its settings: `tag`, `exclude`, `items`, `copper`, `per_day`, `rewards` (wares). |
 | `likes`, `dislikes` | no | Neighbour kinds and `#biome` tags, as above. |
 | `dialogue` | no | Lang keys per situation: `greet`, `refuse`, `bound`. A random line is picked. |
 | `bound` | no | See below. |
+
+## Verbs
+
+A right-click runs the specialist's verb before the greeting. A verb either does its thing (and the shop stays shut
+that click), speaks instead of the greeting (the next click within a minute opens the shop), or leaves the click to
+the shop. Other mods add verbs with `Verbs.register(id, verb)`.
+
+| Verb | Who | What it does | Settings |
+|---|---|---|---|
+| `exile_commons:guide` | Wayfinder | Names the pinned lead, else the earliest open one (act, then order), and its first step not done, holding up the step's sketch. | none |
+| `exile_commons:mend` | Mender | First click shows the fee in coins; a second within ten seconds pays it and heals every part in full, curing what a town healer cures (Exile Core `ExileBody.mend`). | `copper` a point of missing health (default 2); a sickness costs ten times that |
+| `exile_commons:study` | Archivist | Takes a creature's drop and adds a study of that creature to your bestiary (the page with fewest studies when several share it). Drops come from each page's `drops` loot table. | none |
+| `exile_commons:fish_request` | Angler | One fish a day per town from `tag` less `exclude`, never yesterday's. Bring it once a day for `copper` from the treasury and the day's `rewards` item. | `tag`, `exclude`, `copper`, `rewards` |
+| `exile_commons:read_air` | Herbalist | Says how polluted the air around the town is, in four bands. | none |
+| `exile_commons:buy_critters` | Zoologist | Buys a creature in one of `items` (its item component names a mob or entity), returns the empty container, pays `copper` from the treasury, `per_day` a day per town. | `items`, `copper`, `per_day` |
+
+Fees and pay go through the price level and the speaker's mood, like wares. Pay comes out of the town's treasury and
+fees go into it, so the verbs make no coins.
 
 ## Bound specialists
 

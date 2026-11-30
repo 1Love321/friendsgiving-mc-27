@@ -18,37 +18,44 @@
     {
       "item": "farmersdelight:cabbage_seeds",
       "count": 4,
-      "copper": 20
+      "copper": 20,
+      "native": "#minecraft:is_beach"
     },
     {
       "item": "farmersdelight:tomato_seeds",
       "count": 4,
-      "copper": 20
+      "copper": 20,
+      "native": "#minecraft:is_savanna"
     },
     {
       "item": "farmersdelight:rice",
       "count": 4,
-      "copper": 20
+      "copper": 20,
+      "native": "#c:is_swamp"
     },
     {
       "item": "minecraft:melon_seeds",
       "count": 4,
-      "copper": 30
+      "copper": 30,
+      "native": "#minecraft:is_jungle"
     },
     {
       "item": "minecraft:cocoa_beans",
       "count": 4,
-      "copper": 40
+      "copper": 40,
+      "native": "#minecraft:is_jungle"
     },
     {
       "item": "minecraft:bamboo",
       "count": 4,
-      "copper": 30
+      "copper": 30,
+      "native": "#minecraft:is_jungle"
     },
     {
       "item": "minecraft:cactus",
       "count": 2,
-      "copper": 30
+      "copper": 30,
+      "native": "#c:is_desert"
     }
   ],
   "likes": [
@@ -58,5 +65,8 @@
   "dislikes": [
     "exile_frontier:gunsmith",
     "exile_frontier:sapper"
-  ]
+  ],
+  "verb": {
+    "id": "exile_commons:read_air"
+  }
 }

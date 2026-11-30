@@ -45,5 +45,29 @@
   ],
   "dislikes": [
     "exile_frontier:sapper"
-  ]
+  ],
+  "verb": {
+    "id": "exile_commons:fish_request",
+    "tag": "exile_core:fishing/sea",
+    "exclude": "exile_core:fishing/legendary",
+    "copper": 60,
+    "rewards": [
+      {
+        "item": "tide:bait",
+        "count": 8
+      },
+      {
+        "item": "tide:lucky_bait",
+        "count": 4
+      },
+      {
+        "item": "tide:magnetic_bait",
+        "count": 4
+      },
+      {
+        "item": "tide:wooden_crate",
+        "count": 1
+      }
+    ]
+  }
 }

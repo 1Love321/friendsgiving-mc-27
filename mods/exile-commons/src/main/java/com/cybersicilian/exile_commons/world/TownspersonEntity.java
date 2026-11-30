@@ -216,6 +216,17 @@ public class TownspersonEntity extends PathfinderMob implements Wearer, Merchant
             return InteractionResult.sidedSuccess(false);
         }
         ResidentDefinition definition = residentId().map(ResidentDefinitions::get).orElse(null);
+        // A specialist's own verb first (the Mender's healing, the Angler's fish of the day): it may do its thing,
+        // or speak in place of the greeting, or leave the click to the shop.
+        com.cybersicilian.exile_commons.resident.verbs.Verb.Result verb =
+                com.cybersicilian.exile_commons.resident.verbs.Verb.Result.PASS;
+        Optional<Townsperson> me = person(server);
+        if (definition != null && home.isPresent() && me.isPresent()
+                && player instanceof net.minecraft.server.level.ServerPlayer sp) {
+            verb = com.cybersicilian.exile_commons.resident.verbs.Verbs.run(sp, home.get(), me.get(), this, definition, hand);
+        }
+        if (verb == com.cybersicilian.exile_commons.resident.verbs.Verb.Result.DONE) return InteractionResult.sidedSuccess(false);
+        if (verb == com.cybersicilian.exile_commons.resident.verbs.Verb.Result.SPOKE) return InteractionResult.sidedSuccess(false);
         if (definition != null && !definition.dialogue().greet().isEmpty()) {
             String line = definition.dialogue().greet().get(random.nextInt(definition.dialogue().greet().size()));
             Cue.say(this, Component.translatable(line));
