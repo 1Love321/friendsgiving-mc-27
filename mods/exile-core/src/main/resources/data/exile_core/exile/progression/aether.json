@@ -108,7 +108,7 @@
     {
       "id": "aether:ambrosium_shard",
       "act": 5,
-      "change": "hook"
+      "change": "keep"
     },
     {
       "id": "aether:ambrosium_torch",
@@ -429,7 +429,7 @@
     {
       "id": "aether:enchanted_gravitite",
       "act": 6,
-      "change": "hook",
+      "change": "keep",
       "station": "botania:mana_pool"
     },
     {
@@ -481,7 +481,7 @@
     {
       "id": "aether:golden_amber",
       "act": 5,
-      "change": "hook"
+      "change": "keep"
     },
     {
       "id": "aether:golden_dart",
@@ -1074,7 +1074,7 @@
     {
       "id": "aether:icestone",
       "act": 5,
-      "change": "hook",
+      "change": "keep",
       "skill": "mining",
       "level": 30,
       "station": "exile:masonry_table"
@@ -3049,7 +3049,8 @@
     {
       "id": "aether:zanite_gemstone",
       "act": 5,
-      "change": "hook"
+      "change": "keep",
+      "station": "tconstruct:part_builder"
     },
     {
       "id": "aether:zanite_gloves",

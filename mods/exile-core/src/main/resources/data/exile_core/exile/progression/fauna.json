@@ -1953,6 +1953,21 @@
       "station": "exile:kitchen"
     },
     {
+      "id": "crabbersdelight:crab_bucket",
+      "act": 0,
+      "change": "hide"
+    },
+    {
+      "id": "crabbersdelight:crab_claw",
+      "act": -1,
+      "change": "cut"
+    },
+    {
+      "id": "crabbersdelight:crab_spawn_egg",
+      "act": 0,
+      "change": "hide"
+    },
+    {
       "id": "creeperoverhaul:badlands_creeper_spawn_egg",
       "act": 0,
       "change": "hide"
@@ -4164,6 +4179,111 @@
       "id": "naturalist:zebra_spawn_egg",
       "act": 0,
       "change": "hide"
+    },
+    {
+      "id": "ribbits:brown_toadstool",
+      "act": 1,
+      "change": "keep"
+    },
+    {
+      "id": "ribbits:giant_lilypad",
+      "act": 1,
+      "change": "keep"
+    },
+    {
+      "id": "ribbits:maraca",
+      "act": 1,
+      "change": "keep"
+    },
+    {
+      "id": "ribbits:maraca_in_hand",
+      "act": 1,
+      "change": "keep"
+    },
+    {
+      "id": "ribbits:mossy_oak_door",
+      "act": 1,
+      "change": "keep"
+    },
+    {
+      "id": "ribbits:mossy_oak_planks",
+      "act": 1,
+      "change": "keep"
+    },
+    {
+      "id": "ribbits:mossy_oak_planks_fence",
+      "act": 1,
+      "change": "keep"
+    },
+    {
+      "id": "ribbits:mossy_oak_planks_fence_gate",
+      "act": 1,
+      "change": "keep"
+    },
+    {
+      "id": "ribbits:mossy_oak_planks_slab",
+      "act": 1,
+      "change": "keep"
+    },
+    {
+      "id": "ribbits:mossy_oak_planks_stairs",
+      "act": 1,
+      "change": "keep"
+    },
+    {
+      "id": "ribbits:red_toadstool",
+      "act": 1,
+      "change": "keep"
+    },
+    {
+      "id": "ribbits:ribbit_fisherman_spawn_egg",
+      "act": 1,
+      "change": "hide"
+    },
+    {
+      "id": "ribbits:ribbit_gardener_spawn_egg",
+      "act": 1,
+      "change": "hide"
+    },
+    {
+      "id": "ribbits:ribbit_merchant_spawn_egg",
+      "act": 1,
+      "change": "hide"
+    },
+    {
+      "id": "ribbits:ribbit_nitwit_spawn_egg",
+      "act": 1,
+      "change": "hide"
+    },
+    {
+      "id": "ribbits:ribbit_sorcerer_spawn_egg",
+      "act": 1,
+      "change": "hide"
+    },
+    {
+      "id": "ribbits:swamp_daisy",
+      "act": 1,
+      "change": "keep"
+    },
+    {
+      "id": "ribbits:swamp_lantern",
+      "act": 1,
+      "change": "keep"
+    },
+    {
+      "id": "ribbits:toadstool",
+      "act": 1,
+      "change": "keep"
+    },
+    {
+      "id": "ribbits:toadstool_stem",
+      "act": 1,
+      "change": "keep"
+    },
+    {
+      "id": "ribbits:umbrella_leaf",
+      "act": 1,
+      "change": "keep"
     },
     {
       "id": "spawn:abnww/spawn/date_leaf_pile",
