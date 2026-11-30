@@ -26,6 +26,15 @@ Rulings R1-R12 that settled cross-family conflicts are in `WAVE2.md`.
 5. **Terralith structures off.** #40 already says so; recorded here because it also drops Terralith's spires and glacial
    huts, which fit the look. Default applied: off; world generation may want a few back as our own ruins.
 
+## by hand, Act 0 (#168)
+
+1. **Obsidian is no knapping stone.** Options: (a) an obsidian shard item to knap; (b) cut obsidian from knapping.
+   Its heads used flint's material, so it brought no verb of its own (rule 11), and laying it as a stone stopped the
+   block placing. Applied: (b); flint is the one sharp stone. Chert, when Frontier supplies the item, knaps as flint too.
+2. **No grid binding.** The spec allowed binding a head to a handle on the crafting grid. Hand assembly on the bench
+   (Ian, 29 Nov: "you have to put it all together") is the one way to put a tool together (rule 1). Applied: none.
+3. **No native copper or malachite nuggets.** First copper is raw copper (ec33d2bb). Applied: none.
+
 ## computers
 
 1. **Tool turtles take Tinkers tools.** CC makes its tool upgrades from vanilla diamond tools, which are cut (rule 6).
@@ -139,6 +148,13 @@ Rulings R1-R12 that settled cross-family conflicts are in `WAVE2.md`.
 5. **Cafe effects.** Options: config minimum now and strip later; keep caffeine as a stamina verb. Default: duration 1
    and the strip hook; caffeine-as-stamina left for Core.
 
+## guns
+
+1. **Wear and misfire numbers (#491).** Options for how long a gun lasts: a fixed count, or its barrel's Tinkers head
+   durability. Applied: the barrel's durability in shots (at least 50), so a better barrel metal also lasts longer; an
+   ingot of that metal mends a quarter at the vise. Misfire: only a Rough lock, 15% of pulls; a worn-through gun always
+   jams. Change in `libs/exile-rules/.../gunsmithing/GunWear.java`.
+
 ## gear
 
 1. **Slime-island materials.** HANDOFF (28 Nov) says "Tinkers slime metals cut"; the newer Materials tab says the islands
@@ -185,6 +201,13 @@ Rulings R1-R12 that settled cross-family conflicts are in `WAVE2.md`.
    durability. Applied: the barrel's durability in shots (at least 50), so a better barrel metal also lasts longer; an
    ingot of that metal mends a quarter at the vise. Misfire: only a Rough lock, 15% of pulls; a worn-through gun always
    jams. Change in `libs/exile-rules/.../gunsmithing/GunWear.java`.
+
+10. **One handle part: heavy single-grip tools (#209).** Tinkers' tough handle is merged into the tool handle (Ian,
+    29 Nov). Options for the tools that had one tough handle (broad axe, sledge hammer, vein hammer, warhammer, spear):
+    (a) stay at 1 tool handle; (b) take 2, as "a heavier grip is 2 handles" suggests (new slot, split part scales,
+    station layout). Recommend (a): one handle part is the rule, and weight already shows in the head and plate.
+    Applied: 1 handle (`tools/gen_one_handle.py`; `OneHandleGameTest` checks the slots). The cleaver, excavator and
+    scythe keep 2. The EMI look (no tough handle or casts listed) is deferred to #632.
 
 ## late-tech
 
