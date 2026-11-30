@@ -102,6 +102,8 @@ Wave 2 (holes, R3, R12):
 
 ## Hooks needed (each becomes an issue)
 
+Audit 2026-11-29 (#119): hooks 5, 6, 7, 9 and 10 are open with nothing built; the others carry a status line.
+
 1. **Exile Tinkers bridge: loot, mobs and enchantments as Tinkers builds**
    - What: affix loot as Tinkers builds with act-band materials; mobs (gear sets, zombies, piglins, trial-chamber mobs)
      spawn with Tinkers builds; enchantments to modifiers (Eterna tier, Quanta bonus slot or curse; Mending,
@@ -110,6 +112,9 @@ Wave 2 (holes, R3, R12):
    - Why: 96 affix loot entries are off and trial-chamber equipment tables are empty, so nothing rolls gear today.
    - Where: `mods/exile-tinkers` (#6).
    - Done when: a Frontier-band chest gives an affixed Tinkers sword and an invader zombie carries a Tinkers axe.
+   - Status (audit 2026-11-29, #119): partly landed. Affix loot as Tinkers builds (`affix_loot_entries/`), the
+     enchantment-to-modifier map and gems to sockets are in (README seam table). Open: mob spawn equipment as Tinkers
+     builds, trial-chamber tables, the Eterna/Quanta mapping.
 2. **Exile Tinkers materials the pack adds**
    - What: definitions, traits and textures for brass, bellbronze, verdigris alloy, scorchsteel, starsteel, adamant,
      duratium, Enderite (8: outer-End ore through the ore table, trait Displace), the Hushed trait on echo shard (6) and
@@ -117,6 +122,9 @@ Wave 2 (holes, R3, R12):
      forging copper at Act 0.
    - Why: Materials tab rule 4; bosses' request. Where: `mods/exile-tinkers`.
    - Done when: each has a Tinkers row in game and its act's tools can be built from it.
+   - Status (audit 2026-11-29, #119): bellbronze and scorchsteel are materials; hand forging copper at Act 0 is the
+     cold forging of #336. Ignitium and Enderite are void (Cataclysm left the pack). Open: brass, verdigris alloy,
+     starsteel, adamant, duratium, the war-engine metals, the pig iron to cast iron rename.
 3. **Exile Tinkers tools and modifiers**
    - What: the hammer (fall-scaled smash, heavy core head, replaces the mace); Loyalty and Riptide for the javelin;
      wing membranes for End ships (vanilla elytra unwearable); the goggles helmet modifier (Create's goggle predicate:
@@ -126,6 +134,8 @@ Wave 2 (holes, R3, R12):
      modifiers; lead lining (radiation); the forging step.
    - Why: these carry the cut gear's jobs. Where: `mods/exile-tinkers` (#6).
    - Done when: the vanilla elytra, mace and goggle trim can be cut and each listed modifier applies at the worktable.
+   - Status (audit 2026-11-29, #119): the hammer is the warhammer with Smash (`modifier/SmashModifier`), and the
+     forging step is in (#141). Cursed and the boss-trophy modifiers are void with Cataclysm. The rest is open.
 4. **Withering modifier from a wither skeleton skull (R3, #541)**
    - What: a Tinkers modifier, wither on hit, from `minecraft:wither_skeleton_skull` at Act 7. Why: ruling R3 (Withering
      is gear's, the AE2 controller keeps the Nether Star); witherite left with Cataclysm. Where: `mods/exile-tinkers`, ledger row `mechanic:tconstruct:withering`.
@@ -144,6 +154,7 @@ Wave 2 (holes, R3, R12):
 8. **Resonance for Apotheosis costs**
    - What: reforging, augmenting and Apothic enchanting levels cost Resonance. Why: XP is Resonance (#81). Where: Core
      `XpBridge`. Done when: the Apothic table takes Resonance, not levels.
+   - Status (audit 2026-11-29, #119): built by #142 (Exile Tinkers `ResonanceCosts`, commit 07bb732c); lands with it.
 9. **Ultimine range from Mining**
    - What: `ftbultimine:max_blocks_modifier` by level: 10 = 3, 30 = 8, 45 = 16, 60 = 24, 70 = 32, 85 = 48, 99 = 64 (config
      floor 3). Why: the cap is gated by Mining. Where: Core skills. Done when: Mining 30 mines 8.
@@ -156,9 +167,12 @@ Wave 2 (holes, R3, R12):
     - What: painkillers, morphine and the injectors become Core draughts once `ExileBody.treat` reads flasks; client
       `overlayMode = OFF` in `firstaid-client.toml` (key unverified). Why: one body system (#80). Where: Core. Done
       when: First Aid's medicines are hidden and Core's draughts heal parts.
+    - Status (audit 2026-11-29, #119): open; Core has the body system (`body/`) but no draught treatment of parts.
 12. **Foundry stone breaker for Tinkers area tools**
     - What: Tinkers AOE tools (sledge, excavator) respect the foundry-stone breaker rule; Ultimine is excluded by tag
       already. Why: #65. Where: Core or Exile Tinkers break event. Done when: a sledge can't 3x3 foundry stone.
+    - Status (audit 2026-11-29, #119): landed (`compat/FoundryBreakers`, the `#exile_tinkers:foundry_breakers`
+      material tag, #65).
 
 ## Requests to other families
 
