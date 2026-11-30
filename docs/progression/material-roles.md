@@ -118,7 +118,7 @@ Status key:
 | Nethersteel (Big Cannons) | 5+ | Cannon barrels | machine | C8 |
 | Prometheum | 9 | "Oritech's top material" | machine | C7 |
 | Titanium, iridium, helium | 9 | Set with the CelesTech fork | machine | open (C9) |
-| Tensium, Pyrrhium, Fulgurium, Prismium, Nullium | 10 | A stored strike; Starfire heat; energy weapons; the Stellar Cannon's lens; unmaking | gear, world | ok |
+| Tensium, Pyrrhium, Fulgurium, Prismium, Nullium | 10 | A stored strike; Starfire heat without fuel (Pyrrhium coils: a ring of them in a furnace shell gives Blazing or Starfire with an empty fuel input, `#exile_core:coils/*`, #448); energy weapons; the Stellar Cannon's lens; unmaking | gear, world | ok |
 | Enderite (outer-End ore) | 8 | Displace: a melee lunge ends behind the target; an arrow pulls the target to you | gear | ok (#541) |
 | Ender slime | 8 | Ender-themed, no verb set | gear | open (C9) |
 | Manasteel, terrasteel, elementium (Botania) | 3-6 | Mana's metals, used only inside Botania's chain | magic | ok, to check with the botania family |
