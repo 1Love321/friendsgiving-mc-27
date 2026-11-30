@@ -62,6 +62,7 @@ Pack 0.2.0 test build (2026-11-29, `main` 172be5fd): every PR open on 29 Nov is 
 
 Earlier state paragraphs (Leads, ammo slots, townsfolk, room climate, rings, kill cam, matrix, invasions, memory budget, energy wires, redstone and the rest), still true unless an issue says otherwise: [docs/handoff/pack-state.md](docs/handoff/pack-state.md) § "Current state archive".
 
+- Townsfolk family life (#674, 2026-11-29, MCA Reborn as the design reference). Legends `talk/` is a sneak-use talk parchment whose options are data. Legends `family/` covers marriage by any `#exile_legends:proposal_rings` ring, household pregnancy (PG: nothing happens to anyone's body), births through Commons `Settlement.bear`, coming of age, and a family tree that outlives death. Commons children don't work or stand guard and share a room. The unit tests pass. The in-game look waits for the single boot #632, and follow-ups are #682.
 ## Triage
 
 - Human (Ian): play the 0.2.0 test build (launcher profile "Friendsgiving 2027 · 0.2.0 test", instance `fg27-build/instances/fg27-0.2.0`); file what breaks, then the single boot #632.
@@ -108,6 +109,7 @@ the pack ships as one `.mrpack`: `pack/tools/export.sh` (builds the Exile mods a
 - [#485](https://github.com/cybersicilian/friendsgiving-mc-27/issues/485) Named geography: region-kind tuning on more seeds, fords for #131, Commons town name check.
 - [#520](https://github.com/cybersicilian/friendsgiving-mc-27/issues/520) Maps: drawing by skill, the atlas screen, cartography-table merging, a census for `discovery_xp` densities.
 - [#452](https://github.com/cybersicilian/friendsgiving-mc-27/issues/452): townsfolk and merchants, first look in a client. [#453](https://github.com/cybersicilian/friendsgiving-mc-27/issues/453): village biome accents on outfits. [#454](https://github.com/cybersicilian/friendsgiving-mc-27/issues/454): specialists' personal names.
+- [#674](https://github.com/cybersicilian/friendsgiving-mc-27/issues/674): townsfolk family life, built (its in-client look is at #632). [#682](https://github.com/cybersicilian/friendsgiving-mc-27/issues/682): follow-ups: player-to-player marriage, children who follow, ledger rows for Legends items. The jewel ring that replaces the stand-in Betrothal Ring is #684.
 - [#131](https://github.com/cybersicilian/friendsgiving-mc-27/issues/131): settlements rework (steadings, hamlets, hubs; siting, paths to hubs). [#469](https://github.com/cybersicilian/friendsgiving-mc-27/issues/469): hubs grow on their own (repair derelicts, then build on plots).
 Leads (quests): issues and detail in [docs/handoff/open-issues.md](docs/handoff/open-issues.md).
 - [#533](https://github.com/cybersicilian/friendsgiving-mc-27/issues/533): Ian's verdicts on the Acts 5-11 content plot, its mechanics and the story through all acts (docs/inspiration/2026-11-29-acts-5-onward*.md, docs/inspiration/2026-11-29-story-acts-0-11.md).

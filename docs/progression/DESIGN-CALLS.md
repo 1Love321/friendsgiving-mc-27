@@ -465,3 +465,13 @@ Ian asked for each of these by name; the calls below settle how they fit the rul
 6. **Kept with one verb each:** WATUT (see what other players are doing), Crafting Tweaks (rearrange a crafting grid;
    bought cells must stay locked, #571), Explorify and Moog's Voyager Structures (places to find; spacing and overlap
    with the other structure mods is #569). The ten Macaw's mods are settled in the decor ledger (#570).
+
+## townsfolk family life (#674)
+
+Ian, 2026-11-29: MCA Reborn as the baseline. "Marriage, pregnancy, family trees - that's ok. plus all the stuff you're talking about as recommendations." MCA (GPL-3.0) is a design reference only; nothing is copied. Gifts, likes, traits, memories and couples already existed in Exile Legends `folk/`, so this adds only what was missing.
+
+1. **The proposal token.** Options: (a) a new Betrothal Ring item; (b) flowers or another liked gift. Recommend (a): the ring is the one skeuomorphic verb for "ask", and nothing else in the pack is a ring. Ian, 2026-11-29: "rings should be part of gemcutting and jewelry making". Applied: any ring in `#exile_legends:proposal_rings` proposes. The jewel ring from #684 (band and set gem on the assembly bench) is already listed in the tag as optional. Until it exists, `exile_legends:betrothal_ring` (gold ingot and amethyst shard) stands in, and it goes when #684 lands.
+2. **Pregnancy, kept PG.** Ian, 2026-11-29: "keep this PG rated (no body mechanics!)". Applied: the household is expecting for 3 days, then the child is born in the townsperson parent's home.
+3. **Player children.** Options: (a) only when the player chooses "Shall we have a child?"; (b) on their own, like townsfolk couples. Recommend (a): players keep control. Default applied: (a). Townsfolk couples conceive on their own when the town could grow, at most 3 children per household.
+4. **Growing up.** Default applied: 8 settlement days. A child doesn't work or stand guard, is drawn at half size, and shares a parent's room. Once grown, they take a free bedroom first or move out.
+5. **Player-to-player marriage and children who follow orders.** Not built. Follow-up issue.

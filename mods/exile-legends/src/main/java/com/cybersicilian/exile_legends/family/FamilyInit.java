@@ -2,6 +2,9 @@ package com.cybersicilian.exile_legends.family;
 
 import com.cybersicilian.exile_commons.town.TownEvents;
 import com.cybersicilian.exile_legends.ExileLegends;
+import net.minecraft.core.registries.Registries;
+import net.minecraft.resources.ResourceLocation;
+import net.minecraft.tags.TagKey;
 import net.minecraft.world.item.CreativeModeTabs;
 import net.minecraft.world.item.Item;
 import net.neoforged.bus.api.EventPriority;
@@ -15,7 +18,14 @@ import net.neoforged.neoforge.registries.DeferredRegister;
 public final class FamilyInit {
     static final DeferredRegister.Items ITEMS = DeferredRegister.createItems(ExileLegends.MOD_ID);
 
-    /** Given to a devoted townsperson, it asks them to marry you. Gold and an amethyst shard. */
+    /**
+     * Any ring in this tag asks a devoted townsperson to marry you. Rings belong to Gemcutting and Jewelry (#684):
+     * the jewel ring (band and set gem on the assembly bench) joins the tag, and the stand-in below goes when it lands.
+     */
+    public static final TagKey<Item> PROPOSAL_RINGS = TagKey.create(Registries.ITEM,
+            ResourceLocation.fromNamespaceAndPath(ExileLegends.MOD_ID, "proposal_rings"));
+
+    /** Stand-in until the jewel ring exists (#684): gold and an amethyst shard. */
     public static final DeferredItem<Item> RING = ITEMS.registerSimpleItem("betrothal_ring", new Item.Properties().stacksTo(1));
 
     private FamilyInit() {}

@@ -103,10 +103,10 @@ public final class FamilyHooks implements TownEvents.Listener {
 
     // --- the ring ---
 
-    /** A Betrothal Ring used on a townsperson: they say yes or tell you why not (FamilyRules#refusesProposal). */
+    /** A ring (#exile_legends:proposal_rings) used on a townsperson: they say yes or tell you why not (FamilyRules#refusesProposal). */
     public static void onInteract(PlayerInteractEvent.EntityInteract e) {
         if (e.getLevel().isClientSide() || e.getHand() != InteractionHand.MAIN_HAND) return;
-        if (!(e.getEntity() instanceof ServerPlayer player) || !player.getMainHandItem().is(FamilyInit.RING.get())) return;
+        if (!(e.getEntity() instanceof ServerPlayer player) || !player.getMainHandItem().is(FamilyInit.PROPOSAL_RINGS)) return;
         MinecraftServer server = player.getServer();
         Entity target = e.getTarget();
         Optional<Towns.Found> found = server == null ? Optional.empty() : Towns.find(server, target.getUUID());
