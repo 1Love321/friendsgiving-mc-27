@@ -155,7 +155,8 @@ No KubeJS (ROSTER.md: data packs instead). In order of preference:
   Key tech items take big grids (#700): `exile_core:shaped` patterns up to 6x6, specified per mod in
   `tools/progression/big_recipes/` and written by `tools/progression/big_recipes.py`. The ring (the larger of a recipe's
   width and height) picks the station: ring 4 the workbench, ring 5 the engineering bench, ring 6 the grand assembly
-  table. Acts 2-4 use ring 4, Acts 5-7 ring 5, Act 8+ ring 6. Each also loads as Create mechanical crafting.
+  table. Acts 2-4 use ring 4, Acts 5-7 ring 5, Act 8+ ring 6. Each also loads as Create mechanical crafting. The calls behind
+  it: [design-calls-big-grids.md](design-calls-big-grids.md).
 - **Hooks and forks**: anything data can't do becomes a `hook` row and an item in the family notes for an issue.
 
 ## Content index
