@@ -23,7 +23,7 @@ branch (combat-classes.md).
   Iron's named spells, Ars' composed spells and Neo Vitae's held sigils. Each focus opens at the act of its ritual's
   craft type (`CRAFT_ACT`: Nether rituals at 5 or 7, sky and storm at 6, End at 8). The flight focus waits for Act 9:
   its ritual takes a prometheum ingot in place of one shulker shell. Pulverize stays as a spell. Also
-  the Totem of Souls and Soul Absorber as stand-ins (below), Goety's materials, scrolls (its research unlocks), six
+  Goety's materials, scrolls (its research unlocks), six
   wood sets, the stone palettes and decor.
 - **Servants obey the Command Post:** `#goety:servants` joins `#exile_command:commandable`.
 - **Trains Summoning** on every summon (Core's XP hook, #99).
@@ -41,6 +41,7 @@ branch (combat-classes.md).
 | 20 locating rituals, the Arca Compass, the teleport ritual | the maps and the atlas (#485, #520) | 1 |
 | Haunted Broom, Flying Ointment, the flight focus | Act 9 flight (the Flügel Tiara, Exile Tinkers' wings) | finite early |
 | Dark anvils, Soul Mender, Repair Putty | Tinkers repair | 1 |
+| Totem of Souls, Soul Absorber (#645) | the body's one Resonance bar; Draw's three sources | magic-roots: Hold, Draw |
 | Villager and trader conversions (witch, warlock, ravaged, neollager, reprobate), cow-to-mooshroom, pig-to-hoglin | none: villagers are townsfolk (Exile Commons) | a ritual never turns a townsperson into a servant |
 | The storm ritual | the weather mod | weather has one owner |
 | The Black Book and Goety's Patchouli books | the Ledger | 4 |
@@ -55,7 +56,12 @@ The Potion of Transformation stays as a late reward (Act 8: its ritual takes an 
 an enchanted golden apple). Ian, 2026-11-29: "it's a worthy reward - so their housing multiplier becomes all that
 matters anymore, and food doesn't matter. (it should also remove other human needs too)". The Exile Core hook (#669)
 turns off a lich's hunger, stomach, thirst, continence, sleep and temperature needs, and its skill multiplier comes
-from the home score alone. Until the hook lands, Goety's own lich rules apply.
+from the home score alone. The hook is in: Exile Core's `body.Needs` takes Goety's `LichdomHelper.isLich`
+(`compat/goety/GoetyLich`), and while it holds, calories stop draining (no starving or slowdown), continence stops
+filling, the whiteout's chill never bites, and the meals half of the skill-XP multiplier sits at x1, so the home
+alone sets it and XP keeps coming at zero calories. Exile Core has no thirst or sleep need; Goety itself holds a
+lich's food level and resets its time since rest. Sickness (food poisoning, lung and Resonance sickness) still
+applies: those are hazards, not needs. The Ledger's reckoning reads "Lich: no bodily needs".
 
 ## Materials, units and recipes
 
@@ -126,14 +132,18 @@ check (#569).
 
 ## Hooks and open work
 
-- **#645:** soul energy becomes Resonance (a Resonance Bridge adapter). Until it lands, the Totem of Souls and the Soul
-  Absorber are the stand-in (`hook`). Afterwards the Absorber is cut, because Draw has three sources.
+- **#645 (in):** soul energy is Resonance. Exile Core's `SoulEnergyMixin` answers Goety's `SEHelper` from the body's
+  one bar at `ResonanceUnit.GOETY_SOUL` (1 soul = 1 R), kills no longer give souls (Draw has three sources), and
+  `DarkAltarSoulsMixin` takes a ritual's soul cost from the casting player's pool. So the Totem of Souls and the Soul
+  Absorber are cut; the Cursed Cage stays as a material, no longer needed under the altar.
 - **#646 (done):** Goety's crafting rituals are apparatus recipes (above). The dark altar keeps the summon, bind and
   convert rituals, the storm foci and the lich potion. Until this pass every summon and convert ritual was off by
   mistake: their placeholder result (`jei_dummy/none`) is a hidden item, and the generator dropped any recipe whose
   result was hidden. They are back on.
-- **#669:** the lich form in Exile Core (above).
-- **#647:** in-game checks at the #632 boot: what each kept focus summons, Goety's configs (raid waves, the lich and
+- **#669 (in):** the lich form in Exile Core (above).
+- **Config (#647):** `pack/config/goety/` turns off the totem's save, the soul bar, starter items, villager
+  conversions, illager assaults and Goety's raid additions.
+- **#647 (now #632):** in-game checks at the #632 boot: what each kept focus summons, Goety's configs (raid waves, the lich and
   villager conversion off by config too), the Command Post, the 98 MB jar against the memory budget (#443), and its
   "Resonance Crystal" block renamed in #385.
 - **The gear family:** Goety's metals (cursed metal, dark alloy, pale steel) are Tinkers material candidates. Their roles

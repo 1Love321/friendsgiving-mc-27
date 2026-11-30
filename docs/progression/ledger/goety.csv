@@ -24,8 +24,6 @@ goety,goety:jade_ore,Jade Ore,block,5,"Hardlands and Outlands mountains, y 64 an
 goety,goety:jade,Jade,item,5,Mined in the Hardlands mountains,,,,recipe,datapack,,"Material role: the soul gem. It takes emerald's place in Goety's recipes (rule 8, material-roles)"
 goety,goety:dark_altar*,Dark Altar,block,5,Necromancy opens with the blood school at Act 5: a dark altar ritual (Summoning),goety:dark_altar,summoning,30,keep,none,,"Goety's ritual station for what the apparatus can't do: summon, bind and convert rituals (a living mob) and 6 crafting rituals (bolting_focus, discharge_focus, lightning_focus, monsoon_focus, thunderstorm_focus, undeath_potion: a thunderstorm or a sacrifice). Its other crafting rituals are enchanting apparatus recipes (#646)"
 goety,goety:pedestal*,Ritual pedestals,block,5,Necromancy opens with the blood school at Act 5: a dark altar ritual (Summoning),goety:dark_altar,summoning,30,keep,none,,
-goety,goety:totem_of_souls,Totem of Souls,item,5,Necromancy opens with the blood school at Act 5: a dark altar ritual (Summoning),goety:dark_altar,summoning,30,hook,none,#645,Soul energy becomes Resonance through the bridge; until then the totem is its stand-in
-goety,goety:soul_absorber,Soul Absorber,block,5,Necromancy opens with the blood school at Act 5: a dark altar ritual (Summoning),,,,hook,none,#645,Fills soul energy from ectoplasm: after the bridge it is cut (Draw has three sources)
 goety,goety:dark_wand,Dark Wand,item,5,Necromancy opens with the blood school at Act 5: a dark altar ritual (Summoning),goety:dark_altar,summoning,30,keep,none,,"The necromancer's one caster: holds a focus (Iron's foci fight, Ars' wands compose, this binds)"
 goety,goety:focus_bag,Focus Bag,item,5,Necromancy opens with the blood school at Act 5: a dark altar ritual (Summoning),,,,keep,none,,Carries foci
 goety,goety:arrow_rain_focus,Arrow Rain Focus,item,5,An apparatus recipe (magic),ars_nouveau:enchanting_apparatus,channeling,30,keep,none,,"Goety spell: the fourth cast mode, a focus in the Dark Wand. Trains Channeling (hook #99)"
@@ -155,7 +153,7 @@ goety,goety:whirlwind_focus,Whirlwind Focus,item,6,An apparatus recipe (sky),ars
 goety,goety:whispering_focus,Whispering Focus,item,5,Necromancy (Act 5): an apparatus recipe (overgrown),ars_nouveau:enchanting_apparatus,summoning,30,keep,none,,Necromancy: whisperer servants. Trains Summoning (hook #99)
 goety,goety:wind_blast_focus,Wind Blast Focus,item,5,A dark altar ritual (crafted),goety:dark_altar,channeling,30,keep,none,,"Goety spell: the fourth cast mode, a focus in the Dark Wand. Trains Channeling (hook #99)"
 goety,goety:wither_skull_focus,Wither Skull Focus,item,7,An apparatus recipe (expert_nether),ars_nouveau:enchanting_apparatus,channeling,46,keep,none,,"Goety spell: the fourth cast mode, a focus in the Dark Wand. Trains Channeling (hook #99)"
-goety,goety:undeath_potion,Potion of Transformation (the lich form),item,8,"A necroturgy ritual: End Crystal, Totem of Undying, enchanted golden apple, echo shard",goety:dark_altar,summoning,55,hook,none,#669,"A lich has no bodily needs and its multiplier comes from the home alone (Ian, 2026-11-29)"
+goety,goety:undeath_potion,Potion of Transformation (the lich form),item,8,"A necroturgy ritual: End Crystal, Totem of Undying, enchanted golden apple, echo shard",goety:dark_altar,summoning,55,keep,none,,"A lich has no bodily needs and its multiplier comes from the home alone (Ian, 2026-11-29; Exile Core body.Needs, #669). Its sacrifice is a raider, never a villager (call 4)"
 goety,goety:abyss_crown,Abyss Crown,item,-,removed,,,,cut,datapack,Tinkers + Apotheosis (gear family),All gear is Tinkers (rule 6); its metal goes to the gear family's material list
 goety,goety:abyss_robe,Abyss Robe,item,-,removed,,,,cut,datapack,Tinkers + Apotheosis (gear family),All gear is Tinkers (rule 6); its metal goes to the gear family's material list
 goety,goety:abyss_staff,Abyss Staff,item,-,removed,,,,cut,datapack,the Dark Wand (Goety's one caster) and Tinkers foci,Staffs only discount soul costs and boost schools (rule 2)
@@ -352,6 +350,7 @@ goety,goety:ring_of_want,Ring of Want,item,-,removed,,,,cut,datapack,"Curios acc
 goety,goety:ring_of_wrecking,Ring of Wrecking,item,-,removed,,,,cut,datapack,"Curios accessories (Artifacts and Exile Core's pool, docs/accessories.md)",Accessories are ours
 goety,goety:scythe,Scythe Slash,item,-,removed,,,,cut,datapack,Tinkers + Apotheosis (gear family),All gear is Tinkers (rule 6); its metal goes to the gear family's material list
 goety,goety:sea_amulet,Sea Amulet,item,-,removed,,,,cut,datapack,"Curios accessories (Artifacts and Exile Core's pool, docs/accessories.md)",Accessories are ours
+goety,goety:soul_absorber,Soul Absorber,block,-,removed,,,,cut,datapack,"Draw's three sources: refining, the garden, blood (#645)",Filled soul energy from ectoplasm: a fourth Draw source
 goety,goety:soul_jar_cairn,,item,5,not offered,,,,hide,none,,"Model or state variant, never an item in hand"
 goety,goety:soul_jar_drowned,,item,5,not offered,,,,hide,none,,"Model or state variant, never an item in hand"
 goety,goety:soul_jar_mossy,,item,5,not offered,,,,hide,none,,"Model or state variant, never an item in hand"
@@ -373,6 +372,7 @@ goety,goety:taglock_jar_tagged,,item,5,not offered,,,,hide,none,,"Model or state
 goety,goety:targeting_monocle,Targeting Monocle,item,-,removed,,,,cut,datapack,"Curios accessories (Artifacts and Exile Core's pool, docs/accessories.md)",Accessories are ours
 goety,goety:template_hammer,,item,-,removed,,,,cut,datapack,Tinkers + Apotheosis (gear family),All gear is Tinkers (rule 6); its metal goes to the gear family's material list
 goety,goety:thrash_glove,Thrash Gloves,item,-,removed,,,,cut,datapack,Tinkers + Apotheosis (gear family),All gear is Tinkers (rule 6); its metal goes to the gear family's material list
+goety,goety:totem_of_souls,Totem of Souls,item,-,removed,,,,cut,datapack,"the body's Resonance bar (Exile Core's SoulEnergyMixin, #645)",Held soul energy: a second bar
 goety,goety:transfer_scroll_signed,,item,5,not offered,,,,hide,none,,"Model or state variant, never an item in hand"
 goety,goety:transfer_scroll_unsigned,,item,5,not offered,,,,hide,none,,"Model or state variant, never an item in hand"
 goety,goety:treasure_pouch,Treasure Pouch,item,-,removed,,,,cut,datapack,loot tables and Lootr,Random loot from nothing
@@ -443,5 +443,5 @@ goety,recipe:goety:*,goety:cauldron recipes,recipe,-,removed,,,,cut,datapack,Exi
 goety,recipe:goety:*,goety:cauldron_sus recipes,recipe,-,removed,,,,cut,datapack,Exile Core alchemy and the brewing family,Recipe type cut
 goety,recipe:goety:convert_villager*,Villager and trader conversions,recipe,-,removed,,,,cut,datapack,none: villagers are townsfolk (Exile Commons),A ritual must never turn a townsperson into a servant
 goety,recipe:goety:summon_apostle*,The sabbath (summon the Apostle),recipe,7,"the sabbath ritual at a dark altar in the Nether, lit with a Nether Star (after the Wither); level band 55-65",goety:dark_altar,,,recipe,datapack,,Lit with a Nether Star instead of a netherite ingot
-goety,recipe:goety:apparatus/*,Goety's crafting rituals on the enchanting apparatus,recipe,5,Each opens at its ritual's act (CRAFT_ACT),ars_nouveau:enchanting_apparatus,,,recipe,datapack,#646,"126 goety:craft results made on the apparatus: activation item as reagent, ingredients on the pedestals, souls as Source; the original rituals are off (families/goety.md)"
+goety,recipe:goety:apparatus/*,Goety's crafting rituals on the enchanting apparatus,recipe,5,Each opens at its ritual's act (CRAFT_ACT),ars_nouveau:enchanting_apparatus,,,recipe,datapack,#646,"125 goety:craft results made on the apparatus: activation item as reagent, ingredients on the pedestals, souls as Source; the original rituals are off (families/goety.md)"
 goety,recipe:goety:summon_storm,Storm ritual,recipe,-,removed,,,,cut,datapack,"the weather mod (Weather, Storms & Tornadoes)",Weather has one owner

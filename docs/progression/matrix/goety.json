@@ -35,15 +35,15 @@
           ]
         },
         "altar": {
-          "name": "The dark altar, pedestals and soul energy",
+          "name": "The dark altar and pedestals",
           "pillar": "magic",
           "act": 5,
-          "role": "The ritual station for what the apparatus can't do: summoning, binding and converting a living mob, the storm foci (the thunderstorm is their ingredient) and the lich potion (a sacrifice). Its other crafting rituals are Ars' apparatus recipes (#646), and its soul energy becomes Resonance through the bridge (#645).",
+          "role": "The ritual station for what the apparatus can't do: summoning, binding and converting a living mob, the storm foci (the thunderstorm is their ingredient) and the lich potion (a sacrifice). Its other crafting rituals are Ars' apparatus recipes (#646), and a ritual's soul cost is the casting player's Resonance (#645).",
           "takes": [
             {
               "from": "exile_core:skills",
               "via": "hook",
-              "what": "the Resonance Bridge adapter for soul energy (#645)"
+              "what": "a ritual's soul cost comes from the body's Resonance bar (DarkAltarSoulsMixin, #645)"
             }
           ]
         },

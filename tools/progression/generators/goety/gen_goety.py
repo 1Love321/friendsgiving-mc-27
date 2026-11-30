@@ -78,6 +78,10 @@ OTHER_CUTS = {
     "void_spawner": ("Act 7 infinite sources (Mystical Agriculture, the Drygmy)", "A spawner block: hidden, structure only"),
     "black_book": ("the Ledger (Exile Core)", "Guide books are hidden (rule 4)"),
     "stash_urn": ("none: structure decor", "Its recipe packs nine emeralds into an urn (rule 8); kept in structures"),
+    # Soul energy is Resonance on the body's one bar (#645): the totem that held it and the absorber that filled it
+    # have no job left. The Cursed Cage stays as a material (six recipes take it); the altar no longer needs one.
+    "totem_of_souls": ("the body's Resonance bar (Exile Core's SoulEnergyMixin, #645)", "Held soul energy: a second bar"),
+    "soul_absorber": ("Draw's three sources: refining, the garden, blood (#645)", "Filled soul energy from ectoplasm: a fourth Draw source"),
     "aging_cream": ("none: the guardian conversion it fed is kept with a prismarine crystal", "Consumable for one conversion"),
 }
 HIDE_ONLY = {"void_spawner", "black_book", "stash_urn"}
@@ -99,7 +103,8 @@ FORGE_TO_C = {"cobblestone": "cobblestones", "cobblestone/mossy": "cobblestones/
 FORGE_TO_ITEM = {"gems/emerald": "goety:jade", "tools/tridents": "minecraft:nautilus_shell"}
 # Kept recipes that named a cut item: what they take instead. Cut regalia (staffs, capes, crowns, hats) become the
 # Goety material they were made of; vanilla gear becomes its own material.
-SUBSTITUTE = {"goety:black_iron_helmet": "#c:ingots/iron", "goety:black_iron_chestplate": "#c:ingots/iron",
+SUBSTITUTE = {"goety:soul_absorber": "minecraft:echo_shard",  # #645: the sculk converter's soul part
+              "goety:black_iron_helmet": "#c:ingots/iron", "goety:black_iron_chestplate": "#c:ingots/iron",
               "goety:black_iron_boots": "#c:ingots/iron", "goety:black_iron_leggings": "#c:ingots/iron",
               "minecraft:shield": "#c:ingots/iron", "minecraft:leather_helmet": "#c:leathers",
               "minecraft:redstone_lamp": "minecraft:glowstone", "goety:alarming_charm": "minecraft:echo_shard",
@@ -292,10 +297,6 @@ def ledger_rows(d, cuts, crafted):
                           f"mob) and {len(stay)} crafting rituals ({', '.join(stay)}: a thunderstorm or a sacrifice). Its "
                           "other crafting rituals are enchanting apparatus recipes (#646)"))
     rows.append(row(f"{NS}:pedestal*", "Ritual pedestals", "block", 5, NECRO, ALTAR, "summoning", 30))
-    rows.append(row(f"{NS}:totem_of_souls", "Totem of Souls", "item", 5, NECRO, ALTAR, "summoning", 30, change="hook",
-                    rep="#645", notes="Soul energy becomes Resonance through the bridge; until then the totem is its stand-in"))
-    rows.append(row(f"{NS}:soul_absorber", "Soul Absorber", "block", 5, NECRO, change="hook", rep="#645",
-                    notes="Fills soul energy from ectoplasm: after the bridge it is cut (Draw has three sources)"))
     rows.append(row(f"{NS}:dark_wand", "Dark Wand", "item", 5, NECRO, ALTAR, "summoning", 30,
                     notes="The necromancer's one caster: holds a focus (Iron's foci fight, Ars' wands compose, this binds)"))
     rows.append(row(f"{NS}:focus_bag", "Focus Bag", "item", 5, NECRO, notes="Carries foci"))
@@ -318,8 +319,9 @@ def ledger_rows(d, cuts, crafted):
                             notes="Goety spell: the fourth cast mode, a focus in the Dark Wand. Trains Channeling (hook #99)"))
     rows.append(row(f"{NS}:undeath_potion", "Potion of Transformation (the lich form)", "item", 8,
                     "A necroturgy ritual: End Crystal, Totem of Undying, enchanted golden apple, echo shard", ALTAR,
-                    "summoning", 55, change="hook", rep="#669",
-                    notes="A lich has no bodily needs and its multiplier comes from the home alone (Ian, 2026-11-29)"))
+                    "summoning", 55,
+                    notes="A lich has no bodily needs and its multiplier comes from the home alone (Ian, 2026-11-29; "
+                          "Exile Core body.Needs, #669). Its sacrifice is a raider, never a villager (call 4)"))
     for p, (change, rep, why) in sorted(cuts.items()):
         i = f"{NS}:{p}"
         kind = "block" if i in d["blocks"] else "item"
@@ -488,6 +490,9 @@ def retag(r, cut_ids):
         e = new.get(key)
         if isinstance(e, dict) and isinstance(e.get("tag"), str) and e["tag"].startswith("forge:"):
             e["tag"] = "c:" + e["tag"][6:]
+            changed = True
+        if isinstance(e, dict) and e.get("tag") in VILLAGER_TAGS and key == "entity_to_sacrifice":
+            new[key] = {"display_name": "entity.minecraft.witch", "tag": "minecraft:raiders"}  # call 4: never a villager
             changed = True
     if "conditions" in new:  # 1.20's key, ignored by 1.21: carried over as neoforge:conditions
         new["neoforge:conditions"] = json.loads(json.dumps(new.pop("conditions")).replace('"forge:', '"neoforge:'))
