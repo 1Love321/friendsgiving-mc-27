@@ -67,6 +67,7 @@ Status key:
 | Mercury | 2 | Alchemy reagent | alchemy | open (C9) |
 | Bronze | 3 | Never corrodes: rain, acid and toxins don't wear it | gear | ok (and C2) |
 | Verdigris alloy | 3 | Grows back durability in sunlight | gear | C3 |
+| Verdigris (copper carbonate) | 3 | Verdigris alloy's ingredient; only from crushing patina copper, the Verdigris Wilds' boulders (#427) | gear | ok |
 | Amethyst bronze | 3 | "Crystal-edged heads"; the emerald reinforcement cast | gear | open (C9) |
 | Resonium | 3 | The source of Resonance | magic | ok |
 | Acids and lye | 3 | Reagents: leaching, tanning, soap | alchemy | ok |

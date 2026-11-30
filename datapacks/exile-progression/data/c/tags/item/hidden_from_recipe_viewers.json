@@ -5086,10 +5086,6 @@
       "required": false
     },
     {
-      "id": "chemlib:copper_carbonate_dust",
-      "required": false
-    },
-    {
       "id": "chemlib:copper_chloride",
       "required": false
     },
