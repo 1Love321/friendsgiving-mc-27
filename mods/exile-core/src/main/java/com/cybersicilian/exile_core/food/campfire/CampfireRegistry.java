@@ -61,6 +61,7 @@ public final class CampfireRegistry {
         ITEMS.register(modBus);
         // Fuel is energy (FireRules): the fuel table serves the campfire and the pit kiln alike.
         NeoForge.EVENT_BUS.addListener((AddReloadListenerEvent e) -> e.addListener(FuelTable.LISTENER));
+        NeoForge.EVENT_BUS.addListener(FuelTable::furnaceBurnTime);
         NeoForge.EVENT_BUS.register(new CampfireFuelEvents());
         modBus.addListener((BuildCreativeModeTabContentsEvent e) -> {
             if (e.getTabKey() == CreativeModeTabs.FUNCTIONAL_BLOCKS) e.accept(SALT_PAN_ITEM.get());

@@ -769,6 +769,7 @@
   "exile_core.ledger.remind": "Something to choose in the Ledger [%s]",
   "exile_core.ledger.no_xp": "No calories, no XP",
   "exile_core.ledger.ribbon": "The Ledger [%s]",
+  "tooltip.exile_core.fuel": "Fuel: %s (%s s at %s)",
   "exile_core.nearby.title": "Nearby (%s blocks)",
   "exile_core.nearby.search": "Search nearby storage",
   "exile_core.nearby.search_hint": "search...",

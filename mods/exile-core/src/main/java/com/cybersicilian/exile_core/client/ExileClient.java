@@ -39,6 +39,7 @@ public final class ExileClient {
         if (net.neoforged.fml.ModList.get().isLoaded("irons_spellbooks")) {
             com.cybersicilian.exile_core.compat.client.IronsSpellbooksCompat.init();
         }
+        com.cybersicilian.exile_core.fire.client.FuelTooltip.init();
         if (net.neoforged.fml.ModList.get().isLoaded("curios")) {
             com.cybersicilian.exile_core.compat.client.CuriosCompat.init();
             modBus.addListener((FMLClientSetupEvent e) -> e.enqueueWork(
