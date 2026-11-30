@@ -807,3 +807,39 @@ the wire-in pass by `tools/progression/generators/food/fit_ube_miners_incubation
    item only remade moss carpet and mossy blocks: cut.
 5. **Incubation keeps its hay and twig nests** (verb: birds lay into them; every bird, #599), egg crates and scrambled
    eggs. Its fried egg is Farmer's Delight's. Farm & Charm's chicken nest is a second nest: settle it in #579.
+
+## warfare
+
+Superb Warfare, added 2026-11-29 for base defence (`docs/warfare.md`). Ruled by Ian the same day: every vehicle stays,
+late (Acts 9-10); all four defence groups go in; every perk becomes a gun modifier at the vise (#609). The calls below
+are the design-rule pass that followed (defaults applied in `ledger/warfare.csv` and `warfare_gen.py`).
+
+1. **Laser tower cut for Guardian Beam.** Both are self-aiming beams that need no ammunition (rule 1). Options: (a) cut
+   the laser tower; (b) cut Guardian Beam Defense's turrets. Applied: (a); Guardian Beam is Create-powered and already
+   on the ladder at Acts 3 and 5.
+2. **The CIWS is Act 7 and shoots down incoming fire.** Its verb is `superbwarfare:destroyable_projectile`: it
+   intercepts missiles and bombs, and the pack adds ghast and blaze fireballs and wither skulls to the tag, so it answers
+   the Cinder Host's fire and, once they exist, the Starfall bombards' shells (add their entity to the tag, #557).
+   Fliers are the storm lens's at Act 5, so the CIWS waits for Act 7 (Oritech motor, the FE grid). Option: Act 5 as
+   Storm Night's anti-air. Applied: Act 7.
+3. **EDD cut for the claymore; FuMO25 radar cut for fire control.** Each repeats a kept piece (a tripwire charge; a
+   fire-control system). Applied: cut.
+4. **Sandbags and dragon teeth at Act 3, not 1.** Sandbags take blast resistance 20 (stone bricks 6) and dragon teeth
+   500, for sand and paper or smooth stone. At Act 1 they would make the Undermining (Act 3) trivial before it comes.
+   Applied: Act 3, the Undermining's act; barbed wire stays Act 1.
+5. **Metals by role, not as act gates (rule 11).** The first pass added cobalt, titanium and prometheum to the
+   assembling table's recipes as act gates. Now: motors are the pack's (Crafts and Additions' electric motor for the
+   small one, Oritech's nickel motor for the large); battery packs are lead-acid (lead for iron); the Annihilator's
+   and heavy armament's netherite is cemented carbide (tungsten: carbide armor); plastic before Act 7 is copper for
+   the detonator (a switch) and brass for the monitor and drone (instruments). The acts are held by Engineering's
+   level by act at the assembling table. #611 (an Act 10 metal) is moot.
+6. **One battery pack.** The medium and large packs are the small pack ×9 and ×36 with bigger numbers (rule 2).
+   Applied: cut, and recipes take 9 or 36 small packs.
+7. **Explosions break no blocks.** `explosion_destroy` and projectile block damage off, and vehicles crush only soft
+   blocks, so the pack's own mortars, mines and tanks never breach a wall. Option: keep block damage for C4 (demolition).
+   Applied: off; C4's verb is a remote blast that spares the wall.
+8. **The vehicle assembling table keeps its menu (rule 4).** It takes six to eight stacks of parts per build; no in-world
+   bench in the pack does that. Option: build emplacements on Create's mechanical crafters. Applied: the menu stays.
+9. **Vehicles beside Create Aeronautics.** Both make vehicles (rule 1). Ian kept every Superb Warfare vehicle; the split
+   recorded is that Aeronautics builds transport from blocks, and Superb Warfare's are the armed, armored war machines
+   of Acts 9-10.

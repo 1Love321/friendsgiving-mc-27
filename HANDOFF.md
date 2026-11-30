@@ -129,6 +129,8 @@ Recipe removals are Exile Core recipe rules ([docs/recipe-rules.md](docs/recipe-
 - Agents: [#560](https://github.com/cybersicilian/friendsgiving-mc-27/issues/560) medium: boss primitives, starting with a multipart-hitbox spike on the Tolling Ring after `claude/frontier-art-14` merges; done when a GameTest matches hitboxes to bones and the built four run on the shared core unchanged.
 - Human (Ian): [#503](https://github.com/cybersicilian/friendsgiving-mc-27/issues/503) small: pick which of the twelve drafted microbiomes to build (docs/biomes.md); then it is an agents' medium.
 - Agents: [#520](https://github.com/cybersicilian/friendsgiving-mc-27/issues/520) medium (dev client): drawing maps by skill (per-pixel detail, Core `SurveyRules` over IMC), the atlas screen, merging maps at a cartography table; done when the issue's Done-when holds.
+- Agents: [#610](https://github.com/cybersicilian/friendsgiving-mc-27/issues/610) small (at the #632 boot): Superb Warfare (docs/warfare.md) in a world: config holds, ores and chest loot gone, the CIWS shoots fireballs down and spares IFF carriers and townsfolk; done when the issue's points are shown and the numbers set in data.
+- Agents: [#609](https://github.com/cybersicilian/friendsgiving-mc-27/issues/609) large: Superb Warfare's perks as gun modifiers at the vise (Exile Tinkers; the mapping is in docs/warfare.md); done when each new modifier seats on both gun mods with a GameTest.
 
 - Agents: [#666](https://github.com/cybersicilian/friendsgiving-mc-27/issues/666) small (needs the content index): regenerate and check Abridged, Barbeque's, Crabber's and Dusty (build.py, gen_looks, matrix, merges, holes); done when they run clean and the outputs are committed.
 
@@ -172,6 +174,7 @@ the pack ships as one `.mrpack`: `pack/tools/export.sh` (builds the Exile mods a
 ## Open work
 
 - [#673](https://github.com/cybersicilian/friendsgiving-mc-27/issues/673) The world's pace: run the `field_water` GameTests, then check the slower crops, trees, seasons, calories and spoilage in play ([docs/pacing.md](docs/pacing.md); deferred to #632).
+- Superb Warfare for base defence (docs/warfare.md): [#609](https://github.com/cybersicilian/friendsgiving-mc-27/issues/609) perks as vise modifiers; [#610](https://github.com/cybersicilian/friendsgiving-mc-27/issues/610) pack-run check and tower balance (boot test deferred to #632). Design-rule calls: DESIGN-CALLS.md § warfare.
 - [#633](https://github.com/cybersicilian/friendsgiving-mc-27/issues/633)-[#636](https://github.com/cybersicilian/friendsgiving-mc-27/issues/636) The Aether: Tinkers zanite and gravitite, Core ambrosium/amber/icestone, boss plans, in-world checks ([families/aether.md](docs/progression/families/aether.md)).
 - [#547](https://github.com/cybersicilian/friendsgiving-mc-27/issues/547), #548, #541-#543: combat classes and the 30 skills (perk review, skill code and save migration, Cataclysm leftovers, tool types, trophies).
 - [#639](https://github.com/cybersicilian/friendsgiving-mc-27/issues/639) Snuffed flames in the Aether: check the twins, swaps, igniter bans and relighting in a client, and run `ExtinguishGameTest` (deferred to #632).

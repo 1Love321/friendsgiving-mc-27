@@ -224,6 +224,12 @@ Added 2026-11-29 from Part 8 of `docs/inspiration/2026-11-29-games-and-mods.md` 
 | Create: Gunsmithing | `cgs` | 1.4.9 | GPL-2.0-or-later | Create-driven heavy guns: nailgun, gatling, blazegun, launcher (Acts 3-5); flintlock, revolver, shotgun and hammer cut; ores and worldgen off, materials merged; attachments at the vise (every gun's attachment screen off) |
 | NTGL | `ntgl` | 1.21.1-3.2.0 | LGPL-2.1-or-later | Create: Gunsmithing's gun runtime; its workbench and example guns cut |
 
+## Warfare (base defence; docs/warfare.md)
+
+| Mod | Slug | Version | License | Notes |
+|---|---|---|---|---|
+| Superb Warfare | `superb-warfare` | 0.8.9.2-hotfix | GPL-3.0-only | Barbed wire (1); sandbags, dragon teeth, claymore, C4 (3); mortar, rocket battery (4); TOW (5); CIWS (7, shoots down incoming fire); Wave-Force (9); every vehicle (9-10). Cut: hand guns, perks (become vise modifiers), naval guns, laser tower (Guardian Beam), EDD, radar, anti-tank mines, ores, motors (merged), gear. Needs Kotlin for Forge |
+
 ## Create addons: building, decor and food
 
 | Mod | Slug | Version | License | Notes |
