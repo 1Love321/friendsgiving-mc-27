@@ -170,6 +170,15 @@ Rulings R1-R12 that settled cross-family conflicts are in `WAVE2.md`.
    Applied: 1 handle (`tools/gen_one_handle.py`; `OneHandleGameTest` checks the slots). The cleaver, excavator and
    scythe keep 2. The EMI look (no tough handle or casts listed) is deferred to #632.
 
+## by hand, Act 0 (#168)
+
+1. **Obsidian is no knapping stone.** Options: (a) an obsidian shard item to knap; (b) cut obsidian from knapping.
+   Its heads used flint's material, so it brought no verb of its own (rule 11), and laying it as a stone stopped the
+   block placing. Applied: (b); flint is the one sharp stone. Chert, when Frontier supplies the item, knaps as flint too.
+2. **No grid binding.** The spec allowed binding a head to a handle on the crafting grid. Hand assembly on the bench
+   (Ian, 29 Nov: "you have to put it all together") is the one way to put a tool together (rule 1). Applied: none.
+3. **No native copper or malachite nuggets.** First copper is raw copper (ec33d2bb). Applied: none.
+
 ## late-tech
 
 1. **Which mod owns space.** (a) Cosmonautics owns crewed rockets, orbit and the Moon; CelesTech owns uncrewed missions,
