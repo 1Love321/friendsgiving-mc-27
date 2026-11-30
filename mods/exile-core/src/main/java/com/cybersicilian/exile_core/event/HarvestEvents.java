@@ -2,6 +2,7 @@ package com.cybersicilian.exile_core.event;
 
 import com.cybersicilian.exile_core.ExileCore;
 import com.cybersicilian.exile_core.data.SkillXpTable;
+import com.cybersicilian.exile_core.food.TableEffects;
 import java.util.List;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.registries.Registries;
@@ -39,7 +40,10 @@ import net.neoforged.neoforge.event.level.BlockEvent;
  *       blueberries, Farmer's Delight tomatoes, cave vines). The block does the work; a tick later Core sees its stage
  *       fall (age down, or berries gone) and pays the harvest.</li>
  * </ul>
- * {@link RightClickHarvestGameTest} fails on any crop neither mod covers and {@code exile/right_click_harvest.json}
+ * <p>Green Thumb (a dish's table effect, #97): breaking a ripe crop harvests it in place instead, so it replants as
+ * you harvest.
+ *
+ * <p>{@link RightClickHarvestGameTest} fails on any crop neither mod covers and {@code exile/right_click_harvest.json}
  * doesn't exempt.
  */
 public final class HarvestEvents {
@@ -48,6 +52,17 @@ public final class HarvestEvents {
 
     private static TagKey<Block> tag(String path) {
         return TagKey.create(Registries.BLOCK, ResourceLocation.fromNamespaceAndPath(ExileCore.MODID, path));
+    }
+
+    /** True while {@link #harvest} posts its own break event, so Green Thumb doesn't catch it again. */
+    private static boolean harvesting;
+
+    @SubscribeEvent(priority = EventPriority.HIGH)
+    public void onBreak(BlockEvent.BreakEvent event) {
+        if (harvesting || !(event.getPlayer() instanceof ServerPlayer player) || player.isCreative()) return;
+        if (!(event.getState().getBlock() instanceof CropBlock crop) || !crop.isMaxAge(event.getState())) return;
+        if (!TableEffects.has(player, TableEffects.GREEN_THUMB)) return;
+        if (harvest(player, player.serverLevel(), event.getPos(), event.getState(), crop)) event.setCanceled(true);
     }
 
     @SubscribeEvent(priority = EventPriority.LOWEST)
@@ -76,7 +91,12 @@ public final class HarvestEvents {
 
     /** Harvests the ripe crop at {@code pos} in place; false when a claim or protection cancels the break. */
     static boolean harvest(ServerPlayer player, ServerLevel level, BlockPos pos, BlockState ripe, CropBlock crop) {
-        if (NeoForge.EVENT_BUS.post(new BlockEvent.BreakEvent(level, pos, ripe, player)).isCanceled()) return false;
+        harvesting = true;
+        try {
+            if (NeoForge.EVENT_BUS.post(new BlockEvent.BreakEvent(level, pos, ripe, player)).isCanceled()) return false;
+        } finally {
+            harvesting = false;
+        }
         List<ItemStack> drops = Block.getDrops(ripe, level, pos, null, player, player.getMainHandItem());
         ItemStack seed = crop.getCloneItemStack(level, pos, ripe);
         boolean replant = false;
