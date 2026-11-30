@@ -4,6 +4,13 @@ chemlib,chemlib:hydrogen,,item,3,no recipe makes it in this pack,,,,hide,datapac
 chemlib,chemlib:hydrogen_bucket,,item,3,no recipe makes it in this pack,,,,hide,datapack,exile_core Chemist's Chart entry (#34),no source: hidden (wave 3)
 chemlib,chemlib:helium,,item,9,no recipe makes it in this pack,,,,hide,datapack,exile_core Chemist's Chart entry (#34),Chemist's Chart entry (#34) shows it by formula
 chemlib,chemlib:helium_bucket,,item,9,no recipe makes it in this pack,,,,hide,datapack,exile_core Chemist's Chart entry (#34),no source: hidden (wave 3)
+chemlib,chemlib:magnesium,,item,3,electrolysis of molten salt beside sodium and chlorine (Act 3),,,,hide,datapack,exile_core Chemist's Chart entry (#34),"Isolation act decided (#371): in rock, leaves and obsidian from Act 0, isolated at Act 3; no item of its own"
+chemlib,chemlib:neon,,item,7,air separation beside nitrogen (Act 7),,,,hide,datapack,exile_core Chemist's Chart entry (#34),"Isolation act decided (#371): neon tubes hold it from Act 1, the gas is separated at Act 7; no item of its own"
+chemlib,chemlib:argon,,item,8,CelesTech's air intake and gas centrifuge (Act 8),,,,hide,datapack,celestech:argon,Isolation act decided (#371): CelesTech's argon is the one argon (materials Wave 3b)
+chemlib,chemlib:chromium,,item,8,reduced from chromite or ruby at Act 8,,,,hide,datapack,exile_core Chemist's Chart entry (#34),Isolation act decided (#371): held by ruby; isolated at Act 8; no item of its own
+chemlib,chemlib:radon,,item,8,collected from uranium's decay at Act 8 (Alex's Caves radon lamps hold it),,,,hide,datapack,exile_core Chemist's Chart entry (#34),Isolation act decided (#371): the uranium act; no item of its own
+chemlib,chemlib:technetium,,item,9,made only in a reactor: CelesTech's technetium rod (Act 9),,,,hide,datapack,celestech:technetium_rod,"Isolation act decided (#371): synthetic, the rod is its one form"
+chemlib,chemlib:beryllium,,item,9,reduced from emerald (beryl) at Act 9 beside aluminium,,,,hide,datapack,exile_core Chemist's Chart entry (#34),Isolation act decided (#371): held by emerald; isolated at Act 9; no item of its own
 chemlib,chemlib:lithium,,item,3,no recipe makes it in this pack,,,,hide,datapack,chemlib:lithium_ingot,Chemist's Chart entry (#34) shows it by formula
 chemlib,chemlib:lithium_dust,,item,3,made from lithium (Act 3),,,,keep,none,,canonical form (Almost Unified)
 chemlib,chemlib:lithium_ingot,,item,3,made from lithium (Act 3),,,,keep,none,,canonical form (Almost Unified)

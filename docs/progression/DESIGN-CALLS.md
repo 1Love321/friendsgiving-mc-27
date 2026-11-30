@@ -285,6 +285,13 @@ the defaults applied, are in its notes:
      - (b) Keep it separate.
    - Recommend (a): both are "iron, worked", and two would need two recipes.
    - Default applied: (a), by tag substitution.
+8. **Elements only makeups hold (#371).** Rock, leaves, neon tubes, emerald, ruby and the radon lamps hold elements no
+   ledger row isolated, so the Chemist's Chart drew them as undecided. Options: (a) give each an isolation act beside
+   the elements its process already makes; (b) record each as a trace that never comes out. Recommend (a): the chart
+   reads acts, and none needs an item of its own (each stays hidden, like hydrogen). Default applied in the materials
+   ledger: magnesium Act 3 (salt electrolysis, with sodium and chlorine), neon Act 7 (air separation, with nitrogen),
+   argon Act 8 (CelesTech's gases), chromium Act 8, radon Act 8 (uranium's decay), technetium Act 9 (the reactor
+   rod), beryllium Act 9 (from emerald, beside aluminium). An element a new page brings in gets the same treatment.
 
 ## nature
 
