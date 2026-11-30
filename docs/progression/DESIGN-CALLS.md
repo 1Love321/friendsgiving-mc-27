@@ -738,3 +738,51 @@ Ian's call: build all twelve, each lean. Defaults applied:
 Defaults applied: the rubber tree is a jungle log under vanilla jungle leaves (no new leaves, no wood set: the log is
 in `#minecraft:jungle_logs`, so it saws to jungle planks); tapped with a bowl (Act 0, no tap block); no sapling, so
 rubber is wild-only and finite early, as rule 5 asks. The latex-to-rubber recipe stays the materials hook (#54).
+
+## Immersive Engineering (#329)
+
+Ian approved IE on 2026-11-29 for Acts 4 to 6: its coke oven, blast furnace, excavator and core samples, and wire
+coils. Every other IE job already has an owner in the pack, so the audit below keeps those four and the tools that
+build them, and cuts the rest by data once the jar is in (`immersiveengineering` 12.4.2-194, Modrinth, NeoForge
+1.21.1). Defaults applied in the ledger when the family lands; the calls marked **Ian** are his.
+
+| IE job | Owner today | Call |
+| --- | --- | --- |
+| Coke oven (coal to coke, creosote) | TFMG's coke oven and the kiln, Act 1 | **Ian** (call 1) |
+| Blast furnace, improved blast furnace (iron and coke to steel) | Alloyed's steel in a superheated mixer, Act 4 | **Ian** (call 2) |
+| Excavator, bucket wheel, core sample drill, mineral veins | Create: Ore Excavation (Hardmode), Oritech deep drill (Act 8) | Keep at Act 6, veins finite (rule 5); call 3 |
+| Wire coils, connectors, relays, transformers, capacitors | CA connectors and overhead wire between buildings, Act 3 (create-power call 2) | **Ian** (call 4). Energy wires stay inside buildings either way |
+| Engineer's hammer, wire cutters, voltmeter | none (forming and wire tools) | Keep: they build and read the kept multiblocks and wires (not gear, rule 6) |
+| Treated wood, creosote | none | Keep: the posts and poles wires hang on (one verb: weatherproof wood) |
+| Kinetic dynamo, thermoelectric, windmill, watermill, diesel generator | CA alternator, Create's sails and wheels, Diesel's engines | Cut (rule 1) |
+| Crusher, arc furnace, alloy kiln | Create crushing to Act 6, Oritech from Act 7, Create mixer and Tinkers alloys | Cut (rule 1; design call 10, every tier starts from raw ore) |
+| Metal press, assembler, auto workbench, bottling machine, mixer, sawmill | Create press, mechanical crafter, spout, mixer, saw | Cut (rule 1) |
+| Squeezer, fermenter, refinery | Diesel Generators' oils and ethanol, Biomass | Cut (rule 1) |
+| Silo, tank, fluid pipes and pump, conveyors, chutes, sorter, router | Create vaults, tanks, pipes, belts, funnels | Cut (rule 1) |
+| Garden cloche | none before Act 7 (a farm in a box) | Cut (rule 5) |
+| Revolver, railgun, chemical thrower, drill, buzzsaw, skyhook, tools, steel and faraday armor, turrets | Tinkers, the guns family, Big Cannons | Cut (rule 6); the gear family may take the faraday idea as a Tinkers modifier |
+| Aluminum, lead, silver, nickel, uranium, constantan, electrum, steel; bauxite and other ores | One item per element (Almost Unified); ores from `exile-ores` | Merge; IE ore placement off (#7). Constantan has no role once the thermoelectric generator is cut: cut |
+| Hemp, hemp fabric, rope | Farmer's Delight rope and canvas | Cut (rule 1) |
+| Concrete, sheet metal, scaffolding, posts | Create, Chipped, TFMG concrete | Looks of their jobs in Chipped groups (the looks rule) |
+| Engineer's manual | the Ledger | Hidden (rule 4) |
+
+1. **Coke: IE's coke oven or TFMG's.** Both turn coal into coke and creosote (rule 1: one). (a) IE's coke oven
+   replaces TFMG's at Act 1, so IE enters at Act 1 with the hammer; (b) TFMG's stays at Act 1 and IE's is cut; (c) IE's
+   at Act 4 as the larger, faster oven over the same recipe (allowed by rule 1), TFMG's stays at Act 1.
+   **Recommend (c)**: it keeps Ian's list and the Act 4 entry. Default applied: (c).
+2. **Steel: IE's blast furnace or Alloyed's mixer.** Steel is Act 4 and has one recipe today (iron and coke in a
+   superheated mixer). (a) IE's blast furnace is the one steel recipe at Act 4 and Alloyed's mixing recipe is cut; (b)
+   Alloyed's stays and IE's blast furnace is cut; (c) both, as two machines over the same inputs. **Recommend (a)**:
+   a brick multiblock you build is the skeuomorphic route (rule 4), and Alloyed's steel item stays the one steel
+   (`#c:ingots/steel`). Default applied: (a), the mixer recipe off when the IE family lands.
+3. **Three vein systems.** IE's excavator (Act 6, after this call), Create: Ore Excavation (Hardmode) and Oritech's
+   deep drill (Act 8) all mine ore that is not placed in the world (design call 6 above). **Recommend:** IE's core
+   samples and excavator are the one vein system, with finite veins (`immersiveengineering-server.toml`, mineral vein
+   depletion on), and Ore Excavation is cut; the deep drill stays as Act 8's endless nodes. Default applied: as
+   recommended, Ian to confirm.
+4. **Wire between buildings.** CA's connectors and overhead wire do it from Act 3; IE's coils do the same job (rule 1).
+   (a) IE's coils are the one overhead wire from Act 3, made from the rolling mill's copper wire, and CA's connectors
+   and overhead wire are cut (IE's first piece then opens at Act 3); (b) CA's stays and IE's coils, connectors and
+   transformers are cut; (c) CA's at Act 3 and IE's from Act 4 for higher ratings (two systems for one job).
+   **Recommend (a)**: Ian named the coils, and it leaves one overhead wire system across the acts. Default applied:
+   (a) when the IE family lands.
