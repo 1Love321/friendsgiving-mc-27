@@ -11,6 +11,7 @@ import com.cybersicilian.exile_commons.town.Profession;
 import com.cybersicilian.exile_commons.town.Relationship;
 import com.cybersicilian.exile_commons.town.ServiceGate;
 import com.cybersicilian.exile_commons.town.Settlement;
+import com.cybersicilian.exile_commons.town.TownGround;
 import com.cybersicilian.exile_commons.town.Townsperson;
 import java.util.List;
 import java.util.Map;
@@ -29,6 +30,14 @@ class TownTest {
             s.people.add(new Townsperson(UUID.randomUUID(), null));
         }
         return s;
+    }
+
+    @Test
+    void aTownsGroundIsAColumnNotASphere() {
+        int r = TownGround.RADIUS;
+        assertTrue(TownGround.inColumn(0, 0, r - 1, 0));
+        assertTrue(TownGround.inColumn(10, 10, 10 + 60, 10 + 60));
+        assertFalse(TownGround.inColumn(0, 0, r, 1));
     }
 
     @Test

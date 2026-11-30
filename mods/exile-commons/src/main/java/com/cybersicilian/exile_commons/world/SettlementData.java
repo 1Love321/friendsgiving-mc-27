@@ -5,6 +5,7 @@ import com.cybersicilian.exile_commons.ExileCommons;
 import com.cybersicilian.exile_commons.economy.Tier;
 import com.cybersicilian.exile_commons.keeping.ChunkKeeping;
 import com.cybersicilian.exile_commons.room.RoomType;
+import com.cybersicilian.exile_commons.town.TownGround;
 import com.cybersicilian.exile_commons.town.Settlement;
 import com.cybersicilian.exile_commons.town.Townsperson;
 import java.util.ArrayList;
@@ -32,7 +33,7 @@ import net.minecraft.world.level.saveddata.SavedData;
 public final class SettlementData extends SavedData {
     private static final String NAME = ExileCommons.MOD_ID + "_settlements";
     /** Blocks from the town hall that count as "in town". */
-    public static final int TOWN_RADIUS = 96;
+    public static final int TOWN_RADIUS = TownGround.RADIUS;
 
     /** A settlement and where it stands. */
     public static final class Town {
@@ -51,7 +52,7 @@ public final class SettlementData extends SavedData {
 
         public boolean contains(ServerLevel level, BlockPos pos) {
             return level.dimension().location().toString().equals(dimension)
-                    && center.distSqr(pos) <= (double) TOWN_RADIUS * TOWN_RADIUS;
+                    && TownGround.inColumn(center.getX(), center.getZ(), pos.getX(), pos.getZ());
         }
     }
 
