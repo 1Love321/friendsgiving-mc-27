@@ -10,6 +10,7 @@ import com.cybersicilian.exile_core.spellcraft.GlyphSchools;
 import com.cybersicilian.exile_core.spellcraft.SpellBody;
 import com.cybersicilian.exile_core.spellcraft.Spellcraft;
 import com.cybersicilian.exile_core.spellcraft.Stains;
+import com.cybersicilian.exile_core.spellcraft.deck.DeckRuntime;
 import com.hollingsworth.arsnouveau.api.event.ManaRegenCalcEvent;
 import com.hollingsworth.arsnouveau.api.event.MaxManaCalcEvent;
 import com.hollingsworth.arsnouveau.api.event.SpellCastEvent;
@@ -75,6 +76,7 @@ public final class ArsSpellcraft {
         NeoForge.EVENT_BUS.addListener((SpellCostCalcEvent.Pre e) -> cost(e));
         NeoForge.EVENT_BUS.addListener((SpellCostCalcEvent.Post e) -> cost(e));
         NeoForge.EVENT_BUS.addListener(ArsSpellcraft::zone);
+        ArsCards.init();
         Concentrating.ender(Kind.ZONE, (p, s) -> {
             Entity zone = p.serverLevel().getEntity(UUID.fromString(s.id()));
             if (zone != null) zone.discard();
@@ -121,7 +123,8 @@ public final class ArsSpellcraft {
     static void onDamage(SpellDamageEvent.Pre e) {
         if (e.context == null) return;
         LivingEntity caster = e.caster;
-        float damage = FallenStars.afterSickness(caster, e.damage);
+        float damage = FallenStars.afterSickness(caster, e.damage)
+                * DeckRuntime.strength(e.damageSource == null ? null : e.damageSource.getDirectEntity());
         Optional<School> school = caster == null ? Optional.empty()
                 : Spellcraft.strongest(caster, schools(e.context.getSpell()));
         if (school.isPresent()) {

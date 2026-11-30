@@ -36,6 +36,7 @@ public final class IronsSpellcraft {
         Spellcraft.body(new Body());
         NeoForge.EVENT_BUS.addListener(IronsSpellcraft::onCast);
         NeoForge.EVENT_BUS.addListener(IronsSpellcraft::onDamage);
+        IronsCards.init();
     }
 
     /** The school Iron's calls {@code type}, if it is one of the nine. */
@@ -60,11 +61,12 @@ public final class IronsSpellcraft {
         });
     }
 
-    /** A hit: mana sickness, then the target's stains react with the spell's school. */
+    /** A hit: mana sickness and a divided cast's strength, then the target's stains react with the spell's school. */
     static void onDamage(SpellDamageEvent e) {
         var source = e.getSpellDamageSource();
         LivingEntity caster = source.getEntity() instanceof LivingEntity l ? l : null;
-        float damage = FallenStars.afterSickness(caster, e.getAmount());
+        float damage = FallenStars.afterSickness(caster, e.getAmount())
+                * com.cybersicilian.exile_core.spellcraft.deck.DeckRuntime.strength(source.getDirectEntity());
         Optional<School> s = source.spell() == null ? Optional.empty() : school(source.spell().getSchoolType());
         if (s.isPresent()) damage = Stains.spellHit(e.getEntity(), s.get(), damage);
         e.setAmount(damage);

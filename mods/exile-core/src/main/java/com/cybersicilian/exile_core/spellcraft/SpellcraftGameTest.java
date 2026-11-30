@@ -1,7 +1,9 @@
 package com.cybersicilian.exile_core.spellcraft;
 
 import com.cybersicilian.exile_core.ExileCore;
+import com.cybersicilian.exile_core.compat.ars.ArsDeckChecks;
 import com.cybersicilian.exile_core.compat.ars.ArsSpellcraftChecks;
+import com.cybersicilian.exile_core.compat.irons.IronsDeckChecks;
 import com.cybersicilian.exile_core.compat.irons.IronsSpellcraftChecks;
 import com.cybersicilian.exile_core.compat.vitae.SigilConcentrationChecks;
 import net.minecraft.gametest.framework.GameTest;
@@ -61,6 +63,26 @@ public final class SpellcraftGameTest {
     @GameTest(template = "empty")
     public static void arsDualCastCostsTwice(GameTestHelper helper) {
         if (!skipped(helper, IRONS, ARS)) ArsSpellcraftChecks.arsDualCastCostsTwice(helper);
+    }
+
+    @GameTest(template = "empty")
+    public static void aCircleFiveCastIsRefusedAtChannelingOne(GameTestHelper helper) {
+        if (!skipped(helper, IRONS)) IronsDeckChecks.aCircleFiveCastIsRefusedAtChannelingOne(helper);
+    }
+
+    @GameTest(template = "empty")
+    public static void aTwinWandCastsBothCards(GameTestHelper helper) {
+        if (!skipped(helper, IRONS)) IronsDeckChecks.aTwinWandCastsBothCards(helper);
+    }
+
+    @GameTest(template = "empty")
+    public static void aTimerCardGoesOffABeatLater(GameTestHelper helper) {
+        if (!skipped(helper, IRONS)) IronsDeckChecks.aTimerCardGoesOffABeatLater(helper);
+    }
+
+    @GameTest(template = "empty")
+    public static void arsCirclesAndATwinWand(GameTestHelper helper) {
+        if (!skipped(helper, IRONS, ARS)) ArsDeckChecks.arsCirclesAndATwinWand(helper);
     }
 
     @GameTest(template = "empty")
