@@ -1,6 +1,6 @@
 # Handoff
 
-**Last updated:** 2026-11-29 16:50 MST, by local-agent-mode-eng-journal: Decor looks pass (1c2a17b6): one job, one recipe. Earlier hand-offs are under Deltas and in `ej handoff log`.
+**Last updated:** 2026-11-29 19:00 MST, by local-agent-mode-eng-journal: Issue sweep with subagent waves: about 40 issues fixed and pushed to main, about 40 more closed with evidence because the work had already landed, and partial progress recorded on the rest. Earlier hand-offs are under Deltas and in `ej handoff log`.
 
 ## Handoff policy
 
@@ -279,6 +279,7 @@ More GameTest gotchas, from #9:
 ## Deltas
 
 <!-- composite:deltas · newest first; Composite rewrites this block on every merge (ej handoff merge / merge_handoff) -->
+- **2026-11-29 19:00 MST** · local-agent-mode-eng-journal · `main` `0e87e1f`→`0f02543` (50 commits) · `h-80d04a` — Issue sweep with subagent waves: about 40 issues fixed and pushed to main, about 40 more closed with evidence because the work had already landed, and partial progress recorded on the rest. Last batch: Resonance pays enchanting, anvil and Apotheosis XP costs (#142); an accessory loot-category GameTest (#143); arrows and bullets kept out of the accessory pool (AccessoryPool.OWN_SLOTS). Core GameTests: 146 of 146 pass. HANDOFF gotchas added: Arena.whenLoaded, the checks.yml lint set, and generators must merge with hand-owned files. **Next:** The remaining open issues mostly need a game client, the deferred boot (#632) or Ian's decisions. Agent-fixable ones next: #738 (screens say XP but charge Resonance), #698 (commit the shopkeeper TownShop/ShopLots code), #664 (keeps_state on three block entities), #675 (generator/checker drift), #678 (Core unit-test sourceset), #699 (Arena.whenLoaded adoption), #663, #665. **Decided:** Curios 'ammo' and 'bullets' slots are their own slots, not part of the accessory pool: arrows and rounds are carried, not worn. gen_forging.py leaves existing textures alone so drawn art survives regeneration. I did not revert the 11 other-session main commits pushed by mistake from the shared checkout (a fast-forward, nothing lost). **Issues:** opened #663, #664, #665, #675, #678, #698, #699, #738; closed #141, #142, #143, #236, #239, #312, #322, #343, #390, #394, #410, #411, #413, #416, #427, #429, #430, #437, #438, #439, #455, #456, #457, #458, #459, #470, #483, #506, #510, #512, #513, #518, #527, #535, #536, #539, #544, #545, #546, #603, #62.
 - _Older hand-offs, a line each; `ej handoff log` has them whole:_
 - **2026-11-29 16:50 MST** · local-agent-mode-eng-journal · `h-4ae7a6` — Decor looks pass (1c2a17b6): one job, one recipe. **Next:** #615: Every Compat modded woods and Let's Do woods into looks.json, oak looks refused blind (H7), Chipped bench check in a dev client. **Issues:** opened #613, #614, #615.
 - **2026-11-29 16:44 MST** · local-agent-mode-eng-journal · `h-338e50` — Weave pass on branch claude/weave-all-mods (990921d7, not merged or pushed). **Next:** #624: run the in-game checks through tools/game-slot, then merge claude/weave-all-mods into main (Ian's go-ahead). **Issues:** opened #618, #619, #620, #621, #622, #623, #624, #625, #626, #627.
