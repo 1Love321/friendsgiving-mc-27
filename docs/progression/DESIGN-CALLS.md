@@ -779,3 +779,25 @@ Ian asked for these four; the calls below were made against the rules and are ap
    Crankbow, Harpoon, Ricoshield and Spectralibur cut to Tinkers (their verbs carried by the quick-charge, grapple and
    reflecting modifiers), the Wicked Mask kept as a disguise, not armour. Its 20 mobs carry Systema names
    (`tools/bestiary/species.csv`).
+## mods added 2026-11-29: Ube's Delight, Miner's Delight, Incubation (#598, #599)
+
+Ian asked for all three ("Ube's Delight plz", "AND Miner's Delight", Incubation "extended to all birds"). Fitted under
+the wire-in pass by `tools/progression/generators/food/fit_ube_miners_incubation.py`. Boot check deferred to #632.
+
+1. **Ube's Delight keeps its crops, crates, dishes and the baking mat.** Verb: Filipino cooking, and rolling dough flat
+   on a mat. One rolling pin, the wooden one: the iron, gold, diamond and netherite pins are stat tiers (rule 6). Its
+   kalan is a second stove, cut for Farmer's Delight's (as Kaleidoscope's was). Baking-mat recipes for vanilla bread,
+   cake, cookies, pies, pasta and dough repeat the crafting grid and are off. Let's Do Bakery's rolling pin still
+   doubles the wooden one; settle which stays in #579.
+2. **Miner's Delight keeps the cave larder.** Verb: cooking what caves give, meaning cave carrots, arthropods, bat
+   wings, spider legs and silverfish eggs. Ocean's Delight owns squid (Crabber's tentacles went the same way), so
+   Miner's whole squid and glow squid drops are off (7 loot modifiers). Its tentacles, stuffed squid and tentacle on a
+   stick merge into Ocean's. Baked tentacles, takoyaki and the squid sandwich stay and take Ocean's tentacles through
+   `c:foods/tentacles`.
+3. **Miner's copper pot is cut** for Farmer's Delight's cooking pot. It was a second pot serving the same soups in
+   copper cups, so the cups and the 15 cup soups merge into their bowls. Option: bring it back if a portable-meal verb
+   (soup carried into the mine) is wanted.
+4. **Gossypium (cotton) is off,** as Rustic Delight's was (#605). The wild cave carrot now yields carrots only. Its moss
+   item only remade moss carpet and mossy blocks: cut.
+5. **Incubation keeps its hay and twig nests** (verb: birds lay into them; every bird, #599), egg crates and scrambled
+   eggs. Its fried egg is Farmer's Delight's. Farm & Charm's chicken nest is a second nest: settle it in #579.
