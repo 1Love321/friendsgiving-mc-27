@@ -2432,5 +2432,11 @@
   "exile_core.bestiary.naturalist.rat.lore": "A wild rat, the kind that lives in the woods and keeps out of towns.",
   "exile_core.bestiary.naturalist.rat.behaviour": "Never wild here: Exile Legends' rat, the one that raids food stores, is the pack's rat. Only its spawn egg makes one.",
   "exile_core.bestiary.naturalist.turkey.lore": "A wild turkey, in a land whose turkeys are farmed.",
-  "exile_core.bestiary.naturalist.turkey.behaviour": "Never wild here: Hybrid Birds' turkey is the pack's turkey. Only its spawn egg makes one."
+  "exile_core.bestiary.naturalist.turkey.behaviour": "Never wild here: Hybrid Birds' turkey is the pack's turkey. Only its spawn egg makes one.",
+  "block.exile_core.pyrite_cube": "Pyrite cube",
+  "block.exile_core.quartz_point": "Quartz point",
+  "block.exile_core.malachite": "Malachite",
+  "block.exile_core.geode_nodule": "Geode nodule",
+  "block.exile_core.fossil": "Fossil",
+  "block.exile_core.beryl_crystal": "Beryl crystal"
 }

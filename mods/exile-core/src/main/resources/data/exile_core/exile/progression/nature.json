@@ -7851,6 +7851,48 @@
       "change": "hide"
     },
     {
+      "id": "exile_core:beryl_crystal",
+      "act": 0,
+      "change": "keep",
+      "skill": "mining",
+      "level": 1
+    },
+    {
+      "id": "exile_core:fossil",
+      "act": 0,
+      "change": "keep",
+      "skill": "mining",
+      "level": 1
+    },
+    {
+      "id": "exile_core:geode_nodule",
+      "act": 0,
+      "change": "keep",
+      "skill": "mining",
+      "level": 1
+    },
+    {
+      "id": "exile_core:malachite",
+      "act": 0,
+      "change": "keep",
+      "skill": "mining",
+      "level": 1
+    },
+    {
+      "id": "exile_core:pyrite_cube",
+      "act": 0,
+      "change": "keep",
+      "skill": "mining",
+      "level": 1
+    },
+    {
+      "id": "exile_core:quartz_point",
+      "act": 0,
+      "change": "keep",
+      "skill": "mining",
+      "level": 1
+    },
+    {
       "id": "exile_wilderness:cassiterite_ore",
       "act": 1,
       "change": "keep"
