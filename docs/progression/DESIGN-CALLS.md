@@ -25,6 +25,12 @@ Rulings R1-R12 that settled cross-family conflicts are in `WAVE2.md`.
    Recommend (a): neither brings a verb. Default applied: merged (needs the materials family's tags).
 5. **Terralith structures off.** #40 already says so; recorded here because it also drops Terralith's spires and glacial
    huts, which fit the look. Default applied: off; world generation may want a few back as our own ruins.
+6. **Boss plans' open questions** (#566, `docs/bosses/`). Defaults applied, Ian to confirm: first-kill core and
+   drops are one per player present; the Ooze Regent (1b), the Thrummother (2) and the Gleam Consort (9) are optional
+   side rungs with a core and a gate; rung 5 and up have three phases (#181); the built slag wave is cut. Each plan's
+   own questions take its recommended option, listed at the top of its Open questions; where it had none: the Foundry
+   Keeper's Great Casting copies the current target, the Gale Orrery adds no material, the Drill Abbot's Recurrence
+   stamps a one-floor Delving House, the Key of Motion is one per player, and the Crucible Wyrm's body crumbles.
 
 ## by hand, Act 0 (#168)
 
