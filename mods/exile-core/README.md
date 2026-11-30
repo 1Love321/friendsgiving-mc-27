@@ -298,4 +298,5 @@ recipe. The pattern for a new system:
 
 Pages so far: stations and the crafting stump (`StationPages`, including `Inlay`, buying the outer ring),
 pottery, the camp (fire lighting, salt pan, stockpiles), kitchen, guides, and alchemy (`AlchemyPages`: brews,
-finishes and `Salt`, a salt's turn of the map).
+finishes, `Salt`, a salt's turn of the map, and `Grind`, the mortar's grinding). Exile Tinkers adds knapping and a
+`Wear` page per hammerstone (its `hammer_uses`).
