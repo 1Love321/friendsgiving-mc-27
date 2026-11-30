@@ -749,6 +749,10 @@ Ian asked for these four; the calls below were made against the rules and are ap
    made). Kept as its own verbs: corrugated metal that rusts, copper lamps that weather, seaglass beachcombing (the only
    glass found, not smelted), marine fossils, quoins, the cash register (a shop till) and the Nautilus Golem (a
    player-built sea guard, Act 1). Seastone has no recipe or worldgen upstream: hidden as creative-only.
+8. **The Nautilus Golem joins the golem automata** (Ian: "Bring it into the functional golems pane"). Its verb is guard
+   at sea: it follows boats as its mod has it, and a charged Resonance cell makes it a guard toward town Safety (the
+   `automata/guard` tag), so a harbour can be guarded from the water. Its cell isn't drawn on its GeckoLib model yet (#676).
+9. **Convenient Decor is left out** (Ian): Fabric only, All Rights Reserved, no port (#601).
 
 ## aether (#633-#636)
 
