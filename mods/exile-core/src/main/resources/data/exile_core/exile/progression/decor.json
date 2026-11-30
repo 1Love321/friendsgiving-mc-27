@@ -71621,7 +71621,7 @@
       "change": "gate",
       "skill": "engineering",
       "level": 10,
-      "station": "exile:engineering_bench"
+      "station": "exile:workbench"
     },
     {
       "id": "dndesires:gold_whisk",
@@ -71706,7 +71706,7 @@
       "change": "gate",
       "skill": "engineering",
       "level": 15,
-      "station": "exile:engineering_bench"
+      "station": "exile:workbench"
     },
     {
       "id": "dndesires:industrial_casing",
@@ -71722,7 +71722,7 @@
       "change": "gate",
       "skill": "engineering",
       "level": 15,
-      "station": "exile:engineering_bench"
+      "station": "exile:workbench"
     },
     {
       "id": "dndesires:inverse_gearshift",

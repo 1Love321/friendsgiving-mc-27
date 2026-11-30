@@ -6611,7 +6611,7 @@
       "change": "gate",
       "skill": "engineering",
       "level": 55,
-      "station": "create:mechanical_crafter"
+      "station": "exile:grand_assembly_table"
     },
     {
       "id": "createoreexcavation:drilling_machine",

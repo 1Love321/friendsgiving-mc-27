@@ -7,7 +7,7 @@
       "change": "recipe",
       "skill": "engineering",
       "level": 22,
-      "station": "exile:engineering_bench"
+      "station": "exile:workbench"
     },
     {
       "id": "aeronautics:andesite_propeller",
@@ -278,7 +278,7 @@
       "change": "keep",
       "skill": "engineering",
       "level": 15,
-      "station": "exile:engineering_bench"
+      "station": "exile:workbench"
     },
     {
       "id": "aeronautics:purple_envelope",
@@ -1303,7 +1303,7 @@
       "change": "keep",
       "skill": "engineering",
       "level": 22,
-      "station": "create:mechanical_crafter"
+      "station": "exile:workbench"
     },
     {
       "id": "createbigcannons:cannon_builder_head",
@@ -1319,7 +1319,7 @@
       "change": "keep",
       "skill": "engineering",
       "level": 15,
-      "station": "exile:engineering_bench"
+      "station": "exile:workbench"
     },
     {
       "id": "createbigcannons:cannon_cast",
@@ -1337,7 +1337,7 @@
       "change": "keep",
       "skill": "engineering",
       "level": 15,
-      "station": "exile:engineering_bench"
+      "station": "exile:workbench"
     },
     {
       "id": "createbigcannons:cannon_drill_bit",
@@ -1361,7 +1361,7 @@
       "change": "keep",
       "skill": "engineering",
       "level": 15,
-      "station": "exile:engineering_bench"
+      "station": "exile:workbench"
     },
     {
       "id": "createbigcannons:cannon_mount",
@@ -1369,7 +1369,7 @@
       "change": "recipe",
       "skill": "engineering",
       "level": 15,
-      "station": "exile:engineering_bench"
+      "station": "exile:workbench"
     },
     {
       "id": "createbigcannons:cannon_mount_extension",
@@ -1385,7 +1385,7 @@
       "change": "keep",
       "skill": "engineering",
       "level": 22,
-      "station": "create:mechanical_crafter"
+      "station": "exile:workbench"
     },
     {
       "id": "createbigcannons:cast_iron_autocannon_barrel",
@@ -2116,7 +2116,7 @@
       "change": "keep",
       "skill": "engineering",
       "level": 22,
-      "station": "create:mechanical_crafter"
+      "station": "exile:workbench"
     },
     {
       "id": "createbigcannons:ram_head",
@@ -11569,7 +11569,7 @@
       "change": "keep",
       "skill": "exploration",
       "level": 30,
-      "station": "exile:engineering_bench"
+      "station": "exile:workbench"
     },
     {
       "id": "simulated:optical_sensor",
@@ -11625,7 +11625,7 @@
       "change": "recipe",
       "skill": "engineering",
       "level": 15,
-      "station": "exile:engineering_bench"
+      "station": "exile:workbench"
     },
     {
       "id": "simulated:pink_handle",

@@ -1612,7 +1612,8 @@
     {
       "id": "alexscaves:hologram_projector",
       "act": 2,
-      "change": "keep"
+      "change": "keep",
+      "station": "exile:workbench"
     },
     {
       "id": "alexscaves:hood_of_darkness",
@@ -1737,7 +1738,8 @@
     {
       "id": "alexscaves:magnetic_activator",
       "act": 2,
-      "change": "keep"
+      "change": "keep",
+      "station": "exile:workbench"
     },
     {
       "id": "alexscaves:magnetic_levitation_rail",
