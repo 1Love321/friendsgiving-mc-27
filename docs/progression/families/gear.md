@@ -102,7 +102,7 @@ Wave 2 (holes, R3, R12):
 
 ## Hooks needed (each becomes an issue)
 
-Audit 2026-11-29 (#119): hooks 5, 6, 7, 9 and 10 are open with nothing built; the others carry a status line.
+Audit 2026-11-29 (#119): hooks 4, 5, 6, 7, 9 and 10 are open with nothing built; the others carry a status line.
 
 1. **Exile Tinkers bridge: loot, mobs and enchantments as Tinkers builds**
    - What: affix loot as Tinkers builds with act-band materials; mobs (gear sets, zombies, piglins, trial-chamber mobs)
@@ -142,6 +142,7 @@ Audit 2026-11-29 (#119): hooks 5, 6, 7, 9 and 10 are open with nothing built; th
    - What: a Tinkers modifier, wither on hit, from `minecraft:wither_skeleton_skull` at Act 7. Why: ruling R3 (Withering
      is gear's, the AE2 controller keeps the Nether Star); witherite left with Cataclysm. Where: `mods/exile-tinkers`, ledger row `mechanic:tconstruct:withering`.
    - Done when: a wither skeleton skull at the worktable adds Withering to a sword.
+   - Status (audit 2026-11-29, #119): still open; no modifier data exists yet.
 5. **Act 8 mining tier**
    - What: a Tinkers harvest tier above netherite (tag `exile_tinkers:needs_platinum_tool` or similar) for platinum,
      ilmenite and spodumene, with the Act 8 materials in it. Why: no vanilla tier sits above netherite (vanilla and
