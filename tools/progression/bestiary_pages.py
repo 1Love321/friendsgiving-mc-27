@@ -184,11 +184,11 @@ def unresolved() -> list[str]:
 
 
 def ledger_acts(path: str) -> dict[str, int]:
-    """entity -> act for every mob or boss row of a family ledger (docs/progression/ledger/<family>.csv) with an act."""
+    """entity -> act for every mob, boss or miniboss row with an act in a family ledger (ledger/<family>.csv)."""
     import csv
     with open(path, encoding="utf-8") as f:
         return {r["item"][len("mob:"):]: int(r["act"]) for r in csv.DictReader(f)
-                if r["kind"] in ("mob", "boss") and r["item"].startswith("mob:") and r["act"].strip().isdigit()}
+                if r["kind"] in ("mob", "boss", "miniboss") and r["item"].startswith("mob:") and r["act"].strip().isdigit()}
 
 
 def json_table(table_path: str, ledger: str, namespaces: Iterable[str], label: str) -> Table:
