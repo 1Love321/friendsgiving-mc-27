@@ -674,6 +674,11 @@ hash = "07f30551060d5eb77a36ad9eb26131751d790d8e43378faf4143c6f53f0da245"
 metafile = true
 
 [[files]]
+file = "mods/blueprint.pw.toml"
+hash = "932b1f0df544525e277b4f75fc47dc9c01d0481d773f026082f1cae5c4afdb69"
+metafile = true
+
+[[files]]
 file = "mods/boks-butterflies.pw.toml"
 hash = "a5158b1f959e620182eea77f2367901bd585d6d4cde20cdda5fc777880645153"
 metafile = true
@@ -1454,6 +1459,11 @@ hash = "391f5b0b0fcae3ce77be6ab211435228faec79cb92c50d69471c52ba36b139d6"
 metafile = true
 
 [[files]]
+file = "mods/incubation.pw.toml"
+hash = "570ab6eb7be33c305979aa1982e9410e9060d804396decf3859aade3be2ccc3a"
+metafile = true
+
+[[files]]
 file = "mods/integrated-aether.pw.toml"
 hash = "feb09404523f9947d8e9de2e786952d88bceaf77f6c6d1369dd4620eabedc471"
 metafile = true
@@ -1659,6 +1669,11 @@ hash = "3a7ce6901bb81cff9fe73366613defe50708cb401dc03daa27e7abe918089d7b"
 metafile = true
 
 [[files]]
+file = "mods/lodestonelib.pw.toml"
+hash = "f5d0701055478e980b50849f199f266e6ab1940277a17ad2e5060df0d978be83"
+metafile = true
+
+[[files]]
 file = "mods/lootr.pw.toml"
 hash = "0d3683a8c533e1fb67bf0b1668089a322fc5f594f9610d441657378ab4f64383"
 metafile = true
@@ -1751,6 +1766,11 @@ metafile = true
 [[files]]
 file = "mods/midnightlib.pw.toml"
 hash = "5c4078f8ff8f2ec7aeba3e6b4066a9a67e0d57be42afe16871fd32f0c4429347"
+metafile = true
+
+[[files]]
+file = "mods/miners-delight.pw.toml"
+hash = "13481133d139f134bd3407983e29f86df835ff66bacb013d9d43e14f155241f4"
 metafile = true
 
 [[files]]
@@ -2091,6 +2111,11 @@ metafile = true
 [[files]]
 file = "mods/txnilib.pw.toml"
 hash = "bbf8f2ba1e4bba18c1f61b2f003063052f56dd9951ceae3e227b6cbf9affd29f"
+metafile = true
+
+[[files]]
+file = "mods/ubes-delight.pw.toml"
+hash = "f5fafc76736a97f9dade085b26832f2955cb5f9e3ad6d5399b0f60157b969306"
 metafile = true
 
 [[files]]

@@ -286,6 +286,9 @@ Added 2026-11-29 from Part 8 of `docs/inspiration/2026-11-29-games-and-mods.md` 
 | Rustic Delight | `rustic-delight` | 1.7.1 | MIT | Bell peppers in eight colours, pancakes and cheesecakes (Ian, 2026-11-29). Coffee (Create Cafe's job), cotton, calamari, emerald trades and potions are off by config (DESIGN-CALLS, food and camp). Food ledger rows still owed (#605) |
 | Healing Campfire | `healing-campfire` | 1.21.1-7.1 | ARR | Server only (Ian, 2026-11-29). Regeneration I within 6 blocks of a *lit* campfire, for players and passive mobs. Exile Core's campfires burn out and go out in rain, so the fuel is the price (`config/serilum/healingcampfire.json`). Needs Collective |
 | Crops Love Rain | `crops-love-rain` | 3.2.2 | MIT | Server only (Ian, 2026-11-29). Crops under open rain grow faster. Kept as shipped as the wet side of the rainfall bands (#21); revisit with them so it doesn't stack with irrigation (#475) |
+| Ube's Delight | `ubes-delight` | neoforge-1.21.1-0.4.15 | MIT | Filipino crops and dishes (ube, garlic, ginger, lemongrass; halo-halo, lumpia, pandesal, sisig) for Farmer's Delight, with a kalan stove and rolling pins (Ian, 2026-11-29). Jar-in-jar MidnightLib. Not yet in the food ledger (#598) |
+| Miner's Delight | `miners-delight` | 1.4.5 | LicenseRef-All-Rights-Reserved | Cave cooking for Farmer's Delight: cave carrots, arthropod, bat and squid dishes, soups in copper cups, its own copper pot (Ian, 2026-11-29). Needs Lodestone. Not yet in the food ledger (#598) |
+| Incubation | `incubation` | 1.21.1-5.0.2 | LicenseRef-Abnormals-License | Hay and twig nests that chickens lay in, egg crates, fried and scrambled eggs, village coops (Ian, 2026-11-29). Ian wants every bird to nest, not only chickens (#599). Its fried egg doubles Farmer's Delight's (#598). Needs Blueprint |
 | Immersive Melodies | `immersive-melodies` | 0.8.5+1.21.1 | GPL-3.0-only | Playable instruments with songs and animations, for the Bard (Ian, 2026-11-29). How they become the Bard's instruments: #576 |
 | Brewin' And Chewin' | `brewin-and-chewin` | 4.5.0+1.21.1-neoforge | LicenseRef-All-Rights-Reserved | The keg: fermenting drinks, cheese and preserves (needs Farmer's Delight; jar-in-jar Greenhouse Config). Ledger family `brewing`; drinks are fluids through Exile Core's beverage table |
 | Colorful Hearts | `colorful-hearts` | 10.5.9 | MIT |  |
@@ -429,6 +432,8 @@ with the hostile and wild mobs above; where this wave and that fauna pass disagr
 
 | Mod | Slug | Version | License | Needed by |
 |---|---|---|---|---|
+| Blueprint | `blueprint` | 1.21.1-8.2.0 | LicenseRef-Abnormals-License | incubation (Team Abnormals' library; its `EggLayer` interface is the nest hook, #599) |
+| Lodestone | `lodestonelib` | 1.21.1-1.8.2 | LGPL-3.0-only | miners-delight |
 | Balm | `balm` | 21.0.67+neoforge-1.21.1 | LicenseRef-All-Rights-Reserved | For Default Options and Crafting Tweaks; both sides since Crafting Tweaks came in (2026-11-29) |
 | Integrated API | `integrated-api` | 1.21.1-1.10.0 | AGPL-3.0-only | integrated-aether |
 | Moog's Structure Lib | `moogs-structure-lib` | 3.4.2 | MIT | For Moog's Voyager Structures |
