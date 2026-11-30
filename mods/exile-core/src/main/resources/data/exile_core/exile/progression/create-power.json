@@ -2236,7 +2236,7 @@
       "change": "gate",
       "skill": "engineering",
       "level": 15,
-      "station": "exile:engineering_bench"
+      "station": "exile:workbench"
     },
     {
       "id": "createaddition:portable_energy_interface",
@@ -2479,7 +2479,7 @@
       "change": "recipe",
       "skill": "engineering",
       "level": 15,
-      "station": "exile:engineering_bench"
+      "station": "exile:workbench"
     },
     {
       "id": "createdieselgenerators:burner",
@@ -2487,7 +2487,7 @@
       "change": "recipe",
       "skill": "engineering",
       "level": 15,
-      "station": "exile:engineering_bench"
+      "station": "exile:workbench"
     },
     {
       "id": "createdieselgenerators:canister",

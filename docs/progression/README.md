@@ -132,6 +132,8 @@ No KubeJS (ROSTER.md: data packs instead). In order of preference:
   - Remove a recipe: a recipe rule (`data/exile_core/exile/recipe_rules/`, [docs/recipe-rules.md](../recipe-rules.md)). Generators may still write a `neoforge:false` file at the same path; `tools/progression/recipe_rules.py fold` (regen.sh runs it) moves those into `recipe_rules/progression/<namespace>.json`. A rule beats a data pack file at the same id, so restoring a removed recipe takes a `keep`. Tools that read recipes apply rules with `recipe_rules.load().drop(recipes)`.
   - Replace a recipe: a file at the same path with the new recipe (keep the same type when the station stays).
   - Loot: a file at the same `loot_table/` path. Tags: `data/<ns>/tags/...` with `"replace": false` unless replacing.
+  - Missing shared-tag memberships (same-named items, shaped names, parent links, tree parts) are not written by
+    hand: `tools/tags/audit_tags.py` generates them into `datapacks/exile-tags/` (regen.sh runs it).
   - Shared `c:` and `minecraft:` tag files are written only by their owners: `#c:` material tags by the
     processing-and-materials family, `minecraft:` tags by the vanilla family. Others ask in their notes.
 - **Generated from the ledger** (never by hand): the hidden-from-EMI tag `c:hidden_from_recipe_viewers`, the EMI
@@ -150,6 +152,10 @@ No KubeJS (ROSTER.md: data packs instead). In order of preference:
 - **Exile Core data** (per-mod files only): `exile/skill_xp/<mod>.json`, `exile/furniture/<mod>.json`,
   `exile/machine_xp/<mod>.json` (see `docs/wiring.md`). Crafting recipes are assigned to stations in
   `exile/stations/<station>.json` (by recipe, output tag or mod; see `mods/exile-core/README.md`, Crafting at Act 0).
+  Key tech items take big grids (#700): `exile_core:shaped` patterns up to 6x6, specified per mod in
+  `tools/progression/big_recipes/` and written by `tools/progression/big_recipes.py`. The ring (the larger of a recipe's
+  width and height) picks the station: ring 4 the workbench, ring 5 the engineering bench, ring 6 the grand assembly
+  table. Acts 2-4 use ring 4, Acts 5-7 ring 5, Act 8+ ring 6. Each also loads as Create mechanical crafting.
 - **Hooks and forks**: anything data can't do becomes a `hook` row and an item in the family notes for an issue.
 
 ## Content index

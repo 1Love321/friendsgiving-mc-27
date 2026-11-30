@@ -418,10 +418,10 @@ minecraft,minecraft:honey_block,Honey Block,block,0,Honey bottles,exile:workbenc
 minecraft,minecraft:slime_block,Slime Block,block,1,Slime balls,exile:workbench,construction,5,keep,none,,
 minecraft,minecraft:sponge,Sponge,block,3,Elder guardians (ocean monuments),,,,keep,none,,
 minecraft,minecraft:wet_sponge,Wet Sponge,block,3,Ocean monuments,,,,keep,none,,
-minecraft,minecraft:beacon,Beacon,block,7,A Nether Star (Act 7) on obsidian; a built pyramid tunes its effect,exile:arcana_bench,arcana,46,keep,none,,Area effects as a verb on a built pyramid (design: in-world recipes)
-minecraft,minecraft:conduit,Conduit,block,2,"A heart of the sea (buried treasure, Act 2) and nautilus shells",exile:arcana_bench,arcana,10,keep,none,,
+minecraft,minecraft:beacon,Beacon,block,7,A Nether Star (Act 7) on obsidian; a built pyramid tunes its effect,exile:engineering_bench,arcana,46,keep,none,,Area effects as a verb on a built pyramid (design: in-world recipes); ring 5 recipe (#700)
+minecraft,minecraft:conduit,Conduit,block,2,"A heart of the sea (buried treasure, Act 2) and nautilus shells",exile:workbench,arcana,10,keep,none,,ring 4 recipe (#700)
 minecraft,minecraft:end_crystal,End Crystal,item,8,"Glass, an eye and a ghast tear; respawns the dragon",exile:arcana_bench,arcana,55,keep,none,,
-minecraft,minecraft:respawn_anchor,Respawn Anchor,block,5,Crying obsidian and glowstone; a Nether respawn point,exile:arcana_bench,arcana,30,keep,none,,Design call: kept (Frontier's CryoWake honours anchors); also an ingredient in Power Loader chunk loaders and Oritech's spawner
+minecraft,minecraft:respawn_anchor,Respawn Anchor,block,5,Crying obsidian and glowstone; a Nether respawn point,exile:engineering_bench,arcana,30,keep,none,,Design call: kept (Frontier's CryoWake honours anchors); also an ingredient in Power Loader chunk loaders and Oritech's spawner; ring 5 recipe (#700)
 minecraft,minecraft:lodestone,Lodestone,block,5,Netherite (Act 5),exile:masonry_table,exploration,30,hook,core-hook,the Ledger map (#51),
 minecraft,minecraft:spawner,Monster Spawner,block,1,Dungeons only; can't be picked up,,,,hide,none,fauna rules (#21),Hook: dungeon spawners burn out after a set number of spawns (nothing infinite before Act 7)
 minecraft,minecraft:trial_spawner,Trial Spawner,block,3,Trial chambers only,,,,hide,none,fauna rules (#21),Hook: finite waves

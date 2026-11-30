@@ -479,7 +479,7 @@
       "change": "gate",
       "skill": "engineering",
       "level": 55,
-      "station": "exile:engineering_bench"
+      "station": "exile:grand_assembly_table"
     },
     {
       "id": "ae2:controller",
@@ -1997,7 +1997,7 @@
       "change": "keep",
       "skill": "engineering",
       "level": 65,
-      "station": "exile:engineering_bench"
+      "station": "exile:grand_assembly_table"
     },
     {
       "id": "ae2:quantum_ring",
@@ -2495,7 +2495,7 @@
       "change": "gate",
       "skill": "engineering",
       "level": 65,
-      "station": "exile:engineering_bench"
+      "station": "exile:grand_assembly_table"
     },
     {
       "id": "ae2:spatial_pylon",
@@ -2668,7 +2668,7 @@
       "change": "keep",
       "skill": "engineering",
       "level": 65,
-      "station": "exile:engineering_bench"
+      "station": "exile:grand_assembly_table"
     },
     {
       "id": "ae2:wireless_booster",
@@ -2948,7 +2948,7 @@
       "change": "keep",
       "skill": "engineering",
       "level": 55,
-      "station": "exile:engineering_bench"
+      "station": "exile:grand_assembly_table"
     },
     {
       "id": "extendedae:crystal_fixer",
@@ -4822,7 +4822,7 @@
       "change": "recipe",
       "skill": "construction",
       "level": 15,
-      "station": "exile:carpentry_bench"
+      "station": "exile:workbench"
     },
     {
       "id": "storagedrawers:controller_io",
