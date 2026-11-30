@@ -1162,6 +1162,9 @@ public final class LedgerScreen extends Screen {
         List<Component> tip = new ArrayList<>();
         tip.add(roomName(r.type()));
         for (String p : r.problems()) tip.add(tr("lack." + p).copy().withStyle(ChatFormatting.RED));
+        String[] c = r.bands();
+        if (c.length == 3) tip.add(tr("room_climate", tr("warmth." + c[0]), tr("wetness." + c[1]), tr("keeps." + c[2]))
+                .copy().withStyle(ChatFormatting.DARK_AQUA));
         if (r.source().equals("judge")) tip.add(tr("room_judged").copy().withStyle(ChatFormatting.BLUE));
         if (r.source().equals("pending")) tip.add(tr("room_pending").copy().withStyle(ChatFormatting.GRAY));
         else tip.add(tr("room_dispute").copy().withStyle(ChatFormatting.DARK_GRAY));
