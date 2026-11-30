@@ -478,12 +478,25 @@ chunks (the pylon line, the fold's walls) finds its ground with `Placer.groundY`
 chunk agrees. Biome lists are tags, `exile_wilderness:has_structure/<kind>`; Terralith's biomes are optional entries.
 
 **Checking them.** `/exile_wilderness build <kind> [facing]` builds one where you stand.
-`/exile_wilderness goto exile_wilderness:<kind>` flies to the nearest generated one. The game test
+`/exile_wilderness goto exile_wilderness:<kind>` flies to the nearest candidate: `SpreadFinder` walks the spread's grid
+outward and tests each candidate's placement, biome and radius band from noise alone (#499), instead of vanilla's
+locate, which generated terrain and stalled a fresh Tectonic world for about 75 s a kind. A candidate can still fail
+on the ground (too steep or wet), so the spot may be empty. The game test
 `exile_wilderness:waysidegametest.waysidesbuild` builds all eight in each facing and checks each one's parts (fire,
 candles, water, ladder, bees, flock, copper, note, loot). The Lens tour `wayside` frames the nearest of each.
 
-**Not yet.** Loot tables are first drafts in vanilla items, all Act 0. The wayside isn't on the map or in the Ledger
-by design, but the survey note's bearing could become a map mark (#45). Tuning towers and workshop ruins (#43) and
+**Spacing** (recorded 2026-11-29, #499): spread is `spacing / separation` in chunks, so one copy per region of 26 to 40
+chunks (416 to 640 blocks) where the kind's biomes are, at least 9 to 14 chunks apart. The commonest (cold camp) is
+about one per 420 blocks of its biomes; the rarest (relay pylon line) one per 640. These are the drafts; the played
+world (#632) says whether they read as alive without being a theme park, and the numbers move in
+`worldgen/structure_set/<kind>.json`.
+
+**Loot.** Every chest of ours (wayside, landmarks, elder redwoods) goes through the pack's loot rules:
+`mods/exile-wilderness/tools/wild_loot.py` runs the vanilla family's `fix_table` (act-correct items, no vanilla gear,
+emeralds, XP bottles, enchanted books or potions) at each chest's act and adds the structure-chest coin pools. A new
+chest names its act in that script.
+
+**Not yet.** The wayside isn't on the map or in the Ledger by design; the survey note now charts landmarks (#130). Tuning towers and workshop ruins (#43) and
 more wayside kinds (a toll bridge, a fishing jetty, a charcoal burner's clearing) wait on the tour.
 
 ## Named geography
