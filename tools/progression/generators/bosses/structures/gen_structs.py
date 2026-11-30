@@ -216,7 +216,8 @@ for sid, v in INV.items():
              ("Nether" if "nether" in dims else "End") if dims and not ints else
              f"from {RNAME[min(ints)]}" if ints else "nowhere")
     if sid in HOOK2:
-        where = "ocean/underground, every ring" + (f"; hook 2 asks {RNAME[HOOK2[sid][1]]}" if HOOK2[sid][1] is not None else "")
+        where = (f"ocean/underground, {RNAME[HOOK2[sid][1]]} ring and out" if HOOK2[sid][1] is not None
+                 else "ocean/underground, every ring")
     POL[sid] = {"act": act, "floor": floor, "gen": gen, "where": where, "biomes": bs, "rings": rs,
                 "cut": CUT.get(sid), "traders": bool(v["flags"].get("traders")) or bool(TRADERS.search(sid.split(":")[1])),
                 "mod": OWNER(sid)}
@@ -463,9 +464,12 @@ for sid in sorted(POL, key=lambda s: (POL[s]["mod"], s)):
     if p["floor"] is not None:
         change, mech = "worldgen", "datapack"
         notes.append(f"ring floor: biome tag {sid.split(':')[0]}:exile_ring/{sid.split(':')[1].replace('/', '_')}")
-    if sid in HOOK2:
+    if sid in HOOK2 and HOOK2[sid][1] is not None:
+        change, mech = "worldgen", "datapack"
+        notes.append("oceans and caves pass the ring filter: minimum ring in exile_wilderness rings/structures.json (#618)")
+    elif sid in HOOK2:
         change, mech = "hook", "core-hook"
-        notes.append("oceans and caves pass the ring filter: needs hook 2 (rings/structures.json)")
+        notes.append("oceans and caves pass the ring filter: every ring, loot held to Act 1 (hook 3)")
     if not p["gen"]:
         notes.append("no structure set: never generates")
     if p["traders"] and not p["cut"]:

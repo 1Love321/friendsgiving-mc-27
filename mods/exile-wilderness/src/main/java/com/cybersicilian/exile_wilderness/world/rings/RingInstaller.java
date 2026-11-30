@@ -64,6 +64,7 @@ public final class RingInstaller {
             rings = new RingBiomeSource(generator.getBiomeSource(), seed);
             generator.biomeSource = rings;
         }
+        RingStructures.load(server.getResourceManager());
         Optional<Resource> res = server.getResourceManager().getResource(CONFIG);
         if (res.isEmpty()) {
             ExileWilderness.LOGGER.warn("No {}: the overworld has no rings.", CONFIG);

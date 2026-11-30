@@ -166,6 +166,16 @@ the same map record. The tour then checks every one against the palette. One tha
 (block swaps) or is cut, and each one moves into its act's ring. The YUNG's jars leave the roster as their rebuilds
 pass the tour. Twilight Forest keeps its own names, because it is its own world.
 
+**Held to the rings** (#618). The ring filter works through biomes, and oceans and caves pass it, so a structure that
+lives in them would start in every ring, by spawn too. `data/exile_wilderness/rings/structures.json` gives such a
+structure its minimum ring, and `RingStructures` (a `tryGenerateStructure` hook, like Frontier's Foundry clearing)
+refuses a start whose cell lies inside it. Held today: D&T's Trident Trial Monument (Hardlands) and Conduit Ruin
+(Settling), and Trek's Sunken City (Frontier). D&T's crypt, house and deepslate camp and Trek's underwater sword stay
+under every ring at Act 1. `/locate` still names a refused spot. The `minecraft:` sets that Trek and D&T both
+overwrite are held in `datapacks/exile-world`: pillager outposts at frequency 0 (the Hollowed Watch rebuilt them),
+strongholds back to vanilla's single entry, End cities on Nullscape's spacing 26 and separation 18, and Trek's
+`stronghold_big` and four pillager outposts with no biomes.
+
 **Artificer ruins** (ours, Acts 0 to 3): the old order's works, weathered to verdigris. They tell the story and
 point the way to the centre. One family, several sizes:
 

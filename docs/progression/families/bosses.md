@@ -111,7 +111,8 @@ Jelly), `furniture/cataclysm.json` (four trophies, the void lantern).
    What: `data/exile_wilderness/rings/structures.json`, a minimum ring per structure, checked in the structure-start hook
    Frontier uses for the Foundry exclusion. Why: oceans and caves pass the ring filter, so the Sunken City (Act 8),
    Acropolis (6), monuments (5) and the Amethyst Nest (2) can sit by spawn. Where: Exile Wilderness. Done when the Lens
-   survey shows each in its ring. The file's contents are drafted in "Ring edits" below.
+   survey shows each in its ring. The file's contents are drafted in "Ring edits" below. Landed for D&T and Trek (#618):
+   the file holds the three entries from "Requests"; the Cataclysm and monument rings below wait on their rows.
 3. **Ring-scaled loot.**
    What: biome tags per ring (`#exile_wilderness:ring/<name>`, generated from `overworld.json`) and a Core loot modifier
    that adds a pool by ring. Why: dungeons and mineshafts sit under every ring, so their tables are capped at Act 1.

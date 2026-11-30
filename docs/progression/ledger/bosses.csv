@@ -294,9 +294,9 @@ mvs,structure:mvs:windmill,Windmill,structure,0,"from wake, levels 1-5",,,,keep,
 mvs,structure:mvs:wooden_wheat_farm,Wooden wheat farm,structure,0,"from wake, levels 1-5",,,,keep,none,,
 nova_structures,structure:nova_structures:badlands_miner_outpost,Badlands miner outpost,structure,3,"frontier ring and out, levels 20-28",,,,worldgen,datapack,,ring floor: biome tag nova_structures:exile_ring/badlands_miner_outpost
 nova_structures,structure:nova_structures:bunker,Bunker,structure,0,"from wake, levels 1-5",,,,keep,none,,
-nova_structures,structure:nova_structures:conduit_ruin,Conduit ruin,structure,2,"ocean/underground, every ring; hook 2 asks settling, levels 12-20",,,,hook,core-hook,,oceans and caves pass the ring filter: needs hook 2 (rings/structures.json)
+nova_structures,structure:nova_structures:conduit_ruin,Conduit ruin,structure,2,"ocean/underground, settling ring and out, levels 12-20",,,,worldgen,datapack,,oceans and caves pass the ring filter: minimum ring in exile_wilderness rings/structures.json (#618)
 nova_structures,structure:nova_structures:creeping_crypt,Creeping crypt,structure,3,"frontier ring and out, levels 20-28",,,,worldgen,datapack,,ring floor: biome tag nova_structures:exile_ring/creeping_crypt
-nova_structures,structure:nova_structures:deepslate_camp,Deepslate camp,structure,1,"ocean/underground, every ring, levels 5-12",,,,hook,core-hook,,oceans and caves pass the ring filter: needs hook 2 (rings/structures.json)
+nova_structures,structure:nova_structures:deepslate_camp,Deepslate camp,structure,1,"ocean/underground, every ring, levels 5-12",,,,hook,core-hook,,oceans and caves pass the ring filter: every ring, loot held to Act 1 (hook 3)
 nova_structures,structure:nova_structures:desert_ruins,Desert ruins,structure,3,"from frontier, levels 20-28",,,,keep,none,,
 nova_structures,structure:nova_structures:end_castle,End castle,structure,8,"End, levels 65-75",,,,keep,none,,
 nova_structures,structure:nova_structures:end_lighthouse,End lighthouse,structure,8,"End, levels 65-75",,,,keep,none,,
@@ -374,9 +374,9 @@ nova_structures,structure:nova_structures:tavern_snowy,Tavern snowy,structure,1,
 nova_structures,structure:nova_structures:tavern_spruce,Tavern spruce,structure,0,"from wake, levels 1-5",,,,keep,none,,traders sell for emeralds: Commons trades hook (mechanic row)
 nova_structures,structure:nova_structures:tavern_swamp,Tavern swamp,structure,1,"from settling, levels 5-12",,,,keep,none,,traders sell for emeralds: Commons trades hook (mechanic row)
 nova_structures,structure:nova_structures:toxic_lair,Toxic lair,structure,3,"frontier ring and out, levels 20-28",,,,worldgen,datapack,,ring floor: biome tag nova_structures:exile_ring/toxic_lair
-nova_structures,structure:nova_structures:trident_trial_monument,Trident trial monument,structure,5,"ocean/underground, every ring; hook 2 asks hardlands, levels 36-45",,,,hook,core-hook,,oceans and caves pass the ring filter: needs hook 2 (rings/structures.json)
-nova_structures,structure:nova_structures:undead_crypt,Undead crypt,structure,1,"ocean/underground, every ring, levels 5-12",,,,hook,core-hook,,oceans and caves pass the ring filter: needs hook 2 (rings/structures.json)
-nova_structures,structure:nova_structures:underground_house,Underground house,structure,1,"ocean/underground, every ring, levels 5-12",,,,hook,core-hook,,oceans and caves pass the ring filter: needs hook 2 (rings/structures.json)
+nova_structures,structure:nova_structures:trident_trial_monument,Trident trial monument,structure,5,"ocean/underground, hardlands ring and out, levels 36-45",,,,worldgen,datapack,,oceans and caves pass the ring filter: minimum ring in exile_wilderness rings/structures.json (#618)
+nova_structures,structure:nova_structures:undead_crypt,Undead crypt,structure,1,"ocean/underground, every ring, levels 5-12",,,,hook,core-hook,,oceans and caves pass the ring filter: every ring, loot held to Act 1 (hook 3)
+nova_structures,structure:nova_structures:underground_house,Underground house,structure,1,"ocean/underground, every ring, levels 5-12",,,,hook,core-hook,,oceans and caves pass the ring filter: every ring, loot held to Act 1 (hook 3)
 nova_structures,structure:nova_structures:village_birch,Village birch,structure,-,from wake,,,,cut,datapack,structure:minecraft:village_plains,"villages off (Ian, #573): vanilla villages stay until Commons settlements generate (#131)"
 nova_structures,structure:nova_structures:village_jungle,Village jungle,structure,-,from frontier,,,,cut,datapack,structure:minecraft:village_plains,"villages off (Ian, #573): vanilla villages stay until Commons settlements generate (#131)"
 nova_structures,structure:nova_structures:village_swamp,Village swamp,structure,-,from settling,,,,cut,datapack,structure:minecraft:village_plains,"villages off (Ian, #573): vanilla villages stay until Commons settlements generate (#131)"
@@ -489,7 +489,7 @@ trek,structure:trek:overworld/medium/tour,Tour,structure,-,from wake,,,,cut,data
 trek,structure:trek:overworld/medium/tour_desert,Tour desert,structure,-,from frontier,,,,cut,datapack,structure:nova_structures:firewatch_tower_*,a lookout tower: D&T's firewatch towers cover every biome
 trek,structure:trek:overworld/medium/tower,Tower,structure,3,"from frontier, levels 20-28",,,,keep,none,,
 trek,structure:trek:overworld/medium/tower_of_ice,Tower of ice,structure,0,"from wake, levels 1-5",,,,keep,none,,
-trek,structure:trek:overworld/medium/underwater_sword,Underwater sword,structure,1,"ocean/underground, every ring, levels 5-12",,,,hook,core-hook,,oceans and caves pass the ring filter: needs hook 2 (rings/structures.json)
+trek,structure:trek:overworld/medium/underwater_sword,Underwater sword,structure,1,"ocean/underground, every ring, levels 5-12",,,,hook,core-hook,,oceans and caves pass the ring filter: every ring, loot held to Act 1 (hook 3)
 trek,structure:trek:overworld/medium/wandering_trader_dark_oak,Wandering trader dark oak,structure,1,"from settling, levels 5-12",,,,keep,none,,traders sell for emeralds: Commons trades hook (mechanic row)
 trek,structure:trek:overworld/medium/wandering_trader_oak,Wandering trader oak,structure,0,"from wake, levels 1-5",,,,keep,none,,traders sell for emeralds: Commons trades hook (mechanic row)
 trek,structure:trek:overworld/medium/wandering_trader_spruce,Wandering trader spruce,structure,0,"from wake, levels 1-5",,,,keep,none,,traders sell for emeralds: Commons trades hook (mechanic row)
@@ -507,7 +507,7 @@ trek,structure:trek:overworld/rare/pillager_mansion,Pillager mansion,structure,-
 trek,structure:trek:overworld/rare/portal_sword,Portal sword,structure,0,"from wake, levels 1-5",,,,keep,none,,
 trek,structure:trek:overworld/rare/pyramide_of_anubis,Pyramide of anubis,structure,-,from frontier,,,,cut,datapack,structure:exile_wilderness:reliquary,a desert pyramid: the Reliquary rebuilt it (#157)
 trek,structure:trek:overworld/rare/sleepy_island,Sleepy island,structure,0,"from wake, levels 1-5",,,,keep,none,,
-trek,structure:trek:overworld/rare/sunken_city,Sunken city,structure,3,"ocean/underground, every ring; hook 2 asks frontier, levels 20-28",,,,hook,core-hook,,oceans and caves pass the ring filter: needs hook 2 (rings/structures.json)
+trek,structure:trek:overworld/rare/sunken_city,Sunken city,structure,3,"ocean/underground, frontier ring and out, levels 20-28",,,,worldgen,datapack,,oceans and caves pass the ring filter: minimum ring in exile_wilderness rings/structures.json (#618)
 trek,structure:trek:overworld/rare/tower_island,Tower island,structure,5,"from hardlands, levels 36-45",,,,keep,none,,
 trek,structure:trek:overworld/rare/villager_castle,Villager castle,structure,0,"from wake, levels 1-5",,,,keep,none,,
 trek,structure:trek:overworld/rare/villager_fortress,Villager fortress,structure,0,"from wake, levels 1-5",,,,keep,none,,
