@@ -187,7 +187,7 @@ configs are in `/home/user/pack-configs/server/config/`. Vanilla's data is `serv
 | Family | Mods (namespaces) |
 | --- | --- |
 | `create-core` | create, create_connected, gnkinetics, petrolsparts, petrolpark, createcasing, create_mixed_casing, create_power_loader, create_mobile_packages, frogport_overhaul, create_pattern_schematics, createschematicchecker, smart_bounds, extendedwrenches, create_things_and_misc, create_dragons_plus, createcobblestone, create_ultimate_factory, mechanicals, struts |
-| `create-power` | createaddition, create_new_age, powergrid, createdieselgenerators, create_better_motors, create_stats, light_bulb_addon_create_crafts_and__addions, createbiomass |
+| `create-power` | createaddition, create_new_age, powergrid, createdieselgenerators, create_better_motors, create_stats, light_bulb_addon_create_crafts_and__addions, createbiomass, createhorsepower |
 | `materials` | chemlib, tfmg, createmetallurgy, alloyed, create_mechanical_extruder, create_diamond_factory, createbb, createmadlab, createchromaticreturn, better_material, createoreexcavation, almostunified; createbb is Broken Bad; owns every `#c:` material tag |
 | `vehicles` | aeronautics, sable, simulated, offroad, ballastmod, createornithopterglider, create_jetpack, railways, create_train_parts, bellsandwhistles, create_bb, railwaysuntold, createtrackmap, createrailwaysnavigator, pantographsandwires, createbigcannons, creategbd, horseman |
 | `food` | farmersdelight, garnished, create_confectionery, createcafe, rightclickharvest |

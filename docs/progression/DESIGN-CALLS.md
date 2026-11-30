@@ -88,6 +88,12 @@ Rulings R1-R12 that settled cross-family conflicts are in `WAVE2.md`.
 7. **Oil refining (R1).** Oritech's refinery turns crude into heavy oil and heavy oil into diesel, so it is the one
    refinery; Diesel's distillation stays cut and gasoline is cut (Oritech makes none). Asphalt is Diesel's, bound with
    Oritech heavy oil.
+8. **JEI beside EMI for Create Horse Power (#338, 2026-11-29).** Modrinth lists JEI as a required dependency of Create
+   Horse Power; its `neoforge.mods.toml` requires only Create and it has no JEI plugin. JEI is in the pack anyway
+   (`pack/ROSTER.md`, Core): EMI hides JEI's screens and reads its plugins, so ~30 JEI-only mods show in EMI. One mod
+   per job holds: EMI is the one recipe viewer the player sees, and JEI is a plugin source, not a second viewer.
+   Applied: no new mod, nothing to settle with Ian. The Horse Crank keeps its own verb among rotation sources: power
+   with no water, wind or fuel, from a fed draft animal on a laid path (Act 1).
 
 ## decor
 
