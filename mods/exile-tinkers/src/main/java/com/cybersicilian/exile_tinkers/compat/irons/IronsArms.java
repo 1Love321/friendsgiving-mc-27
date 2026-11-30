@@ -16,7 +16,7 @@ import io.redspace.irons_artifice.item.GunItem;
 import io.redspace.irons_artifice.item.GunplayManager;
 import io.redspace.irons_artifice.menu.GunContainer;
 import io.redspace.irons_artifice.modifier.ModifierItem;
-import net.minecraft.core.HolderLookup;
+import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.item.ItemStack;
 import net.neoforged.neoforge.common.NeoForge;
@@ -90,7 +90,7 @@ public final class IronsArms implements GunAdapter, ItemFitter {
     }
 
     @Override
-    public boolean seat(ItemStack held, ItemStack fitting, HolderLookup.Provider registries) {
+    public boolean seat(ItemStack held, ItemStack fitting, ServerPlayer smith) {
         GunContainer slots = new GunContainer(held);
         int slot = freeSlot(slots, fitting);
         if (slot < 0) {
@@ -102,7 +102,7 @@ public final class IronsArms implements GunAdapter, ItemFitter {
     }
 
     @Override
-    public ItemStack unseat(ItemStack held, HolderLookup.Provider registries) {
+    public ItemStack unseat(ItemStack held, ServerPlayer smith) {
         GunContainer slots = new GunContainer(held);
         for (int i = slots.getContainerSize() - 1; i >= 0; i--) {
             ItemStack in = slots.getItem(i);

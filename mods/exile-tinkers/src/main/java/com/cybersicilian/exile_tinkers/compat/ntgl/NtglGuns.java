@@ -14,6 +14,7 @@ import java.util.ArrayList;
 import java.util.List;
 import net.minecraft.core.HolderLookup;
 import net.minecraft.nbt.CompoundTag;
+import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.item.ItemStack;
 
 /**
@@ -84,10 +85,11 @@ public final class NtglGuns implements GunAdapter, ItemFitter {
     }
 
     @Override
-    public boolean seat(ItemStack held, ItemStack fitting, HolderLookup.Provider registries) {
+    public boolean seat(ItemStack held, ItemStack fitting, ServerPlayer smith) {
         if (!fits(held, fitting)) {
             return false;
         }
+        HolderLookup.Provider registries = smith.registryAccess();
         List<ItemStack> on = new ArrayList<>(WeaponStateHelper.getAttachmentItems(held, registries));
         on.add(fitting.copyWithCount(1));
         WeaponStateHelper.writeAttachments(on, new WeaponData(held, null, registries));
@@ -95,7 +97,8 @@ public final class NtglGuns implements GunAdapter, ItemFitter {
     }
 
     @Override
-    public ItemStack unseat(ItemStack held, HolderLookup.Provider registries) {
+    public ItemStack unseat(ItemStack held, ServerPlayer smith) {
+        HolderLookup.Provider registries = smith.registryAccess();
         List<ItemStack> on = new ArrayList<>(WeaponStateHelper.getAttachmentItems(held, registries));
         if (on.isEmpty()) {
             return ItemStack.EMPTY;

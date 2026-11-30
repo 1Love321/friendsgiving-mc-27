@@ -103,6 +103,8 @@ Apotheosis sockets: Tinkers gear, guns, accessories and jewels.
   Withdrawal lifts every gem whole at any skill level, so prying stays free and the sigil is the paid route.
 - The smithing table refuses gems. The Vials of Extraction and Expulsion are cut: prying does both jobs, and the skill
   decides whether the gem survives. The Vial of Unnaming stays.
+- Built in `mods/exile-tinkers/.../bridge/GemSetting.java` (#685). Until the lapidary wheel (#683) marks gems cut,
+  every Apotheosis gem can be set, and Arcana stands in for Gemcutting until #548. A cracked gem leaves one gem dust.
 
 ## Left as they are
 

@@ -376,7 +376,9 @@ apotheosis,apotheosis:sigil_of_rebirth,Sigil of Rebirth,item,5,Sigil; Act 5,,,,k
 apotheosis,apotheosis:sigil_of_enhancement,Sigil of Enhancement,item,5,Sigil; Act 5,,,,keep,,,
 apotheosis,apotheosis:sigil_of_malice,Sigil of Malice,item,4,Sigil; Act 4,,,,keep,,,
 apotheosis,apotheosis:sigil_of_supremacy,Sigil of Supremacy,item,8,Sigil; Act 8,,,,keep,,,
-apotheosis,apotheosis:vial_of_*,Vials,item,3,"Gem extraction, expulsion, unnaming",exile:alchemy_bench,alchemy,15,keep,,,
+apotheosis,apotheosis:vial_of_extraction,Vial of Arcane Extraction,item,-,Prying at the vise lifts gems out (#685),,,,cut,none,prying at exile_tinkers:gunsmith_vise,Not an item in Apotheosis 8.9 (1.21.1); the Sigil of Withdrawal is the paid route
+apotheosis,apotheosis:vial_of_expulsion,Vial of Searing Expulsion,item,-,Prying at the vise lifts gems out (#685),,,,cut,none,prying at exile_tinkers:gunsmith_vise,Not an item in Apotheosis 8.9 (1.21.1); Gemcutting decides whether a pried gem survives
+apotheosis,apotheosis:vial_of_unnaming,Vial of Unnaming,item,3,Unnaming,exile:alchemy_bench,alchemy,15,keep,,,
 apotheosis,apotheosis:lucky_foot,Lucky Rabbit's Foot,item,1,Loot,,,,keep,,,
 apotheosis,apotheosis:star_cube,Star Cube,item,7,Loot,,,,keep,,,
 apotheosis,apotheosis:ender_lead,Ender Lead (Apotheosis),item,8,Legacy copy; no recipe makes it,,,,merge,none,apothic_enchanting:ender_lead,wave 3 consolidation
@@ -401,6 +403,7 @@ apotheosis,mechanic:apotheosis:world_tiers,World tiers,mechanic,0,"Haven acts 0-
 apotheosis,mechanic:apotheosis:wanderer_trades,Wandering trader trades,mechanic,-,Emerald trades and vanilla gear: all Apotheosis trades are off,,,,cut,datapack,Exile Commons coin trades,
 apotheosis,mechanic:apotheosis:salvaging_vanilla,Salvaging vanilla gear,mechanic,-,Vanilla gear is gone,,,,cut,datapack,salvaging affixed Tinkers gear,
 apotheosis,mechanic:apotheosis:potion_charms,Potion charms,mechanic,-,Cut (decision),,,,cut,datapack,exile_core:flask,
+apotheosis,mechanic:apotheosis:smithing_socketing,Socketing at the smithing table,mechanic,-,"Gems are set and pried, and sigils struck, at the vise (#685)",,,,cut,core-hook,exile_tinkers:gunsmith_vise,"exile_tinkers recipe rules remove socketing, widthdrawal and sigil_add_sockets"
 apotheosis,structure:apotheosis:tower_*,Tome towers,structure,2,Overworld; loot rewritten to the Frontier band,,,,loot,datapack,,
 apotheosis,structure:apotheosis:boss_dungeon*,Boss dungeons,structure,1,Overworld underground; loot rewritten,,,,loot,datapack,,
 apotheosis,structure:apotheosis:rogue_spawner*,Rogue spawners,structure,0,Overworld caves; spawners can't be harvested,,,,loot,datapack,,

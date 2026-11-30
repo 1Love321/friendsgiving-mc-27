@@ -3566,6 +3566,14 @@
       "required": false
     },
     {
+      "id": "apotheosis:vial_of_expulsion",
+      "required": false
+    },
+    {
+      "id": "apotheosis:vial_of_extraction",
+      "required": false
+    },
+    {
       "id": "apotheosis:youthful_spawner_rune",
       "required": false
     },

@@ -490,19 +490,13 @@
     },
     {
       "id": "apotheosis:vial_of_expulsion",
-      "act": 3,
-      "change": "keep",
-      "skill": "alchemy",
-      "level": 15,
-      "station": "exile:alchemy_bench"
+      "act": -1,
+      "change": "cut"
     },
     {
       "id": "apotheosis:vial_of_extraction",
-      "act": 3,
-      "change": "keep",
-      "skill": "alchemy",
-      "level": 15,
-      "station": "exile:alchemy_bench"
+      "act": -1,
+      "change": "cut"
     },
     {
       "id": "apotheosis:vial_of_unnaming",
