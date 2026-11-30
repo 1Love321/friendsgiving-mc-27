@@ -11,7 +11,7 @@ The Friendsgiving 2027 design document, bound as a skeuomorphic leather encyclop
 - `src/*.md`: Markdown exports of each doc tab. A `.md` file that `book.json` does not list is still bound, as an extra chapter.
 - `plates/`: approved concept art, embedded as data URIs.
 - `build.py`: Markdown to HTML, builds the index (headings, table first cells, perk names), and injects everything into `template.html`. Python 3, with no dependencies.
-- `template.html`: the book. It paginates in the browser: two-page spreads on wide screens and single pages on phones, repaginating when the window is resized.
+- `template.html`: the book. It paginates in the browser: two-page spreads on wide screens and single pages on phones, repaginating when the window is resized. Its `/*@include FILE*/` lines are filled from the partials beside it, inlined whole by `build.py`: `book.css` (the styles), `book-binding.js` (measuring, splitting and binding the pages) and `book-reading.js` (turning pages, layout, keys and find), which share one script scope. Keep each under 600 lines.
 - `dist/encyclopedia.html`: the build output (gitignored).
 
 ## Regenerate
