@@ -252,6 +252,10 @@ and mods per station, with a default station for the rest. A recipe crafts only 
 (`exile_core:hand`, also any vanilla crafting menu, via `CraftingMenuStationMixin`) makes the recipes named for it
 plus any one-ingredient recipe nothing names. The vanilla crafting table no longer opens; it is a part, made on a stump.
 
+## Recipe rules (2026-11-29)
+
+The pack removes recipes with rule files (`data/<ns>/exile/recipe_rules/**.json`: `remove`, `remove_types`, `remove_outputs`, `keep`), applied inside the recipe load by `mixin/RecipeManagerRulesMixin` and `crafting/rules/RecipeRuleFiles`; the matcher is `RecipeRules` in libs/exile-rules. Core's own file removes vanilla's brewing stand and cauldron (`RecipeRulesGameTest`). A rule beats a data pack file at the same id. Reference: [docs/recipe-rules.md](../../docs/recipe-rules.md).
+
 ## Resonance faces (issue #384, part of #382)
 
 Magic's vessels expose Liquid Resonance, so Create pipes, pumps, spouts and drains reach them (design:
