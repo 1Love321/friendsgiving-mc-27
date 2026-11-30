@@ -504,6 +504,32 @@ the doc and #556.
 4. **The butterfly net is a level 1 Foraging tool**, not a level 15 unlock, because it's already Act 0 at level 1. Its
    skill XP moves from Farming to Foraging in #548.
 
+## skills: discovery and the level-up draft (Ian, 2026-11-29)
+
+Ian: players don't see the skill tree or what skills exist; skills appear as they gain XP; each character level deals
+the 3 stat boosts and up to 3 eligible perks or feats, the player keeps 2; bias toward perks nobody has picked, then
+toward perks this player hasn't seen; perks need icons; skill level passively affects related actions. Defaults set:
+
+1. **The 3 stat boosts are the 3 attributes**, dealt every time (picked at random if attributes ever outnumber 3).
+   Any 2 cards may be kept, two attributes included.
+2. **Bias is a weight, not a tier:** never kept in this world 4×, never dealt to you 2×, multiplied (8× both).
+   Constants in `Draft`.
+3. **Feats share the draft with perks** and are dealt while you hold fewer than one per ten character levels, so
+   the old pace (about ten a game) holds.
+4. **Perk roots are gone from play:** a branch's first node needs only the skill level. Old saves drop roots.
+5. **Buying off the flaw costs one waiting draft** (both its picks), standing for the old three perk points.
+6. **Legendary and a Scribe reset refund one draft per two perks**, rounded up.
+7. **Old saves:** spent points become drafts already resolved (two picks a draft, rounded up); what they took counts
+   as seen.
+8. **The Ledger shows only what you know:** found skills, the unlocks reached ("More comes with practice" when one
+   is left), perks and feats kept or glimpsed (dealt and passed over), and a ✧ on a card nobody here has kept.
+9. **Icons:** stand-in vanilla items now (`perk_icons/icons.json`); a drawn sprite at `gui/sprites/perk/...` wins.
+10. **Passive level effects** (`skills/SkillPassives`): a fractional bonus is a chance of one more, never a
+    fraction of an item. Wired: crop, log and hand-ore yield, twins, bow draw, shield wear, villager prices, the Cook's
+    Table and crafting stump sparing one ingredient (never for a recipe that crafts back into it), and furniture
+    value. Note for Ian: furniture value raises the home score, so it lifts the XP multiplier for every skill a
+    little. The 14 still unread are #744.
+
 ## acts 5-9 kits (#533)
 
 The Acts 5 to 9 kits (`docs/inspiration/2026-11-29-acts-5-9-in-full.md`) held to the rules on 2026-11-29. The full
