@@ -1316,6 +1316,20 @@ Ian, 2026-11-29: MCA Reborn as the baseline. "Marriage, pregnancy, family trees 
    (a). Invasions are Frontier's and the Command Post's one system, raised by pollution and the town; a second
    trigger on a moon would make two systems decide when a town is attacked (rule 1). The blood moon stays a dangerous
    night to be indoors, which the sleep block already says.
+2. **No notification text.** Enhanced Celestials offers `CHAT`, `HOT_BAR` (the action bar) or `NONE` for each event's
+   rise and set lines. All seven of its moons and Core's three quiet nights are set to `NONE`, through data pack
+   overrides of its event files. The client already drops action-bar text (`ActionBarMixin`), so `HOT_BAR` would
+   show nothing either. The moon's colour, the sky light and each event's sound track are the cue (feedback is
+   diegetic).
+3. **The harvest moon doesn't double-count.** It doubles drops of `#enhancedcelestials:harvest_moon_crops`. Farming
+   XP is paid per crop block broken (`exile/skill_xp`), not per item, so the XP stays the same. Serene Seasons
+   decides growth, not drops. It stacks with Farming's yield bonus on purpose: a harvest moon is the good night.
+4. **Sleep.** The blood moons block sleep (`corgilib:any`), and the harvest and blue moons don't. That sits with the
+   pack's rules: a storm night still lets you sleep (`StormSleep`, #510), and nearby monsters still keep you awake.
+   A blood moon is the one night you can't skip, so it costs the "rested" home bonus (#772) unless you drink a
+   Vigil draught.
+5. **No meteors.** Version 6.0.2.6 registers no blocks (no blockstates, only block tags), so there are no meteor or
+   space moss rows to add.
 
 ## command post (#423)
 
