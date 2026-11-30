@@ -2534,12 +2534,12 @@
     {
       "id": "hybrid_birds:duck_egg",
       "act": 0,
-      "change": "keep"
+      "change": "merge"
     },
     {
       "id": "hybrid_birds:duck_spawn_egg",
       "act": 0,
-      "change": "keep"
+      "change": "hide"
     },
     {
       "id": "hybrid_birds:goose",
