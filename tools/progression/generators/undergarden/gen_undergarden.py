@@ -38,8 +38,7 @@ GEAR_NOTES = {  # the verbs the cut gear had, for Exile Tinkers (#616)
     "utherium": "Tinkers modifier idea: Rotbane (utherium tools hit #undergarden:rotspawn harder)",
     "forgotten": "Tinkers modifier idea: Oblivion (forgotten tools check the bosses tag: check in play)",
     "slingshot": "Tinkers or Exile ranged; its ammo (pebbles, goo, gronglets) stays as throwables",
-    "spear": "the Denizens' thrown weapon only: DenizenSpearAttackGoal throws only while this item is held, so it stays "
-             "in their hands (never a player's: no recipe, stripped from drops)",
+    "spear": "Denizens spawn with a Tinkers javelin in its place and throw that (Exile Compat's DenizenSpears mixins)",
 }
 ENCHANTS = ("longevity", "ricochet", "self_sling")
 
@@ -47,8 +46,9 @@ ENCHANTS = ("longevity", "ricochet", "self_sling")
 # after the mob's own finalizeSpawn): entity -> [(slot, items it replaces, Tinkers tool, part materials)]. Materials
 # come from the Materials tab at or below the mob's act. The Forgotten (Act 5, "armour and bone") get steel, the Act 4
 # metal their cloggrum stood beside, on bone; forgotten metal takes over once it is a Tinkers material (#616). Denizens
-# (Act 4) get wood for wood. Their spear stays (GEAR_NOTES).
-STEEL, BONE, WOOD = "tconstruct:steel", "tconstruct:bone", "tconstruct:wood"
+# (Act 4) get wood for wood, and a stone-tipped javelin for their spear: Exile Compat's DenizenSpears mixins let their
+# throw goal use it (the mod's goal checks for its own spear).
+STEEL, BONE, WOOD, ROCK = "tconstruct:steel", "tconstruct:bone", "tconstruct:wood", "tconstruct:rock"
 SPAWN_GEAR = {
     "forgotten": [
         ("mainhand", ["forgotten_pickaxe"], "pickaxe", [STEEL, BONE, BONE]),        # the depleted mines' miners
@@ -60,6 +60,7 @@ SPAWN_GEAR = {
         ("legs", ["ancient_leggings"], "plate_leggings", [STEEL, STEEL]),
     ],
     "denizen": [
+        ("mainhand", ["spear"], "javelin", [ROCK, WOOD, WOOD, WOOD]),
         ("mainhand", ["minecraft:wooden_sword"], "sword", [WOOD, WOOD, WOOD]),
         ("mainhand", ["minecraft:wooden_axe"], "hand_axe", [WOOD, WOOD, WOOD]),
     ],
@@ -255,12 +256,12 @@ def ledger(d):
         "merge", mech="datapack", repl="botania:mana_pool", notes="the infuser's four recipes, as botania:mana_infusion with a catalyst")
     row(f"mechanic:{NS}:spawn_gear", "Forgotten and Denizen spawn gear", "mechanic", DEEP,
         "Forgotten: steel-on-bone Tinkers pickaxe, broad axe, sword or hand axe and steel plate armour; Denizens: wooden "
-        "Tinkers sword or hand axe, and their spear", "merge", mech="datapack",
+        "Tinkers sword, hand axe or stone-tipped javelin", "merge", mech="datapack",
         repl="Tinkers mob equipment (undergarden/tinkering/mob_equipment)",
-        notes="was ancient armour, cloggrum and forgotten weapons, vanilla wooden tools; the spear stays mob-only "
-              "(their throw needs it); forgotten metal heads once #616 lands")
+        notes="was ancient armour, cloggrum and forgotten weapons, vanilla wooden tools and the spear; Denizens throw the "
+              "javelin through Exile Compat's DenizenSpears mixins; forgotten metal heads once #616 lands")
     row(f"mechanic:{NS}:held_gear_drops", "Cut gear in Undergarden mobs' drops", "mechanic", "-",
-        "the Denizen spear, and any cut gear a mob still holds", "cut", mech="datapack",
+        "any cut gear a mob still holds (spawned before the swap, or by a spawner that skips it)", "cut", mech="datapack",
         repl="Exile Frontier CutDrops (#exile_frontier:cut_from_drops/undergarden)")
     row(f"mechanic:{NS}:utheric_infection", "Utheric infection", "mechanic", ACT, "utheric growths and the infected depths", "keep",
         mech="none", notes="a hazard; Virulent Resistance from purified food. A pollution cousin of #321's firedamp")

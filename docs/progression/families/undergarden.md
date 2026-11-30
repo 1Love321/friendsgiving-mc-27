@@ -57,8 +57,9 @@ The Forgotten Guardian is an Act 5 mini-boss beside the Overworld bosses, not a 
   (`datapacks/exile-progression/data/undergarden/tinkering/mob_equipment/`, written from `SPAWN_GEAR`) swaps it
   at spawn. The Forgotten carry a steel-on-bone pickaxe, broad axe, sword or hand axe in place of their forgotten
   and cloggrum weapons, and wear steel plate armour in place of ancient and cloggrum armour. Denizens carry a wooden
-  Tinkers sword or hand axe in place of vanilla's. The **Denizen spear stays**, because their throw goal checks for
-  that item. Every cut Undergarden gear id, the spear included, is in `#exile_frontier:cut_from_drops/undergarden`,
+  Tinkers sword or hand axe in place of vanilla's, and a stone-tipped Tinkers javelin in place of the spear. They
+  throw it through Exile Compat's `DenizenSpears` mixins, since the mod's goal checks for its own spear. Every cut
+  Undergarden gear id, the spear included, is in `#exile_frontier:cut_from_drops/undergarden`,
   so Frontier's `CutDrops` strips it from drops. The depths generator's `cut_from_drops` tag includes every family's
   sub-tag.
 - **Kept as they are:** utheric
@@ -70,7 +71,7 @@ The Forgotten Guardian is an Act 5 mini-boss beside the Overworld bosses, not a 
 | Job | Owner | Settled |
 | --- | --- | --- |
 | Weapons, tools, armour | Tinkers and Apotheosis | All Undergarden gear cut |
-| Mob spawn gear | Tinkers' mob equipment | The Forgotten's and Denizens' gear swapped for Tinkers builds; the spear stays mob-only |
+| Mob spawn gear | Tinkers' mob equipment | The Forgotten's and Denizens' gear swapped for Tinkers builds; Denizens throw a Tinkers javelin (Exile Compat mixins) |
 | Ores | `exile-ores` (Overworld) | Undergarden ores exist only there; diamonds off |
 | Single-item infusing | Botania's mana pool | Infuser cut; its recipes are mana infusions over rogdorium or utherium blocks |
 | Buckets | `minecraft:bucket` | Cloggrum bucket cut |

@@ -414,9 +414,10 @@ have been loaded in a game yet.
      leggings. Steel is the Act 4 metal that cloggrum stood beside. Forgotten metal heads come once #616 makes it a
      Tinkers material.
    - **Denizens** (Act 4): their wooden sword and axe become wooden Tinkers ones, the same mapping the gear ledger
-     uses for vanilla tools.
-   - **The Denizen spear stays.** `DenizenSpearAttackGoal` throws only while that exact item is held, so a swap would
-     take away the Denizens' one verb. It never reaches a player: its recipe is off, it is hidden, and
-     `#exile_frontier:cut_from_drops/undergarden` strips it from drops. Options: (a) keep it mob-only; (b) a mixin
-     that lets the goal throw a Tinkers javelin. Applied: (a).
+     uses for vanilla tools. Their spear becomes a stone-tipped Tinkers javelin (rock head, wood handle, limb and grip).
+   - **The javelin is thrown.** `DenizenSpearAttackGoal` throws only while the Undergarden spear itself is held, so
+     Exile Compat carries two mixins (`CompatPatch.UNDERGARDEN_DENIZEN_SPEARS`, active only with the Undergarden
+     loaded). The goal also accepts `#exile_compat:denizen_spears` (the spear and `tconstruct:javelin`), and the
+     thrown spear carries a copy of the held javelin, so it flies as one. The projectile keeps the mod's damage and
+     can't be picked up, because a mob threw it. Ian chose the mixin over keeping the spear mob-only (2026-11-29).
    - Dropped gear: the mobs keep their default drop chances. At Act 5, a damaged steel tool is in act.
