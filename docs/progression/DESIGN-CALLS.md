@@ -303,6 +303,13 @@ the defaults applied, are in its notes:
 - [vitae.md](families/vitae.md#design-calls-default-applied): the Demon Realm reached through two stand-in rituals
   until Ars' brazier can open it; altar tiers 4 and 5 take certus and platinum, not dungeon drops; slates in the pool
   from Act 3; the kept sigil list.
+- **Blood orbs cut (#767), default applied.** No orb fills a soul network any more: sigils pay from the body bar
+  (#383), and a recipe that wanted an orb of tier N takes that altar tier's own piece, consumed: Sands of Vitae (tier 1:
+  lava crystal, blank rune), a blank rune (tier 2: ritual stone, wood brick path), blood-stained glass (tier 3: master
+  ritual stone, stone brick path), bloodstone brick (tier 4: worn stone brick path) and a platinum ingot (tier 5:
+  obsidian brick path). The two Demon Realm rituals, which drew 80,000 and 150,000 LP from the network, cost nothing;
+  the master ritual stone, Tenebrae stones and keys stay their gates. Alternative: pay those two rituals in Liquid
+  Resonance from a jar (a Core hook), if a free entry feels cheap in play.
 
 ## materials
 
