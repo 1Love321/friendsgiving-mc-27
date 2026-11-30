@@ -522,3 +522,11 @@ Ian, 2026-11-29: MCA Reborn as the baseline. "Marriage, pregnancy, family trees 
    a rate for their own currency item. An emerald offer whose goods are a cut item (`c:hidden_from_recipe_viewers`) is
    dropped. Legendary Monsters' Stratling's emerald-block trades go that way once its gear is cut; its diamond and
    book trades are not money and stay its ledger row's business.
+
+## Enhanced Celestials (#613)
+
+1. **A blood moon is more spawns, not an invasion.** Options: (a) the blood moon stays Enhanced Celestials' own night
+   (monster spawns x2.25, no sleeping); (b) it becomes an invasion night for the Command Post (#422). Default applied:
+   (a). Invasions are Frontier's and the Command Post's one system, raised by pollution and the town; a second
+   trigger on a moon would make two systems decide when a town is attacked (rule 1). The blood moon stays a dangerous
+   night to be indoors, which the sleep block already says.
