@@ -25,7 +25,8 @@
   "redwood_wood_tone": {"stops": ["4a2420", "5d2e2a", "7c3a2e", "9a4634", "b5553c", "cb6747", "d8794f", "e28d60", "eea073"], "key": "c8674a"},
   "moss": ["2f3b1f", "3d4c26", "4b5d2e", "5a6e36", "6b8040"],
   "stone": ["2c2a29", "47433f", "66615a", "8a847b", "b0aa9f", "cbc6bb"],
-  "cassiterite": ["1c1411", "2e201a", "453024", "5f4230", "7e5a3c", "b08452"]
+  "cassiterite": ["1c1411", "2e201a", "453024", "5f4230", "7e5a3c", "b08452"],
+  "tallow": ["4a4232", "6b604a", "8d8263", "aea37f", "cbc19c", "e2d9b8"]
  },
  "families": [
   {"name": "foundry_stone", "namespace": "exile_frontier", "root": "mods/exile-frontier/src/main/resources", "pbr": "stone", "chipped": "foundry_stone", "blocks": {"loot": "breaker:#exile_frontier:foundry_breakers", "java": "mods/exile-frontier/src/main/java/com/cybersicilian/exile_frontier/registry/FrontierRegistries.java", "tags": ["exile_frontier:foundry_stone", "minecraft:mineable/pickaxe", "minecraft:wither_immune", "minecraft:dragon_immune"], "shapes": {"cobbled_foundry_stone": "cobbled_foundry_stone", "polished_foundry_stone": "polished_foundry_stone", "foundry_bricks": "foundry_brick", "foundry_tiles": "foundry_tile"}, "drops": {"foundry_stone": "cobbled_foundry_stone"}, "smelting": {"cobbled_foundry_stone": "foundry_stone"}, "mossy": {"mossy_foundry_bricks": "foundry_bricks"}, "manifest": {"file": "mods/exile-core/src/main/resources/data/exile_core/exile/families/pack.json", "family": "stone", "variant": "foundry", "stairs_of": "foundry_brick", "chisel_variants": "chiseled_foundry_stone"}}, "members": [
@@ -103,7 +104,8 @@
    {"out": "block/coppice_shoots_2", "draw": "coppice_shoots_2", "compare": "block/sweet_berry_bush_stage2", "pbr": "none"},
    {"out": "block/coppice_shoots_3", "draw": "coppice_shoots_3", "compare": "block/sweet_berry_bush_stage3", "pbr": "none"},
    {"out": "block/wattle", "draw": "wattle", "compare": "block/oak_planks"},
-   {"out": "item/withy", "draw": "withy", "compare": "item/stick", "pbr": "none"}
+   {"out": "item/withy", "draw": "withy", "compare": "item/stick", "pbr": "none"},
+   {"out": "block/rushlight", "draw": "rushlight", "compare": "block/torch", "pbr": "none"}
   ]}
  ]
 }
