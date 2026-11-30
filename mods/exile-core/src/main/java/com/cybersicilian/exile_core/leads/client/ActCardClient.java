@@ -24,15 +24,21 @@ public final class ActCardClient {
     static final ResourceLocation LAYER = ResourceLocation.fromNamespaceAndPath(ExileCore.MODID, "act_card");
     private static final int TICKS = 120, FADE_TICKS = 15;
 
-    private static int act = -1, age, queued = -1;
+    private static int act = -1, age, queued = -1, current;
 
     private ActCardClient() {}
 
     public static void init(IEventBus modBus) {
-        ActCard.onClient(a -> queued = a);
+        ActCard.onClient(card -> {
+            current = card.act();
+            if (card.show()) queued = card.act();
+        });
         modBus.addListener((RegisterGuiLayersEvent e) -> e.registerAboveAll(LAYER, ActCardClient::render));
         NeoForge.EVENT_BUS.addListener((ClientTickEvent.Post e) -> tick());
     }
+
+    /** The act this client's player is in, as the server last said (0 before it has). */
+    public static int current() { return current; }
 
     private static void tick() {
         if (act >= 0 && ++age >= TICKS) act = -1;

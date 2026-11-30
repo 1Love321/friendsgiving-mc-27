@@ -73,6 +73,9 @@ public final class ExileLeads {
 
     public static LeadProgress of(ServerPlayer player) { return player.getData(LEADS).progress(); }
 
+    /** The act the player is in: one past their latest closed chapter ({@link LeadBook#act}). */
+    public static int act(ServerPlayer player) { return book().act(of(player)); }
+
     /** Whether the player has learned a flag by closing a lead (e.g. {@code exile_core:fire}). */
     public static boolean knows(ServerPlayer player, String flag) { return of(player).knows(flag); }
 

@@ -126,6 +126,12 @@
           "takes": [
             {"from": "sereneseasons:seasons", "via": "hook", "what": "the season"},
             {"from": "weather2:storms", "via": "hook", "what": "Sky reads WS&T's storms for rain, cold, wind and wildfire"}
+          ]},
+        "act_staging": {"name": "Act staging: the act card and the widening fog", "pillar": "explore", "act": 0,
+          "role": "The world opens act by act: closing a chapter of leads plays the next act's letterboxed title card (#775), and the overworld's fog starts at about half the render distance and widens each act until Act 5 (#774). A look, never a gate.",
+          "leaf": "A look: nothing takes from it.",
+          "takes": [
+            {"from": "exile_core:ledger", "via": "gate", "what": "the act, from the leads' closed chapters"}
           ]}
       }
     },
