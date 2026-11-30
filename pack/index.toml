@@ -321,6 +321,10 @@ file = "config/garnished-server.toml"
 hash = "d0986145b8c48a15546fe14fb555c6fe6fc4bb26ae435c43c6f8c0d0babca8e7"
 
 [[files]]
+file = "config/horseman-server.toml"
+hash = "dc0fae1fec5cb0863b402a732cccad44a0fef99cf3c0f23338243c5dd15a5ff6"
+
+[[files]]
 file = "config/immersive_portals.json"
 hash = "9048dd6c24161cdbeb032cd4614c13b8cc9dd02bc0829a8cee54c5bcf36d7b2a"
 
@@ -1285,6 +1289,11 @@ metafile = true
 [[files]]
 file = "mods/healing-campfire.pw.toml"
 hash = "742d709975ec28bb22491d3abb5bc3009fbd75b8ccb2751b54f4e359a7018e73"
+metafile = true
+
+[[files]]
+file = "mods/horseman.pw.toml"
+hash = "018e97e8393dd17294a49693063a8dd4f42b2930708c4cc745ee9751f2f279c3"
 metafile = true
 
 [[files]]

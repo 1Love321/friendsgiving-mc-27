@@ -149,7 +149,8 @@ No KubeJS (ROSTER.md: data packs instead). In order of preference:
 - **Config** `pack/config/<file>` for common, client and server configs alike. NeoForge 21.1 reads server configs from `config/` (a world's `serverconfig/` only overrides them), and `defaultconfigs/` only seeds a file that does not exist yet, so a pack value there never reaches an instance that already ran.
   Write only the keys the pack changes, with a comment saying why; NeoForge fills in the rest.
 - **Exile Core data** (per-mod files only): `exile/skill_xp/<mod>.json`, `exile/furniture/<mod>.json`,
-  `exile/machine_xp/<mod>.json` (see `docs/wiring.md`). Crafting recipes are assigned to stations in
+  `exile/machine_xp/<mod>.json` (see `docs/wiring.md`), `exile/perk_uses/<mod>.json` (an item use that needs a perk:
+  `{ "horseman:copper_horn": { "perk": "farming.training", "on": "entity", "sneaking": true } }`, Core `skills/PerkUses`). Crafting recipes are assigned to stations in
   `exile/stations/<station>.json` (by recipe, output tag or mod; see `mods/exile-core/README.md`, Crafting at Act 0).
 - **Hooks and forks**: anything data can't do becomes a `hook` row and an item in the family notes for an issue.
 
@@ -188,7 +189,7 @@ configs are in `/home/user/pack-configs/server/config/`. Vanilla's data is `serv
 | `create-core` | create, create_connected, gnkinetics, petrolsparts, petrolpark, createcasing, create_mixed_casing, create_power_loader, create_mobile_packages, frogport_overhaul, create_pattern_schematics, createschematicchecker, smart_bounds, extendedwrenches, create_things_and_misc, create_dragons_plus, createcobblestone, create_ultimate_factory, mechanicals, struts |
 | `create-power` | createaddition, create_new_age, powergrid, createdieselgenerators, create_better_motors, create_stats, light_bulb_addon_create_crafts_and__addions, createbiomass |
 | `materials` | chemlib, tfmg, createmetallurgy, alloyed, create_mechanical_extruder, create_diamond_factory, createbb, createmadlab, createchromaticreturn, better_material, createoreexcavation, almostunified; createbb is Broken Bad; owns every `#c:` material tag |
-| `vehicles` | aeronautics, sable, simulated, offroad, ballastmod, createornithopterglider, create_jetpack, railways, create_train_parts, bellsandwhistles, create_bb, railwaysuntold, createtrackmap, createrailwaysnavigator, pantographsandwires, createbigcannons, creategbd |
+| `vehicles` | aeronautics, sable, simulated, offroad, ballastmod, createornithopterglider, create_jetpack, railways, create_train_parts, bellsandwhistles, create_bb, railwaysuntold, createtrackmap, createrailwaysnavigator, pantographsandwires, createbigcannons, creategbd, horseman |
 | `food` | farmersdelight, garnished, create_confectionery, createcafe, rightclickharvest |
 | `nature` | dynamictrees, dynamictreesplus, dtquark, dtterralith, complicated_bees, sereneseasons, mysticalagriculture, cucumber, weather2, coroutil |
 | `storage` | ae2, ae2wtlib, megacells, extendedae, storagedrawers, sophisticatedbackpacks, sophisticatedcore, toms_storage, createcontraptionterminals, curios, polymorph |

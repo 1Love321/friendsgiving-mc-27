@@ -375,6 +375,10 @@ have been loaded in a game yet.
 5. **Artillery from Act 3, not Act 1.** Cast iron is an Act 1 metal, but every cannon now needs a bronze mount or
    carriage, so artillery opens with base defense and pollution raids at Act 3. Option: Act 1 log and cast-iron
    cannons for early defense. Applied: Act 3.
+6. **Horseman's horn is the Herder's whistle (#337, 2026-11-29).** Options: leave the Copper Horn ungated; gate its
+   recipe; gate binding a horse to it. Applied: binding needs Herder: Training (Farming 70), through Exile Core's
+   generic `exile/perk_uses` table (an item use that needs a perk, refused with a puff of smoke); the recipe ships as
+   it is, so anyone can carry and toot a horn but only a trained herder's horse answers.
 
 ## depths
 
