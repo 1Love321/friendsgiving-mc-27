@@ -103,6 +103,10 @@ with everything except Immersive Portals, and run 9 showed Immersive Portals boo
      never applies that Sable mixin. `CompatCanceller` (the tracking canceller, now table-driven from `CompatPatch`)
      cancels it, and `SableStandupPortalMixin` (client, priority 1500) wraps the same `noCollision` call inside Immersive
      Portals' body with Sable's rule (no standing up into a sub-level, `CanFallAtleastHelper`).
+     The crash came back on 2026-11-29 (#637) in an Exile Lens `-PlensPack` client run from `pack-run/client/mods`,
+     which holds no jars of ours, so Exile Compat and this patch were absent. A full-pack client needs Exile Compat:
+     `boot-client.sh` now copies our built jars (`mods/*/dist`, `CLIENT_OURS=0` leaves them out), and a Lens pack run
+     needs `-PlensMods=exile-compat` (or the jar in the pack's `mods/`). Client confirmation rides #632.
 
    **Static sweep** (`pack/tools/mixin-clash/run.sh immersive_portals`, which reads every mixin's `@Mixin`, priority,
    injectors and `@At` targets from the jars): against Sable, Create Aeronautics (with Simulated and Offroad) and
