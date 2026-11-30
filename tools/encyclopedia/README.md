@@ -22,6 +22,6 @@ The Friendsgiving 2027 design document, bound as a skeuomorphic leather encyclop
 
 ## Gotchas
 
-- Embedded diagrams export as `[embedded content: …]` and show up as a figure note (issue #69).
+- Embedded diagrams export as `[embedded content: …]`. `book.json` → `diagrams` maps a placeholder's title (the text before `·`) to a drawn SVG plate in `plates/diagrams/`, which the build inlines in its place (#69); `draw_diagrams.py` draws them. A placeholder with no plate still shows as a figure note.
 - Phrases like "the Materials tab" become cross-references to that chapter.
 - Measuring and display share the same page classes. If you change page padding in the CSS, change it for both verso and recto, or the text will clip.
