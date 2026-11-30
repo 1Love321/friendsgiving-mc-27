@@ -123,6 +123,10 @@ one per `Ammo.Kind`: **Ammo** (arrows and rockets, Curios slot `ammo`) and **Bul
 - **Refill:** opening an arrow rack or ammo crate (`refills` kind) tops up the worn slots of that kind first
   (`gear/AmmoRefills`, rules in exile-rules `AmmoRefill`): held slots take more of the same, then an empty slot takes
   what the store holds most of. Empty slots are filled through `AmmoSlots.Store.put`.
+- **Made goods** (`gear/Wares`): `Wares.make(item, count)` is a new stack as its maker hands it over. Anything that
+  hands out made goods in code (a relic forged on a tool, a shopkeeper's offer) asks here, not `new ItemStack`;
+  compat registers a `Maker` per kind (Exile Tinkers' `compat/TinkersWares` builds Tinkers tools from iron heads
+  and wood handles, so no tool is handed over as an empty shell).
 - **Turrets** (`defense/`): `TurretBlock` with a `Kind` and a `Launcher`; `TurretBlockEntity` re-aims every
   `Turrets.Profile.interval` ticks, picks the target (`Turrets.pick`: in range and sight, invaders and raiders first,
   then nearest), aims (`Turrets.aim`, low ballistic arc) and draws a round from the containers touching it.

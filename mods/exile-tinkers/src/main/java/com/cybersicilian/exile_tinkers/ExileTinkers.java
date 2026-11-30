@@ -45,6 +45,7 @@ public final class ExileTinkers {
 
     private void commonSetup(FMLCommonSetupEvent event) {
         event.enqueueWork(FoundryBreakers::hookFrontier);
+        com.cybersicilian.exile_tinkers.compat.TinkersWares.register();
     }
 
     public static ResourceLocation id(String path) {
