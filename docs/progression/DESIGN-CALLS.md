@@ -138,6 +138,12 @@ Rulings R1-R12 that settled cross-family conflicts are in `WAVE2.md`.
 ## fauna
 
 1. **Quackling trades.** Duckling's quackling, a fisherman duck in swamps, trades in emeralds, which the pack cuts. Options: a general Core hook that turns any mod merchant's emerald trades into coins; cut the quackling. Default: keep it, with the hook pending (#640).
+2. **Locators (#426).** Alex's echolocator and endolocator and Ender Zoology's strange fish finder overlap the
+   Exploration skill's job of finding places. Options: keep; cut (Exploration finds places); keep as Exploration's
+   Act 4+ tools. Default applied: kept, each a different target (caves, End cities, fish).
+3. **Which duplicate keeps its spawn (#426).** Ten animals in two mods keep one spawn (`fauna_table.py` DEDUPE:
+   Alex's blobfish, catfish, elephant, komodo dragon and rhino over Naturalist's, Naturalist's tiger over Alex's).
+   Default applied: the richer mob stays; swapping one is a one-line change.
 
 ## fishing
 

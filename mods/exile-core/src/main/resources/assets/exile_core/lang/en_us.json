@@ -2418,5 +2418,19 @@
   "exile_core.bestiary.twilightforest.alpha_yeti.lore": "The Alpha Yeti rules the yeti cave and brings its ceiling down on you.",
   "exile_core.bestiary.twilightforest.alpha_yeti.behaviour": "Boss: throws ice, grabs and slams, and shakes ice from the ceiling. Drops alpha yeti fur, ice bombs and its trophy.",
   "exile_core.bestiary.twilightforest.snow_queen.lore": "The Snow Queen sits at the top of the aurora palace and freezes the air around her.",
-  "exile_core.bestiary.twilightforest.snow_queen.behaviour": "Boss: summons ice crystals, hurls ice and drains. Drops packed ice, snowballs and her trophy."
+  "exile_core.bestiary.twilightforest.snow_queen.behaviour": "Boss: summons ice crystals, hurls ice and drains. Drops packed ice, snowballs and her trophy.",
+  "exile_core.bestiary.naturalist.butterfly.lore": "A plain butterfly, of a kind these lands no longer keep.",
+  "exile_core.bestiary.naturalist.butterfly.behaviour": "Never wild here: Bok's butterflies are the pack's butterflies. Only its spawn egg makes one.",
+  "exile_core.bestiary.naturalist.caterpillar.lore": "It would have been a butterfly, had there been any of its kind to lay it.",
+  "exile_core.bestiary.naturalist.caterpillar.behaviour": "Never wild here: it hatches only from Naturalist's butterfly, which is off. Bok's caterpillars take its place.",
+  "exile_core.bestiary.naturalist.crab.lore": "A beach crab, outnumbered by its cousins.",
+  "exile_core.bestiary.naturalist.crab.behaviour": "Never wild here: the beaches keep Quark's and Friends&Foes' crabs. Only its spawn egg makes one.",
+  "exile_core.bestiary.naturalist.dragonfly.lore": "A dragonfly of the reeds, whose wings no spider ever wanted.",
+  "exile_core.bestiary.naturalist.dragonfly.behaviour": "Never wild here: Critters and Companions' dragonfly is the pack's dragonfly. Only its spawn egg makes one.",
+  "exile_core.bestiary.naturalist.duck.lore": "A river duck, of a breed the rivers lost to the mallard.",
+  "exile_core.bestiary.naturalist.duck.behaviour": "Never wild here: Duckling's ducks are the pack's ducks, and its meat and eggs merge into theirs. Only its spawn egg makes one.",
+  "exile_core.bestiary.naturalist.rat.lore": "A wild rat, the kind that lives in the woods and keeps out of towns.",
+  "exile_core.bestiary.naturalist.rat.behaviour": "Never wild here: Exile Legends' rat, the one that raids food stores, is the pack's rat. Only its spawn egg makes one.",
+  "exile_core.bestiary.naturalist.turkey.lore": "A wild turkey, in a land whose turkeys are farmed.",
+  "exile_core.bestiary.naturalist.turkey.behaviour": "Never wild here: Hybrid Birds' turkey is the pack's turkey. Only its spawn egg makes one."
 }

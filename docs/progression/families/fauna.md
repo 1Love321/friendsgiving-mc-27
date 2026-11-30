@@ -27,7 +27,7 @@ and every file below from it, and `--check` reports anything stale. DIR is a con
 | Spawns | Ten duplicate animals have one spawn: `neoforge:remove_spawns` (which runs after every add) takes out Naturalist's blobfish, catfish, elephant, komodo dragon and rhino (Alex's are richer), Alex's tiger (Naturalist's has four coats), and Naturalist's butterfly, caterpillar, rat and crab (Bok's butterflies, the settlement rat and Friends&Foes' crab cover them) | `datapacks/.../naturalist/neoforge/biome_modifier/exile_fauna_dedupe.json` |
 | Enchantments | Ender Zoology's and Alex's eight enchantments are on no table, trade or loot, because the vanilla family's enchantment tags replace every jar's lists | rows only |
 
-## Calls left to Ian (DESIGN-CALLS, issue #426)
+## Calls and checks (DESIGN-CALLS fauna, issue #426)
 
 - **Cosmetic hats** (decided 2026-11-29, Ian): the fedora, sombrero, novelty hat, frontiersman's cap, kimono, antler
   headdress, the three Enderman Overhaul hoods and the Wildfire's crown are **vanity only**. They are in
@@ -42,6 +42,10 @@ and every file below from it, and `--check` reports anything stale. DIR is a con
   ledger kind `miniboss`, no core and no ladder rung). The Wildfire keeps its crown fragments, and the crown they make
   is a vanity trophy.
 - **Which duplicate stays:** the dedupe list above is a default; swapping one is a one-line change in the table.
+- **Hunt trophies (#299):** nothing per species. Core's `HuntBanners` makes every species' banner from its spawn
+  egg's colours, so all 196 pages' mobs have one.
+- **Client and spawn check** (vanity slots, a worn cloak, mobs in their biomes, the dedupe in a real world, ETF
+  retextures): on the 0.2.0 playtest checklist (#672) and the consolidated boot (#632).
 
 ## Gotchas
 
@@ -56,8 +60,9 @@ and every file below from it, and `--check` reports anything stale. DIR is a con
 - Lore and behaviour lines (#426): `hostile_book.py` holds them for the seven mods' 149 pages, as `book.py` does for wave 1.
   `book_lines.py` writes both tables onto the pages that exist and into Core's `en_us.json`, touching nothing else, so it
   runs without the content index (`--check` to verify). `gen_fauna.py` points its pages at the keys, so a rerun keeps
-  them. Seven Naturalist pages (duck, turkey, dragonfly, crab, butterfly, caterpillar, rat) still have no lines: they
-  are the species the two fauna generators disagree on (switched off, or owned by another mod), left for that decision.
+  them. The seven switched-off Naturalist pages (duck, turkey, dragonfly, crab, butterfly, caterpillar, rat) are kept
+  for spawn eggs and kin; their lines say which mod's animal is the pack's one (2026-11-29, #426), and a world that
+  cannot spawn them hides them (#710).
 - Hides are tanned on the drying rack (2026-11-29): Naturalist's hide and Alex's kangaroo hide are in
   `#exile_core:raw_hides`, their leather shortcuts (smelting, the 2x2) are cut, and any mob's leather drop becomes
   `exile_core:raw_hide`. Tailoring's Tanning Pits (leather grades) are still to come. The two recipe-cut rows are
