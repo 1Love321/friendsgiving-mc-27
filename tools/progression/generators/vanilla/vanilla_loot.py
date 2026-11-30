@@ -75,12 +75,21 @@ def _drop(item, lo, hi):
          "count": {"type": "minecraft:uniform", "min": 0.0, "max": 1.0}}]}]}
 
 
+def _stock(item, lo, hi):
+    """One pool: lo-hi of item, no Looting (chest stock)."""
+    return {"bonus_rolls": 0.0, "rolls": 1.0, "entries": [{"type": "minecraft:item", "name": item, "functions": [
+        {"function": "minecraft:set_count", "add": False,
+         "count": {"type": "minecraft:uniform", "min": float(lo), "max": float(hi)}}]}]}
+
+
 # Pack jobs the bestiary pages promise (#439): Naturalist's fat is the one lard and blubber, its fur the one fur
 # lining. Manure is not a drop: fed livestock leave night soil (Exile Core body/continence/LivestockNightSoil).
+# The bonus chest's axe and pickaxe have no cast at Act 0 (cast_for), so it gives flint to knap the first heads (#764).
 JOBS = {
     "entities/pig": [_drop("naturalist:fat", 0, 1)],
     "entities/polar_bear": [_drop("naturalist:fat", 1, 2), _drop("naturalist:fur", 0, 2)],
     "entities/wolf": [_drop("naturalist:fur", 0, 1)],
+    "chests/spawn_bonus_chest": [_stock("minecraft:flint", 2, 4)],
 }
 
 GEAR_RE = re.compile(r"minecraft:(.*_(sword|pickaxe|axe|shovel|hoe|helmet|chestplate|leggings|boots)|bow|crossbow|"

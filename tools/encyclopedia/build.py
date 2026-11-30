@@ -409,7 +409,9 @@ def main() -> int:
         "index": build_index(chapters),
     }
     payload = json.dumps(data, ensure_ascii=False, separators=(",", ":")).replace("</", "<\\/")
-    template = (HERE / "template.html").read_text(encoding="utf-8")
+    # the template's /*@include FILE*/ lines take the partials beside it (book.css, book-*.js), inlined whole
+    template = re.sub(r"^/\*@include ([\w.-]+)\*/\n", lambda m: (HERE / m.group(1)).read_text(encoding="utf-8"),
+                      (HERE / "template.html").read_text(encoding="utf-8"), flags=re.M)
     if DIAGRAMS:  # the plates' styles, kept out of the template
         template = template.replace("</style>", (HERE / "plates" / "diagrams" / "diagrams.css").read_text(encoding="utf-8") + "</style>", 1)
     page = template.replace("/*__BOOK_DATA__*/{}", payload).replace("__BOOK_TITLE__", html.escape(book["title"]))

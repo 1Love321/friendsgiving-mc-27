@@ -1,18 +1,19 @@
 #!/usr/bin/env python3
 """Build the progression ledger into game data, and check it.
 
-    python3 tools/progression/build.py [--index DIR] [--coverage [FAMILY]] [--check] [--verify]
+    python3 tools/progression/build.py [--index DIR] [--coverage [FAMILY]] [--check] [--verify | --write]
 
-Reads docs/progression/ledger/*.csv (columns in docs/progression/README.md) and writes:
+Reads docs/progression/ledger/*.csv (columns in docs/progression/README.md) and, with --write, writes:
   - datapacks/exile-progression/data/c/tags/item/hidden_from_recipe_viewers.json  (cut, hide and merge rows)
   - mods/exile-core/src/main/resources/data/exile_core/exile/progression/<family>.json  (act and gate per id)
   - docs/progression/cuts.md  (every cut and merge with what replaces it)
   - docs/progression/coverage.md  (per mod: how many of its items and blocks have a row)
 Globs and tags in the item column are expanded against the content index (default /home/user/content-index, built by
-index_jars.py). Without an index the generated files are left as they are and only the rows are validated.
+index_jars.py). Without an index only cuts.md is generated (the rest needs the index) and the rows are validated.
+Only --write writes files; every other run is a report that names how many generated files a --write would change.
 --check exits non-zero on any invalid row. --coverage prints the ids no row covers (for one family, or all).
---verify (needs --index) writes nothing: it exits non-zero when a committed output differs from what a regeneration
-would write, naming the files (a hand merge or a ledger edit nobody regenerated). tools/progression/regen.sh runs both.
+--verify (needs --index) exits non-zero when a committed output differs from what a regeneration would write, naming
+the files (a hand merge or a ledger edit nobody regenerated). tools/progression/regen.sh runs them.
 """
 import csv, fnmatch, glob, json, os, re, sys
 from collections import defaultdict
@@ -182,21 +183,19 @@ def write_text(path, text):
     OUT[path] = text
 
 
-def flush(verify):
-    """Write every output, or with verify list those whose file differs and return how many."""
+def flush(write):
+    """Write every output whose file differs (write), or only list them; return the paths that differ."""
     stale = []
     for path, text in sorted(OUT.items()):
         old = open(path, encoding="utf-8").read() if os.path.exists(path) else None
-        if verify:
-            if old != text:
-                stale.append(os.path.relpath(path, ROOT))
-        elif old != text:
+        if old == text:
+            continue
+        stale.append(os.path.relpath(path, ROOT))
+        if write:
             os.makedirs(os.path.dirname(path), exist_ok=True)
             with open(path, "w", encoding="utf-8") as f:
                 f.write(text)
-    for f in stale:
-        print("STALE", f)
-    return len(stale)
+    return stale
 
 
 def main(argv):
@@ -263,14 +262,18 @@ def main(argv):
         what = (r.get("name") or "") + (" " if r.get("name") else "") + "`" + r["item"] + "`"
         text += f"| {r['_family']} | {r['mod']} | {what} | {r['change']} | {r.get('replaced_by', '')} | {r.get('notes', '').replace('|', '/')} |\n"
     write_text(os.path.join(ROOT, "docs/progression/cuts.md"), text)
-    verify = "--verify" in argv
-    if verify and idx is None:
-        print("ERROR --verify needs --index DIR (a full content index: tools/progression/index_pack.sh)")
+    verify, write = "--verify" in argv, "--write" in argv
+    if verify and (write or idx is None):
+        print("ERROR --verify needs --index DIR (a full content index: tools/progression/index_pack.sh) and no --write")
         sys.exit(2)
-    stale = flush(verify)
-    if verify:
-        print(f"{len(OUT)} generated files; {stale} differ from a regeneration" + (": run tools/progression/regen.sh" if stale else ""))
-    if ("--check" in argv and errors) or stale:
+    stale = flush(write)
+    if write:
+        print(f"{len(OUT)} generated files; wrote {len(stale)}")
+    else:
+        for f in stale:
+            print("STALE", f)
+        print(f"{len(OUT)} generated files; {len(stale)} differ from a regeneration" + (": run with --write, or tools/progression/regen.sh" if stale else ""))
+    if ("--check" in argv and errors) or (verify and stale):
         sys.exit(1)
 
 
