@@ -342,7 +342,7 @@ source at server start (`world/rings/`), and the layout is data: `data/exile_wil
 
 - **The climate map still decides first.** Tectonic's terrain, Terralith's biomes and ours (through TerraBlender)
   pick every column as before. The ring layer only filters, so terrain shape never changes.
-- **Rings, drafted until the progression pass confirms the acts:**
+- **Rings** (acts confirmed against the ledger, DESIGN-CALLS "world generation: the rings"; the Reaches take no quadrant):
 
   | Ring | Radius | Acts | Brings |
   |---|---|---|---|
@@ -396,8 +396,8 @@ source at server start (`world/rings/`), and the layout is data: `data/exile_wil
   border is #158's job.
 - **Climate and soil** come from the biome (Exile Core), so they follow the rings: the world warms, dries, freezes and
   turns volcanic as you go out. **Redwood groves** sit in the Frontier ring. The four Reaches are
-  their own pillar dimensions at Act 10, not part of this map; the outer ring is the Outlands. The act per ring waits
-  on the progression pass.
+  their own pillar dimensions at Act 10, not part of this map; the outer ring is the Outlands, one ring with no
+  quadrant split. Cell size, warp and radii are tuned in #638.
 - **Existing worlds** keep their wrapper in level.dat. Changing the JSON changes only chunks not yet generated.
 
 ## Landmarks

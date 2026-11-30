@@ -568,3 +568,16 @@ is in `docs/invasions-and-command.md` § "Settled by default".
    the art lane draws it.
 4. **Building view later:** the post's roster grows a stockpiles-and-rooms tab once #27 reads them from the world.
    Applied: not built now.
+
+## world generation: the rings (#106)
+
+1. **Act per ring, confirmed against the ledger.** Wake 0, Settling 1 to 2, Frontier 3 to 4, Hardlands 5 to 6,
+   Outlands 7 to 9 (`rings/overworld.json`, docs/worldgen.md "The world in rings"). Checked against the gate column
+   of the content each ring's `guaranteed` biomes hold: the Lantern (dark forest, Settling) is Act 1, Foliaath and its
+   seed (jungle, Frontier) Act 3, Frostmaw, the Bluff and the Monastery (snow, Hardlands) Act 5. None of these sits in
+   a ring later than its act. Default applied; no change to the data.
+2. **The Reaches take no quadrant.** Settled with the bosses call 1: the four Reaches are Act 10 pillar dimensions,
+   reached from their gates, so the Outlands are one ring with no quadrant split, and nothing in `rings/overworld.json`
+   reads a bearing. Where the Reach gates stand is the Reaches' own placement, not the ring layout's. Default applied.
+3. **Tuning moves to #638.** `cell_size` (320), `warp` (96), the lists and the radii are tuned there and in the
+   post-wave look (#632); the optional in-game ring map stays a want, not a gate (`tools/ring_map.py` draws it).
