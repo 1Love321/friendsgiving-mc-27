@@ -275,7 +275,7 @@ def swap_loot(o):
                 changed = True
                 if LOOT_SWAP[e["name"]] is None:
                     continue
-                e = dict(e, name=LOOT_SWAP[e["name"]])
+                e = coins_for(e) if e["name"] == "minecraft:emerald" else dict(e, name=LOOT_SWAP[e["name"]])
             e, c = swap_loot(e)
             out.append(e)
             changed |= c
@@ -289,13 +289,25 @@ def swap_loot(o):
     return o, False
 
 
+def coins_for(e):
+    """An emerald entry as copper coins, ten to the emerald (rule 8: no emeralds; the vanilla family's rate)."""
+    def ten(c):
+        return c * 10 if isinstance(c, (int, float)) else {k: v * 10 if k in ("min", "max") else v for k, v in c.items()}
+    fs = [dict(f, count=ten(f["count"])) if f.get("function", "").endswith("set_count") and "count" in f else f
+          for f in e.get("functions", [])]
+    if not any(f.get("function", "").endswith("set_count") for f in fs):
+        fs.insert(0, {"function": "minecraft:set_count", "count": 10})
+    return dict(e, name="exile_commons:copper_coin", functions=fs)
+
+
 def strip_loot(o, gone):
-    """Remove entries naming a gone item; drop pools left empty. Returns (new, changed)."""
+    """Remove entries naming a gone item, pay emeralds in coins; drop pools left empty. Returns (new, changed)."""
     changed = False
     pools = []
     for pool in o.get("pools", []):
-        entries = [e for e in pool.get("entries", []) if e.get("name") not in gone]
-        if len(entries) != len(pool.get("entries", [])):
+        entries = [coins_for(e) if e.get("name") == "minecraft:emerald" else e
+                   for e in pool.get("entries", []) if e.get("name") not in gone]
+        if len(entries) != len(pool.get("entries", [])) or entries != [e for e in pool.get("entries", []) if e.get("name") not in gone]:
             changed = True
         if entries:
             pools.append(dict(pool, entries=entries))

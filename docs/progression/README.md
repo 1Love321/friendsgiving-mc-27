@@ -167,10 +167,14 @@ No KubeJS (ROSTER.md: data packs instead). In order of preference:
 
 ## Content index
 
-`/home/user/content-index/<jar>.json` (regenerate with `tools/progression/index_jars.py OUT JARS...` on the Mac, from
-`~/Documents/Projects/friendsgiving-mc-27-pack/pack-run/client/mods`) lists every jar's mods, items, blocks, en_us names
-(`lang`), recipes (full JSON), loot tables (full JSON), tags, worldgen and nested jars (`jarjar`). The installed default
-configs are in `/home/user/pack-configs/server/config/`. Vanilla's data is `server-1.21.1-...-extra.json`.
+`tools/progression/index_pack.sh OUT_DIR [PACK_RUN]` builds the whole pack's index from what `pack/tools/boot-test.sh`
+installed in `pack-run/` (every client and server jar, Minecraft, NeoForge, the Tide fork and our own mods' resource
+roots), warning about any `pack/mods` jar that isn't installed. `tools/progression/regen.sh [--check]` indexes into
+`pack-run/content-index` and regenerates (or checks) every generated progression file from it. Each
+`OUT_DIR/<jar>.json` lists that jar's mods, items, blocks, en_us names (`lang`), recipes (full JSON), loot tables (full
+JSON), tags, worldgen and nested jars (`jarjar`); Minecraft's own is `1.21.1.json`. Pass the folder to the tools as
+`--index DIR`; some older generators still default to `/home/user/content-index`. The installed default configs are in
+`pack-run/server/config/`.
 
 ## Decisions since the doc copy
 
