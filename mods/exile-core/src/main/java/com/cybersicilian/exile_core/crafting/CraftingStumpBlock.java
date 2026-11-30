@@ -54,6 +54,9 @@ public final class CraftingStumpBlock extends BaseEntityBlock {
 
     public StationKind kind() { return kind; }
 
+    /** Which station file this block works by: its skill, reach, cell costs and the recipes it owns. */
+    public net.minecraft.resources.ResourceLocation station() { return kind.id(); }
+
     /** The kind of station a block state is ({@link StationKind#STUMP} for anything else). */
     public static StationKind kind(BlockState state) {
         return state.getBlock() instanceof CraftingStumpBlock b ? b.kind : StationKind.STUMP;

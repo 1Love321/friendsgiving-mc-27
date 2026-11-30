@@ -60,6 +60,18 @@
     {
       "id": "vinery:taiga_grape_seeds_white",
       "required": false
+    },
+    {
+      "id": "farm_and_charm:barley_seeds",
+      "required": false
+    },
+    {
+      "id": "farm_and_charm:oat_seeds",
+      "required": false
+    },
+    {
+      "id": "farm_and_charm:lettuce_seeds",
+      "required": false
     }
   ]
 }

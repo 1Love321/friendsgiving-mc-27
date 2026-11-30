@@ -33,10 +33,16 @@ public record StationKind(ResourceLocation id, int cap, float top, float span, V
     public static final StationKind WORKBENCH = add("workbench", 4, 14, 14, Block.box(0, 0, 0, 16, 14, 16));
     public static final StationKind ENGINEERING_BENCH = add("engineering_bench", 5, 14, 15, Block.box(0, 0, 0, 16, 14, 16));
     public static final StationKind GRAND_ASSEMBLY_TABLE = add("grand_assembly_table", 6, 14, 15, Block.box(0, 0, 0, 16, 14, 16));
+    /** The kitchen's prep table: the stump's 3x3 on a butcher's block, for dishes only (not a general station). */
+    public static final StationKind PREP_TABLE = add("prep_table", 3, 12, 12, Block.box(1, 0, 1, 15, 12, 15), false);
 
     private static StationKind add(String path, int cap, float topPx, float spanPx, VoxelShape shape) {
+        return add(path, cap, topPx, spanPx, shape, true);
+    }
+
+    private static StationKind add(String path, int cap, float topPx, float spanPx, VoxelShape shape, boolean general) {
         StationKind k = new StationKind(ResourceLocation.fromNamespaceAndPath(ExileCore.MODID, path), cap,
-                topPx / 16f, spanPx / 16f, shape, true);
+                topPx / 16f, spanPx / 16f, shape, general);
         KINDS.put(k.id(), k);
         return k;
     }

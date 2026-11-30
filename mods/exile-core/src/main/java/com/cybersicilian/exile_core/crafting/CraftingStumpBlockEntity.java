@@ -76,6 +76,9 @@ public final class CraftingStumpBlockEntity extends BlockEntity implements Keeps
     /** The station its recipes are assigned to ({@code exile/stations}). */
     public net.minecraft.resources.ResourceLocation station() { return kind.id(); }
 
+    /** The station file this block works by (the stump's, the prep table's, a bench's). */
+    public net.minecraft.resources.ResourceLocation stationId() { return kind.id(); }
+
     /** The grid's side when fully inlaid. */
     public int size() { return size; }
 
@@ -104,6 +107,15 @@ public final class CraftingStumpBlockEntity extends BlockEntity implements Keeps
     }
 
     NonNullList<ItemStack> items() { return items; }
+
+    /** The item laid on a cell (empty if none). */
+    public ItemStack at(int row, int col) { return items.get(row * size + col); }
+
+    /** Replaces the item on a cell, as hand tool work does (a rolling pin turns dough into crust in place). */
+    public void setAt(int row, int col, ItemStack stack) {
+        items.set(row * size + col, stack);
+        changed();
+    }
 
     void setItem(int row, int col, ItemStack stack) { items.set(row * size + col, stack); }
 
@@ -291,13 +303,18 @@ public final class CraftingStumpBlockEntity extends BlockEntity implements Keeps
                 else give(player, back);
             }
             out.onCraftedBy(level, player, out.getCount());
+            // a Cooking station (the prep table) makes dishes: stamped with batch day and grade, trained as Cooking
+            boolean dish = station.skill() == com.cybersicilian.exile.rules.Skill.COOKING
+                    && com.cybersicilian.exile_core.food.FoodStacks.food(out) != null;
+            if (dish) com.cybersicilian.exile_core.food.Cooking.dishCooked(player, out, level, null);
             // the stump is a crafting grid too: hints and Leads hear what was made here
             com.cybersicilian.exile_core.hints.ExileHints.fire(player, "craft", out.copy());
             double xp = used * station.xpPerIngredient();
             String key = "make:" + BuiltInRegistries.ITEM.getKey(out.getItem());
             if (shown.isEmpty()) shown = out.copy();
             give(player, out);
-            if (n == 0) ExileXp.awardFirst(player, station.skill(), xp, key);
+            if (dish) { /* Cooking.dishCooked trained it */ }
+            else if (n == 0) ExileXp.awardFirst(player, station.skill(), xp, key);
             else ExileXp.award(player, station.skill(), xp);
             made++;
         }
