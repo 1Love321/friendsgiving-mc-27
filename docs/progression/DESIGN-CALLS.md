@@ -392,3 +392,25 @@ have been loaded in a game yet.
 3. **Aquamirae's names (licence).** The Obscuria Modding License forbids presenting the mod under another name. The
    pack's rename rule therefore applies to in-game item and mob names in our resource pack only, and the mod list and
    credits keep "Aquamirae". Applied: no rename yet; the style pass does it this way.
+
+## food and camp: Rustic Delight, Healing Campfire, Crops Love Rain, Scholar (#605)
+
+Added at Ian's request on 2026-11-29 and fitted under the wire-in pass (AGENTS.md, "Boot tests paused"). Defaults
+applied by config; the boot check is deferred to #632.
+
+1. **Rustic Delight keeps its bell peppers, pancakes and cheesecakes, and turns off its coffee, cotton and calamari**
+   (rule 1). Create Cafe owns coffee, and HerbalBrews brews it too. Cotton only made string, paper and canvas, and
+   each of those already has its own way. Squid already drop calamari through Alex's Mobs Continued Delight.
+   Villager and wandering trader trades are off (rule 8), and so are its potions (no brewing stand).
+   `pack/config/rusticdelight-common.toml`. Option: bring cotton back if a later system needs a farmed fibre with a
+   verb of its own. The food ledger rows (calories, station, act) are still owed (#605).
+2. **Healing Campfire is the camp's rest verb:** regeneration I within 6 blocks of a *lit* campfire (shipped: 16).
+   It heals passive mobs as well. Exile Core's campfires burn their fuel down and go out in rain, so the fuel is
+   what the healing costs. Soul campfires work the same way. `pack/config/serilum/healingcampfire.json`.
+3. **Crops Love Rain is kept as shipped:** crops under open rain get extra growth ticks. It is the "wet" side of the
+   planned per-crop rainfall bands (#21). Revisit when those bands land, so that rain growth and irrigation (#475)
+   don't stack past the band.
+4. **Scholar is kept as shipped.** It adds no items or recipes, only the book screens, book dyeing, and mobs that now
+   and then carry or drop a book. Its verb is writing and reading books. The guide books are untouched (the Ledger
+   replaces those).
+

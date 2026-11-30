@@ -389,8 +389,16 @@ file = "config/rightclickharvest.json5"
 hash = "3b24a0a102084fb06c33f2bf8e231d4b2438c36c95161102dd5092f62ed4ec5d"
 
 [[files]]
+file = "config/rusticdelight-common.toml"
+hash = "665d686c1db45d75f9929547ca3578bbdf72244c6d0abfdc0fa7b8f2c9681b95"
+
+[[files]]
 file = "config/sable-server.toml"
 hash = "b56b169d0f244b32f0c9a9b58e70669c78f6a8b529b9f1e56fe2ffc028b8fa3f"
+
+[[files]]
+file = "config/serilum/healingcampfire.json"
+hash = "8b4a7de1c73da391293ebe72f2cf408275a6f69d81d5a5499f0f9a98458147c0"
 
 [[files]]
 file = "config/serilum/justmobheads.json"
