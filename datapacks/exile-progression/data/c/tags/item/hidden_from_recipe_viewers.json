@@ -24094,6 +24094,14 @@
       "required": false
     },
     {
+      "id": "hybrid_birds:cooked_duck",
+      "required": false
+    },
+    {
+      "id": "hybrid_birds:duck",
+      "required": false
+    },
+    {
       "id": "immersive_portals:command_stick",
       "required": false
     },

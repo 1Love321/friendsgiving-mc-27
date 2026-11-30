@@ -2499,7 +2499,7 @@
     {
       "id": "hybrid_birds:cooked_duck",
       "act": 0,
-      "change": "keep"
+      "change": "merge"
     },
     {
       "id": "hybrid_birds:cooked_egg",
@@ -2529,7 +2529,7 @@
     {
       "id": "hybrid_birds:duck",
       "act": 0,
-      "change": "keep"
+      "change": "merge"
     },
     {
       "id": "hybrid_birds:duck_egg",

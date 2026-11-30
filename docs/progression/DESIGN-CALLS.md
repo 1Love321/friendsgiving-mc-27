@@ -109,6 +109,10 @@ Rulings R1-R12 that settled cross-family conflicts are in `WAVE2.md`.
 7. **Macaw's Holidays: seasonal or gated (#570).** Applied: gated like the rest, at the station of its material, by its
    inputs' act (most of it Act 0); nothing is limited to a season.
 
+## fauna
+
+1. **Quackling trades.** Duckling's quackling, a fisherman duck in swamps, trades in emeralds, which the pack cuts. Options: a general Core hook that turns any mod merchant's emerald trades into coins; cut the quackling. Default: keep it, with the hook pending (#640).
+
 ## food
 
 1. **Knives become Tinkers daggers.** Options: keep FD knives as kitchen tools (not weapons); cut to the dagger. Recommend
