@@ -13,6 +13,10 @@ black), not edits of Tinkers' javelin or sledge hammer:
 Each part is a shade function of (a, p): `a` runs along the tool's diagonal toward the tip, `p` across it (negative
 toward the top-left, the lit side), both in 16-px units, so one design draws the 16 px sprite and the 32 px large
 one. Shade 1 is the rim, 6 the brightest highlight; they map to Tinkers' grey stops.
+
+Gun parts (#492) are 16 px part icons: a barrel with a muzzle swell, a breech plug and a sight bead; a flintlock
+(teardrop lockplate, cock gripping its flint, frizzen over the pan), drawn by hand; and a stock with a dropped butt,
+a slim wrist and a forend channelled for the barrel.
 """
 from __future__ import annotations
 
@@ -25,7 +29,7 @@ import numpy as np
 from PIL import Image
 
 ROOT = os.path.abspath(os.path.join(os.path.dirname(__file__), "../../.."))
-TEX = os.path.join(ROOT, "mods/exile-tinkers/src/main/resources/assets/exile_tinkers/textures/item/tool")
+ITEM = os.path.join(ROOT, "mods/exile-tinkers/src/main/resources/assets/exile_tinkers/textures/item")
 GREYS = (0, 63, 102, 140, 178, 216, 255)
 Shape = Callable[[float, float], bool]
 # (size, axis shift, scale): the large sprite is drawn at 2x and slid back along the axis, as Tinkers' are.
@@ -90,6 +94,55 @@ def hammer_back(a, p, broken=False):
     return abs(a - mid) <= 2.0 * (1 - t) + 0.25
 
 
+def gun_barrel(a, p):
+    tube = -13.0 <= a <= 12.0 and abs(p) <= 2.0
+    swell = 11.0 <= a <= 13.0 and abs(p) <= 2.6          # the muzzle
+    tang = -14.0 <= a <= -10.0 and 1.0 <= p <= 4.0       # the breech tang, which screws to the stock
+    bead = 8.0 <= a <= 9.0 and -4.0 <= p <= -2.0         # the front sight, on top
+    return tube or swell or tang or bead
+
+
+def gun_stock(a, p):
+    butt = -14.0 <= a <= -5.0 and -3.0 <= p <= 2.0 + 5.0 * (-5.0 - a) / 9.0
+    wrist = -5.0 <= a <= -1.0 and abs(p) <= 1.6
+    forend = -1.0 <= a <= 12.0 and -2.0 <= p <= 2.6
+    return butt or wrist or forend
+
+
+GUN_LOCK = [
+    "................",
+    "................",
+    "..111...........",
+    ".15561..........",
+    ".14431...1......",
+    "..1331..151.....",
+    "...131..1441....",
+    "...1431.1431....",
+    ".1111111114311..",
+    "1566655555543211",
+    "1555544444433321",
+    "1444433333332221",
+    ".11133322222111.",
+    "....1222211.....",
+    ".....1111.......",
+    "................",
+]
+GUN_DETAIL = {
+    "barrel": lambda a, p, s: 6 if p == -1 and abs(a) < 10 else (s - 2 if -1 <= a <= 0 else s),  # bore line, a band       # the bore's lit line
+    "stock": lambda a, p, s: s - 2 if -2.0 <= p <= -1.0 and a > -1.0 else s,          # the barrel channel
+}
+
+
+def ascii_sprite(art: list[str]) -> Image.Image:
+    out = np.zeros((16, 16, 4), np.uint8)
+    for y, row in enumerate(art):
+        for x, ch in enumerate(row):
+            if ch != ".":
+                g = GREYS[int(ch)]
+                out[y, x] = (g, g, g, 255)
+    return Image.fromarray(out, "RGBA")
+
+
 PARTS: dict[str, dict[str, Callable]] = {
     "spear": {"head": spear_head, "head_broken": lambda a, p: spear_head(a, p, True), "guard": spear_guard,
               "grip": spear_grip, "handle": spear_handle},
@@ -126,11 +179,14 @@ def draw(shape: Callable, detail: Callable | None, size: int, shift: float, scal
 
 
 def outputs() -> dict[str, Image.Image]:
-    out = {}
+    """Path under textures/item (without .png) -> greyscale sprite."""
+    out = {"gun/lock": ascii_sprite(GUN_LOCK)}
+    for name, shape in (("barrel", gun_barrel), ("stock", gun_stock)):
+        out[f"gun/{name}"] = draw(shape, GUN_DETAIL[name], 16, 0.0, 1.0)
     for tool, parts in PARTS.items():
         for name, shape in parts.items():
             for prefix, (size, shift, scale) in SIZES.items():
-                out[f"{tool}/{prefix}{name}"] = draw(shape, DETAIL.get(name.split("_")[0]), size, shift, scale)
+                out[f"tool/{tool}/{prefix}{name}"] = draw(shape, DETAIL.get(name.split("_")[0]), size, shift, scale)
     return out
 
 
@@ -143,9 +199,11 @@ def sheet(images: dict[str, Image.Image]) -> Image.Image:
                 names = [n for n in parts if not n.endswith("_broken")]
                 im = Image.new("RGBA", (SIZES[prefix][0],) * 2)
                 for n in sorted(names, key=lambda n: n != "handle"):
-                    key = f"{tool}/{prefix}{n}_broken" if broken and f"{tool}/{prefix}{n}_broken" in images else f"{tool}/{prefix}{n}"
+                    key = f"tool/{tool}/{prefix}{n}"
+                    key = key + "_broken" if broken and key + "_broken" in images else key
                     im.alpha_composite(images[key])
                 tiles.append(im.resize((128, 128), Image.NEAREST))
+    tiles += [images[f"gun/{n}"].resize((128, 128), Image.NEAREST) for n in ("barrel", "lock", "stock")]
     o = Image.new("RGBA", (len(tiles) * 136, 128), (52, 52, 60, 255))
     for i, t in enumerate(tiles):
         o.alpha_composite(t, (i * 136, 0))
@@ -155,7 +213,7 @@ def sheet(images: dict[str, Image.Image]) -> Image.Image:
 def main(argv: list[str]) -> int:
     imgs, stale = outputs(), []
     for rel, img in imgs.items():
-        path = os.path.join(TEX, rel + ".png")
+        path = os.path.join(ITEM, rel + ".png")
         buf = io.BytesIO()
         img.save(buf, "PNG")
         if "--check" in argv:
