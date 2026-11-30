@@ -1,5 +1,5 @@
 {
-  "_doc": "The pack's shared material ramps (hex, darkest first), so every texture of a material uses the same shades. Draw with these before inventing a ramp; add a material here, once, when a new one is needed. Sources: fired_clay and copper from the shipped crock and copper coin, stone from the loose stones, brass and ink from Exile Core's Bezel (hud/client/Bezel.java), parchment from the UI kit (tools/gui/kit_textures.py), resonance from tools/textures/mystical_agriculture.json (the style guide's one blue-white), iron from families.json. Act signature colours follow the design document's Look table: Acts 0-1 warm browns, 1-3 brass/copper/riveted iron/Starglass gold, 4-5 blackened iron/cobalt/molten orange, 6 sculk teal/bone, 7 white-gold/obsidian/steel, 8-9 enamel/chrome/violet, 10 per Reach, 11 void black. Outline rule: an item's rim is the darkest shade of the material it bounds, never pure black (ink is the one near-black, for leather, soot and shadow only). Oritech materials (nickel, platinum, uranium, electrum, duratium, biosteel, silicon, plastic, biomass, adamant, energite, fluxite) are from tools/textures/oritech_blocks.py, keeping each material's Oritech hue on a vanilla-plus ramp.",
+  "_doc": "The pack's shared material ramps (hex, darkest first), so every texture of a material uses the same shades. Draw with these before inventing a ramp; add a material here, once, when a new one is needed. Sources: fired_clay and copper from the shipped crock and copper coin, stone from the loose stones, brass and ink from Exile Core's Bezel (hud/client/Bezel.java), parchment from the UI kit (tools/gui/kit_textures.py), resonance from tools/textures/mystical_agriculture.json (the style guide's one blue-white), iron from families.json; silver is iron's greys with one brighter glint and diamond a gem ramp calmer than vanilla's (saturation about 0.55), both from the coins (tools/textures/coins.py); halite is salt with a faint pink, so rock salt never reads as sea salt or sugar. Act signature colours follow the design document's Look table: Acts 0-1 warm browns, 1-3 brass/copper/riveted iron/Starglass gold, 4-5 blackened iron/cobalt/molten orange, 6 sculk teal/bone, 7 white-gold/obsidian/steel, 8-9 enamel/chrome/violet, 10 per Reach, 11 void black. Outline rule: an item's rim is the darkest shade of the material it bounds, never pure black (ink is the one near-black, for leather, soot and shadow only). Oritech materials (nickel, platinum, uranium, electrum, duratium, biosteel, silicon, plastic, biomass, adamant, energite, fluxite) are from tools/textures/oritech_blocks.py, keeping each material's Oritech hue on a vanilla-plus ramp.",
   "ramps": {
     "fired_clay": ["2e2118", "4a2416", "7a3c22", "a8562f", "d0784a", "eea57a"],
     "raw_clay": ["3a3226", "5e523e", "8a7b5c", "b0a585", "ddd0a8"],
@@ -16,6 +16,7 @@
     "linen": ["5c5446", "7d7461", "a09780", "c2b99f", "ddd5bc", "efe9d6"],
     "glass": ["2d4a52", "4b7480", "75a3ad", "a7cdd3", "d3ecee", "f2fbfb"],
     "salt": ["6b6660", "8f8a82", "b3aea5", "d2cec6", "e8e5df", "f7f5f1"],
+    "halite": ["6e5f5f", "937f7e", "b8a2a0", "d7c3c0", "ecdcd9", "f9efed"],
     "ash": ["3a3938", "565452", "767370", "98948f", "b9b5ae", "d6d3cc"],
     "resonance": ["1d3550", "3d6f9c", "6aa3d1", "9fcdef", "c6e2f6", "e6f4fc", "f6fbff"],
     "ember": ["7a220c", "b3380e", "e3631b", "f89d33", "ffd77e", "fff1c4"],
@@ -23,6 +24,8 @@
     "bellbronze": ["42240f", "6b4020", "935c2a", "b47c36", "cd9b46", "e3bb5c", "f3dc98"],
     "verdigris": ["203c35", "2f5a4e", "3a6b5e", "57937f", "82bba3"],
     "gold": ["4a2a08", "7a4a10", "a8701c", "c9942c", "e2b845", "f2d77a", "fbefb8"],
+    "silver": ["2f2f34", "46464c", "616168", "85858d", "a9a9b0", "c9c9ce", "ecedf0"],
+    "diamond": ["16332f", "21504b", "2f7069", "43908a", "63b3ab", "97d6cf", "d6f3ef"],
     "ink": ["140c07", "1e120a", "2b1c12"],
     "nickel": ["3d3727", "5d5540", "82785a", "a59a78", "c3b893", "dbd2b0", "efe9d0"],
     "platinum": ["13393a", "1e5957", "2c7a73", "3f9a8f", "5cb7a9", "88d1c3", "bce9df"],
