@@ -69,17 +69,30 @@ so they get block capabilities over `Worktop` (NeoForge `registerBlock` with a n
 
 ### 2. The Work Crate (Exile Core)
 
-- One block, 18 slots, made at the crafting stump from planks and rope. It is Act 1, beside the Command Post.
-- **Chalked lid:** sneak-use with an empty hand cycles the lid between *in*, *out* and plain. The chalk is drawn on the
-  lid by the carved-text renderer, not shown as text on screen.
-- **Lid sample:** sneak-use while holding an item sets one of it on the lid (a `Worktop` slot); an empty hand takes
-  it back. On an *in* crate the sample means "keep me stocked with this". On an *out* crate beside a crafting station
-  it means "make this".
+Built in #688 (`exile_core` `work/WorkCrateBlock`, `WorkCrateBlockEntity`, `WorkCrates`, `WorkRegistry`; art from
+`tools/textures/work_crate.py`).
+
+- **The block:** one row of nine, made at the crafting stump from two planks, charcoal and cordage. It is Act 1
+  (ledger `automata.csv`).
+- **The lid:** marked in charcoal, drawn in the block's texture. *In* is an arrow pointing down onto a bar; *out* is an
+  arrow rising off it. Sneak-use with an empty hand turns the mark over. A new crate is *in*.
+- **Lid sample:** sneak-use while holding an item sets one of it on the lid (a `Worktop` slot); sneak-use with an
+  empty hand takes it back first. On an *in* crate the sample means "keep me stocked with this". On an *out* crate
+  beside a crafting station it means "make this". `WorkCrates.sample` reads it.
 - **Which station:** a crate serves the station it touches. For multiblocks that is the kiln hatch or the
-  blast-furnace hearth. A station with several *in* crates draws from all of them.
-- **Automation:** an item handler on every side. *In* crates take from anything and give to the worker. *Out* crates
-  take from the worker and give to anything. Create funnels, chutes and hoppers work unchanged.
-- A plain-lidded crate is plain storage. It has no other use, so it isn't a second chest.
+  blast-furnace hearth. `WorkCrates.supply(level, station)` and `output(level, station)` join all its *in* crates or
+  all its *out* crates into one inventory, ready for `StationWork.step`.
+- **Automation:** vanilla's sided-container rules, so hoppers, Create funnels and chutes respect the lid. *In* crates
+  are filled and never emptied by automation; *out* crates are emptied and never filled. A worker reaches past that
+  through `WorkCrateBlockEntity.worker()`.
+- **The chest rule:** a Work Crate holds blocks too (sand, logs, ore), since stations take them. So it takes anything,
+  from a hand, a hopper or a funnel, only while it stands against a station. Away from one it keeps what it holds and
+  takes nothing more, so it is never a way round the rule that blocks belong in stockpiles. That is its one verb, and
+  what sets it apart from the wooden crate.
+
+Changed from the first draft (defaults, not Ian's calls): there are nine slots instead of 18, since storage is scarce
+here and a wooden crate opens only six. The lid is only ever *in* or *out*; a plain lid would make it a chest that
+holds blocks. The mark is texture, not the carved-text renderer.
 
 ### 3. The Worker role (Exile Command)
 
