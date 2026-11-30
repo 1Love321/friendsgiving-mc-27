@@ -1765,17 +1765,17 @@
     {
       "id": "crittersandcompanions:pearl_necklace_1",
       "act": 1,
-      "change": "hook"
+      "change": "keep"
     },
     {
       "id": "crittersandcompanions:pearl_necklace_2",
       "act": 1,
-      "change": "hook"
+      "change": "keep"
     },
     {
       "id": "crittersandcompanions:pearl_necklace_3",
       "act": 1,
-      "change": "hook"
+      "change": "keep"
     },
     {
       "id": "crittersandcompanions:red_panda_spawn_egg",
@@ -4468,6 +4468,26 @@
     },
     {
       "id": "variantsandventures:verdant_spawn_egg",
+      "act": 0,
+      "change": "hide"
+    },
+    {
+      "id": "wildernature:cooked_turkey_meat",
+      "act": 0,
+      "change": "hide"
+    },
+    {
+      "id": "wildernature:turkey_egg",
+      "act": 0,
+      "change": "hide"
+    },
+    {
+      "id": "wildernature:turkey_meat",
+      "act": 0,
+      "change": "hide"
+    },
+    {
+      "id": "wildernature:turkey_spawn_egg",
       "act": 0,
       "change": "hide"
     }

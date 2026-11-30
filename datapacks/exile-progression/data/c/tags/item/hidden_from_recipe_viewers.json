@@ -48624,6 +48624,22 @@
     {
       "id": "weather2:wind_vane",
       "required": false
+    },
+    {
+      "id": "wildernature:cooked_turkey_meat",
+      "required": false
+    },
+    {
+      "id": "wildernature:turkey_egg",
+      "required": false
+    },
+    {
+      "id": "wildernature:turkey_meat",
+      "required": false
+    },
+    {
+      "id": "wildernature:turkey_spawn_egg",
+      "required": false
     }
   ]
 }

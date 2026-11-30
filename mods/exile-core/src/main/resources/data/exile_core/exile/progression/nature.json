@@ -7898,26 +7898,6 @@
       "change": "keep"
     },
     {
-      "id": "exile_wilderness:echo_ore",
-      "act": 6,
-      "change": "keep"
-    },
-    {
-      "id": "exile_wilderness:fumarole",
-      "act": 5,
-      "change": "keep"
-    },
-    {
-      "id": "exile_wilderness:rubber_log",
-      "act": 0,
-      "change": "keep"
-    },
-    {
-      "id": "exile_wilderness:latex",
-      "act": 0,
-      "change": "keep"
-    },
-    {
       "id": "exile_wilderness:chalk",
       "act": 0,
       "change": "keep"
@@ -7984,7 +7964,22 @@
       "change": "keep"
     },
     {
+      "id": "exile_wilderness:echo_ore",
+      "act": 6,
+      "change": "keep"
+    },
+    {
       "id": "exile_wilderness:flinty_chalk",
+      "act": 0,
+      "change": "keep"
+    },
+    {
+      "id": "exile_wilderness:fumarole",
+      "act": 5,
+      "change": "keep"
+    },
+    {
+      "id": "exile_wilderness:latex",
       "act": 0,
       "change": "keep"
     },
@@ -8019,6 +8014,11 @@
       "skill": "construction",
       "level": 1,
       "station": "exile:masonry_table"
+    },
+    {
+      "id": "exile_wilderness:rubber_log",
+      "act": 0,
+      "change": "keep"
     },
     {
       "id": "exile_wilderness:rush",
