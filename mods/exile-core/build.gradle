@@ -198,6 +198,13 @@ dependencies {
         localRuntime 'maven.modrinth:G1hIVOrD:x99nCLTm'
     }
     // Iron's Spells (compileOnly above) also winds a Resonance cell from its mana bar (compat/irons).
+    // Plain JUnit for logic with no Minecraft types, such as the HUD strip's layout (#678).
+    testImplementation 'org.junit.jupiter:junit-jupiter:5.11.3'
+    testRuntimeOnly 'org.junit.platform:junit-platform-launcher'
+}
+
+tasks.named('test', Test) {
+    useJUnitPlatform()
 }
 
 var generateModMetadata = tasks.register('generateModMetadata', ProcessResources) {
