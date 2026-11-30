@@ -486,3 +486,13 @@ Ian, 2026-11-29: MCA Reborn as the baseline. "Marriage, pregnancy, family trees 
    charges (Apothic Enchanting, Apotheosis) are priced as the levels they make from zero, rounded up, so holding more
    Resonance never makes a screen cheaper. A level-30 offer needs 30 R held; its three-level charge at Apothic's table
    costs 15 R. Option: a higher rate, which would make Focus capacity a second gate on top of Eterna.
+
+## Exile Core HUD faces (#306)
+
+1. **Dial glass is Create's Engineer's Goggles** (Ian, 2026-11-29): `hud_face/gauge` keeps `create:goggles`, the
+   pack's mechanical instrument.
+2. **The amber lamp face stays empty until an electric-era instrument exists.** Default applied: `hud_face/lamp` has
+   no entries, so the face is dev-only (`-Dexile.hud.face=lamp`). Options were another mod's electric tool or our own
+   lamp screen; no instrument in the pack today reads electricity the way the goggles read Create, and adding one only
+   to light a face would be content for a number. When an electric-era instrument lands (an Oritech or CelesTech
+   reader, or our own lamp screen with the Curios instrument slot, #281), add that one item to the tag.
