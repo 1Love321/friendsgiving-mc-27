@@ -40,6 +40,10 @@
     {
       "id": "#tconstruct:parts",
       "required": false
+    },
+    {
+      "id": "tconstruct:tool_handle",
+      "required": false
     }
   ]
 }
