@@ -65,22 +65,22 @@ Pack 0.2.0 test build (2026-11-29, `main` 172be5fd): every PR open on 29 Nov is 
 Earlier state paragraphs (Leads, ammo slots, townsfolk, room climate, rings, kill cam, matrix, invasions, memory budget, energy wires, redstone and the rest), still true unless an issue says otherwise: [docs/handoff/pack-state.md](docs/handoff/pack-state.md) § "Current state archive".
 
 - Townsfolk family life (#674, 2026-11-29, MCA Reborn as the design reference). Legends `talk/` is a sneak-use talk parchment whose options are data. Legends `family/` covers marriage by any `#exile_legends:proposal_rings` ring, household pregnancy (PG: nothing happens to anyone's body), births through Commons `Settlement.bear`, coming of age, and a family tree that outlives death. Commons children don't work or stand guard and share a room. The unit tests pass. The in-game look waits for the single boot #632, and follow-ups are #682.
-**Issue clean-up (2026-11-29 evening, in progress).** Every open issue was classified against origin/main. About 150 were closed with evidence: done, superseded, tracked by another issue, or folded into a checklist. In-game checks are folded into the 0.2.0 playtest checklist #672 and boot-only checks into #632. Ian's calls, recorded on each issue:
+**Issue clean-up (2026-11-29 evening).** Every open issue was classified against origin/main. Close to 200 were closed with evidence. In-game checks moved to the 0.2.0 playtest checklist #672 and boot-only checks to #632; their GameTest runs are listed there too.
+
+Twelve agent lanes worked the rest and all of their commits are on `main`. New problems the lanes found are issues #730, #742-#743, #750-#756 and #760-#783. Partial issues stay open with a comment saying what is left. Lane `pack-manifest-main` (#631, #108, #637, #120 slice) is based on local main and lands only after local main is pushed.
+
+Ian's calls, recorded on each issue:
 - #451 and #274: agents settle the rows by the design rules.
 - #657: Autumnity is the turkey dish and Hybrid Birds the turkey mob.
-- #503: build all twelve microbiomes.
+- #503: all twelve microbiomes.
 - #522: all five specimens join Exile: SCP.
 - #273: closed, rectangles only.
 - #17: stays parked.
+- #547: the perk trees wait for his review of perk-trees-30.md.
 
-The weave branch is merged (above). Twelve agent lanes ran on the remaining ~280 issues as local branches `lane/<name>` (worktrees under the session scratchpad). Frontier and fauna landed. Lanes that stopped at the usage limit left unlanded commits on their `lane/*` branches.
-
-To resume:
-1. List those commits per branch with `git log origin/main..lane/<name>`.
-2. Cherry-pick them onto origin/main and run `check_datapacks.py` and `build.py --check`.
-3. Push, then close the issues their commits name.
-
-Outputs regenerate with `build.py --index <dir>` from an index built by `tools/progression/index_pack.sh <dir> <run>`, where `<run>/client/mods` points at the 0.2.0 instance's mods.
+Next wave: run the lane brief again on what is still open, smallest first, after the usage window resets (2026-12-01 21:00 MST). Things to know first:
+- Regenerate outputs with `build.py --index <dir>`, where the index comes from `tools/progression/index_pack.sh <dir> <run>` and `<run>/client/mods` points at the 0.2.0 instance's mods. pack-run lacks three jars (#537).
+- Never use `git stash` in a lane: the stash list is shared across worktrees.
 
 ## Triage
 
