@@ -377,9 +377,9 @@ crittersandcompanions,mob:crittersandcompanions:sea_bunny,Sea Bunny,mob,0,Spawns
 crittersandcompanions,mob:crittersandcompanions:dumbo_octopus,Dumbo Octopus,mob,1,Spawns: temperate and warm oceans,,,,keep,none,,Gives a drowning player an air bubble
 crittersandcompanions,mob:crittersandcompanions:snail,Snail (Critters),mob,-,Never spawns,,,,cut,config,naturalist:snail,Naturalist's snail stays
 hybrid_birds,mob:hybrid_birds:duck,Duck,mob,0,"Spawns: rivers, swamps (spawn removed)",,,,worldgen,datapack,duckling:duck,"one animal, one mod: Duckling owns the duck (Ian, 2026-11-29, #614); duckling/neoforge/biome_modifier/one_duck.json, page moved to Duckling's"
-wildernature,mob:wildernature:turkey,Turkey,mob,-,Spawn removed,,,,worldgen,datapack,hybrid_birds:turkey,"one animal, one mod (Ian, 2026-11-29, #657): Hybrid Birds' turkey is the live bird, Autumnity's roast turkey the dish; wildernature/neoforge/biome_modifier/one_turkey.json"
-wildernature,wildernature:turkey_*,Turkey meat and egg,item,-,Never drops (its turkey never spawns),,,,hide,datapack,hybrid_birds:turkey,Hybrid Birds' turkey drops the pack's turkey meat and eggs (#657)
-wildernature,wildernature:cooked_turkey_meat,Cooked turkey meat,item,-,No raw meat to cook,,,,hide,datapack,hybrid_birds:turkey,With its raw meat (#657)
+wildernature,mob:wildernature:turkey,Turkey,mob,0,Spawn removed,,,,worldgen,datapack,hybrid_birds:turkey,"one animal, one mod (Ian, 2026-11-29, #657): Hybrid Birds' turkey is the live bird, Autumnity's roast turkey the dish; wildernature/neoforge/biome_modifier/one_turkey.json"
+wildernature,wildernature:turkey_*,Turkey meat and egg,item,0,Never drops (its turkey never spawns),,,,hide,datapack,hybrid_birds:turkey,Hybrid Birds' turkey drops the pack's turkey meat and eggs (#657)
+wildernature,wildernature:cooked_turkey_meat,Cooked turkey meat,item,0,No raw meat to cook,,,,hide,datapack,hybrid_birds:turkey,With its raw meat (#657)
 hybrid_birds,mob:hybrid_birds:goose,Goose,mob,0,"Spawns: rivers, taiga",,,,keep,none,,"Livestock: goose, eggs, feathers (down for bedding)"
 hybrid_birds,mob:hybrid_birds:turkey,Turkey,mob,0,"Spawns: forests, taiga, plains",,,,keep,none,,Livestock: fattened on wheat for more meat; the Friendsgiving bird (turducken)
 hybrid_birds,mob:hybrid_birds:rooster,Rooster,mob,0,"Spawns: plains, forests",,,,keep,none,,"Chicken meat, feathers; waking near one gives Rooster's Calling"

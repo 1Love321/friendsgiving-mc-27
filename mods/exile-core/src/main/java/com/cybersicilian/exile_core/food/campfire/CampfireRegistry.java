@@ -63,6 +63,7 @@ public final class CampfireRegistry {
         NeoForge.EVENT_BUS.addListener((AddReloadListenerEvent e) -> e.addListener(FuelTable.LISTENER));
         NeoForge.EVENT_BUS.addListener(FuelTable::furnaceBurnTime);
         NeoForge.EVENT_BUS.register(new CampfireFuelEvents());
+        NeoForge.EVENT_BUS.addListener(DryingRackTakes::onUse);
         modBus.addListener((BuildCreativeModeTabContentsEvent e) -> {
             if (e.getTabKey() == CreativeModeTabs.FUNCTIONAL_BLOCKS) e.accept(SALT_PAN_ITEM.get());
             if (e.getTabKey() == CreativeModeTabs.TOOLS_AND_UTILITIES) e.accept(BOW_DRILL.get());
