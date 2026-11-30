@@ -792,7 +792,7 @@ public final class LedgerScreen extends Screen {
     }
 
     /** The item drawn beside a step: its sketch, a tag's members in turn, the first item a glob names, an egg. */
-    private static ItemStack sketch(LedgerView.StepLine s) {
+    static ItemStack sketch(LedgerView.StepLine s) {
         String id = s.sketch();
         if (id == null && s.match() != null) {
             String m = s.match().split("\\|")[0].trim();
