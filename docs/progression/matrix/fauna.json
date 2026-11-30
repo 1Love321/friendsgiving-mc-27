@@ -117,6 +117,17 @@
             {"from": "exile_core:stations", "via": "gate", "what": "the Arcana bench"}
           ]}
       }
+    },
+    "amcdelight": {
+      "name": "Alex's Mobs Continued Delight",
+      "subsystems": {
+        "dishes": {"name": "Alex's Mobs dishes", "pillar": "survive", "act": 1,
+          "role": "Farmer's Delight cuts and dishes from Alex's Mobs drops.",
+          "takes": [
+            {"from": "alexsmobs:creatures", "via": "drop", "what": "meats, fish and shells"},
+            {"from": "farmersdelight:kitchen", "via": "host", "what": "the cutting board and cooking pot"}
+          ]}
+      }
     }
   },
   "excluded": {

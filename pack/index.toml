@@ -45,6 +45,10 @@ file = "config/aether-server.toml"
 hash = "e17152b5124d6e641739a694b01a14e6946c57eb002f0eed877eb02b06721fe4"
 
 [[files]]
+file = "config/alexscaves-general.toml"
+hash = "019ce68be16d936cc03a2c63d47ab2341e54436c27e9ac26f3585230800fae83"
+
+[[files]]
 file = "config/almostunified/placeholders.json"
 hash = "0fccb71450eb5b0394eff881b2f920d78937f28854c85c387190c5b4b06834f4"
 
@@ -455,6 +459,10 @@ hash = "e5a0c895128eb4bc373d70944f044372003bd17f400b1e01d804ac277724b256"
 [[files]]
 file = "config/twilightforest-common.toml"
 hash = "d702ec7b8a124a526ed773c9f023c496f0d2740acfc0d5e8718f1c752fb1bf72"
+
+[[files]]
+file = "config/vinery-common.toml"
+hash = "3216bcd010693935be80aad8f69ebe9ae726584edcd1afb7b7fe61f0536401c7"
 
 [[files]]
 file = "config/woodworks-common.toml"

@@ -213,6 +213,16 @@
             {"from": "terralith:biomes", "via": "place", "what": "across the overworld rings"}
           ]}
       }
+    },
+    "trek": {
+      "name": "Trek",
+      "subsystems": {
+        "structures": {"name": "Trek's structures (on trial)", "pillar": "explore", "act": 1,
+          "role": "Small and mid-size vanilla-style finds across the biomes (camps, towers, islands, ruins), on trial through the adoption tour (#573); villages off.",
+          "takes": [
+            {"from": "minecraft:terrain", "via": "place", "what": "its biome tags; Terralith supported"}
+          ]}
+      }
     }
   },
   "excluded": {

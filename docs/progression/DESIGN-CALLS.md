@@ -496,3 +496,105 @@ Ian asked for Magnum Torch, Additional Structures, Flerovium, EMI Discovery and 
 7. **Additional Structures.** Kept as structures: it ships no loot tables of its own, so its chests roll the vanilla
    tables the progression pack already remaps. The Lens tour, spacing, adopted names and ring placement are #589.
 8. **Flerovium.** Kept on trial, client only: a renderer, no content.
+
+## mods added 2026-11-29: Vinery, Trek, Alex's Caves and the Alex's Delight bridges (#572-#575)
+
+Ian chose each fit on a question card (lean Vinery, Trek on trial with villages off, Alex's Caves on the depths plan,
+both Delight bridges). The calls below are the defaults applied; any of them can be reversed.
+
+1. **Vinery: one verb, aging.** Brewin' and Chewin's keg stays the one fermenter. Vinery's fermentation barrel makes
+   only wine, and wine ages only in storage (`ageOnlyInStorage = true`): racks and the wine box, faster underground or
+   roofed. That cellar is its signature. The barrel takes iron hoops like the keg (material roles), and when a wine
+   finishes it trains its brewer's Cooking (`VineryBarrelMixin`, the `kitchen/vessels` tag). Stomping in the grapevine
+   pot gives no XP of its own: the wine it leads to does.
+2. **Vinery: one mod per job.** Mead merges into the keg's mead and cider into Garnished's cider. The apple press, apple
+   juice and apple wine are cut. Vinery's apple and dark cherry trees are off (Dynamic Trees owns trees), so the dark
+   cherry wood family, its furniture, cherries and the five wines made from cherries or apple wine are hidden. Winemaker armour and
+   the straw hat are cut for Tinkers, and the tooltips the hat gated show for everyone. The wandering winemaker never
+   spawns, and the winemaker villager becomes a Commons cook (with no emerald trades). Kept: grapes by biome (summer
+   and autumn crops in Serene Seasons), stems and lattices, the pot, the barrel, 18 wines, racks, and decor in the
+   furniture catalogue. Wines are bottles, not fluids, because the age is stored on the bottle. Chorus wine is Act 7
+   and Cristel Act 4, by their inputs.
+3. **Vinery's wine effects stay** for now. They are drink buffs that grow with age, not flasks. If the alchemy family
+   finds an effect that a flask already gives, that wine merges into the flask.
+4. **Trek: villages off, loot held to the acts.** exile-world's `minecraft:villages` structure set lists only vanilla's
+   villages, and as a world data pack it loads above Trek's copy, so Trek's village/* structures never place (in dev,
+   where Exile Lens carries exile-world as mod resources, the order is the mod order: check it on the tour). Trek's 100
+   other chest tables go through the bosses loot rules: Act 1, rare Act 2, very rare Act 3, Nether Act 4, End Act 7.
+   Its edits to outposts, strongholds, end cities and monster rooms stay for the trial. Check strongholds against
+   YUNG's Better Strongholds and the monster rooms against Better Dungeons on the tour (#573).
+5. **Alex's Caves: act by cave.** Magnetic, Primordial and Candy are Act 2, Abyssal Chasm Act 4, Toxic Caves Act 5 and
+   Forlorn Hollows Act 6. Each cave's chests and mobs drop that act's materials (59 tables). Bosses sit at their
+   cave's act: Luxtructosaurus 2, Hullbreaker 4, Tremorzilla 5, Forsaken 6. Their bands are the bosses family's (#574).
+6. **Alex's Caves: gear is Tinkers.** Its 24 weapons and armour pieces are cut, each with the verb a Tinkers modifier
+   could carry on, and diving gear goes to Create's. The hazmat suit is a `hook`: it stays until a Tinkers hazmat
+   modifier lands, because the Toxic Caves need radiation protection today (never leave a hole).
+7. **Alex's Caves: no craters.** Nukes and Tremorzilla's beam break no blocks and drop nothing. Loot has no
+   enchantments (Apotheosis owns enchanting), and cabin maps aren't sold (townsfolk and merchants trade). There is one
+   uranium already: Alex's Caves tags its uranium `c:`, and Almost Unified folds it onto the pack's item. The
+   Toxic Caves' radrock uranium ore is the cave's own place, not a second ore table.
+8. **The Delight bridges are kept.** Neither uses an item the ledger cuts. Their foods get rows by kind (raw cut,
+   cooked, dish, jerky, sweet, fruit, set to the vanilla reference foods), not balanced one by one.
+
+## mods added 2026-11-29: Woodworks, Stack Refill, Perception, Effect Timer Plus (#608)
+
+Added at Ian's request on 2026-11-29 and fitted under the wire-in pass (AGENTS.md, "Boot tests paused"). Defaults
+applied; the boot check is deferred to #632.
+
+1. **Woodworks is cut down to two looks** (rule 1 and the looks rule, #615). Almost every piece duplicates one the pack
+   already settled, so it is off in `pack/config/woodworks-common.toml` and cut in the decor ledger: the sawmill (the
+   carpentry bench shapes wood), wooden chests, trapped chests and the bamboo closet (as Quark's variant chests, #16),
+   ladders (Quark's), beehives (Friends & Foes'), leaf piles (Quark's leaf carpets) and its village swaps (Commons
+   owns villages). Kept: boards, a look of each wood's planks in Chipped's planks group, and wooden chiseled
+   bookshelves, a look of the vanilla chiseled bookshelf; both are made at a carpenter's table, their own recipes off.
+   The plain wooden bookshelves share the chiseled ones' switch, so they stay registered and are hidden as duplicates
+   of Quark's bookshelf of the same wood. Option for Ian: drop the mod, since two looks are all it now brings.
+   Every Compat's Woodworks copies for modded woods (`everycomp:abnww/...`) are not handled yet (#608).
+2. **Stack Refill is kept as shipped.** Its verb is refilling the hand from the inventory when the last item of a stack
+   is used. Quark's Automatic Tool Restock is already off, so it is the one refill.
+3. **Perception is kept as shipped** (client only). It adds projectile and entity trails and a directional shake from
+   loud sounds. It has no items. Its fps cost goes into the #36 budget, and turning the shake down is a player setting.
+4. **Effect Timer Plus is kept as shipped** (client only). It adds a countdown and strength on status effect icons
+   and nothing else. Its look against the UI kit is checked with the other HUD pieces (#592).
+
+## mods added 2026-11-29: Expanded Delight, Kaleidoscope Cookery, Simple Hats, Ribbits, The Lost Castle, More Mob Variants, TrashSlot (#590-#592)
+
+Added at Ian's request on 2026-11-29 and fitted under the wire-in pass. Generators:
+`tools/progression/generators/food/fit_kitchen_mods.py` (food ledger rows and data pack) and
+`tools/progression/generators/bosses/fit_structure_mods.py` (loot and placement). Boot check deferred to #632.
+
+1. **Expanded Delight keeps its crops, cinnamon wood, juicer and casks.** The juicer is the juice verb (fruit and
+   sugar pressed into a bottle; it already replaces Farmer's Delight's pot melon juice), and the casks are the cheese
+   verb (milk ages into a wheel). Those fill the food family's gaps: berry juice and jam, goat milk, cheese. Its salt
+   merges into ChemLib sodium chloride, so rock salt is the pack's first salt (crushed with a Tinkers pickaxe on the
+   cutting board), before Garnished's Act 3 chain. Its crushing mallet is cut (rule 6), its sweet roll is Create's,
+   and its salted hand dough is off (Create dough is the one dough).
+2. **Kaleidoscope Cookery keeps its in-world cookware for its own dishes.** The wok (stir-fry with oil and the
+   kitchen shovel), stockpot, steamer, teapot and rice bowls run on any Farmer's Delight heat source. Its stove,
+   millstone and chopping board are cut for FD's stove, Create's millstone and FD's cutting board. Its 14 cuts move
+   to the cutting board, and its flour and oil move to Create milling. Its rice, tomato, lettuce, chili, flour, dough,
+   fried egg, cooked rice and straw bale merge into the pack's own versions, and the tags that only it filled now
+   hold the pack's item. Its knives, sickle, farmer clothes and straw hats are cut (rule 6), its trash can goes for
+   TrashSlot, and its scarecrow for Farm & Charm's. 268 station recipes are off: the ones that only repeat another
+   station's job. That covers the wok cooking vanilla meat, the millstone grinding ores, gems, emeralds and dyes, and
+   the drying tray turning mud into clay or dyeing concrete.
+3. **One wok: Kaleidoscope's or Wok & Bowl's.** Both add a wok and a stir-fry cuisine. Options: (a) Kaleidoscope's
+   in-world wok, with Wok & Bowl's dishes folded in or cut in #579; (b) Wok & Bowl's. Recommend (a): Kaleidoscope's
+   wok is cooked in the world, not in a menu (rule 4), and has about 200 recipes. Default: Kaleidoscope's wok kept,
+   with Wok & Bowl left to #579.
+4. **One cheese: Expanded Delight's casks, Meadow's wheels or Brewin' and Chewin's wheels.** Options: keep the cask
+   (milk ages in a cask), keep Meadow's cheese forms, or keep Brewin' and Chewin's ripening wheels. Recommend the cask:
+   it is the only one with no menu, and it already makes goat cheese. Default: the casks are kept, and the other two
+   are left to their own passes (#579 for Meadow).
+5. **The Lost Castle is the End's herald.** It stands only in the Outlands ring (Act 7): amethyst canyon (guaranteed
+   there), cloud forest, haze mountain, mirage isles, glacial chasm and alpha islands. It spawns 160 chunks apart (the
+   mod ships 300). Its chests lose vanilla gear and XP bottles, and the emerald becomes gold coins. Its throne and
+   treasure chests gain Eyes of Ender and pearls. Option: give it an Act 8 key instead, if the End's opening should
+   need one.
+6. **Ribbits keep their swamp villages (Act 1).** Their chests are rewritten for Act 1. The Ribbit is *Ranidomus
+   cantor*. Their trades are hard-coded in Java, for amethyst shards plus enchanted gear, so they need an Exile
+   Commons hook to turn them into coin trades (the ledger row is `hook`, #591). Until the hook lands they trade as
+   shipped.
+7. **Simple Hats, More Mob Variants and TrashSlot are kept as shipped.** Hats are vanity in their own Curios slot,
+   not the accessory pool. The variants are coats on vanilla mobs, with no new entities. TrashSlot does the delete
+   job of the cut Trash Cans.
