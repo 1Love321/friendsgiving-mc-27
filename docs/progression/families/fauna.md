@@ -142,15 +142,23 @@ The inspiration wave (`docs/inspiration/2026-11-29-games-and-mods.md`) confirmed
   cages.
 - Food: there is no row for Naturalist's `cooked_fish_fillet`. 2.0.7 has a name for it but registers no item.
 
-### Open (#339)
+### Settled (#339, 2026-11-29)
 
-Boot: run 15 in `pack/BOOT-TEST.md`. Every species summons and ticks; nothing has been checked in a client yet. The
-butterfly switch-off came after that run, when Bok's landed on main.
-
-- Each species needs its row in the design document's fauna table (climate band, alleles) and wild-population rules
-  (#21).
-- Art: retexture to the pack look through Entity Texture Features (the inspiration wave), or leave them as they are.
-- Second wave: water buffalo, seal, yak and elk, bison.
+- **Design rows:** every kept species has its row (climate band, what it gives, alleles for the bred poultry) and the
+  wild-population rules are written, in the encyclopedia's Flora, fauna and food tab
+  (`tools/encyclopedia/src/flora-fauna-and-food.md`, "The wild-animal mods, species by species").
+- **Gear calls:** antler is Tinkers' bone material (`#tconstruct:bones`); a tooth is 4 points of Sharpness beside
+  quartz (`tconstruct/recipe/tools/modifiers/fauna/sharpness_tooth.json`); a scorpion gland melts to 500 mB of
+  venom, so venombone carries the poison; fur stays a Tailoring hide (`#exile_core:hides`); the tortoise drops
+  vanilla's turtle scute, already the Turtle Shell input. Pearl necklaces are Curios necklaces and Exile Tinkers'
+  accessory category takes them (#143). The grappling hook's range from Agility waits on its own issue.
+- **Second wave, defaulted lean (one animal per niche):** Meadow's stock came in with the Let's Do fit (#582), and
+  Spawn is fauna wave 3's (#644); Friends & Foes is in the hostile pass. Environmental is not taken: its deer and duck
+  double animals the pack has, and its yak and reindeer fill the cold-grazer niche the mammoth and Alex's moose
+  already hold (DESIGN-CALLS fauna 5).
+- **Checks:** the client play check is on the 0.2.0 playtest checklist (#672); Core's food-row and bestiary load
+  check is on the consolidated boot (#632). Boot test deferred to #632.
+- Art (Entity Texture Features retextures) stays with the playtest.
 
 ## Species and Animal Feeding Trough (weave pass, 2026-11-29)
 

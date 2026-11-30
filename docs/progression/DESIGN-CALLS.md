@@ -144,6 +144,12 @@ Rulings R1-R12 that settled cross-family conflicts are in `WAVE2.md`.
 3. **Which duplicate keeps its spawn (#426).** Ten animals in two mods keep one spawn (`fauna_table.py` DEDUPE:
    Alex's blobfish, catfish, elephant, komodo dragon and rhino over Naturalist's, Naturalist's tiger over Alex's).
    Default applied: the richer mob stays; swapping one is a one-line change.
+4. **Wave-1 gear drops (#339).** Each of Naturalist's gear drops gets one verb in Tinkers' existing systems, no new
+   material: antler = bone material (handles), tooth = Sharpness input, scorpion gland = venom (venombone's
+   poison), fur = Tailoring hide, tortoise scute = vanilla's Turtle Shell input. Options for later: a Tinkers
+   antler material of its own; a serrated modifier for teeth. Default applied: the reuse above.
+5. **Fauna second wave (#339).** Options: Environmental (yak, reindeer; doubles deer and duck), none. Default applied:
+   none now; Meadow (#582) and Spawn (fauna wave 3, #644) fill the open niches. Revisit only for a niche that is empty.
 
 ## fishing
 

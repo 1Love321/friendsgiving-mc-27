@@ -325,9 +325,9 @@ naturalist,recipe:naturalist:leather_from_smelting_hide,Leather from smelting hi
 naturalist,naturalist:hide,Hide,item,0,"Boar, elephant, rhino, komodo dragon",,,,hook,core-hook,exile:tanning (#21),In #exile_core:raw_hides: barked with two bark strips and dried to leather on a drying rack
 naturalist,naturalist:fur,Fur,item,0,"Bears, big cats, mammoth, rats, moles",,,,keep,none,,The design's fur lining (cold modifier); gear family to pick it up
 naturalist,naturalist:fat,Fat,item,0,"Boar, mammoth, whale",,,,keep,none,,"Lard and blubber: cooking fat, soap, lamp oil (industry)"
-naturalist,naturalist:antler,Antler,item,0,Deer,,,,keep,none,,Antler handles for Act 0 Tinkers (gear family)
-naturalist,naturalist:tooth,Tooth,item,0,"Alligator, shark, big cats, snakes",,,,keep,none,,Fangs: the serrated modifier ingredient
-naturalist,naturalist:scorpion_poison_gland,Scorpion Poison Gland,item,1,Scorpions,,,,keep,none,,Alchemy: toxic; poison modifier
+naturalist,naturalist:antler,Antler,item,0,Deer,,,,keep,none,,"In #tconstruct:bones: Tinkers' bone material (handles), venombone once cast in venom"
+naturalist,naturalist:tooth,Tooth,item,0,"Alligator, shark, big cats, snakes",,,,keep,none,,"Fangs: Tinkers Sharpness, 4 points a tooth beside quartz (the design's serrated fangs)"
+naturalist,naturalist:scorpion_poison_gland,Scorpion Poison Gland,item,1,Scorpions,,,,keep,none,,Melts to 500 mB of Tinkers venom (venombone: poison); alchemy: toxic
 naturalist,naturalist:glow_goop,Glow Goop,item,0,Fireflies,,,,keep,none,,Light; alchemy
 naturalist,naturalist:whistle,Whistle,item,0,Workbench: copper and string,,,,keep,none,,Calls tamed animals
 naturalist,naturalist:chrysalis,Chrysalis,item,0,No source: Naturalist's butterfly is off,,,,cut,datapack,butterflies:bottled_*,Hidden
@@ -399,7 +399,7 @@ hybrid_birds,mob:hybrid_birds:albatross,Albatross,mob,1,Spawns: deep oceans,,,,k
 crittersandcompanions,recipe:crittersandcompanions:ender_pearl_from_pearl,Ender pearl from pearl,recipe,-,Recipe removed,,,,cut,datapack,minecraft:ender_pearl,Ender pearls come from endermen; a river-pearl route would skip the End's gate
 crittersandcompanions,crittersandcompanions:*_dragonfly_armor,Dragonfly armour,item,0,Workbench: three #c:ingots in a line,,,,gate,datapack,,"Pet armour, not player gear; its tier follows the ingot's act. Netherite by smithing at Act 5"
 crittersandcompanions,crittersandcompanions:grappling_hook,Grappling Hook,item,1,Workbench: silk and #c:ingots/iron,,,,hook,core-hook,exile_core:agility (#19),A traversal tool; Agility should gate its range (gear family call)
-crittersandcompanions,crittersandcompanions:pearl_necklace_*,Pearl Necklace,item,1,Workbench: pearls,,,,hook,core-hook,curios slots (#143),An accessory: move to the Curios accessory group when #143 lands
+crittersandcompanions,crittersandcompanions:pearl_necklace_*,Pearl Necklace,item,1,Workbench: pearls,,,,keep,none,,A Curios necklace (its own curios tag); Exile Tinkers' accessory category takes it for affixes (#143)
 crittersandcompanions,crittersandcompanions:silk,Silk,item,1,Jumping spiders,,,,keep,none,,"Spider silk bowstrings (Tinkers), string, silk lead"
 crittersandcompanions,crittersandcompanions:pearl,Pearl,item,0,Otters open fished clams,,,,keep,none,,Trade good; Apotheosis gem base candidate
 crittersandcompanions,crittersandcompanions:*_spawn_egg,Spawn eggs,item,0,Creative only,,,,hide,datapack,,
