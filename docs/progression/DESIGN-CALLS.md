@@ -202,7 +202,8 @@ Rulings R1-R12 that settled cross-family conflicts are in `WAVE2.md`.
    Cosmonautics. (c) Cosmonautics rockets fly to Creating Space's planets (fork work in both). **Recommend and applied:
    (a)**, since it keeps one vehicle family and the map's "Orbit and the Moon".
 2. **When Oritech opens.** Act 7 (Materials tab, Audit, the family brief) or the Multiblocks table's Act 3 pulverizer
-   and foundry. **Applied: Act 7**; Acts 3-6 processing is Create's. The Multiblocks table should change.
+   and foundry. **Applied: Act 7**; Acts 3-6 processing is Create's, with Immersive Engineering filling Acts 4-6 (#329). The design
+   document's Multiblocks table now says Act 7 (#396). Ian to confirm.
 3. **One Stellar Cannon.** CelesTech already ships a Stellar Cannon that breaks stars for matter. Make it ours (the fork
    adds firing the four keys) or build ours and rename CelesTech's. **Applied: one cannon, CelesTech's.**
 4. **When implants start.** With Oritech's augments cut, nothing fills the design's Act 7 implants, and CelesTech's
@@ -224,6 +225,11 @@ Rulings R1-R12 that settled cross-family conflicts are in `WAVE2.md`.
    collector and motor, the shrinker and the overcharged crystal also take as a part. Options: (a) keep it as Oritech's
    late cable; (b) make it a faster energy wire tier (a second conduit JSON per colour); (c) keep it only as a crafting
    part and give the late cable a new verb (rule 2 asks for a verb, not a number). **Applied: (a), left as is.**
+10. **Create's crushed ore into Oritech** (#396, weave). Letting Oritech's fragment forge take Create's `crushed_raw_*`
+   would hand one tier to the next mid-chain, but it is a second recipe for one ore step (rule 1). **Applied: every tier
+   starts from raw ore.** Ian to confirm.
+11. **The weave is a design rule** (#396). Each tier's signature parts go into the next tier's; the design document's
+   Integration pass says so, and `check_weave.py` keeps the hand-off list in `weave.md`. **Applied.** Ian to confirm.
 
 ## magic
 
