@@ -337,7 +337,7 @@ Both traits are recorded on your character, like Skyrim's standing stones. You c
 | Sellsword | Blades, Defense | A better first sword head | Notorious: townsfolk start one step cooler |
 | Fisher | Fishing, Polearms | Reads the weather a day ahead | Landsick: 10% less stamina underground |
 | Woodsman | Logging, Archery | Chooses where trees fall from level 1 | Heavy-footed: mobs and sculk hear you from farther |
-| Hedge mage | Channeling, Arcana | Starts with a spark wand | Thin-blooded: Resonance sickness sets in sooner |
+| Hedge mage | Channeling, Arcana | Starts with three lightning scrolls (the Spark wand once it exists) | Thin-blooded: Resonance sickness sets in sooner |
 | Drifter | Tailoring, Agility | Starts with a bedroll and a patched pack | Rootless: a home's multiplier builds up slower |
 
 ## Redundancy check

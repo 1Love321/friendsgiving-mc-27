@@ -244,8 +244,15 @@ Rulings R1-R12 that settled cross-family conflicts are in `WAVE2.md`.
    Default applied: off.
 6. **The act-by-act pass** (2026-11-29, #368): early focus crystals, the school list, the Starmoss wand moved to
    Act 2, Ars Nouveau dropped from Act 6, a smaller completeness rule, the Hedge mage, Act 9 implants and Reach schools.
-   Each is in [magic-by-act.md](magic-by-act.md). Default applied: none. These change the design document, so they
-   wait for Ian.
+   Each is in [magic-by-act.md](magic-by-act.md). Default applied (2026-11-29): every recommended fix, and the Magic
+   and Design tabs edited to match. Early foci are Starglass (Act 1) or purified Shardglass (Act 2) shards cut
+   whole at the Arcana bench; the nine Iron's schools with their acts (evocation and lightning 1; ice, nature, holy 2;
+   fire 4; blood 5; eldritch 6; ender 8; no earth) and each focus's school; the Starmoss wand at Act 2 (holy) and the
+   Rainleaf staff nature; the Design tab's Act 6 row is the eldritch school (Ars Nouveau and Botania at 3, Neo Vitae at
+   5); completeness is one focus per school at its act; the Hedge mage starts with three lightning scrolls until the
+   Spark wand exists; Act 9's magic is CelesTech mana implants; Reach foci are Gearward evocation, Kiln fire, Stormwire
+   lightning, Prism holy. Hook notes for #121: Iron's summon spells train Summoning until constructs exist, and Iron's
+   base mana is the floor the stats add to.
 7. **Mithril and pyrium in the congruency audit** (#545). Iron's mithril ore, raw mithril and pyrium ingot have no
    smelting, blasting or nugget/block recipes, which the audit flags against their `#c:` siblings. Options: (a) give
    them the shared paths by data (smelt raw mithril, storage blocks, pyrium nuggets); (b) classify them in the audit.

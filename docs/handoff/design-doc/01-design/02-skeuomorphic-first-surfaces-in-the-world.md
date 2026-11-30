@@ -55,10 +55,10 @@ What each act gives you. Level bands are Exile Core monster levels (and the item
 | 0 Landfall | none | Hand tools from the Tinkers part builder, Eco logging, campfire cooking, Create andesite | Overworld surface | Stone, flint, wood, copper | 1–5 | Copper |
 | 1 The Tolling Ring | Cracked Tuning Fork, at night | Create brass tier, the smeltery's first casts | Starfall craters | Iron, zinc, tin, Starglass | 5–12 | Copper |
 | 2 Splinter Matriarch | Three Discord Hearts broken | The Harmonizer (purifier), Shardglass parts | The Dissonance, purified | Shardglass, lead | 12–20 | Silver |
-| 3 Mossback Engine | The shrine's heart repaired with Create parts | First electricity (Crafts and Additions), first multiblocks | Verdigris Wilds shrines | Verdigris, bronze | 20–28 | Silver |
+| 3 Mossback Engine | The shrine's heart repaired with Create parts | First electricity (Crafts and Additions), first multiblocks, Ars Nouveau and Botania | Verdigris Wilds shrines | Verdigris, bronze | 20–28 | Silver |
 | 4 Foundry Keeper | The bound Archivist, in the Sunken Foundry | Tinkers foundry and alloying, the forging step's quench | The Descent, the only way into the Nether | Nether metals | 28–36 | Silver |
-| 5 Overworld bosses | Their own structures | Mid-tier Tinkers materials from their cores | The reworked Nether | Cobalt, Nether alloys | 36–45 | Gold |
-| 6 The Warden | A Sculk Tuning Bell, in an Ancient City | Echo resonators: Apotheosis enchanting tiers, Ars Nouveau | The deep Deep Dark, and past the Warden the Otherside (Deeper and Darker: its portal in the Ancient City opens with the Heart of the Deep, the Warden's drop) | Echo-bearing ores | 45–55 | Gold |
+| 5 Overworld bosses | Their own structures | Mid-tier Tinkers materials from their cores, Neo Vitae | The reworked Nether | Cobalt, Nether alloys | 36–45 | Gold |
+| 6 The Warden | A Sculk Tuning Bell, in an Ancient City | Echo resonators: Apotheosis enchanting tiers, the eldritch school | The deep Deep Dark, and past the Warden the Otherside (Deeper and Darker: its portal in the Ancient City opens with the Heart of the Deep, the Warden's drop) | Echo-bearing ores | 45–55 | Gold |
 | 7 The Wither | The Nether fortress altar | AE2, Oritech power, the first infinite sources | Nether fortresses, wide open | Nether Star alloys | 55–65 | Gold |
 | 8 The Ender Dragon | The End | Hardmode recipes, CelesTech rockets | The outer End | End and asteroid ores | 65–75 | Platinum |
 | 9 Second wave | Woken by the Second Starfall | The CelesTech space tier, the Stellar Cannon's frame | Orbit and the Moon | Space metals | 75–85 | Platinum |
