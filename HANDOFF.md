@@ -67,8 +67,10 @@ Earlier state paragraphs (Leads, ammo slots, townsfolk, room climate, rings, kil
 - Human (Ian): play the 0.2.0 test build (launcher profile "Friendsgiving 2027 · 0.2.0 test", instance `fg27-build/instances/fg27-0.2.0`); file what breaks, then the single boot #632.
 - Agents: [#586](https://github.com/cybersicilian/friendsgiving-mc-27/issues/586) small (dev client): in-game look at the aesthetic pass's ~140 redrawn textures; boot test deferred to #632, so do it in that boot; done when every box on the issue is ticked or split off.
 - Agents: [#585](https://github.com/cybersicilian/friendsgiving-mc-27/issues/585) medium: Oritech items and fluids redrawn to the pixel rules (75 items flagged); done when style_audit flags none but deliberate glow.
-- Agents: [#527](https://github.com/cybersicilian/friendsgiving-mc-27/issues/527) small: the Sedgemere pool (`minecraft:lake` with `in_square`) crashes chunk generation ("Requested chunk unavailable"); done when pools never read outside the 3×3 region and a run through Sedgemere chunks generates cleanly.
-- Agents: #510 small: positionless `isRaining()`/`isThundering()` under WS&T (cauldrons, sleeping); done when a `-PwithWeather2` GameTest fills a cauldron under a storm only.
+- Agents: [#698](https://github.com/cybersicilian/friendsgiving-mc-27/issues/698) small: the shopkeepers (`TownShop`, `ShopLots`, `TownShopGameTest`) are only untracked files and unpushed commit b6b958b0; land them, then #593's toolsmith GameTest; done when `TownShopGameTest` passes on main.
+- Agents: [#664](https://github.com/cybersicilian/friendsgiving-mc-27/issues/664) small: `KeepsState` for the turret, ramp and fish display block entities, then `keeps_state.py` into CI; done when it exits 0 in checks.yml.
+- Agents: [#675](https://github.com/cybersicilian/friendsgiving-mc-27/issues/675) medium: generator and checker drift (vitae_gen, materials, check_holes, check_merges, weave, matrix.md); done when every rerun is an empty diff.
+- Agents: [#663](https://github.com/cybersicilian/friendsgiving-mc-27/issues/663) small: Iron's reports Firebolt as evocation on the dev server; done when a GameTest asserts fire.
 - Agents: #480 medium (client): boot with WS&T, tour each storm, spark-profile one; done when the boot test passes and particle rates are set.
 - Agents: [#499](https://github.com/cybersicilian/friendsgiving-mc-27/issues/499) small (dev client, then Ian): look pass on the `wayside` tour, tune spacing and loot; done when the shots pass and docs/worldgen.md records the tuning.
 - Agents: [#476](https://github.com/cybersicilian/friendsgiving-mc-27/issues/476) small (dev client): first look at the Wake biomes (`-PlensTour=wake`) and the void beyond the border; done when the issue's boxes are ticked.
@@ -212,12 +214,13 @@ Leads (quests): issues and detail in [docs/handoff/open-issues.md](docs/handoff/
 
 ## Known issues and gotchas
 
+- CI (`.github/workflows/checks.yml`) runs `tools/pack-audit/action_bar.py` (no action-bar or title text outside its allow-list) and `lang_keys.py` (no duplicate lang keys) on every push; `keeps_state.py` stays out until #664. Generators must merge with hand-owned files, not overwrite them (gen_forging's anvil textures, vitae_gen's two hand files: #675).
 - Mod-specific gotchas (Stockpile sorting, mock GameTest players, Apotheosis loot categories, Distant Horizons generation, perk ids, campfire burn stages): [docs/handoff/gotchas.md](docs/handoff/gotchas.md).
 - `minecraft:lake` on the surface with `in_square` reads biomes up to two chunks east and south (its 16×16 freeze pass plus the biome zoom's fuzz) and crashes world generation; keep lake-like features to a small footprint or a fixed origin (#527, 2026-11-29).
 
 - Mixin targets on methods NeoForge overloads (`HumanoidArmorLayer.renderArmorPiece`, renderers' `render`) must name the full descriptor: a bare name picks the first match, which may be a forwarding stub, and a required injection that finds nothing crashes every client at startup (#519, 2026-11-29).
 
-- Weather: with WS&T loaded, positionless `level.isRaining()` is nearly always false; ask `world/weather/Sky` (#510). A `@GameTestHolder` class is loaded in every GameTest run, so one naming another mod's classes breaks runs without it: register it from compat instead (`Weather2GameTest`).
+- Weather: with WS&T loaded, positionless `level.isRaining()` is nearly always false; ask `world/weather/Sky`. Cauldrons (`PrecipitationBlockMixin`) and sleeping (`StormSleep`) already do (#510); `Weather2Sky.precipitating` measures horizontal distance to each storm front, not WS&T's 3D cloud distance. A `@GameTestHolder` class is loaded in every GameTest run, so one naming another mod's classes breaks runs without it: register it from compat instead (`Weather2GameTest`).
 - Boot tests: a server dying seconds after Done is Simple Voice Chat failing to bind UDP 24454 (another server holds it); `boot-test.sh` uses `BOOT_VOICE_PORT`. Test after ModernFix's "took N seconds to load", not Done (`pack/BOOT-TEST.md` run 19).
 - Named geography's core is in Exile Wilderness (`geo/`), not `libs/exile-rules`: Wilderness doesn't depend on Core (Lens's runtime lacks it). Commons gets the namer over IMC.
 - Uncommitted edits in the shared `main` checkout can be lost when another session fast-forwards it. On 2026-11-29 at 12:49 and 12:51, the reflog shows `merge ej/...: Fast-forward` followed by `reset: moving to HEAD`. Afterwards, Commons' `lang/en_us.json` and `docs/decisions.md` matched HEAD again, losing the diamond chip rename and the counterfeiting and Coin Cannon strings; both were restored by hand. If your work disappears, check `git reflog` and `git stash list`.
@@ -254,6 +257,7 @@ More GameTest gotchas, from #9:
 - The GameTest world (`mods/exile-frontier/run/world`) persists between runs, so a one-shot test such as the Keeper kill fails on a rerun until that folder is deleted.
 - The GameTest world is flat, with no TerraBlender biomes. Test biomes with `runServer`.
 - The `empty` template leaves a barrier at relative (1, 2, 1).
+- A GameTest that spawns an entity outside the 1x1x1 `empty` template can land in a chunk that isn't loaded on tick 1 (origin on a chunk's last column), where entity queries can't see it: wrap it in `Arena.whenLoaded` (#699).
 - NeoForge FakePlayers never tick, so they keep vanilla's 60-tick spawn invulnerability, and they cannot teleport, because they have no connection. Use `TestPlayers`, which handles both.
 - The GameTest keeps only its own chunks entity-ticking, so a mob that moves away freezes. Force-load the arena's chunks.
 - On a dev server, `/test` results go only to players' chat; failures also reach the log through `LogTestReporter`, so to read results over RCON, grep the log for `failed at`.
