@@ -1,6 +1,6 @@
 # Handoff
 
-**Last updated:** 2026-11-29 18:26 MST, by local-agent-mode-eng-journal: Wired in Ian's two 2026-11-29 mod batches. Earlier hand-offs are under Deltas and in `ej handoff log`.
+**Last updated:** 2026-11-29 18:33 MST, by local-agent-mode-eng-journal: Compacted HANDOFF.md to 48 KB (was 69 KB at the start of the session, then 60 KB after two mechanical trims by other sessions). Earlier hand-offs are under Deltas and in `ej handoff log`.
 
 ## Handoff policy
 
@@ -180,73 +180,16 @@ Leads (quests): issues and detail in [docs/handoff/open-issues.md](docs/handoff/
 - [#26](https://github.com/cybersicilian/friendsgiving-mc-27/issues/26): counter and Ledger integration, physical stockpile/automation and live verification remain.
 - [#28](https://github.com/cybersicilian/friendsgiving-mc-27/issues/28): native verification and final assets/recipes remain.
 
-- #3 Create the dev instance and register it in Modlab
-- #4 Pack manifest: first wave of third-party mods (roster pinned in PR #64; done when the exported .mrpack launches)
-- #72 Create: Power Loader: gate or limit its chunk loading
-- #73 Contraption Terminals: retool off Tom's Simple Storage
-- #76 Storage Drawers: Resonium-gated, drawers count as stockpiles
-- #91 Chipped: variants for our woods and stones
-- #95 Sophisticated Backpacks: accessory slot, act-gated tiers, upgrade rulings
-- #101 RightClickHarvest: works with every crop, Farming XP, soil
-- #107 Immersive Portals vs Sable: server won't boot with both (compat mixin)
-- #108 Boot-test leftovers: Broken Bad duplicate (Ian's call), Advanced Electricity manual download, broken recipes and loot tables
-- #5 Exile Core: first slice (stats, skills, room scanner)
-- #6 Exile Tinkers: first slice (bridge, spear, hammer, wings, rod; draft PR, needs a client check)
-- #209 One handle: in-game check of the tough handle merge; Ian to decide 2 handles for single-handle heavy tools
-- #141 Exile Tinkers: forging step; #142 Resonance pays enchanting and anvil costs; #143 Curios slot group and accessory affixes; #144 own tool and material art; #145 remove vanilla gear; #146 bridge sync hooks and game test
-- #65 Foundry stone breaker: wired from Exile Tinkers (cobalt-family heads); Frontier owner to check in a dev world
-- #7 The one ore data pack
-- #8 Oritech: fork and fit it as the multiblock tier; #266 Roast step and chain yields; #267 the fork on `user/Ian` and the 4 + 4 netherite; #268 retexture to the pack look
-- #9, #11, #13, #14 Exile Frontier (client playtest, town folk into Exile Commons, rest of the first wave, art); #53, #55 its new bosses
-- #16 Exile Core: world systems (left: multiblocks and storehouse, pollution and garbage)
-- #265 Exile Core: single-kind inventory slots from Exploration and Construction perks
-- #17 Later: dynamic content hooks for AI-generated content
-- #19 Exile Core: combat skills, Agility, bestiary (format and Frontier's pages done, see `docs/bestiary.md`; the book itself open), map, body parts, sickness, implants
-- #20 Exile Core: crafting overhaul
-- #24-#29 Exile Commons: server playtest, townsperson entity, market screen, Core wiring, Charter and data, links between towns
-- #60 Exile Commons: room pictures for Jev (client renders on close calls; glue uncompiled; Core's Jev client must send them as images)
-- #30 Vehicles; #31 One-mod rule as pack tests; #32 UI kit and resource pack
-- #35 Units: one energy, power and fluid system
-- #36 Shaders and performance stack
-- #49 Redundancy audit: nothing done two ways (table in the bible)
-- #38 Surfaces: in-world interfaces instead of menus
-- #39 Second wave of mods
 - Let's Do, all of it (Ian, 2026-11-29): 19 first-party mods plus Biolith (pack/ROSTER.md). Fit passes: [#579](https://github.com/cybersicilian/friendsgiving-mc-27/issues/579) kitchen, [#580](https://github.com/cybersicilian/friendsgiving-mc-27/issues/580) drinks, [#581](https://github.com/cybersicilian/friendsgiving-mc-27/issues/581) worldgen, [#582](https://github.com/cybersicilian/friendsgiving-mc-27/issues/582) fauna, [#583](https://github.com/cybersicilian/friendsgiving-mc-27/issues/583) decor, [#584](https://github.com/cybersicilian/friendsgiving-mc-27/issues/584) gear ([detail](docs/handoff/pack-state/07-moved-from-handoffmd-open-work-2026-11-29-third-pass.md)).
 - New mods 2026-11-29 (Ian): Vinery wired into brewing, food and Cooking XP (#572, closed); [#573](https://github.com/cybersicilian/friendsgiving-mc-27/issues/573) Trek on trial (villages off); [#574](https://github.com/cybersicilian/friendsgiving-mc-27/issues/574) Alex's Caves Continued (depths, bosses, uranium); the Alex's Mobs and Caves Delight bridges wired (#575, closed).
 - Food and nests 2026-11-29 (Ian: "Ube's Delight", "AND Miner's Delight", Incubation "extended to all birds"): [#598](https://github.com/cybersicilian/friendsgiving-mc-27/issues/598) Ube's Delight, Miner's Delight and Incubation into the food ledger … (…)
-- #37 Broken, not gone: repairable broken items
-- #40 World gen: configure Terralith, YUNG's and Let The Adventure Begin to the look and the lore
-- #41 World gen: the reworked Nether on Incendium and Amplified Nether
-- #42 World gen: keep the world centre clear for the Sunken Foundry
-- #43 World gen: artificer ruins that tell the story (pylons, survey posts and wells built as wayside kinds; towers and workshops left)
 - [#527](https://github.com/cybersicilian/friendsgiving-mc-27/issues/527) Sedgemere pool crashes chunk generation (bug)
 - [#499](https://github.com/cybersicilian/friendsgiving-mc-27/issues/499) Wayside structures: look pass, spacing and loot tuning, faster goto
-- #44 World gen: villages rebuilt for Exile Commons
-- #45 Lore books: logged in the Ledger, treatises raise skills
-- #71 Redwoods: compile, tune, textures, per-tree Logging XP
-- #88 Logical completion: full block families (Every Compat for wood, our generator for stone)
-- #34 Chemistry: one periodic table under alchemy, ores, alloys, soil and pollution
-- #52 Materials: one table, alloy recipes, heat ladder and processing chain
-- #54 Bees and genetics: one genome for bees, crops, trees and livestock
-- #57 Skills, perk trees and the talent tree (draft on the Skills and perks tab, waiting on Ian)
-- #58 Flora, fauna and the culinary system (Flora, fauna and food tab)
-- #59 Abiotic Factor ideas: backgrounds, research by teardown, bench attachments, hazards, raids
-- #62 Exile Core: Jev client for JudgeService (text and room pictures)
-- #63 Alchemy: flasks, draughts and coatings brewed on a cauldron map (Alchemy tab)
-- #68 Regenerate the Artificer's Compendium after the skill-tree rework and cryopod intro
-- #69 Draw the five embedded diagrams as Compendium plates
-- #89 Magic items and weapons: one magic system on Iron's Spells, Channeling and Summoning (Magic tab)
-- #90 Logical completion: family manifest, pack test and gap fill
-- #79 Jev follow-ups; #80 body follow-ups; #81 wiring follow-ups; #84 food follow-ups; #86 alchemy follow-ups
-- #153 Living world in Exile Legends: all 13 ideas built as a first slice; follow-ups #171-#173 (roads, raids, Calling), #175 (Chronicle, memorials, storied items), #176 (townsfolk, graves, reeve), #177 (Record, vermin, seeps, heat, wanderers)
-- #164-#170 Act 0 by hand: playtest, ledger rows, wood completion, storage, by-hand, food and stump follow-ups
-- #215 Act 0 animations (bow drill, knapping, clay, stump, kiln): compile and tune
-- #229 Campfire burn stages (model, light, particles per stage): compile and tune
-- #114-#128 Progression hooks by family: bosses, create-core, create-power, decor, food, gear, late-tech, magic, materials, nature, quark, storage, twilight, vanilla, vehicles; #139 frameworks … (…)
-- #613, #615, #640 Enhanced Celestials fit, decor looks follow-ups, merchant hook (mods' emerald trades become coins)
 - [#1](https://github.com/cybersicilian/friendsgiving-mc-27/issues/1): complete and verify setup.
 - [#243](https://github.com/cybersicilian/friendsgiving-mc-27/issues/243): land the townsfolk arrival GameTest, fix the mock-player login payload, tidy the resident docs (follow-up to #11).
 - [#236](https://github.com/cybersicilian/friendsgiving-mc-27/issues/236): bestiary pages for the Legends shade, peddler and wayfarer.
+
+The older epics and backlog (59 one-line entries from #3 to #640, filed before the 29 Nov wave) are listed in [docs/handoff/open-issues.md](docs/handoff/open-issues.md), "Older epics and backlog"; GitHub has them all.
 
 ## Known issues and gotchas
 
@@ -274,10 +217,22 @@ Leads (quests): issues and detail in [docs/handoff/open-issues.md](docs/handoff/
 ## Deltas
 
 <!-- composite:deltas · newest first; Composite rewrites this block on every merge (ej handoff merge / merge_handoff) -->
+- **2026-11-29 18:33 MST** · local-agent-mode-eng-journal · `claude/gracious-davinci-c265be` `14508c0`→`aeda42c` (8 commits) · `h-2f0550` — Compacted HANDOFF.md to 48 KB (was 69 KB at the start of the session, then 60 KB after two mechanical trims by other sessions). Current state is now a 5.7 KB rewrite of what is true now (phase, one build and its red checks, progression, the 29 Nov wiring by area, what waits on a client or on Ian); full text stays in docs/handoff/pack-state/06. Known issues has its full-text gotchas back, with ten build, environment and progression ones moved to docs/handoff/gotchas.md and stale lines dropped. Six settled decisions moved to docs/decisions.md, which split_doc turned into an index over docs/decisions/. The Let's Do open-work line has its issues again, so `ej handoff check` passes (aeda42c6). **Next:** Keep Current state a state, not a log: on each merge, rewrite the paragraph you touched, don't append one. Triage is 6.6 KB, near its 8 KB cap; re-rank it when the #632 boot lands, since about half the agents' lane waits on that boot. **Decided:** Rewrote Current state by hand rather than truncating lines to their first sentence with "(…)". Truncation keeps the size down but loses the issue links the check needs, and leaves stubs a cold agent can't act on. Settled decisions go to docs/decisions.md even past 60 KB, because Composite's split_doc keeps docs/decisions.md as the index and the links keep working.
+- **2026-11-29 18:26 MST** · local-agent-mode-eng-journal · `main` `d6884e6`→`14508c0` (50 commits) · `h-724998` — Wired in Ian's two 2026-11-29 mod batches. - Expanded Delight and Kaleidoscope Cookery joined food via fit_kitchen_mods.py: 16 cuts, merges into FD/Create/F&C/chemlib, and 269 rule-breaking station recipes turned off. - Simple Hats went to accessories, TrashSlot to storage, and Ribbits (Act 1 villages) and More Mob Variants to fauna. - The Lost Castle is the End's herald: Act 7, Outlands ring only, with an ender eye and pearl pool, via fit_structure_mods.py. - Plus 11 pw.toml files, ledger, matrix, bestiary and ROSTER rows. - Sweep b6b958b0 landed most of it. f150129f folds the 276 removal files into the recipe rules (#606). 9f5b50f5 records Ian's calls: Kaleidoscope's wok, and Expanded Delight's casks for cheese. - Boot test deferred to #632. **Next:** #569: Dungeons and Taverns fit (about 100 structures, 270 loot tables). #591: Exile Commons hook so Ribbit merchants trade in pack coin. #662: food-table rows for ED/KC dishes, peanut and cinnamon. #579: cut or fold Wok & Bowl's wok and merge Meadow's cheese into the casks. Other sessions' 581 removal files are unfolded on main, so recipe_rules.py check fails until their owners fold them with --ns. **Decided:** Ian, 2026-11-29: keep Kaleidoscope's wok over Wok & Bowl's, and let Expanded Delight's casks own cheese. KC is kept for its cookware verbs; its millstone, chopping board, stove, knives, sickle, clothes, hats, trash can, scarecrow and kitchen shelf go to the pack's single owner of each job. ED salt is chemlib sodium chloride. The Lost Castle only spawns at 7,800-10,000 blocks to presage the End. In a shared checkout, fold recipe removals with --ns on your own namespaces; a full fold from a partial index changes other mods' behaviour. **Issues:** opened #662; closed #590, #592.
+- **2026-11-29 18:26 MST** · local-agent-mode-eng-journal · `main` `6ca2828`→`cb6ea09` (15 commits) · `h-5b961f` — The Aether follow-ups. #633 and #634 are closed: zanite (Cling, a piton that stops a fall) and gravitite (Uplift) are Exile Tinkers materials with AetherTraitGameTest. Ambrosium is the Aether's light, golden amber seals beside beeswax (C11, Ian's call), and icestone freezes lava and joins room_cold; this landed in b6b958b0. #635: seven boss plans drafted in docs/bosses/aether-side-bosses.md, waiting on Ian's verdicts. #636: headless pass done (the Slider tag is #minecraft:pickaxes; gravitite's tier is set); no Core level bands exist, so #671 is opened. The generator now writes the Aether's recipe rule file and strips vanilla arrows from 8 loot tables (6ca28281 and this commit). **Next:** #635: Ian's verdicts on the seven fights and DESIGN-CALLS aether 1-4 (zanite Cling, golden amber keep or cut). #636 at the #632 boot. #671: Core monster level bands. **Decided:** Each drafted material verb that collided with one the pack already had was replaced, applying the material-roles rule. Zanite became Cling, because Plunge is the warhammer's Smash. Ambrosium became the light that burns in the Aether, because a healing salt would only be an angle, a number. Icestone became the block that freezes the fluids beside it, because ice is already room_cold. Golden amber stays a second seal until Ian keeps or cuts it. Aether recipe removals go straight into Exile Core's recipe rule file (#606). **Issues:** opened #671; closed #633, #634.
+- **2026-11-29 18:24 MST** · local-agent-mode-eng-journal · `main` `dc097c9`→`cb6ea09` (50 commits) · `h-bf0dab` — Recipe removals are now Exile Core recipe rules: about 11,500 `neoforge:false` files in exile-progression became 125 rule files (exile/recipe_rules), applied by a RecipeManager mixin before parsing (by id) and after it (by type and output). The pure rules live in libs/exile-rules, with a Python mirror in tools/progression/recipe_rules.py; both run the same shared test cases. regen.sh folds new removal files. boot-test.sh boots our built mod jars. Docs are in docs/recipe-rules.md. Commits 91dd6464, 1c176911, 421bef6d, a03a8e5d, 9248c8d3, 5a01a2eb. HANDOFF.md was trimmed under the journal's limits in cb6ea096 (66.9 KB to 56 KB, Triage under 8 KB); the detail moved to docs/handoff/pack-state/06 and 07 and to triage-backlog.md. **Next:** #632: in the single boot, check that the log line "Exile recipe rules: … removed N by id" shows about 11,500, and run RecipeRulesGameTest (brewing stand and cauldron gone, crafting table kept). #607: removal by output, once a use for it comes up. About 550 removal files from other sessions are still files; the next regen.sh folds them. **Decided:** No CraftTweaker: the pack stays a data pack plus configs, with no script layer. Rules filter recipe ids before parsing, so a removed recipe never has to parse. A rule beats a data pack's own recipe file; a `keep` pattern restores a recipe and wins over every rule. The fold collapses to `ns:*` or `ns:dir/*` only when the content index knows every recipe under the prefix, all of them are removed and none of ours is live there. Removal by output is built but not used yet (#607). HANDOFF trim: long entries keep their first sentence and link to the full text. **Issues:** opened #606, #607; closed #606.
 - _Older hand-offs, a line each; `ej handoff log` has them whole:_
-- **2026-11-29 18:26 MST** · local-agent-mode-eng-journal · `h-724998` — Wired in Ian's two 2026-11-29 mod batches. **Next:** #569: Dungeons and Taverns fit (about 100 structures, 270 loot tables). **Issues:** opened #662; closed #590, #592.
-- **2026-11-29 18:26 MST** · local-agent-mode-eng-journal · `h-5b961f` — The Aether follow-ups. **Next:** #635: Ian's verdicts on the seven fights and DESIGN-CALLS aether 1-4 (zanite Cling, golden amber keep or cut). **Issues:** opened #671; closed #633, #634.
-- **2026-11-29 18:24 MST** · local-agent-mode-eng-journal · `h-bf0dab` — Recipe removals are now Exile Core recipe rules: about 11,500 `neoforge:false` files in exile-progression became 125 rule files (exile/recipe_rules), applied by a RecipeManager mixin before parsing (by id) and after it (by type and output). **Next:** #632: in the single boot, check that the log line "Exile recipe rules: … removed N by id" shows about 11,500, and run RecipeRulesGameTest (brewing stand and cauldron gone, crafting table kept). **Issues:** opened #606, #607; closed #606.
+- **2026-11-29 18:24 MST** · local-agent-mode-eng-journal · `h-c07dbf` — Fuzs' Trading Post now works only in a Market Hall, a new Commons room type: an enclosed room of at least 120 open blocks with the post in it.
+- **2026-11-29 17:25 MST** · local-agent-mode-eng-journal · `h-2e3d5d` — Added Magnum Torch, Flerovium (client, on trial), Additional Structures and the EMI plugins (EMI Loot + Fzzy Config, EMI Ores, EMIffect, UEI, EMI Professions, Extra Mod Integrations, Let's Do EMI Compat, EMI: Create Schematics, EMI For Create Stock, EMI Patte… **Next:** #588: Ian's call on Magnum Torch next to the hunt trophy's ward (DESIGN-CALLS, "mods added 2026-11-29: Magnum Torch" call 1); client checks for the beta EMI plugins and Flerovium at #632. **Issues:** opened #588, #589.
+- **2026-11-29 17:22 MST** · local-agent-mode-eng-journal · `h-09332e` — Pack wave on branch claude/paragliders-weathering-wave (worktree ~/Documents/Projects/fg-pack-wave, not yet merged into main): Paragliders, Immersive Weathering: Renewed, Autumnity (+Blueprint), Cultural Delights, Seamless Loading Screen and Configurable pinn… **Next:** Merge claude/paragliders-weathering-wave into main once the shared checkout is clean (conflicts likely in pack/index.toml, ROSTER.md and generated files: rerun packwiz refresh and tools/progression/r… **Issues:** opened #612, #648, #649, #650, #651, #652, #653, #654, #655, #656, #657, #658, #659, #660, #661.
+- **2026-11-29 17:20 MST** · local-agent-mode-eng-journal · `h-d51632` — Late delta: Duckling owns the duck (Ian), c69c29f1 and d2e57122. **Next:** #640: Exile Core merchant hook, so other mods' emerald trades become coins (the quackling first). **Late for:** `h-4ae7a6`. **Issues:** opened #640; closed #614.
+- **2026-11-29 17:12 MST** · local-agent-mode-eng-journal · `h-9c67c8` — The Aether 1.5.10, Integrated Aether 1.0.2 and Enhanced Extinguishing are in the pack at Acts 5-7, opened by the Gale Orrery (609b15bd). **Next:** #633 zanite Plunge and gravitite Uplift in Exile Tinkers; #634 ambrosium, golden amber and icestone in Exile Core; #635 boss plans (Slider, Valkyrie Queen, Sun Spirit, the four Keepers); #636 in-worl… **Issues:** opened #633, #634, #635, #636.
+- **2026-11-29 17:06 MST** · local-agent-mode-eng-journal · `h-97841b` — Fuzs' Trading Post (v21.1.1) is in pack/ with a roster row. **Next:** Commit the listed files by explicit path. **Issues:** opened #593.
+- **2026-11-29 17:04 MST** · local-agent-mode-eng-journal · `h-ca407e` — Enhanced Extinguishing extended pack-wide in Exile Compat (extinguish/): every mod's burning block placed in #aether:ultracold goes out. **Next:** #639 in the #632 boot: log count of twins, place/relight checks in the Aether and Overworld, run ExtinguishGameTest. **Issues:** opened #639.
+- **2026-11-29 17:02 MST** · local-agent-mode-eng-journal · `h-24acfa` — Design-rule pass on the 30-skill perk draft (#547): twelve nodes rewritten (rule 1 duplicates of Create Big Cannons grapeshot, Apotheosis/worktable book combining, Species fossils, Farmer's Delight mushroom colonies, pack-wide dyeing, Complicated Bees queens…
+- **2026-11-29 16:59 MST** · local-agent-mode-eng-journal · `h-0617ca` — Pack: Observable 5.4.4 and Ding 1.5.0 (+ iChunUtil 1.0.3) pinned via packwiz, rows in ROSTER.md. **Next:** Commit those paths by explicit path (other sessions' edits share ROSTER.md, DESIGN-CALLS.md, index.toml, pack.toml, HANDOFF.md); run TrimGameTest in #632's boot window; #628. **Issues:** opened #628.
+- **2026-11-29 16:50 MST** · local-agent-mode-eng-journal · `h-4ae7a6` — Decor looks pass (1c2a17b6): one job, one recipe. **Next:** #615: Every Compat modded woods and Let's Do woods into looks.json, oak looks refused blind (H7), Chipped bench check in a dev client. **Issues:** opened #613, #614, #615.
+- **2026-11-29 16:44 MST** · local-agent-mode-eng-journal · `h-338e50` — Weave pass on branch claude/weave-all-mods (990921d7, not merged or pushed). **Next:** #624: run the in-game checks through tools/game-slot, then merge claude/weave-all-mods into main (Ian's go-ahead). **Issues:** opened #618, #619, #620, #621, #622, #623, #624, #625, #626, #627.
 <!-- /composite:deltas -->
 
 Earlier plain-text deltas: [docs/handoff/deltas-archive.md](docs/handoff/deltas-archive.md).
