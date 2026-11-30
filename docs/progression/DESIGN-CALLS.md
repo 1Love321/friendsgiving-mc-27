@@ -692,12 +692,12 @@ Added at Ian's request on 2026-11-29 and fitted under the wire-in pass. Generato
    the drying tray turning mud into clay or dyeing concrete.
 3. **One wok: Kaleidoscope's or Wok & Bowl's.** Both add a wok and a stir-fry cuisine. Options: (a) Kaleidoscope's
    in-world wok, with Wok & Bowl's dishes folded in or cut in #579; (b) Wok & Bowl's. Recommend (a): Kaleidoscope's
-   wok is cooked in the world, not in a menu (rule 4), and has about 200 recipes. Default: Kaleidoscope's wok kept,
-   with Wok & Bowl left to #579.
+   wok is cooked in the world, not in a menu (rule 4), and has about 200 recipes. **Decided (Ian, 29 Nov 2026): (a),
+   Kaleidoscope's wok.** Wok & Bowl's wok and stir-fry dishes are cut or folded in by its pass (#579).
 4. **One cheese: Expanded Delight's casks, Meadow's wheels or Brewin' and Chewin's wheels.** Options: keep the cask
    (milk ages in a cask), keep Meadow's cheese forms, or keep Brewin' and Chewin's ripening wheels. Recommend the cask:
-   it is the only one with no menu, and it already makes goat cheese. Default: the casks are kept, and the other two
-   are left to their own passes (#579 for Meadow).
+   it is the only one with no menu, and it already makes goat cheese. **Decided (Ian, 29 Nov 2026): the casks.** Meadow's
+   and Brewin' and Chewin's cheeses merge into the cask's in their own passes (#579 for Meadow).
 5. **The Lost Castle is the End's herald.** It stands only in the Outlands ring (Act 7): amethyst canyon (guaranteed
    there), cloud forest, haze mountain, mirage isles, glacial chasm and alpha islands. It spawns 160 chunks apart (the
    mod ships 300). Its chests lose vanilla gear and XP bottles, and the emerald becomes gold coins. Its throne and
