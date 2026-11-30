@@ -33,6 +33,18 @@ file = "config/Weather2/Wind.toml"
 hash = "d1408bc6718126bf2a794c25520c87152e781987da8a12af4703a88c305dce51"
 
 [[files]]
+file = "config/aether-client.toml"
+hash = "f12705548bf3c00a7e7fd6d57b1ff9575d18bdd07978ce5f1bd659babb60e068"
+
+[[files]]
+file = "config/aether-common.toml"
+hash = "485a590d4e49958b833448b7379df1da6919a235ffd441b2b2e3d177eece8742"
+
+[[files]]
+file = "config/aether-server.toml"
+hash = "e17152b5124d6e641739a694b01a14e6946c57eb002f0eed877eb02b06721fe4"
+
+[[files]]
 file = "config/almostunified/placeholders.json"
 hash = "0fccb71450eb5b0394eff881b2f920d78937f28854c85c387190c5b4b06834f4"
 
@@ -450,6 +462,16 @@ metafile = true
 [[files]]
 file = "mods/ae2.pw.toml"
 hash = "e5a4c0315e40bab4b2ba410dd5d2dd8b7662eaea525c1b2e6bebfa35fe3e71c7"
+metafile = true
+
+[[files]]
+file = "mods/aether-enhanced-extinguishing.pw.toml"
+hash = "3ab0e784d15c52edda001697336bc3d7bceb1d016c89b166c77b10f6fb689737"
+metafile = true
+
+[[files]]
+file = "mods/aether.pw.toml"
+hash = "cc3f6e6e8f1838d16e47cce9241e32176279673efb1438ff4451ccffa9579b14"
 metafile = true
 
 [[files]]
@@ -1330,6 +1352,16 @@ metafile = true
 [[files]]
 file = "mods/incendium.pw.toml"
 hash = "391f5b0b0fcae3ce77be6ab211435228faec79cb92c50d69471c52ba36b139d6"
+metafile = true
+
+[[files]]
+file = "mods/integrated-aether.pw.toml"
+hash = "feb09404523f9947d8e9de2e786952d88bceaf77f6c6d1369dd4620eabedc471"
+metafile = true
+
+[[files]]
+file = "mods/integrated-api.pw.toml"
+hash = "b7cfca17d3eacf7f687a92cd6a9982595575b96bf59c32abdf02f48b4736c05f"
 metafile = true
 
 [[files]]

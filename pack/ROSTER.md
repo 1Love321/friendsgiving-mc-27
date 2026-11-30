@@ -317,6 +317,9 @@ are not part of this set; Let's Do EMI Compat is in, under the EMI addons.
 |---|---|---|---|---|
 | Immersive Portals - Sodium/Iris/DH Compat Fork (CurseForge 1611989) | `immersive-portals-sodium-iris-dh-compat-fork` | 6.0.7 | Apache-2.0 | The fork, not upstream 6.0.7: upstream's Sodium mixin crashes the client on joining a world with Sodium 0.8.13 (#425). Only its Sodium, Iris and Distant Horizons compat classes differ. Every way into another dimension uses it (Exile Core `compat/portals`); needs our `exile_compat` alongside Sable (#107); in-play checks #150 |
 | Deeper and Darker | `deeperdarker` | 1.4.1-neoforge-1.21.1 | AGPL-3.0-only | The Otherside, the Warden's realm at Act 6 (#328): its Ancient City portal opens with the Heart of the Deep, the Warden's drop (rung 6's Echo Heart). Resonarium and Warden gear, Sonorous Staff and Soul Elytra cut; sculk transmitters cut for Create's redstone link. Ledger: depths family |
+| The Aether | `aether` | 1.21.1-1.5.10-neoforge | LicenseRef-Custom | The sky world beside the ladder at Acts 5-7 (Ian, 2026-11-29), opened by the Gale Orrery: the glowstone portal carries only players with `aether:exile/orrery_slain` (Exile Core dimension lock, `exile/dimension_locks/aether.json`). Slider, Valkyrie Queen and Sun Spirit are side bosses beside rungs 5-7 (plans #635). All gear and accessories cut; zanite (Plunge) and gravitite (Uplift) become Tinkers materials (#633); Altar and Freezer cut, Altar conversions in Botania's mana pool. Embeds Accessories, Cumulus and Nitrogen; needs owo-lib. Newest NeoForge 1.21.1 build (The Aether II has none). Ledger: aether family; world checks #636 |
+| Integrated Aether | `integrated-aether` | 1.0.2+1.21.1-neoforge | LicenseRef-All-Rights-Reserved | Reworks the three Aether dungeons, adds outposts (Act 5) and the Meridian Observatory with its four Keepers (Acts 6-7). Loot stripped of gear, emeralds to gold coins. Uses Create and Supplementaries in its builds (both in the pack) |
+| Aether Addon: Enhanced Extinguishing | `aether-enhanced-extinguishing` | 1.21.1-1.0.0-neoforge | LicenseRef-Custom | Placed torches and lanterns go out in the Aether instead of being refused (asked for by the Module extension session, which extends it pack-wide) |
 
 ## Multiplayer and server
 
@@ -408,6 +411,7 @@ with the hostile and wild mobs above; where this wave and that fauna pass disagr
 | Mod | Slug | Version | License | Needed by |
 |---|---|---|---|---|
 | Balm | `balm` | 21.0.67+neoforge-1.21.1 | LicenseRef-All-Rights-Reserved | For Default Options and Crafting Tweaks; both sides since Crafting Tweaks came in (2026-11-29) |
+| Integrated API | `integrated-api` | 1.21.1-1.10.0 | AGPL-3.0-only | integrated-aether |
 | Moog's Structure Lib | `moogs-structure-lib` | 3.4.2 | MIT | For Moog's Voyager Structures |
 | MidnightLib | `midnightlib` | 1.10.0+1.21.1 | MIT | For Cull Leaves; client only |
 | Almanac | `almanac` | 1.26.11.1 | LGPL-3.0-only | For Let Me Despawn; server only |
@@ -443,7 +447,7 @@ with the hostile and wild mobs above; where this wave and that fauna pass disagr
 | Collective | `collective` | 8.88 | ARR | just-mob-heads, double-doors |
 | Accessories | `accessories` | 1.1.0-beta.54 | MIT | immersive-lanterns |
 | Accessories Compatibility Layer | `accessories-compat-layer` | 0.1.13 | MIT | Runs Curios items on Accessories so there is one slot screen (one-mod rule). Known gaps upstream: Curios active states and `ICurioSlotExtension` |
-| oωo (owo-lib) | `owo-lib` | 0.12.15.6-beta.1 | MIT | accessories (Modrinth does not list it; boot run 15 found it) |
+| oωo (owo-lib) | `owo-lib` | 0.12.15.6-beta.1 | MIT | accessories (Modrinth does not list it; boot run 15 found it); the Aether |
 | TxniLib | `txnilib` | 1.0.24 | ? | immersive-lanterns |
 | Searchables | `searchables` | 1.0.2 | MIT | controlling; client only |
 | CreativeCore | `creativecore` | 2.13.56 | LGPL-3.0-only | ambientsounds, itemphysic-lite; client only (its network channels are registered optional, so the server needn't carry it) |

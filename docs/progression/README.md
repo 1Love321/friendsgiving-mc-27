@@ -200,6 +200,7 @@ configs are in `/home/user/pack-configs/server/config/`. Vanilla's data is `serv
 | `vitae` | neovitae, modonomicon; Neo Vitae stands in for Blood Magic (`magic-roots.md`) |
 | `bosses` | mowziesmobs, incendium, nullscape, amplified_nether, terralith, tectonic, lithostitched, create_ltab, lootr, immersive_portals_core, betterdungeons, bettermineshafts, betterstrongholds, betteroceanmonuments, betterdeserttemples, betterjungletemples, betterwitchhuts, betterfortresses, betterendisland, abridged, yungsextras |
 | `twilight` | twilightforest |
+| `aether` | aether, integrated_aether, aether_enhanced_extinguishing; The Aether (Acts 5-7, opened by the Gale Orrery) with Integrated Aether's dungeons and Enhanced Extinguishing (`families/aether.md`) |
 | `depths` | aquamirae, fragmentum, deeperdarker; the Ice Maze (Acts 3-5) and the Otherside (Act 6), #327 #328 |
 | `fishing` | tide; Tide is our fork in mods/tide, the pack's one fishing engine (#322) |
 | `quark` | quark, zeta, supplementaries, amendments |
