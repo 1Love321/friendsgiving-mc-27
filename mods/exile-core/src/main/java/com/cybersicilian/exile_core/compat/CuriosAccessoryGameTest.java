@@ -93,7 +93,7 @@ public final class CuriosAccessoryGameTest {
             return;
         }
         ServerPlayer p = SpellcraftTestKit.caster(helper, "spellcraft-spellguard");
-        Sustained held = new Sustained(Kind.ZONE, "exile_core:test_zone");
+        Sustained held = new Sustained(Kind.ZONE, java.util.UUID.randomUUID().toString()); // a zone id is its entity's UUID (Ars reads it)
         ICurioStacksHandler slot = CuriosApi.getCuriosInventory(p).orElseThrow().getCurios().entrySet().stream()
                 .filter(e -> e.getValue().getSlots() > 0
                         && CuriosApi.isStackValid(new SlotContext(e.getKey(), p, 0, false, true), charm.get()))
