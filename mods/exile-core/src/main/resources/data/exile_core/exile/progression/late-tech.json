@@ -625,7 +625,9 @@
     {
       "id": "celestech:holotablet",
       "act": 8,
-      "change": "hide"
+      "change": "gate",
+      "skill": "engineering",
+      "level": 55
     },
     {
       "id": "celestech:hyperadvanced_neural_visor",

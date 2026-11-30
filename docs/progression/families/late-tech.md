@@ -154,6 +154,14 @@ CelesTech). Cosmonautics: jetpack and leg thrusters (wings).
     its own wrench (to rotate or dismantle machines), and if so make it accept `#c:tools/wrench`. Why: Create's wrench
     is the pack's wrench. Where: CelesTech's wrench handling. Done when Create's wrench rotates and dismantles CelesTech
     machines.
+15. **CelesTech's monitors as the Act 8-9 surface style** (Exile Core surfaces and the CelesTech fork, #705, #38).
+    What: Core's surfaces get a per-act style extension point; the fork registers CelesTech's monitor and hologram
+    renderer as the Act 8-9 style; Oritech's Act 8 machines (reactor, particle accelerator, atomic forge, deep drill,
+    large storage, flux gate) and our Act 8+ blocks draw through it. Why: rule 4 and one look per act. Done when one
+    Oritech Act 8 machine works through a CelesTech-style monitor in a dev world.
+16. **Holotablet without its guide apps** (CelesTech fork, #707). What: remove the Wiki and Blueprints apps; keep
+    telemetry, missions, atlas, meteorites and report. Why: rule 4 (the Ledger is the guide). Done when the tablet
+    opens with neither.
 
 ## Requests to other families
 
@@ -210,6 +218,12 @@ CelesTech). Cosmonautics: jetpack and leg thrusters (wings).
 10. **Two assembling machines** (new in wave 3). CelesTech's fabricator (tiers I-V, multi-step) and Oritech's assembler
     both assemble parts, in Act 8-9 and Act 7. Each makes only its own mod's parts, so both stay; the fork could move
     CelesTech's tier I recipes onto the assembler. **Applied: kept.**
+11. **CelesTech's displays at the top of the ladder** (Ian, 2026-11-29; DESIGN-CALLS late-tech 10). CelesTech's
+    machine monitors, holograms, camera optics and Neural Visor HUD are the Act 8-9 surface style; CelesTech's machines
+    keep them as their only interface, and Oritech's Act 8 machines join them (hook 15). The Holotablet moves from
+    hidden to an Act 8 gate (Engineering 55; platinum and a basic circuit in place of the book and redstone), because
+    its meteorite log is the only display of what the tracking antenna finds; its guide apps go (hook 16). Jade stays on
+    at every act, not tied to the Neural Visor (Ian: "Keep Jade on"). **Applied.**
 
 ## Wave 2
 
