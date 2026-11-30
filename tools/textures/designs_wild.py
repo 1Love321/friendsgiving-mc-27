@@ -341,6 +341,49 @@ def rushlight(seed=131):
     return c, None
 
 
+ECHO = [  # echo crystal in deepslate: 'c' crystal, 'h' bone-white glint, 'd' deep face, 's' sculk vein
+    "................",
+    "...hc.......ss..",
+    "..hccd.....s....",
+    "..ccdd....s.....",
+    "...dd.....s.....",
+    ".........hc.....",
+    "........hccd....",
+    ".ss.....ccdd....",
+    "...s.....dd.....",
+    "....s...........",
+    "....s.hc.....hc.",
+    ".....hccd...hccd",
+    ".....ccdd...cdd.",
+    "......dd....s...",
+    "...........s....",
+    "................",
+]
+
+
+def deepslate_face(seed: int) -> Canvas:
+    """Deepslate as vanilla draws it: dark grey in short horizontal streaks (its bedding), a few lit specks."""
+    c = Canvas("deepslate", 2)
+    c.set(ALL, streaks(seed, 1, [1, 2, 3], [3, 6, 2], run=(2, 5)))
+    for x, y in ((3, 6), (12, 13), (9, 3)):
+        c.idx[y, x] = 4
+    return c
+
+
+def echo_ore(seed=131):
+    """Echo-bearing deepslate (Act 6): sculk-teal echo crystals with a bone-white glint on their top-left, threaded
+    by thin sculk veins, each crystal casting a shadow down and to the right on the deepslate."""
+    c = deepslate_face(seed)
+    m = stamp(ECHO)
+    xl = m["c"] | m["h"] | m["d"]
+    c.shift((np.roll(xl, 1, 0) | np.roll(xl, 1, 1)) & ~xl & ~m["s"], -1, 0)
+    c.set(m["s"], 1, "echo")
+    c.set(m["c"], clumps(seed + 3, [3, 4], [3, 2]), "echo")
+    c.set(m["d"], 2, "echo")
+    c.set(m["h"], 5, "echo")
+    return c, None
+
+
 DESIGNS = {f.__name__: f for f in (
     chalk, flinty_chalk, polished_chalk, chalk_bricks, rush, coppice_stool_side, coppice_stool_top,
-    coppice_shoots_1, coppice_shoots_2, coppice_shoots_3, wattle, withy, cassiterite_ore, rushlight)}
+    coppice_shoots_1, coppice_shoots_2, coppice_shoots_3, wattle, withy, cassiterite_ore, rushlight, echo_ore)}

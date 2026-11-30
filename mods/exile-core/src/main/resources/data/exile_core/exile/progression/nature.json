@@ -7856,6 +7856,11 @@
       "change": "keep"
     },
     {
+      "id": "exile_wilderness:echo_ore",
+      "act": 6,
+      "change": "keep"
+    },
+    {
       "id": "exile_wilderness:chalk",
       "act": 0,
       "change": "keep"

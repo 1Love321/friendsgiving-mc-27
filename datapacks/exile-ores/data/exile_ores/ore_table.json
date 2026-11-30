@@ -117,6 +117,18 @@
       "requires_mod": null
     },
     {
+      "name": "echo",
+      "act": 6,
+      "blocks": [
+        "exile_wilderness:echo_ore"
+      ],
+      "min_y": -64,
+      "max_y": -32,
+      "size": 5,
+      "count": 2,
+      "requires_mod": "exile_wilderness"
+    },
+    {
       "name": "wet_stone",
       "act": 0,
       "blocks": [

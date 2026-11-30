@@ -105,16 +105,17 @@ or if a vanilla ore feature is still active. Numbers are first drafts, to tune o
 | Nether gold | 4 | Nether, 10 to 117, in netherrack | 10 | 10 | Gold nuggets on the way in (#41) |
 | Cobalt (Neo Tinkers) | 5 | Nether, 8 to 118, in netherrack | 5 | 6 | The first Nether-side Tinkers metal; Tinkers' own generation is off (#41) |
 | Ancient debris | 5 | Nether, 8 to 24, any Nether stone, never exposed to air | 3 | 2 | Deep Nether, an Act 5 pick (#41) |
+| Echo-bearing deepslate (Exile Wilderness) | 6 | -64 to -32, deepslate only | 5 | 2 | Echo shards mined, not only looted: the Hushed rung (#782) |
 
 Not yet placed, each waiting on a decision elsewhere: lead (galena, Act 2, which mod supplies it once AlmostUnified
-picks one item per metal, #4), rubber trees (a jungle tree tapped for latex, #7), echo-bearing ores (Act 6, an Exile Core item), Verdigris ore and Shardglass (Frontier's
+picks one item per metal, #4), rubber trees (a jungle tree tapped for latex, #7), Verdigris ore and Shardglass (Frontier's
 biomes, rows owed to this pack), End and space ores (Act 8 to 9). In the Nether, the ore pack removes vanilla's six
 Nether ore features from every Nether biome (Incendium's biomes list them too, in `underground_decoration`) and places
 the four rows above in their place. Vanilla's giant copper and iron veins come from the terrain noise rather than features; they stay, since they
 are Act 0 and 1 metals in big veins, which is what the table wants anyway.
 
 Later acts, from the pack plan's old ore table (kept here so there is one source): the Nether gives cobalt and the
-Nether alloys (Acts 4 to 7, #41); deepslate and the Deep Dark give echo-bearing ores (Act 6); the End and space give
+Nether alloys (Acts 4 to 7, #41); deepslate gives echo-bearing deepslate (Act 6, placed above); the End and space give
 ores only the End and CelesTech's asteroid rockets return (Act 8); second-wave hangars drop engine bronze, gunmetal and
 drill carbide as boss and hangar loot only (Act 9); each Reach has one exotic found only there (spring steel, kiln
 glass, charged copper, starlit crystal; Act 10); and the maps and bosses give exotic materials that never generate in
