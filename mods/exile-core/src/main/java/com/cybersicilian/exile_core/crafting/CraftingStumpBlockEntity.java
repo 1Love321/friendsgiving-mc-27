@@ -4,6 +4,7 @@ import com.cybersicilian.exile_core.cue.Cue;
 import com.cybersicilian.exile_core.keep.KeepsState;
 import com.cybersicilian.exile.rules.CraftGrid;
 import com.cybersicilian.exile_core.data.ExileXp;
+import com.cybersicilian.exile_core.skills.SkillPassives;
 import java.util.ArrayList;
 import java.util.Collections;
 import java.util.List;
@@ -289,10 +290,12 @@ public final class CraftingStumpBlockEntity extends BlockEntity implements Keeps
             if (out.isEmpty()) break;
             NonNullList<ItemStack> rest = h.value().getRemainingItems(layout.input());
             int w = layout.input().width(), used = 0;
+            List<ItemStack> consumed = new ArrayList<>();
             for (int i = 0; i < rest.size(); i++) {
                 int idx = (layout.top() + i / w) * size + layout.left() + i % w;
                 ItemStack here = items.get(idx);
                 if (!here.isEmpty()) {
+                    if (rest.get(i).isEmpty()) consumed.add(here.copyWithCount(1));
                     here.shrink(1);
                     used++;
                     if (here.isEmpty()) items.set(idx, ItemStack.EMPTY);
@@ -307,6 +310,8 @@ public final class CraftingStumpBlockEntity extends BlockEntity implements Keeps
             boolean dish = station.skill() == com.cybersicilian.exile.rules.Skill.COOKING
                     && com.cybersicilian.exile_core.food.FoodStacks.food(out) != null;
             if (dish) com.cybersicilian.exile_core.food.Cooking.dishCooked(player, out, level, null);
+            String saving = SkillPassives.materialStat(station.skill());   // Construction: less material per piece
+            if (saving != null && !SkillPassives.craftsBack(level, out, consumed)) SkillPassives.spareOne(player, consumed, saving);
             // the stump is a crafting grid too: hints and Leads hear what was made here
             com.cybersicilian.exile_core.hints.ExileHints.fire(player, "craft", out.copy());
             double xp = used * station.xpPerIngredient();

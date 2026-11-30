@@ -82,7 +82,7 @@ public final class SkillXpTable extends SimpleJsonResourceReloadListener {
     }
 
     /** False for a block whose {@code age} property is below its maximum (an unripe crop); true for everything else. */
-    static boolean fullyGrown(BlockState state) {
+    public static boolean fullyGrown(BlockState state) {
         for (Property<?> p : state.getProperties()) {
             if (p instanceof IntegerProperty age && "age".equals(age.getName())) {
                 int max = age.getPossibleValues().stream().mapToInt(Integer::intValue).max().orElse(0);
