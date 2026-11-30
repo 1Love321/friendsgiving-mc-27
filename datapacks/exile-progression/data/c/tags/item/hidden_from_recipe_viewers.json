@@ -26710,6 +26710,10 @@
       "required": false
     },
     {
+      "id": "framedblocks:framed_one_way_window",
+      "required": false
+    },
+    {
       "id": "framedblocks:framed_tank",
       "required": false
     },
@@ -31998,6 +32002,10 @@
       "required": false
     },
     {
+      "id": "light_bulb_addon_create_crafts_and__addions:ceiling_light",
+      "required": false
+    },
+    {
       "id": "light_bulb_addon_create_crafts_and__addions:charging_station",
       "required": false
     },
@@ -32187,6 +32195,10 @@
     },
     {
       "id": "light_bulb_addon_create_crafts_and__addions:steel_hatch",
+      "required": false
+    },
+    {
+      "id": "light_bulb_addon_create_crafts_and__addions:street_lamp",
       "required": false
     },
     {
@@ -32563,6 +32575,10 @@
     },
     {
       "id": "mcwfences:azalea_hedge",
+      "required": false
+    },
+    {
+      "id": "mcwfences:bamboo_fence",
       "required": false
     },
     {
@@ -34435,6 +34451,10 @@
     },
     {
       "id": "mcwholidays:cyan_present",
+      "required": false
+    },
+    {
+      "id": "mcwholidays:garland",
       "required": false
     },
     {
@@ -46166,6 +46186,90 @@
       "required": false
     },
     {
+      "id": "supplementaries:candle_holder",
+      "required": false
+    },
+    {
+      "id": "supplementaries:candle_holder_black",
+      "required": false
+    },
+    {
+      "id": "supplementaries:candle_holder_blue",
+      "required": false
+    },
+    {
+      "id": "supplementaries:candle_holder_brown",
+      "required": false
+    },
+    {
+      "id": "supplementaries:candle_holder_cupric",
+      "required": false
+    },
+    {
+      "id": "supplementaries:candle_holder_cyan",
+      "required": false
+    },
+    {
+      "id": "supplementaries:candle_holder_ender",
+      "required": false
+    },
+    {
+      "id": "supplementaries:candle_holder_gray",
+      "required": false
+    },
+    {
+      "id": "supplementaries:candle_holder_green",
+      "required": false
+    },
+    {
+      "id": "supplementaries:candle_holder_light_blue",
+      "required": false
+    },
+    {
+      "id": "supplementaries:candle_holder_light_gray",
+      "required": false
+    },
+    {
+      "id": "supplementaries:candle_holder_lime",
+      "required": false
+    },
+    {
+      "id": "supplementaries:candle_holder_magenta",
+      "required": false
+    },
+    {
+      "id": "supplementaries:candle_holder_orange",
+      "required": false
+    },
+    {
+      "id": "supplementaries:candle_holder_pink",
+      "required": false
+    },
+    {
+      "id": "supplementaries:candle_holder_purple",
+      "required": false
+    },
+    {
+      "id": "supplementaries:candle_holder_red",
+      "required": false
+    },
+    {
+      "id": "supplementaries:candle_holder_soul",
+      "required": false
+    },
+    {
+      "id": "supplementaries:candle_holder_spectacle",
+      "required": false
+    },
+    {
+      "id": "supplementaries:candle_holder_white",
+      "required": false
+    },
+    {
+      "id": "supplementaries:candle_holder_yellow",
+      "required": false
+    },
+    {
       "id": "supplementaries:cannon",
       "required": false
     },
@@ -46339,6 +46443,22 @@
     },
     {
       "id": "supplementaries:relayer",
+      "required": false
+    },
+    {
+      "id": "supplementaries:rope_chandelier",
+      "required": false
+    },
+    {
+      "id": "supplementaries:rope_ender_chandelier",
+      "required": false
+    },
+    {
+      "id": "supplementaries:rope_glow_chandelier",
+      "required": false
+    },
+    {
+      "id": "supplementaries:rope_soul_chandelier",
       "required": false
     },
     {

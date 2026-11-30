@@ -98,14 +98,23 @@ Rulings R1-R12 that settled cross-family conflicts are in `WAVE2.md`.
    Blazing tier of that one chain with the same yields as washing. Recommend cut.
 3. **Interiors chairs beside Handcrafted chairs.** Kept because they are Create seats that ride contraptions and
    trains. Option: hide them and leave Create's plain seats for contraptions. Applied: keep.
-4. **Macaw's Paths and Pavings beside Stoneworks' pavers and Chipped's stone variants (#594).** Eleven paving
-   patterns per stone with path, slab and stairs forms, against one paver per stone. Options: keep both (different
-   patterns), or hide Macaw's pavings for Stoneworks'. Applied: keep.
-5. **Macaw's metal candle holders and chandeliers beside Supplementaries' candle holders and rope chandeliers (#594).**
-   Applied: keep both, at the forge. Option: hide Macaw's.
+4. **Macaw's Paths and Pavings beside Stoneworks' pavers (#594). Ruled by Ian, 2026-11-29: Stoneworks' pavers.**
+   A Macaw's paving (block, slab and stairs, every pattern) of a stone Stoneworks paves (andesite, blackstone,
+   deepslate, diorite, granite, sandstone, red sandstone, stone) is hidden for that stone's paver, slab or stairs
+   (`PAVING` in `gen_macaws.py`). Applied by default: pavings of stones Stoneworks lacks (brick, mud brick, cobbled
+   deepslate, mossy stone, cobblestone, mossy cobblestone, dark prismarine) and every path form stay, still looks of
+   the flagstone at the Chipped mason table, since nothing else does their job.
+5. **Macaw's metal candle holders and chandeliers beside Supplementaries' candle holders and rope chandeliers (#594).
+   Ruled by Ian, 2026-11-29: Macaw's.** Supplementaries' candle holders (every colour, soul, ender, cupric, spectacle)
+   are hidden for Macaw's iron candle holder, and its rope chandeliers for Macaw's iron chandelier; their recipes are
+   off and their furniture rows gone. Read as the whole line: Ian named the candle holders, and the line paired the
+   chandeliers with them.
 6. **Macaw's one-way glass beside FramedBlocks' one-way window, and Macaw's street lamps and ceiling lights beside the
-   Light Bulb addon's (#594).** Applied: keep. Options: hide Macaw's one-way glass and pane; hide Macaw's street lamps
-   (the addon's run on Create power).
+   Light Bulb addon's (#594). Ruled by Ian, 2026-11-29: Macaw's for both.** FramedBlocks' framed one-way window is
+   hidden for Macaw's one-way glass. The addon's street lamp and ceiling light panel are hidden for Macaw's classic
+   street lamp and ceiling lights; the rows that pointed at them (Create New Age's lamp post and street light, Create
+   Stats' lights, Oritech's industrial and hanging lights) now point at Macaw's. The addon's industrial lamp stays the
+   pack's powered lamp.
 7. **Macaw's Holidays: seasonal or gated (#570).** Applied: gated like the rest, at the station of its material, by its
    inputs' act (most of it Act 0); nothing is limited to a season.
 
