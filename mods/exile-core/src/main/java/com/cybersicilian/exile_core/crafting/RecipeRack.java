@@ -232,7 +232,7 @@ public final class RecipeRack {
 
     /** Where a recipe's ingredients go on these cells, in {@link #ingredients} order, or null if it can't fit. */
     @Nullable
-    static List<int[]> layout(CraftingRecipe recipe, CraftGrid grid) {
+    public static List<int[]> layout(CraftingRecipe recipe, CraftGrid grid) {
         if (recipe instanceof ShapedRecipe shaped) {
             int w = shaped.getWidth(), h = shaped.getHeight();
             String[] shape = new String[h];
@@ -253,7 +253,7 @@ public final class RecipeRack {
     }
 
     /** The recipe's filled slots, in reading order (empty pattern slots skipped). */
-    static List<Ingredient> ingredients(CraftingRecipe recipe) {
+    public static List<Ingredient> ingredients(CraftingRecipe recipe) {
         List<Ingredient> out = new ArrayList<>();
         for (Ingredient i : recipe.getIngredients()) if (!i.isEmpty()) out.add(i);
         return out;

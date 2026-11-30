@@ -5,6 +5,7 @@ import com.cybersicilian.exile_core.crafting.CraftingStumpBlockEntity;
 import com.mojang.blaze3d.vertex.PoseStack;
 import com.mojang.blaze3d.vertex.VertexConsumer;
 import com.mojang.math.Axis;
+import net.minecraft.client.renderer.LightTexture;
 import net.minecraft.client.renderer.MultiBufferSource;
 import net.minecraft.client.renderer.RenderType;
 import net.minecraft.client.renderer.blockentity.BlockEntityRenderer;
@@ -88,15 +89,19 @@ public class StumpRenderer implements BlockEntityRenderer<CraftingStumpBlockEnti
         for (int r = 0; r < CraftingStumpBlockEntity.SIZE; r++) {
             for (int c = 0; c < CraftingStumpBlockEntity.SIZE; c++) {
                 ItemStack stack = be.item(r, c);
+                boolean ghost = stack.isEmpty();
+                if (ghost) stack = StumpGhost.at(be.getBlockPos(), r, c);   // the hovered rack card (#170)
                 if (stack.isEmpty()) continue;
                 float[] o = CraftingStumpBlock.cellCentre(front, r, c);
                 pose.pushPose();
-                pose.translate(0.5f + o[0], y + 0.01f, 0.5f + o[1]);
+                pose.translate(0.5f + o[0], y + (ghost ? 0.06f : 0.01f), 0.5f + o[1]);
                 pose.mulPose(Axis.YP.rotationDegrees(180f - front.toYRot()));
                 pose.mulPose(Axis.XP.rotationDegrees(90f));
-                pose.scale(0.22f, 0.22f, 0.22f);
-                items.renderStatic(stack, ItemDisplayContext.FIXED, light, overlay, pose, buffers, be.getLevel(),
-                        (int) be.getBlockPos().asLong() + r * 3 + c);
+                float scale = ghost ? 0.16f : 0.22f;
+                pose.scale(scale, scale, scale);
+                // a ghost is drawn small, raised and in shade, so it never reads as a laid ingredient
+                items.renderStatic(stack, ItemDisplayContext.FIXED, ghost ? LightTexture.pack(2, 2) : light, overlay, pose,
+                        buffers, be.getLevel(), (int) be.getBlockPos().asLong() + r * 3 + c);
                 pose.popPose();
             }
         }

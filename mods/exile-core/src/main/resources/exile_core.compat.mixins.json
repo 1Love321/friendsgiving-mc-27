@@ -10,6 +10,7 @@
     "pack.BackpackOpenPayloadMixin",
     "pack.BackpackContextItemAccess",
     "pack.TransferLockedRowsMixin",
+    "pack.CraftingUpgradeStationMixin",
     "ae2.InscriberCleanRoomMixin"
   ],
   "client": [
