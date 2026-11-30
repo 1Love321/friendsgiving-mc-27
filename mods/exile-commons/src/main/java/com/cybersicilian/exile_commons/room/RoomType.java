@@ -9,6 +9,8 @@ public enum RoomType {
     TOMB,
     /** A high room with a command post (Exile Command), from which a player directs the townspeople they can see. */
     COMMAND_POST,
+    /** Exhibits on show: hunt trophies, mounted fish, fossils, photographs (#365). */
+    MUSEUM,
     /** Valid room the rules and judge couldn't place. */
     UNKNOWN;
 
