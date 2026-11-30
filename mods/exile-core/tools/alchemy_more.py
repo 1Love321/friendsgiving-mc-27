@@ -21,7 +21,7 @@ BASES = {
     "gravewater": dict(act=5, radius=14, scale=1.7, fill="#exile_core:alchemy_bases/gravewater",
                        comment="Gravewater base (Act 5, water from the Dissonance's edge): thrown curses and dark draughts. "
                                "Here restorative excess curdles, so the patches sit north.",
-                       curdles=[(0, 8, 1.6), (4.5, 9.5, 1.3), (-4.5, 9.5, 1.3), (8, 4, 1.1)]),
+                       curdles=[(0, 8, 1.6), (4.5, 9.5, 1.3), (-4.5, 9.5, 1.3), (8, 4, 1.1)], scatter=5, curdle_toward=0),
 }
 
 # id: (placeholder items, legs, element, display name). Existing species or drops; none is single-use.

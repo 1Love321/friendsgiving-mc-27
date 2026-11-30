@@ -6,6 +6,7 @@ ingredients, fully ground and stirred out, take the marker. Overlaps are nudged 
 import json
 import math
 import os
+import random
 import sys
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
@@ -355,6 +356,64 @@ place_new(coat_ids, CURDLES["oil"])
 extra_ids = {b: [i for i in E if map_of(i) == b] for b in BASES}
 for b, ids in extra_ids.items():
     relax(ids, BASES[b]["curdles"])
+
+
+# ---------------------------------------------------------------- scattered curdles
+# Ian, 29 Nov 2026: "Sludge should be more dispersed as well." Curdles were only the toxic-volatile corner; now patches
+# lie across every map, still thicker toward toxic and volatile (gravewater: restorative). Each new patch stays clear of
+# every node, of the centre, of the other patches (so channels stay open) and of each node's own route (its key
+# ingredients' legs, then on to the node, and the straight line from the centre), so no learned brew starts spoiling.
+def seg_dist(p, a, b):
+    ax, ay, bx, by = a[0], a[1], b[0], b[1]
+    dx, dy = bx - ax, by - ay
+    t = 0.0 if dx == dy == 0 else max(0.0, min(1.0, ((p[0] - ax) * dx + (p[1] - ay) * dy) / (dx * dx + dy * dy)))
+    return math.hypot(p[0] - ax - t * dx, p[1] - ay - t * dy)
+
+
+def route(i):
+    pts, x, y = [(0.0, 0.0)], 0.0, 0.0
+    for k in E[i]["keys"][:2]:
+        for dx, dy in ING[k][1]:
+            x, y = x + dx, y + dy
+            pts.append((x, y))
+    pts.append(tuple(pos[i]))
+    return list(zip(pts, pts[1:])) + [((0.0, 0.0), tuple(pos[i]))]
+
+
+def scatter(key, ids, existing, r_lo, r_hi, count, toward=225):
+    """Adds `count` patches in the ring r_lo..r_hi, weighted toward bearing `toward` (225: toxic and volatile)."""
+    rng = random.Random("curdle:" + key)
+    segs = [s for i in ids for s in route(i)]
+    added = []
+    for _ in range(20000):
+        if len(added) == count:
+            break
+        r = math.sqrt(rng.uniform(r_lo * r_lo, r_hi * r_hi))
+        b = rng.uniform(0, 360)
+        off = abs((b - toward + 180) % 360 - 180)
+        if rng.random() > (1.0 if off <= 45 else 0.7 if off <= 90 else 0.4):
+            continue
+        p = polar(b, r)
+        rad = round(rng.uniform(0.8, 1.3), 2)
+        if any(math.hypot(p[0] - pos[i][0], p[1] - pos[i][1]) < rad + 1.6 for i in ids):
+            continue
+        if any(math.hypot(p[0] - cx, p[1] - cy) < rad + cr + 1.2 for cx, cy, cr in existing + added):
+            continue
+        if any(seg_dist(p, a, c) < rad + 0.6 for a, c in segs):
+            continue
+        added.append((round(p[0], 2), round(p[1], 2), rad))
+    assert len(added) == count, (key, len(added))
+    existing.extend(added)
+
+
+ALL_INNER = CURDLES["water"] + CURDLES["tincture_extra"] + CURDLES["resonant_extra"]
+for key, lo, hi, n in (("water", 3.5, 9.0, 6), ("tincture_extra", 9.5, 15.0, 7), ("resonant_extra", 16.5, 23.0, 8)):
+    before = len(ALL_INNER)
+    scatter(key, inner_ids, ALL_INNER, lo, hi, n)
+    CURDLES[key] += ALL_INNER[before:]
+scatter("oil", coat_ids, CURDLES["oil"], 3.0, 11.0, 6)
+for b, v in BASES.items():
+    scatter(b, extra_ids[b], v["curdles"], 3.0, v["radius"] - 0.8, v.get("scatter", 4), toward=v.get("curdle_toward", 225))
 
 # far nodes must sit in their own sector
 for i, e in E.items():
