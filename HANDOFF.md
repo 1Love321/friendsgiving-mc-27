@@ -58,51 +58,53 @@ Prior work and decisions also sit in Ian's Engineering Journal (Composite), jour
 
 ## Current state
 
-Ian's two 2026-11-29 pack batches are wired in (h-724998). ([detail](docs/handoff/pack-state/06-moved-from-handoffmd-current-state-2026-11-29-third-pass.md))
+Entries marked (…) keep their first sentence; the full text is in [pack-state/06](docs/handoff/pack-state/06-moved-from-handoffmd-current-state-2026-11-29-third-pass.md).
 
-Let's Do, all of it (2026-11-29, Ian): the 19 first-party Let's Do mods with NeoForge 1.21.1 builds are pinned in `pack/mods` with Foundation and Biolith (ROSTER.md, "Let's Do (satisfyu)"); Vinery 1.5.6 needed Foundation too. ([detail](docs/handoff/pack-state/06-moved-from-handoffmd-current-state-2026-11-29-third-pass.md))
+Ian's two 2026-11-29 pack batches are wired in (h-724998). (…)
 
-Progression outputs regenerated for #517 from the full manifest jar index (Minecraft 1.21.1, NeoForge, pack jars and local mod resources): 10,941 ledger rows, 28 families, no validation errors; a second run is unchanged and datapack validation passes. ([detail](docs/handoff/pack-state/06-moved-from-handoffmd-current-state-2026-11-29-third-pass.md))
+Let's Do, all of it (2026-11-29, Ian): the 19 first-party Let's Do mods with NeoForge 1.21.1 builds are pinned in `pack/mods` with Foundation and Biolith (ROSTER.md, "Let's Do (satisfyu)"); Vinery 1.5.6 needed Foundation too. (…)
 
-One build (2026-11-29): `main` now carries every branch and PR: `release/0.2.0` and `integrate/round2` (gunsmithing #500, brewing #501, combat bestiary), the seven lanes, Immersive Portals everywhere (#531), golem automata, Frontier playtest 9, and the … ([detail](docs/handoff/pack-state/06-moved-from-handoffmd-current-state-2026-11-29-third-pass.md))
+Progression outputs regenerated for #517 from the full manifest jar index (Minecraft 1.21.1, NeoForge, pack jars and local mod resources): 10,941 ledger rows, 28 families, no validation errors; a second run is unchanged and datapack validation passes. (…)
 
-Exile Core first slice ([#5](https://github.com/cybersicilian/friendsgiving-mc-27/issues/5)): skills, meals, house scanning and multiplied XP already exist; a pure-rules regression checks the scanned-room, meals and Mining XP calculation. ([detail](docs/handoff/pack-state/06-moved-from-handoffmd-current-state-2026-11-29-third-pass.md))
+One build (2026-11-29): `main` now carries every branch and PR: `release/0.2.0` and `integrate/round2` (gunsmithing #500, brewing #501, combat bestiary), the seven lanes, Immersive Portals everywhere (#531), golem automata, Frontier playtest 9, and the … (…)
+
+Exile Core first slice ([#5](https://github.com/cybersicilian/friendsgiving-mc-27/issues/5)): skills, meals, house scanning and multiplied XP already exist; a pure-rules regression checks the scanned-room, meals and Mining XP calculation. (…)
 
 Earlier detailed state is also preserved in [the 2026-11-29 state snapshot](docs/handoff/current-state-2026-11-29.md).
 
 2026-11-29 14:20 MST. `main` holds all the work below unless a line names a branch. Paragraph-length detail for each item moved to [docs/handoff/pack-state.md](docs/handoff/pack-state.md) ("Current state detail, 2026-11-29"); the issue named on each line has the checks.
 
-**Recovery (2026-11-29 14:05).** Composite's stash-and-fast-forward at 13:41 dropped 119 untracked files and reset 15 edits in this checkout (see Known issues). ([detail](docs/handoff/pack-state/06-moved-from-handoffmd-current-state-2026-11-29-third-pass.md))
+**Recovery (2026-11-29 14:05).** Composite's stash-and-fast-forward at 13:41 dropped 119 untracked files and reset 15 edits in this checkout (see Known issues). (…)
 
 Built, waiting on a look in a client (one game at a time, `tools/game-slot`):
-- Goety (necromancy and magic's fourth cast mode, Acts 5-9; the lich form an Act 8 reward), Eternal Nether (Bygone Nether's continuation, Act 4), YDM's Weapon Master, Explosive Enhancement: Reforged and Jump Over Fences are pinned and wired in (2026-11-29) … ([detail](docs/handoff/pack-state/06-moved-from-handoffmd-current-state-2026-11-29-third-pass.md))
+- Goety (necromancy and magic's fourth cast mode, Acts 5-9; the lich form an Act 8 reward), Eternal Nether (Bygone Nether's continuation, Act 4), YDM's Weapon Master, Explosive Enhancement: Reforged and Jump Over Fences are pinned and wired in (2026-11-29) … (…)
 - Action-bar audit #518 (third-party messages #245); forging feedback #392; knapping clarity #289; crucible #288.
 - Coins: the diamond chip replaces the platinum coin (aliases for old saves), forgery, inflation, coin die, Coin Cannon; piles unseen in a world. The shop #502 (`ShopGameTest` passes).
 - Named geography and maps #485, #520 (compass bar, inked maps, the atlas); the wayside #499; world to 10,000 blocks, Wake biomes and void edge #106, #334, #476; rings follow climate and ground (unfit swaps 94% to 3% on seed 2027) #638; microbiomes drafted #503; Sedgemere pool crash #527.
 - Ammo stores and turrets #477-#479 (arrow turret test flaky, #530); room climate #436; irrigation ([docs/irrigation-and-water.md](docs/irrigation-and-water.md)); weather and relief #480, #510, #511; kill cam #441; vanity #426; redstone on electricity #405; continence #370; pack animals; subtle motion #366; contextual keys #234; heat haze (Exile Lantern, Nether look).
 - Townsfolk and merchants #452; invasions and the Command Post #422 (territory and lookouts added); family audit #343 (59 GameTests pass).
-- Shopkeepers and Fuzs' Trading Post (2026-11-29): working townspeople are vanilla Merchants that sell their trade's product and buy its inputs at their town market's prices in coins (`world/TownShop`, `economy/ShopLots`); Trading Post `trading-post` is in `pack/`; our `trade_post` block is shown as the Export Post. ([detail](docs/handoff/pack-state/06-moved-from-handoffmd-current-state-2026-11-29-third-pass.md))
-- Magic: *The Resonant Art* across Iron's Spells, Ars Nouveau, Botania and Neo Vitae; pools, Source jars and the altar have Liquid Resonance faces (#384); Ars' Source costs #509; Spellcraft #528 approved by Ian 2026-11-29: Ars' ten damage glyphs are back … ([detail](docs/handoff/pack-state/06-moved-from-handoffmd-current-state-2026-11-29-third-pass.md))
+- Shopkeepers and Fuzs' Trading Post (2026-11-29): working townspeople are vanilla Merchants that sell their trade's product and buy its inputs at their town market's prices in coins (`world/TownShop`, `economy/ShopLots`); Trading Post `trading-post` is in `pack/`; our `trade_post` block is shown as the Export Post. (…)
+- Magic: *The Resonant Art* across Iron's Spells, Ars Nouveau, Botania and Neo Vitae; pools, Source jars and the altar have Liquid Resonance faces (#384); Ars' Source costs #509; Spellcraft #528 approved by Ian 2026-11-29: Ars' ten damage glyphs are back … (…)
 - The Aether at Acts 5-7 (2026-11-29, `609b15bd`, `b6b958b0`): the portal carries only players with `aether:exile/orrery_slain`; zanite (Cling) and gravitite (Uplift) are Exile Tinkers materials; ambrosium, amber and icestone have verbs ([families/aether.md](docs/progression/families/aether.md)). Unseen in a world (#636).
 - Starfall Wiki is static pages (#532: the github-pages environment must allow `main` before the first deploy).
-- Mods Ian asked for on 2026-11-29 (WATUT, Cull Leaves, Crafting Tweaks, Double Doors, Immersive Melodies, Ocean's Delight, Explorify, Moog's Voyager Structures) are wired in; calls in `docs/progression/DESIGN-CALLS.md` ("mods added 2026-11-29"): Cull Leaves … ([detail](docs/handoff/pack-state/06-moved-from-handoffmd-current-state-2026-11-29-third-pass.md))
-- Flames go out in the Aether pack-wide (2026-11-29, Ian: Enhanced Extinguishing, "extend it throughout the mod"): `mods/exile-compat` `extinguish/` puts out every mod's burning block placed in `#aether:ultracold` (185 snuffed twins with charred textures, 75 lit-state blocks turned off, 23 jack o'lanterns swapped to carved pumpkins, igniters banned there), generated by `tools/extinguish/gen_snuffed.py`. ([detail](docs/handoff/pack-state/06-moved-from-handoffmd-current-state-2026-11-29-third-pass.md))
-- All twelve Macaw's mods are gated (#570, 2026-11-29): the ten newer ones' 2,172 ids have decor rows from `tools/progression/generators/decor/gen_macaws.py` (act from each recipe's inputs, station by material, 122 duplicates hidden, lamps take glowstone). ([detail](docs/handoff/pack-state/06-moved-from-handoffmd-current-state-2026-11-29-third-pass.md))
-- Looks pass ([#615](https://github.com/cybersicilian/friendsgiving-mc-27/issues/615), 2026-11-29): one job, one recipe. ([detail](docs/handoff/pack-state/06-moved-from-handoffmd-current-state-2026-11-29-third-pass.md))
-- Duckling owns the duck ([#614](https://github.com/cybersicilian/friendsgiving-mc-27/issues/614) closed, Ian 2026-11-29): Hybrid Birds' duck spawn is off (`datapacks/exile-progression/data/duckling/neoforge/biome_modifier/one_duck.json`), and its and Naturalist's duck meat and eggs merge into Duckling's. ([detail](docs/handoff/pack-state/06-moved-from-handoffmd-current-state-2026-11-29-third-pass.md))
-- Spawn, Species and Legendary Monsters on the content spine (2026-11-29, Ian). ([detail](docs/handoff/pack-state/06-moved-from-handoffmd-current-state-2026-11-29-third-pass.md))
+- Mods Ian asked for on 2026-11-29 (WATUT, Cull Leaves, Crafting Tweaks, Double Doors, Immersive Melodies, Ocean's Delight, Explorify, Moog's Voyager Structures) are wired in; calls in `docs/progression/DESIGN-CALLS.md` ("mods added 2026-11-29"): Cull Leaves … (…)
+- Flames go out in the Aether pack-wide (2026-11-29, Ian: Enhanced Extinguishing, "extend it throughout the mod"): `mods/exile-compat` `extinguish/` puts out every mod's burning block placed in `#aether:ultracold` (185 snuffed twins with charred textures, 75 lit-state blocks turned off, 23 jack o'lanterns swapped to carved pumpkins, igniters banned there), generated by `tools/extinguish/gen_snuffed.py`. (…)
+- All twelve Macaw's mods are gated (#570, 2026-11-29): the ten newer ones' 2,172 ids have decor rows from `tools/progression/generators/decor/gen_macaws.py` (act from each recipe's inputs, station by material, 122 duplicates hidden, lamps take glowstone). (…)
+- Looks pass ([#615](https://github.com/cybersicilian/friendsgiving-mc-27/issues/615), 2026-11-29): one job, one recipe. (…)
+- Duckling owns the duck ([#614](https://github.com/cybersicilian/friendsgiving-mc-27/issues/614) closed, Ian 2026-11-29): Hybrid Birds' duck spawn is off (`datapacks/exile-progression/data/duckling/neoforge/biome_modifier/one_duck.json`), and its and Naturalist's duck meat and eggs merge into Duckling's. (…)
+- Spawn, Species and Legendary Monsters on the content spine (2026-11-29, Ian). (…)
 
-Elsewhere: guns and brewing on local branches `claude/gunsmithing` (`../fg-gunsmithing`) and `claude/brewing-fluids` (`../fg-guns-brewing`), #489-#498; the integration branch `integrate/friendsgiving` (2026-11-29 afternoon) is merging every open PR (#500, #501, #514, #531) and lane branch, #19's Core slices included; #312's ledger aliases are on main (`dcaee4bb`). ([detail](docs/handoff/pack-state/06-moved-from-handoffmd-current-state-2026-11-29-third-pass.md))
+Elsewhere: guns and brewing on local branches `claude/gunsmithing` (`../fg-gunsmithing`) and `claude/brewing-fluids` (`../fg-guns-brewing`), #489-#498; the integration branch `integrate/friendsgiving` (2026-11-29 afternoon) is merging every open PR (#500, #501, #514, #531) and lane branch, #19's Core slices included; #312's ledger aliases are on main (`dcaee4bb`). (…)
 
 Shared tags (2026-11-29): no KubeJS, so `tools/tags/audit_tags.py` checks every mod's items against the shared tags from the content index plus our data packs, and generates the gap-fill pack `datapacks/exile-tags/` (never by hand; `regen.sh` runs it, `--check` under `--check`). First run: 275 entries in 111 files: 157 `c:<family>/<x>` subtags linked into their parent (mostly ChemLib's elements), 69 same-named siblings (Delight and Farm & Charm foods, seeds, crops, nuts), 41 shaped names (Rustic Delight pepper crates, Mystical Agriculture essence blocks, Expanded Delight salt ore, Delight seeds), 4 tree parts, and new `c:ingots/cinderite` and `c:ingots/entro`. Rules, deny list and limits: `tools/tags/README.md`. Goety, Eternal Nether, Weapon Master and Goety's Delight were not in `pack-run`, so they were not audited: [#697](https://github.com/cybersicilian/friendsgiving-mc-27/issues/697).
 
-Aesthetic cohesion pass (2026-11-29, `f490c11d`, `dc097c94`): one palette (`tools/textures/palette.json`, about 30 shared material ramps) and written rules (`tools/textures/README.md`, Cohesion rules), measured by `tools/textures/style_audit.py` (audit.tsv plus contact sheets). ([detail](docs/handoff/pack-state/06-moved-from-handoffmd-current-state-2026-11-29-third-pass.md))
+Aesthetic cohesion pass (2026-11-29, `f490c11d`, `dc097c94`): one palette (`tools/textures/palette.json`, about 30 shared material ramps) and written rules (`tools/textures/README.md`, Cohesion rules), measured by `tools/textures/style_audit.py` (audit.tsv plus contact sheets). (…)
 
-Combat classes and 30 skills (2026-11-29, docs, 86886a79): [combat-classes.md](docs/progression/combat-classes.md), [skills-30.md](docs/progression/skills-30.md), [perk-trees-30.md](docs/progression/perk-trees-30.md) (design-rule pass done; DESIGN-CALLS § skills). ([detail](docs/handoff/pack-state/06-moved-from-handoffmd-current-state-2026-11-29-third-pass.md))
+Combat classes and 30 skills (2026-11-29, docs, 86886a79): [combat-classes.md](docs/progression/combat-classes.md), [skills-30.md](docs/progression/skills-30.md), [perk-trees-30.md](docs/progression/perk-trees-30.md) (design-rule pass done; DESIGN-CALLS § skills). (…)
 
-Inspiration waves waiting on Ian: #274, #451, #473, the Acts 5-10 plot, mechanics, kits and story #533 … ([detail](docs/handoff/pack-state/06-moved-from-handoffmd-current-state-2026-11-29-third-pass.md))
+Inspiration waves waiting on Ian: #274, #451, #473, the Acts 5-10 plot, mechanics, kits and story #533 … (…)
 
-Recipe removals are Exile Core recipe rules ([docs/recipe-rules.md](docs/recipe-rules.md), 2026-11-29, chosen over CraftTweaker): about 11,500 `neoforge:false` files in `exile-progression` are now 125 rule files (merge `91dd6464`, `1c176911`). ([detail](docs/handoff/pack-state/06-moved-from-handoffmd-current-state-2026-11-29-third-pass.md))
+Recipe removals are Exile Core recipe rules ([docs/recipe-rules.md](docs/recipe-rules.md), 2026-11-29, chosen over CraftTweaker): about 11,500 `neoforge:false` files in `exile-progression` are now 125 rule files (merge `91dd6464`, `1c176911`). (…)
 
 ## Triage
 
@@ -144,11 +146,13 @@ the pack ships as one `.mrpack`: `pack/tools/export.sh` (builds the Exile mods a
 
 ## Open work
 
+Entries marked (…) keep their first sentence; the full text is in [pack-state/07](docs/handoff/pack-state/07-moved-from-handoffmd-open-work-2026-11-29-third-pass.md).
+
 - [#697](https://github.com/cybersicilian/friendsgiving-mc-27/issues/697) Shared-tag audit follow-ups: unindexed mods, edibility (needs food data in the index), new materials, in-game check under #632.
-- [#686](https://github.com/cybersicilian/friendsgiving-mc-27/issues/686) Brews in the world: look at the brew shelf, set-down bottles and the per-brew liquid colours in a client (boot test deferred to #632). Design calls in DESIGN-CALLS, "alchemy: brews in the world".
-- Gemcutting and jewelry, Tinkers style with no menus (docs/gemcutting-and-jewelry.md): [#683](https://github.com/cybersicilian/friendsgiving-mc-27/issues/683) the lapidary wheel and rough stones … ([detail](docs/handoff/pack-state/07-moved-from-handoffmd-open-work-2026-11-29-third-pass.md))
+- [#686](https://github.com/cybersicilian/friendsgiving-mc-27/issues/686) Brews in the world: look at the brew shelf, set-down bottles and the per-brew liquid colours in a client (boot test deferred to #632). (…)
+- Gemcutting and jewelry, Tinkers style with no menus (docs/gemcutting-and-jewelry.md): [#683](https://github.com/cybersicilian/friendsgiving-mc-27/issues/683) the lapidary wheel and rough stones … (…)
 - [#673](https://github.com/cybersicilian/friendsgiving-mc-27/issues/673) The world's pace: run the `field_water` GameTests, then check the slower crops, trees, seasons, calories and spoilage in play ([docs/pacing.md](docs/pacing.md); deferred to #632).
-- Superb Warfare for base defence (docs/warfare.md): [#609](https://github.com/cybersicilian/friendsgiving-mc-27/issues/609) perks as vise modifiers; [#610](https://github.com/cybersicilian/friendsgiving-mc-27/issues/610) pack-run check and tower balance (boot test deferred to #632). ([detail](docs/handoff/pack-state/07-moved-from-handoffmd-open-work-2026-11-29-third-pass.md))
+- Superb Warfare for base defence (docs/warfare.md): [#609](https://github.com/cybersicilian/friendsgiving-mc-27/issues/609) perks as vise modifiers; [#610](https://github.com/cybersicilian/friendsgiving-mc-27/issues/610) pack-run check and tower balance (boot test deferred to #632). (…)
 - [#635](https://github.com/cybersicilian/friendsgiving-mc-27/issues/635), [#636](https://github.com/cybersicilian/friendsgiving-mc-27/issues/636), [#671](https://github.com/cybersicilian/friendsgiving-mc-27/issues/671) The Aether: boss verdicts, in-world checks, level bands ([families/aether.md](docs/progression/families/aether.md)).
 - [#547](https://github.com/cybersicilian/friendsgiving-mc-27/issues/547), #548, #541-#543: combat classes and the 30 skills (perk review, skill code and save migration, Cataclysm leftovers, tool types, trophies).
 - [#639](https://github.com/cybersicilian/friendsgiving-mc-27/issues/639) Snuffed flames in the Aether: check the twins, swaps, igniter bans and relighting in a client, and run `ExtinguishGameTest` (deferred to #632).
@@ -156,14 +160,14 @@ the pack ships as one `.mrpack`: `pack/tools/export.sh` (builds the Exile mods a
 - [#594](https://github.com/cybersicilian/friendsgiving-mc-27/issues/594) Macaw's overlaps the name rule kept (decor family, `docs/progression/families/decor.md` Macaw's pass).
 - [#604](https://github.com/cybersicilian/friendsgiving-mc-27/issues/604) Mobs of Mythology: Systema names, acts, bronze, Kobold Spear.
 - [#605](https://github.com/cybersicilian/friendsgiving-mc-27/issues/605) Healing Campfire, Crops Love Rain, Rustic Delight, Scholar against Exile Core.
-- [#666](https://github.com/cybersicilian/friendsgiving-mc-27/issues/666) Cloud regen for Abridged, Barbeque's, Crabber's and Dusty (build.py, gen_looks, matrix, merge and hole checks need the index) … ([detail](docs/handoff/pack-state/07-moved-from-handoffmd-open-work-2026-11-29-third-pass.md))
+- [#666](https://github.com/cybersicilian/friendsgiving-mc-27/issues/666) Cloud regen for Abridged, Barbeque's, Crabber's and Dusty (build.py, gen_looks, matrix, merge and hole checks need the index) … (…)
 - [#578](https://github.com/cybersicilian/friendsgiving-mc-27/issues/578) Species mod (added 2026-11-29): verdicts on its weapons and gear (Crankbow, Ricoshield, Harpoon, Spectralibur, Wicked Mask, Youth Potion) against the Tinkers gear rule.
 - Weather (docs/weather.md): #480 boot and client check; #510 positionless vanilla weather; #511 towns sending each other relief.
 
 - [#485](https://github.com/cybersicilian/friendsgiving-mc-27/issues/485) Named geography: region-kind tuning on more seeds, fords for #131, Commons town name check.
 - [#520](https://github.com/cybersicilian/friendsgiving-mc-27/issues/520) Maps: drawing by skill, the atlas screen, cartography-table merging, a census for `discovery_xp` densities.
-- [#452](https://github.com/cybersicilian/friendsgiving-mc-27/issues/452): townsfolk and merchants, first look in a client. ([detail](docs/handoff/pack-state/07-moved-from-handoffmd-open-work-2026-11-29-third-pass.md))
-- [#131](https://github.com/cybersicilian/friendsgiving-mc-27/issues/131): settlements rework (steadings, hamlets, hubs; siting, paths to hubs). [#469](https://github.com/cybersicilian/friendsgiving-mc-27/issues/469): hubs grow on their own (repair derelicts, then build on plots).
+- [#452](https://github.com/cybersicilian/friendsgiving-mc-27/issues/452): townsfolk and merchants, first look in a client. (…)
+- [#131](https://github.com/cybersicilian/friendsgiving-mc-27/issues/131): settlements rework (steadings, hamlets, hubs; siting, paths to hubs). (…)
 Leads (quests): issues and detail in [docs/handoff/open-issues.md](docs/handoff/open-issues.md).
 - [#533](https://github.com/cybersicilian/friendsgiving-mc-27/issues/533): Ian's verdicts on the Acts 5-10 content plot, its mechanics, the Acts 5-9 kits and the story through all acts (docs/inspiration/2026-11-29-acts-5-onward*.md, docs/inspiration/2026-11-29-acts-5-9-in-full.md, docs/inspiration/2026-11-29-story-acts-0-10.md).
 - [#451](https://github.com/cybersicilian/friendsgiving-mc-27/issues/451): Ian's verdicts on the late-game holes wave (docs/inspiration/2026-11-29-late-game-holes.md).
@@ -194,8 +198,8 @@ Leads (quests): issues and detail in [docs/handoff/open-issues.md](docs/handoff/
 - [#288](https://github.com/cybersicilian/friendsgiving-mc-27/issues/288): verify crucible pours: casting matches `#c:molten_copper`, the crucible makes `tconstruct:molten_copper`.
 - [#289](https://github.com/cybersicilian/friendsgiving-mc-27/issues/289): knapping clarity: soft-stone tooltip on servers, hint matches, empty chert tag, head hints.
 - [#274](https://github.com/cybersicilian/friendsgiving-mc-27/issues/274): Ian's verdicts on the inspiration wave in `docs/inspiration/`.
-- [#298](https://github.com/cybersicilian/friendsgiving-mc-27/issues/298): Carry On gated by Construction. [#299](https://github.com/cybersicilian/friendsgiving-mc-27/issues/299): hunt trophies that ward settlements.
-- [#314](https://github.com/cybersicilian/friendsgiving-mc-27/issues/314): bug collecting (Bok's Butterflies, critter jars). ([detail](docs/handoff/pack-state/07-moved-from-handoffmd-open-work-2026-11-29-third-pass.md))
+- [#298](https://github.com/cybersicilian/friendsgiving-mc-27/issues/298): Carry On gated by Construction. (…)
+- [#314](https://github.com/cybersicilian/friendsgiving-mc-27/issues/314): bug collecting (Bok's Butterflies, critter jars). (…)
 - Inspiration waves #320-#334: detail in [docs/handoff/open-issues.md](docs/handoff/open-issues.md).
 
 - #51: the Ledger. First slice landed (Self, Feats, Settle/Make/Fight with perk constellations, Meals and home, Body); Housing, Library, Bestiary and the in-hand first-person form remain.
@@ -235,9 +239,9 @@ Leads (quests): issues and detail in [docs/handoff/open-issues.md](docs/handoff/
 - #49 Redundancy audit: nothing done two ways (table in the bible)
 - #38 Surfaces: in-world interfaces instead of menus
 - #39 Second wave of mods
-- Let's Do, all of it (Ian, 2026-11-29): 19 first-party mods with NeoForge 1.21.1 builds, plus Biolith (pack/ROSTER.md, "Let's Do (satisfyu)"). ([detail](docs/handoff/pack-state/07-moved-from-handoffmd-open-work-2026-11-29-third-pass.md))
+- Let's Do, all of it (Ian, 2026-11-29): 19 first-party mods with NeoForge 1.21.1 builds, plus Biolith (pack/ROSTER.md, "Let's Do (satisfyu)"). (…)
 - New mods 2026-11-29 (Ian): Vinery wired into brewing, food and Cooking XP (#572, closed); [#573](https://github.com/cybersicilian/friendsgiving-mc-27/issues/573) Trek on trial (villages off); [#574](https://github.com/cybersicilian/friendsgiving-mc-27/issues/574) Alex's Caves Continued (depths, bosses, uranium); the Alex's Mobs and Caves Delight bridges wired (#575, closed).
-- Food and nests 2026-11-29 (Ian: "Ube's Delight", "AND Miner's Delight", Incubation "extended to all birds"): [#598](https://github.com/cybersicilian/friendsgiving-mc-27/issues/598) Ube's Delight, Miner's Delight and Incubation into the food ledger … ([detail](docs/handoff/pack-state/07-moved-from-handoffmd-open-work-2026-11-29-third-pass.md))
+- Food and nests 2026-11-29 (Ian: "Ube's Delight", "AND Miner's Delight", Incubation "extended to all birds"): [#598](https://github.com/cybersicilian/friendsgiving-mc-27/issues/598) Ube's Delight, Miner's Delight and Incubation into the food ledger … (…)
 - #37 Broken, not gone: repairable broken items
 - #40 World gen: configure Terralith, YUNG's and Let The Adventure Begin to the look and the lore
 - #41 World gen: the reworked Nether on Incendium and Amplified Nether
@@ -266,44 +270,46 @@ Leads (quests): issues and detail in [docs/handoff/open-issues.md](docs/handoff/
 - #164-#170 Act 0 by hand: playtest, ledger rows, wood completion, storage, by-hand, food and stump follow-ups
 - #215 Act 0 animations (bow drill, knapping, clay, stump, kiln): compile and tune
 - #229 Campfire burn stages (model, light, particles per stage): compile and tune
-- #114-#128 Progression hooks by family: bosses, create-core, create-power, decor, food, gear, late-tech, magic, materials, nature, quark, storage, twilight, vanilla, vehicles; #139 frameworks (fluid units, gas venting, in-place dye routes, hidden results)
+- #114-#128 Progression hooks by family: bosses, create-core, create-power, decor, food, gear, late-tech, magic, materials, nature, quark, storage, twilight, vanilla, vehicles; #139 frameworks … (…)
 - #613, #615, #640 Enhanced Celestials fit, decor looks follow-ups, merchant hook (mods' emerald trades become coins)
 
 ## Known issues and gotchas
 
-- Armor trims on Tinkers armor go on at the **Tinker Station** (armor, a vanilla trim template, a `#minecraft:trim_materials` item), not the smithing table: Neo Tinkers' `ArmorTrimRecipe` is a Tinker Station recipe and Tinkers armor is not in `#minecraft:trimmable_armor`. `mods/exile-tinkers/.../station/TrimGameTest.java` checks plate and traveler's armor; it has not run yet (boot pause, #632).
+Entries marked (…) keep their first sentence; the full text is in [pack-state/07](docs/handoff/pack-state/07-moved-from-handoffmd-open-work-2026-11-29-third-pass.md).
+
+- Armor trims on Tinkers armor go on at the **Tinker Station** (armor, a vanilla trim template, a `#minecraft:trim_materials` item), not the smithing table: Neo Tinkers' `ArmorTrimRecipe` is a Tinker Station recipe and Tinkers armor is not in `#minecraft:trimmable_armor`. (…)
 - Mod-specific gotchas (Stockpile sorting, mock GameTest players, Apotheosis loot categories, Distant Horizons generation, perk ids, campfire burn stages): [docs/handoff/gotchas.md](docs/handoff/gotchas.md).
 - `minecraft:lake` on the surface with `in_square` reads biomes up to two chunks east and south (its 16×16 freeze pass plus the biome zoom's fuzz) and crashes world generation; keep lake-like features to a small footprint or a fixed origin (#527, 2026-11-29).
 
 - Mixin targets on methods NeoForge overloads (`HumanoidArmorLayer.renderArmorPiece`, renderers' `render`) must name the full descriptor: a bare name picks the first match, which may be a forwarding stub, and a required injection that finds nothing crashes every client at startup (#519, 2026-11-29).
 
-- Weather: with WS&T loaded, positionless `level.isRaining()` is nearly always false; ask `world/weather/Sky` (#510). A `@GameTestHolder` class is loaded in every GameTest run, so one naming another mod's classes breaks runs without it: register it from compat instead (`Weather2GameTest`).
-- Boot tests: a server dying seconds after Done is Simple Voice Chat failing to bind UDP 24454 (another server holds it); `boot-test.sh` uses `BOOT_VOICE_PORT`. Test after ModernFix's "took N seconds to load", not Done (`pack/BOOT-TEST.md` run 19).
+- Weather: with WS&T loaded, positionless `level.isRaining()` is nearly always false; ask `world/weather/Sky` (#510). (…)
+- Boot tests: a server dying seconds after Done is Simple Voice Chat failing to bind UDP 24454 (another server holds it); `boot-test.sh` uses `BOOT_VOICE_PORT`. (…)
 - Named geography's core is in Exile Wilderness (`geo/`), not `libs/exile-rules`: Wilderness doesn't depend on Core (Lens's runtime lacks it). Commons gets the namer over IMC.
-- Uncommitted edits in the shared `main` checkout can be lost when another session fast-forwards it. On 2026-11-29 at 12:49 and 12:51, the reflog shows `merge ej/...: Fast-forward` followed by `reset: moving to HEAD`. Afterwards, Commons' `lang/en_us.json` and `docs/decisions.md` matched HEAD again, losing the diamond chip rename and the counterfeiting and Coin Cannon strings; both were restored by hand. If your work disappears, check `git reflog` and `git stash list`.
-- `tools/pack-audit/keeps_state.py` skips any path containing `.claude`, so it reports "All 0 block entities" when run from an agent worktree. Copy `mods/*/src/main/java` and the script out of the worktree to get a real result.
-- Stockpiles: only axis-aligned rectangles form. A pile added by using a block on a block flickers on the client until the server corrects it. The rope a player is holding is lost on restart (#228).
+- Uncommitted edits in the shared `main` checkout can be lost when another session fast-forwards it. (…)
+- `tools/pack-audit/keeps_state.py` skips any path containing `.claude`, so it reports "All 0 block entities" when run from an agent worktree. (…)
+- Stockpiles: only axis-aligned rectangles form. (…)
 
 - A new block entity must implement `KeepsState` (listing any contents it spills in `spilledKeys`) or be `@KeepsState.Exempt`; `tools/pack-audit/keeps_state.py` fails otherwise.
 - `tools/pack-audit/keeps_state.py` skips any path with a `.claude` part, so run from an agent worktree under `.claude/worktrees/` it scans nothing and reports "All 0 block entities"; run it from a checkout elsewhere for a real result.
 
-- Progression: `build.py --index DIR` expands every family's globs against DIR and rewrites every family's generated file. Given an index of only a few jars, it empties the other families' `exile/progression/*.json`, the hidden tag, `cuts.md` and `coverage.md`. Without the full content index, merge just your family's rows (as the fauna pass did, `docs/progression/families/fauna.md`).
-- Progression: specific ledger rows must come after globs, because later rows win in both `build.py` and `check_holes.py`. Reindex jars on the Mac VM with `tools/progression/index_jars.py` in the foreground; device_bash background jobs die when the call ends. Data pack stand-ins: `c:dusts/resonium` uses amethyst, `c:gems/starglass` glass, `c:gems/shardglass` tinted glass, and tin comes from milling sand, all until #122.
-- [#9](https://github.com/cybersicilian/friendsgiving-mc-27/issues/9): Frontier first-slice playtest. It passes headless on the local branch `claude/frontier-playtest-9`; it needs a push, a PR into `user/Ian` and a merge.
-- [#14](https://github.com/cybersicilian/friendsgiving-mc-27/issues/14): Frontier art. Done on the local branch `claude/frontier-art-14`; it still needs a push, a PR into `user/Ian` and one client check.
+- Progression: `build.py --index DIR` expands every family's globs against DIR and rewrites every family's generated file. (…)
+- Progression: specific ledger rows must come after globs, because later rows win in both `build.py` and `check_holes.py`. (…)
+- [#9](https://github.com/cybersicilian/friendsgiving-mc-27/issues/9): Frontier first-slice playtest. (…)
+- [#14](https://github.com/cybersicilian/friendsgiving-mc-27/issues/14): Frontier art. (…)
 - [#20](https://github.com/cybersicilian/friendsgiving-mc-27/issues/20): continue the crafting overhaul on the NeoForge integration baseline; verify the revised grid design and station recipe coverage in a dev world.
 - [#1](https://github.com/cybersicilian/friendsgiving-mc-27/issues/1): complete and verify setup.
 - [#243](https://github.com/cybersicilian/friendsgiving-mc-27/issues/243): land the townsfolk arrival GameTest, fix the mock-player login payload, tidy the resident docs (follow-up to #11).
 - [#236](https://github.com/cybersicilian/friendsgiving-mc-27/issues/236): bestiary pages for the Legends shade, peddler and wayfarer.
 - [#17](https://github.com/cybersicilian/friendsgiving-mc-27/issues/17): keep future registries, value tables and Ledger objectives data-driven; later implement and validate drop-in generated content against the design bible.
 
-- The toolchain builds on Ian's Mac (#2 closed). The cloud cannot reach maven.neoforged.net, so compile through the Mac session. The template's versions come from the official MDK-1.21.1-ModDevGradle; Gradle wrapper is 9.2.1.
+- The toolchain builds on Ian's Mac (#2 closed). (…)
 - Included builds share the root Gradle and root `gradle.properties`; each mod's own `gradle.properties` sets its versions and mod metadata.
-- The cloud container and the device VM cannot reach Modrinth or CurseForge. Resolve Modrinth versions through the Mac's built-in browser (API fetch) or on the Mac; CurseForge only through packwiz on the Mac.
+- The cloud container and the device VM cannot reach Modrinth or CurseForge. (…)
 - Server-only worldgen mods are `side = "both"` in the manifest: the group hosts from a client over e4mc, whose integrated server needs them.
 - Third-party ARR mods (CelesTech, Ars Nouveau, Chipped, Sophisticated Backpacks, Macaw's) may be forked for this private pack only, never published.
-- `main` is stale (Forge 26.3); work merges into `user/Ian`. Main's last note: the dev client crashed headless with SDL "No available video device"; run clients in a graphical session.
-- A mod that compiles `libs/exile-rules` in and also loads exile_core at runtime fails runServer with "Modules exile_frontier and exile_core export package com.cybersicilian.exile.rules" (dev runs load build/classes, so jar excludes don't help). Take the rules through `compileOnly` plus `localRuntime` exile_core, as Frontier does; Commons needs the same once Core is on its runtime.
+- `main` is stale (Forge 26.3); work merges into `user/Ian`. (…)
+- A mod that compiles `libs/exile-rules` in and also loads exile_core at runtime fails runServer with "Modules exile_frontier and exile_core export package com.cybersicilian.exile.rules" (dev runs load build/classes, so jar excludes don't help). (…)
 - The root gradle.properties turns the configuration cache on; build scripts must not read project properties inside task actions (copyToDist did; fixed 2026-11-28).
 - Mods that depend on another pack mod through the composite (Frontier on Core, Tinkers on Frontier and Core) must be built from the root, `./gradlew :exile-tinkers:build`; `cd mods/exile-tinkers && ../../gradlew build` cannot resolve `com.cybersicilian.exile_frontier`.
 - Add later decisions to the journal page "Friendsgiving 2027 design log" (the journal is sometimes unreachable from cloud sessions; then append to `docs/journal/`).
