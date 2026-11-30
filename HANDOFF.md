@@ -1,6 +1,6 @@
 # Handoff
 
-**Last updated:** 2026-11-29 18:26 MST, by local-agent-mode-eng-journal: The Aether follow-ups. Earlier hand-offs are under Deltas and in `ej handoff log`.
+**Last updated:** 2026-11-29 18:26 MST, by local-agent-mode-eng-journal: Wired in Ian's two 2026-11-29 mod batches. Earlier hand-offs are under Deltas and in `ej handoff log`.
 
 ## Handoff policy
 
@@ -323,9 +323,9 @@ More GameTest gotchas, from #9: [docs/handoff/gotchas.md](docs/handoff/gotchas.m
 
 <!-- composite:deltas · newest first; Composite rewrites this block on every merge (ej handoff merge / merge_handoff) -->
 - _Older hand-offs, a line each; `ej handoff log` has them whole:_
+- **2026-11-29 18:26 MST** · local-agent-mode-eng-journal · `h-724998` — Wired in Ian's two 2026-11-29 mod batches. **Next:** #569: Dungeons and Taverns fit (about 100 structures, 270 loot tables). **Issues:** opened #662; closed #590, #592.
 - **2026-11-29 18:26 MST** · local-agent-mode-eng-journal · `h-5b961f` — The Aether follow-ups. **Next:** #635: Ian's verdicts on the seven fights and DESIGN-CALLS aether 1-4 (zanite Cling, golden amber keep or cut). **Issues:** opened #671; closed #633, #634.
 - **2026-11-29 18:24 MST** · local-agent-mode-eng-journal · `h-bf0dab` — Recipe removals are now Exile Core recipe rules: about 11,500 `neoforge:false` files in exile-progression became 125 rule files (exile/recipe_rules), applied by a RecipeManager mixin before parsing (by id) and after it (by type and output). **Next:** #632: in the single boot, check that the log line "Exile recipe rules: … removed N by id" shows about 11,500, and run RecipeRulesGameTest (brewing stand and cauldron gone, crafting table kept). **Issues:** opened #606, #607; closed #606.
-- **2026-11-29 18:24 MST** · local-agent-mode-eng-journal · `h-c07dbf` — Fuzs' Trading Post now works only in a Market Hall, a new Commons room type: an enclosed room of at least 120 open blocks with the post in it.
 <!-- /composite:deltas -->
 
 Earlier plain-text deltas: [docs/handoff/deltas-archive.md](docs/handoff/deltas-archive.md).
