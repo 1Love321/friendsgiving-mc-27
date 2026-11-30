@@ -33,7 +33,12 @@
   "rubber_bark": ["3a3a33", "50504a", "666660", "7c7b73", "918f86", "a9a69b"],
   "rubber_wood": ["8a7650", "a38e63", "b9a476", "cdb98b", "ddcc9f", "ebdfb8"],
   "latex": ["9c9a8c", "b8b6a6", "cfcdbe", "e2e0d2", "efeee4", "fafaf4"],
-  "tallow": ["4a4232", "6b604a", "8d8263", "aea37f", "cbc19c", "e2d9b8"]
+  "tallow": ["4a4232", "6b604a", "8d8263", "aea37f", "cbc19c", "e2d9b8"],
+  "oak": ["2e2016", "45301f", "5e432b", "7a5a3a", "96734b", "b18e60", "c9a877"],
+  "parchment": ["3a2a1c", "5e4a32", "8a7352", "ac966e", "b9a47c", "d6c49a", "eedfb8"],
+  "ink": ["140c07", "1e120a", "2b1c12"],
+  "brass": ["3e2c10", "5a4119", "7a5a22", "99752f", "b8913e", "d2ae5c", "e8cc80"],
+  "copper": ["3d1d0e", "6b3418", "8e4a22", "a95c2b", "c87538", "e39a5a", "f8c79a"]
  },
  "families": [
   {"name": "foundry_stone", "namespace": "exile_frontier", "root": "mods/exile-frontier/src/main/resources", "pbr": "stone", "chipped": "foundry_stone", "blocks": {"loot": "breaker:#exile_frontier:foundry_breakers", "java": "mods/exile-frontier/src/main/java/com/cybersicilian/exile_frontier/registry/FrontierRegistries.java", "tags": ["exile_frontier:foundry_stone", "minecraft:mineable/pickaxe", "minecraft:wither_immune", "minecraft:dragon_immune"], "shapes": {"cobbled_foundry_stone": "cobbled_foundry_stone", "polished_foundry_stone": "polished_foundry_stone", "foundry_bricks": "foundry_brick", "foundry_tiles": "foundry_tile"}, "drops": {"foundry_stone": "cobbled_foundry_stone"}, "smelting": {"cobbled_foundry_stone": "foundry_stone"}, "mossy": {"mossy_foundry_bricks": "foundry_bricks"}, "manifest": {"file": "mods/exile-core/src/main/resources/data/exile_core/exile/families/pack.json", "family": "stone", "variant": "foundry", "stairs_of": "foundry_brick", "chisel_variants": "chiseled_foundry_stone"}}, "members": [
@@ -125,6 +130,12 @@
    {"out": "block/wattle", "draw": "wattle", "compare": "block/oak_planks"},
    {"out": "item/withy", "draw": "withy", "compare": "item/stick", "pbr": "none"},
    {"out": "block/rushlight", "draw": "rushlight", "compare": "block/torch", "pbr": "none"}
+  ]},
+  {"name": "command_post", "namespace": "exile_command", "root": "mods/exile-command/src/main/resources", "pbr": "wood", "members": [
+   {"out": "block/command_post_top", "draw": "command_post_top", "compare": "block/cartography_table_top"},
+   {"out": "block/command_post_apron", "draw": "command_post_apron", "compare": "block/oak_planks"},
+   {"out": "block/command_post_leg", "draw": "command_post_leg", "compare": "block/oak_log"},
+   {"out": "block/command_post_brass", "draw": "command_post_brass", "compare": "block/copper_block"}
   ]}
  ]
 }

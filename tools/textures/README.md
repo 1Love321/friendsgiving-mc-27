@@ -19,6 +19,8 @@ So the textures are our own designs drawn by Mojang's rules, and a family's vari
 - `designs_wild.py` holds the Wake ring's designs (Exile Wilderness), merged into the same table by `build_families.py`:
   - Chalk: soft lumps with faint bedding and flint grit, the same chalk with flint nodules (white cortex, glint, cast shadow), a polished slab, and small ashlar.
   - Wetland and coppice: a rush tuft with lateral seed heads, smooth hazel bark with lenticels, a stool top ringed with cut stubs, hazel shoots at three heights, woven wattle (withies in front of one stake and behind the next), and the withy item.
+- `designs_town.py` holds the town buildings' designs (Exile Command), merged the same way:
+  - Command Post: a campaign table, an oak top in mitred boards around a pinned parchment map (inked shore, river, compass cross, copper and brass pins), plank aprons, square legs shod in brass, and a brass pointer rod (#752).
 - `families.json` holds the ramps and the members. A member with `"draw"` is a design. A member with `"from"` recolours a vanilla texture; only entity and item textures do that (boats, signs, the door item), because their UV layout must match vanilla's. `compare` names the vanilla texture that sits beside a design on review sheets.
 - `build_families.py` writes everything:
   - each texture;
