@@ -52,7 +52,7 @@ public final class Spellcraft {
         ATTACHMENTS.register(modBus);
         StainEffects.EFFECTS.register(modBus);
         FallenStars.init(modBus);
-        NeoForge.EVENT_BUS.addListener((AddReloadListenerEvent e) -> e.addListener(GlyphSchools.INSTANCE));
+        NeoForge.EVENT_BUS.addListener((AddReloadListenerEvent e) -> { e.addListener(GlyphSchools.INSTANCE); e.addListener(StainReactions.INSTANCE); });
         StainTicks.init();
         Concentrating.init();
         ModList mods = ModList.get();

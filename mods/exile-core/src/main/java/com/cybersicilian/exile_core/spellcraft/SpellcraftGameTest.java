@@ -34,6 +34,14 @@ public final class SpellcraftGameTest {
         return false;
     }
 
+    /** Core's shipped reactions file loads into exactly the rules-library table (#551). */
+    @GameTest(template = "empty")
+    public static void theReactionsFileIsTheDefaultTable(GameTestHelper helper) {
+        helper.assertTrue(StainReactions.INSTANCE.table().equals(
+                com.cybersicilian.exile.rules.spellcraft.Reactions.DEFAULT), "reactions.json differs from Reactions.DEFAULT");
+        helper.succeed();
+    }
+
     @GameTest(template = "empty")
     public static void ironsDualCastSpendsTwiceForOneLevelMore(GameTestHelper helper) {
         if (!skipped(helper, IRONS)) IronsSpellcraftChecks.dualCastSpendsTwiceForOneLevelMore(helper);

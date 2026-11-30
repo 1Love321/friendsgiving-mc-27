@@ -272,7 +272,7 @@ lightning card, oil before fire, lava, a Core alchemy brew to splash its effect,
 Words that make liquid (Conjure Water, and new ones for oil and acid if the breadth pass finds them) leave real fluid
 in the world, which the pack's finite fluids keep.
 
-Reactions are one data table (`exile_core/stains/reactions.json`): a pair of stains, or a stain and a school, and what
+Reactions are one data table (`data/<ns>/exile/spellcraft/reactions/*.json`, Core ships `exile_core:stains`; an addon adds rows with its own file): a pair of stains, or a stain and a school, and what
 happens. Iron's damage carries its school; Ars' damage is mapped through the one glyph-school table. Storms make lightning mages
 strong and fire mages careful; a cold cellar is an ice mage's armoury; a flask of oil is a fire mage's best friend.
 
@@ -353,8 +353,8 @@ Exile Core's `spellcraft/` package carries the rules out in the world; each mod'
 - **Dual-cast**: an Iron's spellbook cast, or an Ars spell book cast, whose words are one school, with a focus of that
   school in the off hand, goes out one level higher (Iron's) or with a free Empowered on each word (Ars), at twice the
   Resonance (both Ars' checked and charged costs).
-- **Stains**: Wet from rain and water on every creature; spell hits from either mod react through `Reactions.DEFAULT`
-  (the `reactions.json` data file is still to come). Flask card and liquids wait for the deck runtime.
+- **Stains**: Wet from rain and water on every creature; spell hits from either mod react through the data table
+  (`StainReactions`, from `exile/spellcraft/reactions/*.json`; Core's file is `Reactions.DEFAULT`, #551). Flask card and liquids wait for the deck runtime.
 - **Fallen stars**: `exile_core:fallen_star` falls near players on clear nights in the open and fades at dawn; using
   one refills 40 Resonance; three make a mana flask in Core alchemy (the `fallen_star` ingredient). A mana flask's
   Resonance (`AlchemyData.takeMana`) now reaches the bar, with Mana Sickness (spells at 75% for 10 s).
