@@ -227,7 +227,7 @@
       "change": "keep",
       "skill": "channeling",
       "level": 30,
-      "station": "goety:dark_altar"
+      "station": "ars_nouveau:enchanting_apparatus"
     },
     {
       "id": "goety:awakened_emerald_block",
@@ -240,7 +240,7 @@
       "change": "keep",
       "skill": "channeling",
       "level": 55,
-      "station": "goety:dark_altar"
+      "station": "ars_nouveau:enchanting_apparatus"
     },
     {
       "id": "goety:barricade_focus",
@@ -248,7 +248,7 @@
       "change": "keep",
       "skill": "channeling",
       "level": 30,
-      "station": "goety:dark_altar"
+      "station": "ars_nouveau:enchanting_apparatus"
     },
     {
       "id": "goety:bear_servant_spawn_egg",
@@ -274,7 +274,7 @@
       "change": "keep",
       "skill": "channeling",
       "level": 30,
-      "station": "goety:dark_altar"
+      "station": "ars_nouveau:enchanting_apparatus"
     },
     {
       "id": "goety:biting_focus",
@@ -340,7 +340,7 @@
       "change": "keep",
       "skill": "summoning",
       "level": 30,
-      "station": "goety:dark_altar"
+      "station": "ars_nouveau:enchanting_apparatus"
     },
     {
       "id": "goety:blackguard_servant_spawn_egg",
@@ -393,7 +393,7 @@
       "change": "keep",
       "skill": "channeling",
       "level": 55,
-      "station": "goety:dark_altar"
+      "station": "ars_nouveau:enchanting_apparatus"
     },
     {
       "id": "goety:blastling_servant_spawn_egg",
@@ -421,7 +421,7 @@
       "change": "keep",
       "skill": "channeling",
       "level": 46,
-      "station": "goety:dark_altar"
+      "station": "ars_nouveau:enchanting_apparatus"
     },
     {
       "id": "goety:blazing_helm",
@@ -439,7 +439,7 @@
       "change": "keep",
       "skill": "channeling",
       "level": 55,
-      "station": "goety:dark_altar"
+      "station": "ars_nouveau:enchanting_apparatus"
     },
     {
       "id": "goety:blizzard_focus",
@@ -447,7 +447,7 @@
       "change": "keep",
       "skill": "channeling",
       "level": 30,
-      "station": "goety:dark_altar"
+      "station": "ars_nouveau:enchanting_apparatus"
     },
     {
       "id": "goety:blooming_chorus_wood",
@@ -465,7 +465,7 @@
       "change": "keep",
       "skill": "channeling",
       "level": 30,
-      "station": "goety:dark_altar"
+      "station": "ars_nouveau:enchanting_apparatus"
     },
     {
       "id": "goety:blue_siltstone_pillar",
@@ -561,7 +561,7 @@
       "change": "keep",
       "skill": "channeling",
       "level": 30,
-      "station": "goety:dark_altar"
+      "station": "ars_nouveau:enchanting_apparatus"
     },
     {
       "id": "goety:bound_cryologer_spawn_egg",
@@ -607,7 +607,7 @@
       "change": "keep",
       "skill": "channeling",
       "level": 38,
-      "station": "goety:dark_altar"
+      "station": "ars_nouveau:enchanting_apparatus"
     },
     {
       "id": "goety:breeze_servant_spawn_egg",
@@ -650,7 +650,7 @@
       "change": "keep",
       "skill": "channeling",
       "level": 30,
-      "station": "goety:dark_altar"
+      "station": "ars_nouveau:enchanting_apparatus"
     },
     {
       "id": "goety:buried_scroll",
@@ -686,7 +686,7 @@
       "change": "keep",
       "skill": "summoning",
       "level": 30,
-      "station": "goety:dark_altar"
+      "station": "ars_nouveau:enchanting_apparatus"
     },
     {
       "id": "goety:call_focus_active",
@@ -709,7 +709,7 @@
       "change": "keep",
       "skill": "summoning",
       "level": 30,
-      "station": "goety:dark_altar"
+      "station": "ars_nouveau:enchanting_apparatus"
     },
     {
       "id": "goety:carrion_maggot_spawn_egg",
@@ -1497,7 +1497,7 @@
       "change": "keep",
       "skill": "channeling",
       "level": 30,
-      "station": "goety:dark_altar"
+      "station": "ars_nouveau:enchanting_apparatus"
     },
     {
       "id": "goety:cracked_crag_pavement",
@@ -1978,7 +1978,7 @@
       "change": "keep",
       "skill": "channeling",
       "level": 38,
-      "station": "goety:dark_altar"
+      "station": "ars_nouveau:enchanting_apparatus"
     },
     {
       "id": "goety:damaged_dark_anvil",
@@ -1988,7 +1988,7 @@
     {
       "id": "goety:dark_altar",
       "act": 5,
-      "change": "hook",
+      "change": "keep",
       "skill": "summoning",
       "level": 30,
       "station": "goety:dark_altar"
@@ -1996,7 +1996,7 @@
     {
       "id": "goety:dark_altar_blackstone",
       "act": 5,
-      "change": "hook",
+      "change": "keep",
       "skill": "summoning",
       "level": 30,
       "station": "goety:dark_altar"
@@ -2004,7 +2004,7 @@
     {
       "id": "goety:dark_altar_crypt_stone",
       "act": 5,
-      "change": "hook",
+      "change": "keep",
       "skill": "summoning",
       "level": 30,
       "station": "goety:dark_altar"
@@ -2012,7 +2012,7 @@
     {
       "id": "goety:dark_altar_deepslate",
       "act": 5,
-      "change": "hook",
+      "change": "keep",
       "skill": "summoning",
       "level": 30,
       "station": "goety:dark_altar"
@@ -2020,7 +2020,7 @@
     {
       "id": "goety:dark_altar_end_stone",
       "act": 5,
-      "change": "hook",
+      "change": "keep",
       "skill": "summoning",
       "level": 30,
       "station": "goety:dark_altar"
@@ -2028,7 +2028,7 @@
     {
       "id": "goety:dark_altar_highrock",
       "act": 5,
-      "change": "hook",
+      "change": "keep",
       "skill": "summoning",
       "level": 30,
       "station": "goety:dark_altar"
@@ -2036,7 +2036,7 @@
     {
       "id": "goety:dark_altar_marble",
       "act": 5,
-      "change": "hook",
+      "change": "keep",
       "skill": "summoning",
       "level": 30,
       "station": "goety:dark_altar"
@@ -2044,7 +2044,7 @@
     {
       "id": "goety:dark_altar_nether_brick",
       "act": 5,
-      "change": "hook",
+      "change": "keep",
       "skill": "summoning",
       "level": 30,
       "station": "goety:dark_altar"
@@ -2052,7 +2052,7 @@
     {
       "id": "goety:dark_altar_ominous_stone",
       "act": 5,
-      "change": "hook",
+      "change": "keep",
       "skill": "summoning",
       "level": 30,
       "station": "goety:dark_altar"
@@ -2060,7 +2060,7 @@
     {
       "id": "goety:dark_altar_prismarine",
       "act": 5,
-      "change": "hook",
+      "change": "keep",
       "skill": "summoning",
       "level": 30,
       "station": "goety:dark_altar"
@@ -2068,7 +2068,7 @@
     {
       "id": "goety:dark_altar_stone",
       "act": 5,
-      "change": "hook",
+      "change": "keep",
       "skill": "summoning",
       "level": 30,
       "station": "goety:dark_altar"
@@ -2927,7 +2927,7 @@
       "change": "keep",
       "skill": "channeling",
       "level": 55,
-      "station": "goety:dark_altar"
+      "station": "ars_nouveau:enchanting_apparatus"
     },
     {
       "id": "goety:end_wall_lantern",
@@ -2943,7 +2943,7 @@
       "change": "keep",
       "skill": "channeling",
       "level": 30,
-      "station": "goety:dark_altar"
+      "station": "ars_nouveau:enchanting_apparatus"
     },
     {
       "id": "goety:ender_keeper_spawn_egg",
@@ -2961,7 +2961,7 @@
       "change": "keep",
       "skill": "channeling",
       "level": 30,
-      "station": "goety:dark_altar"
+      "station": "ars_nouveau:enchanting_apparatus"
     },
     {
       "id": "goety:envioker_spawn_egg",
@@ -2974,7 +2974,7 @@
       "change": "keep",
       "skill": "channeling",
       "level": 30,
-      "station": "goety:dark_altar"
+      "station": "ars_nouveau:enchanting_apparatus"
     },
     {
       "id": "goety:esoteric_tesseract",
@@ -3027,7 +3027,7 @@
       "change": "keep",
       "skill": "channeling",
       "level": 30,
-      "station": "goety:dark_altar"
+      "station": "ars_nouveau:enchanting_apparatus"
     },
     {
       "id": "goety:feet_of_frog",
@@ -3050,7 +3050,7 @@
       "change": "keep",
       "skill": "channeling",
       "level": 30,
-      "station": "goety:dark_altar"
+      "station": "ars_nouveau:enchanting_apparatus"
     },
     {
       "id": "goety:fire_breath_focus",
@@ -3104,7 +3104,7 @@
       "change": "keep",
       "skill": "channeling",
       "level": 46,
-      "station": "goety:dark_altar"
+      "station": "ars_nouveau:enchanting_apparatus"
     },
     {
       "id": "goety:floral_scroll",
@@ -3117,7 +3117,7 @@
       "change": "gate",
       "skill": "channeling",
       "level": 65,
-      "station": "goety:dark_altar"
+      "station": "ars_nouveau:enchanting_apparatus"
     },
     {
       "id": "goety:flying_ointment",
@@ -3193,7 +3193,7 @@
       "change": "keep",
       "skill": "channeling",
       "level": 30,
-      "station": "goety:dark_altar"
+      "station": "ars_nouveau:enchanting_apparatus"
     },
     {
       "id": "goety:frost_robe",
@@ -3221,7 +3221,7 @@
       "change": "keep",
       "skill": "summoning",
       "level": 30,
-      "station": "goety:dark_altar"
+      "station": "ars_nouveau:enchanting_apparatus"
     },
     {
       "id": "goety:frosted_throne",
@@ -3309,7 +3309,7 @@
       "change": "keep",
       "skill": "summoning",
       "level": 30,
-      "station": "goety:dark_altar"
+      "station": "ars_nouveau:enchanting_apparatus"
     },
     {
       "id": "goety:ghost_fire_focus",
@@ -3317,7 +3317,7 @@
       "change": "keep",
       "skill": "channeling",
       "level": 30,
-      "station": "goety:dark_altar"
+      "station": "ars_nouveau:enchanting_apparatus"
     },
     {
       "id": "goety:glow_light",
@@ -3449,7 +3449,7 @@
       "change": "keep",
       "skill": "channeling",
       "level": 30,
-      "station": "goety:dark_altar"
+      "station": "ars_nouveau:enchanting_apparatus"
     },
     {
       "id": "goety:grassy_cobbled_end_stone",
@@ -3651,7 +3651,7 @@
       "change": "keep",
       "skill": "summoning",
       "level": 30,
-      "station": "goety:dark_altar"
+      "station": "ars_nouveau:enchanting_apparatus"
     },
     {
       "id": "goety:guardian_servant_spawn_egg",
@@ -3664,7 +3664,7 @@
       "change": "keep",
       "skill": "channeling",
       "level": 30,
-      "station": "goety:dark_altar"
+      "station": "ars_nouveau:enchanting_apparatus"
     },
     {
       "id": "goety:half_jade_crystal_lamp",
@@ -4080,7 +4080,7 @@
       "change": "keep",
       "skill": "summoning",
       "level": 46,
-      "station": "goety:dark_altar"
+      "station": "ars_nouveau:enchanting_apparatus"
     },
     {
       "id": "goety:hoglin_servant_spawn_egg",
@@ -4209,7 +4209,7 @@
       "change": "keep",
       "skill": "channeling",
       "level": 30,
-      "station": "goety:dark_altar"
+      "station": "ars_nouveau:enchanting_apparatus"
     },
     {
       "id": "goety:iceologer_servant_spawn_egg",
@@ -4222,7 +4222,7 @@
       "change": "keep",
       "skill": "channeling",
       "level": 30,
-      "station": "goety:dark_altar"
+      "station": "ars_nouveau:enchanting_apparatus"
     },
     {
       "id": "goety:icy_spider_servant_spawn_egg",
@@ -4261,7 +4261,7 @@
       "change": "keep",
       "skill": "channeling",
       "level": 38,
-      "station": "goety:dark_altar"
+      "station": "ars_nouveau:enchanting_apparatus"
     },
     {
       "id": "goety:illusion_robe",
@@ -4445,7 +4445,7 @@
       "change": "keep",
       "skill": "channeling",
       "level": 30,
-      "station": "goety:dark_altar"
+      "station": "ars_nouveau:enchanting_apparatus"
     },
     {
       "id": "goety:large_chorus_fern",
@@ -4468,7 +4468,7 @@
       "change": "keep",
       "skill": "channeling",
       "level": 38,
-      "station": "goety:dark_altar"
+      "station": "ars_nouveau:enchanting_apparatus"
     },
     {
       "id": "goety:lavaball_focus",
@@ -4476,7 +4476,7 @@
       "change": "keep",
       "skill": "channeling",
       "level": 30,
-      "station": "goety:dark_altar"
+      "station": "ars_nouveau:enchanting_apparatus"
     },
     {
       "id": "goety:leaping_focus",
@@ -4484,7 +4484,7 @@
       "change": "keep",
       "skill": "channeling",
       "level": 30,
-      "station": "goety:dark_altar"
+      "station": "ars_nouveau:enchanting_apparatus"
     },
     {
       "id": "goety:leapleaf_spawn_egg",
@@ -4497,7 +4497,7 @@
       "change": "keep",
       "skill": "channeling",
       "level": 30,
-      "station": "goety:dark_altar"
+      "station": "ars_nouveau:enchanting_apparatus"
     },
     {
       "id": "goety:lightning_focus",
@@ -4539,7 +4539,7 @@
       "change": "keep",
       "skill": "channeling",
       "level": 30,
-      "station": "goety:dark_altar"
+      "station": "ars_nouveau:enchanting_apparatus"
     },
     {
       "id": "goety:magic_emerald",
@@ -4567,7 +4567,7 @@
       "change": "keep",
       "skill": "channeling",
       "level": 30,
-      "station": "goety:dark_altar"
+      "station": "ars_nouveau:enchanting_apparatus"
     },
     {
       "id": "goety:magma_cube_servant_spawn_egg",
@@ -4845,7 +4845,7 @@
       "change": "keep",
       "skill": "channeling",
       "level": 46,
-      "station": "goety:dark_altar"
+      "station": "ars_nouveau:enchanting_apparatus"
     },
     {
       "id": "goety:mid_totem",
@@ -5471,7 +5471,7 @@
       "change": "keep",
       "skill": "summoning",
       "level": 30,
-      "station": "goety:dark_altar"
+      "station": "ars_nouveau:enchanting_apparatus"
     },
     {
       "id": "goety:osseous_focus",
@@ -5479,7 +5479,7 @@
       "change": "keep",
       "skill": "summoning",
       "level": 30,
-      "station": "goety:dark_altar"
+      "station": "ars_nouveau:enchanting_apparatus"
     },
     {
       "id": "goety:overgrown_roots",
@@ -5492,7 +5492,7 @@
       "change": "keep",
       "skill": "channeling",
       "level": 30,
-      "station": "goety:dark_altar"
+      "station": "ars_nouveau:enchanting_apparatus"
     },
     {
       "id": "goety:pale_crystal_ball",
@@ -5633,7 +5633,7 @@
       "change": "keep",
       "skill": "channeling",
       "level": 30,
-      "station": "goety:dark_altar"
+      "station": "ars_nouveau:enchanting_apparatus"
     },
     {
       "id": "goety:phantom_servant_spawn_egg",
@@ -6359,7 +6359,7 @@
       "change": "keep",
       "skill": "channeling",
       "level": 38,
-      "station": "goety:dark_altar"
+      "station": "ars_nouveau:enchanting_apparatus"
     },
     {
       "id": "goety:reaper_servant_spawn_egg",
@@ -6377,7 +6377,7 @@
       "change": "keep",
       "skill": "channeling",
       "level": 30,
-      "station": "goety:dark_altar"
+      "station": "ars_nouveau:enchanting_apparatus"
     },
     {
       "id": "goety:recall_focus",
@@ -6385,7 +6385,7 @@
       "change": "keep",
       "skill": "channeling",
       "level": 30,
-      "station": "goety:dark_altar"
+      "station": "ars_nouveau:enchanting_apparatus"
     },
     {
       "id": "goety:recall_focus_active",
@@ -6794,7 +6794,7 @@
       "change": "keep",
       "skill": "summoning",
       "level": 30,
-      "station": "goety:dark_altar"
+      "station": "ars_nouveau:enchanting_apparatus"
     },
     {
       "id": "goety:royal_carpet",
@@ -6832,7 +6832,7 @@
       "change": "keep",
       "skill": "channeling",
       "level": 55,
-      "station": "goety:dark_altar"
+      "station": "ars_nouveau:enchanting_apparatus"
     },
     {
       "id": "goety:rusty_iron_bars",
@@ -7197,7 +7197,7 @@
       "change": "keep",
       "skill": "channeling",
       "level": 30,
-      "station": "goety:dark_altar"
+      "station": "ars_nouveau:enchanting_apparatus"
     },
     {
       "id": "goety:shredding_focus",
@@ -7475,7 +7475,7 @@
       "change": "keep",
       "skill": "summoning",
       "level": 30,
-      "station": "goety:dark_altar"
+      "station": "ars_nouveau:enchanting_apparatus"
     },
     {
       "id": "goety:skull_lord_spawn_egg",
@@ -7569,7 +7569,7 @@
       "change": "keep",
       "skill": "summoning",
       "level": 30,
-      "station": "goety:dark_altar"
+      "station": "ars_nouveau:enchanting_apparatus"
     },
     {
       "id": "goety:smack_stone_focus",
@@ -7698,7 +7698,7 @@
       "change": "keep",
       "skill": "channeling",
       "level": 55,
-      "station": "goety:dark_altar"
+      "station": "ars_nouveau:enchanting_apparatus"
     },
     {
       "id": "goety:snow_brick_slab",
@@ -8195,7 +8195,7 @@
       "change": "keep",
       "skill": "channeling",
       "level": 30,
-      "station": "goety:dark_altar"
+      "station": "ars_nouveau:enchanting_apparatus"
     },
     {
       "id": "goety:sorcerer_spawn_egg",
@@ -8204,8 +8204,8 @@
     },
     {
       "id": "goety:soul_absorber",
-      "act": 5,
-      "change": "hook"
+      "act": -1,
+      "change": "cut"
     },
     {
       "id": "goety:soul_bolt_focus",
@@ -8236,7 +8236,7 @@
       "change": "keep",
       "skill": "channeling",
       "level": 30,
-      "station": "goety:dark_altar"
+      "station": "ars_nouveau:enchanting_apparatus"
     },
     {
       "id": "goety:soul_healer",
@@ -8357,7 +8357,7 @@
       "change": "keep",
       "skill": "summoning",
       "level": 30,
-      "station": "goety:dark_altar"
+      "station": "ars_nouveau:enchanting_apparatus"
     },
     {
       "id": "goety:sprightly_focus",
@@ -8505,7 +8505,7 @@
       "change": "keep",
       "skill": "channeling",
       "level": 55,
-      "station": "goety:dark_altar"
+      "station": "ars_nouveau:enchanting_apparatus"
     },
     {
       "id": "goety:stone_brazier",
@@ -8715,7 +8715,7 @@
       "change": "keep",
       "skill": "channeling",
       "level": 30,
-      "station": "goety:dark_altar"
+      "station": "ars_nouveau:enchanting_apparatus"
     },
     {
       "id": "goety:taglock_jar_empty",
@@ -8769,7 +8769,7 @@
       "change": "keep",
       "skill": "channeling",
       "level": 30,
-      "station": "goety:dark_altar"
+      "station": "ars_nouveau:enchanting_apparatus"
     },
     {
       "id": "goety:temblor_clap_focus",
@@ -8777,7 +8777,7 @@
       "change": "keep",
       "skill": "channeling",
       "level": 30,
-      "station": "goety:dark_altar"
+      "station": "ars_nouveau:enchanting_apparatus"
     },
     {
       "id": "goety:template_explosive_fungus",
@@ -8834,7 +8834,7 @@
       "change": "keep",
       "skill": "channeling",
       "level": 30,
-      "station": "goety:dark_altar"
+      "station": "ars_nouveau:enchanting_apparatus"
     },
     {
       "id": "goety:top_dirty_end_basalt",
@@ -8864,11 +8864,8 @@
     },
     {
       "id": "goety:totem_of_souls",
-      "act": 5,
-      "change": "hook",
-      "skill": "summoning",
-      "level": 30,
-      "station": "goety:dark_altar"
+      "act": -1,
+      "change": "cut"
     },
     {
       "id": "goety:trampler_servant_spawn_egg",
@@ -8961,7 +8958,7 @@
       "change": "keep",
       "skill": "channeling",
       "level": 38,
-      "station": "goety:dark_altar"
+      "station": "ars_nouveau:enchanting_apparatus"
     },
     {
       "id": "goety:trident_storm_focus",
@@ -8969,7 +8966,7 @@
       "change": "keep",
       "skill": "channeling",
       "level": 30,
-      "station": "goety:dark_altar"
+      "station": "ars_nouveau:enchanting_apparatus"
     },
     {
       "id": "goety:troop_focus",
@@ -8977,7 +8974,7 @@
       "change": "keep",
       "skill": "summoning",
       "level": 30,
-      "station": "goety:dark_altar"
+      "station": "ars_nouveau:enchanting_apparatus"
     },
     {
       "id": "goety:troop_focus_active",
@@ -9000,7 +8997,7 @@
       "change": "keep",
       "skill": "channeling",
       "level": 30,
-      "station": "goety:dark_altar"
+      "station": "ars_nouveau:enchanting_apparatus"
     },
     {
       "id": "goety:twilight_goat_spawn_egg",
@@ -9010,7 +9007,7 @@
     {
       "id": "goety:undeath_potion",
       "act": 8,
-      "change": "hook",
+      "change": "keep",
       "skill": "summoning",
       "level": 55,
       "station": "goety:dark_altar"
@@ -9054,7 +9051,7 @@
       "change": "keep",
       "skill": "summoning",
       "level": 30,
-      "station": "goety:dark_altar"
+      "station": "ars_nouveau:enchanting_apparatus"
     },
     {
       "id": "goety:vanguard_servant_spawn_egg",
@@ -9077,7 +9074,7 @@
       "change": "keep",
       "skill": "summoning",
       "level": 38,
-      "station": "goety:dark_altar"
+      "station": "ars_nouveau:enchanting_apparatus"
     },
     {
       "id": "goety:vindicator_chef_servant_spawn_egg",
@@ -9166,7 +9163,7 @@
       "change": "keep",
       "skill": "channeling",
       "level": 55,
-      "station": "goety:dark_altar"
+      "station": "ars_nouveau:enchanting_apparatus"
     },
     {
       "id": "goety:void_fluid",
@@ -9376,7 +9373,7 @@
       "change": "keep",
       "skill": "summoning",
       "level": 55,
-      "station": "goety:dark_altar"
+      "station": "ars_nouveau:enchanting_apparatus"
     },
     {
       "id": "goety:watchling_servant_spawn_egg",
@@ -9435,7 +9432,7 @@
       "change": "keep",
       "skill": "channeling",
       "level": 30,
-      "station": "goety:dark_altar"
+      "station": "ars_nouveau:enchanting_apparatus"
     },
     {
       "id": "goety:weathered_dark_oak_fence",
@@ -9516,7 +9513,7 @@
       "change": "keep",
       "skill": "channeling",
       "level": 38,
-      "station": "goety:dark_altar"
+      "station": "ars_nouveau:enchanting_apparatus"
     },
     {
       "id": "goety:whisperer_spawn_egg",
@@ -9529,7 +9526,7 @@
       "change": "keep",
       "skill": "summoning",
       "level": 30,
-      "station": "goety:dark_altar"
+      "station": "ars_nouveau:enchanting_apparatus"
     },
     {
       "id": "goety:wicked_boline",
@@ -9862,7 +9859,7 @@
       "change": "keep",
       "skill": "channeling",
       "level": 46,
-      "station": "goety:dark_altar"
+      "station": "ars_nouveau:enchanting_apparatus"
     },
     {
       "id": "goety:withered_manuscript",
