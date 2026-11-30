@@ -71,6 +71,15 @@ public final class RoomClimates {
         return RoomClimate.read(fx, outdoor(level, pos), sun);
     }
 
+    /**
+     * The climate of the closed room around {@code pos} now (scanned as {@link #nearby} does), or null when it stands in
+     * no closed room, so a caller keeps its own outdoor reading. Server only.
+     */
+    public static RoomClimate.Reading inRoom(Level level, BlockPos pos) {
+        RoomClimate.Effects fx = cachedEffects(level, pos);
+        return fx.enclosed() ? RoomClimate.read(fx, outdoor(level, pos), sunNow(level)) : null;
+    }
+
     private static synchronized RoomClimate.Effects cachedEffects(Level level, BlockPos pos) {
         Spot spot = new Spot(level.dimension(), pos.asLong());
         long now = level.getGameTime();

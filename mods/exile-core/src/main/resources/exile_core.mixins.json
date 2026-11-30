@@ -12,6 +12,8 @@
     "DryingRackWeatherMixin",
     "KegFermentingMixin",
     "KegHandUseMixin",
+    "BeeRoomTemperatureMixin",
+    "BeeRoomHumidityMixin",
     "CookingPotMealMixin",
     "storage.InventoryLockMixin",
     "storage.SlotItemsOnlyMixin",
