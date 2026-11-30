@@ -67,7 +67,10 @@ per mod turns it into the gun's numbers:
   reload) when the gun is made or changed.
 
 Material traits come along: the barrel's material trait is the gun's (a material's signature verb, per
-[material roles](progression/material-roles.md)). Guns wear and are repaired at the vise with their barrel's metal.
+[material roles](progression/material-roles.md)). Guns wear and are repaired at the vise with their barrel's metal (#491, `gunsmith/GunWear`, rules `GunWear`): a
+built gun holds as many shots as its barrel's Tinkers head durability (at least 50) and shows it as a durability bar;
+worn through, it jams on every pull until an ingot of the barrel's metal is laid on it in the vise and struck in, each
+ingot mending a quarter. A Rough lock misfires 15% of pulls; Plain or better never does. A misfire clicks and smokes.
 
 **The gunsmith's vise** is where a gun is modified. No menus: Iron's G-key menu is turned off (its packet is refused
 server-side and its key unbound), and every CGS gun's `modules.attachmentScreen` is false.

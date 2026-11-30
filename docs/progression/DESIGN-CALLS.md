@@ -179,6 +179,13 @@ Rulings R1-R12 that settled cross-family conflicts are in `WAVE2.md`.
    (Ian, 29 Nov: "you have to put it all together") is the one way to put a tool together (rule 1). Applied: none.
 3. **No native copper or malachite nuggets.** First copper is raw copper (ec33d2bb). Applied: none.
 
+## guns
+
+1. **Wear and misfire numbers (#491).** Options for how long a gun lasts: a fixed count, or its barrel's Tinkers head
+   durability. Applied: the barrel's durability in shots (at least 50), so a better barrel metal also lasts longer; an
+   ingot of that metal mends a quarter at the vise. Misfire: only a Rough lock, 15% of pulls; a worn-through gun always
+   jams. Change in `libs/exile-rules/.../gunsmithing/GunWear.java`.
+
 ## late-tech
 
 1. **Which mod owns space.** (a) Cosmonautics owns crewed rockets, orbit and the Moon; CelesTech owns uncrewed missions,

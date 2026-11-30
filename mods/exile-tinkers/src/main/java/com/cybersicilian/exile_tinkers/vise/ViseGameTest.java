@@ -1,7 +1,11 @@
 package com.cybersicilian.exile_tinkers.vise;
 
 import com.cybersicilian.exile_tinkers.ExileTinkers;
+import com.cybersicilian.exile.rules.forging.ForgeQuality;
 import com.cybersicilian.exile_tinkers.compat.irons.IronsArms;
+import com.cybersicilian.exile_tinkers.gunsmith.GunBuild;
+import com.cybersicilian.exile_tinkers.gunsmith.GunWear;
+import com.cybersicilian.exile_tinkers.gunsmith.Gunsmith;
 import java.util.List;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.registries.BuiltInRegistries;
@@ -71,6 +75,47 @@ public final class ViseGameTest {
         }
         if (!vise.unclamp(smith).is(item("irons_artifice:musket")) || !vise.clamped().isEmpty()) {
             helper.fail("the musket did not come out of the jaws");
+            return;
+        }
+        helper.succeed();
+    }
+
+    /**
+     * Wear (#491): a built musket holds its iron barrel's shots, jams once worn through, and an iron ingot struck in at
+     * the vise mends a quarter of it. Skipped without Iron's Arms.
+     */
+    @GameTest(template = "empty")
+    public static void viseMendsAWornGunWithItsBarrelMetal(GameTestHelper helper) {
+        if (!ModList.get().isLoaded("irons_artifice")) {
+            helper.succeed();
+            return;
+        }
+        ServerPlayer smith = FakePlayerFactory.getMinecraft(helper.getLevel());
+        ItemStack musket = new ItemStack(item("irons_artifice:musket"));
+        GunBuild.Piece iron = new GunBuild.Piece("tconstruct:iron", ForgeQuality.PLAIN);
+        Gunsmith.rebuild(musket, new GunBuild(iron, iron, new GunBuild.Piece("tconstruct:wood", ForgeQuality.PLAIN),
+                ForgeQuality.PLAIN, ForgeQuality.PLAIN), helper.getLevel().registryAccess());
+        if (!musket.isDamageableItem() || GunWear.misfires(smith, musket)) {
+            helper.fail("a fresh musket should wear and fire: " + musket);
+            return;
+        }
+        int shots = musket.getMaxDamage();
+        musket.setDamageValue(shots);
+        if (!GunWear.misfires(smith, musket)) {
+            helper.fail("a worn-through musket fired");
+            return;
+        }
+        BlockPos at = new BlockPos(1, 1, 1);
+        helper.setBlock(at, Vise.VISE.get());
+        ViseBlockEntity vise = (ViseBlockEntity) helper.getBlockEntity(at);
+        if (!vise.clamp(smith, musket) || vise.lay(smith, new ItemStack(Items.COPPER_INGOT))
+                || !vise.lay(smith, new ItemStack(Items.IRON_INGOT)) || !vise.strike(smith)) {
+            helper.fail("the vise did not take an iron ingot (and only iron) to mend the musket");
+            return;
+        }
+        int left = vise.clamped().getDamageValue();
+        if (left != shots - (shots + 3) / 4) {
+            helper.fail("expected wear " + (shots - (shots + 3) / 4) + " after one ingot, got " + left);
             return;
         }
         helper.succeed();
