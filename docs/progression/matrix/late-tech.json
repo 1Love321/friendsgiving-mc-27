@@ -156,6 +156,6 @@
     }
   },
   "excluded": {
-    "creatingspace": "All content cut (design call 1: Cosmonautics and CelesTech own space); the jar is to be dropped (hook 11)."
+    "creatingspace": "Dropped from the pack (hook 11, #120): design call 1 gives space to Cosmonautics and CelesTech."
   }
 }

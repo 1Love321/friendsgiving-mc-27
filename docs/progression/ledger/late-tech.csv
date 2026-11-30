@@ -21,8 +21,6 @@ celestech,celestech:*,,item,8,Engineering 55; platinum (Act 8) in the structure 
 celestech,recipe:celestech:triturador/*,Resonant pulverizer,recipe,8,Engineering 55,celestech:resonant_pulverizer,engineering,55,recipe,datapack,,"Ore and vanilla crushing removed (the one chain); kept: stellar slag, starlight crystal and presolar grain to stardust, and ilmenite and spodumene to dust until the materials family gives them a Create step."
 celestech,recipe:celestech:polvos/*,Dust smelting,recipe,-,none,,,,cut,datapack,the materials family's dust smelting,
 celestech,recipe:celestech:mesa/*,CelesTech entry recipes,recipe,8,Engineering 55; platinum,,,,gate,datapack,,"Structure assembler, structure loader, arc furnace, resonant pulverizer, rolling mill, PEM electrolyzer, implant table, tracking antenna, chip bank and neural visor each take a platinum ingot in place of one iron, steel or copper input."
-creatingspace,creatingspace:*,Creating Space (all content),item,-,none,,,,cut,datapack,"rocketnautics (crewed rockets, orbit and the Moon) and celestech (space tier)","Design call: one space spine. Its rockets are a second vehicle system beside Aeronautics, its Moon duplicates Cosmonautics', Mars and Venus have no act, spacesuits are gear, its alloys (monel, inconel, hastelloy, copronickel, reinforced copper) have no Tinkers rows. Recommend dropping the jar; until then every recipe, loot table and its Overworld nickel ore are off."
-creatingspace,loot:creatingspace:chests/*,Moon and Mars chests,loot,-,none,,,,cut,datapack,empty (unreachable),Unreachable without its rockets (recipes removed); the dimension ids are unverified (not in the content index).
 rocketnautics,rocketnautics:*,Cosmonautics,item,9,"Engineering 65; titanium (CelesTech, Act 8) and titanium alloy",create:mechanical_crafter,engineering,65,gate,datapack,,"Design call: Cosmonautics owns crewed rockets (thrusters on Aeronautics ships, the pack's one vehicle family) and the space it reaches (orbit and the Moon), Act 9."
 rocketnautics,rocketnautics:lunar_*,Lunar blocks,block,9,Found on the Moon,,construction,65,keep,none,,Moon stone set; stonecutter and Create recipes kept.
 celestech,recipe:celestech:crushing/*,Titanium and spodumene crushing,recipe,8,Create crushing wheels,create:crushing_wheel,engineering,55,recipe,datapack,,"Wave 2 (materials): Create's tier of the crush step, 1.5 dust per raw; CelesTech's pulverizer is the faster tier (2). Dust is reduced in the arc furnace."
@@ -677,37 +675,6 @@ celestech,fluid:celestech:helium,Helium,fluid,9,CelesTech machines (code),,,,hoo
 celestech,fluid:celestech:argon,Argon,fluid,8,CelesTech machines (code),,,,hook,fork,chemlib:argon,Wave 3b: merges into ChemLib's once the fork makes CelesTech's code-made gases ChemLib's and its recipes accept #c:argon (hook 6). The fluid tag already holds both.
 celestech,fluid:celestech:nitrogen,Nitrogen,fluid,8,CelesTech machines (code),,,,hook,fork,chemlib:nitrogen,Wave 3b: merges into ChemLib's once the fork makes CelesTech's code-made gases ChemLib's and its recipes accept #c:nitrogen (hook 6). The fluid tag already holds both.
 celestech,recipe:celestech:fabricador/ensamblador_estructuras,Structure assembler in the fabricator,recipe,-,none,,,,cut,datapack,recipe:celestech:mesa/ensamblador_fabricador,Wave 3: one recipe per item; the crafting-table recipe (with platinum) is the bootstrap.
-creatingspace,creatingspace:nickel_ore,Nickel Ore,item,-,none,,,,cut,datapack,oritech:nickel_ore,
-creatingspace,creatingspace:deepslate_nickel_ore,Deepslate Nickel Ore,item,-,none,,,,cut,datapack,oritech:deepslate_nickel_ore,
-creatingspace,creatingspace:nickel_ingot,Nickel Ingot,item,-,none,,,,cut,datapack,#c:ingots/nickel,
-creatingspace,creatingspace:raw_nickel,Raw Nickel,item,-,none,,,,cut,datapack,#c:raw_materials/nickel,
-creatingspace,creatingspace:cobalt_ingot,Cobalt Ingot,item,-,none,,,,cut,datapack,"#c:ingots/cobalt (Tinkers, Act 5)",
-creatingspace,creatingspace:raw_cobalt,Raw Cobalt,item,-,none,,,,cut,datapack,#c:raw_materials/cobalt,
-creatingspace,creatingspace:aluminum_ingot,Aluminum Ingot,item,-,none,,,,cut,datapack,#c:ingots/aluminum (TFMG/ChemLib),
-creatingspace,creatingspace:raw_aluminum,Raw Aluminum,item,-,none,,,,cut,datapack,#c:raw_materials/aluminum,
-creatingspace,creatingspace:basic_spacesuit_helmet,Basic Spacesuit Helmet,item,-,none,,,,cut,datapack,celestech:implante_sellado_hermetico_1 (vacuum) and Tinkers armor,
-creatingspace,creatingspace:advanced_spacesuit_helmet,Advanced Spacesuit Helmet,item,-,none,,,,cut,datapack,celestech:implante_sellado_hermetico_1 (vacuum) and Tinkers armor,
-creatingspace,creatingspace:copper_oxygen_backtank,Copper Oxygen Backtank,item,-,none,,,,cut,datapack,celestech:implante_pulmones_1,
-creatingspace,creatingspace:netherite_oxygen_backtank,Netherite Oxygen Backtank,item,-,none,,,,cut,datapack,celestech:implante_pulmones_1,
-creatingspace,creatingspace:rocket_engine,Rocket Engine,item,-,none,,,,cut,datapack,rocketnautics:rocket_thruster,
-creatingspace,creatingspace:small_rocket_engine,Small Rocket Engine,item,-,none,,,,cut,datapack,rocketnautics:rocket_thruster,
-creatingspace,creatingspace:big_rocket_engine,Big Rocket Engine,item,-,none,,,,cut,datapack,rocketnautics:booster_thruster,
-creatingspace,creatingspace:rocket_controls,Rocket Controls,item,-,none,,,,cut,datapack,aeronautics ship controls,
-creatingspace,creatingspace:oxygen_sealer,Oxygen Sealer,item,-,none,,,,cut,datapack,Exile Core room scanner (sealed rooms),
-creatingspace,creatingspace:room_pressuriser,Room Pressuriser,item,-,none,,,,cut,datapack,Exile Core room scanner (sealed rooms),
-creatingspace,creatingspace:air_liquefier,Air Liquefier,item,-,none,,,,cut,datapack,celestech:cryogenizer,
-creatingspace,creatingspace:mechanical_electrolyzer,Mechanical Electrolyzer,item,-,none,,,,cut,datapack,celestech:pem_electrolyzer,
-creatingspace,creatingspace:space_food,Space Food,item,-,none,,,,cut,datapack,the food family's Act 9 rations,
-creatingspace,dimension:creatingspace:moon,Creating Space Moon,dimension,-,none,,,,cut,datapack,dimension:rocketnautics moon and orbit,Unreachable without its rockets (recipes removed); the dimension ids are unverified (not in the content index).
-creatingspace,dimension:creatingspace:mars,Mars,dimension,-,none,,,,cut,datapack,dimension:rocketnautics moon and orbit,Unreachable without its rockets (recipes removed); the dimension ids are unverified (not in the content index).
-creatingspace,dimension:creatingspace:venus,Venus,dimension,-,none,,,,cut,datapack,dimension:rocketnautics moon and orbit,Unreachable without its rockets (recipes removed); the dimension ids are unverified (not in the content index).
-creatingspace,dimension:creatingspace:earth_orbit,Orbits (space biome),dimension,-,none,,,,cut,datapack,dimension:rocketnautics moon and orbit,Unreachable without its rockets (recipes removed); the dimension ids are unverified (not in the content index).
-creatingspace,structure:creatingspace:moon/abandoned_outpost,Abandoned outpost,structure,-,none,,,,cut,datapack,Act 9 Moon structures from world generation (request),Unreachable without its rockets (recipes removed); the dimension ids are unverified (not in the content index).
-creatingspace,structure:creatingspace:moon/crashed_rocket,Crashed rocket,structure,-,none,,,,cut,datapack,Act 9 Moon structures from world generation (request),Unreachable without its rockets (recipes removed); the dimension ids are unverified (not in the content index).
-creatingspace,structure:creatingspace:moon/crashed_ship,Crashed ship,structure,-,none,,,,cut,datapack,Act 9 Moon structures from world generation (request),Unreachable without its rockets (recipes removed); the dimension ids are unverified (not in the content index).
-creatingspace,structure:creatingspace:mars/underground_outpost_1,Underground Mars outpost,structure,-,none,,,,cut,datapack,Act 9 Moon structures from world generation (request),Unreachable without its rockets (recipes removed); the dimension ids are unverified (not in the content index).
-creatingspace,mob:creatingspace:rocket_contraption,Rocket contraption,mob,-,none,,,,cut,datapack,rocketnautics thrusters on Aeronautics ships,Unreachable without its rockets (recipes removed); the dimension ids are unverified (not in the content index).
-creatingspace,mechanic:creatingspace:oxygen_rooms,Oxygen rooms,mechanic,-,none,,,,cut,datapack,"Exile Core room scanner, CelesTech hermetic seal",Unreachable without its rockets (recipes removed); the dimension ids are unverified (not in the content index).
 rocketnautics,rocketnautics:jetpack,Cosmonautics Jetpack,item,-,none,,,,cut,datapack,Exile Tinkers wings (flight); create_jetpack is the vehicles family's,Gear rule.
 rocketnautics,rocketnautics:copper_leg_thrusters,Copper Leg Thrusters,item,-,none,,,,cut,datapack,Exile Tinkers wings,Gear rule.
 rocketnautics,rocketnautics:copper_anchor_boots,Copper Anchor Boots,item,9,Engineering 65,,,,hook,fork,"a Tinkers boots modifier (magnetic anchor), gear family",Keeps you on a ship in zero g: stays until the modifier exists (rule 9).

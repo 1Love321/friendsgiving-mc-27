@@ -66,7 +66,7 @@ hash = "4b0e2eb9318e39a40a011adb1c033c394d49a607624eab1d266d3175f800cb80"
 
 [[files]]
 file = "config/almostunified/unification/materials.json"
-hash = "ce84413ceb7535ed407210e180f18a62d89029f5c70b4ec578e64f51e33db79d"
+hash = "ec3f9a12dffcaac59d04366e1bd9517b90ca85198605b5577e87b82e17804e49"
 
 [[files]]
 file = "config/amcdelight.json"
@@ -86,7 +86,7 @@ hash = "081ada514e7b0be55acd800244360b23757ebc2222e2467a39ac4e0ab78c2edd"
 
 [[files]]
 file = "config/ars_nouveau-common.toml"
-hash = "45881919f4bb91de76931d1fbfe5c861c583a8e37ed828527f3a389817306386"
+hash = "9ef625fe8947bc27321363a158eb4b244b9ad17bcd8a809648400fc38544f8d3"
 
 [[files]]
 file = "config/ars_nouveau-server.toml"
@@ -1082,11 +1082,6 @@ metafile = true
 [[files]]
 file = "mods/createschematicchecker.pw.toml"
 hash = "39bb4c3af41437a6b7b0bff9bd91117d4e95881312aaac108cd282c117288597"
-metafile = true
-
-[[files]]
-file = "mods/creating-space.pw.toml"
-hash = "b7014aba5bdcac0f1dac35ea9962d959995a162f89213c1dbffc5214d24eac42"
 metafile = true
 
 [[files]]

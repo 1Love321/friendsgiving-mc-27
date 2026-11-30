@@ -14,7 +14,6 @@ def load(name):
 
 ORI = load("oritech-neoforge-1.21.1-1.2.14.json")
 CEL = load("celestech-0.1.10-alpha-1.21.1-neoforge.json")
-CS = load("creatingspace-1.21.1-1.7.23.json")
 COS = load("cosmonautics-26.08.307.json")
 
 written = {"recipe_off": 0, "recipe_rewrite": 0, "loot": 0, "worldgen": 0}
@@ -768,54 +767,10 @@ row(C, "recipe:celestech:fabricador/ensamblador_estructuras", "-", "none", "cut"
 row(C, "recipe:celestech:mesa/*", 8, "Engineering 55; platinum", "gate", "CelesTech entry recipes", "recipe", mechanism="datapack",
     notes="Structure assembler, structure loader, arc furnace, resonant pulverizer, rolling mill, PEM electrolyzer, implant table, tracking antenna, chip bank and neural visor each take a platinum ingot in place of one iron, steel or copper input.")
 
-# =====================================================================================================================
-# CREATING SPACE (cut: one space spine is Cosmonautics + CelesTech)
-# =====================================================================================================================
-S = "creatingspace"
-sids = sorted(set(CS["items"]) | set(CS["blocks"]))
-row(S, "creatingspace:*", "-", "none", "cut", "Creating Space (all content)", "item", mechanism="datapack",
-    replaced_by="rocketnautics (crewed rockets, orbit and the Moon) and celestech (space tier)",
-    notes="Design call: one space spine. Its rockets are a second vehicle system beside Aeronautics, its Moon duplicates Cosmonautics', Mars and Venus have no act, spacesuits are gear, its alloys (monel, inconel, hastelloy, copronickel, reinforced copper) have no Tinkers rows. Recommend dropping the jar; until then every recipe, loot table and its Overworld nickel ore are off.")
-SPEC = {
-    "creatingspace:nickel_ore": "oritech:nickel_ore", "creatingspace:deepslate_nickel_ore": "oritech:deepslate_nickel_ore",
-    "creatingspace:nickel_ingot": "#c:ingots/nickel", "creatingspace:raw_nickel": "#c:raw_materials/nickel",
-    "creatingspace:cobalt_ingot": "#c:ingots/cobalt (Tinkers, Act 5)", "creatingspace:raw_cobalt": "#c:raw_materials/cobalt",
-    "creatingspace:aluminum_ingot": "#c:ingots/aluminum (TFMG/ChemLib)", "creatingspace:raw_aluminum": "#c:raw_materials/aluminum",
-    "creatingspace:basic_spacesuit_helmet": "celestech:implante_sellado_hermetico_1 (vacuum) and Tinkers armor",
-    "creatingspace:advanced_spacesuit_helmet": "celestech:implante_sellado_hermetico_1 (vacuum) and Tinkers armor",
-    "creatingspace:copper_oxygen_backtank": "celestech:implante_pulmones_1", "creatingspace:netherite_oxygen_backtank": "celestech:implante_pulmones_1",
-    "creatingspace:rocket_engine": "rocketnautics:rocket_thruster", "creatingspace:small_rocket_engine": "rocketnautics:rocket_thruster",
-    "creatingspace:big_rocket_engine": "rocketnautics:booster_thruster", "creatingspace:rocket_controls": "aeronautics ship controls",
-    "creatingspace:oxygen_sealer": "Exile Core room scanner (sealed rooms)", "creatingspace:room_pressuriser": "Exile Core room scanner (sealed rooms)",
-    "creatingspace:air_liquefier": "celestech:cryogenizer", "creatingspace:mechanical_electrolyzer": "celestech:pem_electrolyzer",
-    "creatingspace:space_food": "the food family's Act 9 rations",
-}
-for i, rb in SPEC.items():
-    row(S, i, "-", "none", "cut", name_of(CS, i), "item", mechanism="datapack", replaced_by=rb)
-for it, nm, kind in [("dimension:creatingspace:moon", "Creating Space Moon", "dimension"), ("dimension:creatingspace:mars", "Mars", "dimension"),
-                     ("dimension:creatingspace:venus", "Venus", "dimension"), ("dimension:creatingspace:earth_orbit", "Orbits (space biome)", "dimension"),
-                     ("structure:creatingspace:moon/abandoned_outpost", "Abandoned outpost", "structure"),
-                     ("structure:creatingspace:moon/crashed_rocket", "Crashed rocket", "structure"),
-                     ("structure:creatingspace:moon/crashed_ship", "Crashed ship", "structure"),
-                     ("structure:creatingspace:mars/underground_outpost_1", "Underground Mars outpost", "structure"),
-                     ("loot:creatingspace:chests/*", "Moon and Mars chests", "loot"),
-                     ("mob:creatingspace:rocket_contraption", "Rocket contraption", "mob"),
-                     ("mechanic:creatingspace:oxygen_rooms", "Oxygen rooms", "mechanic")]:
-    row(S, it, "-", "none", "cut", nm, kind, mechanism="datapack",
-        replaced_by={"dimension": "dimension:rocketnautics moon and orbit", "structure": "Act 9 Moon structures from world generation (request)",
-                     "loot": "empty (unreachable)", "mob": "rocketnautics thrusters on Aeronautics ships", "mechanic": "Exile Core room scanner, CelesTech hermetic seal"}[kind],
-        notes="Unreachable without its rockets (recipes removed); the dimension ids are unverified (not in the content index).")
-for k in sorted(CS["recipes"]):
-    off(k)
-for k in sorted(CS["loot_tables"]):
-    if "/chests/" in k or k.split(":", 1)[1].startswith("chests/"):
-        wjson(f"creatingspace/loot_table/{k.split(':', 1)[1]}.json", {"type": "minecraft:chest", "pools": []})
-        written["loot"] += 1
+# Creating Space left the pack (#120, late-tech hook 11): design call 1 gives space to Cosmonautics and CelesTech.
 # CelesTech's pentlandite shares a biome modifier with spodumene (menas_tier1), so its placement is emptied instead:
 # a placed feature with count 0 (pointed at a vanilla feature so the data pack checker resolves it).
 wjson("celestech/worldgen/placed_feature/mena_pentlandita.json", {"feature": "minecraft:ore_iron", "placement": [{"type": "minecraft:count", "count": 0}]})
-written["worldgen"] += 1
-wjson("creatingspace/neoforge/biome_modifier/add_nickel_overworld_ore.json", {"type": "neoforge:none"})
 written["worldgen"] += 1
 
 # =====================================================================================================================

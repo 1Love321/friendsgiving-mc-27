@@ -137,7 +137,8 @@ CelesTech). Cosmonautics: jetpack and leg thrusters (wings).
     What: Cosmonautics' Moon has no ores, structures or loot; add the Act 9 space metals, Moon pieces of the
     second-wave hangars, and the space music disc as loot. Why: Act 9 needs a reason to land. Where: rocketnautics
     dimension data. Done when the Moon has Act 9 ores and a structure with loot.
-11. **Drop Creating Space from packwiz** (roster).
+11. **Drop Creating Space from packwiz** (roster). Done (#120): the jar, its data-pack overrides, its rule file and its
+    ledger rows are gone.
     What: remove the jar. Why: the data cut leaves it inert. Where: `pack/mods/`. Done when the jar is gone and the
     ledger's creatingspace rows are dropped.
 12. **Oritech cables take any FE** (Oritech fork; create-power's request).
