@@ -1,0 +1,4 @@
+{
+  "_note": "Other mods' blocks that keep their state on the item (#207; rule: Ian, 29 Nov 2026). Add a type here only after checking its save keys: list every key that holds contents that spill on breaking under spilled, so nothing dupes. The audit of the candidates (Storage Drawers, AE2, Create, Tinkers, Iron's Spells, Apotheosis, Sophisticated Backpacks) is tracked in #207.",
+  "types": {}
+}
