@@ -35658,6 +35658,50 @@
       "required": false
     },
     {
+      "id": "mobs_of_mythology:automaton_spawn_egg",
+      "required": false
+    },
+    {
+      "id": "mobs_of_mythology:basilisk_spawn_egg",
+      "required": false
+    },
+    {
+      "id": "mobs_of_mythology:chupacabra_spawn_egg",
+      "required": false
+    },
+    {
+      "id": "mobs_of_mythology:drake_spawn_egg",
+      "required": false
+    },
+    {
+      "id": "mobs_of_mythology:kobold_spawn_egg",
+      "required": false
+    },
+    {
+      "id": "mobs_of_mythology:kobold_spear",
+      "required": false
+    },
+    {
+      "id": "mobs_of_mythology:kobold_warrior_spawn_egg",
+      "required": false
+    },
+    {
+      "id": "mobs_of_mythology:mythical_guide_book",
+      "required": false
+    },
+    {
+      "id": "mobs_of_mythology:pegasus_spawn_egg",
+      "required": false
+    },
+    {
+      "id": "mobs_of_mythology:sporeling_spawn_egg",
+      "required": false
+    },
+    {
+      "id": "mobs_of_mythology:wendigo_spawn_egg",
+      "required": false
+    },
+    {
       "id": "modonomicon:leaflet",
       "required": false
     },

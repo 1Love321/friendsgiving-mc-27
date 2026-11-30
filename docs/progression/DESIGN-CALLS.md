@@ -887,3 +887,20 @@ rows in `ledger/food.csv`, removals in the hand rule file `exile_core/exile/reci
    brewing.
 6. **Ectoplasmic melon fields** (its one structure) keep the mod's placement until the rings place it; checked with the
    other in-game checks (boot test deferred to #632).
+
+## fauna: Mobs of Mythology (#604)
+
+Wired through `tools/progression/generators/fauna/fauna_wave3.py` on 2026-11-29 (wire-in pass; boot check deferred to
+#632). Defaults applied in the fauna ledger and data pack.
+
+1. **Acts by danger and place.** Sporeling 0 (swamp, harmless), Chupacabra and Kobold 1, Kobold Warrior and Pegasus 2,
+   Drake, Basilisk and Automaton 3. None is a boss: they are ordinary monsters of their act, so the bosses family is
+   unchanged. Option: make the Automaton the guardian mini-boss of its ruin if a play-test finds it too easy.
+2. **One bronze.** Its shapeless four-copper-four-iron bronze ingot is cut (rules 1 and 7). Its ingot and block stay as
+   `#c:` bronze, which Almost Unified folds into the pack's bronze. Automatons, rare in mountain ruins, drop 3-5 ingots:
+   a finite Act 3 find, not a second alloy route.
+3. **Gear and coins.** The Kobold Spear is cut (rule 6; Tinkers spears). Kobold Warriors' emeralds become copper coins
+   (rule 8). The mythical guide book is hidden (rule 4), and so is the unfinished Wendigo's spawn egg.
+4. **Mounts stay.** The Pegasus can be ridden and the Drake and Basilisk can be tamed, as shipped. Check the Pegasus's
+   flight against the travel acts (Aeronautics and the Gale Orrery's wings) in the boot after the wave (#632).
+

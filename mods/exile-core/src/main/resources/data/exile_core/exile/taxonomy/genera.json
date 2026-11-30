@@ -395,6 +395,12 @@
     "Artiodactyla",
     "Bovidae"
   ],
+  "Caprisuga": [
+    "Animalia",
+    "Mammalia",
+    "Carnivora",
+    "Canidae"
+  ],
   "Capsicum": [
     "Plantae",
     "Magnoliopsida",
@@ -1810,6 +1816,12 @@
     "Mammalia",
     "Diprotodontia",
     "Petauridae"
+  ],
+  "Petrophthalmus": [
+    "Animalia",
+    "Draconia",
+    "Draconiformes",
+    "Basiliscidae"
   ],
   "Phagovacuus": [
     "Vacua",
