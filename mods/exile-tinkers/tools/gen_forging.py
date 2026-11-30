@@ -181,6 +181,9 @@ def textures() -> None:
     from PIL import Image  # placeholder art until #144's own textures
 
     def make(name: str, base: tuple, edge: tuple) -> None:
+        out = ASSETS / "textures" / "block" / f"{name}.png"
+        if out.exists():  # drawn art (f490c11d) is owned by hand; only fill a gap
+            return
         img = Image.new("RGBA", (16, 16), base)
         for i in range(16):
             for j in (0, 15):
@@ -188,7 +191,6 @@ def textures() -> None:
                 img.putpixel((j, i), edge)
         for i in range(2, 14, 3):
             img.putpixel((i, 7), edge)
-        out = ASSETS / "textures" / "block" / f"{name}.png"
         out.parent.mkdir(parents=True, exist_ok=True)
         img.save(out)
 
