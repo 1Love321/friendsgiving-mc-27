@@ -101,6 +101,8 @@ Combat classes and 30 skills (2026-11-29, docs, 86886a79): [combat-classes.md](d
 
 Inspiration waves waiting on Ian: #274, #451, #473, the Acts 5-10 plot, mechanics, kits and story #533 ([plot](docs/inspiration/2026-11-29-acts-5-onward.md), [mechanics](docs/inspiration/2026-11-29-acts-5-onward-mechanics.md), [kits](docs/inspiration/2026-11-29-acts-5-9-in-full.md), held to the design rules; [story](docs/inspiration/2026-11-29-story-acts-0-10.md)), the Abiotic Factor notes ([docs/inspiration/](docs/inspiration/)). Compatibility matrix: 125 mods, `check_matrix.py` clean. Memory budget #443; energy wires #406; Oritech fork #8; Leads #259, #260, #470; Living world #153.
 
+Recipe removals are Exile Core recipe rules ([docs/recipe-rules.md](docs/recipe-rules.md), 2026-11-29, chosen over CraftTweaker): about 11,500 `neoforge:false` files in `exile-progression` are now 125 rule files (merge `91dd6464`, `1c176911`). Rules need Exile Core on the server, so `pack/tools/boot-test.sh` now boots our built jars; the boot check is #632. Open: [#607](https://github.com/cybersicilian/friendsgiving-mc-27/issues/607) (cut items by output).
+
 ## Triage
 
 - Agents: [#586](https://github.com/cybersicilian/friendsgiving-mc-27/issues/586) small (dev client): in-game look at the aesthetic pass's ~140 redrawn textures; boot test deferred to #632, so do it in that boot; done when every box on the issue is ticked or split off.
