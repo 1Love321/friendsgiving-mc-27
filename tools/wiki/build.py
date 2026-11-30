@@ -560,7 +560,8 @@ def read_portraits() -> int:
 def look_sprite(rid: str):
     """wiki.json -> looks: how a code-drawn entity appears in game, for entities with no model or portrait.
     {"like": "blaze"} draws a vanilla mob's model (its own texture, or "texture"); {"item": id} an item's sprite;
-    {"texture": key} one texture as a flat icon; {"face": key} the face of a player-style skin."""
+    {"texture": key} one texture as a flat icon; {"face": key} the face of a player-style skin; {"entity": key} an
+    entity texture as the mob pages draw one. {"as": id} (another page's sprite) is applied after every page has one."""
     lk = CONF.get("looks", {}).get(rid)
     if not lk:
         return None
@@ -572,6 +573,8 @@ def look_sprite(rid: str):
         return {"i": lk["texture"]} if lk["texture"] in W.tex else None
     if lk.get("face"):
         return {"f": lk["face"]} if lk["face"] in W.tex else None
+    if lk.get("entity"):
+        return {"e": lk["entity"]} if lk["entity"] in W.tex else None
     return None
 
 
@@ -1698,7 +1701,10 @@ def read_ledger():
             LEDGER_CHANGES[mod].append(r)
             continue
         used += 1
-        if pre == "mob" and "*" not in iid:
+        if pre == "biome" and "*" not in iid:  # a biome (or biome modifier) row is about the place: its biome page
+            p = W.item_page(iid[6:], "biome")
+            p["k"] = "biome"
+        elif pre == "mob" and "*" not in iid:
             p = W.item_page(iid[4:], "boss" if kind in ("boss", "miniboss") else "mob")
             if kind in ("boss", "miniboss") and p["k"] == "mob":
                 p["k"] = "boss"
@@ -2346,6 +2352,11 @@ def finalize(doc: Doc, vanilla_ok: bool):
                 p["art"] = {"src": p["id"], "cap": a.get("caption", "")}
         if p.get("a") is None and p.get("m") in CONF.get("default_act", {}) and p["k"] not in ("skill", "perk", "feat", "background", "mod"):
             p["a"] = CONF["default_act"][p["m"]]
+    for p in W.pages.values():  # looks {"as": id}: drawn like another page, now that every page has its sprite
+        lk = CONF.get("looks", {}).get(full(p["id"])) if p.get("id") else None
+        if lk and lk.get("as") and not p.get("s"):
+            other = W.pages.get(W.by_id.get(full(lk["as"])) or full(lk["as"]))
+            p["s"] = other.get("s") if other else None
     # Categories.
     for p in W.pages.values():
         p["cat"].add(TYPE_LABEL.get(p["k"], pretty(p["k"])))
@@ -2361,7 +2372,7 @@ def finalize(doc: Doc, vanilla_ok: bool):
             p["cat"].add("In the progression ledger")
         if p.get("cut"):
             p["cat"].add("Cut from the pack")
-        if p.get("id") and not p.get("s"):
+        if p.get("id") and not p.get("s") and full(p["id"]) not in CONF.get("iconless", {}):
             p["cat"].add("Pages without a sprite")
         if p.get("placeholder"):
             p["cat"].add("Placeholder art")
