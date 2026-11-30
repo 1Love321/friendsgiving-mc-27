@@ -43298,6 +43298,10 @@
       "required": false
     },
     {
+      "id": "undergarden:cloggrum_bucket",
+      "required": false
+    },
+    {
       "id": "undergarden:cloggrum_chestplate",
       "required": false
     },
@@ -43431,6 +43435,10 @@
     },
     {
       "id": "undergarden:gwibling_spawn_egg",
+      "required": false
+    },
+    {
+      "id": "undergarden:infuser",
       "required": false
     },
     {

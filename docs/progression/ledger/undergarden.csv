@@ -11,7 +11,6 @@ undergarden,undergarden:*dreadrock*,Dreadrock palette,block,4,dreadrock spires; 
 undergarden,undergarden:*_ore,Undergarden ores,block,4,mined in the Undergarden,,mining,28,keep,none,,"Undergarden-only, so exile-ores stays the one Overworld ore table; coal, iron and gold ores drop vanilla's"
 undergarden,undergarden:*diamond_ore,Undergarden diamond ores,block,4,not generated: diamond is an Act 6 material,,,,worldgen,datapack,,placed_feature undergarden:diamond_ore places none
 undergarden,undergarden:forgotten_block,Block of Forgotten Metal,block,5,nine forgotten ingots,,,,keep,none,,storage
-undergarden,undergarden:infuser,Infuser,block,4,"dreadrock, rogdorium and a utheric cluster",,,,keep,none,,"purifies utheric clusters to utherium and infuses gronglets; Undergarden-only, not a second purifier (the Harmonizer is Act 2's)"
 undergarden,undergarden:undergarden_portal,Undergarden Portal,block,4,made by the Catalyst,,,,hide,datapack,,technical block
 undergarden,undergarden:carved_gloomgourd,Carved Gloomgourd,block,4,carve a gloomgourd,,,,keep,none,,"on a body of blocks it builds a Minion, a turret ally"
 undergarden,undergarden:ancient_chestplate,Ancient Chestplate,item,-,removed: all gear is Tinkers,,,,cut,datapack,Tinkers + Apotheosis (gear family),"recipe off, out of every loot table"
@@ -90,10 +89,12 @@ undergarden,undergarden:raw_froststeel,Raw Froststeel,item,4,froststeel ore in s
 undergarden,undergarden:froststeel_ingot,Froststeel Ingot,item,4,smelt raw froststeel,,,,keep,none,,Exile Tinkers material candidate: Chill (#616)
 undergarden,undergarden:froststeel_nugget,Froststeel Nugget,item,4,froststeel,,,,keep,none,,
 undergarden,undergarden:utheric_shard,Utheric Shard,item,4,utherium ore; utheric growths,,,,keep,none,,nine make a cluster
-undergarden,undergarden:utheric_cluster,Utheric Cluster,item,4,nine utheric shards,,,,keep,none,,the infuser purifies it to utherium
-undergarden,undergarden:utherium_crystal,Utherium Crystal,item,4,a utheric cluster purified in the infuser (rogdorium fuel),,,,keep,none,,Exile Tinkers material candidate: Rotbane (#616)
-undergarden,undergarden:regalium_crystal,Regalium Crystal,item,4,regalium ore,,,,keep,none,,trim material and a block; check the Stoneborn's trades in play (#617)
-undergarden,undergarden:rogdorium,Rogdorium,item,4,rogdorium ore in dreadrock,,,,keep,none,,"the infuser's fuel, Denizen totems and gronglet infusing"
+undergarden,undergarden:utheric_cluster,Utheric Cluster,item,4,nine utheric shards,,,,keep,none,,purified to utherium in a mana pool over a rogdorium block
+undergarden,undergarden:utherium_crystal,Utherium Crystal,item,4,a utheric cluster in a mana pool over a rogdorium block (Act 3 pool),,,,keep,none,,Exile Tinkers material candidate: Rotbane (#616); a utherium block is the corrupting catalyst
+undergarden,undergarden:regalium_crystal,Regalium Crystal,item,4,regalium ore,,,,keep,none,,"role: the Stoneborn's barter crystal (they buy and sell for it, in code); trades to coins in #617"
+undergarden,undergarden:rogdorium,Rogdorium,item,4,rogdorium ore in dreadrock,,,,keep,none,,role: the purifying catalyst (a rogdorium block under a mana pool); Denizen totems
+undergarden,undergarden:rogdorium_block,Block of Rogdorium,block,4,nine rogdorium,,,,keep,none,,the purifying catalyst under a mana pool (was the infuser's fuel)
+undergarden,undergarden:utherium_block,Block of Utherium,block,4,nine utherium crystals,,,,keep,none,,the corrupting catalyst under a mana pool (was the infuser's utherium slot)
 undergarden,undergarden:rogdorium_nugget,Rogdorium Nugget,item,4,rogdorium,,,,keep,none,,
 undergarden,undergarden:forgotten_nugget,Forgotten Nugget,item,5,the Forgotten and the Forgotten Guardian,,,,keep,none,,nine make a forgotten ingot
 undergarden,undergarden:forgotten_ingot,Forgotten Ingot,item,5,the Forgotten Guardian; nine forgotten nuggets,,,,keep,none,,the Undergarden's core: Exile Tinkers material candidate (#616); the Crumbling Catalyst
@@ -112,13 +113,14 @@ undergarden,undergarden:mogmoss,Mogmoss,item,4,Mogs,,,,keep,none,,rugs
 undergarden,undergarden:blue_mogmoss,Blue Mogmoss,item,4,Smog Mogs,,,,keep,none,,rugs
 undergarden,undergarden:gwibling_bucket,Bucket of Gwibling,item,4,a Gwibling in a bucket,,,,keep,none,,jar and aquarium critter
 undergarden,undergarden:virulent_mix_bucket,Virulent Mix Bucket,item,4,virulent mix pools,,,,keep,none,,the infected-depths fluid; Virulence
-undergarden,undergarden:cloggrum_bucket,Cloggrum Bucket,item,4,cloggrum,,,,keep,none,,carries virulent mix; check whether a vanilla bucket can (merge then)
 undergarden,undergarden:denizen_mask,Mysterious Mask,item,4,Denizen camps,,,,keep,none,,"a head-slot cosmetic, no armour: decor 1, a trophy"
 undergarden,undergarden:music_disc_gloomper_anthem,Music Disc,item,4,Gloompers; depleted mines,,,,keep,none,,
 undergarden,undergarden:music_disc_gloomper_secret,Music Disc,item,4,depleted mines,,,,keep,none,,
 undergarden,undergarden:music_disc_limax_maximus,Music Disc,item,4,depleted mines,,,,keep,none,,
 undergarden,undergarden:music_disc_mammoth,Music Disc,item,4,Denizen camps,,,,keep,none,,
 undergarden,undergarden:music_disc_relict,Music Disc,item,5,the catacombs; the Forgotten Guardian,,,,keep,none,,
+undergarden,undergarden:infuser,Infuser,block,-,"removed: its four recipes are mana infusions now, over a rogdorium block (purifying) or a utherium block (corrupting)",,,,cut,datapack,"botania:mana_pool (mechanic:mana_pool_infusion, the one single-item infuser)",recipe off
+undergarden,undergarden:cloggrum_bucket,Cloggrum Bucket,item,-,"removed: a second bucket system (water, lava, milk, mobs); virulent mix has its own bucket item",,,,cut,datapack,minecraft:bucket (the one bucket),recipe off
 undergarden,undergarden:roasted_underbeans,Roasted Underbeans,item,4,Undergarden plants and game,,,,keep,none,,food row
 undergarden,undergarden:blisterberry,Blisterberry,item,4,Undergarden plants and game,,,,keep,none,,food row
 undergarden,undergarden:rotten_blisterberry,Rotten Blisterberry,item,4,Undergarden plants and game,,,,keep,none,,food row
@@ -169,6 +171,8 @@ undergarden,structure:undergarden:forgotten_vestige,Forgotten Vestige,structure,
 undergarden,structure:undergarden:denizen_camp,Denizen Camp,structure,4,"the Undergarden: a deepslate-brick portal lit with the Catalyst (steel, Act 4)",,,,loot,datapack,,
 undergarden,structure:undergarden:depleted_mine,Depleted Mine,structure,4,"the Undergarden: a deepslate-brick portal lit with the Catalyst (steel, Act 4)",,,,loot,datapack,,
 undergarden,mechanic:undergarden:portal_frame,The Undergarden portal frame,mechanic,4,"deepslate or depthrock masonry (undergarden:portal_frame_blocks, replaced)",,,,gate,datapack,,stone bricks no longer work: the portal is built at the bottom of the deep mine
+undergarden,mechanic:undergarden:infusing,Infusing (purifying and corrupting),mechanic,4,a mana pool over a rogdorium or utherium block,,,,merge,datapack,botania:mana_pool,"the infuser's four recipes, as botania:mana_infusion with a catalyst"
+undergarden,mechanic:undergarden:held_gear_drops,Forgotten and Denizen equipment drops,mechanic,-,Forgotten spawn in ancient armour with cloggrum and forgotten weapons; Denizens carry spears,,,,cut,datapack,Exile Frontier CutDrops (#exile_frontier:cut_from_drops/undergarden),their vanilla wooden tools are the gear family's
 undergarden,mechanic:undergarden:utheric_infection,Utheric infection,mechanic,4,utheric growths and the infected depths,,,,keep,none,,a hazard; Virulent Resistance from purified food. A pollution cousin of #321's firedamp
 undergarden,mechanic:undergarden:stoneborn_trades,Stoneborn trades,mechanic,4,Stoneborn in the forests,,,,hook,core-hook,,its wares are in code; bring them to the pack's coins and acts (#617)
 undergarden,loot:undergarden:*,Undergarden chests and drops,loot,4,"per table: Act 4, the catacombs Act 5",,,,loot,datapack,,"gear and diamonds out (act materials in their place), enchantments stripped"

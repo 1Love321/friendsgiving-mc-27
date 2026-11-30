@@ -77,6 +77,11 @@ Status key:
 | Ironwood (Twilight) | 4 | None given | gear | open (C9) |
 | Steeleaf (Twilight) | 4 | None given (Twilight's own steeleaf gives fortune and looting) | gear | C4 |
 | Chromatic compound | 4 | The step into refined radiance and shadow steel | machine | ok |
+| Froststeel (Undergarden) | 4 | Chills on hit: Chilly, a slow (its own tools' behaviour) | gear | open (#616) |
+| Utherium (Undergarden) | 4 | Bites the rot: more damage to `#undergarden:rotspawn`; its block is the corrupting catalyst under a mana pool | gear | open (#616) |
+| Rogdorium (Undergarden) | 4 | The purifying catalyst: a rogdorium block under a mana pool (it was the infuser's fuel) | magic | ok |
+| Cloggrum (Undergarden) | 4 | The way home: the Crumbling Catalyst. Otherwise Undergarden decor (bars, tiles, lanterns); not a Tinkers tier | world | ok (undergarden call 2) |
+| Regalium (Undergarden) | 4 | The Stoneborn's barter crystal | world | open (#617) |
 | Cobalt | 5 | Light, fast heads | gear | ok |
 | Manyullyn | 5 | Heavy hitters | gear | C1 |
 | Hepatizon | 5 | Defensive heads and armor | gear | C2 |
@@ -84,6 +89,7 @@ Status key:
 | Queen's slime, cinderslime | 5 | Overslime variants | gear | C3 |
 | Knightmetal (Twilight) | 5 | Extra damage to armored targets (Twilight's own behaviour; to confirm in Tinkers) | gear | ok |
 | Fiery (Twilight) | 5 | Sets its targets alight | gear | C5 |
+| Forgotten metal (Undergarden) | 5 | The Undergarden's core; a Tinkers trait that reads the bosses tag | gear | open (#616) |
 | Arsenic | 5 | Poison reagent | alchemy | ok |
 | Ignitium (bosses) | 6 | Fire | gear | C5 |
 | Diamond | 6 | Adamant's ingredient; Diamond & Factory makes it | machine | open (C9) |

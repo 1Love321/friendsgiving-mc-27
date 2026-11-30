@@ -32,7 +32,7 @@ The Forgotten Guardian is an Act 5 mini-boss beside the Overworld bosses, not a 
   (utherium against `#undergarden:rotspawn`), and one for forgotten metal (its tools check `c:bosses`).
 - **Enchantments** Longevity, Ricochet and Self Sling go with the slingshot. They are not in the enchanting tags,
   which are `replace: true` lists.
-- **Materials kept:** cloggrum (building metal only: bars, tiles, lanterns, its bucket, the Crumbling Catalyst; design
+- **Materials kept:** cloggrum (building metal only: bars, tiles, lanterns, the Crumbling Catalyst; design
   call 2), froststeel, utherium, regalium, rogdorium and forgotten metal.
 - **Ores:** they are Undergarden-only, so `exile-ores` stays the one Overworld ore table. Its coal, iron and gold ores
   drop vanilla's, which is fine at Act 4. Its **diamond ores are not generated**
@@ -47,7 +47,17 @@ The Forgotten Guardian is an Act 5 mini-boss beside the Overworld bosses, not a 
 - **Building blocks** (grongle, smogstem, wigglewood and ancient-root woods; depthrock, shiverstone, tremblecrust and
   dreadrock palettes) are decor under rule 6. Wood goes to the carpentry bench and stone to the masonry table, at
   Construction 28 (36 for ancient root).
-- **Kept as they are:** the infuser (it purifies only Undergarden things, so it isn't a second Harmonizer), utheric
+- **The infuser is cut** (rule 1: Botania's mana pool is the pack's one single-item infuser). Its four recipes are
+  `botania:mana_infusion` recipes now: utherium from a utheric cluster (3,000 mana), the rogdoric gronglet and the
+  Denizen totem stand on a **rogdorium block** (purifying), and the utheric gronglet on a **utherium block**
+  (corrupting). So rogdorium keeps a role: it is the purifying catalyst. The pool is Act 3, so nothing moves later.
+- **The cloggrum bucket is cut** for `minecraft:bucket` (rule 1, one bucket). It was a second bucket system: water,
+  lava, milk and mobs. Virulent mix has its own bucket item.
+- **Held gear:** Forgotten spawn in ancient armour with cloggrum and forgotten weapons, and Denizens carry spears.
+  Mobs drop held equipment by chance, so every cut Undergarden gear id is in `#exile_frontier:cut_from_drops/undergarden`
+  (Frontier's `CutDrops` strips it). The depths generator's `cut_from_drops` tag now includes every family's sub-tag.
+  The Denizens' wooden axes and swords are vanilla gear, the gear family's.
+- **Kept as they are:** utheric
   infection and virulent mix (hazards), Dwellers ridden with an underbean on a stick, Minions built from a carved
   gloomgourd, the Denizen mask (a head-slot cosmetic with no armour), boats and music discs.
 
@@ -57,7 +67,8 @@ The Forgotten Guardian is an Act 5 mini-boss beside the Overworld bosses, not a 
 | --- | --- | --- |
 | Weapons, tools, armour | Tinkers and Apotheosis | All Undergarden gear cut |
 | Ores | `exile-ores` (Overworld) | Undergarden ores exist only there; diamonds off |
-| Purifying | the Harmonizer (Act 2) | The infuser only purifies Undergarden materials |
+| Single-item infusing | Botania's mana pool | Infuser cut; its recipes are mana infusions over rogdorium or utherium blocks |
+| Buckets | `minecraft:bucket` | Cloggrum bucket cut |
 | Big dimensions | the Reaches | The Undergarden is a small Act 4 layer, like the Otherside at Act 6 |
 | Trading | Exile Commons coins | Stoneborn trades are in code: #617 |
 | Underground hazards | the deep mine's firedamp (#321) | Utheric infection is the layer's own hazard, kept |
@@ -67,6 +78,7 @@ The Forgotten Guardian is an Act 5 mini-boss beside the Overworld bosses, not a 
 
 - #616: Exile Tinkers materials from froststeel, utherium and forgotten metal.
 - #617: Stoneborn trades in coins and acts; regalium's job.
+- Boot test deferred to #632 (boot tests paused by Ian, 2026-11-29).
 - A full `tools/progression/regen.sh` from an installed pack. This change took only the Undergarden's outputs from an
   older index: its hidden ids were merged into the hidden tag, and its row into `coverage.md`.
 - Style pass: the Undergarden's "Catacombs" share a name with Iron's Spells' Catacombs (the Dead King). Rename one in

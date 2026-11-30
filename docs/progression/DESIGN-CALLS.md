@@ -396,3 +396,11 @@ have been loaded in a game yet.
    depthrock bricks and tiles, so the way down is built where the deep mine ends. Options: (a) as applied; (b) also
    require the frame to be below a depth line (an Exile Core hook on the Catalyst); (c) the mod's default, stone
    bricks anywhere. Recommend and applied: (a). (b) is worth doing once #321 sets the deep mine's depth line.
+4. **The infuser becomes mana infusions.** Its purifying and corrupting recipes duplicate Botania's pool, the one
+   single-item infuser. Options: (a) cut it and run its four recipes in a mana pool, with a rogdorium block (purifying)
+   or a utherium block (corrupting) as the catalyst; (b) keep it as an Undergarden-only machine with a menu. Applied:
+   (a). It is in-world, it reuses the pool, and it keeps rogdorium's job.
+5. **Regalium is the Stoneborn's currency.** They sell discs, seeds and blisterbombs for it, and buy iron, gold and
+   diamonds for it, in code. That is a second barter currency beside the coins, and its diamond trade is above Act 4.
+   Applied: kept as a `hook` row until #617 moves the trades to coins and Act 4 goods. Regalium's role is the
+   Stoneborn's barter crystal until then.

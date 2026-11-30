@@ -53,10 +53,13 @@ ITEMS = {  # id: (act, gate, change, notes)
     "froststeel_ingot": (ACT, "smelt raw froststeel", "keep", "Exile Tinkers material candidate: Chill (#616)"),
     "froststeel_nugget": (ACT, "froststeel", "keep", ""),
     "utheric_shard": (ACT, "utherium ore; utheric growths", "keep", "nine make a cluster"),
-    "utheric_cluster": (ACT, "nine utheric shards", "keep", "the infuser purifies it to utherium"),
-    "utherium_crystal": (ACT, "a utheric cluster purified in the infuser (rogdorium fuel)", "keep", "Exile Tinkers material candidate: Rotbane (#616)"),
-    "regalium_crystal": (ACT, "regalium ore", "keep", "trim material and a block; check the Stoneborn's trades in play (#617)"),
-    "rogdorium": (ACT, "rogdorium ore in dreadrock", "keep", "the infuser's fuel, Denizen totems and gronglet infusing"),
+    "utheric_cluster": (ACT, "nine utheric shards", "keep", "purified to utherium in a mana pool over a rogdorium block"),
+    "utherium_crystal": (ACT, "a utheric cluster in a mana pool over a rogdorium block (Act 3 pool)", "keep",
+                         "Exile Tinkers material candidate: Rotbane (#616); a utherium block is the corrupting catalyst"),
+    "regalium_crystal": (ACT, "regalium ore", "keep", "role: the Stoneborn's barter crystal (they buy and sell for it, in code); trades to coins in #617"),
+    "rogdorium": (ACT, "rogdorium ore in dreadrock", "keep", "role: the purifying catalyst (a rogdorium block under a mana pool); Denizen totems"),
+    "rogdorium_block": (ACT, "nine rogdorium", "keep", "the purifying catalyst under a mana pool (was the infuser's fuel)"),
+    "utherium_block": (ACT, "nine utherium crystals", "keep", "the corrupting catalyst under a mana pool (was the infuser's utherium slot)"),
     "rogdorium_nugget": (ACT, "rogdorium", "keep", ""),
     "forgotten_nugget": (DEEP, "the Forgotten and the Forgotten Guardian", "keep", "nine make a forgotten ingot"),
     "forgotten_ingot": (DEEP, "the Forgotten Guardian; nine forgotten nuggets", "keep",
@@ -75,7 +78,6 @@ ITEMS = {  # id: (act, gate, change, notes)
     "mogmoss": (ACT, "Mogs", "keep", "rugs"), "blue_mogmoss": (ACT, "Smog Mogs", "keep", "rugs"),
     "gwibling_bucket": (ACT, "a Gwibling in a bucket", "keep", "jar and aquarium critter"),
     "virulent_mix_bucket": (ACT, "virulent mix pools", "keep", "the infected-depths fluid; Virulence"),
-    "cloggrum_bucket": (ACT, "cloggrum", "keep", "carries virulent mix; check whether a vanilla bucket can (merge then)"),
     "denizen_mask": (ACT, "Denizen camps", "keep", "a head-slot cosmetic, no armour: decor 1, a trophy"),
     "music_disc_gloomper_anthem": (ACT, "Gloompers; depleted mines", "keep", ""),
     "music_disc_gloomper_secret": (ACT, "depleted mines", "keep", ""),
@@ -110,11 +112,23 @@ BLOCK_GLOBS = [  # glob, name, act, gate, station, skill, level, change, notes; 
     ("*diamond_ore", "Undergarden diamond ores", ACT, "not generated: diamond is an Act 6 material", "", "", "", "worldgen",
      "placed_feature undergarden:diamond_ore places none"),
     ("forgotten_block", "Block of Forgotten Metal", DEEP, "nine forgotten ingots", "", "", "", "keep", "storage"),
-    ("infuser", "Infuser", ACT, "dreadrock, rogdorium and a utheric cluster", "", "", "", "keep",
-     "purifies utheric clusters to utherium and infuses gronglets; Undergarden-only, not a second purifier (the Harmonizer is Act 2's)"),
     ("undergarden_portal", "Undergarden Portal", ACT, "made by the Catalyst", "", "", "", "hide", "technical block"),
     ("carved_gloomgourd", "Carved Gloomgourd", ACT, "carve a gloomgourd", "", "", "", "keep", "on a body of blocks it builds a Minion, a turret ally"),
 ]
+CUTS = {  # id: (kind, what does the job, why) -- rule 1, one mod per job
+    "infuser": ("block", "botania:mana_pool (mechanic:mana_pool_infusion, the one single-item infuser)",
+                "its four recipes are mana infusions now, over a rogdorium block (purifying) or a utherium block (corrupting)"),
+    "cloggrum_bucket": ("item", "minecraft:bucket (the one bucket)",
+                        "a second bucket system (water, lava, milk, mobs); virulent mix has its own bucket item"),
+}
+# The infuser's recipes as mana-pool infusions (Botania's format, as Ars' essences already are): id -> (input, output,
+# mana, catalyst block). Purifying recipes stand on rogdorium, corrupting ones on utherium.
+INFUSIONS = {
+    "utherium_crystal": ("undergarden:utheric_cluster", "undergarden:utherium_crystal", 3000, "undergarden:rogdorium_block"),
+    "rogdoric_gronglet": ("undergarden:gronglet", "undergarden:rogdoric_gronglet", 1000, "undergarden:rogdorium_block"),
+    "denizen_totem": ("undergarden:ancient_root", "undergarden:denizen_totem", 2000, "undergarden:rogdorium_block"),
+    "utheric_gronglet": ("undergarden:gronglet", "undergarden:utheric_gronglet", 1000, "undergarden:utherium_block"),
+}
 MOBS = {  # entity: (kind, act, band, where, note)
     "rotling": ("mob", ACT, BAND, "everywhere but the Frostfields' heart", "rotspawn"),
     "rotwalker": ("mob", ACT, BAND, "everywhere", "rotspawn"),
@@ -189,6 +203,8 @@ def ledger(d):
     for p, (act, gate, change, notes) in ITEMS.items():
         row(f"{NS}:{p}", name_of(d, p), "block" if p in blocks else "item", act, gate, change,
             mech="datapack" if change != "keep" else "none", notes=notes)
+    for p, (kind, repl, why) in CUTS.items():
+        row(f"{NS}:{p}", name_of(d, p), kind, "-", "removed: " + why, "cut", mech="datapack", repl=repl, notes="recipe off")
     for p in FOOD:
         if p not in ITEMS:
             row(f"{NS}:{p}", name_of(d, p), "item", ACT, "Undergarden plants and game", "keep", mech="none", notes="food row")
@@ -211,6 +227,11 @@ def ledger(d):
     row(f"mechanic:{NS}:portal_frame", "The Undergarden portal frame", "mechanic", ACT,
         "deepslate or depthrock masonry (undergarden:portal_frame_blocks, replaced)", "gate", mech="datapack",
         notes="stone bricks no longer work: the portal is built at the bottom of the deep mine")
+    row(f"mechanic:{NS}:infusing", "Infusing (purifying and corrupting)", "mechanic", ACT, "a mana pool over a rogdorium or utherium block",
+        "merge", mech="datapack", repl="botania:mana_pool", notes="the infuser's four recipes, as botania:mana_infusion with a catalyst")
+    row(f"mechanic:{NS}:held_gear_drops", "Forgotten and Denizen equipment drops", "mechanic", "-",
+        "Forgotten spawn in ancient armour with cloggrum and forgotten weapons; Denizens carry spears", "cut", mech="datapack",
+        repl="Exile Frontier CutDrops (#exile_frontier:cut_from_drops/undergarden)", notes="their vanilla wooden tools are the gear family's")
     row(f"mechanic:{NS}:utheric_infection", "Utheric infection", "mechanic", ACT, "utheric growths and the infected depths", "keep",
         mech="none", notes="a hazard; Virulent Resistance from purified food. A pollution cousin of #321's firedamp")
     row(f"mechanic:{NS}:stoneborn_trades", "Stoneborn trades", "mechanic", ACT, "Stoneborn in the forests", "hook",
@@ -223,8 +244,17 @@ def datapack(d):
     for rid, r in sorted(d["recipes"].items()):
         if not rid.startswith(NS + ":"): continue
         res = r.get("result"); out = res.get("id", "") if isinstance(res, dict) else ""
-        if is_gear(out):
+        if is_gear(out) or out.split(":")[-1] in CUTS or r.get("type") == "undergarden:infuser_conversion":
             W(f"{NS}/recipe/{rid.split(':')[1]}.json", OFF)
+    for name, (inp, outp, mana, cat) in INFUSIONS.items():
+        W(f"{NS}/recipe/mana_infusion/{name}.json", {
+            "type": "botania:mana_infusion", "neoforge:conditions": [{"type": "neoforge:mod_loaded", "modid": "botania"}],
+            "input": {"item": inp}, "mana": mana, "output": {"count": 1, "id": outp},
+            "catalyst": {"type": "botania:block", "block": cat}})
+    # CutDrops: the gear Forgotten and Denizens spawn holding (a sub-tag the depths generator's tag includes)
+    W("exile_frontier/tags/item/cut_from_drops/undergarden.json", {
+        "_comment": "Generated by tools/progression/generators/undergarden: cut gear Undergarden mobs spawn with",
+        "replace": False, "values": [{"id": i, "required": False} for i in sorted(x for x in d["items"] if is_gear(x))]})
     cat = dict(d["recipes"]["undergarden:catalyst"])
     cat["key"] = dict(cat["key"], C={"tag": "c:ingots/steel"})
     W(f"{NS}/recipe/catalyst.json", cat)

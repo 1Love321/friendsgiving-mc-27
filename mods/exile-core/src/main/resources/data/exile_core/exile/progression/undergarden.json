@@ -289,8 +289,8 @@
     },
     {
       "id": "undergarden:cloggrum_bucket",
-      "act": 4,
-      "change": "keep"
+      "act": -1,
+      "change": "cut"
     },
     {
       "id": "undergarden:cloggrum_chestplate",
@@ -1164,8 +1164,8 @@
     },
     {
       "id": "undergarden:infuser",
-      "act": 4,
-      "change": "keep"
+      "act": -1,
+      "change": "cut"
     },
     {
       "id": "undergarden:ink_mushroom",
