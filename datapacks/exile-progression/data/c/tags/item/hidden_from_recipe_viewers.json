@@ -31030,6 +31030,10 @@
       "required": false
     },
     {
+      "id": "neovitae:dungeon_ore",
+      "required": false
+    },
+    {
       "id": "neovitae:dungeon_seal",
       "required": false
     },
@@ -31138,6 +31142,10 @@
       "required": false
     },
     {
+      "id": "neovitae:hellforged_block",
+      "required": false
+    },
+    {
       "id": "neovitae:hellforged_dust",
       "required": false
     },
@@ -31203,6 +31211,10 @@
     },
     {
       "id": "neovitae:incense_altar",
+      "required": false
+    },
+    {
+      "id": "neovitae:ingot_hellforged",
       "required": false
     },
     {
@@ -31787,6 +31799,14 @@
     },
     {
       "id": "neovitae:raw_crystal_shard",
+      "required": false
+    },
+    {
+      "id": "neovitae:raw_demonite",
+      "required": false
+    },
+    {
+      "id": "neovitae:raw_demonite_block",
       "required": false
     },
     {

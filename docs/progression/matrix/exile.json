@@ -133,6 +133,7 @@
           "takes": [
             {"from": "exile_commons:towns", "via": "trade", "what": "what towns make and need"},
             {"from": "exile_frontier:bosses", "via": "drop", "what": "coins from bosses"},
+            {"from": "neovitae:demon_realm", "via": "drop", "what": "gold coins and diamond chips from the Demon Realm's chests"},
             {"from": "mowziesmobs:bosses", "via": "drop", "what": "coins in boss loot"},
             {"from": "twilightforest:bosses", "via": "drop", "what": "coins in boss loot"},
             {"from": "incendium:nether", "via": "drop", "what": "coins in Incendium chests"},
