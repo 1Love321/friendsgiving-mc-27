@@ -377,14 +377,18 @@ source at server start (`world/rings/`), and the layout is data: `data/exile_wil
   it fits. A biome no cell of its ring suits is forced onto the nearest miss and logged, and even then never brings
   snow to rain. Every other biome appears where the climate map
   puts it, and may not appear inside the border at all. The lists came from the progression ledger's gate column:
-  flower and birch forest (bees, birch); dark forest, swamp, taiga and savanna (Lantern, Hedge House, Observatory,
+  birch forest and Hazel Coppice (birch, withies); dark forest, swamp, taiga and savanna (Lantern, Hedge House, Observatory,
   woods); jungle, mangrove swamp, desert, badlands, cherry grove, jagged peaks, Verdigris Wilds and redwood grove
   (cocoa, Foliaath, mud, Reliquary, red sand, goats, woods); snowy plains and taiga, ice spikes, windswept savanna,
   frozen peaks and snowy slopes (Frostmaw, Umvuthi, the Monastery, Trapper's Lodge); mushroom fields and amethyst
-  canyon (mycelium, mooshrooms, amethyst trees).
+  canyon (mycelium, mooshrooms, amethyst trees). Sedgemere, Chalk Downs and flower forest left the Wake's list (#638):
+  nothing they hold is found only there.
 - **World border.** On a world whose border is still vanilla's, Exile Wilderness sets a square border of
   `world_border` blocks (10,000) round the Foundry once the server has started. A border set with `/worldborder` is
-  left alone. Check on the first boot what the Nether's and the End's borders come out as.
+  left alone. The Nether and the End get the same size and centre (vanilla's `DelegateBorderChangeListener` copies
+  the overworld's border to every other dimension, unscaled), so the Nether's border sits 10,000 Nether blocks out,
+  which is 80,000 overworld blocks; a portal's exit is clamped inside the target dimension's border, so no portal
+  opens onto the overworld's void. Confirm with `/worldborder get` in each dimension in the post-wave boot (#632).
 - **Void beyond the border.** With `void_beyond_border` (on; Ian, 2026-11-29: "it should just be void beyond that
   radius"), every overworld chunk wholly outside the border generates empty: no terrain, water, surface, caves,
   structures, features or first mobs, so the world ends in open sky. Two mixins in Exile Wilderness
@@ -399,6 +403,9 @@ source at server start (`world/rings/`), and the layout is data: `data/exile_wil
   turns volcanic as you go out. **Redwood groves** sit in the Frontier ring. The four Reaches are
   their own pillar dimensions at Act 10, not part of this map; the outer ring is the Outlands, one ring with no
   quadrant split. Cell size, warp and radii are tuned in #638.
+- **Start cost.** Sampling the niches and siting the anchors takes seconds; the result is kept in the level
+  (`RingCache`, saved data `exile_wilderness_rings`) under a key of the seed, the ring data's text and the biome list,
+  so later starts load it (#638). Changing any of the three makes the next start sample again.
 - **Existing worlds** keep their wrapper in level.dat. Changing the JSON changes only chunks not yet generated.
 
 ## Landmarks

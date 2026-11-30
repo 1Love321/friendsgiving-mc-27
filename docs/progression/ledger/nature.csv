@@ -248,8 +248,8 @@ exile_core,mechanic:exile_core:aurora,Aurora (quiet night),mechanic,0,Overworld 
 enhancedcelestials,enhancedcelestials:meteor,Meteor,block,0,Not registered in 6.0.2.6,,,,hide,none,,"A lang key left from older versions; no block, entity or item exists. The Starfall is the pack's meteor"
 enhancedcelestials,enhancedcelestials:space_moss_*,"Space moss block, carpet and grass",block,0,Not registered in 6.0.2.6,,,,hide,none,,Lang keys only (older versions' meteor craters)
 enhancedcelestials,enhancedcelestials:space_moss_bug_spawn_egg,Space Moss Bug spawn egg,item,0,Not registered in 6.0.2.6,,,,hide,none,,The bug is not registered either; no bestiary row needed until it is
-exile_wilderness,biome:exile_wilderness:sedgemere,Sedgemere,biome,0,Wake ring (guaranteed); TerraBlender swamp slot,,,,keep,none,,"River flats: pools with mud and clay banks, rush beds (docs/biomes.md, #334)"
-exile_wilderness,biome:exile_wilderness:chalk_downs,Chalk Downs,biome,0,Wake ring (guaranteed); TerraBlender sunflower plains slot,,,,keep,none,,"Chalk hills with flint nodules and bare chalk scars (docs/biomes.md, #334)"
+exile_wilderness,biome:exile_wilderness:sedgemere,Sedgemere,biome,0,"Wake ring (where the climate fits, #638); TerraBlender swamp slot",,,,keep,none,,"River flats: pools with mud and clay banks, rush beds (docs/biomes.md, #334)"
+exile_wilderness,biome:exile_wilderness:chalk_downs,Chalk Downs,biome,0,"Wake ring (where the climate fits, #638); TerraBlender sunflower plains slot",,,,keep,none,,"Chalk hills with flint nodules and bare chalk scars (docs/biomes.md, #334)"
 exile_wilderness,biome:exile_wilderness:hazel_coppice,Hazel Coppice,biome,0,Wake ring (guaranteed); TerraBlender dark forest slot,,,,keep,none,,"Coppice stools under a few tall oaks, cornflowers (docs/biomes.md, #334)"
 exile_wilderness,exile_wilderness:rush,Rush,block,0,"Sedgemere, thick by water",,,,keep,none,,"Cut for rush: two twist into cordage on the stump, four lay as Quark thatch"
 exile_wilderness,exile_wilderness:flinty_chalk,Flinty Chalk,block,0,Chalk Downs (worldgen),,,,keep,none,,Breaks into 1-2 flint (fortune adds); silk touch keeps the block. The Act 0 knapper's flint

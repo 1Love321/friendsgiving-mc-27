@@ -581,3 +581,8 @@ is in `docs/invasions-and-command.md` § "Settled by default".
    reads a bearing. Where the Reach gates stand is the Reaches' own placement, not the ring layout's. Default applied.
 3. **Tuning moves to #638.** `cell_size` (320), `warp` (96), the lists and the radii are tuned there and in the
    post-wave look (#632); the optional in-game ring map stays a want, not a gate (`tools/ring_map.py` draws it).
+4. **The Wake guarantees only what gates (#638).** On seed 2027 no Wake cell had ground for Sedgemere, Chalk Downs or
+   flower forest, so each was forced onto a misfit cell. None gates content: flint also comes from gravel, cordage
+   from plant fibre, a torch outlights a rushlight, chalk is decor, and bees nest in plains and meadows and live in
+   the wayside apiary. They leave the Wake's `guaranteed` list and appear where the climate map puts them (they stay
+   in its `land` list). Birch forest (birch wood) and Hazel Coppice (withies) stay guaranteed. Default applied.

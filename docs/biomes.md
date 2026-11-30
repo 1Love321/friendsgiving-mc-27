@@ -51,7 +51,7 @@ guaranteed home for them was the Outlands' amethyst canyon.
 **Built** (2026-11-29, Exile Wilderness, not Frontier: they are plain nature biomes, beside the redwood grove).
 `tools/gen_wake.py` writes their data; `WakeBlocks`, `RushBlock` and `CoppiceStoolBlock` are the code; textures are
 `tools/textures/designs_wild.py`. TerraBlender gives them the swamp, sunflower plains and dark forest slots in
-Wilderness's region, and the Wake ring lists and guarantees all three. Lens tour: `-PlensTour=wake`. As built: rush
+Wilderness's region; the Wake ring lists all three and guarantees the Hazel Coppice (#638). Lens tour: `-PlensTour=wake`. As built: rush
 drops 1 to 2 rush (two twist into cordage, four lay as Quark thatch); chalk, polished chalk and chalk bricks each
 have stairs, a slab and a wall, cut at the masonry table; flinty chalk drops 1 to 2 flint; a coppice stool cuts 2 to 3
 withies at full growth (four weave a basket; with sticks, wattle fences and gates). Two rush and a fat (`naturalist:fat`,
