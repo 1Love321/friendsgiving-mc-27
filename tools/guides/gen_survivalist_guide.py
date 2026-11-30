@@ -70,6 +70,10 @@ PAGES = [
     ("Keeping Things",
      "Baskets, pots and chests hold loose things only. Plant four stick posts at the corners of a square and rope "
      "them with cordage: blocks set down inside are stored and counted."),
+    # new pages go last: a book already handed out keeps its page count, so its pages stay in place (#370)
+    ("Going",
+     "When you need to go, use a composter with an empty hand while sneaking, or a clay toilet. Wait too long and "
+     "you soil yourself: wash in water or rain. Night soil feeds a crop like weak bone meal."),
 ]
 
 BOOK = Book(

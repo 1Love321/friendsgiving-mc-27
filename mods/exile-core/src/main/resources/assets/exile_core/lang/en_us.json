@@ -2213,5 +2213,7 @@
   "exile_core.bestiary.butterflies.swallowtail.lore": "A common butterfly of plains.",
   "exile_core.bestiary.butterflies.swallowtail.behaviour": "Flies by day and feeds on azure bluet; a net or a jar takes it without harm.",
   "exile_core.bestiary.butterflies.white-lined-sphinx.lore": "A uncommon moth of plains; it hovers at flowers like a hummingbird.",
-  "exile_core.bestiary.butterflies.white-lined-sphinx.behaviour": "Flies by night and feeds on azure bluet; a net or a jar takes it without harm."
+  "exile_core.bestiary.butterflies.white-lined-sphinx.behaviour": "Flies by night and feeds on azure bluet; a net or a jar takes it without harm.",
+  "exile_core.guide.survivalist.17.title": "Going",
+  "exile_core.guide.survivalist.17": "When you need to go, use a composter with an empty hand while sneaking, or a clay toilet. Wait too long and you soil yourself: wash in water or rain. Night soil feeds a crop like weak bone meal."
 }
