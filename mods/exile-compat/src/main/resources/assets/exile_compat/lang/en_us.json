@@ -10,5 +10,7 @@
   "exile_compat.numismatics.coin.crown": "Gold",
   "exile_compat.numismatics.coin.crown.plural": "Gold",
   "exile_compat.numismatics.coin.sun": "Ten Gold",
-  "exile_compat.numismatics.coin.sun.plural": "Ten Gold"
+  "exile_compat.numismatics.coin.sun.plural": "Ten Gold",
+  "block.exile_compat.snuffed": "Snuffed %s",
+  "exile_compat.extinguish.too_thin": "The air here is too thin to hold a flame"
 }
